@@ -370,6 +370,10 @@
       return;
     }
     if (!questions.length) return;
+    if (label !== "Due for review") {
+      const quota = GP.useQuota("set");
+      if (!quota.allowed) { status("quiz-status", quota.message, "error"); return; }
+    }
     activeQuiz = { questions, label, exam };
     byId("quiz-setup").hidden = true;
     quizPlayer.hidden = false;

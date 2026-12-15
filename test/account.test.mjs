@@ -178,3 +178,22 @@ test("without mail configuration, reset reports unavailable instead of pretendin
     assert.equal((await app.call("/api/password/forgot", "POST", { email: "a@example.test" })).code, 503);
   } finally { await app.close(); }
 });
+
+test("week-ahead opt-in: off by default, toggled by the owner, kept when the study path changes", async () => {
+  const app = await harness();
+  try {
+    const registered = await app.call("/api/register", "POST", { email: "week@example.test", password });
+    const cookie = registered.cookie.split(";")[0];
+    assert.equal(registered.data.account.studyProfile.weekAhead, undefined, "off by default");
+    assert.equal((await app.call("/api/account/week-ahead", "PUT", { enabled: true })).code, 401, "needs a session");
+    assert.equal((await app.call("/api/account/week-ahead", "PUT", { enabled: "yes" }, cookie)).code, 400);
+    const on = await app.call("/api/account/week-ahead", "PUT", { enabled: true }, cookie);
+    assert.equal(on.data.account.studyProfile.weekAhead, true);
+    const path = await app.call("/api/account/study-profile", "PUT", { mode: "secondary", school: "Test College", course: "Science" }, cookie);
+    assert.equal(path.data.account.studyProfile.weekAhead, true, "changing the study path keeps the opt-in");
+    assert.equal(path.data.account.studyProfile.school, "Test College");
+    const off = await app.call("/api/account/week-ahead", "PUT", { enabled: false }, cookie);
+    assert.equal(off.data.account.studyProfile.weekAhead, undefined);
+    assert.equal(off.data.account.studyProfile.course, "Science", "turning it off keeps the rest of the profile");
+  } finally { await app.close(); }
+});

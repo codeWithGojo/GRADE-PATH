@@ -334,10 +334,24 @@
     }
   }
 
+  /* Hero mini calculator: rows of { grade, units } on a 5.0 or 4.0 scale using default grade points.
+     Rows without a grade or with invalid units are skipped. */
+  function miniGpa(rows, scale = 5) {
+    const points = gradeDefaults[scale] || gradeDefaults[5];
+    let total = 0, units = 0;
+    for (const row of rows || []) {
+      const u = Number(row?.units);
+      if (!Object.hasOwn(points, row?.grade) || !Number.isInteger(u) || u < 1 || u > 12) continue;
+      total += points[row.grade] * u;
+      units += u;
+    }
+    return { gpa: units ? Math.round(total / units * 100) / 100 : null, units };
+  }
+
   const core = {
     letters, gradeDefaults, storageKey, exams, id, clean, courseCode, localDay, shiftDay, weekStart,
     daysBetween, dateText, validDate, validLink, blankState, normalizeState, courseRecord, questionRecord,
-    summarize, eligibleCourses, timeline, overall, subjectInsights, forecast, assessmentScore, priorityList, recordReview, normalizeExam, examInsights, schoolSubjects, schoolSummary
+    summarize, eligibleCourses, timeline, overall, subjectInsights, forecast, assessmentScore, priorityList, recordReview, normalizeExam, examInsights, schoolSubjects, schoolSummary, miniGpa
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = core;

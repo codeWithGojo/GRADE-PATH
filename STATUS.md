@@ -1,0 +1,73 @@
+# GradePath roadmap status
+
+Source of truth: "GradePath product roadmap" (Claude Doc). Audited 15 Dec 2026 against `main` @ `3c69a01`; Phase 1 rows updated for branch `feat/phase-1-exam-core`.
+Status words: **Done** (built and tested), **Partial** (some of it exists), **Not started**.
+
+## Stack (as found)
+
+| Concern | What the repo uses |
+|---|---|
+| Framework | None. Plain HTML/CSS/JS, IIFE modules on `window` (`core.js` pattern also exports via `module.exports` for tests). Single page `index.html`, hash routes (`app.js`). |
+| Styling | `tokens.css` (red/black/warm-white tokens, Fraunces + Inter self-hosted), `styles.css`, `surfaces.css`, `landing.css`, `learn.css`. |
+| State / offline | `localStorage` key `gradepath-v2`, schema v3 (`core.js` `normalizeState`). Service worker `sw.js` precaches an explicit asset list; build stamps a content hash. |
+| Auth / server | Optional Node 24 server `server.mjs` + `server/` (accounts, sessions, CSRF, AI tutor, Paystack). Vercel function `api/gateway.mjs`. |
+| Database | SQLite (`node:sqlite`) locally, Neon Postgres via `pg` in hosted mode. Raw SQL migrations in `migrations/postgres/001–003`. **No ORM (no Drizzle).** |
+| Deploy | Vercel static build: `npm run build` → `dist/` from an explicit allowlist in `scripts/build.mjs`. |
+| Tests | `node --test`: 31 on main, 58 on Phase 1, 76 on Phase 2. `test/assets.test.mjs` keeps build/SW/server file lists in step. `npm run lint` (syntax check of every JS file) added on this branch and used in CI. |
+
+## Phase 1: Exam core + design quick wins
+
+| Item | Status | Where |
+|---|---|---|
+| Question bank schema (subject, topic, objective, difficulty, type, options, answer, explanation, model answer + marking points, review status, source label) | Done | `bank.js` (`normalizeQuestion`, `validateQuestion`, `sourceLabel`, `reviewLabel`), `test/bank.test.mjs`. Draft cloud tables in `migrations/drafts/004_question_bank.*.sql` (not applied). |
+| Past-question library structure (browse by exam/year/subject/topic; practise by year, topic, mixed, timed) | Done (sample content) | `bank.js` (`browse`, `buildSet`), `library-ui.js`, `#library` page |
+| Seed content, clearly labelled | Done | `bank-content.js`: 47 objective + 2 theory/practical, all GradePath originals. Year-grouped items are "GradePath sample paper · not an official exam". A notice on `#library` says so. |
+| Topic-frequency engine | Done | `frequency.js`: `topicStats` (frequency, coverage, recency, hot), `heatStrip`, `repeatGroups` ("Asked N times since YEAR"), `crossExam`, `priorityList` (frequency × weakness), `weaknessFromAttempts`. `test/frequency.test.mjs`. |
+| JAMB CBT simulator | Done | `cbt.js` engine + `cbt-ui.js` + `cbt.css`, `#cbt` page. 4 subjects, 2 h, grid, calculator (no `eval`), A–D/N/P/F/S keys, autosave on every change + every 5 s, resume prompt, gap-capped timer for power cuts, auto-submit, /400 with subject + weak-topic breakdown. `test/cbt.test.mjs`. |
+| Richer questions | Partial | Passages, SVG diagrams and `$…$` maths render (`bank.richHtml`, a small offline renderer). Full KaTeX not vendored: decision pending. |
+| Mobile: no blank space above hero | Done | `landing.css`: copy first, illustration after it and smaller, hidden under 400 px |
+| Hero text visible immediately | Done | Title/lead animations removed; only the illustration animates |
+| Sticky primary button on mobile | Done | `.lp-sticky-cta`, appears once the hero CTA scrolls away (`landing.js`) |
+| Brighter red text on black | Done | `--red-300` in `tokens.css` |
+| Shorter homepage + More tools grid | Done | Order: hero, paths, grades, practice/CBT, planner, More tools, CTA. Pricing not added (Phase 2, needs your copy sign-off). |
+| Lighter hero image on mobile | Done | Canvas drawn at 1x on phones (¼ of the pixels) |
+| Live mini GPA calculator in hero | Done | `#lp-mini-gpa`, `core.miniGpa`, `test/landing-mini-gpa.test.mjs` |
+| 500 JAMB questions (roadmap build order) | Not started | Needs authored or licensed content: see decisions |
+
+## Phase 2: Money + retention
+
+| Item | Status | Where |
+|---|---|---|
+| Weakness engine → next week's plan | Done (`feat/phase-2-money-retention`) | `frequency.revisionTasks` + `cbt-ui.js` `planRevision`: after each mock or practice set, weak topics (hot first) become Study Room tasks for next week on the least-busy days, without duplicates. Tests in `test/frequency.test.mjs`. |
+| Paystack weekly/monthly, transfer/USSD, grace, pause/resume | Partial (`feat/phase-2-money-retention`) | Weekly ₦500 + monthly ₦1,000 plans (`createBillingPlans`), grace period (`server/entitlement.mjs`). Card/transfer/USSD are Paystack checkout channels. Pause/resume waits on the schema decision (Q8). TEST mode only. |
+| Free vs paid gating | Done (`feat/phase-2-money-retention`) | `quota.js` + `GP.useQuota`: 1 mock/week, 3 practice sets/day for free; Plus unlimited. Client-side (offline-first). AI quotas stay server-side (`server/ai.mjs`). |
+| Streaks + freeze, weekly goals, countdown on-track | Done (`feat/phase-2-money-retention`) | `retention.js` + Overview strip `#home-streak` (`app.js` `renderStreak`). One automatic freeze per Mon–Sun week. Activity = completed tasks, practice attempts, finished mocks. Tests: `test/retention.test.mjs`. |
+| Sunday "week ahead" message | Done, not scheduled (`feat/phase-2-money-retention`) | `server/digest.mjs` + `scripts/send-week-ahead.mjs`; opt-in on Account page (`PUT /api/account/week-ahead`). Email via Resend; WhatsApp channel is a stub. Scheduling is an owner decision. |
+| Shareable result cards | Done (`feat/phase-2-money-retention`) | CGPA PNG in `grades.js` (pre-existing; fixed a ReferenceError when a projection was shown). Mock/practice card: `cbt.shareCard` + `cbt-ui.js`, 1080×1920, Web Share or download, labelled "not an official exam result". |
+| Pricing section, "For schools" page | Partial (`feat/phase-2-money-retention`) | `#schools` page done (`schools.js`, `schools-ui.js`); booking button disabled until the owner sets `SCHOOL_CONTACT`. Pricing section not started: waits on pricing-copy sign-off. |
+
+## Phase 3: School Box (Electron)
+
+| Item | Status |
+|---|---|
+| `/school-box` | Partial (`feat/phase-3-school-box`) | Done: shared Drizzle schema, migrations 0000–0002, exam service, LAN API, student exam page, staff roles + API, admin page (templates, live invigilation, pause/extend/reset/close, results, Excel/CSV student import with printable login cards, PIN reset), outage- and pause-aware clock. Not yet: question import (Excel/Word), reports (item analysis, report cards, slips), WAEC theory marking, licence, backup, Electron/installer, cloud sync. |
+
+## Phase 4: WAEC/NECO track + expansion
+
+| Item | Status | Where |
+|---|---|---|
+| WAEC/NECO plans, mock marks | Partial | `exams.js` |
+| Theory practice / marking guides | Partial | Schema supports theory + marking points (`bank.js`); no UI. |
+| AI theory marking, photo solving, notes-to-quiz | Partial | `server/ai.mjs` tutor built but off in production. |
+| Practicals guides, English tools, grade predictor, 5-credits tracker, timetable plan, combination checker | Not started | |
+| Parent dashboard | Not started | |
+| School SEO pages | Not started | Only `/` is indexable (hash routes). |
+| Referrals, groups, low-data mode, PWA prompt | Not started | SW exists; no install prompt. |
+| Light mode | Done | `appearance.js`, `tokens.css` |
+| Accessibility | Partial | Reduced motion, labels; no screen-reader audit. |
+| Analytics | Not started | |
+
+## Content rules check
+
+- `catalog.js` questions are original and the UI already says they are not past papers. New bank keeps that: every question renders its source label.
+- No scraped or imported past papers in the repo.

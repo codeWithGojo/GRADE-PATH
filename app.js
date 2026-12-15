@@ -185,7 +185,8 @@
     for (const anchor of document.querySelectorAll(".nav a, .phone-dock a")) {
       const dockGroup = anchor.closest(".phone-dock") && (
         (anchor.hash === "#study" && ["exams", "projects", "coding", "tutor", "calendar"].includes(current)) ||
-        (anchor.hash === "#history" && current === "formulas"));
+        (anchor.hash === "#history" && current === "formulas") ||
+        (anchor.hash === "#practice" && ["cbt", "library"].includes(current)));
       if (anchor.getAttribute("href") === "#" + current || dockGroup) anchor.setAttribute("aria-current", "page");
       else anchor.removeAttribute("aria-current");
     }
@@ -203,6 +204,34 @@
   function go(current) {
     if (location.hash !== "#" + current) location.hash = current;
     else route(true);
+  }
+
+  /* Streak (one automatic freeze per week), weekly goal pace and the nearest exam. */
+  function renderStreak(today, exams) {
+    const R = window.GradePathRetention;
+    let mocks = [];
+    try { mocks = JSON.parse(localStorage.getItem("gradepath-cbt-history") || "[]").map(mock => ({ day: C.localDay(mock.at) })); } catch { /* no history */ }
+    const days = R.activeDays({ tasks: state.tasks, attempts: state.attempts, mocks });
+    const streak = R.streak(days, today);
+    byId("hs-streak").textContent = streak.current + (streak.current === 1 ? " day" : " days");
+    byId("hs-streak-note").textContent = streak.current === 0 ? "Finish a task or practice set to start one."
+      : (streak.todayDone ? "Done for today. " : "Study today to keep it going. ")
+        + (streak.frozenDays.length ? "Freeze used on " + streak.frozenDays.map(C.dateText).join(", ") + ". " : "")
+        + (streak.freezeLeft ? "1 freeze left this week." : "No freeze left this week.");
+    const pace = R.weekPace(state.tasks, state.weeklyGoal, today);
+    byId("hs-week").textContent = pace.minutes + " / " + pace.goal + " min";
+    byId("hs-meter").value = pace.percent;
+    byId("hs-week-note").textContent = { done: "Weekly goal reached.", "on-track": "On pace for your weekly goal.",
+      "slightly-behind": "A little behind pace: " + (pace.expected - pace.minutes) + " min to catch up.",
+      behind: "Behind pace: " + (pace.expected - pace.minutes) + " min to catch up." }[pace.status];
+    const plans = Object.fromEntries(exams.filter(item => item.date).map(item => [item.name, { date: item.date }]));
+    const countdown = R.countdown(plans, state.tasks, state.weeklyGoal, today);
+    const home = byId("home-streak");
+    home.dataset.track = countdown ? String(countdown.onTrack) : "";
+    byId("hs-exam").textContent = countdown ? countdown.name + (countdown.days === 0 ? " today" : " in " + countdown.days + (countdown.days === 1 ? " day" : " days")) : "No exam date";
+    const note = byId("hs-exam-note");
+    if (countdown) note.textContent = countdown.onTrack ? "On track this week." : "Behind this week's goal. A short session today helps.";
+    else note.replaceChildren(link(state.mode === "secondary" ? "Add your exam date" : "Add an assessment date", state.mode === "secondary" ? "#exams" : "#study"));
   }
 
   function renderOverview() {
@@ -247,6 +276,8 @@
     byId("home-exam").textContent = exam ? exam.name + " · " + C.dateText(exam.date) : "No assessment date saved";
     byId("home-task").textContent = tasks[0]?.title || "No task planned for today";
     byId("home-quiz").textContent = lastQuiz ? lastQuiz.correct + " / " + lastQuiz.total + " · " + lastQuiz.topic : "Take a practice set to see your score";
+
+    renderStreak(today, exams);
 
     const completed = new Map();
     for (const task of state.tasks) {
@@ -330,6 +361,14 @@
   onChange(renderOverview);
   route();
 
+  /* Free-tier limits (quota.js). Plus status comes from the signed-in account, when online services exist. */
+  function useQuota(kind) {
+    let storage = null;
+    try { storage = window.localStorage; } catch { /* private mode */ }
+    const plus = Boolean(window.GP?.online?.session?.()?.account?.billing?.active);
+    return window.GradePathQuota.tryUse(kind, { storage, plus });
+  }
+
   window.GP = { C, catalog, byId, value, number, el, status, notify, state, commit, onChange, onPage, clickButton, link,
-    row, renderList, download, replaceOptions, weekTasks, go, page, setMode };
+    row, renderList, download, replaceOptions, weekTasks, go, page, setMode, useQuota };
 })();

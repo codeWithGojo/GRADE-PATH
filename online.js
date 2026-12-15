@@ -137,6 +137,10 @@
     byId("cloud-backup").hidden = !account || !session.workspaceBackup;
     byId("allowance-form").hidden = account?.role !== "admin";
     if (document.activeElement !== byId("account-display-name")) byId("account-display-name").value = account?.name || "";
+    byId("week-ahead-toggle").checked = account?.studyProfile?.weekAhead === true;
+    byId("week-ahead-toggle").disabled = !account?.emailVerified;
+    if (account && !account.emailVerified) status("week-ahead-status", "Verify your email to turn this on.");
+    else if (byId("week-ahead-status").textContent.startsWith("Verify")) status("week-ahead-status", "");
     byId("profile-path-detail").textContent = [account?.studyProfile?.school, account?.studyProfile?.course].filter(Boolean).join(" · ") || "Choose your school and course to personalise your workspace.";
     if (binding && binding.owner !== account?.id && session.online) detachSync();
     byId("invite-label").hidden = !session.inviteRequired;
@@ -159,13 +163,15 @@
 
     byId("plus-status").textContent = !session.billingMode ? "Subscriptions are currently closed."
       : (session.billingMode === "test" ? "Paystack test mode. " : "Billed monthly through Paystack. ")
-        + (bill?.active ? "Access through " + new Date(bill.paidUntil).toLocaleDateString() + "."
+        + (bill?.access === "grace" ? "Your renewal payment didn't go through. Plus stays on until " + new Date(bill.graceUntil).toLocaleDateString() + " while Paystack retries, or update your card under Manage subscription."
+          : bill?.active ? "Access through " + new Date(bill.paidUntil).toLocaleDateString() + "."
           : bill?.pending ? "You have a payment waiting for confirmation."
             : bill?.hasSubscription ? "Manage your existing subscription to check its renewal."
-              : account ? "Your plan renews monthly until cancelled." : "Sign in to subscribe.");
-    if (bill?.status === "attention") byId("plus-status").textContent += " Renewal payment needs attention.";
+              : account ? "Your plan renews " + (selectedPlan()?.interval === "weekly" ? "weekly" : "monthly") + " until cancelled. Cancel any time under Manage subscription." : "Sign in to subscribe.");
+    if (bill?.status === "attention" && bill?.access !== "grace") byId("plus-status").textContent += " Renewal payment needs attention.";
     byId("billing-history").replaceChildren(...(bill?.history || []).map(p => el("p",
-      new Date(p.paid_at).toLocaleDateString() + " · ₦1,000 · " + (p.revoked ? "Refunded" : "Verified") + " · " + p.reference, "help")));
+      new Date(p.paid_at).toLocaleDateString() + " · " + naira(p.amount ?? 100000) + (p.plan === "weekly" ? " (weekly)" : "") + " · " + (p.revoked ? "Refunded" : "Verified") + " · " + p.reference, "help")));
+    renderPlans(bill);
     byId("plus-plan").hidden = false;
     const checkout = byId("checkout");
     checkout.hidden = !session.billingMode;
@@ -316,6 +322,19 @@
       await refresh();
       status("account-status", "Allowance updated.", "success");
     } catch (error) { status("account-status", error.message, "error"); }
+  });
+  byId("week-ahead-form").addEventListener("submit", event => event.preventDefault());
+  byId("week-ahead-toggle").addEventListener("change", async event => {
+    const enabled = event.target.checked;
+    event.target.disabled = true;
+    try {
+      session = await api("/account/week-ahead", "PUT", { enabled });
+      renderSession();
+      status("week-ahead-status", enabled ? "On. Your first email arrives on Sunday." : "Off. You won't get Sunday emails.", "success");
+    } catch (error) {
+      event.target.checked = !enabled;
+      status("week-ahead-status", error.message, "error");
+    } finally { event.target.disabled = !session.account?.emailVerified; }
   });
   byId("account-profile-form").addEventListener("submit", async event => {
     event.preventDefault();
@@ -584,12 +603,39 @@
   }
 
   checkPayment.addEventListener("click", () => verifyPayment(callbackReference || session.account?.billing.pending));
+  /* Plan choice (weekly Exam Sprint or monthly). Prices come from the server's configured plans. */
+  const naira = kobo => "₦" + (kobo / 100).toLocaleString("en-NG");
+  const planLabel = plan => (plan.interval === "weekly" ? "Exam Sprint · " : "Monthly · ") + naira(plan.amount) + (plan.interval === "weekly" ? " / week" : " / month");
+  function selectedPlan() {
+    const plans = session?.billingPlans || [];
+    const picked = document.querySelector('input[name="plus-plan"]:checked')?.value;
+    return plans.find(plan => plan.key === picked) || plans.find(plan => plan.key === "monthly") || plans[0] || null;
+  }
+  function renderPlans(bill) {
+    const plans = session?.billingPlans || [];
+    const holder = byId("plan-options");
+    byId("plan-choice").hidden = plans.length < 2 || Boolean(bill?.active || bill?.hasSubscription);
+    if (holder.childElementCount !== plans.length) {
+      holder.replaceChildren(...plans.map(plan => {
+        const label = el("label", undefined, "check-row");
+        const input = el("input");
+        Object.assign(input, { type: "radio", name: "plus-plan", value: plan.key, checked: plan.key === "monthly" });
+        input.addEventListener("change", () => renderSession());
+        label.append(input, document.createTextNode(" " + planLabel(plan)));
+        return label;
+      }));
+    }
+    const current = (bill?.plan && plans.find(plan => plan.key === bill.plan)) || selectedPlan();
+    if (current) byId("plus-price").replaceChildren(naira(current.amount) + " ", el("small", current.interval === "weekly" ? "/ week" : "/ month"));
+  }
+
   byId("checkout").addEventListener("click", async () => {
     const button = byId("checkout");
     button.disabled = true;
     status("billing-status", "Opening Paystack checkout…");
     try {
-      const result = await api("/billing/start", "POST", {});
+      const plan = selectedPlan();
+      const result = await api("/billing/start", "POST", plan ? { plan: plan.key } : {});
       location.assign(result.url);
     } catch (error) {
       status("billing-status", error.message, "error");

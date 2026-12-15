@@ -10,8 +10,12 @@
   /* ---- Hero illustration: graph paper, an open notebook, a ring and formula tiles ---- */
   const art = byId("study-art");
   const ctx = art.getContext("2d");
+  /* Phones get a 1x canvas (a quarter of the pixels) to keep the first paint light on low-end devices. */
+  const artScale = matchMedia("(max-width: 640px)").matches ? 1 : 2;
+  art.width = 480 * artScale;
+  art.height = 410 * artScale;
   function drawArt() {
-    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    ctx.setTransform(artScale, 0, 0, artScale, 0, 0);
     ctx.clearRect(0, 0, art.width, art.height);
     const ink = "#0b0b0c", red = "#c8102e", redLight = "#f0596b", paper = "#f6f3ee", line = "#262529";
     const path = (points, stroke, weight = 1, fill) => {
@@ -165,6 +169,33 @@
     byId("lp-formula-name").removeAttribute("id");
     landing.querySelector(`[data-lp-card="${button.dataset.lpLevel}"] .lp-formula-name`).id = "lp-formula-name";
   });
+
+  /* ---- Sticky mobile CTA appears once the hero button has scrolled away ---- */
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => document.body.classList.toggle("lp-cta-gone", !entry.isIntersecting && entry.boundingClientRect.top < 0))
+      .observe(landing.querySelector(".lp-hero .lp-cta"));
+  } else document.body.classList.add("lp-cta-gone");
+
+  /* ---- Hero mini GPA calculator: three courses, live result ---- */
+  const miniRows = byId("lp-mini-rows");
+  const sample = [["MTH 101", "A", 3], ["CHM 101", "B", 3], ["GST 111", "A", 2]];
+  miniRows.replaceChildren(...sample.map(([code, grade, units], index) => {
+    const line = document.createElement("div");
+    line.className = "lp-mini-row";
+    line.innerHTML = `<span class="lp-mini-code">${code}</span>` +
+      `<label><span class="sr-only">Grade for course ${index + 1}</span><select data-mini="grade">${["A", "B", "C", "D", "E", "F"].map(letter => `<option${letter === grade ? " selected" : ""}>${letter}</option>`).join("")}</select></label>` +
+      `<label><span class="sr-only">Units for course ${index + 1}</span><input data-mini="units" type="number" inputmode="numeric" min="1" max="12" value="${units}"></label><span class="lp-mini-unit" aria-hidden="true">units</span>`;
+    return line;
+  }));
+  function updateMini() {
+    const rows = [...miniRows.children].map(line => ({ grade: line.querySelector('[data-mini="grade"]').value, units: line.querySelector('[data-mini="units"]').value }));
+    const scale = Number(byId("lp-mini-scale").value);
+    const { gpa } = GradePathCore.miniGpa(rows, scale);
+    byId("lp-mini-result").textContent = gpa === null ? "–" : gpa.toFixed(2) + " / " + scale + ".0";
+  }
+  byId("lp-mini-gpa").addEventListener("input", updateMini);
+  byId("lp-mini-gpa").addEventListener("submit", event => event.preventDefault());
+  updateMini();
 
   /* ---- Study Pal availability: read the real service status, never assume ---- */
   const palStatus = byId("lp-pal-status"), palText = byId("lp-pal-status-text");

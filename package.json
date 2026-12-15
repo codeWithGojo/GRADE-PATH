@@ -9,8 +9,9 @@
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",
-    "test": "node --test",
-    "build": "node scripts/build.mjs"
+    "test": "node --test \"test/*.test.mjs\"",
+    "build": "node scripts/build.mjs",
+    "lint": "node scripts/lint.mjs"
   },
   "dependencies": {
     "pg": "^8.23.1"

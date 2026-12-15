@@ -1,0 +1,24 @@
+{
+  "name": "gradepath-school-box",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GradePath School Box: offline LAN CBT server and admin app for schools and tutorial centres",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "read-excel-file": "^9.3.28",
+    "ulid": "^3.0.2"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.11"
+  }
+}
