@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GradePath School Box · Staff</title>
+  <link rel="stylesheet" href="student.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <header class="bar"><strong class="brand">GradePath · Staff</strong><span id="who"></span><button type="button" id="sign-out" hidden>Sign out</button></header>
+  <main class="wide">
+    <section id="login" class="card" hidden>
+      <h1>Staff sign in</h1>
+      <form id="login-form">
+        <label>Staff ID <input id="login-id" autocomplete="username" autocapitalize="characters" required></label>
+        <label>PIN <input id="login-pin" type="password" inputmode="numeric" autocomplete="current-password" required></label>
+        <button class="primary" type="submit">Sign in</button>
+        <p class="status" id="login-status" role="status"></p>
+      </form>
+    </section>
+
+    <div id="app" hidden>
+      <section class="card" id="create-card">
+        <h2>New exam</h2>
+        <form id="create-form">
+          <div class="row">
+            <label>Title <input id="c-title" maxlength="120" required placeholder="SS3 JAMB Mock 1"></label>
+            <label>Template <select id="c-template"></select></label>
+            <label>Minutes <input id="c-minutes" type="number" min="5" max="300"></label>
+          </div>
+          <fieldset><legend id="c-subjects-legend">Subjects</legend><div id="c-subjects" class="checks"></div></fieldset>
+          <button class="primary" type="submit">Create exam</button>
+          <p class="status" id="create-status" role="status"></p>
+        </form>
+      </section>
+
+      <section class="card" id="students-card">
+        <h2>Students</h2>
+        <form id="import-form">
+          <label>Student list (.xlsx or .csv with a "Name" column, optional "Class" and "Login ID")
+            <input type="file" id="import-file" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required></label>
+          <button class="primary" type="submit">Import and make login cards</button>
+          <p class="status" id="import-status" role="status"></p>
+        </form>
+        <p class="status" id="student-count"></p>
+      </section>
+
+      <section class="card" id="cards-card" hidden>
+        <h2>Login cards</h2>
+        <p class="status">Print these now: PINs are not stored in readable form and can't be shown again. A lost PIN can be reset.</p>
+        <button type="button" id="print-cards" class="primary">Print login cards</button>
+        <div class="login-cards" id="login-cards"></div>
+      </section>
+
+      <section class="card">
+        <h2>Exams</h2>
+        <table class="table"><thead><tr><th>Exam</th><th>Template</th><th>Status</th><th></th></tr></thead><tbody id="exam-rows"></tbody></table>
+      </section>
+
+      <section class="card" id="live-card" hidden>
+        <h2 id="live-title">Live</h2>
+        <p class="status" id="live-summary" role="status"></p>
+        <div class="actions" id="live-actions"></div>
+        <table class="table"><thead><tr><th>Student</th><th>Status</th><th>Answered</th><th>Now on</th><th>Time left / score</th><th>Warnings</th><th></th></tr></thead><tbody id="live-rows"></tbody></table>
+      </section>
+
+      <section class="card" id="results-card" hidden>
+        <h2 id="results-title">Results</h2>
+        <table class="table"><thead><tr><th>Position</th><th>Student</th><th>Login ID</th><th>Score</th></tr></thead><tbody id="result-rows"></tbody></table>
+        <button type="button" id="print-results">Print results</button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

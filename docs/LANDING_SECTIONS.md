@@ -11,16 +11,15 @@ Copy stays in the HTML (not a JavaScript data file) so search engines and link p
 
 | # | id | Purpose | Background | JS hooks |
 |---|----|---------|------------|----------|
-| 1 | `lp-hero` | Core promise, primary CTA, illustration, four fact chips | Black | `#study-art` canvas, `[data-magnetic]`, `[data-create-account]` |
+| 1 | `lp-hero` | Promise ("Pass your exam or hit your CGPA target."), CTA, live mini GPA calculator, illustration, fact chips. Text is never animated; only the illustration is. | Black | `#lp-mini-gpa` (uses `GradePathCore.miniGpa`), `#study-art` canvas (1x on phones), `[data-magnetic]` |
 | 2 | `lp-paths` | University vs Secondary orientation; buttons set the mode | Paper | `[data-enter]` |
 | 3 | `lp-grades` | GPA/CGPA, preview, targets; preview reproduces the built-in sample (4.33) | Black | `[data-enter]` |
-| 4 | `lp-study` | Study Room → suggestions → weekly plan → calendar | Paper | none |
-| 5 | `lp-practice` | Practice counts (48 questions, 8 subjects, 4 lessons) and Coding Lab preview | Black | none |
-| 6 | `lp-pal` | Study Pal abilities and limits, with a live status line | Paper | `#lp-pal-status` reads `/api/status` |
-| 7 | `lp-nigeria` | Nigerian History teaser, era strip, language roadmap note | Black + burgundy glow | `[data-reveal]` river drawing |
-| 8 | `lp-engineering` | Formula library preview with a Secondary/University toggle | Paper | `[data-lp-level]`, `[data-lp-card]` |
-| 9 | `lp-start` | Three steps and final CTA | Red | `[data-magnetic]` |
-| 10 | `lp-footer` | Product, learning, official resources, account links | Black | `[data-lp-top]` |
+| 4 | `lp-practice` | JAMB CBT mock pitch and a static preview of the exam screen | Black | links to `#cbt`, `#library` |
+| 5 | `lp-study` | Study Room → suggestions → weekly plan → calendar | Paper | none |
+| 6 | `lp-more` | "More tools" grid: Study Pal (live status), Formula library, History, Coding Lab, calendar, mistake notebook | Black | `#lp-pal-status` reads `/api/status` |
+| 7 | `lp-start` | Three steps and final CTA | Red | `[data-magnetic]` |
+| — | `.lp-sticky-cta` | Phone-only fixed "Open workspace" button, shown once the hero CTA scrolls away | — | `body.lp-cta-gone` set in `landing.js` |
+| 8 | `lp-footer` | Product, learning, official resources, account links | Black | `[data-lp-top]` |
 
 Header (`lp-header`) links use `data-lp-scroll="<section id>"`. Remove the matching link if you remove a section.
 
@@ -32,3 +31,5 @@ Header (`lp-header`) links use `data-lp-scroll="<section id>"`. Remove the match
 - **Add**: copy an existing section of the same background as a template. Add `data-reveal` to elements that should fade in.
 - **Keep claims true**: numbers on this page are counts of real content. Update them when `catalog.js` or `learn-content.js` changes. Don't add user counts, outcomes or endorsements.
 - Don't use `href="#something"` for in-page links. Hash URLs are app routes; use `data-lp-scroll`.
+
+Pricing (Phase 2) slots in between `lp-more` and `lp-start`.

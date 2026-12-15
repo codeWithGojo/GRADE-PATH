@@ -1,11 +1,18 @@
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { AppError, transaction } from "./store.mjs";
+import { entitlement } from "./entitlement.mjs";
 
-const amount = 100_000; // ₦1,000 in kobo.
+const DAY = 86_400_000;
+const naira = kobo => "₦" + (kobo / 100).toLocaleString("en-NG");
 const subscriptionStatuses = new Set(["active", "non-renewing", "attention", "completed", "cancelled"]);
 const validReference = value => typeof value === "string" && /^[A-Za-z0-9.-]{4,120}$/.test(value);
 const validSubscription = value => typeof value === "string" && /^SUB_[a-zA-Z0-9]+$/.test(value);
 const isActiveSubscription = value => ["active", "non-renewing", "attention"].includes(value);
+
+/* End of the paid period for one charge: +7 days for weekly plans, same day next month for monthly. */
+function periodEnd(timestamp, interval) {
+  return interval === "weekly" ? timestamp + 7 * DAY : nextMonth(timestamp);
+}
 
 function nextMonth(timestamp) {
   const date = new Date(timestamp);
@@ -25,7 +32,7 @@ function hostedUrl(value, checkout = false) {
 }
 
 export function createBilling(db, config, fetcher) {
-  const { enabled, key, mode, plan } = config;
+  const { enabled, key, mode, plan, graceDays = 3, amount = 100_000, interval = "monthly" } = config;
 
   function requireConfig() {
     if (!enabled) throw new AppError(503, "Paystack is not configured. See README.md.");
@@ -82,9 +89,10 @@ export function createBilling(db, config, fetcher) {
     const sub = enabled ? await currentSubscription(userId) : null;
     const intent = enabled ? await pending(userId) : null;
     const history = enabled ? await db.prepare("SELECT reference,paid_at,expires,revoked FROM payments WHERE user_id=? AND mode=? AND plan=? ORDER BY paid_at DESC LIMIT 20").all(userId, mode, plan) : [];
-    const active = Boolean(paid?.expires > Date.now());
+    const access = entitlement({ paidUntil: paid?.expires ?? null, status: sub?.status || "", now: Date.now(), graceDays });
     return {
-      history, status: sub?.status || "", active, paidUntil: paid?.expires ?? null, paidAt: paid?.paid_at ?? null,
+      history, status: sub?.status || "", active: access.active, access: access.state, graceUntil: access.graceUntil,
+      paidUntil: paid?.expires ?? null, paidAt: paid?.paid_at ?? null,
       canManage: Boolean(paid || sub),
       hasSubscription: Boolean(sub && isActiveSubscription(sub.status)),
       pending: intent?.reference ?? null, canContinue: Boolean(intent?.url)
@@ -93,8 +101,8 @@ export function createBilling(db, config, fetcher) {
 
   async function lookupPlan() {
     const data = await api("/plan/" + encodeURIComponent(plan));
-    if (data?.plan_code !== plan || data.amount !== amount || data.interval !== "monthly" || data.currency !== "NGN") {
-      throw new AppError(503, "Use a monthly NGN ₦1,000 plan in Paystack.");
+    if (data?.plan_code !== plan || data.amount !== amount || data.interval !== interval || data.currency !== "NGN") {
+      throw new AppError(503, "Use a " + interval + " NGN " + naira(amount) + " plan in Paystack.");
     }
     return data;
   }
@@ -150,7 +158,7 @@ export function createBilling(db, config, fetcher) {
     await db.prepare(`
       INSERT INTO payments(reference, mode, plan, provider_id, user_id, paid_at, expires)
       VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(reference, mode) DO NOTHING
-    `).run(reference, mode, plan, Number.isSafeInteger(data.id) ? data.id : null, userId, paid, nextMonth(paid));
+    `).run(reference, mode, plan, Number.isSafeInteger(data.id) ? data.id : null, userId, paid, periodEnd(paid, interval));
   }
 
   async function verify(user, reference) {
@@ -294,6 +302,61 @@ export function createBilling(db, config, fetcher) {
       if (validReference(reference)) await db.prepare("UPDATE payments SET revoked=1 WHERE reference=? AND mode=? AND plan=?").run(reference, mode, plan);
       else if (Number.isSafeInteger(data.transaction?.id)) await db.prepare("UPDATE payments SET revoked=1 WHERE provider_id=? AND mode=? AND plan=?").run(data.transaction.id, mode, plan);
     }
+  }
+
+  return { summary, start, verify, manage, webhook };
+}
+
+/* Several Paystack plans (weekly, monthly) over the same tables: each plan gets its own instance, and every query
+   already filters by plan code, so no schema change is needed. A student holds at most one plan at a time. */
+export function createBillingPlans(db, payment, fetcher) {
+  const plans = (payment.plans || []).filter(item => item.plan);
+  const instances = new Map(plans.map(item => [item.key, createBilling(db, { ...payment, plan: item.plan, amount: item.amount, interval: item.interval }, fetcher)]));
+  const byCode = new Map(plans.map(item => [item.plan, item.key]));
+  /* Monthly stays the default so existing clients and subscribers behave as before. */
+  const first = plans.find(item => item.key === "monthly")?.key ?? plans[0]?.key;
+  const require = key => {
+    const instance = instances.get(key);
+    if (!payment.enabled || !instance) throw new AppError(key && plans.length ? 400 : 503, key && plans.length ? "Choose weekly or monthly." : "Paystack is not configured. See README.md.");
+    return instance;
+  };
+
+  async function summary(userId) {
+    const all = [];
+    for (const item of plans) all.push({ key: item.key, amount: item.amount, ...await instances.get(item.key).summary(userId) });
+    /* The plan the student actually holds or is buying; null when they have none. */
+    const current = all.find(row => row.active) || all.find(row => row.hasSubscription) || all.find(row => row.pending) || null;
+    const history = all.flatMap(row => row.history.map(entry => ({ ...entry, plan: row.key, amount: row.amount })))
+      .sort((a, b) => b.paid_at - a.paid_at).slice(0, 20);
+    const base = current || all.find(row => row.canManage) || { history: [], status: "", active: false, access: "none", graceUntil: null, paidUntil: null, paidAt: null, canManage: false, hasSubscription: false, pending: null, canContinue: false };
+    return { ...base, plan: current?.key ?? null, history, plans: plans.map(item => ({ key: item.key, amount: item.amount, interval: item.interval })) };
+  }
+
+  async function start(user, origin, key = first) {
+    const instance = require(key);
+    const current = await summary(user.id);
+    if (current.plan && current.plan !== key && (current.active || current.hasSubscription)) {
+      throw new AppError(409, "Manage your existing subscription before opening another checkout.");
+    }
+    if (current.plan && current.plan !== key && current.pending) throw new AppError(409, "Finish or wait out your other checkout first.");
+    return instance.start(user, origin);
+  }
+
+  async function verify(user, reference) {
+    const row = typeof reference === "string" ? await db.prepare("SELECT plan FROM checkouts WHERE reference=? AND user_id=? AND mode=?").get(reference, user.id, payment.mode) : null;
+    const key = row ? byCode.get(row.plan) : first;
+    return { ...await require(key).verify(user, reference), ...await summary(user.id) };
+  }
+
+  async function manage(user) {
+    const current = await summary(user.id);
+    return require(current.plan || first).manage(user);
+  }
+
+  /* Each instance ignores events for other plans; signature is checked by each with the same key. */
+  async function webhook(raw, signature) {
+    if (!plans.length) return require(null);
+    for (const item of plans) await instances.get(item.key).webhook(raw, signature);
   }
 
   return { summary, start, verify, manage, webhook };

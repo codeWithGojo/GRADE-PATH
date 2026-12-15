@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GradePath School Box · Exam</title>
+  <link rel="stylesheet" href="student.css">
+  <script src="lib/bank.js" defer></script>
+  <script src="lib/cbt.js" defer></script>
+  <script src="student.js" defer></script>
+</head>
+<body>
+  <header class="bar"><strong class="brand">GradePath</strong><span id="who"></span><span class="timer" id="timer" role="timer" aria-label="Time remaining" hidden></span></header>
+  <main>
+    <section id="login" class="card" hidden>
+      <h1>Sign in to your exam</h1>
+      <form id="login-form">
+        <label>Login ID <input id="login-id" autocomplete="username" autocapitalize="characters" required></label>
+        <label>PIN <input id="login-pin" type="password" inputmode="numeric" autocomplete="current-password" required></label>
+        <button class="primary" type="submit">Sign in</button>
+        <p class="status" id="login-status" role="status"></p>
+      </form>
+    </section>
+    <section id="exams" class="card" hidden>
+      <h1>Your exams</h1>
+      <div id="exam-list"></div>
+      <p class="status" id="exams-status" role="status"></p>
+      <button type="button" id="refresh-exams">Refresh</button>
+    </section>
+    <p class="paused-note" id="paused" role="alert" hidden>The exam is paused by the invigilator. Your answers are saved and your time has stopped.</p>
+    <section id="exam" hidden>
+      <nav class="tabs" id="tabs" aria-label="Subjects"></nav>
+      <article class="card question" id="question" tabindex="-1"></article>
+      <nav class="grid" id="grid" aria-label="Question grid"></nav>
+      <footer class="foot">
+        <button type="button" id="prev">Previous</button>
+        <button type="button" id="next">Next</button>
+        <button type="button" class="primary" id="submit">Submit</button>
+      </footer>
+      <p class="status" id="save-status" role="status" aria-live="polite"></p>
+    </section>
+    <section id="done" class="card" hidden>
+      <h1>Exam submitted</h1>
+      <p class="score" id="score"></p>
+      <p>Your answers are saved on the school's exam computer. Your teacher will share the full results.</p>
+      <button type="button" id="back">Back to my exams</button>
+    </section>
+  </main>
+</body>
+</html>

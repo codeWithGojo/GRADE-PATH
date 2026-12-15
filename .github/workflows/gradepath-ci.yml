@@ -23,8 +23,13 @@ jobs:
       - name: Run unit and integration tests
         run: npm test
       - name: Verify frontend JavaScript syntax
-        run: node --check account-lifecycle-ui.js
+        run: npm run lint
       - name: Build static distribution
         run: npm run build
+      - name: School Box tests
+        working-directory: school-box
+        run: |
+          npm ci --ignore-scripts=false
+          npm test
       - name: Confirm lifecycle UI is published
         run: test -f dist/account-lifecycle-ui.js
