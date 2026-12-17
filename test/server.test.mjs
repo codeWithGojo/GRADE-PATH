@@ -152,6 +152,19 @@ test("accounts, opt-in benchmarks, metered tutoring, and verified subscription r
     assert.equal((await webhook("refund.processed", { amount: 100000, transaction_reference: reference })).status, 200);
     assert.equal((await request("/api/status")).data.account.billing.paidUntil, verified.data.paidUntil);
 
+    // Failed renewal after the paid period ended: Plus stays on for the grace period, then stops.
+    db.prepare("UPDATE payments SET expires=?").run(Date.now() - 2 * 86_400_000);
+    assert.equal((await request("/api/status")).data.account.billing.active, false, "no grace before a failed charge");
+    assert.equal((await webhook("invoice.payment_failed", { subscription, customer })).status, 200);
+    const grace = (await request("/api/status")).data.account.billing;
+    assert.equal(grace.access, "grace");
+    assert.equal(grace.active, true);
+    assert.equal(grace.graceUntil, grace.paidUntil + 3 * 86_400_000);
+    db.prepare("UPDATE payments SET expires=?").run(Date.now() - 10 * 86_400_000);
+    const lapsed = (await request("/api/status")).data.account.billing;
+    assert.equal(lapsed.access, "expired");
+    assert.equal(lapsed.active, false);
+
     await webhook("subscription.not_renew", subscription);
     assert.equal((await request("/api/status")).data.account.billing.status, "non-renewing");
     await webhook("subscription.disable", subscription);

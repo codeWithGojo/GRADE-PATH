@@ -1,0 +1,261 @@
+/* School Box student client. Every answer is sent to the exam computer at once; if the Wi-Fi drops,
+   answers wait in a queue on this phone and are re-sent automatically. Refreshing resumes the exam. */
+(function () {
+  "use strict";
+  const B = window.GradePathBank, CBT = window.GradePathCBT;
+  const $ = id => document.getElementById(id);
+  const store = {
+    get: key => { try { return JSON.parse(localStorage.getItem("box-" + key)); } catch { return null; } },
+    set: (key, value) => { try { localStorage.setItem("box-" + key, JSON.stringify(value)); } catch { /* full */ } },
+    drop: key => { try { localStorage.removeItem("box-" + key); } catch { /* ignore */ } }
+  };
+  let device = store.get("device");
+  if (!device) { device = "dev-" + Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, "0")).join(""); store.set("device", device); }
+
+  let token = store.get("token"), student = store.get("student");
+  let exam = null;        // view from the server
+  let pos = { s: 0, i: 0 };
+  let deadline = 0, timer = 0;
+  let queue = store.get("queue") || [];
+  let flushing = false;
+  let pinger = 0, leftScreen = false, isPaused = false;
+
+  async function api(path, body) {
+    const response = await fetch("/api" + path, {
+      method: body ? "POST" : "GET",
+      headers: { "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}) },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    const data = await response.json().catch(() => ({}));
+    if (response.status === 401 && token) { signOut("Please sign in again."); throw new Error("signed out"); }
+    if (!response.ok) throw Object.assign(new Error(data.error || "Something went wrong."), { status: response.status });
+    return data;
+  }
+
+  function show(id) {
+    for (const section of ["login", "exams", "exam", "done"]) $(section).hidden = section !== id;
+    $("timer").hidden = id !== "exam";
+    $("who").textContent = student ? student.name + (student.className ? " · " + student.className : "") : "";
+  }
+  const status = (id, text, error = false) => { $(id).textContent = text; $(id).classList.toggle("error", error); };
+
+  function signOut(message = "") {
+    token = null; student = null; exam = null;
+    store.drop("token"); store.drop("student");
+    clearInterval(timer);
+    show("login");
+    status("login-status", message, Boolean(message));
+  }
+
+  $("login-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    status("login-status", "Signing in…");
+    try {
+      const result = await api("/login", { loginId: $("login-id").value.trim(), pin: $("login-pin").value, device });
+      token = result.token; student = result.student;
+      store.set("token", token); store.set("student", student);
+      $("login-pin").value = "";
+      status("login-status", "");
+      await listExams();
+    } catch (error) { status("login-status", error.message, true); }
+  });
+
+  async function listExams() {
+    show("exams");
+    status("exams-status", "Loading…");
+    try {
+      const exams = await api("/exams");
+      const active = exams.find(item => item.session === "active");
+      if (active) return startExam(active.id);
+      $("exam-list").replaceChildren(...exams.map(item => {
+        const row = document.createElement("div");
+        row.className = "exam-item";
+        const label = document.createElement("div");
+        label.innerHTML = "<strong>" + B.escapeHtml(item.title) + "</strong><br><small>" + B.escapeHtml(item.subjects.join(" · ")) + " · " + item.minutes + " min</small>";
+        const go = document.createElement("button");
+        go.className = "primary";
+        go.textContent = item.session === "submitted" ? "Submitted" : "Start";
+        go.disabled = item.session === "submitted";
+        go.addEventListener("click", () => startExam(item.id));
+        row.append(label, go);
+        return row;
+      }));
+      status("exams-status", exams.length ? "" : "No exam is open yet. Wait for your teacher, then press Refresh.");
+    } catch (error) { if (error.message !== "signed out") status("exams-status", error.message, true); }
+  }
+  $("refresh-exams").addEventListener("click", listExams);
+
+  async function startExam(examId) {
+    try {
+      exam = await api("/session/start", { examId });
+      store.set("exam", examId);
+      if (exam.status === "submitted") return finished();
+      deadline = Date.now() + exam.remainingMs;
+      pos = store.get("pos-" + exam.sessionId) || { s: 0, i: 0 };
+      show("exam");
+      draw();
+      clearInterval(timer);
+      timer = setInterval(tick, 1000);
+      setPaused(Boolean(exam.paused));
+      tick();
+      flush();
+      clearInterval(pinger);
+      pinger = setInterval(ping, 10_000);
+      ping();
+    } catch (error) { if (error.message !== "signed out") status("exams-status", error.message, true); show("exams"); }
+  }
+
+  const byQuestion = () => Object.fromEntries(exam.questions.map(q => [q.id, q]));
+
+  function draw() {
+    const subject = exam.subjects[pos.s];
+    const id = subject.questionIds[pos.i];
+    const q = byQuestion()[id];
+    store.set("pos-" + exam.sessionId, pos);
+    $("tabs").replaceChildren(...exam.subjects.map((item, s) => {
+      const tab = document.createElement("button");
+      tab.type = "button";
+      tab.textContent = item.name;
+      if (s === pos.s) tab.setAttribute("aria-current", "true");
+      tab.addEventListener("click", () => { pos = { s, i: 0 }; draw(); });
+      return tab;
+    }));
+    const chosen = exam.answers[id];
+    $("question").innerHTML =
+      '<p class="meta">' + B.escapeHtml(subject.name) + " · Question " + (pos.i + 1) + " of " + subject.questionIds.length + " · " + B.escapeHtml(q.source) + "</p>" +
+      (q.passage ? '<div class="passage"><strong>' + B.escapeHtml(q.passage.title) + "</strong><p>" + B.richHtml(q.passage.text) + "</p></div>" : "") +
+      '<p class="stem">' + B.richHtml(q.stem) + "</p>" +
+      (q.image ? '<img class="figure" alt="' + B.escapeHtml(q.image.alt) + '" src="' + B.escapeHtml(q.image.src) + '">' : "") +
+      '<div class="options" role="radiogroup">' + q.options.map((option, index) =>
+        '<button type="button" role="radio" class="option" data-i="' + index + '" aria-checked="' + (chosen === index) + '"><span class="letter">' + "ABCDE"[index] + "</span><span>" + B.richHtml(option) + "</span></button>").join("") + "</div>";
+    $("question").querySelectorAll(".option").forEach(button => button.addEventListener("click", () => choose(Number(button.dataset.i))));
+    $("grid").replaceChildren(...subject.questionIds.map((qid, i) => {
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.textContent = i + 1;
+      cell.className = [exam.answers[qid] !== undefined && "answered", i === pos.i && "current"].filter(Boolean).join(" ");
+      cell.setAttribute("aria-label", "Question " + (i + 1) + (exam.answers[qid] !== undefined ? ", answered" : ""));
+      cell.addEventListener("click", () => { pos = { s: pos.s, i }; draw(); });
+      return cell;
+    }));
+  }
+
+  /* Tells the invigilator where this student is and whether they left the exam screen; picks up pauses. */
+  async function ping() {
+    if (!exam || exam.status === "submitted") return clearInterval(pinger);
+    const left = leftScreen;
+    leftScreen = false;
+    try {
+      const result = await api("/session/ping", { sessionId: exam.sessionId, position: pos.s + ":" + (pos.i + 1), left });
+      if (result.status === "submitted") return startExam(store.get("exam"));
+      if (Number.isFinite(result.remainingMs)) deadline = Date.now() + result.remainingMs;
+      setPaused(Boolean(result.paused));
+    } catch { leftScreen = leftScreen || left; /* offline: report it next time */ }
+  }
+
+  function setPaused(on) {
+    isPaused = on;
+    document.body.classList.toggle("paused", on);
+    $("paused").hidden = !on;
+  }
+
+  document.addEventListener("visibilitychange", () => { if (document.hidden && exam && !$("exam").hidden) leftScreen = true; });
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && exam && !$("exam").hidden) leftScreen = true; });
+
+  function choose(index) {
+    if (isPaused) return;
+    const id = exam.subjects[pos.s].questionIds[pos.i];
+    if (index >= byQuestion()[id].options.length) return;
+    exam.answers[id] = index;
+    queue = queue.filter(item => item.questionId !== id).concat({ sessionId: exam.sessionId, questionId: id, choice: index });
+    store.set("queue", queue);
+    draw();
+    flush();
+  }
+
+  /* Sends queued answers in order. Stops on network errors and retries every few seconds. */
+  async function flush() {
+    if (flushing || !queue.length) { if (!queue.length) status("save-status", "All answers saved."); return; }
+    flushing = true;
+    status("save-status", "Saving…");
+    try {
+      while (queue.length) {
+        const result = await api("/session/answer", queue[0]);
+        queue.shift();
+        store.set("queue", queue);
+        if (result.status === "submitted") { exam = result; flushing = false; return finished(); }
+        if (Number.isFinite(result.remainingMs)) deadline = Date.now() + result.remainingMs;
+      }
+      status("save-status", "All answers saved.");
+    } catch (error) {
+      if (error.status && error.status < 500) { queue.shift(); store.set("queue", queue); status("save-status", error.message, true); }
+      else status("save-status", "Not saved yet: reconnecting to the exam computer…", true);
+      setTimeout(() => { flushing = false; flush(); }, 3000);
+      return;
+    }
+    flushing = false;
+  }
+
+  let frozenAt = null;
+  function tick() {
+    if (isPaused) { frozenAt = frozenAt ?? Math.max(0, deadline - Date.now()); deadline = Date.now() + frozenAt; }
+    else frozenAt = null;
+    const left = Math.max(0, deadline - Date.now());
+    $("timer").textContent = CBT.formatTime(left);
+    $("timer").classList.toggle("low", left < 5 * 60_000);
+    if (left === 0 && !isPaused) submit(true);
+  }
+
+  function step(direction) {
+    const subject = exam.subjects[pos.s];
+    let { s, i } = pos;
+    i += direction;
+    if (i >= subject.questionIds.length && s + 1 < exam.subjects.length) { s += 1; i = 0; }
+    else if (i < 0 && s > 0) { s -= 1; i = exam.subjects[s].questionIds.length - 1; }
+    if (i < 0 || i >= exam.subjects[s].questionIds.length) return;
+    pos = { s, i };
+    draw();
+  }
+
+  async function submit(auto = false) {
+    if (!exam || exam.status === "submitted") return;
+    if (!auto) {
+      const left = exam.subjects.flatMap(subject => subject.questionIds).filter(id => exam.answers[id] === undefined).length;
+      if (!confirm(left ? "You have " + left + " unanswered questions. Submit anyway?" : "Submit your exam now?")) return;
+    }
+    clearInterval(timer);
+    try {
+      await flush();
+      exam = await api("/session/submit", { sessionId: exam.sessionId });
+      finished();
+    } catch (error) {
+      status("save-status", "Couldn't reach the exam computer. Your answers are saved; try Submit again.", true);
+      if (!auto) timer = setInterval(tick, 1000);
+    }
+  }
+
+  function finished() {
+    clearInterval(timer);
+    clearInterval(pinger);
+    store.drop("queue"); queue = [];
+    $("score").textContent = exam.score !== null && exam.score !== undefined ? exam.score + " / " + exam.maxScore : "";
+    show("done");
+  }
+
+  $("prev").addEventListener("click", () => step(-1));
+  $("next").addEventListener("click", () => step(1));
+  $("submit").addEventListener("click", () => submit(false));
+  $("back").addEventListener("click", listExams);
+  document.addEventListener("keydown", event => {
+    if ($("exam").hidden || event.ctrlKey || event.metaKey || event.altKey || event.target.closest("input")) return;
+    const action = CBT.keyAction(event.key);
+    if (!action) return;
+    event.preventDefault();
+    if (action.type === "answer") choose(action.index);
+    else if (action.type === "next") step(1);
+    else if (action.type === "prev") step(-1);
+    else if (action.type === "submit") submit(false);
+  });
+
+  if (token) listExams(); else show("login");
+})();

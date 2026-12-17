@@ -9,8 +9,10 @@
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",
-    "test": "node --test",
-    "build": "node scripts/build.mjs"
+    "test": "node --test \"test/*.test.mjs\"",
+    "build": "node scripts/build.mjs",
+    "lint": "node scripts/lint.mjs",
+    "smoke": "node scripts/smoke-pages.cjs"
   },
   "dependencies": {
     "pg": "^8.23.1"

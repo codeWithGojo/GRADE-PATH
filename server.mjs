@@ -14,24 +14,25 @@ import {
   clearSession, saveBenchmark, getBenchmark, digest, setPassword, transaction
 } from "./server/store.mjs";
 import { createTutor } from "./server/ai.mjs";
-import { createBilling } from "./server/billing.mjs";
+import { createBillingPlans } from "./server/billing.mjs";
 import { createMailer } from "./server/mailer.mjs";
 import { issueToken, consumeToken, markVerified, exportAccount, deleteAccount } from "./server/account.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
-const staticFiles = new Map([
-  ["/", "index.html"], ["/index.html", "index.html"], ["/sw.js","sw.js"], ["/surfaces.js","surfaces.js"], ["/robots.txt", "robots.txt"], ["/sitemap.xml", "sitemap.xml"],
-  ...["tokens", "styles", "surfaces", "learn", "landing"].map(name => ["/" + name + ".css", name + ".css"]),
-  ...["core", "catalog", "learn-core", "learn-content", "learn", "landing", "account-lifecycle-ui", "app", "grades", "study", "exams", "lab", "online", "school", "projects", "experience", "appearance"].map(name => ["/" + name + ".js", name + ".js"]),
-  ["/runner.html", "runner.html"], ...["fraunces.woff2", "fraunces-italic.woff2", "inter.woff"].map(name => ["/vendor/fonts/" + name, "vendor/fonts/" + name]), ["/favicon.svg", "favicon.svg"], ["/vendor/pdf.min.mjs", "vendor/pdf.min.mjs"],
+import Routes from "./routes.js";
+export const staticFiles = new Map([
+  ...Routes.routes.map(route => [route.path, "index.html"]),
+  ["/", "index.html"], ["/index.html", "index.html"], ["/sw.js","sw.js"], ["/surfaces.js","surfaces.js"], ["/pal-mascot.js","pal-mascot.js"], ["/robots.txt", "robots.txt"], ["/sitemap.xml", "sitemap.xml"],
+  ...["tokens", "styles", "surfaces", "learn", "landing", "cbt"].map(name => ["/" + name + ".css", name + ".css"]),
+  ...["routes", "core", "catalog", "learn-core", "learn-content", "history-study", "history-extra", "history-peoples", "history-diagrams", "formulas-more", "languages-content", "learn", "landing", "account-lifecycle-ui", "app", "grades", "study", "exams", "ai-lab", "ai-lab-ui", "online", "school", "project-ideas", "projects", "experience", "appearance",
+    "bank", "bank-content", "frequency", "cbt", "cbt-ui", "library-ui", "retention", "quota", "schools", "schools-ui"].map(name => ["/" + name + ".js", name + ".js"]),
+  ...["fraunces.woff2", "fraunces-italic.woff2", "inter.woff"].map(name => ["/vendor/fonts/" + name, "vendor/fonts/" + name]), ["/favicon.svg", "favicon.svg"], ["/vendor/pdf.min.mjs", "vendor/pdf.min.mjs"],
   ["/vendor/pdf.worker.min.mjs", "vendor/pdf.worker.min.mjs"]
 ]);
 const contentTypes = { woff: "font/woff", woff2: "font/woff2", txt: "text/plain; charset=utf-8", xml: "application/xml; charset=utf-8", svg: "image/svg+xml", html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8", mjs: "text/javascript; charset=utf-8" };
 const mainPolicy = "default-src 'self'; script-src 'self'; style-src 'self'; worker-src 'self' blob:; "
   + "frame-src 'self' about:; img-src 'self' blob: data:; connect-src 'self'; "
   + "object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
-const runnerPolicy = "default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; "
-  + "worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'";
 
 async function body(request, limit) {
   if (Number(request.headers["content-length"]) > limit) throw new AppError(413, "This request is too large.");
@@ -113,7 +114,7 @@ function credentials(input) {
 
 export function createApp(config, fetcher = globalThis.fetch) {
   const db = config.databaseUrl ? postgres(config.databaseUrl) : createDatabase(config.database);
-  const billing = createBilling(db, config.payment, fetcher);
+  const billing = createBillingPlans(db, config.payment, fetcher);
   const tutor = createTutor(db, config.ai, billing, fetcher);
   const localBuild = Date.now().toString(36);
   const localLimit = limiter();
@@ -146,7 +147,7 @@ export function createApp(config, fetcher = globalThis.fetch) {
     const profile = user && await db.prepare("SELECT display_name,role,email_verified,study_profile FROM users WHERE id=?").get(user.id);
     const allowance = user ? await tutor.allowance(user.id) : null;
     return {
-      online: true, workspaceBackup: true, mailConfigured: mailer.enabled, aiConfigured: Boolean(config.ai.key), billingMode: config.payment.enabled ? config.payment.mode : "",
+      online: true, workspaceBackup: true, mailConfigured: mailer.enabled, aiConfigured: Boolean(config.ai.key), billingMode: config.payment.enabled ? config.payment.mode : "", billingPlans: config.payment.enabled ? config.payment.plans.map(({ key, amount, interval }) => ({ key, amount, interval })) : [],
       inviteRequired: Boolean(config.inviteCode),
       account: user ? {
         id: user.id, email: user.email, name: profile.display_name, role: profile.role, studyProfile: JSON.parse(profile.study_profile), emailVerified: Boolean(profile.email_verified),
@@ -168,7 +169,7 @@ export function createApp(config, fetcher = globalThis.fetch) {
       if (file === "sw.js") data = Buffer.from(data.toString("utf8").replace("__BUILD__", localBuild));
       const type = file.split(".").at(-1);
       response.writeHead(200, {
-        "Content-Type": contentTypes[type], "Content-Security-Policy": file === "runner.html" ? runnerPolicy : mainPolicy,
+        "Content-Type": contentTypes[type], "Content-Security-Policy": mainPolicy,
         "Cache-Control": "no-cache", "Content-Length": data.length
       });
       response.end(method === "HEAD" ? undefined : data);
@@ -194,6 +195,8 @@ export function createApp(config, fetcher = globalThis.fetch) {
       await limit((register ? "register-" : "login-") + ip, register ? 8 : 20, 600_000);
       const input = await jsonBody(request, 3000);
       const { email, password } = credentials(input);
+      /* Also limit per account, so guessing one student's password from many IP addresses is slow too. */
+      if (!register) await limit("login-account-" + email, 10, 600_000);
       if (register && config.inviteCode) {
         const code = clean(input.invite, 120);
         if (!timingSafeEqual(Buffer.from(digest(code), "hex"), Buffer.from(digest(config.inviteCode), "hex"))) {
@@ -274,7 +277,18 @@ export function createApp(config, fetcher = globalThis.fetch) {
     if (pathname === "/api/account/study-profile" && method === "PUT") {
       const input = await jsonBody(request, 1000);
       if (!["secondary","university"].includes(input.mode)) throw new AppError(400, "Choose your study path.");
-      const profile = { mode: input.mode, school: clean(input.school, 90), course: clean(input.course, 80) };
+      const current = JSON.parse((await db.prepare("SELECT study_profile FROM users WHERE id=?").get(user.id))?.study_profile || "{}");
+      const profile = { mode: input.mode, school: clean(input.school, 90), course: clean(input.course, 80), ...(current.weekAhead === true ? { weekAhead: true } : {}) };
+      await db.prepare("UPDATE users SET study_profile=? WHERE id=?").run(JSON.stringify(profile), user.id);
+      json(response, 200, await serviceStatus(user));
+      return;
+    }
+    if (pathname === "/api/account/week-ahead" && method === "PUT") {
+      const input = await jsonBody(request, 200);
+      if (typeof input.enabled !== "boolean") throw new AppError(400, "Choose on or off.");
+      const current = JSON.parse((await db.prepare("SELECT study_profile FROM users WHERE id=?").get(user.id))?.study_profile || "{}");
+      const profile = { ...current };
+      if (input.enabled) profile.weekAhead = true; else delete profile.weekAhead;
       await db.prepare("UPDATE users SET study_profile=? WHERE id=?").run(JSON.stringify(profile), user.id);
       json(response, 200, await serviceStatus(user));
       return;
@@ -381,7 +395,9 @@ export function createApp(config, fetcher = globalThis.fetch) {
     }
     if (pathname === "/api/billing/start" && method === "POST") {
       await limit("checkout-" + user.id, 8, 60_000);
-      json(response, 200, await billing.start(user, config.publicOrigin || origin));
+      const input = await jsonBody(request, 500).catch(() => ({}));
+      const plan = input?.plan === undefined ? undefined : String(input.plan);
+      json(response, 200, await billing.start(user, config.publicOrigin || origin, plan));
       return;
     }
     if (pathname === "/api/billing/verify" && method === "POST") {

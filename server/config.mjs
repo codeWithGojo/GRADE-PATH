@@ -1,3 +1,4 @@
+import { graceDaysFrom } from "./entitlement.mjs";
 import { resolve } from "node:path";
 
 function int(raw, fallback, min, max, name) {
@@ -17,8 +18,11 @@ export function settings(env = process.env) {
   if (!["test", "live"].includes(paymentMode)) throw new Error("Set PAYSTACK_MODE to test or live.");
   const paymentKey = env.PAYSTACK_SECRET_KEY?.trim() || "";
   const paymentPlan = env.PAYSTACK_PLAN_CODE?.trim() || "";
+  const weeklyPlan = env.PAYSTACK_WEEKLY_PLAN_CODE?.trim() || "";
   if (paymentKey && !paymentKey.startsWith("sk_" + paymentMode + "_")) throw new Error("Use a Paystack secret key for your configured mode.");
   if (paymentPlan && !/^PLN_[a-zA-Z0-9]+$/.test(paymentPlan)) throw new Error("PAYSTACK_PLAN_CODE must be a Paystack plan code.");
+  if (weeklyPlan && !/^PLN_[a-zA-Z0-9]+$/.test(weeklyPlan)) throw new Error("PAYSTACK_WEEKLY_PLAN_CODE must be a Paystack plan code.");
+  if (weeklyPlan && weeklyPlan === paymentPlan) throw new Error("Use different Paystack plans for weekly and monthly.");
   if (paymentMode === "live" && paymentKey && !publicOrigin.startsWith("https://")) {
     throw new Error("Set PUBLIC_URL to your public HTTPS origin before enabling live payments.");
   }
@@ -39,6 +43,13 @@ export function settings(env = process.env) {
       plusLimit: int(env.AI_PLUS_LIMIT, 60, 1, 1000, "AI_PLUS_LIMIT"),
       dailyLimit: int(env.AI_DAILY_LIMIT, 150, 1, 10000, "AI_DAILY_LIMIT")
     },
-    payment: { key: paymentKey, plan: paymentPlan, mode: paymentMode, enabled: Boolean(paymentKey && paymentPlan && (paymentMode === "test" || env.GRADEPATH_ENABLE_LIVE_PAYMENTS === "true")) }
+    payment: {
+      key: paymentKey, plan: paymentPlan, mode: paymentMode, graceDays: graceDaysFrom(env.BILLING_GRACE_DAYS),
+      /* Prices: ₦1,000/month and ₦500/week (Exam Sprint), owner decision 15 Dec 2026. Amounts in kobo. */
+      plans: [
+        { key: "weekly", plan: weeklyPlan, amount: 50_000, interval: "weekly" },
+        { key: "monthly", plan: paymentPlan, amount: 100_000, interval: "monthly" }
+      ].filter(item => item.plan),
+      enabled: Boolean(paymentKey && (paymentPlan || weeklyPlan) && (paymentMode === "test" || env.GRADEPATH_ENABLE_LIVE_PAYMENTS === "true")) }
   };
 }

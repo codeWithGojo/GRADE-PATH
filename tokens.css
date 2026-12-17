@@ -39,6 +39,8 @@
 
   /* Fixed brand colours (same in both themes) */
   --red-50: #fff1f2; --red-100: #ffe0e3; --red-200: #fdbcc3; --red-400: #f0596b;
+  /* Text on black: brighter than --red-500 for AA contrast (about 6.6:1 on --black). Buttons keep --red-600. */
+  --red-300: #ff6b7c;
   --red-500: #e02a40; --red-600: #c8102e; --red-700: #a50c25; --red-800: #85091e;
   --burgundy-600: #8c1d40; --burgundy-700: #6f1532; --burgundy-100: #f8dbe4;
   --black: #0b0b0c; --black-2: #141416; --black-3: #1d1d20; --black-line: #2d2c30;

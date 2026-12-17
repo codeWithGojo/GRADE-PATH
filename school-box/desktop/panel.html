@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+  <title>GradePath School Box</title>
+  <link rel="stylesheet" href="panel.css">
+  <script src="panel.js" defer></script>
+</head>
+<body>
+  <header><strong>GradePath School Box</strong><span id="state" class="pill">Starting…</span></header>
+  <main>
+    <section class="card" id="admin-setup" hidden>
+      <h2>Create the first admin</h2>
+      <p>This account manages staff, exams and results. Keep the PIN safe; it is 6–8 digits.</p>
+      <form id="admin-form">
+        <label>Staff ID <input id="a-id" required placeholder="ADMIN-1"></label>
+        <label>Your name <input id="a-name" required></label>
+        <label>PIN <input id="a-pin" type="password" inputmode="numeric" required></label>
+        <button class="primary" type="submit">Create admin</button>
+        <p class="status" id="admin-status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card hero">
+      <div>
+        <h2>Students join here</h2>
+        <p class="url" id="url">–</p>
+        <p class="help">Students connect to the same Wi-Fi or LAN as this computer, then open this address or scan the code. No internet is needed.</p>
+        <p class="help" id="other-urls"></p>
+        <div class="actions">
+          <button class="primary" id="toggle">Start exam server</button>
+          <button id="staff">Open staff page</button>
+        </div>
+        <p class="status" id="server-status" role="status"></p>
+      </div>
+      <img id="qr" alt="QR code for the student address" hidden>
+    </section>
+
+    <section class="grid">
+      <div class="card"><h3>Devices online</h3><p class="big" id="online">0</p><p class="help">Seen in the last 30 seconds</p></div>
+      <div class="card"><h3>Papers being written</h3><p class="big" id="writing">0</p></div>
+      <div class="card"><h3>Free disk space</h3><p class="big" id="disk">–</p></div>
+    </section>
+
+    <section class="card">
+      <h2>Backups</h2>
+      <p class="help">Copies the exam database to a USB drive or second disk. While the server runs, a new copy is made every 10 minutes. It is safe during an exam.</p>
+      <p id="backup-folder" class="help">No backup folder chosen yet.</p>
+      <div class="actions"><button id="choose-backup">Choose folder and back up now</button><button id="backup-now" disabled>Back up now</button></div>
+      <ul id="backup-list"></ul>
+      <p class="status" id="backup-status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

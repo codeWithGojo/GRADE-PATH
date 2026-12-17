@@ -247,7 +247,8 @@
   };
 
   /* Nigerian-language courses. A language opens only after every requirement below is met.
-     status: "open" | "in-preparation" | "planned". Nothing is open yet. */
+     status: "open" (reviewed) | "draft" (starter lessons visible, clearly labelled, awaiting native-speaker review)
+     | "in-preparation" | "planned". Nothing is "open" until it passes every requirement. */
   const languages = {
     requirements: [
       "A curriculum reviewed by a qualified teacher of the language",
@@ -257,9 +258,9 @@
       "Speech features only after checking recognition and synthesis quality for that language, with text always available"
     ],
     registry: [
-      { code: "ha", name: "Hausa", status: "planned", phase: 1, script: "Latin (Boko) with hooked letters ɓ ɗ ƙ ƴ; also written in Ajami (Arabic script)" },
-      { code: "ig", name: "Igbo", status: "planned", phase: 1, script: "Latin (Ọnwụ orthography) with dotted vowels ị ọ ụ and ṅ; tone marks optional in everyday writing" },
-      { code: "yo", name: "Yorùbá", status: "planned", phase: 1, script: "Latin with subdotted letters ẹ ọ ṣ and tone marks" },
+      { code: "ha", name: "Hausa", status: "draft", phase: 1, script: "Latin (Boko) with hooked letters ɓ ɗ ƙ ƴ; also written in Ajami (Arabic script)" },
+      { code: "ig", name: "Igbo", status: "draft", phase: 1, script: "Latin (Ọnwụ orthography) with dotted vowels ị ọ ụ and ṅ; tone marks optional in everyday writing" },
+      { code: "yo", name: "Yorùbá", status: "draft", phase: 1, script: "Latin with subdotted letters ẹ ọ ṣ and tone marks" },
       { code: "pcm", name: "Nigerian Pidgin", status: "planned", phase: 2, script: "Latin; spelling conventions vary" },
       { code: "ff", name: "Fulfulde", status: "planned", phase: 2, script: "Latin with hooked letters; also Ajami" },
       { code: "kr", name: "Kanuri", status: "planned", phase: 2, script: "Latin; also Ajami" }

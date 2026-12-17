@@ -1,0 +1,535 @@
+// Exam logic for School Box on top of the shared schema. Timing and scoring reuse the web app's cbt.js engine,
+// so a mock scores the same way on a phone at home and in a school lab.
+import { randomBytes, randomInt, scryptSync, timingSafeEqual } from "node:crypto";
+import { and, eq } from "drizzle-orm";
+import { ulid } from "ulid";
+
+import { CBT, Bank } from "./shared.js";
+
+export class ExamError extends Error {
+  constructor(status, message) { super(message); this.status = status; }
+}
+
+export function hashPin(pin) {
+  const salt = randomBytes(16).toString("hex");
+  return salt + ":" + scryptSync(String(pin), salt, 32).toString("hex");
+}
+export function checkPin(pin, stored) {
+  const [salt, hash] = String(stored).split(":");
+  if (!salt || !hash) return false;
+  const given = scryptSync(String(pin), salt, 32);
+  return timingSafeEqual(given, Buffer.from(hash, "hex"));
+}
+
+const parse = text => JSON.parse(text);
+
+/* Outage-aware exam clock. While the box runs, every second counts (students can't stop the clock by not clicking).
+   When the box was off (power cut, crash), that time is not charged. The server writes a heartbeat every few
+   seconds; on start, the gap since the last heartbeat becomes an outage window. */
+const HEARTBEAT_MS = 5000;
+const OUTAGE_AFTER_MS = 2 * HEARTBEAT_MS;
+
+/* Merges overlapping windows (a power cut during a pause must not be refunded twice). */
+export function merge(windows) {
+  const sorted = windows.filter(([a, b]) => b > a).map(([a, b]) => [a, b]).sort((x, y) => x[0] - y[0]);
+  const out = [];
+  for (const window of sorted) {
+    const last = out[out.length - 1];
+    if (last && window[0] <= last[1]) last[1] = Math.max(last[1], window[1]);
+    else out.push(window);
+  }
+  return out;
+}
+
+export function overlap(windows, from, to) {
+  let total = 0;
+  for (const [start, end] of merge(windows)) total += Math.max(0, Math.min(end, to) - Math.max(start, from));
+  return total;
+}
+
+const STAFF_ROLES = ["admin", "teacher", "invigilator"];
+
+/* Exam templates from the roadmap. perSubject caps how many bank questions each subject gets. */
+export const TEMPLATES = {
+  jamb: { label: "JAMB mock", subjects: 4, minutes: 120, perSubject: { "Use of English": 60, default: 40 }, firstSubject: "Use of English" },
+  "waec-objective": { label: "WAEC objectives", subjects: 1, minutes: 60, perSubject: { default: 50 } },
+  term: { label: "Term exam", subjects: null, minutes: 60, perSubject: { default: 40 } },
+  weekly: { label: "Weekly test", subjects: null, minutes: 20, perSubject: { default: 15 } }
+};
+const ONLINE_MS = 30_000;
+
+export function createExamService({ db, schema, schoolId, clock = () => Date.now() }) {
+  const { students, staff, questions, exams, sessions, answers, outbox, meta, changeLog } = schema;
+
+  const readMeta = key => { const row = db.select().from(meta).where(eq(meta.key, key)).get(); return row ? JSON.parse(row.value) : null; };
+  const writeMeta = (key, value) => db.insert(meta).values({ key, value: JSON.stringify(value) })
+    .onConflictDoUpdate({ target: meta.key, set: { value: JSON.stringify(value) } }).run();
+
+  let outages = readMeta("outages") || [];
+  const bootAt = clock();
+  const lastBeat = readMeta("heartbeat");
+  if (Number.isFinite(lastBeat) && bootAt - lastBeat > OUTAGE_AFTER_MS) {
+    outages = [...outages, [lastBeat, bootAt]].slice(-100);
+    writeMeta("outages", outages);
+  }
+  writeMeta("heartbeat", bootAt);
+
+  function heartbeat() { writeMeta("heartbeat", clock()); }
+
+  /* Time not charged to a session: box outages, whole-exam pauses and this student's own pauses (open ones run to now). */
+  function windowsFor(row, exam, now) {
+    const list = [...outages, ...parse(exam?.pauses || "[]"), ...parse(row?.pauses || "[]")];
+    if (exam?.pausedAt) list.push([exam.pausedAt, now]);
+    if (row?.pausedAt) list.push([row.pausedAt, now]);
+    return list;
+  }
+
+  /* Charges real time since the session's last tick, minus every window above. */
+  function advance(state, now, windows = outages) {
+    if (state.submitted) return state;
+    const lost = overlap(windows, state.lastTick, now);
+    return CBT.tick({ ...state, lastTick: Math.min(now, state.lastTick + lost) }, now, Infinity);
+  }
+
+  const examRow = examId => db.select().from(exams).where(eq(exams.id, examId)).get();
+  const paused = (row, exam) => Boolean(exam?.pausedAt || row?.pausedAt);
+
+  /* passages: { id: { title, text } }. A question's passage is stored with it, so each question row is self-contained. */
+  function addQuestions(list, passages = {}) {
+    const now = clock();
+    for (const raw of list) {
+      const q = Bank.normalizeQuestion(raw);
+      const problems = Bank.validateQuestion(q);
+      if (q.passageId && !passages[q.passageId]) problems.push("passage " + q.passageId + " is missing");
+      if (problems.length) throw new ExamError(400, "Question " + (q.id || "?") + ": " + problems.join(", "));
+      const data = JSON.stringify(q.passageId ? { ...q, passage: { title: String(passages[q.passageId].title), text: String(passages[q.passageId].text) } } : q);
+      db.insert(questions).values({ id: q.id, schoolId, subject: q.subject, topic: q.topic, type: q.type, data, updatedAt: now })
+        .onConflictDoUpdate({ target: questions.id, set: { data, subject: q.subject, topic: q.topic, updatedAt: now } }).run();
+    }
+  }
+
+  function addStudent({ loginId, pin, name, className = "" }) {
+    if (!/^[A-Za-z0-9-]{3,20}$/.test(loginId || "")) throw new ExamError(400, "Login IDs use 3–20 letters, digits or dashes.");
+    if (!/^\d{4,8}$/.test(String(pin || ""))) throw new ExamError(400, "PINs are 4–8 digits.");
+    const now = clock();
+    const id = ulid();
+    db.insert(students).values({ id, schoolId, loginId: loginId.toUpperCase(), pinHash: hashPin(pin), name: String(name).trim().slice(0, 80), className, updatedAt: now }).run();
+    return id;
+  }
+
+  /* Teachers' own questions from a sheet (see import.js). Labelled "Set by your school". All-or-nothing. */
+  function importQuestions(rows, staffId = null) {
+    if (!Array.isArray(rows) || !rows.length) throw new ExamError(400, "No questions to import.");
+    if (rows.length > 5000) throw new ExamError(400, "Import at most 5,000 questions at a time.");
+    const list = rows.map(row => Bank.normalizeQuestion({
+      id: "sch-" + ulid().toLowerCase(), subject: row.subject, topic: row.topic, objective: row.topic, type: "objective",
+      stem: row.stem, options: row.options, answer: row.answer, difficulty: row.difficulty, exam: row.exam,
+      explanation: row.explanation || "No explanation was given by the teacher.", source: { kind: "school" }
+    }));
+    const problems = list.map((q, i) => [i, Bank.validateQuestion(q)]).filter(([, p]) => p.length)
+      .map(([i, p]) => "Question " + (i + 1) + ": " + p.join(", ") + ".");
+    if (problems.length) throw new ExamError(400, problems.slice(0, 10).join(" "));
+    db.transaction(() => addQuestions(list));
+    log(staffId, "questions.import", { count: list.length, subjects: [...new Set(list.map(q => q.subject))] });
+    return { count: list.length, subjects: subjectSummary() };
+  }
+
+  /* Bulk import: rows [{ name, className, loginId? }]. Missing login IDs are generated from the class
+     (e.g. "SS3 Gold" → SS3GOLD-001), every student gets a random 4-digit PIN. All-or-nothing.
+     Returns login cards; PINs exist only in this return value (stored hashed), so print the cards now. */
+  function importStudents(rows, staffId = null) {
+    if (!Array.isArray(rows) || !rows.length) throw new ExamError(400, "No students to import.");
+    if (rows.length > 3000) throw new ExamError(400, "Import at most 3,000 students at a time.");
+    const taken = new Set(db.select({ loginId: students.loginId }).from(students).where(eq(students.schoolId, schoolId)).all().map(row => row.loginId));
+    const problems = [];
+    const cards = rows.map((row, i) => {
+      const name = String(row.name || "").trim().slice(0, 80);
+      const className = String(row.className || "").trim().slice(0, 40);
+      let loginId = String(row.loginId || "").trim().toUpperCase();
+      if (!name) problems.push("Row " + (i + 1) + ": no name.");
+      if (loginId) {
+        if (!/^[A-Z0-9-]{3,20}$/.test(loginId)) problems.push("Row " + (i + 1) + ": login ID " + loginId + " must be 3–20 letters, digits or dashes.");
+        else if (taken.has(loginId)) problems.push("Row " + (i + 1) + ": login ID " + loginId + " is already used.");
+      } else {
+        const prefix = (className.toUpperCase().replace(/[^A-Z0-9]/g, "") || "STU").slice(0, 12);
+        let n = 1;
+        while (taken.has(prefix + "-" + String(n).padStart(3, "0"))) n++;
+        loginId = prefix + "-" + String(n).padStart(3, "0");
+      }
+      taken.add(loginId);
+      return { name, className, loginId, pin: String(randomInt(0, 10000)).padStart(4, "0") };
+    });
+    if (problems.length) throw new ExamError(400, problems.slice(0, 10).join(" ") + (problems.length > 10 ? " …and " + (problems.length - 10) + " more." : ""));
+    const now = clock();
+    db.transaction(tx => {
+      for (const card of cards) {
+        tx.insert(students).values({ id: ulid(), schoolId, loginId: card.loginId, pinHash: hashPin(card.pin), name: card.name, className: card.className, updatedAt: now }).run();
+      }
+    });
+    log(staffId, "students.import", { count: cards.length });
+    return cards;
+  }
+
+  /* Invigilator/admin: new PIN for a student who forgot theirs. Returns the new PIN once. */
+  function resetPin(studentId, staffId = null) {
+    const row = db.select().from(students).where(and(eq(students.id, studentId), eq(students.schoolId, schoolId))).get();
+    if (!row) throw new ExamError(404, "Student not found.");
+    const pin = String(randomInt(0, 10000)).padStart(4, "0");
+    db.update(students).set({ pinHash: hashPin(pin), updatedAt: clock() }).where(eq(students.id, studentId)).run();
+    log(staffId, "student.reset-pin", { studentId });
+    return { name: row.name, className: row.className, loginId: row.loginId, pin };
+  }
+
+  function listStudents() {
+    return db.select({ id: students.id, name: students.name, className: students.className, loginId: students.loginId })
+      .from(students).where(eq(students.schoolId, schoolId)).all()
+      .sort((a, b) => a.className.localeCompare(b.className) || a.name.localeCompare(b.name));
+  }
+
+  function login(loginId, pin) {
+    const student = db.select().from(students).where(and(eq(students.schoolId, schoolId), eq(students.loginId, String(loginId || "").toUpperCase()))).get();
+    if (!student || !checkPin(pin, student.pinHash)) throw new ExamError(401, "Check your login ID and PIN.");
+    return { id: student.id, name: student.name, className: student.className };
+  }
+
+  function createExam({ title, template = "jamb", minutes = CBT.JAMB_MINUTES, subjects, status = "draft" }) {
+    if (!title) throw new ExamError(400, "Give the exam a title.");
+    if (!Array.isArray(subjects) || !subjects.length) throw new ExamError(400, "Add at least one subject.");
+    if (template === "jamb" && subjects.length !== 4) throw new ExamError(400, "A JAMB mock needs four subjects.");
+    for (const subject of subjects) for (const id of subject.questionIds) {
+      if (!db.select({ id: questions.id }).from(questions).where(eq(questions.id, id)).get()) throw new ExamError(400, "Unknown question " + id);
+    }
+    const id = ulid();
+    db.insert(exams).values({ id, schoolId, title, template, minutes, subjects: JSON.stringify(subjects), status, updatedAt: clock() }).run();
+    return id;
+  }
+
+  /* Exams a student can open right now, plus any they have already started (to resume). */
+  function examsFor(studentId) {
+    const mine = new Map(db.select().from(sessions).where(eq(sessions.studentId, studentId)).all().map(row => [row.examId, row.status]));
+    return db.select().from(exams).where(eq(exams.schoolId, schoolId)).all()
+      .filter(exam => exam.status === "open" || mine.has(exam.id))
+      .map(exam => ({ id: exam.id, title: exam.title, minutes: exam.minutes, status: exam.status, subjects: JSON.parse(exam.subjects).map(subject => subject.name), session: mine.get(exam.id) || null }));
+  }
+
+  function subjectSummary() {
+    const counts = new Map();
+    for (const row of db.select({ subject: questions.subject, type: questions.type }).from(questions).all()) {
+      if (row.type === "objective") counts.set(row.subject, (counts.get(row.subject) || 0) + 1);
+    }
+    return [...counts].map(([subject, count]) => ({ subject, count })).sort((a, b) => a.subject.localeCompare(b.subject));
+  }
+
+  /* Builds an exam from the question bank using a template's rules. */
+  function createExamFromBank({ title, template, subjectNames, minutes }, staffId = null) {
+    const rules = TEMPLATES[template];
+    if (!rules) throw new ExamError(400, "Choose a template.");
+    const names = [...new Set((subjectNames || []).map(String))];
+    if (rules.subjects && names.length !== rules.subjects) throw new ExamError(400, rules.label + " needs " + rules.subjects + (rules.subjects === 1 ? " subject." : " subjects."));
+    if (!names.length) throw new ExamError(400, "Choose at least one subject.");
+    if (rules.firstSubject && !names.includes(rules.firstSubject)) throw new ExamError(400, rules.label + " must include " + rules.firstSubject + ".");
+    const ordered = rules.firstSubject ? [rules.firstSubject, ...names.filter(name => name !== rules.firstSubject)] : names;
+    const subjects = ordered.map(name => {
+      const pool = db.select({ id: questions.id, type: questions.type }).from(questions).where(eq(questions.subject, name)).all().filter(row => row.type === "objective").map(row => row.id);
+      if (!pool.length) throw new ExamError(400, "No questions for " + name + " yet. Import some first.");
+      const cap = rules.perSubject[name] ?? rules.perSubject.default;
+      return { name, questionIds: Bank.shuffle(pool, clock() % 2147483647).slice(0, cap) };
+    });
+    const time = Number.isInteger(minutes) && minutes >= 5 && minutes <= 300 ? minutes : rules.minutes;
+    const id = createExam({ title, template, minutes: time, subjects });
+    log(staffId, "exam.create", { examId: id, title, template });
+    return id;
+  }
+
+  function allExams() {
+    return db.select().from(exams).where(eq(exams.schoolId, schoolId)).all().sort((a, b) => b.updatedAt - a.updatedAt)
+      .map(exam => ({ id: exam.id, title: exam.title, template: exam.template, minutes: exam.minutes, status: exam.status, paused: Boolean(exam.pausedAt),
+        subjects: parse(exam.subjects).map(subject => ({ name: subject.name, count: subject.questionIds.length })) }));
+  }
+
+  function openExam(examId, staffId) {
+    const exam = examRow(examId);
+    if (!exam) throw new ExamError(404, "Exam not found.");
+    if (exam.status === "closed") throw new ExamError(409, "A closed exam can't be reopened. Create a new one.");
+    db.update(exams).set({ status: "open", updatedAt: clock() }).where(eq(exams.id, examId)).run();
+    log(staffId, "exam.open", { examId });
+  }
+
+  function setExamStatus(examId, status) {
+    db.update(exams).set({ status, updatedAt: clock() }).where(eq(exams.id, examId)).run();
+  }
+
+  function questionMap(ids) {
+    const map = {};
+    for (const id of ids) {
+      const row = db.select().from(questions).where(eq(questions.id, id)).get();
+      if (row) map[id] = parse(row.data);
+    }
+    return map;
+  }
+
+  /* Student-safe view of a question: no answer key or explanation. */
+  function publicQuestion(q) {
+    return { id: q.id, subject: q.subject, topic: q.topic, stem: q.stem, options: q.options, passage: q.passage, image: q.image, source: Bank.sourceLabel(q.source) };
+  }
+
+  /* Per-student question order, so neighbours do not see the same question at the same time. */
+  function seedFor(studentId, examId) {
+    let h = 2166136261;
+    for (const ch of studentId + examId) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+    return h >>> 0;
+  }
+
+  function loadSession(row, now) {
+    const state = advance(parse(row.state), now, windowsFor(row, examRow(row.examId), now));
+    if (state.submitted && row.status !== "submitted") return finish(row, state, now);
+    db.update(sessions).set({ state: JSON.stringify(state), lastSeen: now, updatedAt: now }).where(eq(sessions.id, row.id)).run();
+    return { ...row, state };
+  }
+
+  /* Start, or resume after refresh / power cut. One session per student; a second device is refused. */
+  function startSession(examId, studentId, device) {
+    const now = clock();
+    const exam = db.select().from(exams).where(eq(exams.id, examId)).get();
+    if (!exam || exam.schoolId !== schoolId) throw new ExamError(404, "Exam not found.");
+    const existing = db.select().from(sessions).where(and(eq(sessions.examId, examId), eq(sessions.studentId, studentId))).get();
+    if (existing) {
+      if (existing.status === "submitted") throw new ExamError(409, "You have already submitted this exam.");
+      if (existing.device && device && existing.device !== device) throw new ExamError(409, "You're signed in on another device. Ask the invigilator to reset your login.");
+      if (!existing.device) db.update(sessions).set({ device }).where(eq(sessions.id, existing.id)).run();
+      return view(loadSession({ ...existing, device: existing.device || device }, now), exam);
+    }
+    if (exam.status !== "open" || exam.pausedAt) throw new ExamError(409, exam.pausedAt ? "This exam is paused. Wait for the invigilator." : exam.status === "closed" ? "This exam has closed." : "This exam isn't open yet.");
+    const seed = seedFor(studentId, examId);
+    const subjects = parse(exam.subjects).map((subject, index) => ({
+      name: subject.name,
+      questionIds: exam.shuffle ? Bank.shuffle(subject.questionIds, seed + index) : subject.questionIds.slice()
+    }));
+    const state = CBT.createSession({ subjects, minutes: exam.minutes, now, mode: exam.template === "jamb" ? "jamb" : "practice", label: exam.title });
+    const row = { id: ulid(), schoolId, examId, studentId, state: JSON.stringify(state), status: "active", device: device || "", startedAt: now, lastSeen: now, updatedAt: now };
+    db.insert(sessions).values(row).run();
+    return view({ ...row, state });
+  }
+
+  function getSession(sessionId, studentId) {
+    const row = db.select().from(sessions).where(eq(sessions.id, sessionId)).get();
+    if (!row || row.studentId !== studentId) throw new ExamError(404, "Session not found.");
+    return row;
+  }
+
+  function view(row, exam = examRow(row.examId)) {
+    const state = typeof row.state === "string" ? parse(row.state) : row.state;
+    const ids = state.subjects.flatMap(subject => subject.questionIds);
+    const map = questionMap(ids);
+    return {
+      sessionId: row.id, status: row.status === "submitted" || state.submitted ? "submitted" : "active", paused: paused(row, exam),
+      remainingMs: CBT.remaining(state), subjects: state.subjects, answers: state.answers, flags: state.flags,
+      questions: Object.values(map).map(publicQuestion), score: row.score ?? null, maxScore: row.maxScore ?? null
+    };
+  }
+
+  /* Each answer is committed before the response: a power cut a second later loses nothing. */
+  function answer(sessionId, studentId, questionId, choice) {
+    const now = clock();
+    const row = getSession(sessionId, studentId);
+    if (row.status === "submitted") throw new ExamError(409, "This exam has been submitted.");
+    const exam = examRow(row.examId);
+    if (paused(row, exam)) throw new ExamError(409, "The exam is paused. Your answers so far are saved.");
+    let state = advance(parse(row.state), now, windowsFor(row, exam, now));
+    if (state.submitted) return view(finish(row, state, now));
+    const position = state.subjects.map((subject, s) => [s, subject.questionIds.indexOf(questionId)]).find(([, i]) => i >= 0);
+    if (!position) throw new ExamError(400, "That question isn't in your exam.");
+    if (choice !== null && !(Number.isInteger(choice) && choice >= 0 && choice <= 4)) throw new ExamError(400, "Choose an option.");
+    state = CBT.answer(CBT.goTo(state, position[0], position[1], now), choice, now);
+    db.transaction(tx => {
+      if (choice === null) tx.delete(answers).where(and(eq(answers.sessionId, sessionId), eq(answers.questionId, questionId))).run();
+      else tx.insert(answers).values({ sessionId, questionId, choice, answeredAt: now })
+        .onConflictDoUpdate({ target: [answers.sessionId, answers.questionId], set: { choice, answeredAt: now } }).run();
+      tx.update(sessions).set({ state: JSON.stringify(state), lastSeen: now, updatedAt: now }).where(eq(sessions.id, sessionId)).run();
+    });
+    return { ok: true, remainingMs: CBT.remaining(state) };
+  }
+
+  function finish(row, state, now) {
+    const ids = state.subjects.flatMap(subject => subject.questionIds);
+    const result = CBT.score(state, questionMap(ids));
+    db.transaction(tx => {
+      tx.update(sessions).set({ state: JSON.stringify(state), status: "submitted", submittedAt: now, score: result.total, maxScore: result.max, lastSeen: now, updatedAt: now })
+        .where(eq(sessions.id, row.id)).run();
+      tx.insert(outbox).values({ id: ulid(), entity: "result", entityId: row.id, payload: JSON.stringify({ examId: row.examId, studentId: row.studentId, result }), createdAt: now }).run();
+    });
+    return { ...row, state, status: "submitted", score: result.total, maxScore: result.max };
+  }
+
+  function submit(sessionId, studentId) {
+    const now = clock();
+    const row = getSession(sessionId, studentId);
+    if (row.status === "submitted") return view(row);
+    const exam = examRow(row.examId);
+    return view(finish(row, CBT.submit(advance(parse(row.state), now, windowsFor(row, exam, now)), now), now), exam);
+  }
+
+  /* ---------- Staff ---------- */
+
+  function addStaff({ loginId, pin, name, role }) {
+    if (!STAFF_ROLES.includes(role)) throw new ExamError(400, "Choose admin, teacher or invigilator.");
+    if (!/^[A-Za-z0-9-]{3,20}$/.test(loginId || "")) throw new ExamError(400, "Login IDs use 3–20 letters, digits or dashes.");
+    if (!/^\d{6,8}$/.test(String(pin || ""))) throw new ExamError(400, "Staff PINs are 6–8 digits.");
+    const id = ulid();
+    db.insert(staff).values({ id, schoolId, loginId: loginId.toUpperCase(), pinHash: hashPin(pin), name: String(name).trim().slice(0, 80), role, updatedAt: clock() }).run();
+    return id;
+  }
+
+  function staffCount() { return db.select({ id: staff.id }).from(staff).where(eq(staff.schoolId, schoolId)).all().length; }
+
+  /* For the desktop health panel: devices seen in the last 30 s and papers still being written. */
+  function health() {
+    const now = clock();
+    const active = db.select({ lastSeen: sessions.lastSeen }).from(sessions).where(eq(sessions.status, "active")).all();
+    return { online: active.filter(row => now - row.lastSeen < ONLINE_MS).length, writing: active.length };
+  }
+
+  function staffLogin(loginId, pin) {
+    const row = db.select().from(staff).where(and(eq(staff.schoolId, schoolId), eq(staff.loginId, String(loginId || "").toUpperCase()))).get();
+    if (!row || !checkPin(pin, row.pinHash)) throw new ExamError(401, "Check your staff ID and PIN.");
+    return { id: row.id, name: row.name, role: row.role };
+  }
+
+  /* Every staff action that changes an exam or a student's session is logged. */
+  function log(staffId, action, detail = {}) {
+    db.insert(changeLog).values({ id: ulid(), schoolId, staffId, action, detail: JSON.stringify(detail), at: clock() }).run();
+  }
+
+  function changes(limit = 200) {
+    return db.select().from(changeLog).where(eq(changeLog.schoolId, schoolId)).all()
+      .sort((a, b) => b.at - a.at).slice(0, limit).map(row => ({ ...row, detail: parse(row.detail) }));
+  }
+
+  /* ---------- Invigilation ---------- */
+
+  const activeRows = examId => db.select().from(sessions).where(and(eq(sessions.examId, examId), eq(sessions.status, "active"))).all();
+  const sessionRow = (examId, studentId) => db.select().from(sessions).where(and(eq(sessions.examId, examId), eq(sessions.studentId, studentId))).get();
+
+  function pauseExam(examId, staffId) {
+    const exam = examRow(examId);
+    if (!exam || exam.status !== "open") throw new ExamError(409, "Only an open exam can be paused.");
+    if (exam.pausedAt) return;
+    db.update(exams).set({ pausedAt: clock(), updatedAt: clock() }).where(eq(exams.id, examId)).run();
+    log(staffId, "exam.pause", { examId });
+  }
+
+  function resumeExam(examId, staffId) {
+    const exam = examRow(examId);
+    if (!exam?.pausedAt) return;
+    const now = clock();
+    db.update(exams).set({ pausedAt: null, pauses: JSON.stringify([...parse(exam.pauses), [exam.pausedAt, now]]), updatedAt: now }).where(eq(exams.id, examId)).run();
+    log(staffId, "exam.resume", { examId, pausedMs: now - exam.pausedAt });
+  }
+
+  function pauseStudent(examId, studentId, staffId) {
+    const row = sessionRow(examId, studentId);
+    if (!row || row.status !== "active") throw new ExamError(404, "No exam in progress for that student.");
+    if (row.pausedAt) return;
+    db.update(sessions).set({ pausedAt: clock(), updatedAt: clock() }).where(eq(sessions.id, row.id)).run();
+    log(staffId, "student.pause", { examId, studentId });
+  }
+
+  function resumeStudent(examId, studentId, staffId) {
+    const row = sessionRow(examId, studentId);
+    if (!row?.pausedAt) return;
+    const now = clock();
+    db.update(sessions).set({ pausedAt: null, pauses: JSON.stringify([...parse(row.pauses), [row.pausedAt, now]]), updatedAt: now }).where(eq(sessions.id, row.id)).run();
+    log(staffId, "student.resume", { examId, studentId });
+  }
+
+  /* Adds minutes for one student (studentId) or everyone still writing (studentId null). */
+  function extend(examId, studentId, minutes, staffId) {
+    if (!(Number.isInteger(minutes) && minutes >= 1 && minutes <= 120)) throw new ExamError(400, "Extend by 1–120 minutes.");
+    const now = clock();
+    const exam = examRow(examId);
+    const rows = studentId ? [sessionRow(examId, studentId)].filter(row => row?.status === "active") : activeRows(examId);
+    if (!rows.length) throw new ExamError(404, "Nobody is writing this exam.");
+    for (const row of rows) {
+      const state = advance(parse(row.state), now, windowsFor(row, exam, now));
+      if (state.submitted) { finish(row, state, now); continue; }
+      state.remainingMs += minutes * 60_000;
+      db.update(sessions).set({ state: JSON.stringify(state), extraMs: row.extraMs + minutes * 60_000, updatedAt: now }).where(eq(sessions.id, row.id)).run();
+    }
+    log(staffId, "exam.extend", { examId, studentId: studentId || "all", minutes });
+  }
+
+  /* Closing submits every paper still open, scored with whatever was answered. */
+  function closeExam(examId, staffId) {
+    const now = clock();
+    const exam = examRow(examId);
+    if (!exam) throw new ExamError(404, "Exam not found.");
+    for (const row of activeRows(examId)) finish(row, CBT.submit(advance(parse(row.state), now, windowsFor(row, exam, now)), now), now);
+    db.update(exams).set({ status: "closed", pausedAt: null, pauses: exam.pausedAt ? JSON.stringify([...parse(exam.pauses), [exam.pausedAt, now]]) : exam.pauses, updatedAt: now })
+      .where(eq(exams.id, examId)).run();
+    log(staffId, "exam.close", { examId });
+  }
+
+  /* Sent by the student page every few seconds: where they are, and whether they left the exam screen. */
+  function reportActivity(sessionId, studentId, { position = "", left = false } = {}) {
+    const row = getSession(sessionId, studentId);
+    if (row.status !== "active") return { status: "submitted" };
+    const now = clock();
+    db.update(sessions).set({ lastSeen: now, position: String(position).slice(0, 20), warnings: row.warnings + (left ? 1 : 0) }).where(eq(sessions.id, row.id)).run();
+    const exam = examRow(row.examId);
+    const state = advance(parse(row.state), now, windowsFor(row, exam, now));
+    return { status: "active", paused: paused(row, exam), remainingMs: CBT.remaining(state) };
+  }
+
+  /* "1:4" (subject index : question number) → "Mathematics · Q4" for the invigilator. */
+  function positionLabel(state, position) {
+    const match = /^(\d+):(\d+)$/.exec(position || "");
+    const subject = match && state.subjects[Number(match[1])];
+    return subject ? subject.name + " · Q" + match[2] : "";
+  }
+
+  /* Invigilator screen: one row per student who has started, read-only (nothing is saved). */
+  function liveView(examId) {
+    const now = clock();
+    const exam = examRow(examId);
+    if (!exam) throw new ExamError(404, "Exam not found.");
+    const rows = db.select({ session: sessions, name: students.name, loginId: students.loginId, className: students.className })
+      .from(sessions).innerJoin(students, eq(students.id, sessions.studentId)).where(eq(sessions.examId, examId)).all();
+    return {
+      exam: { id: exam.id, title: exam.title, status: exam.status, paused: Boolean(exam.pausedAt), minutes: exam.minutes },
+      students: rows.map(({ session: row, name, loginId, className }) => {
+        const state = row.status === "active" ? advance(parse(row.state), now, windowsFor(row, exam, now)) : parse(row.state);
+        const total = state.subjects.reduce((sum, subject) => sum + subject.questionIds.length, 0);
+        return {
+          studentId: row.studentId, name, loginId, className, status: row.status === "submitted" || state.submitted ? "submitted" : "active",
+          online: row.status === "active" && now - row.lastSeen < ONLINE_MS, paused: Boolean(row.pausedAt),
+          answered: Object.keys(state.answers).length, total, position: row.position, positionLabel: positionLabel(state, row.position), warnings: row.warnings,
+          remainingMs: CBT.remaining(state), extraMinutes: Math.round(row.extraMs / 60_000), score: row.score, maxScore: row.maxScore
+        };
+      }).sort((a, b) => a.name.localeCompare(b.name))
+    };
+  }
+
+  /* Invigilator: lets a student sign in on a new device (e.g. after a phone dies). */
+  function resetLogin(examId, studentId, staffId = null) {
+    db.update(sessions).set({ device: "", updatedAt: clock() }).where(and(eq(sessions.examId, examId), eq(sessions.studentId, studentId))).run();
+    log(staffId, "student.reset-login", { examId, studentId });
+  }
+
+  function results(examId) {
+    const rows = db.select({ studentId: sessions.studentId, score: sessions.score, maxScore: sessions.maxScore, name: students.name, loginId: students.loginId })
+      .from(sessions).innerJoin(students, eq(students.id, sessions.studentId))
+      .where(and(eq(sessions.examId, examId), eq(sessions.status, "submitted"))).all()
+      .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+    /* Standard competition ranking: ties share a position (1, 2, 2, 4). */
+    let position = 0;
+    return rows.map((row, i) => {
+      if (i === 0 || rows[i - 1].score !== row.score) position = i + 1;
+      return { ...row, position };
+    });
+  }
+
+  return {
+    heartbeat, HEARTBEAT_MS, addQuestions, addStudent, login, examsFor, createExam, setExamStatus, startSession, answer, submit, resetLogin, results, view, publicQuestion,
+    addStaff, staffLogin, staffCount, health, changes, allExams, openExam, subjectSummary, createExamFromBank, importQuestions, importStudents, resetPin, listStudents, pauseExam, resumeExam, pauseStudent, resumeStudent, extend, closeExam, reportActivity, liveView
+  };
+}

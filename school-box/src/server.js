@@ -1,0 +1,205 @@
+// School Box LAN server: serves the CBT API to students' phones and lab PCs on the school network.
+// No internet needed. Bind 0.0.0.0:3000 so other devices on the Wi-Fi/LAN can reach it.
+import express from "express";
+import { randomBytes } from "node:crypto";
+import { fileURLToPath } from "node:url";
+import { openDatabase } from "./db.js";
+import { sharedPath } from "./shared.js";
+import { createExamService, ExamError, TEMPLATES } from "./exam-service.js";
+import { studentsFromCsv, studentsFromXlsx, questionsFromCsv, questionsFromXlsx } from "./import.js";
+
+const FAILED_LOGIN_LIMIT = 8;          // per login ID, per window
+const FAILED_LOGIN_WINDOW_MS = 10 * 60_000;
+const TOKEN_LIFETIME_MS = 12 * 60 * 60_000; // sign-ins expire after 12 hours (shared lab PCs)
+
+export function createServer({ databasePath = ":memory:", schoolId = "school-1", clock = () => Date.now() } = {}) {
+  const box = openDatabase(databasePath);
+  const service = createExamService({ ...box, schoolId, clock });
+  const tokens = new Map();   // token -> { studentId, device }
+  const staffTokens = new Map(); // token -> { staffId, role, name }
+  const failures = new Map(); // LOGINID -> [timestamps]
+
+  const app = express();
+  app.disable("x-powered-by");
+  /* Small JSON bodies everywhere, except student-list uploads (base64 .xlsx or CSV text). */
+  const small = express.json({ limit: "20kb" }), upload = express.json({ limit: "8mb" });
+  app.use((request, response, next) => (["/api/staff/students/import", "/api/staff/questions/import"].includes(request.path) ? upload : small)(request, response, next));
+  app.use((request, response, next) => {
+    response.set({ "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" });
+    next();
+  });
+
+  const auth = (request, response, next) => {
+    const token = /^Bearer ([a-f0-9]{48})$/.exec(request.get("authorization") || "")?.[1];
+    const who = token && tokens.get(token);
+    if (!who || clock() - who.at > TOKEN_LIFETIME_MS) { if (who) tokens.delete(token); return response.status(401).json({ error: "Sign in again." }); }
+    request.student = who;
+    next();
+  };
+
+  app.get("/api/health", (request, response) => response.json({ ok: true, time: clock() }));
+
+  app.post("/api/login", (request, response) => {
+    const { loginId = "", pin = "", device = "" } = request.body || {};
+    const key = String(loginId).toUpperCase();
+    const now = clock();
+    const recent = (failures.get(key) || []).filter(at => now - at < FAILED_LOGIN_WINDOW_MS);
+    if (recent.length >= FAILED_LOGIN_LIMIT) return response.status(429).json({ error: "Too many wrong PINs. Ask the invigilator for help." });
+    if (!/^[A-Za-z0-9-]{8,64}$/.test(String(device))) return response.status(400).json({ error: "Reload the page and try again." });
+    try {
+      const student = service.login(loginId, pin);
+      failures.delete(key);
+      const token = randomBytes(24).toString("hex");
+      tokens.set(token, { studentId: student.id, device, at: clock() });
+      response.json({ token, student });
+    } catch (error) {
+      failures.set(key, [...recent, now]);
+      throw error;
+    }
+  });
+
+  /* Wrong-PIN limit shared by students and staff (separate keys). */
+  function guard(key) {
+    const now = clock();
+    const recent = (failures.get(key) || []).filter(at => now - at < FAILED_LOGIN_WINDOW_MS);
+    if (recent.length >= FAILED_LOGIN_LIMIT) throw new ExamError(429, "Too many wrong PINs. Try again in 10 minutes.");
+    return { ok: () => failures.delete(key), fail: () => failures.set(key, [...recent, now]) };
+  }
+
+  const ROLES = { invigilate: ["admin", "invigilator", "teacher"], teach: ["admin", "teacher"], admin: ["admin"] };
+  const staffAuth = need => (request, response, next) => {
+    const token = /^Bearer ([a-f0-9]{48})$/.exec(request.get("authorization") || "")?.[1];
+    const who = token && staffTokens.get(token);
+    if (!who || clock() - who.at > TOKEN_LIFETIME_MS) { if (who) staffTokens.delete(token); return response.status(401).json({ error: "Sign in again." }); }
+    if (!ROLES[need].includes(who.role)) return response.status(403).json({ error: "Your role can't do that." });
+    request.staff = who;
+    next();
+  };
+
+  app.post("/api/staff/login", (request, response) => {
+    const { loginId = "", pin = "" } = request.body || {};
+    const attempt = guard("STAFF:" + String(loginId).toUpperCase());
+    let who;
+    try { who = service.staffLogin(loginId, pin); } catch (error) { attempt.fail(); throw error; }
+    attempt.ok();
+    const token = randomBytes(24).toString("hex");
+    staffTokens.set(token, { staffId: who.id, role: who.role, name: who.name, at: clock() });
+    response.json({ token, staff: who });
+  });
+
+  const examId = request => String(request.params.examId);
+  app.get("/api/staff/exams", staffAuth("invigilate"), (request, response) => response.json(service.allExams()));
+  app.get("/api/staff/bank", staffAuth("teach"), (request, response) => response.json({ subjects: service.subjectSummary(), templates: TEMPLATES }));
+  app.post("/api/staff/exams", staffAuth("teach"), (request, response) => {
+    const { title, template, minutes, subjects, subjectNames } = request.body || {};
+    const clean = { title: String(title || "").trim().slice(0, 120), template, minutes: Number(minutes) };
+    const id = Array.isArray(subjectNames)
+      ? service.createExamFromBank({ ...clean, subjectNames }, request.staff.staffId)
+      : service.createExam({ ...clean, subjects });
+    response.status(201).json({ id });
+  });
+  app.get("/api/staff/exams/:examId/live", staffAuth("invigilate"), (request, response) => response.json(service.liveView(examId(request))));
+  app.get("/api/staff/exams/:examId/results", staffAuth("teach"), (request, response) => response.json(service.results(examId(request))));
+  const examActions = { open: "openExam", pause: "pauseExam", resume: "resumeExam", close: "closeExam" };
+  app.post("/api/staff/exams/:examId/:action", staffAuth("invigilate"), (request, response, next) => {
+    const action = request.params.action;
+    if (action === "extend") {
+      service.extend(examId(request), request.body?.studentId || null, Number(request.body?.minutes), request.staff.staffId);
+      return response.json(service.liveView(examId(request)));
+    }
+    if (!examActions[action]) return next();
+    service[examActions[action]](examId(request), request.staff.staffId);
+    response.json(service.liveView(examId(request)));
+  });
+  const studentActions = { pause: "pauseStudent", resume: "resumeStudent", reset: "resetLogin" };
+  app.post("/api/staff/exams/:examId/students/:studentId/:action", staffAuth("invigilate"), (request, response, next) => {
+    const method = studentActions[request.params.action];
+    if (!method) return next();
+    service[method](examId(request), String(request.params.studentId), request.staff.staffId);
+    response.json(service.liveView(examId(request)));
+  });
+  /* Body: { format: "csv", text } or { format: "xlsx", base64 } in the approved question format. */
+  app.post("/api/staff/questions/import", staffAuth("teach"), async (request, response) => {
+    const { format, text, base64 } = request.body || {};
+    const parsed = format === "xlsx" ? await questionsFromXlsx(Buffer.from(String(base64 || ""), "base64"))
+      : format === "csv" ? questionsFromCsv(String(text || "")) : null;
+    if (!parsed) throw new ExamError(400, "Upload a .csv or .xlsx file.");
+    if (parsed.problems.length) throw new ExamError(400, parsed.problems.slice(0, 10).join(" "));
+    response.status(201).json(service.importQuestions(parsed.questions, request.staff.staffId));
+  });
+  app.get("/api/staff/students", staffAuth("teach"), (request, response) => response.json(service.listStudents()));
+  /* Body: { format: "csv", text } or { format: "xlsx", base64 }. Returns login cards (PINs shown only now). */
+  app.post("/api/staff/students/import", staffAuth("teach"), async (request, response) => {
+    const { format, text, base64 } = request.body || {};
+    const parsed = format === "xlsx" ? await studentsFromXlsx(Buffer.from(String(base64 || ""), "base64"))
+      : format === "csv" ? studentsFromCsv(String(text || "")) : null;
+    if (!parsed) throw new ExamError(400, "Upload a .csv or .xlsx file.");
+    if (parsed.problems.length) throw new ExamError(400, parsed.problems.slice(0, 10).join(" "));
+    response.status(201).json({ cards: service.importStudents(parsed.rows, request.staff.staffId) });
+  });
+  app.post("/api/staff/students/:studentId/reset-pin", staffAuth("invigilate"), (request, response) => {
+    response.json(service.resetPin(String(request.params.studentId), request.staff.staffId));
+  });
+  app.get("/api/staff/changes", staffAuth("admin"), (request, response) => response.json(service.changes()));
+
+  app.get("/api/exams", auth, (request, response) => response.json(service.examsFor(request.student.studentId)));
+  app.post("/api/session/start", auth, (request, response) => {
+    response.json(service.startSession(String(request.body?.examId || ""), request.student.studentId, request.student.device));
+  });
+  app.post("/api/session/answer", auth, (request, response) => {
+    const { sessionId, questionId, choice } = request.body || {};
+    response.json(service.answer(String(sessionId), request.student.studentId, String(questionId), choice ?? null));
+  });
+  app.post("/api/session/ping", auth, (request, response) => {
+    const { sessionId, position, left } = request.body || {};
+    response.json(service.reportActivity(String(sessionId), request.student.studentId, { position, left: left === true }));
+  });
+  app.post("/api/session/submit", auth, (request, response) => {
+    response.json(service.submit(String(request.body?.sessionId), request.student.studentId));
+  });
+
+  /* Student page and the two shared engines from the web app. Nothing is fetched from the internet. */
+  const csp = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
+  app.use((request, response, next) => { if (!request.path.startsWith("/api/")) response.set("Content-Security-Policy", csp); next(); });
+  for (const name of ["bank.js", "cbt.js"]) app.get("/lib/" + name, (request, response) => response.sendFile(sharedPath(name)));
+  app.use(express.static(fileURLToPath(new URL("../public/", import.meta.url)), { index: "index.html", maxAge: 0 }));
+
+  app.use((request, response) => response.status(404).json({ error: "Not found." }));
+  // eslint-disable-next-line no-unused-vars
+  app.use((error, request, response, next) => {
+    if (error instanceof ExamError) return response.status(error.status).json({ error: error.message });
+    if (error?.type === "entity.parse.failed") return response.status(400).json({ error: "Send valid JSON." });
+    console.error(error);
+    response.status(500).json({ error: "Something went wrong on the exam server." });
+  });
+
+  let beat = null;
+  return {
+    app, service, box,
+    listen(port = 3000, host = "0.0.0.0") {
+      beat = setInterval(() => service.heartbeat(), service.HEARTBEAT_MS);
+      beat.unref?.();
+      /* Express 5 passes listen errors (e.g. EADDRINUSE) to the callback: reject instead of pretending to run. */
+      return new Promise((resolve, reject) => {
+        const server = app.listen(port, host, error => {
+          if (error) { clearInterval(beat); this.http = null; reject(error); }
+          else resolve(server);
+        });
+        this.http = server;
+      });
+    },
+    async close() {
+      clearInterval(beat);
+      if (this.http) await new Promise(resolve => this.http.close(resolve));
+      service.heartbeat();
+      box.close();
+    }
+  };
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const box = createServer({ databasePath: process.env.SCHOOL_BOX_DB || "school-box.sqlite" });
+  await box.listen(Number(process.env.PORT) || 3000);
+  console.log("GradePath School Box exam server on port " + (Number(process.env.PORT) || 3000));
+  for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, async () => { await box.close(); process.exit(0); });
+}

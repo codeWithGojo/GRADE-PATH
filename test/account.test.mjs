@@ -146,7 +146,7 @@ test("login rate limit ignores a spoofed client-IP header unless TRUST_PROXY is 
     await trusted.call("/api/register", "POST", { email: "rl@example.test", password });
     let last;
     for (let i = 0; i < 22; i++) {
-      last = await trusted.call("/api/login", "POST", { email: "rl@example.test", password: "wrong-password-here" }, "", { "x-gradepath-client-ip": "10.0.0." + i });
+      last = await trusted.call("/api/login", "POST", { email: "rl" + i + "@example.test", password: "wrong-password-here" }, "", { "x-gradepath-client-ip": "10.0.0." + i });
     }
     assert.equal(last.code, 401, "each real client IP is limited separately behind a trusted gateway");
   } finally { await trusted.close(); }
@@ -176,5 +176,36 @@ test("without mail configuration, reset reports unavailable instead of pretendin
   const app = await harness({ RESEND_API_KEY: "", MAIL_FROM: "" });
   try {
     assert.equal((await app.call("/api/password/forgot", "POST", { email: "a@example.test" })).code, 503);
+  } finally { await app.close(); }
+});
+
+test("week-ahead opt-in: off by default, toggled by the owner, kept when the study path changes", async () => {
+  const app = await harness();
+  try {
+    const registered = await app.call("/api/register", "POST", { email: "week@example.test", password });
+    const cookie = registered.cookie.split(";")[0];
+    assert.equal(registered.data.account.studyProfile.weekAhead, undefined, "off by default");
+    assert.equal((await app.call("/api/account/week-ahead", "PUT", { enabled: true })).code, 401, "needs a session");
+    assert.equal((await app.call("/api/account/week-ahead", "PUT", { enabled: "yes" }, cookie)).code, 400);
+    const on = await app.call("/api/account/week-ahead", "PUT", { enabled: true }, cookie);
+    assert.equal(on.data.account.studyProfile.weekAhead, true);
+    const path = await app.call("/api/account/study-profile", "PUT", { mode: "secondary", school: "Test College", course: "Science" }, cookie);
+    assert.equal(path.data.account.studyProfile.weekAhead, true, "changing the study path keeps the opt-in");
+    assert.equal(path.data.account.studyProfile.school, "Test College");
+    const off = await app.call("/api/account/week-ahead", "PUT", { enabled: false }, cookie);
+    assert.equal(off.data.account.studyProfile.weekAhead, undefined);
+    assert.equal(off.data.account.studyProfile.course, "Science", "turning it off keeps the rest of the profile");
+  } finally { await app.close(); }
+});
+
+test("password guessing on one account is limited even across many IP addresses", async () => {
+  const app = await harness({ TRUST_PROXY: "true" });
+  try {
+    await app.call("/api/register", "POST", { email: "target@example.test", password });
+    const codes = [];
+    for (let i = 0; i < 12; i++) codes.push((await app.call("/api/login", "POST", { email: "target@example.test", password: "wrong-password-" + i }, "", { "x-gradepath-client-ip": "10.0.0." + i })).code);
+    assert.deepEqual(codes.slice(0, 10), Array(10).fill(401));
+    assert.deepEqual(codes.slice(10), [429, 429], "11th attempt on the same account is refused");
+    assert.equal((await app.call("/api/login", "POST", { email: "other@example.test", password: "whatever-long" }, "", { "x-gradepath-client-ip": "10.0.1.1" })).code, 401, "other accounts unaffected");
   } finally { await app.close(); }
 });

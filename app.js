@@ -136,8 +136,10 @@
   const pageNames = Object.fromEntries([...document.querySelectorAll(".nav a")]
     .map(anchor => [anchor.getAttribute("href").slice(1), anchor.textContent.trim()]));
 
+  const Routes = window.GradePathRoutes;
+  /* The page comes from the web address (/nigerian-history); old #history links still work. */
   function page() {
-    const current = location.hash.slice(1);
+    const current = Routes.pageFor(location.pathname) || location.hash.slice(1);
     const allowed = state.mode === "secondary" ? !["grades", "projects"].includes(current) : !["school", "exams"].includes(current);
     return Object.hasOwn(pageNames, current) && allowed ? current : "overview";
   }
@@ -174,25 +176,31 @@
 
   function route(focus = false) {
     applyMode();
-    const landing = !location.hash && !new URLSearchParams(location.search).has("reference") && !new URLSearchParams(location.search).has("trxref");
+    const atRoot = ["/", "/index.html"].includes(location.pathname);
+    const landing = atRoot && (!location.hash || location.hash === "#") && !new URLSearchParams(location.search).has("reference") && !new URLSearchParams(location.search).has("trxref");
     byId("landing").hidden = !landing;
     document.querySelector(".shell").hidden = landing;
     document.body.classList.toggle("on-landing", landing);
     if (landing) { window.scrollTo(0, 0); if (focus) byId("landing-heading").focus(); }
     const current = page();
-    if (location.hash && location.hash !== "#main" && location.hash !== "#" + current) history.replaceState(null, "", "#" + current);
+    /* Show the page's own address: turn old #page links (and fallbacks) into /page-name. */
+    if (!landing && location.pathname !== Routes.pathFor(current) && location.hash !== "#main") {
+      history.replaceState(null, "", Routes.pathFor(current) + location.search);
+    }
     for (const section of document.querySelectorAll(".page")) section.hidden = section.id !== current;
     for (const anchor of document.querySelectorAll(".nav a, .phone-dock a")) {
       const dockGroup = anchor.closest(".phone-dock") && (
         (anchor.hash === "#study" && ["exams", "projects", "coding", "tutor", "calendar"].includes(current)) ||
-        (anchor.hash === "#history" && current === "formulas"));
+        (anchor.hash === "#history" && current === "formulas") ||
+        (anchor.hash === "#practice" && ["cbt", "library"].includes(current)));
       if (anchor.getAttribute("href") === "#" + current || dockGroup) anchor.setAttribute("aria-current", "page");
       else anchor.removeAttribute("aria-current");
     }
     byId("breadcrumb").textContent = pageNames[current];
-    document.title = state.mode === "university" && (current === "overview" || current === "grades")
-      ? "CGPA Calculator for Nigerian Universities (5.0 and 4.0) | GradePath"
-      : pageNames[current] + " | GradePath";
+    document.title = landing ? "GradePath: pass your exam or hit your CGPA target"
+      : state.mode === "university" && (current === "overview" || current === "grades")
+        ? "CGPA Calculator for Nigerian Universities (5.0 and 4.0) | GradePath"
+        : pageNames[current] + " | GradePath";
     pageListeners.forEach(fn => fn(current));
     if (!landing && focus && location.hash !== "#main") {
       byId(current).querySelector("h1").focus({ preventScroll: true });
@@ -200,9 +208,51 @@
     }
   }
 
+  /* Moves to a page without reloading; other modules can listen for "gradepath-navigate". */
   function go(current) {
-    if (location.hash !== "#" + current) location.hash = current;
-    else route(true);
+    const target = Routes.pathFor(current);
+    if (location.pathname !== target || location.hash) history.pushState(null, "", target);
+    route(true);
+    window.dispatchEvent(new CustomEvent("gradepath-navigate", { detail: current }));
+  }
+
+  /* In-app links are written as href="#page"; follow them as real addresses. */
+  document.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const anchor = event.target.closest("a[href^='#']");
+    const id = anchor?.getAttribute("href").slice(1);
+    if (!id || !Object.hasOwn(pageNames, id)) return;
+    event.preventDefault();
+    go(id);
+  });
+  window.addEventListener("popstate", () => route(true));
+
+  /* Streak (one automatic freeze per week), weekly goal pace and the nearest exam. */
+  function renderStreak(today, exams) {
+    const R = window.GradePathRetention;
+    let mocks = [];
+    try { mocks = JSON.parse(localStorage.getItem("gradepath-cbt-history") || "[]").map(mock => ({ day: C.localDay(mock.at) })); } catch { /* no history */ }
+    const days = R.activeDays({ tasks: state.tasks, attempts: state.attempts, mocks });
+    const streak = R.streak(days, today);
+    byId("hs-streak").textContent = streak.current + (streak.current === 1 ? " day" : " days");
+    byId("hs-streak-note").textContent = streak.current === 0 ? "Finish a task or practice set to start one."
+      : (streak.todayDone ? "Done for today. " : "Study today to keep it going. ")
+        + (streak.frozenDays.length ? "Freeze used on " + streak.frozenDays.map(C.dateText).join(", ") + ". " : "")
+        + (streak.freezeLeft ? "1 freeze left this week." : "No freeze left this week.");
+    const pace = R.weekPace(state.tasks, state.weeklyGoal, today);
+    byId("hs-week").textContent = pace.minutes + " / " + pace.goal + " min";
+    byId("hs-meter").value = pace.percent;
+    byId("hs-week-note").textContent = { done: "Weekly goal reached.", "on-track": "On pace for your weekly goal.",
+      "slightly-behind": "A little behind pace: " + (pace.expected - pace.minutes) + " min to catch up.",
+      behind: "Behind pace: " + (pace.expected - pace.minutes) + " min to catch up." }[pace.status];
+    const plans = Object.fromEntries(exams.filter(item => item.date).map(item => [item.name, { date: item.date }]));
+    const countdown = R.countdown(plans, state.tasks, state.weeklyGoal, today);
+    const home = byId("home-streak");
+    home.dataset.track = countdown ? String(countdown.onTrack) : "";
+    byId("hs-exam").textContent = countdown ? countdown.name + (countdown.days === 0 ? " today" : " in " + countdown.days + (countdown.days === 1 ? " day" : " days")) : "No exam date";
+    const note = byId("hs-exam-note");
+    if (countdown) note.textContent = countdown.onTrack ? "On track this week." : "Behind this week's goal. A short session today helps.";
+    else note.replaceChildren(link(state.mode === "secondary" ? "Add your exam date" : "Add an assessment date", state.mode === "secondary" ? "#exams" : "#study"));
   }
 
   function renderOverview() {
@@ -247,6 +297,8 @@
     byId("home-exam").textContent = exam ? exam.name + " · " + C.dateText(exam.date) : "No assessment date saved";
     byId("home-task").textContent = tasks[0]?.title || "No task planned for today";
     byId("home-quiz").textContent = lastQuiz ? lastQuiz.correct + " / " + lastQuiz.total + " · " + lastQuiz.topic : "Take a practice set to see your score";
+
+    renderStreak(today, exams);
 
     const completed = new Map();
     for (const task of state.tasks) {
@@ -330,6 +382,14 @@
   onChange(renderOverview);
   route();
 
+  /* Free-tier limits (quota.js). Plus status comes from the signed-in account, when online services exist. */
+  function useQuota(kind) {
+    let storage = null;
+    try { storage = window.localStorage; } catch { /* private mode */ }
+    const plus = Boolean(window.GP?.online?.session?.()?.account?.billing?.active);
+    return window.GradePathQuota.tryUse(kind, { storage, plus });
+  }
+
   window.GP = { C, catalog, byId, value, number, el, status, notify, state, commit, onChange, onPage, clickButton, link,
-    row, renderList, download, replaceOptions, weekTasks, go, page, setMode };
+    row, renderList, download, replaceOptions, weekTasks, go, page, setMode, useQuota };
 })();

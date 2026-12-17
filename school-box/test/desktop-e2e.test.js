@@ -1,0 +1,40 @@
+// Launches the real Electron app. Needs a display: run with `SCHOOL_BOX_E2E=1 xvfb-run -a npm test` on Linux,
+// or `SCHOOL_BOX_E2E=1 npm test` on Windows/macOS. Skipped otherwise (e.g. in CI).
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const require = createRequire(import.meta.url);
+let electronLauncher = null;
+try { ({ _electron: electronLauncher } = require("playwright")); } catch { /* not installed */ }
+const run = process.env.SCHOOL_BOX_E2E === "1" && electronLauncher;
+
+test("desktop app: first admin, server with address and QR, backup, stop", { skip: !run && "set SCHOOL_BOX_E2E=1 (needs a display)" }, async () => {
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  const userData = mkdtempSync(join(tmpdir(), "box-ud-")), usb = mkdtempSync(join(tmpdir(), "box-usb-"));
+  const app = await electronLauncher.launch({ executablePath: require("electron"), args: ["--no-sandbox", "--user-data-dir=" + userData, root], env: { ...process.env, PORT: "3917" } });
+  try {
+    const win = await app.firstWindow();
+    await win.waitForSelector("#admin-setup:not([hidden])");
+    await win.fill("#a-id", "ADMIN-1"); await win.fill("#a-name", "Mrs Okafor"); await win.fill("#a-pin", "482916");
+    await win.click("#admin-form button");
+    await win.waitForSelector("#admin-setup", { state: "hidden" });
+    await win.waitForFunction(() => /running/.test(document.getElementById("state").textContent));
+    assert.match(await win.textContent("#url"), /^http:\/\/.+:3917$/);
+    assert.equal(await win.isVisible("#qr"), true);
+    assert.equal((await fetch("http://127.0.0.1:3917/api/health")).status, 200);
+    await app.evaluate(({ dialog }, folder) => { dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [folder] }); }, usb);
+    await win.click("#choose-backup");
+    await win.waitForFunction(() => document.querySelectorAll("#backup-list li").length === 1);
+    await win.click("#toggle");
+    await win.waitForFunction(() => /stopped/.test(document.getElementById("state").textContent));
+    await assert.rejects(fetch("http://127.0.0.1:3917/api/health"));
+  } finally {
+    await app.close();
+    rmSync(userData, { recursive: true, force: true }); rmSync(usb, { recursive: true, force: true });
+  }
+});

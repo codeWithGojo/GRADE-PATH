@@ -1,0 +1,27 @@
+/* One list of GradePath's pages: the page id used in the app, its web address, and the title and
+   description used for that page's own HTML file (search engines and link previews).
+   Used by app.js (browser), scripts/build.mjs, server.mjs and tests. */
+(function (root) {
+  "use strict";
+  const routes = [
+    { page: "overview", path: "/workspace", title: "Your study workspace", description: "Your GPA, upcoming exams, study tasks and streak in one place." },
+    { page: "grades", path: "/cgpa-calculator", title: "CGPA Calculator for Nigerian Universities (5.0 and 4.0)", description: "Calculate your GPA and CGPA on 5.0 or 4.0 scales, plan grades for your target class and see what you need next semester. Free, no signup." },
+    { page: "school", path: "/school-results", title: "Secondary school results tracker (JSS 1–SS 3)", description: "Record term results, set targets and see your strongest and weakest subjects." },
+    { page: "exams", path: "/exam-prep", title: "WAEC, NECO and JAMB exam preparation", description: "Plan subjects, record mock scores and practise for WAEC, NECO and JAMB." },
+    { page: "projects", path: "/final-year-projects", title: "Final year project ideas and planner", description: "50 final year project ideas in web, AI, data, IoT, fintech, health and engineering, with a milestone planner." },
+    { page: "study", path: "/study-room", title: "Study Room: plan your revision", description: "Course priorities, weekly study tasks, notes and materials in one study room." },
+    { page: "calendar", path: "/study-calendar", title: "Study calendar", description: "See assessments, exams and revision sessions on one calendar." },
+    { page: "cbt", path: "/jamb-cbt", title: "Free JAMB CBT mock: practise the real exam layout", description: "Four subjects, two hours, question grid, calculator and keyboard shortcuts, with a score out of 400." },
+    { page: "library", path: "/question-library", title: "JAMB, WAEC and NECO question library", description: "Browse practice questions by exam, year, subject and topic, and see which topics come up most." },
+    { page: "practice", path: "/practice", title: "Practice questions and mistake review", description: "Timed practice sets with explanations, plus spaced review of the questions you got wrong." },
+    { page: "coding", path: "/ai-testing-lab", title: "AI Testing Lab: find the bugs in AI-written software", description: "Learn software testing by catching real bugs in code written by AI. No coding needed." },
+    { page: "tutor", path: "/study-pal", title: "AI Study Pal", description: "An AI study partner that explains topics from your own notes and shows its sources." },
+    { page: "history", path: "/nigerian-history", title: "Nigerian History: kingdoms, peoples and events", description: "Source-cited Nigerian history with study notes, maps, timelines and exam-style questions, from Nok to the Fourth Republic." },
+    { page: "formulas", path: "/formulas", title: "Formula library with step-by-step calculators", description: "Physics, chemistry, maths and engineering formulas with symbols, units, worked examples and calculators." },
+    { page: "schools", path: "/for-schools", title: "GradePath for schools: offline CBT mock days", description: "Run JAMB-style CBT mocks on your school's own network, no internet needed." },
+    { page: "account", path: "/account", title: "Your GradePath account", description: "Sign in to sync your study data across devices." }
+  ];
+  const api = { routes, pathFor: page => routes.find(r => r.page === page)?.path || "/", pageFor: path => routes.find(r => r.path === String(path).replace(/\/+$/, ""))?.page || null };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.GradePathRoutes = api;
+})(globalThis);

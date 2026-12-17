@@ -99,7 +99,7 @@
     const id = trigger.dataset.entry;
     if (trigger.hash && GP.page() !== trigger.hash.slice(1)) {
       GP.go(trigger.hash.slice(1));
-      window.addEventListener("hashchange", () => openEntry(id), { once: true });
+      window.addEventListener("gradepath-navigate", () => openEntry(id), { once: true });
     } else openEntry(id);
   });
   window.addEventListener("gradepath-edit-results", event => openEntry(event.detail));

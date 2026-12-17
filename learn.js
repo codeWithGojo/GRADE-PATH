@@ -40,17 +40,69 @@
   const regionById = Object.fromEntries(H.regions.map(region => [region.id, region]));
   const filters = { era: recall("era"), region: "" };
 
+  /* Shared outline of the schematic map: land, the Niger and Benue, the delta and the confluence. */
+  function mapBase() {
+    return [
+      svg("path", { class: "map-land", d: "M38 60 C78 30 150 34 214 40 C268 30 320 22 352 48 C372 84 360 130 342 168 C326 210 300 248 282 286 C258 320 214 334 170 330 C126 332 86 312 58 286 C30 252 24 210 30 168 C34 128 22 92 38 60 Z" }),
+      svg("path", { class: "map-river", d: "M30 104 C80 120 120 128 150 150 C176 170 196 186 206 206 C214 228 206 252 196 272 C188 290 176 306 168 330", pathLength: "1" }),
+      svg("path", { class: "map-river benue", d: "M356 160 C318 168 286 176 260 186 C238 194 220 200 206 206", pathLength: "1" }),
+      svg("path", { class: "map-delta", d: "M168 330 l-22 10 M168 330 l-4 16 M168 330 l18 12" }),
+      svg("circle", { class: "map-confluence", cx: 206, cy: 206, r: 5 })
+    ];
+  }
+
+  /* Small "where" map for one story: its region glows; national stories shade the whole country. */
+  function whereMap(story) {
+    const region = H.regions.find(item => item.id === story.region);
+    const box = svg("svg", { viewBox: "0 0 390 350", class: "where-map" + (story.region === "national" ? " is-national" : ""), role: "img", "aria-label": "Map: " + (region?.label || "Nigeria") });
+    box.append(...mapBase());
+    if (region && story.region !== "national") {
+      box.append(svg("circle", { class: "where-glow", cx: region.x, cy: region.y, r: 42 }), svg("circle", { class: "map-dot", cx: region.x, cy: region.y, r: 7 }));
+      const label = svg("text", { x: region.x, y: region.y - 50, "text-anchor": "middle", class: "where-label" });
+      label.textContent = region.label;
+      box.append(label);
+    }
+    return box;
+  }
+
+  /* Boxes-and-arrows diagram from history-diagrams.js. */
+  function structureDiagram(spec) {
+    const figure = el("figure", undefined, "story-diagram");
+    const box = svg("svg", { viewBox: "0 0 600 " + spec.h, role: "img", "aria-label": spec.title + ". " + spec.caption });
+    const defs = svg("defs");
+    const marker = svg("marker", { id: "arrow-" + spec.title.length + "-" + spec.h, viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" });
+    marker.append(svg("path", { d: "M0 0 L10 5 L0 10 z", class: "diagram-arrowhead" }));
+    defs.append(marker);
+    box.append(defs);
+    const at = Object.fromEntries(spec.nodes.map(([id, label, x, y, w]) => [id, { label, x, y, w, h: 44 }]));
+    for (const [from, to, label] of spec.edges) {
+      const a = at[from], b = at[to];
+      const ay = a.y + (b.y > a.y ? a.h / 2 : b.y < a.y ? -a.h / 2 : 0), by = b.y + (b.y > a.y ? -b.h / 2 : b.y < a.y ? b.h / 2 : 0);
+      const ax = a.x + (b.y === a.y ? Math.sign(b.x - a.x) * a.w / 2 : 0), bx = b.x - (b.y === a.y ? Math.sign(b.x - a.x) * b.w / 2 : 0);
+      box.append(svg("line", { x1: ax, y1: ay, x2: bx, y2: by, class: "diagram-edge", "marker-end": "url(#" + marker.getAttribute("id") + ")" }));
+      if (label) {
+        const flat = ay === by;
+        const text = svg("text", { x: (ax + bx) / 2 + (flat ? 0 : 6), y: (ay + by) / 2 - (flat ? 8 : 0), "text-anchor": flat ? "middle" : "start", class: "diagram-edge-label" });
+        text.textContent = label;
+        box.append(text);
+      }
+    }
+    for (const node of Object.values(at)) {
+      box.append(svg("rect", { x: node.x - node.w / 2, y: node.y - node.h / 2, width: node.w, height: node.h, rx: 10, class: "diagram-node" }));
+      const text = svg("text", { x: node.x, y: node.y + 5, "text-anchor": "middle", class: "diagram-label" });
+      text.textContent = node.label;
+      box.append(text);
+    }
+    figure.append(el("figcaption", spec.title, "diagram-title"), box, el("p", spec.caption, "help"));
+    return figure;
+  }
+
   function drawMap() {
     const map = byId("history-map");
     map.replaceChildren();
     map.append(svg("title"));
     map.firstChild.textContent = "Schematic map of Nigeria's regions and the Niger and Benue rivers";
-    const land = svg("path", { class: "map-land", d: "M38 60 C78 30 150 34 214 40 C268 30 320 22 352 48 C372 84 360 130 342 168 C326 210 300 248 282 286 C258 320 214 334 170 330 C126 332 86 312 58 286 C30 252 24 210 30 168 C34 128 22 92 38 60 Z" });
-    const niger = svg("path", { class: "map-river", d: "M30 104 C80 120 120 128 150 150 C176 170 196 186 206 206 C214 228 206 252 196 272 C188 290 176 306 168 330", pathLength: "1" });
-    const benue = svg("path", { class: "map-river benue", d: "M356 160 C318 168 286 176 260 186 C238 194 220 200 206 206", pathLength: "1" });
-    const delta = svg("path", { class: "map-delta", d: "M168 330 l-22 10 M168 330 l-4 16 M168 330 l18 12" });
-    const confluence = svg("circle", { class: "map-confluence", cx: 206, cy: 206, r: 5 });
-    map.append(land, niger, benue, delta, confluence);
+    map.append(...mapBase());
     for (const region of H.regions.filter(region => region.id !== "national")) {
       const count = H.stories.filter(story => story.region === region.id).length;
       const group = svg("g", { class: "map-region", role: "button", tabindex: "0", "data-region": region.id, "aria-pressed": String(filters.region === region.id), "aria-label": region.label + ", " + count + (count === 1 ? " story" : " stories") });
@@ -68,8 +120,55 @@
     renderHistory();
   }
 
+  /* Study notes: background, timeline, people, causes/consequences, key terms and essay questions. */
+  function studyNotes(story) {
+    const notes = story.study || window.GradePathHistoryStudy?.[story.id];
+    if (!notes) return null;
+    const box = el("details", undefined, "story-study");
+    box.append(el("summary", "Study notes: background, timeline, key people and exam questions"));
+    const visuals = el("div", undefined, "study-visuals");
+    visuals.append(whereMap(story));
+    if (notes.timeline?.length) {
+      const line = el("ol", undefined, "study-timeline");
+      line.append(...notes.timeline.map(([date, event]) => { const li = el("li"); li.append(el("strong", date), el("span", event)); return li; }));
+      visuals.append(line);
+    }
+    box.append(visuals);
+    const diagram = window.GradePathHistoryDiagrams?.[story.id];
+    if (diagram) box.append(structureDiagram(diagram));
+    box.append(el("h3", "Background"), ...notes.background.map(text => el("p", text)));
+    const table = (rows, a, b) => {
+      const list = el("dl", undefined, "study-pairs");
+      for (const [left, right] of rows) list.append(el("dt", left), el("dd", right));
+      return list;
+    };
+
+    if (notes.figures?.length) box.append(el("h3", "Key people"), table(notes.figures));
+    const twoCol = el("div", undefined, "study-columns");
+    const listOf = (title, items) => { const col = el("div"); const ul = el("ul"); ul.append(...items.map(item => el("li", item))); col.append(el("h3", title), ul); return col; };
+    if (notes.causes?.length) twoCol.append(listOf("Causes and factors", notes.causes));
+    if (notes.consequences?.length) twoCol.append(listOf("Consequences and significance", notes.consequences));
+    box.append(twoCol);
+    if (notes.terms?.length) box.append(el("h3", "Key terms"), table(notes.terms));
+    if (notes.questions?.length) {
+      const ol = el("ol", undefined, "study-questions");
+      ol.append(...notes.questions.map(question => el("li", question)));
+      box.append(el("h3", "Essay practice"), el("p", "GradePath questions written in exam style. They are not past WAEC, NECO or university papers.", "help"), ol);
+    }
+    return box;
+  }
+
+  const eraOrder = Object.fromEntries(H.eras.map((era, index) => [era.id, index]));
+  /* Start year from a period label: "c. 900 BCE – …" → -900, "c. 9th – 10th century" → 800, "1 October 1960" → 1960. */
+  function startYear(period) {
+    const century = /(\d{1,2})(?:st|nd|rd|th)\b/.exec(period);
+    const year = /(\d{3,4})\s*(BCE)?/.exec(period);
+    if (century && (!year || century.index < year.index)) return (Number(century[1]) - 1) * 100;
+    return year ? (year[2] ? -Number(year[1]) : Number(year[1])) : 0;
+  }
   function renderHistory() {
-    const shown = H.stories.filter(story => (!filters.era || story.era === filters.era) && (!filters.region || story.region === filters.region));
+    const shown = H.stories.filter(story => (!filters.era || story.era === filters.era) && (!filters.region || story.region === filters.region))
+      .map((story, order) => ({ story, order })).sort((a, b) => eraOrder[a.story.era] - eraOrder[b.story.era] || startYear(a.story.period) - startYear(b.story.period) || a.order - b.order).map(entry => entry.story);
     for (const button of byId("history-eras").querySelectorAll("button")) button.setAttribute("aria-pressed", String(button.dataset.era === filters.era));
     for (const group of byId("history-map").querySelectorAll(".map-region")) group.setAttribute("aria-pressed", String(group.dataset.region === filters.region));
     const where = filters.region ? " in the " + regionById[filters.region].label.toLowerCase() : "";
@@ -108,6 +207,8 @@
         object.append(el("strong", story.artifact.name), el("span", " · " + story.artifact.note));
         body.append(object);
       }
+      const notes = studyNotes(story);
+      if (notes) body.append(notes);
       const more = el("details", undefined, "story-more");
       more.append(el("summary", "Sources, activity and review"));
       const activity = el("div", undefined, "story-activity");
@@ -163,11 +264,14 @@
 
   function renderLanguages() {
     const open = L.languages.registry.filter(language => language.status === "open");
-    byId("language-summary").textContent = open.length
-      ? open.length + " language course" + (open.length === 1 ? " is" : "s are") + " open."
-      : "No Nigerian-language course is open yet. Each language opens only when its lessons pass every check below.";
+    const drafts = L.languages.registry.filter(language => language.status === "draft");
+    byId("language-summary").textContent = (open.length
+      ? open.length + " language course" + (open.length === 1 ? " is" : "s are") + " open. "
+      : "No course is fully reviewed yet. ")
+      + (drafts.length ? "Draft starter lessons are available for " + drafts.map(language => language.name).join(", ") + ", awaiting native-speaker review." : "");
     byId("language-requirements").replaceChildren(...L.languages.requirements.map(text => el("li", text)));
-    const status = { open: "Open", "in-preparation": "In preparation", planned: "Planned" };
+    const status = { open: "Open", draft: "Draft lessons", "in-preparation": "In preparation", planned: "Planned" };
+    const lessons = window.GradePathLanguages;
     byId("language-registry").replaceChildren(...L.languages.registry.map(language => {
       const item = el("li", undefined, "language-item");
       const name = el("strong", language.name);
@@ -175,14 +279,56 @@
       const tag = el("span", status[language.status] + " · phase " + language.phase, "tag");
       tag.dataset.status = language.status;
       item.append(name, tag, el("span", language.script, "secondary"));
+      const course = lessons?.courses[language.code];
+      if (course && ["draft", "open"].includes(language.status)) item.append(courseView(language, course, lessons.review));
       return item;
     }));
+  }
+
+  /* One course: units as tables. "Hide meanings" turns each unit into self-test flashcards (tap to reveal). */
+  function courseView(language, course, review) {
+    const box = el("details", undefined, "lang-course");
+    box.append(el("summary", "Starter lessons in " + language.name));
+    const badge = el("p", undefined, "story-review");
+    badge.append(reviewBadge(review), el("span", " " + review.note));
+    box.append(el("p", course.intro), badge);
+    const quiz = el("button", "Hide meanings to test yourself");
+    quiz.type = "button";
+    quiz.addEventListener("click", () => {
+      const hiding = box.classList.toggle("lang-hide");
+      quiz.textContent = hiding ? "Show all meanings" : "Hide meanings to test yourself";
+    });
+    box.append(quiz);
+    for (const unit of course.units) {
+      const section = el("div", undefined, "lang-unit");
+      const table = el("table", undefined, "lang-table");
+      const head = el("tr");
+      head.append(el("th", language.name), el("th", "English"));
+      const thead = el("thead"); thead.append(head);
+      const tbody = el("tbody");
+      for (const [term, meaning, note] of unit.items) {
+        const row = el("tr");
+        const word = el("td", term);
+        word.lang = language.code;
+        const cell = el("td");
+        const value = el("span", meaning, "lang-meaning");
+        value.tabIndex = 0;
+        value.addEventListener("click", () => value.classList.toggle("shown"));
+        cell.append(value);
+        if (note) cell.append(el("div", note, "lang-note"));
+        row.append(word, cell);
+        tbody.append(row);
+      }
+      table.append(thead, tbody);
+      section.append(el("h4", unit.title), table);
+      box.append(section);
+    }
+    return box;
   }
 
   /* ---------------- Formula library ---------------- */
   const E = L.engineering;
   const formula = { level: recall("level") || "all", discipline: "", topic: recall("topic") };
-
   function visibleTopics() {
     return E.topics.filter(topic => (formula.level === "all" || topic.level === formula.level) && (!formula.discipline || topic.discipline === formula.discipline));
   }

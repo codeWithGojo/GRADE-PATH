@@ -1,0 +1,40 @@
+name: School Box Windows installer
+
+# Builds "GradePath School Box Setup x.y.z.exe" on a Windows runner (no Wine needed there).
+# Download it from the run's Artifacts. Unsigned: Windows SmartScreen will warn until a code-signing
+# certificate is added (see school-box/SCHOOL_BOX_SETUP.md).
+on:
+  workflow_dispatch:
+  push:
+    branches: ["feat/**"]
+    paths: ["school-box/**", "cbt.js", "bank.js", "bank-content.js", ".github/workflows/school-box-windows.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: school-box
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci
+      - name: School Box tests (on Windows)
+        run: npm test
+      - name: Build installer and portable zip
+        run: npm run copy-shared && npx electron-builder --win nsis zip --x64 --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gradepath-school-box-windows
+          path: |
+            school-box/dist/*.exe
+            school-box/dist/*.zip
+          if-no-files-found: error

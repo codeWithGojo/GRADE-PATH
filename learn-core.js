@@ -124,6 +124,46 @@
     }
   };
 
+  /* ---------- Shared solvers for the larger formula library (formulas-more.js) ---------- */
+
+  /* Power-law relation: out = k × Π factor^power. Solves for the output or any factor.
+     spec: { out, k = 1, kText, factors: [[symbol, power], ...], units: { symbol: unit } } */
+  function power(spec) {
+    const { out, k = 1, kText = k === 1 ? "" : format(k), factors, units } = spec;
+    const term = ([sym, p]) => sym + (p === 1 ? "" : p === 2 ? "²" : p === 3 ? "³" : p === -1 ? "⁻¹" : "^" + p);
+    const rhs = (kText ? kText + " × " : "") + factors.map(term).join(" × ");
+    return (target, v) => {
+      const symbols = [out, ...factors.map(f => f[0])];
+      if (!symbols.includes(target)) return { error: "Choose a quantity to solve for." };
+      const known = symbols.filter(sym => sym !== target);
+      const check = need(v, known); if (check) return check;
+      if (target === out) {
+        const value = k * factors.reduce((acc, [sym, p]) => acc * Math.pow(v[sym], p), 1);
+        if (!finite(value)) return { error: "These values don't give a real answer." };
+        return { value, unit: units[out], steps: [out + " = " + rhs, out + " = " + (kText ? kText + " × " : "") + factors.map(([sym, p]) => "(" + format(v[sym]) + ")" + (p === 1 ? "" : p === 2 ? "²" : p === 3 ? "³" : "^" + p)).join(" × "), out + " = " + format(value) + " " + units[out]] };
+      }
+      const [, p] = factors.find(f => f[0] === target);
+      const rest = factors.filter(f => f[0] !== target);
+      const divisor = k * rest.reduce((acc, [sym, q]) => acc * Math.pow(v[sym], q), 1);
+      if (divisor === 0 || !finite(divisor)) return { error: "Those values make a divisor zero." };
+      const base = v[out] / divisor;
+      if (base < 0 && p % 2 === 0) return { error: "No real answer: that would need the square root of a negative number." };
+      const value = p === 1 ? base : Math.sign(base) * Math.pow(Math.abs(base), 1 / p);
+      if (!finite(value)) return { error: "These values don't give a real answer." };
+      const restText = (kText ? kText + " × " : "") + rest.map(term).join(" × ") || "1";
+      const isolate = p === 1 ? target + " = " + out + " ÷ (" + restText + ")" : p === 2 ? target + " = √(" + out + " ÷ (" + restText + "))" : p === -1 ? target + " = (" + restText + ") ÷ " + out : target + " = (" + out + " ÷ (" + restText + "))^(1/" + p + ")";
+      return { value, unit: units[target], steps: [out + " = " + rhs, isolate, target + " = " + format(value) + " " + units[target]] };
+    };
+  }
+
+  const extraInputs = {};
+  /* Adds a solver at runtime. fn(target, values) → { value, unit, steps } | { error }. inputs(target) optional. */
+  function define(id, fn, inputs) {
+    solvers[id] = fn;
+    if (inputs) extraInputs[id] = inputs;
+    if (!solverIds.includes(id)) solverIds.push(id);
+  }
+
   function solve(topicId, target, values) {
     const solver = solvers[topicId];
     if (!solver) return { error: "No calculator for this topic yet." };
@@ -134,10 +174,12 @@
 
   /* Which known values a learner must enter to solve for `target`. */
   function inputsFor(topicId, target, solveFor) {
+    if (extraInputs[topicId]) return extraInputs[topicId](target);
     if (topicId === "axial-stress") return ["F", "A", "ΔL", "L₀"];
     if (topicId === "flexure") return target === "M" ? ["σ", "y", "I"] : ["M", "y", "I"];
     return solveFor.filter(symbol => symbol !== target);
   }
 
-  root.GradePathLearnCore = { solve, format, inputsFor, solvers: Object.keys(solvers) };
+  const solverIds = Object.keys(solvers);
+  root.GradePathLearnCore = { solve, format, inputsFor, solvers: solverIds, power, define, need, nonZero, positive };
 })(typeof window === "undefined" ? globalThis : window);

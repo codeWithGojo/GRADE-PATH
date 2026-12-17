@@ -1,9 +1,9 @@
 /* Cache only public study tools. Account and provider responses always use the network. */
 const cacheName = "gradepath-shell-__BUILD__";
 const assets = ["/","/index.html","/tokens.css","/styles.css","/surfaces.css","/learn.css","/landing.css",
-  "/core.js","/catalog.js","/learn-core.js","/learn-content.js","/learn.js","/landing.js","/app.js","/grades.js",
-  "/school.js","/study.js","/exams.js","/online.js","/lab.js","/projects.js","/experience.js",
-  "/surfaces.js","/appearance.js","/account-lifecycle-ui.js","/runner.html","/favicon.svg",
+  "/routes.js","/core.js","/retention.js","/quota.js","/catalog.js","/bank.js","/bank-content.js","/frequency.js","/cbt.js","/cbt-ui.js","/library-ui.js","/schools.js","/schools-ui.js","/cbt.css","/learn-core.js","/learn-content.js","/history-study.js","/history-extra.js","/history-peoples.js","/history-diagrams.js","/formulas-more.js","/languages-content.js","/learn.js","/landing.js","/app.js","/grades.js",
+  "/school.js","/study.js","/exams.js","/online.js","/ai-lab.js","/ai-lab-ui.js","/project-ideas.js","/projects.js","/experience.js",
+  "/surfaces.js","/pal-mascot.js","/appearance.js","/account-lifecycle-ui.js","/favicon.svg",
   "/vendor/fonts/fraunces.woff2","/vendor/fonts/fraunces-italic.woff2","/vendor/fonts/inter.woff","/vendor/pdf.min.mjs","/vendor/pdf.worker.min.mjs"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(assets)));
@@ -16,8 +16,14 @@ self.addEventListener("activate", event => {
     await self.clients.claim();
   })());
 });
+/* Page addresses (/nigerian-history, /formulas …) are all the same app: offline, serve the cached shell. */
+const pagePaths = ["/workspace","/cgpa-calculator","/school-results","/exam-prep","/final-year-projects","/study-room","/study-calendar","/jamb-cbt","/question-library","/practice","/ai-testing-lab","/study-pal","/nigerian-history","/formulas","/for-schools","/account"];
 self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
+  if (event.request.mode === "navigate" && url.origin === self.location.origin && pagePaths.includes(url.pathname.replace(/\/$/, ""))) {
+    event.respondWith(fetch(event.request).catch(async () => (await (await caches.open(cacheName)).match("/index.html")) || Response.error()));
+    return;
+  }
   if (event.request.method !== "GET" || url.origin !== self.location.origin || !assets.includes(url.pathname)) return;
   event.respondWith((async () => {
     const cached = await (await caches.open(cacheName)).match(url.pathname);

@@ -1,0 +1,21 @@
+:root { --bg: #0b0b0c; --card: #18171a; --line: #2e2c31; --ink: #f5f2ec; --muted: #b1aca4; --red: #c8102e; --red-text: #ff6b7c; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 3px solid var(--red); background: #000; }
+header strong { font-family: Georgia, serif; font-size: 1.2rem; }
+main { padding: 18px 20px; display: grid; gap: 14px; max-width: 1000px; margin: 0 auto; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+h2 { font-family: Georgia, serif; font-weight: 500; margin: 0 0 8px; } h3 { margin: 0; font-size: .9rem; color: var(--muted); font-weight: 600; }
+.hero { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; }
+.url { font: 700 1.9rem/1.2 ui-monospace, Consolas, monospace; color: var(--red-text); margin: 6px 0; word-break: break-all; }
+#qr { width: 220px; height: 220px; border-radius: 10px; background: #fff; padding: 6px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.big { font: 600 2rem/1.2 Georgia, serif; margin: 6px 0 0; }
+.help, .status { color: var(--muted); margin: 6px 0; } .status.error { color: var(--red-text); font-weight: 600; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+button { font: inherit; min-height: 42px; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line); background: #222; color: var(--ink); cursor: pointer; }
+button.primary { background: var(--red); border-color: var(--red); font-weight: 700; } button:disabled { opacity: .5; cursor: default; }
+label { display: grid; gap: 4px; margin-bottom: 10px; font-weight: 600; }
+input { font: inherit; padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: #000; color: var(--ink); }
+.pill { padding: 3px 10px; border-radius: 999px; background: #2a2a2e; font-size: .85rem; } .pill.on { background: #134d2a; } .pill.off { background: #4d1320; }
+#backup-list { margin: 8px 0 0; padding-left: 1.2em; color: var(--muted); font-size: .9rem; }

@@ -72,7 +72,7 @@
   byId("home-sample").addEventListener("click", event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    window.addEventListener("hashchange", () => {
+    window.addEventListener("gradepath-navigate", () => {
       if (loadSample()) window.dispatchEvent(new CustomEvent("gradepath-edit-results", { detail: "grade-form" }));
     }, { once: true });
     GP.go("grades");
@@ -250,14 +250,6 @@
       ctx.fill();
     });
     ctx.fillStyle = colors.getPropertyValue("--muted").trim();
-    if (projection !== null && data.length) {
-      ctx.setLineDash([5, 4]);
-      ctx.beginPath();
-      ctx.moveTo(x(data.length - 1), y(data.at(-1).cumulative.gpa));
-      ctx.lineTo(x(data.length), y(projection));
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
     ctx.fillText(data.length === 1 ? "1 semester" : "First semester", inset.x, height - 5);
     if (count > 1 && width > 230) {
       const label = projection === null ? "Latest semester" : "Hypothetical finish";

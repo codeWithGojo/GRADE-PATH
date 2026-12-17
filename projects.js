@@ -1,14 +1,12 @@
 (function () {
   "use strict";
   const { C, byId, el, state, commit, status } = GP;
-  const ideas = [
-    ["Campus equipment booking", "Web", "Beginner", "Low", "3–5 weeks", "Build a booking calendar, availability checks and an approval queue. Use HTML, JavaScript and SQLite. Test conflicting bookings."],
-    ["Campus complaints and repairs tracker", "Web", "Intermediate", "Low", "4–7 weeks", "Track reports and repairs across departments. Build student and staff roles and test who can see each report."],
-    ["Lecture attendance dashboard", "Data", "Beginner", "Low", "3–5 weeks", "Use synthetic attendance CSVs to chart patterns and flag missing records. Build with Python or JavaScript."],
-    ["Campus shuttle demand analysis", "Data", "Intermediate", "Low", "4–7 weeks", "Compare simple demand forecasts with a baseline using anonymous counts by stop and hour. Document error on held-out weeks."],
-    ["Classroom comfort monitor", "IoT", "Intermediate", "Hardware required", "4–7 weeks", "Use an ESP32 and a temperature and humidity sensor to log readings. Test sensor accuracy and what happens when Wi-Fi drops."],
-    ["Water tank level dashboard", "IoT", "Intermediate", "Hardware required", "4–7 weeks", "Measure water levels on a small test rig with an ESP32 and a distance sensor. Compare readings with manual measurements."]
-  ];
+  const ideas = window.GradePathProjectIdeas || [];
+  /* Area and difficulty filters are built from the ideas themselves. */
+  for (const [id, values] of [["project-area", [...new Set(ideas.map(idea => idea[1]))]], ["project-level", ["Beginner", "Intermediate", "Advanced"].filter(level => ideas.some(idea => idea[2] === level))]]) {
+    const select = byId(id);
+    select.replaceChildren(select.options[0], ...values.map(value => new Option(value, value)));
+  }
   const field = id => byId(id).value.trim();
   const button = (label, fn) => GP.clickButton(label, fn, "quiet");
 
