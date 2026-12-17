@@ -1,7 +1,7 @@
 // Opens the School Box database and applies migrations. WAL + synchronous=FULL: every committed answer
 // survives a power cut (the trade-off is a little speed, which a classroom of 50 never notices).
 import { Database } from "./sqlite.js";
-import { drizzle } from "drizzle-orm/better-sqlite3";
+import { drizzle } from "./drizzle.js";
 import { migrate } from "drizzle-orm/better-sqlite3/migrator";
 import { fileURLToPath } from "node:url";
 import { sqliteSchema } from "./schema.js";
