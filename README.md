@@ -8,7 +8,7 @@ GradePath supports separate **University** and **Secondary** modes. Switch modes
 
 The V4 interface uses a red / black / warm-white system defined in `tokens.css`: signal red for University, burgundy for Secondary, with light and dark themes. Headlines use Fraunces and body text uses Inter, both bundled locally under the SIL Open Font License in `vendor/fonts/`. Motion is reduced when the device requests it.
 
-The **Learn** section adds **Nigerian History** (source-cited stories with a region map, an evidence key and the language-course roadmap) and the **Formula library** (secondary and university formulas with tested calculators). Both are labelled as drafts until a subject expert reviews them. The landing page is built from replaceable sections; see [the section map](docs/LANDING_SECTIONS.md).
+The **Learn** section adds **Nigerian History** (source-cited stories with a region map, an evidence key and the language-course roadmap) and the **Formula library** (secondary and university formulas with tested calculators). Both are labelled as drafts until a subject expert reviews them. AI Study Pal can also research JAMB subject combinations, O'Level requirements and university cutoffs from current JAMB and university pages, with official source links. The landing page is built from replaceable sections; see [the section map](docs/LANDING_SECTIONS.md).
 
 ### What is live
 
