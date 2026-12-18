@@ -24,6 +24,21 @@ function createPanel() {
 }
 
 app.whenReady().then(async () => {
+  if (process.argv.includes("--verify-native-sqlite")) {
+    try {
+      const { openDatabase } = await import("../src/db.js");
+      const { sqlite } = openDatabase(":memory:");
+      const row = sqlite.prepare("SELECT sqlite_version() AS version").get();
+      if (!row?.version) throw new Error("SQLite returned no version.");
+      sqlite.close();
+      console.log("Packaged better-sqlite3 opened and migrated successfully (SQLite " + row.version + ").");
+      app.quit();
+    } catch (error) {
+      console.error("Packaged better-sqlite3 smoke check failed:", error);
+      app.exit(1);
+    }
+    return;
+  }
   controller = createController({ databasePath: join(app.getPath("userData"), "school-box.sqlite"), port: Number(process.env.PORT) || 3000 });
   ipcMain.handle("box:status", async () => withQr(controller.status()));
   ipcMain.handle("box:start", async () => withQr(await controller.start()));

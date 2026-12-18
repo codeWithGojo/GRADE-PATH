@@ -1,0 +1,50 @@
+name: School Box portable build
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "school-box/**"
+      - ".github/workflows/school-box-portable.yml"
+  workflow_dispatch:
+
+jobs:
+  build-windows-portable:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: school-box
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: school-box/package-lock.json
+      - name: Install and rebuild for Electron
+        run: npm ci
+      - name: Build portable Windows app
+        run: npm run dist:portable
+      - name: Verify unpacked native SQLite module
+        shell: pwsh
+        run: |
+          $module = Join-Path $PWD "dist\win-unpacked\resources\app.asar.unpacked\node_modules\better-sqlite3"
+          $package = Join-Path $module "package.json"
+          if (!(Test-Path -LiteralPath $package)) { throw "better-sqlite3 package is missing from app.asar.unpacked." }
+          $native = Get-ChildItem -LiteralPath $module -Recurse -Filter "*.node" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (!$native) { throw "better-sqlite3 native binary is missing from app.asar.unpacked." }
+          Write-Host "Verified package: $module"
+          Write-Host "Verified native binary: $($native.FullName)"
+      - name: Smoke-check the packaged Drizzle driver
+        shell: pwsh
+        run: |
+          $app = Join-Path $PWD "dist\win-unpacked\GradePath School Box.exe"
+          & $app --verify-native-sqlite --disable-gpu
+          if ($LASTEXITCODE -ne 0) { throw "Packaged Electron failed to load better-sqlite3 through the Drizzle driver." }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gradepath-school-box-windows-portable
+          path: |
+            school-box/dist/*.exe
+            school-box/dist/win-unpacked/resources/app.asar.unpacked/node_modules/better-sqlite3/**
+          if-no-files-found: error

@@ -451,7 +451,9 @@
     byId("tutor-code-label").hidden = tutorMode.value !== "code";
     byId("tutor-note-label").hidden = !["notes", "quiz", "flashcards"].includes(tutorMode.value);
     byId("tutor-note").required = ["notes", "flashcards"].includes(tutorMode.value);
-    const line = "Sending shares your question and any selected notes or code with the AI provider.";
+    const line = tutorMode.value === "admissions"
+      ? "This mode searches the web for current JAMB IBASS and university information. Your question is sent to the AI provider; use the official source links to verify admission details."
+      : "Sending shares your question and any selected notes or code with the AI provider.";
     byId("tutor-context").textContent = examContext ? "Focus: " + examContext.exam + " · " + examContext.subject + ". " + line : line;
   }
 
@@ -545,10 +547,17 @@
       sourceList.replaceChildren();
       for (const source of result.sources) {
         const item = el("div", undefined, "row");
-        item.append(el("strong", source.title + " · " + source.location), el("p", source.excerpt, "secondary"));
+        if (source.url) {
+          const link = el("a", source.title || "Official source");
+          link.href = source.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          item.append(link);
+        } else item.append(el("strong", source.title + " · " + source.location));
+        if (source.excerpt) item.append(el("p", source.excerpt, "secondary"));
         sourceList.append(item);
       }
-      if (sourceList.children.length) sourceList.prepend(el("h3", "Referenced notes"));
+      if (sourceList.children.length) sourceList.prepend(el("h3", mode === "admissions" ? "Official pages found" : "Referenced notes"));
       const quizTopic = examContext ? examContext.exam + " · " + examContext.subject : (course || C.clean(question, 40)) + " · AI practice";
       quizDraft = result.questions.map(question => C.questionRecord({
         ...question, course, topic: quizTopic, subject: examContext?.subject || "",
