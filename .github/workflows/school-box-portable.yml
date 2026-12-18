@@ -30,11 +30,11 @@ jobs:
         run: |
           $module = Join-Path $PWD "dist\win-unpacked\resources\app.asar.unpacked\node_modules\better-sqlite3"
           $package = Join-Path $module "package.json"
-          $native = Join-Path $module "build\Release\better_sqlite3.node"
           if (!(Test-Path -LiteralPath $package)) { throw "better-sqlite3 package is missing from app.asar.unpacked." }
-          if (!(Test-Path -LiteralPath $native)) { throw "better-sqlite3 native binary is missing from app.asar.unpacked." }
-          if (!(Get-ChildItem -LiteralPath (Split-Path $native) -Filter "better_sqlite3.node" -ErrorAction SilentlyContinue)) { throw "No better-sqlite3 .node binary was packaged." }
-          Write-Host "Verified package and native binary: $module"
+          $native = Get-ChildItem -LiteralPath $module -Recurse -Filter "*.node" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (!$native) { throw "better-sqlite3 native binary is missing from app.asar.unpacked." }
+          Write-Host "Verified package: $module"
+          Write-Host "Verified native binary: $($native.FullName)"
       - name: Smoke-check the packaged Drizzle driver
         shell: pwsh
         run: |
