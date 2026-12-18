@@ -21,8 +21,6 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: school-box/package-lock.json
-      - name: Allow native module install scripts
-        run: npm install-scripts approve electron better-sqlite3
       - name: Install and rebuild for Electron
         run: npm ci
       - name: Build portable Windows app
