@@ -10,16 +10,24 @@ import { schools, schoolMemberships, auditLog, SCHOOL_ROLES } from "./tenancy-sc
 const SLUG = /^[a-z0-9]([a-z0-9-]{1,38}[a-z0-9])$/;
 const noAccess = () => new AppError(403, "You don't have access to this school.");
 const code = error => error?.code ?? error?.cause?.code;
+// Long enough for a broadsheet or a 500-result School Box batch, short enough that a stuck query frees its connection.
+const STATEMENT_TIMEOUT = "15s";
+const IDLE_TIMEOUT = "30s";
 
 /* db: a Drizzle Postgres database (node-postgres in production, PGlite in tests). */
 export function createTenancy(db, { now = () => Date.now(), newId = () => randomUUID() } = {}) {
   let roleChecked = false;
 
-  /* RLS is silently skipped for superusers and BYPASSRLS roles, so refuse to run as one. */
+  /* RLS is silently skipped for superusers and BYPASSRLS roles, so refuse to run as one, or as a role that is a member
+     of one (it could SET ROLE to it), or as the owner of a school table (an owner can turn RLS off). */
   async function checkRole(tx) {
     if (roleChecked) return;
-    const { rows } = await tx.execute(sql`SELECT rolsuper, rolbypassrls FROM pg_roles WHERE rolname = current_user`);
-    if (!rows[0] || rows[0].rolsuper || rows[0].rolbypassrls) {
+    const { rows } = await tx.execute(sql`SELECT
+        bool_or(r.rolsuper OR r.rolbypassrls) AS unsafe,
+        EXISTS (SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+          WHERE n.nspname = 'gradepath' AND pg_has_role(current_user, c.relowner, 'MEMBER')) AS owns_tables
+      FROM pg_roles r WHERE pg_has_role(current_user, r.oid, 'MEMBER')`);
+    if (!rows[0] || rows[0].unsafe !== false || rows[0].owns_tables) {
       throw new Error("Tenancy needs a database role without superuser or BYPASSRLS. See docs/TENANCY.md.");
     }
     roleChecked = true;
@@ -28,7 +36,10 @@ export function createTenancy(db, { now = () => Date.now(), newId = () => random
   async function withContext({ userId = "", schoolId = "", platform = false, credentialHash = "" }, work) {
     return db.transaction(async tx => {
       await checkRole(tx);
-      await tx.execute(sql`SELECT set_config('app.user_id', ${String(userId)}, true),
+      // Transaction-local only (is_local = true): nothing survives into the next request on a pooled connection.
+      await tx.execute(sql`SELECT set_config('statement_timeout', ${STATEMENT_TIMEOUT}, true),
+        set_config('idle_in_transaction_session_timeout', ${IDLE_TIMEOUT}, true),
+        set_config('app.user_id', ${String(userId)}, true),
         set_config('app.school_id', ${String(schoolId)}, true), set_config('app.platform', ${platform ? "on" : ""}, true),
         set_config('app.credential_hash', ${String(credentialHash)}, true)`);
       return work(tx);

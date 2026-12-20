@@ -129,8 +129,10 @@ test("device tables are walled off: no context sees nothing, a credential hash f
   assert.equal((await db.select().from(examResults)).length, 0);
   const rows = await tenancy.withContext({ credentialHash: "0".repeat(64) }, tx => tx.select().from(deviceCredentials));
   assert.equal(rows.length, 0);
-  await assert.rejects(tenancy.withContext({ schoolId: alpha.id }, tx => tx.execute(sql`UPDATE gradepath.exam_results SET score = 0`))
-    .then(r => { if (r.affectedRows || r.rowCount) throw new Error("edited"); throw new Error("no-op"); }), /no-op/, "results can't be edited");
+  // The app role has no UPDATE or DELETE privilege on synced results at all (migration 009).
+  const denied = error => /permission denied/.test(error.cause?.message ?? error.message);
+  await assert.rejects(tenancy.withContext({ schoolId: alpha.id }, tx => tx.execute(sql`UPDATE gradepath.exam_results SET score = 0`)), denied, "results can't be edited");
+  await assert.rejects(tenancy.withContext({ schoolId: alpha.id }, tx => tx.execute(sql`DELETE FROM gradepath.exam_results`)), denied, "results can't be deleted");
 });
 
 test("result validation", () => {

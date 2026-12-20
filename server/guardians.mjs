@@ -224,7 +224,7 @@ export function createGuardians(tenancy, academics, {
       await tx.execute(sql`INSERT INTO gradepath.announcements(id, school_id, class_id, title, body, created_by, created_at)
         VALUES (${id}, ${schoolId}, ${classId}, ${title}, ${body}, ${user.id}, ${now()})`);
       const school = await one(tx, sql`SELECT name FROM gradepath.schools WHERE id = ${schoolId}`);
-      const { created } = await notifyGuardiansOf(tx, schoolId, students, { kind: "announcement", title: () => school.name + ": " + title, body: () => body, ref: t => "announcement:" + id + ":" + t.student_id });
+      const { created } = await notifyGuardiansOf(tx, schoolId, students, { kind: "announcement", title: () => school.name + ": " + title, body: () => body, ref: () => "announcement:" + id });
       await tenancy.audit(tx, { schoolId, actorId: user.id, action: "announcement.post", target: id, detail: { classId } });
       return { id, created };
     });
@@ -432,8 +432,9 @@ export function createGuardians(tenancy, academics, {
     return withChild(user, studentId, async (tx, who, schoolId) => {
       const card = await academics.publishedCardIn(tx, schoolId, String(studentId), String(termId || ""));
       if (!card) throw new AppError(404, "This report card isn't published yet.");
-      await log(tx, { schoolId, guardianId: who.guardian_id, userId: user.id, studentId: String(studentId), action: "view.report_card", detail: card.term.id });
-      return card;
+      await log(tx, { schoolId, guardianId: who.guardian_id, userId: user.id, studentId: String(studentId), action: "view.report_card", detail: card.term.name });
+      // Minimum necessary: other students' highest and lowest marks aren't part of a parent's copy.
+      return { ...card, subjects: card.subjects.map(({ highest, lowest, ...subject }) => subject) };
     });
   }
 

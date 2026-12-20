@@ -71,3 +71,19 @@ comments and attendance; publish, a save from the stale sheet refused, unlock re
 
 Not tested: the printed report card on paper (print layout only seen in code, not in a print preview); Neon; large
 classes (e.g. 60 students × 15 subjects) for speed.
+
+## Phase 6: parent portal (20 Dec 2026, branch `feat/saas-phase-6-parent-portal`)
+
+| Suite | Result | What it covers |
+|---|---|---|
+| `npm test` (web) | see PROGRESS.md for the latest count | Includes the suites below |
+| `test/guardians.test.mjs` | 6 pass | Code + matching email + consent (and verified email when required); admission number/id alone gives nothing; two guardians for one child, three children for one guardian, a later child needs fresh consent or can be declined; nothing until published, then the card (without highest/lowest); results notices once per child and term, emails without marks, email opt-out; announcement audiences and one copy per parent; notice permissions; admin unlink, parent withdrawal and suspension stop access and notices; access log append-only; another school sees no guardian, link, notice or log rows |
+| `test/guardian-api.test.mjs` | 1 pass | The parent flow over HTTP, including publish → notification and withdrawal |
+| `test/gateway.test.mjs` | pass | Guardian and notification paths allowed, look-alikes refused |
+
+Manual (local server on PGlite, test accounts, browser pane): as a parent, entered the school's code, saw the school and
+both children, was refused without consent, then linked; after the school published, two "report card is ready" notices
+appeared and Ada's page showed her published term, report card and School Box test. As the owner: the guardian shows as
+joined with both links, the access log lists each view, and an announcement reached the parent.
+
+Not tested: real email delivery through Resend; Neon; the printed parent report card on paper.
