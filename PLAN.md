@@ -13,7 +13,7 @@ Branch: `feat/phase-1-exam-core`. Constraints kept: no framework, no new runtime
 | `cbt-ui.js` | `#cbt` page: subject picker, question grid, calculator, keyboard A–D / N / P / S, timer, submit, results breakdown. |
 | `library-ui.js` | `#library` page: browse by exam/year/subject/topic, hot topics + heat strip, priority list, start a practice set in CBT engine. |
 | `cbt.css` | Styles for CBT and library using existing tokens. |
-| `migrations/drafts/004_question_bank.{up,down}.sql` | **Draft** cloud schema (passages, questions). Outside `migrations/postgres` so nobody applies it by accident. |
+| `migrations/drafts/question_bank.{up,down}.sql` | **Draft** cloud schema (passages, questions). Outside `migrations/postgres` so nobody applies it by accident. |
 | `test/bank.test.mjs`, `test/frequency.test.mjs`, `test/cbt.test.mjs`, `test/landing-mini-gpa.test.mjs` | Logic tests. |
 
 ## Changed files
