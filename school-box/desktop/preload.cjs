@@ -5,6 +5,12 @@ contextBridge.exposeInMainWorld("box", {
   start: () => ipcRenderer.invoke("box:start"),
   stop: () => ipcRenderer.invoke("box:stop"),
   createAdmin: input => ipcRenderer.invoke("box:create-admin", input),
+  listAdmins: () => ipcRenderer.invoke("box:list-admins"),
+  resetAdminPin: staffId => ipcRenderer.invoke("box:reset-admin-pin", staffId),
+  updateState: () => ipcRenderer.invoke("box:update-state"),
+  checkForUpdate: () => ipcRenderer.invoke("box:update-check"),
+  installUpdate: () => ipcRenderer.invoke("box:update-install"),
+  onUpdate: listener => ipcRenderer.on("box:update", (event, state) => listener(state)),
   backup: choose => ipcRenderer.invoke("box:backup", choose),
   openStaff: () => ipcRenderer.invoke("box:open-staff")
 });

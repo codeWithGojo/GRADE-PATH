@@ -163,3 +163,17 @@ Order chosen by Claude (owner said "your choice"):
 - Not done: Yoruba and Igbo (need a native-speaker writer), more items per topic, CRS/Government/Geography (no syllabus given).
 - Uploaded past-question PDFs were NOT imported (licence unknown; content rule: originals only).
 - Next: teacher review of the new items; launch-readiness items (error logging, backups, privacy/terms, checklist).
+
+## 2026-12-20: Admin PIN recovery + error logging (branch feat/admin-recovery-error-logging)
+- Done: School Box "Forgot an admin PIN?" in the desktop window only (server PC). New 8-digit PIN shown once,
+  old PIN rejected, that admin signed out everywhere, action written to the change log. Not reachable over the LAN.
+- Done: errors.js reports uncaught browser errors to POST /api/client-error (5 per page, deduped, offline-safe);
+  server/errors.mjs redacts emails, long numbers and secrets and logs one JSON line. Server 500s now log
+  method, path, error type and source frame. No paid service; read them in the host's log viewer (Vercel → Logs).
+- Next: backup/restore guide, privacy policy + terms drafts, LAUNCH_CHECKLIST.md.
+- Done: School Box automatic updates (electron-updater + GitHub Releases). Installed (NSIS) copies check every
+  6 hours when online, download quietly, and install only when the owner clicks and the exam server is stopped.
+  Portable .exe cannot self-update. Release: bump school-box/package.json version, push tag school-box-vX.Y.Z;
+  .github/workflows/school-box-release.yml builds and publishes the installer.
+- Open: owner reports staff login refusing a correct PIN; not reproduced here (login works in a browser test).
+  Most likely the 10-minute lockout after 8 wrong PINs. Waiting for the exact message.

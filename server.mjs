@@ -20,12 +20,13 @@ import { issueToken, consumeToken, markVerified, exportAccount, deleteAccount } 
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 import Routes from "./routes.js";
+import { cleanClientReport, logEvent, serverFailure } from "./server/errors.mjs";
 export const staticFiles = new Map([
   ...Routes.routes.map(route => [route.path, "index.html"]),
   ["/", "index.html"], ["/index.html", "index.html"], ["/sw.js","sw.js"], ["/surfaces.js","surfaces.js"], ["/pal-mascot.js","pal-mascot.js"], ["/robots.txt", "robots.txt"], ["/sitemap.xml", "sitemap.xml"],
   ...["tokens", "styles", "surfaces", "learn", "landing", "cbt"].map(name => ["/" + name + ".css", name + ".css"]),
   ...["routes", "core", "catalog", "learn-core", "learn-content", "history-study", "history-extra", "history-peoples", "history-diagrams", "formulas-more", "languages-content", "learn", "landing", "account-lifecycle-ui", "app", "grades", "study", "exams", "ai-lab", "ai-lab-ui", "online", "school", "project-ideas", "projects", "experience", "appearance",
-    "bank", "bank-jamb", "bank-content", "frequency", "cbt", "cbt-ui", "library-ui", "retention", "quota", "schools", "schools-ui"].map(name => ["/" + name + ".js", name + ".js"]),
+    "errors", "bank", "bank-jamb", "bank-content", "frequency", "cbt", "cbt-ui", "library-ui", "retention", "quota", "schools", "schools-ui"].map(name => ["/" + name + ".js", name + ".js"]),
   ...["fraunces.woff2", "fraunces-italic.woff2", "inter.woff"].map(name => ["/vendor/fonts/" + name, "vendor/fonts/" + name]), ["/favicon.svg", "favicon.svg"], ["/vendor/pdf.min.mjs", "vendor/pdf.min.mjs"],
   ["/vendor/pdf.worker.min.mjs", "vendor/pdf.worker.min.mjs"]
 ]);
@@ -184,6 +185,15 @@ export function createApp(config, fetcher = globalThis.fetch) {
     }
 
     const origin = ["POST", "DELETE", "PUT"].includes(method) ? sameOrigin(request, config.publicOrigin) : "";
+    /* Browser errors (errors.js). Limited per IP; logged as one JSON line; nothing stored in the database. */
+    if (pathname === "/api/client-error" && method === "POST") {
+      await limit("client-error-" + clientIp(request), 30, 600_000);
+      const report = cleanClientReport(await jsonBody(request, 4000), origin);
+      if (report) logEvent("error", "client_error", report);
+      response.writeHead(204, { "Cache-Control": "no-store" });
+      response.end();
+      return;
+    }
     const user = await userFromSession(db, request);
     if (pathname === "/api/status" && method === "GET") {
       json(response, 200, await serviceStatus(user));
@@ -418,13 +428,14 @@ export function createApp(config, fetcher = globalThis.fetch) {
   const server = createServer({ requestTimeout: 40_000, headersTimeout: 15_000 }, (request, response) => {
     // SQLite shares one connection. Keep asynchronous statements from interleaving
     // with another local request inside an open transaction.
+    const started = Date.now();
     const pending = config.databaseUrl ? handle(request, response) : localQueue.then(() => handle(request, response));
     if (!config.databaseUrl) localQueue = pending.catch(() => {});
     pending.catch(error => {
       if (response.headersSent || response.destroyed) return;
       if (error instanceof AppError) json(response, error.status, { error: error.message });
       else {
-        console.error("GradePath request failed:", error.code || error.name);
+        logEvent("error", "server_error", { ...serverFailure(error, request, new URL(request.url, "http://localhost").pathname), ms: Date.now() - started });
         json(response, 500, { error: "GradePath could not complete this request." });
       }
     });
