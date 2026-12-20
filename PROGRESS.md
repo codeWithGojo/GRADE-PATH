@@ -153,3 +153,13 @@ Order chosen by Claude (owner said "your choice"):
 ## Fixes after the fact
 - Phase 1 new files were missing from the local Node server's `staticFiles` list (`server.mjs`), so `npm start` 404'd them.
   Fixed on `feat/phase-1-exam-core`; `test/assets.test.mjs` now checks build, service worker and server lists against `index.html`.
+
+## 2026-12-20: School Box packaging fix + JAMB-style originals (branch fix/school-box-native-sqlite)
+- Done: School Box packaging fixed on top of Codex's branch (postinstall in scripts, npmRebuild false,
+  shared/ CommonJS fix, extended self-check). Built portable .exe; packaged self-check passes on Linux.
+- Done: bank-jamb.js: owner's 15 chemistry items (verbatim) + 91 new originals for Mathematics, Physics,
+  Principles of Accounts, Islamic Studies, PHE, Music, Literature, Biology, Economics, Use of English.
+  All "GradePath original", draft until a teacher reviews them; options shuffled per item.
+- Not done: Yoruba and Igbo (need a native-speaker writer), more items per topic, CRS/Government/Geography (no syllabus given).
+- Uploaded past-question PDFs were NOT imported (licence unknown; content rule: originals only).
+- Next: teacher review of the new items; launch-readiness items (error logging, backups, privacy/terms, checklist).

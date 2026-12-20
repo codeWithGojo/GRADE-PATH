@@ -31,6 +31,8 @@ app.whenReady().then(async () => {
       const row = sqlite.prepare("SELECT sqlite_version() AS version").get();
       if (!row?.version) throw new Error("SQLite returned no version.");
       sqlite.close();
+      const { Bank, CBT } = await import("../src/shared.js");
+      if (typeof Bank.normalizeQuestion !== "function" || !CBT) throw new Error("Shared question engine did not load.");
       console.log("Packaged better-sqlite3 opened and migrated successfully (SQLite " + row.version + ").");
       app.quit();
     } catch (error) {

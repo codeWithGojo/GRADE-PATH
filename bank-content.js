@@ -105,7 +105,9 @@
     ...(extra || {})
   })).concat(theory);
 
-  const content = { passages, questions };
+  /* Original JAMB-style questions written to the syllabus (bank-jamb.js), loaded before this file. */
+  const jamb = typeof module !== "undefined" && module.exports ? require("./bank-jamb.js") : root.GradePathJamb;
+  const content = { passages, questions: jamb ? questions.concat(jamb.questions()) : questions };
   if (typeof module !== "undefined" && module.exports) module.exports = content;
   else root.GradePathBankContent = content;
 })(globalThis);

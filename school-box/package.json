@@ -14,9 +14,9 @@
     "copy-shared": "node scripts/copy-shared.js",
     "dist:win": "npm run copy-shared && electron-builder --win nsis --x64",
     "dist:portable": "npm run copy-shared && electron-builder --win portable --x64",
-    "rebuild:native:electron": "electron-rebuild -f -w better-sqlite3"
+    "rebuild:native:electron": "electron-rebuild -f -w better-sqlite3",
+    "postinstall": "node scripts/check-native.cjs"
   },
-  "postinstall": "electron-rebuild -f -w better-sqlite3",
   "dependencies": {
     "better-sqlite3": "^13.2.0",
     "drizzle-orm": "^0.45.4",
@@ -71,7 +71,8 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "GradePath School Box"
-    }
+    },
+    "npmRebuild": false
   },
   "allowScripts": {
     "electron@45.8.1": true,
