@@ -120,6 +120,7 @@ test("multiple guardians per child, a later child needs fresh consent, and only 
   assert.deepEqual(page.terms.map(t => [t.average, t.positionText, t.daysPresent]), [[80, "1st", 57]]);
   const card = await guardians.childReportCard(dad, kids[0].id, term.id);
   assert.deepEqual([card.subjects[0].total, card.subjects[0].components[comps[0].id], card.comments.formComment], [80, 30, "Steady work."]);
+  assert.ok(!("highest" in card.subjects[0]) && !("lowest" in card.subjects[0]), "other students' best and worst marks stay out");
   // Obi's class (SS1 Blue) isn't published: mum still can't see his card.
   await assert.rejects(guardians.childReportCard(mum, kids[1].id, term.id), /isn't published/);
 });
@@ -145,6 +146,7 @@ test("notifications: own only, mark read, email preference, permissions to send"
   await guardians.postAnnouncement(owner, school.id, { title: "Mid-term break", body: "School closes on Friday." });
   assert.deepEqual((await guardians.child(dad, kids[0].id)).announcements.map(a => a.title), ["Mid-term break", "JSS2 Red test"]);
   assert.deepEqual((await guardians.child(mum, kids[1].id)).announcements.map(a => a.title), ["Mid-term break"], "class notices go to that class only");
+  assert.equal((await guardians.notifications(mum)).notifications.filter(n => n.title === "Unity College: Mid-term break").length, 1, "one copy per parent, not per child");
 });
 
 test("revocation, withdrawal and suspension stop access at once; the access log is append-only", async () => {
