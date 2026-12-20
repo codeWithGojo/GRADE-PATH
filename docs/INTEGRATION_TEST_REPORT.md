@@ -33,3 +33,22 @@ Skipped: the School Box Electron window test (needs Playwright, not installed on
 - Against Neon itself (no Neon branch used); production role and grants.
 - The packaged Electron app with `safeStorage` on Windows (the encryption hook is unit-tested with a stand-in).
 - Many boxes syncing at once; very large batches on Vercel (function body limit 4.5 MB; batches are ≤100 results).
+
+## Phase 2: school records core (20 Dec 2026, branch `feat/saas-phase-2-school-core`)
+
+| Suite | Result | What it covers |
+|---|---|---|
+| `npm run lint` | 126 files, 0 failed | |
+| `npm test` (web) | 136 pass, 0 fail | Includes the suites below |
+| `test/school-core.test.mjs` | 4 pass | Sessions/terms/current term, class levels, duplicates; bulk students all-or-nothing with row numbers, enrolment, moves, leaving; invites (email match, single use, admin invites owner-only, revoke), teacher sees only their classes and no staff emails, removing a teacher clears links; another school can't read or change Alpha's rows even with Alpha's ids, and RLS blocks a direct insert into Alpha |
+| `test/school-api.test.mjs` | 4 pass | The same over HTTP, plus roster contents (only placed students, only four fields) and results linked to a cloud student only when that student belongs to the school |
+| `test/tenancy.test.mjs` | 13 pass | 004–006 roll back newest-first and re-apply |
+| School Box `npm test` | 53 pass, 5 skipped | Adds the roster test: nothing before a current term; new students get cards once; an existing box student with the same login ID is linked and keeps their PIN; re-running changes nothing; a result uploads linked to the cloud student |
+| `npm run build` | 60 files, 16 pages | |
+
+Manual (local server on PGlite, test accounts): created a school, session, term (made current), class, subject; a pasted
+list with a bad class was refused with the row named, then the fixed list added 3 students; invited a teacher, who
+registered with that email, joined with the code, and saw the read-only view with no students (no class yet). Box window:
+class-list status line and **Print login cards** checked with a stand-in bridge (printing stubbed).
+
+Not tested: Neon; Electron printing of login cards on the packaged app; 2,000-student imports for speed.

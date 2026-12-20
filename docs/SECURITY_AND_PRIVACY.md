@@ -30,12 +30,24 @@ review before schools are signed up (Nigeria Data Protection Act 2023).
 Device routes skip the browser same-origin check on purpose (they carry no cookies); they accept only the
 `Authorization: Device` header.
 
+## School records (Phase 2)
+
+| Item | Handling |
+|---|---|
+| Cross-school references | Every link between school tables is a `(school_id, id)` foreign key: Postgres rejects a class, enrolment or subject link that points into another school |
+| Staff invites | 24-byte random token, stored as SHA-256, 7 days, single use, only for the invited email; admin invites only by the owner; all in `audit_log` |
+| Teachers | See only students in classes they form-teach or teach a subject in; no staff emails; no editing |
+| Roster to School Box | Only id, admission no, full name, class of active, placed students in the current session |
+| New box students' PINs | Generated on the box; kept in memory for one print; never sent to the cloud or written to disk |
+
 ## Personal data held
 
 | Where | What | Who can see it |
 |---|---|---|
 | School Box (school's computer) | Student name, login id, class, PIN hash, answers, scores | Staff signed in to that box |
-| GradePath cloud (`exam_results`) | Student name, login id, class, exam title, score, per-subject breakdown, submit time, box id | That school's owner, admins, teachers |
+| GradePath cloud (`exam_results`) | Student name, login id, class, exam title, score, per-subject breakdown, submit time, box id, linked student id | That school's owner, admins, teachers |
+| GradePath cloud (`students`, `enrolments`) | Admission no, full name, gender and date of birth (both optional), status, class per session | Owner, admins; teachers for their classes, without date of birth |
+| GradePath cloud (`school_invites`) | Invited staff email and role | Owner, admins |
 
 The school is the data controller for its students' records; GradePath processes them on its behalf (owner decision,
 20 Dec 2026). Needed before launch: a data-processing agreement, a retention period for synced results, a way for a
@@ -43,7 +55,8 @@ school to export and delete its data, and a privacy notice for students and pare
 
 ## Known gaps
 
-- No retention or deletion job yet for synced results.
+- No retention or deletion job yet for synced results or for students who left.
+- Accepting an invite needs the matching signed-in email, not yet a verified one.
 - Rate limits are per IP; many schools behind one carrier NAT share a limit (generous enough for now).
 - Conflicts are recorded but not yet resolvable from the UI.
 - `exam_results.detail` is stored as received after validation of the top-level fields; its size is capped by the

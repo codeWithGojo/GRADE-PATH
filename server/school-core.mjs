@@ -271,7 +271,8 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
         .map(row => ({ id: row.id, admissionNo: row.admission_no, fullName: row.full_name, gender: row.gender,
           dateOfBirth: row.date_of_birth ? String(row.date_of_birth instanceof Date ? row.date_of_birth.toISOString().slice(0, 10) : row.date_of_birth).slice(0, 10) : null,
           status: row.status, classId: row.class_id, className: row.class_name }));
-      return rows.filter(row => (!visible || visible.includes(row.classId)) && (!classId || (classId === "none" ? !row.classId : row.classId === classId)));
+      return rows.filter(row => (!visible || visible.includes(row.classId)) && (!classId || (classId === "none" ? !row.classId : row.classId === classId)))
+        .map(row => visible ? { ...row, dateOfBirth: null } : row); // teachers don't need dates of birth
     });
   }
 

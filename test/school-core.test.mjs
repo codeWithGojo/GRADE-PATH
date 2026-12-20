@@ -98,7 +98,7 @@ test("staff invites: owner invites, only the invited email can accept, once; tea
   const ss2 = (await core.overview(owner, alpha.id)).classes.find(c => c.name === "SS2 Gold");
   await core.updateClass(owner, alpha.id, ss2.id, { formTeacherId: teacher.id });
   const seen = await core.listStudents(teacher, alpha.id);
-  assert.ok(seen.length === 2 && seen.every(s => s.className === "SS2 Gold"));
+  assert.ok(seen.length === 2 && seen.every(s => s.className === "SS2 Gold" && s.dateOfBirth === null));
   const theirView = await core.overview(teacher, alpha.id);
   assert.deepEqual(theirView.classes.map(c => c.name), ["SS2 Gold"]);
   assert.ok(theirView.staff.every(person => person.email === ""));
