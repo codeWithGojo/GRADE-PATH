@@ -48,14 +48,15 @@ test("migrations are numbered without gaps, apply once, and record each version"
   assert.deepEqual(recorded, files.map(file => file.version));
 });
 
-test("004 rolls back cleanly and re-applies, leaving existing tables alone", async () => {
+test("every migration from 004 on rolls back newest-first and re-applies, leaving existing tables alone", async () => {
   const pg = new PGlite();
   await migratePostgres(runner(pg));
   await pg.query("INSERT INTO gradepath.users(id, email, salt, password_hash, created) VALUES ('keep', 'keep@example.com', 's', 'h', 0)");
-  await pg.exec(await readFile(migrationsFolder + "004_tenancy.down.sql", "utf8"));
+  const later = (await pendingFiles()).filter(file => file.version >= 4).reverse();
+  for (const file of later) await pg.exec(await readFile(migrationsFolder + file.name.replace(".up.sql", ".down.sql"), "utf8"));
   assert.equal((await pg.query("SELECT to_regclass('gradepath.schools') AS t")).rows[0].t, null);
   assert.equal((await pg.query("SELECT count(*)::int AS n FROM gradepath.users")).rows[0].n, 1);
-  assert.deepEqual(await migratePostgres(runner(pg)), [4]);
+  assert.deepEqual(await migratePostgres(runner(pg)), later.map(file => file.version).reverse());
 });
 
 test("refuses to run as a role that bypasses row-level security", async () => {

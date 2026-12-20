@@ -25,11 +25,12 @@ export function createTenancy(db, { now = () => Date.now(), newId = () => random
     roleChecked = true;
   }
 
-  async function withContext({ userId = "", schoolId = "", platform = false }, work) {
+  async function withContext({ userId = "", schoolId = "", platform = false, credentialHash = "" }, work) {
     return db.transaction(async tx => {
       await checkRole(tx);
       await tx.execute(sql`SELECT set_config('app.user_id', ${String(userId)}, true),
-        set_config('app.school_id', ${String(schoolId)}, true), set_config('app.platform', ${platform ? "on" : ""}, true)`);
+        set_config('app.school_id', ${String(schoolId)}, true), set_config('app.platform', ${platform ? "on" : ""}, true),
+        set_config('app.credential_hash', ${String(credentialHash)}, true)`);
       return work(tx);
     });
   }
