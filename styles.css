@@ -517,9 +517,15 @@ meter::-moz-meter-bar { background: var(--accent); }
 
 @media print {
   body.ac-printing * { visibility: hidden; }
-  body.ac-printing #ac-card, body.ac-printing #ac-card * { visibility: visible; }
-  body.ac-printing #ac-card { position: absolute; inset: 0 auto auto 0; width: 100%; margin: 0; border: 0; color: #000; background: #fff; }
+  body.ac-printing .ac-print-target, body.ac-printing .ac-print-target * { visibility: visible; }
+  body.ac-printing .ac-print-target { position: absolute; inset: 0 auto auto 0; width: 100%; margin: 0; border: 0; color: #000; background: #fff; }
   body.ac-printing .ac-no-print, body.ac-printing .ac-no-print * { display: none; }
   body.ac-printing .ac-card-table th, body.ac-printing .ac-card-table td { border: 1px solid #999; padding: 3px 5px; font-size: 11px; }
   body.ac-printing .table-wrap { overflow: visible; }
 }
+
+/* Phase 6: Parents page (parents-ui.js) */
+#pp-notices li.pp-unread { font-weight: 600; }
+#pp-notices li.pp-unread::before { content: "● "; color: var(--accent, #c8102e); }
+#pp-pending .notice, #pp-consent { margin: 0.8rem 0; }
+#pp-child h3 { margin-top: 1.2rem; }

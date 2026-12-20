@@ -60,14 +60,15 @@ export function createGuardians(tenancy, academics, {
     return student;
   }
 
-  /* Creates notifications for the active, signed-up guardians of these students. Returns ids needing email. */
+  /* Creates notifications for the active, signed-up guardians of these students: { created, emailIds }. */
   async function notifyGuardiansOf(tx, schoolId, studentIds, { kind, title, body, ref }) {
-    if (!studentIds.length) return [];
+    if (!studentIds.length) return { created: 0, emailIds: [] };
     const targets = await rows(tx, sql`SELECT DISTINCT g.user_id, g.email_notices, l.student_id, s.full_name FROM gradepath.guardian_links l
       JOIN gradepath.guardians g ON g.id = l.guardian_id JOIN gradepath.students s ON s.id = l.student_id
       WHERE l.status = 'active' AND g.status = 'active' AND g.user_id IS NOT NULL
         AND l.student_id IN (${sql.join(studentIds.map(id => sql`${id}`), sql`, `)})`);
     const ids = [];
+    let created = 0;
     for (const target of targets) {
       const id = newId();
       const emailStatus = target.email_notices && channels.email?.enabled ? "pending" : "off";
@@ -75,9 +76,10 @@ export function createGuardians(tenancy, academics, {
         VALUES (${id}, ${schoolId}, ${target.user_id}, ${kind}, ${title(target).slice(0, 160)}, ${String(body(target)).slice(0, 2000)}, ${target.student_id},
           ${ref ? ref(target) : ""}, ${now()}, ${emailStatus})
         ON CONFLICT (user_id, kind, ref) WHERE ref <> '' DO NOTHING RETURNING id`);
+      created += inserted.length;
       if (inserted.length && emailStatus === "pending") ids.push(id);
     }
-    return ids;
+    return { created, emailIds: ids };
   }
 
   /* Emails waiting notifications (oldest first, at most `limit`). The email says something is ready, never the marks. */
@@ -222,12 +224,12 @@ export function createGuardians(tenancy, academics, {
       await tx.execute(sql`INSERT INTO gradepath.announcements(id, school_id, class_id, title, body, created_by, created_at)
         VALUES (${id}, ${schoolId}, ${classId}, ${title}, ${body}, ${user.id}, ${now()})`);
       const school = await one(tx, sql`SELECT name FROM gradepath.schools WHERE id = ${schoolId}`);
-      const emails = await notifyGuardiansOf(tx, schoolId, students, { kind: "announcement", title: () => school.name + ": " + title, body: () => body, ref: t => "announcement:" + id + ":" + t.student_id });
+      const { created } = await notifyGuardiansOf(tx, schoolId, students, { kind: "announcement", title: () => school.name + ": " + title, body: () => body, ref: t => "announcement:" + id + ":" + t.student_id });
       await tenancy.audit(tx, { schoolId, actorId: user.id, action: "announcement.post", target: id, detail: { classId } });
-      return { id, emails };
+      return { id, created };
     });
     await deliverPending({ limit: 100 });
-    return { id: result.id, notified: result.emails.length };
+    return { id: result.id, notified: result.created };
   }
 
   async function listAnnouncements(user, schoolId) {
@@ -259,11 +261,11 @@ export function createGuardians(tenancy, academics, {
           JOIN gradepath.classes c ON c.id = e.class_id WHERE e.student_id = ${student.id} AND c.form_teacher_id = ${user.id}`);
         if (!mine) throw new AppError(403, "Only this student's form teacher or a school admin can send this.");
       }
-      const emails = await notifyGuardiansOf(tx, schoolId, [student.id], { kind, title: () => title, body: () => body });
+      await notifyGuardiansOf(tx, schoolId, [student.id], { kind, title: () => title, body: () => body });
       const reached = (await one(tx, sql`SELECT count(*)::int AS n FROM gradepath.guardian_links l JOIN gradepath.guardians g ON g.id = l.guardian_id
         WHERE l.student_id = ${student.id} AND l.status = 'active' AND g.status = 'active' AND g.user_id IS NOT NULL`)).n;
       await tenancy.audit(tx, { schoolId, actorId: user.id, action: "notice." + kind, target: student.id });
-      return { reached, emails };
+      return { reached };
     });
     await deliverPending({ limit: 100 });
     return { guardians: result.reached };
@@ -275,17 +277,16 @@ export function createGuardians(tenancy, academics, {
       const lock = await one(tx, sql`SELECT l.status, c.name AS class_name, t.number, t.session_id, s.name AS session_name
         FROM gradepath.result_locks l JOIN gradepath.classes c ON c.id = l.class_id JOIN gradepath.terms t ON t.id = l.term_id
         JOIN gradepath.academic_sessions s ON s.id = t.session_id WHERE l.class_id = ${classId} AND l.term_id = ${termId}`);
-      if (lock?.status !== "published") return { emails: [] };
+      if (lock?.status !== "published") return { created: 0 };
       const students = (await rows(tx, sql`SELECT student_id FROM gradepath.enrolments WHERE class_id = ${classId} AND session_id = ${lock.session_id}`)).map(r => r.student_id);
       const termName = TERM_NAMES[lock.number] + " " + lock.session_name;
-      const emails = await notifyGuardiansOf(tx, schoolId, students, {
+      return notifyGuardiansOf(tx, schoolId, students, {
         kind: "results", title: t => firstName(t.full_name) + "'s " + termName + " report card is ready",
         body: () => "Results for " + lock.class_name + " have been published.", ref: t => "results:" + termId + ":" + t.student_id
       });
-      return { emails };
     });
     await deliverPending({ limit: 100 });
-    return { notified: result.emails.length };
+    return { notified: result.created };
   }
 
   /* ---------- guardian side ---------- */
@@ -392,7 +393,8 @@ export function createGuardians(tenancy, academics, {
         }
       });
     }
-    return { ...out, consentText: CONSENT_TEXT, consentVersion: CONSENT_VERSION };
+    const active = links.filter(l => l.guardian_status === "active");
+    return { ...out, emailNotices: active.length ? active.some(l => l.email_notices) : true, consentText: CONSENT_TEXT, consentVersion: CONSENT_VERSION };
   }
 
   /* One child's page: profile basics, published terms with averages/positions/attendance, School Box exam scores,

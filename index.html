@@ -61,6 +61,7 @@
   <script src="schools-ui.js" defer></script>
   <script src="school-admin-ui.js" defer></script>
   <script src="academics-ui.js" defer></script>
+  <script src="parents-ui.js" defer></script>
   <script src="landing.js" defer></script>
 </head>
 <body>
@@ -330,6 +331,7 @@
           <div class="nav-group">
             <p class="nav-label">You</p>
             <a href="#account">Account &amp; Plus</a>
+            <a href="#parents">Parents</a>
             <a href="#schools">For schools</a>
           </div>
         </nav>
@@ -1198,6 +1200,49 @@
                   </form>
                 </section>
               </details>
+              <details class="sa-section sa-admin" id="pg-guardians-section">
+                <summary>Parents and guardians</summary>
+                <p class="help">Add a parent with the email they'll sign in with and choose their children. GradePath gives you a one-time code to hand to them (on paper, by phone or by your own email). They need the code, that email and their own consent; an admission number alone never gives access.</p>
+                <form id="pg-add" novalidate>
+                  <div class="fields">
+                    <label class="field">Full name <input id="pg-name" maxlength="80" required></label>
+                    <label class="field">Email <input id="pg-email" type="email" maxlength="120" required></label>
+                    <label class="field">Phone (optional) <input id="pg-phone" maxlength="20" inputmode="tel"></label>
+                  </div>
+                  <div id="pg-children"></div>
+                  <div class="actions"><button id="pg-add-child" type="button">Add another child</button><button type="submit" class="primary">Add guardian</button></div>
+                </form>
+                <p id="pg-code" class="notice" hidden></p>
+                <ul id="pg-list" class="list"></ul>
+                <details id="pg-log-section">
+                  <summary>Who viewed what (guardian access log)</summary>
+                  <div class="table-wrap"><table id="pg-log"><thead><tr><th>When</th><th>Guardian</th><th>Child</th><th>What</th></tr></thead><tbody></tbody></table></div>
+                </details>
+              </details>
+              <details class="sa-section" id="pg-news-section">
+                <summary>Announcements and notices to parents</summary>
+                <form id="pg-announce" novalidate>
+                  <div class="fields">
+                    <label class="field">To <select id="pg-audience"></select></label>
+                    <label class="field full">Title <input id="pg-title" maxlength="120" required></label>
+                    <label class="field full">Message <textarea id="pg-body" rows="3" maxlength="2000" required></textarea></label>
+                  </div>
+                  <button type="submit" class="primary">Post announcement</button>
+                  <p class="help">Admins can post to the whole school; form teachers to their own class. Parents see it on their Parents page and get an email saying there's news (not the message itself).</p>
+                </form>
+                <ul id="pg-announcements" class="list"></ul>
+                <h4>Notice about one student</h4>
+                <form id="pg-notice" novalidate>
+                  <div class="fields">
+                    <label class="field">Student <select id="pg-notice-student"></select></label>
+                    <label class="field">Kind <select id="pg-notice-kind"><option value="attendance">Attendance</option><option value="academic">Academic</option></select></label>
+                    <label class="field full">Title <input id="pg-notice-title" maxlength="120" required></label>
+                    <label class="field full">Message <textarea id="pg-notice-body" rows="2" maxlength="2000" required></textarea></label>
+                  </div>
+                  <button type="submit">Send to their guardians</button>
+                  <p class="help">Goes only to guardians with an active, consented link. Form teachers can send for their own class.</p>
+                </form>
+              </details>
               <details class="sa-section sa-admin" id="sa-staff-section">
                 <summary>Staff</summary>
                 <form id="sa-invite-form" class="inline-form" novalidate>
@@ -1222,6 +1267,51 @@
               <p id="sa-sync" class="help"></p>
             </div>
             <p id="sa-status" class="status" role="status" aria-live="polite"></p>
+          </section>
+        </section>
+
+        <section class="page" id="parents" aria-labelledby="parents-heading" hidden>
+          <div class="page-heading"><p class="eyebrow">Parents and guardians</p><h1 id="parents-heading" tabindex="-1">Your children's school progress</h1><p>Results, report cards and notices that your child's school shares with you.</p></div>
+          <section class="card">
+            <p id="pp-intro" class="help">Sign in with the email your child's school has for you.</p>
+            <a class="button" id="pp-signin" href="#account" hidden>Sign in</a>
+            <div id="pp-main" hidden>
+              <form id="pp-code-form" class="inline-form" novalidate>
+                <label class="field">Got a code from the school? <input id="pp-code" maxlength="23" autocomplete="off" spellcheck="false" placeholder="ABCDE-FGHJK-MNPQR-STUVW" required></label>
+                <button type="submit">Check code</button>
+              </form>
+              <div id="pp-consent" class="notice" hidden>
+                <p id="pp-consent-what"></p>
+                <label class="sa-pick-row"><input id="pp-consent-box" type="checkbox"> <span id="pp-consent-text"></span></label>
+                <div class="actions"><button id="pp-link" type="button" class="primary">Link my children</button><button id="pp-cancel" type="button" class="quiet">Cancel</button></div>
+              </div>
+              <div id="pp-pending"></div>
+              <div class="section-head"><h2>Notifications</h2><span class="tag" id="pp-unread" hidden></span></div>
+              <ul id="pp-notices" class="list"></ul>
+              <div class="actions"><button id="pp-read-all" type="button" class="quiet">Mark all as read</button><label class="sa-pick-row"><input id="pp-email-pref" type="checkbox"> Email me when there's something new</label></div>
+              <h2>Your children</h2>
+              <ul id="pp-children" class="list"></ul>
+            </div>
+            <p id="pp-status" class="status" role="status" aria-live="polite"></p>
+          </section>
+          <section class="card" id="pp-child" hidden>
+            <div class="section-head"><h2 id="pp-child-name"></h2><button id="pp-child-close" type="button" class="quiet">Back</button></div>
+            <p id="pp-child-place" class="help"></p>
+            <h3>Progress by term</h3>
+            <p class="help">Only results the school has published appear here.</p>
+            <div class="table-wrap"><table id="pp-terms"><thead><tr><th>Term</th><th>Class</th><th>Average</th><th>Position</th><th>Attendance</th><th></th></tr></thead><tbody></tbody></table></div>
+            <section id="pp-card" class="ac-card" aria-label="Report card" hidden>
+              <div class="actions ac-no-print"><button id="pp-card-print" type="button" class="primary">Print report card</button><button id="pp-card-close" type="button" class="quiet">Close</button></div>
+              <article id="pp-card-body"></article>
+            </section>
+            <h3>School Box tests</h3>
+            <ul id="pp-exams" class="list"></ul>
+            <h3>Announcements</h3>
+            <ul id="pp-news" class="list"></ul>
+            <details><summary>Stop sharing this child's records with me</summary>
+              <p class="help">The school stops sharing straight away. To start again, ask the school for a new code.</p>
+              <button id="pp-withdraw" type="button">Withdraw my consent</button>
+            </details>
           </section>
         </section>
 

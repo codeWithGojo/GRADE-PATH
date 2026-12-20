@@ -25,12 +25,14 @@ import { createTenancyFromPool } from "./server/tenancy-pg.mjs";
 import { createDevices } from "./server/devices.mjs";
 import { createSchoolCore } from "./server/school-core.mjs";
 import { createAcademics } from "./server/academics.mjs";
+import { createGuardians } from "./server/guardians.mjs";
+import { createChannels } from "./server/digest.mjs";
 export const staticFiles = new Map([
   ...Routes.routes.map(route => [route.path, "index.html"]),
   ["/", "index.html"], ["/index.html", "index.html"], ["/sw.js","sw.js"], ["/surfaces.js","surfaces.js"], ["/pal-mascot.js","pal-mascot.js"], ["/robots.txt", "robots.txt"], ["/sitemap.xml", "sitemap.xml"],
   ...["tokens", "styles", "surfaces", "learn", "landing", "cbt"].map(name => ["/" + name + ".css", name + ".css"]),
   ...["routes", "core", "catalog", "learn-core", "learn-content", "history-study", "history-extra", "history-peoples", "history-diagrams", "formulas-more", "languages-content", "learn", "landing", "account-lifecycle-ui", "app", "grades", "study", "exams", "ai-lab", "ai-lab-ui", "online", "school", "project-ideas", "projects", "experience", "appearance",
-    "errors", "bank", "bank-jamb", "bank-content", "frequency", "cbt", "cbt-ui", "library-ui", "retention", "quota", "schools", "schools-ui", "school-admin-ui", "academics-ui"].map(name => ["/" + name + ".js", name + ".js"]),
+    "errors", "bank", "bank-jamb", "bank-content", "frequency", "cbt", "cbt-ui", "library-ui", "retention", "quota", "schools", "schools-ui", "school-admin-ui", "academics-ui", "parents-ui"].map(name => ["/" + name + ".js", name + ".js"]),
   ...["fraunces.woff2", "fraunces-italic.woff2", "inter.woff"].map(name => ["/vendor/fonts/" + name, "vendor/fonts/" + name]), ["/favicon.svg", "favicon.svg"], ["/vendor/pdf.min.mjs", "vendor/pdf.min.mjs"],
   ["/vendor/pdf.worker.min.mjs", "vendor/pdf.worker.min.mjs"]
 ]);
@@ -138,6 +140,8 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
     if (row.count > maximum) throw new AppError(429, "Too many requests. Try again later.");
   }
   const mailer = createMailer(config.mail ?? {}, fetcher);
+  /* Phase 6: guardians need a verified email wherever email is set up; notices go by email first (WhatsApp/SMS stubs). */
+  const guardians = tenancy ? createGuardians(tenancy, academics, { channels: createChannels({ mailer }), publicOrigin: config.publicOrigin, requireVerifiedEmail: mailer.enabled }) : null;
   const clientIp = request => (config.trustProxy && String(request.headers["x-gradepath-client-ip"] || "").slice(0, 64))
     || request.socket.remoteAddress || "unknown";
 
@@ -457,6 +461,25 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       json(response, 200, await schoolCore.acceptInvite(user, await jsonBody(request, 500)));
       return;
     }
+    /* Phase 6, guardian side: only the signed-in user's own consented links reach any student (server/guardians.mjs). */
+    const guardianRoute = /^\/api\/guardian\/(preview|accept|preferences|children)(?:\/([\w-]{1,64})(?:\/(respond|withdraw|report-cards)(?:\/([\w-]{1,64}))?)?)?$/.exec(pathname);
+    if (guardianRoute || pathname === "/api/notifications" || pathname === "/api/notifications/read") {
+      needSchools();
+      const [, area = "", itemId = "", action = "", termId = ""] = guardianRoute || [];
+      const body = size => jsonBody(request, size);
+      let result;
+      if (pathname === "/api/notifications" && method === "GET") result = await guardians.notifications(user);
+      else if (pathname === "/api/notifications/read" && method === "POST") result = await guardians.markRead(user, await body(5000));
+      else if (area === "preview" && method === "POST" && !itemId) { await limit("guardian-code-" + user.id, 20, 3_600_000); result = await guardians.previewInvite(user, await body(500)); }
+      else if (area === "accept" && method === "POST" && !itemId) { await limit("guardian-code-" + user.id, 20, 3_600_000); result = await guardians.acceptInvite(user, await body(500)); }
+      else if (area === "preferences" && method === "POST" && !itemId) result = await guardians.setPreferences(user, await body(200));
+      else if (area === "children" && method === "GET" && !itemId) result = await guardians.children(user);
+      else if (area === "children" && method === "GET" && itemId && !action) result = await guardians.child(user, itemId);
+      else if (area === "children" && method === "GET" && action === "report-cards" && termId) result = await guardians.childReportCard(user, itemId, termId);
+      else if (area === "children" && method === "POST" && action === "respond" && !termId) result = await guardians.respondToLink(user, itemId, await body(200));
+      else if (area === "children" && method === "POST" && action === "withdraw" && !termId) result = await guardians.withdrawConsent(user, itemId, await body(500));
+      if (result) { json(response, 200, result); return; }
+    }
     /* /api/schools/:schoolId/:area[/:itemId[/:action]]. Each handler checks role and school in Postgres. */
     const schoolRoute = /^\/api\/schools\/([\w-]{1,64})\/([a-z-]{3,20})(?:\/([\w-]{1,64})(?:\/([a-z-]{3,20}))?)?$/.exec(pathname);
     if (schoolRoute) {
@@ -496,9 +519,25 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
         "GET box-exams": async () => ({ exams: await academics.boxExams(user, schoolId, { classId: query.get("classId") || "", termId: query.get("termId") || "" }) }),
         "POST box-exams": async () => academics.importBoxScores(user, schoolId, await body(1000)),
         "GET broadsheet": () => academics.broadsheet(user, schoolId, { classId: query.get("classId") || "", termId: query.get("termId") || "" }),
-        "POST result-locks": async () => ({ lock: await academics.setLock(user, schoolId, await body(500)) }),
+        "POST result-locks": async () => {
+          const lock = await academics.setLock(user, schoolId, await body(500));
+          const notified = lock.status === "published" ? (await guardians.resultsPublished(user, schoolId, { classId: lock.classId, termId: lock.termId })).notified : 0;
+          return { lock, notified };
+        },
         "GET report-cards/:id": () => academics.reportCard(user, schoolId, { studentId: itemId, termId: query.get("termId") || "" }),
-        "POST report-cards/:id": async () => ({ comments: await academics.saveComments(user, schoolId, { ...(await body(3000)), studentId: itemId }) })
+        "POST report-cards/:id": async () => ({ comments: await academics.saveComments(user, schoolId, { ...(await body(3000)), studentId: itemId }) }),
+        // Phase 6: guardians, announcements and notices (server/guardians.mjs).
+        "GET guardians": async () => ({ guardians: await guardians.listGuardians(user, schoolId) }),
+        "POST guardians": async () => { await limit("guardian-add-" + user.id, 200, 3_600_000); return [201, await guardians.addGuardian(user, schoolId, await body(5000))]; },
+        "POST guardians/:id/invite": () => guardians.reinvite(user, schoolId, itemId),
+        "POST guardians/:id/suspend": async () => ({ guardian: await guardians.setGuardianStatus(user, schoolId, itemId, "suspended") }),
+        "POST guardians/:id/reactivate": async () => ({ guardian: await guardians.setGuardianStatus(user, schoolId, itemId, "active") }),
+        "POST guardian-unlink": async () => guardians.revokeLink(user, schoolId, await body(1000)),
+        "GET guardian-log": async () => ({ log: await guardians.accessLog(user, schoolId, { guardianId: query.get("guardianId") || "" }) }),
+        "GET announcements": async () => ({ announcements: await guardians.listAnnouncements(user, schoolId) }),
+        "POST announcements": async () => { await limit("announce-" + user.id, 30, 3_600_000); return [201, await guardians.postAnnouncement(user, schoolId, await body(5000))]; },
+        "POST announcements/:id/withdraw": () => guardians.withdrawAnnouncement(user, schoolId, itemId),
+        "POST notices": async () => { await limit("notice-" + user.id, 100, 3_600_000); return guardians.sendNotice(user, schoolId, await body(5000)); }
       };
       if (routes[key]) {
         const result = await routes[key]();

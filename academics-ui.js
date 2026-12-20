@@ -324,8 +324,9 @@
   });
   $("ac-card-close").addEventListener("click", () => { $("ac-card").hidden = true; });
   $("ac-card-print").addEventListener("click", () => {
+    $("ac-card").classList.add("ac-print-target");
     document.body.classList.add("ac-printing");
-    window.addEventListener("afterprint", () => document.body.classList.remove("ac-printing"), { once: true });
+    window.addEventListener("afterprint", () => { document.body.classList.remove("ac-printing"); $("ac-card").classList.remove("ac-print-target"); }, { once: true });
     window.print();
   });
 
