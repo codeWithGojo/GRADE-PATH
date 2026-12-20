@@ -5,6 +5,7 @@ select { font: inherit; padding: 12px; border-radius: 10px; border: 1px solid va
 fieldset { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 12px; }
 .checks { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 .checks label { display: flex; gap: 6px; align-items: center; font-weight: 500; margin: 0; }
+.checks .hint { margin: 4px 0; color: var(--muted); }
 .table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 .table th, .table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .table th { color: var(--muted); font-weight: 600; }

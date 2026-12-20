@@ -47,10 +47,14 @@ If the router gives the PC a different address each day, printed instructions go
 ## 5. Run an exam
 1. In the School Box window, make sure it says **Exam server running**.
 2. Click **Open staff page**, sign in, then:
-   - **Question bank:** import your questions (download the template; one row per question).
+   - **Question bank (optional):** the box comes with GradePath's own practice questions in 11 subjects, labelled
+     "not an official exam". To add your school's questions, download the template (one row per question) and import it.
    - **Students:** import your class list (Excel or CSV) and **print the login cards straight away**
      (PINs are not stored in readable form; a lost PIN can be reset).
    - **New exam:** pick a template (JAMB mock, WAEC objectives, term exam, weekly test) and subjects.
+     For a **JAMB mock**, every subject starts ticked: untick any your school doesn't offer. Each student then picks
+     their own 3 subjects to write with Use of English before their timer starts. (Tick exactly 4 to give everyone
+     the same combination.)
 3. When students are seated and signed in, open the exam from the **Live room**.
 4. During the exam, the live room shows who is online, how far each student has got, time left and
    screen-exit warnings. You can pause everyone or one student, add time, or reset a student's login if their

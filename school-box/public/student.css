@@ -38,5 +38,9 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--red-text); 
 .foot button { flex: 1; }
 .score { font: 500 2.6rem/1.1 Georgia, serif; color: var(--red-text); }
 .m sup, .m sub { font-size: .72em; } .m-frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .85em; } .m-frac > span + span { border-top: 1px solid currentColor; }
+.subject-picks { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 12px; padding: 8px 12px; }
+.subject-picks label { display: flex; gap: 10px; align-items: center; min-height: 44px; margin: 0; font-weight: 500; }
+.subject-picks input { width: 22px; height: 22px; padding: 0; accent-color: var(--red); }
+#choose-form button { margin: 0 8px 8px 0; }
 .paused-note { background: #3a2a00; border: 1px solid #a37a00; color: #ffe08a; border-radius: 10px; padding: 10px 12px; font-weight: 600; }
 body.paused .options { opacity: .5; pointer-events: none; }

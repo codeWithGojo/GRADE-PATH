@@ -49,9 +49,11 @@ export function overlap(windows, from, to) {
 
 const STAFF_ROLES = ["admin", "teacher", "invigilator"];
 
-/* Exam templates from the roadmap. perSubject caps how many bank questions each subject gets. */
+/* Exam templates from the roadmap. perSubject caps how many bank questions each subject gets.
+   studentChoice: when the teacher offers more than `subjects`, each student picks their own combination
+   (firstSubject plus subjects - 1 others) before starting, as in the real JAMB UTME. */
 export const TEMPLATES = {
-  jamb: { label: "JAMB mock", subjects: 4, minutes: 120, perSubject: { "Use of English": 60, default: 40 }, firstSubject: "Use of English" },
+  jamb: { label: "JAMB mock", subjects: 4, minutes: 120, perSubject: { "Use of English": 60, default: 40 }, firstSubject: "Use of English", studentChoice: true },
   "waec-objective": { label: "WAEC objectives", subjects: 1, minutes: 60, perSubject: { default: 50 } },
   term: { label: "Term exam", subjects: null, minutes: 60, perSubject: { default: 40 } },
   weekly: { label: "Weekly test", subjects: null, minutes: 20, perSubject: { default: 15 } }
@@ -95,7 +97,7 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
   const paused = (row, exam) => Boolean(exam?.pausedAt || row?.pausedAt);
 
   /* passages: { id: { title, text } }. A question's passage is stored with it, so each question row is self-contained. */
-  function addQuestions(list, passages = {}) {
+  function addQuestions(list, passages = {}, { pack = false } = {}) {
     const now = clock();
     for (const raw of list) {
       const q = Bank.normalizeQuestion(raw);
@@ -103,9 +105,16 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
       if (q.passageId && !passages[q.passageId]) problems.push("passage " + q.passageId + " is missing");
       if (problems.length) throw new ExamError(400, "Question " + (q.id || "?") + ": " + problems.join(", "));
       const data = JSON.stringify(q.passageId ? { ...q, passage: { title: String(passages[q.passageId].title), text: String(passages[q.passageId].text) } } : q);
-      db.insert(questions).values({ id: q.id, schoolId, subject: q.subject, topic: q.topic, type: q.type, data, updatedAt: now })
+      db.insert(questions).values({ id: q.id, schoolId: pack ? null : schoolId, subject: q.subject, topic: q.topic, type: q.type, data, updatedAt: now })
         .onConflictDoUpdate({ target: questions.id, set: { data, subject: q.subject, topic: q.topic, updatedAt: now } }).run();
     }
+  }
+
+  /* GradePath's built-in questions (schoolId null = "question pack"). Loaded every time the box starts, so a new
+     box can run a mock without importing anything, and app updates refresh the pack. School questions are untouched. */
+  function loadQuestionPack(content) {
+    db.transaction(() => addQuestions(content.questions, content.passages, { pack: true }));
+    return content.questions.length;
   }
 
   function addStudent({ loginId, pin, name, className = "" }) {
@@ -195,7 +204,7 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
   function createExam({ title, template = "jamb", minutes = CBT.JAMB_MINUTES, subjects, status = "draft" }) {
     if (!title) throw new ExamError(400, "Give the exam a title.");
     if (!Array.isArray(subjects) || !subjects.length) throw new ExamError(400, "Add at least one subject.");
-    if (template === "jamb" && subjects.length !== 4) throw new ExamError(400, "A JAMB mock needs four subjects.");
+    if (template === "jamb" && subjects.length < 4) throw new ExamError(400, "A JAMB mock needs at least four subjects.");
     for (const subject of subjects) for (const id of subject.questionIds) {
       if (!db.select({ id: questions.id }).from(questions).where(eq(questions.id, id)).get()) throw new ExamError(400, "Unknown question " + id);
     }
@@ -209,7 +218,16 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
     const mine = new Map(db.select().from(sessions).where(eq(sessions.studentId, studentId)).all().map(row => [row.examId, row.status]));
     return db.select().from(exams).where(eq(exams.schoolId, schoolId)).all()
       .filter(exam => exam.status === "open" || mine.has(exam.id))
-      .map(exam => ({ id: exam.id, title: exam.title, minutes: exam.minutes, status: exam.status, subjects: JSON.parse(exam.subjects).map(subject => subject.name), session: mine.get(exam.id) || null }));
+      .map(exam => ({ id: exam.id, title: exam.title, minutes: exam.minutes, status: exam.status, subjects: JSON.parse(exam.subjects).map(subject => subject.name),
+        choice: choiceFor(exam), session: mine.get(exam.id) || null }));
+  }
+
+  /* Whether students pick their own subjects for this exam: { required, pick, options } or null (fixed subjects). */
+  function choiceFor(exam) {
+    const rules = TEMPLATES[exam.template];
+    const names = parse(exam.subjects).map(subject => subject.name);
+    if (!rules?.studentChoice || names.length <= rules.subjects) return null;
+    return { required: rules.firstSubject, pick: rules.subjects - 1, options: names.filter(name => name !== rules.firstSubject) };
   }
 
   function subjectSummary() {
@@ -224,14 +242,18 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
   function createExamFromBank({ title, template, subjectNames, minutes }, staffId = null) {
     const rules = TEMPLATES[template];
     if (!rules) throw new ExamError(400, "Choose a template.");
-    const names = [...new Set((subjectNames || []).map(String))];
-    if (rules.subjects && names.length !== rules.subjects) throw new ExamError(400, rules.label + " needs " + rules.subjects + (rules.subjects === 1 ? " subject." : " subjects."));
+    let names = [...new Set((subjectNames || []).map(String))];
+    /* Student-choice templates with nothing ticked offer every subject that has questions. */
+    if (rules.studentChoice && !names.length) names = subjectSummary().map(row => row.subject);
+    if (rules.studentChoice) {
+      if (names.length < rules.subjects) throw new ExamError(400, rules.label + " needs " + rules.firstSubject + " and at least " + (rules.subjects - 1) + " other subjects.");
+    } else if (rules.subjects && names.length !== rules.subjects) throw new ExamError(400, rules.label + " needs " + rules.subjects + (rules.subjects === 1 ? " subject." : " subjects."));
     if (!names.length) throw new ExamError(400, "Choose at least one subject.");
     if (rules.firstSubject && !names.includes(rules.firstSubject)) throw new ExamError(400, rules.label + " must include " + rules.firstSubject + ".");
     const ordered = rules.firstSubject ? [rules.firstSubject, ...names.filter(name => name !== rules.firstSubject)] : names;
     const subjects = ordered.map(name => {
       const pool = db.select({ id: questions.id, type: questions.type }).from(questions).where(eq(questions.subject, name)).all().filter(row => row.type === "objective").map(row => row.id);
-      if (!pool.length) throw new ExamError(400, "No questions for " + name + " yet. Import some first.");
+      if (!pool.length) throw new ExamError(400, "No questions for " + name + " yet. Import some, or untick it.");
       const cap = rules.perSubject[name] ?? rules.perSubject.default;
       return { name, questionIds: Bank.shuffle(pool, clock() % 2147483647).slice(0, cap) };
     });
@@ -243,7 +265,8 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
 
   function allExams() {
     return db.select().from(exams).where(eq(exams.schoolId, schoolId)).all().sort((a, b) => b.updatedAt - a.updatedAt)
-      .map(exam => ({ id: exam.id, title: exam.title, template: exam.template, minutes: exam.minutes, status: exam.status, paused: Boolean(exam.pausedAt),
+      .map(exam => ({ id: exam.id, title: exam.title, template: exam.template, templateLabel: TEMPLATES[exam.template]?.label || exam.template,
+        minutes: exam.minutes, status: exam.status, paused: Boolean(exam.pausedAt), choice: choiceFor(exam),
         subjects: parse(exam.subjects).map(subject => ({ name: subject.name, count: subject.questionIds.length })) }));
   }
 
@@ -287,8 +310,20 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
     return { ...row, state };
   }
 
-  /* Start, or resume after refresh / power cut. One session per student; a second device is refused. */
-  function startSession(examId, studentId, device) {
+  /* A student's own combination for a student-choice exam: the required subject first, then their picks
+     in the exam's order. `chosen` may include or leave out the required subject. */
+  function chosenSubjects(exam, choice, chosen) {
+    const picks = [...new Set((Array.isArray(chosen) ? chosen : []).map(String))].filter(name => name !== choice.required);
+    const wrong = picks.filter(name => !choice.options.includes(name));
+    if (wrong.length) throw new ExamError(400, wrong[0] + " isn't offered in this exam.");
+    if (picks.length !== choice.pick) throw new ExamError(400, "Choose " + choice.pick + " subjects to write with " + choice.required + ".");
+    const keep = new Set([choice.required, ...picks]);
+    return parse(exam.subjects).map((subject, index) => ({ ...subject, index })).filter(subject => keep.has(subject.name));
+  }
+
+  /* Start, or resume after refresh / power cut. One session per student; a second device is refused.
+     `chosen` is only read for a new session of a student-choice exam (see choiceFor). */
+  function startSession(examId, studentId, device, chosen = null) {
     const now = clock();
     const exam = db.select().from(exams).where(eq(exams.id, examId)).get();
     if (!exam || exam.schoolId !== schoolId) throw new ExamError(404, "Exam not found.");
@@ -301,9 +336,11 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
     }
     if (exam.status !== "open" || exam.pausedAt) throw new ExamError(409, exam.pausedAt ? "This exam is paused. Wait for the invigilator." : exam.status === "closed" ? "This exam has closed." : "This exam isn't open yet.");
     const seed = seedFor(studentId, examId);
-    const subjects = parse(exam.subjects).map((subject, index) => ({
-      name: subject.name,
-      questionIds: exam.shuffle ? Bank.shuffle(subject.questionIds, seed + index) : subject.questionIds.slice()
+    const choice = choiceFor(exam);
+    const offered = choice ? chosenSubjects(exam, choice, chosen) : parse(exam.subjects).map((subject, index) => ({ ...subject, index }));
+    const subjects = offered.map(({ name, questionIds, index }) => ({
+      name,
+      questionIds: exam.shuffle ? Bank.shuffle(questionIds, seed + index) : questionIds.slice()
     }));
     const state = CBT.createSession({ subjects, minutes: exam.minutes, now, mode: exam.template === "jamb" ? "jamb" : "practice", label: exam.title });
     const row = { id: ulid(), schoolId, examId, studentId, state: JSON.stringify(state), status: "active", device: device || "", startedAt: now, lastSeen: now, updatedAt: now };
@@ -546,7 +583,7 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
   }
 
   return {
-    heartbeat, HEARTBEAT_MS, addQuestions, addStudent, login, examsFor, createExam, setExamStatus, startSession, answer, submit, resetLogin, results, view, publicQuestion,
+    heartbeat, HEARTBEAT_MS, addQuestions, loadQuestionPack, addStudent, login, examsFor, createExam, setExamStatus, startSession, answer, submit, resetLogin, results, view, publicQuestion,
     addStaff, staffLogin, staffCount, listAdmins, resetAdminPin, health, changes, allExams, openExam, subjectSummary, createExamFromBank, importQuestions, importStudents, resetPin, listStudents, pauseExam, resumeExam, pauseStudent, resumeStudent, extend, closeExam, reportActivity, liveView
   };
 }
