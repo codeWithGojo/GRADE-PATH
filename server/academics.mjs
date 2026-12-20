@@ -298,7 +298,7 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
         ON CONFLICT (term_id, class_id) DO UPDATE SET status = EXCLUDED.status, locked_by = EXCLUDED.locked_by,
           published_at = CASE WHEN EXCLUDED.status = 'published' THEN coalesce(gradepath.result_locks.published_at, EXCLUDED.locked_at) ELSE NULL END`);
       await tenancy.audit(tx, { schoolId, actorId: user.id, action: "results." + status, target: klass.id, detail: { term: term.id } });
-      return lockFor(tx, term.id, klass.id);
+      return { ...(await lockFor(tx, term.id, klass.id)), termId: term.id, classId: klass.id };
     });
   }
 
@@ -317,25 +317,40 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
       const klass = await classFor(tx, student.class_id);
       const can = await access(tx, user.id, roles, klass);
       if (!can.form) throw new AppError(403, "Only the form teacher or a school admin can open report cards for this class.");
-      const results = await classResults(tx, klass, term);
-      const me = results.students.find(p => p.id === student.id);
-      const school = await one(tx, sql`SELECT name FROM gradepath.schools WHERE id = ${schoolId}`);
-      const comment = await one(tx, sql`SELECT form_comment, principal_comment, days_open, days_present FROM gradepath.report_comments WHERE term_id = ${term.id} AND student_id = ${student.id}`);
-      const formTeacher = klass.formTeacherId ? await one(tx, sql`SELECT display_name FROM gradepath.users WHERE id = ${klass.formTeacherId}`) : null;
-      return {
-        school: { name: school.name }, term, class: { id: klass.id, name: klass.name }, classSize: results.classSize,
-        lock: await lockFor(tx, term.id, klass.id), components: results.components, bands: results.bands,
-        student: { id: student.id, admissionNo: student.admission_no, fullName: student.full_name, gender: student.gender },
-        subjects: results.subjects.filter(s => me.subjects[s.id]).map(s => ({
-          id: s.id, name: s.name, ...me.subjects[s.id], positionText: ordinal(me.subjects[s.id].position), classAverage: s.average, highest: s.highest, lowest: s.lowest
-        })),
-        overall: { offered: me.offered, total: me.total, average: me.average, position: me.position, positionText: me.position ? ordinal(me.position) : "" },
-        comments: { formComment: comment?.form_comment || "", principalComment: comment?.principal_comment || "",
-          daysOpen: comment?.days_open ?? null, daysPresent: comment?.days_present ?? null },
-        formTeacher: formTeacher?.display_name || "",
-        canEditForm: can.form, canEditPrincipal: can.admin
-      };
+      return { ...(await cardData(tx, schoolId, student, klass, term)), canEditForm: can.form, canEditPrincipal: can.admin };
     });
+  }
+
+  /* The report card itself; callers decide who may see it. Used by staff (above) and guardians (server/guardians.mjs). */
+  async function cardData(tx, schoolId, student, klass, term) {
+    const results = await classResults(tx, klass, term);
+    const me = results.students.find(p => p.id === student.id);
+    if (!me) throw new AppError(404, "This student has no report card for that term.");
+    const school = await one(tx, sql`SELECT name FROM gradepath.schools WHERE id = ${schoolId}`);
+    const comment = await one(tx, sql`SELECT form_comment, principal_comment, days_open, days_present FROM gradepath.report_comments WHERE term_id = ${term.id} AND student_id = ${student.id}`);
+    const formTeacher = klass.formTeacherId ? await one(tx, sql`SELECT display_name FROM gradepath.users WHERE id = ${klass.formTeacherId}`) : null;
+    return {
+      school: { name: school.name }, term, class: { id: klass.id, name: klass.name }, classSize: results.classSize,
+      lock: await lockFor(tx, term.id, klass.id), components: results.components, bands: results.bands,
+      student: { id: student.id, admissionNo: student.admission_no, fullName: student.full_name, gender: student.gender },
+      subjects: results.subjects.filter(s => me.subjects[s.id]).map(s => ({
+        id: s.id, name: s.name, ...me.subjects[s.id], positionText: ordinal(me.subjects[s.id].position), classAverage: s.average, highest: s.highest, lowest: s.lowest
+      })),
+      overall: { offered: me.offered, total: me.total, average: me.average, position: me.position, positionText: me.position ? ordinal(me.position) : "" },
+      comments: { formComment: comment?.form_comment || "", principalComment: comment?.principal_comment || "",
+        daysOpen: comment?.days_open ?? null, daysPresent: comment?.days_present ?? null },
+      formTeacher: formTeacher?.display_name || ""
+    };
+  }
+
+  /* For a caller that has already checked access inside tx: the card for one student and term, or null if that class's
+     results aren't published (guardians only ever see published results). */
+  async function publishedCardIn(tx, schoolId, studentId, termId) {
+    const term = await termFor(tx, termId);
+    const student = await studentClass(tx, studentId, term.sessionId);
+    const klass = await classFor(tx, student.class_id);
+    if ((await lockFor(tx, term.id, klass.id)).status !== "published") return null;
+    return cardData(tx, schoolId, student, klass, term);
   }
 
   async function saveComments(user, schoolId, input = {}) {
@@ -382,5 +397,5 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
     });
   }
 
-  return { scheme, setComponents, setBands, scoreSheet, saveScores, boxExams, importBoxScores, broadsheet, setLock, reportCard, saveComments, mySheets };
+  return { scheme, setComponents, setBands, scoreSheet, saveScores, boxExams, importBoxScores, broadsheet, setLock, reportCard, saveComments, mySheets, publishedCardIn };
 }

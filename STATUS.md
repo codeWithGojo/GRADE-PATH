@@ -88,7 +88,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 ## School SaaS platform (roadmap section 11)
 
 Owner decisions and the full plan: `docs/SAAS_TRANSFORMATION_AUDIT.md`. Nothing below is switched on in production:
-school features stay off until the owner applies Postgres migrations 004–007, moves `DATABASE_URL` to the
+school features stay off until the owner applies Postgres migrations 004–008, moves `DATABASE_URL` to the
 restricted `gradepath_app` role and sets `GRADEPATH_SCHOOLS=on` (`docs/PHASE_3_SCHOOL_BOX_SYNC.md`).
 
 | Phase | Status | Where |
@@ -98,7 +98,7 @@ restricted `gradepath_app` role and sets `GRADEPATH_SCHOOLS=on` (`docs/PHASE_3_S
 | 2. School management core (terms, classes, subjects, enrolment, staff invites) | Done (merged), not deployed | `migrations/postgres/006_school_core.*`, `server/school-core.mjs`, records sections in `school-admin-ui.js`, box roster down-sync. `docs/PHASE_2_SCHOOL_CORE.md` |
 | 3. School Box identity and result sync | Done (merged), not deployed | `migrations/postgres/005_school_devices.*`, `server/devices.mjs`, school/device routes in `server.mjs`, `school-admin-ui.js`, `school-box/src/cloud.js`, box window "GradePath cloud". Class-list down-sync added in Phase 2. `docs/PHASE_3_SCHOOL_BOX_SYNC.md` |
 | 4. Academic management (assessments, grades, scores, School Box marks into CA, broadsheet, positions, locks, report cards) | Done on branch, not deployed | `migrations/postgres/007_academics.*`, `server/results-calc.mjs`, `server/academics.mjs`, `academics-ui.js`. `docs/PHASE_4_ACADEMICS.md` |
-| 6. Parent portal | Not started | |
+| 6. Parent and guardian portal (consented links, published report cards, notifications, access log) | Done on branch, not deployed | `migrations/postgres/008_guardians.*`, `server/guardians.mjs`, `parents-ui.js` (Parents page and For schools sections). `docs/PHASE_6_PARENT_PORTAL.md` |
 | 7. Academic intelligence | Not started | |
 | 8. Platform super-admin | Not started | |
 | School billing (monthly tiers; ₦1,000/week for students outside a school) | Not started | Pricing copy unchanged; monthly student plan still to confirm |

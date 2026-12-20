@@ -48,7 +48,8 @@ export function weekAhead(state, today) {
 export function createChannels({ mailer } = {}) {
   return {
     email: { enabled: Boolean(mailer?.enabled), send: message => mailer.send(message) },
-    whatsapp: { enabled: false, send: async () => { throw new Error("WhatsApp is not configured."); } }
+    whatsapp: { enabled: false, send: async () => { throw new Error("WhatsApp is not configured."); } },
+    sms: { enabled: false, send: async () => { throw new Error("SMS is not configured."); } }
   };
 }
 

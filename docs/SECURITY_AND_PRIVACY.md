@@ -76,3 +76,20 @@ school to export and delete its data, and a privacy notice for students and pare
   where they are the form teacher.
 - Locked and published results are protected by a database trigger as well as the app.
 - Score saves, School Box imports, scheme and grade changes, and lock/publish/unlock are written to the audit log.
+
+## Phase 6: parents and guardians
+
+| Store | What | Who can read |
+|---|---|---|
+| `guardians` | Guardian name, email, optional phone, status, email preference | Admins; the guardian (own rows) |
+| `guardian_links` | Child, relationship, consent time/account/version, revocation time/account/reason | Admins; the guardian (own links) |
+| `guardian_invites` | Hashed one-time codes | Admins; the code holder (by hash) |
+| `notifications` | Title, short text, related child, email status | The recipient; the school |
+| `guardian_access_log` | Which guardian viewed which child's list/page/report card, consent events | Admins (append-only) |
+
+- Access needs a school-issued code, the matching (verified) email and explicit consent; an admission number is never enough.
+- Every guardian request starts from the account's own consented links and is re-checked inside the school's context.
+- Guardians see published results only; other students' highest and lowest marks are removed from their copy.
+- Emails never contain marks or announcement text.
+- Known gaps: no retention job for notifications and access logs; no scheduled email sender yet; a suspended school's
+  guardians simply see nothing (no message explaining why).

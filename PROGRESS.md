@@ -2,7 +2,21 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: Stage B / SaaS Phase 4, academic management (20 Dec 2026)
+## Latest checkpoint: Stage C / SaaS Phase 6, parent and guardian portal (20 Dec 2026)
+- **Branch:** `feat/saas-phase-6-parent-portal`, cut from `feat/saas-phase-4-academics` (merge Phase 4 first).
+- **Done:** migration `008_guardians` (guardians, consented links, one-time invites, announcements, notifications,
+  append-only access log; forced RLS with own-row policies). `server/guardians.mjs`; guardian routes
+  (`/api/guardian/...`, `/api/notifications`) and school routes; publishing results notifies guardians. Parents page
+  (`/parents`) and For schools sections in `parents-ui.js`. Email via the existing mailer; WhatsApp/SMS stubs.
+  Docs: `docs/PHASE_6_PARENT_PORTAL.md`; security notes, test report, STATUS updated.
+- **Note:** a parallel session ("Neon production hardening", branch `feat/neon-production-hardening`, cut from this one)
+  now has the shared folder checked out; this branch was finished in a separate worktree. Its migration 009 tightens
+  RLS further and depends on 008.
+- **Exact next step:** owner opens the Phase 4 and Phase 6 PRs; then Stage D, Phase 7 academic intelligence.
+- **Owner steps (not done):** migrations 004–008 on Neon, `gradepath_app` role, `GRADEPATH_SCHOOLS=on`.
+- **Open:** ₦1,000/month student plan? Scheduled sender for pending notification emails.
+
+## Checkpoint: Stage B / SaaS Phase 4, academic management (20 Dec 2026)
 - **Branch:** `feat/saas-phase-4-academics`, cut from `origin/main` @ `5579c48` (Phases 2 and 3 merged as PRs #14, #15).
 - **Done:** migration `007_academics` (assessment components, grading bands, scores, result locks with a trigger,
   report comments; forced RLS). `server/results-calc.mjs` (totals, grades, competition-ranked positions, statistics),
