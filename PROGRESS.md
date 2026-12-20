@@ -2,7 +2,20 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint (20 Dec 2026)
+## Latest checkpoint: SaaS Phase 0 audit (20 Dec 2026)
+- **Branch:** `feat/saas-phase-0-audit` (cut from `fix/school-box-native-sqlite` at `e2e70c1`; not pushed).
+- **Done:** read-only audit for the "Master SaaS transformation" brief: `docs/SAAS_TRANSFORMATION_AUDIT.md`.
+  No code, schema or pricing changed. Key findings: no tenancy on the web side; School Box outbox is never sent and every
+  box uses `school-1`; two migration tracks with different numbering and no Postgres runner; free-tier quotas are
+  browser-only; school pricing in the brief differs from the roadmap.
+- **School Box portable build** of `e2e70c1`: `school-box/dist/GradePath School Box 0.1.0.exe` (not committed), native SQLite
+  verified with `--verify-native-sqlite`, question pack files present in app.asar.
+- **Last checks:** lint 112 files OK · `npm test` 103 pass · build 59 files, 16 pages.
+- **Exact next step:** owner answers the six decisions in section 9 of the audit. Then Phase 1 (tenancy foundation:
+  Postgres migration runner, `schools`, `school_memberships`, `audit_log`, RLS + isolation test) on `feat/saas-phase-1-tenancy`.
+- **Open:** push `fix/school-box-native-sqlite` (commit `e2e70c1` is local only).
+
+## Previous checkpoint (20 Dec 2026)
 - **Branch:** `fix/school-box-native-sqlite` (tracks `origin/fix/school-box-native-sqlite`)
 - **Done:** fixed two Windows setup bugs found in local testing.
   1. `npm start` / `node src/server.js` in `school-box` exited silently on Windows: the "run directly" check compared
