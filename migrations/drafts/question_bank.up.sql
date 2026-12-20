@@ -1,4 +1,4 @@
--- DRAFT: question bank tables. Not applied to any database yet; needs owner approval before production.
+-- DRAFT: question bank tables. Give it the next free number in migrations/postgres when promoted (004 is tenancy). Not applied to any database yet; needs owner approval before production.
 -- Kept SQLite-compatible for School Box: TEXT ids (UUID/ULID), JSON stored as TEXT, epoch-ms BIGINT timestamps.
 BEGIN;
 SET LOCAL search_path = gradepath, pg_catalog;
@@ -34,5 +34,5 @@ CREATE TABLE IF NOT EXISTS questions (
 CREATE INDEX IF NOT EXISTS questions_browse ON questions(source_exam, source_year, subject, topic) WHERE review_status <> 'retired';
 CREATE INDEX IF NOT EXISTS questions_topic ON questions(subject, topic);
 
-INSERT INTO schema_migrations(version) VALUES (4);
+-- INSERT INTO schema_migrations(version) VALUES (<number>);
 COMMIT;

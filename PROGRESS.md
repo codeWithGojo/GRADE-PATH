@@ -2,7 +2,25 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: SaaS Phase 0 audit (20 Dec 2026)
+## Latest checkpoint: SaaS Phase 1 tenancy foundation (20 Dec 2026)
+- **Branch:** `feat/saas-phase-1-tenancy` (cut from `feat/saas-phase-0-audit`; pushed).
+- **Done:** Postgres migration `004_tenancy` (schools, school_memberships, append-only audit_log, row-level security on all
+  three, narrow down script), Drizzle schema (`server/tenancy-schema.mjs`), tenancy service (`server/tenancy.mjs`:
+  createSchool, schoolsFor, inSchool, asPlatform, audit), pg wiring (`server/tenancy-pg.mjs`), migration runner
+  (`server/pg-migrations.mjs`, `npm run migrate:postgres [-- --dry-run]`, owner-run only). Draft question-bank migration
+  un-numbered (`migrations/drafts/question_bank.*`). New deps: `drizzle-orm` (runtime), `@electric-sql/pglite` (dev, tests).
+  Not wired into `server.mjs`: no user-visible change. Owner steps for production in `docs/TENANCY.md` (not done).
+- **Tests:** `test/tenancy.test.mjs`, 13 tests on PGlite as a non-superuser role: runner, rollback, cross-school reads and
+  writes blocked, audit append-only, role checks, platform access, refusal to run as a BYPASSRLS role.
+- **Last checks:** lint 118 files OK · `npm test` 116 pass · build 59 files, 16 pages.
+- **Roadmap doc:** section "11. School SaaS platform" added (pricing model, decisions, build order).
+- **Exact next step:** Phase 2 (school management MVP): HTTP endpoints behind `inSchool`, staff invites, sessions/terms,
+  classes, subjects, enrolment of students without accounts, super-admin school list. Decide how local dev runs school
+  features (local Postgres or PGlite-backed dev mode).
+- **Open:** confirm whether the ₦1,000/month student plan stays beside ₦1,000/week. All three branches pushed 20 Dec (`fix/school-box-native-sqlite`,
+  `feat/saas-phase-0-audit`, `feat/saas-phase-1-tenancy`).
+
+## Checkpoint: SaaS Phase 0 audit (20 Dec 2026)
 - **Branch:** `feat/saas-phase-0-audit` (cut from `fix/school-box-native-sqlite` at `e2e70c1`; not pushed).
 - **Done:** read-only audit for the "Master SaaS transformation" brief: `docs/SAAS_TRANSFORMATION_AUDIT.md`.
   No code, schema or pricing changed. Key findings: no tenancy on the web side; School Box outbox is never sent and every

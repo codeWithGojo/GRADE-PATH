@@ -12,9 +12,14 @@
     "test": "node --test \"test/*.test.mjs\"",
     "build": "node scripts/build.mjs",
     "lint": "node scripts/lint.mjs",
-    "smoke": "node scripts/smoke-pages.cjs"
+    "smoke": "node scripts/smoke-pages.cjs",
+    "migrate:postgres": "node scripts/migrate-postgres.mjs"
   },
   "dependencies": {
+    "drizzle-orm": "^0.45.4",
     "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3"
   }
 }

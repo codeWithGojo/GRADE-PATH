@@ -1,0 +1,102 @@
+// School tenancy on Postgres. Every school-scoped query runs inside withContext(), which sets transaction-local
+// settings that the row-level security policies in 004_tenancy read. The school id always comes from the server
+// (a membership check or a value the server created), never straight from a request body.
+// Not wired into server.mjs yet (Phase 1 changes nothing users can see); see docs/TENANCY.md.
+import { randomUUID } from "node:crypto";
+import { and, eq, inArray, sql } from "drizzle-orm";
+import { AppError, clean } from "./store.mjs";
+import { schools, schoolMemberships, auditLog, SCHOOL_ROLES } from "./tenancy-schema.mjs";
+
+const SLUG = /^[a-z0-9]([a-z0-9-]{1,38}[a-z0-9])$/;
+const noAccess = () => new AppError(403, "You don't have access to this school.");
+const code = error => error?.code ?? error?.cause?.code;
+
+/* db: a Drizzle Postgres database (node-postgres in production, PGlite in tests). */
+export function createTenancy(db, { now = () => Date.now(), newId = () => randomUUID() } = {}) {
+  let roleChecked = false;
+
+  /* RLS is silently skipped for superusers and BYPASSRLS roles, so refuse to run as one. */
+  async function checkRole(tx) {
+    if (roleChecked) return;
+    const { rows } = await tx.execute(sql`SELECT rolsuper, rolbypassrls FROM pg_roles WHERE rolname = current_user`);
+    if (!rows[0] || rows[0].rolsuper || rows[0].rolbypassrls) {
+      throw new Error("Tenancy needs a database role without superuser or BYPASSRLS. See docs/TENANCY.md.");
+    }
+    roleChecked = true;
+  }
+
+  async function withContext({ userId = "", schoolId = "", platform = false }, work) {
+    return db.transaction(async tx => {
+      await checkRole(tx);
+      await tx.execute(sql`SELECT set_config('app.user_id', ${String(userId)}, true),
+        set_config('app.school_id', ${String(schoolId)}, true), set_config('app.platform', ${platform ? "on" : ""}, true)`);
+      return work(tx);
+    });
+  }
+
+  async function audit(tx, { schoolId = null, actorId = null, action, target = "", detail = {} }) {
+    await tx.insert(auditLog).values({ id: newId(), schoolId, actorId, action, target, detail: JSON.stringify(detail), at: now() });
+  }
+
+  /* Any signed-in user can create a school and becomes its owner. */
+  async function createSchool(user, input = {}) {
+    const name = clean(input.name, 120).replace(/\s+/g, " ");
+    const slug = clean(input.slug, 40).toLowerCase();
+    if (name.length < 2) throw new AppError(400, "Enter the school's name.");
+    if (!SLUG.test(slug)) throw new AppError(400, "Use 3 to 40 lowercase letters, numbers or hyphens for the school address.");
+    const id = newId();
+    const at = now();
+    try {
+      await withContext({ userId: user.id, schoolId: id }, async tx => {
+        await tx.insert(schools).values({ id, name, slug, createdBy: user.id, createdAt: at, updatedAt: at });
+        await tx.insert(schoolMemberships).values({ schoolId: id, userId: user.id, role: "owner", createdAt: at, updatedAt: at });
+        await audit(tx, { schoolId: id, actorId: user.id, action: "school.create", target: id, detail: { name, slug } });
+      });
+    } catch (error) {
+      if (code(error) === "23505") throw new AppError(409, "That school address is taken. Try another.");
+      throw error;
+    }
+    return { id, name, slug, status: "active", roles: ["owner"] };
+  }
+
+  /* The schools this user actively belongs to, with their roles in each. */
+  async function schoolsFor(userId) {
+    const rows = await withContext({ userId }, tx => tx
+      .select({ id: schools.id, name: schools.name, slug: schools.slug, status: schools.status, role: schoolMemberships.role })
+      .from(schoolMemberships).innerJoin(schools, eq(schools.id, schoolMemberships.schoolId))
+      .where(and(eq(schoolMemberships.userId, userId), eq(schoolMemberships.status, "active"))));
+    const byId = new Map();
+    for (const { role, ...school } of rows) {
+      if (!byId.has(school.id)) byId.set(school.id, { ...school, roles: [] });
+      byId.get(school.id).roles.push(role);
+    }
+    return [...byId.values()].sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  /* Runs work(tx, roles) inside the school, only if the user holds one of `allowed` there.
+     A school that doesn't exist and one the user can't see give the same answer. */
+  async function inSchool(userId, schoolId, allowed, work) {
+    if (!userId || typeof schoolId !== "string" || !schoolId) throw noAccess();
+    const wanted = allowed.filter(role => SCHOOL_ROLES.includes(role));
+    return withContext({ userId, schoolId }, async tx => {
+      const held = (await tx.select({ role: schoolMemberships.role }).from(schoolMemberships)
+        .innerJoin(schools, eq(schools.id, schoolMemberships.schoolId))
+        .where(and(eq(schoolMemberships.schoolId, schoolId), eq(schoolMemberships.userId, userId),
+          eq(schoolMemberships.status, "active"), eq(schools.status, "active"), inArray(schoolMemberships.role, wanted))))
+        .map(row => row.role);
+      if (!held.length) throw noAccess();
+      return work(tx, held);
+    });
+  }
+
+  /* GradePath staff (users.role = 'admin') acting across schools. Checked in the database, every time. */
+  async function asPlatform(userId, work) {
+    return withContext({ userId, platform: true }, async tx => {
+      const { rows } = await tx.execute(sql`SELECT role FROM gradepath.users WHERE id = ${String(userId)}`);
+      if (rows[0]?.role !== "admin") throw new AppError(403, "Administrator access required.");
+      return work(tx);
+    });
+  }
+
+  return { withContext, createSchool, schoolsFor, inSchool, asPlatform, audit };
+}

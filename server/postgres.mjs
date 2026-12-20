@@ -38,5 +38,5 @@ export function postgres(connectionString) {
       client.release();
     }
   }
-  return { prepare, transaction: callback => runTransaction(callback, true), close: () => pool.end() };
+  return { prepare, transaction: callback => runTransaction(callback, true), close: () => pool.end(), pool };
 }

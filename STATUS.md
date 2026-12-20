@@ -19,7 +19,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 
 | Item | Status | Where |
 |---|---|---|
-| Question bank schema (subject, topic, objective, difficulty, type, options, answer, explanation, model answer + marking points, review status, source label) | Done | `bank.js` (`normalizeQuestion`, `validateQuestion`, `sourceLabel`, `reviewLabel`), `test/bank.test.mjs`. Draft cloud tables in `migrations/drafts/004_question_bank.*.sql` (not applied). |
+| Question bank schema (subject, topic, objective, difficulty, type, options, answer, explanation, model answer + marking points, review status, source label) | Done | `bank.js` (`normalizeQuestion`, `validateQuestion`, `sourceLabel`, `reviewLabel`), `test/bank.test.mjs`. Draft cloud tables in `migrations/drafts/question_bank.*.sql` (not applied). |
 | Past-question library structure (browse by exam/year/subject/topic; practise by year, topic, mixed, timed) | Done (sample content) | `bank.js` (`browse`, `buildSet`), `library-ui.js`, `#library` page |
 | Seed content, clearly labelled | Done | `bank-content.js`: 47 objective + 2 theory/practical, all GradePath originals. Year-grouped items are "GradePath sample paper · not an official exam". A notice on `#library` says so. |
 | Topic-frequency engine | Done | `frequency.js`: `topicStats` (frequency, coverage, recency, hot), `heatStrip`, `repeatGroups` ("Asked N times since YEAR"), `crossExam`, `priorityList` (frequency × weakness), `weaknessFromAttempts`. `test/frequency.test.mjs`. |
