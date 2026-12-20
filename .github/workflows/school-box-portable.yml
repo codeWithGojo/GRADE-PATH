@@ -39,8 +39,9 @@ jobs:
         shell: pwsh
         run: |
           $app = Join-Path $PWD "dist\win-unpacked\GradePath School Box.exe"
-          & $app --verify-native-sqlite --disable-gpu
-          if ($LASTEXITCODE -ne 0) { throw "Packaged Electron failed to load better-sqlite3 through the Drizzle driver." }
+          $run = Start-Process -FilePath $app -ArgumentList "--verify-native-sqlite","--disable-gpu" -Wait -PassThru
+Write-Host "Packaged app self-check exit code: $($run.ExitCode)"
+if ($run.ExitCode -ne 0) { throw "Packaged School Box failed its database self-check (exit code $($run.ExitCode))." }
       - uses: actions/upload-artifact@v4
         with:
           name: gradepath-school-box-windows-portable
