@@ -11,7 +11,10 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **School Box portable build** of `e2e70c1`: `school-box/dist/GradePath School Box 0.1.0.exe` (not committed), native SQLite
   verified with `--verify-native-sqlite`, question pack files present in app.asar.
 - **Last checks:** lint 112 files OK · `npm test` 103 pass · build 59 files, 16 pages.
-- **Exact next step:** owner answers the six decisions in section 9 of the audit. Then Phase 1 (tenancy foundation:
+- **Owner decisions (20 Dec):** recorded in audit section 9 "Owner answers". Schools pay monthly (tiered); students in a
+  subscribed school get access free; others pay ₦1,000/week (replaces ₦500, not yet applied; monthly plan to confirm).
+  Vercel + Neon; Drizzle; school = data controller; tenancy first.
+- **Exact next step:** Phase 1 (tenancy foundation:
   Postgres migration runner, `schools`, `school_memberships`, `audit_log`, RLS + isolation test) on `feat/saas-phase-1-tenancy`.
 - **Open:** push `fix/school-box-native-sqlite` (commit `e2e70c1` is local only).
 

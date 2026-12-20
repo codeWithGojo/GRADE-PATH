@@ -182,6 +182,22 @@ tests green, `npm run lint`, `npm test`, `npm run build` after every step. Nothi
 6. **Order of work.** The roadmap's next steps are School Box sync and licensing (Phase 3 there). Do you want the cloud
    school SaaS first, or the School Box sync first? The plan above assumes tenancy first, because sync needs it.
 
+### Owner answers (20 Dec 2026)
+
+1. **Pricing: both models.** Schools subscribe **monthly** on the tiered school plans. A student enrolled in a school with an
+   active subscription gets full access free. A student not in a subscribed school pays individually: **₦1,000 per week**
+   (the owner's words). This replaces the ₦500/week Exam Sprint price. Whether the ₦1,000/month plan stays is to be confirmed
+   before Phase 5; no pricing copy or Paystack plan is changed until then.
+2. **Roadmap:** yes, add this SaaS plan to the roadmap doc.
+3. **Hosting:** stay on Vercel + Neon.
+4. **Database tool:** Drizzle for new tables on the web app too.
+5. **Student data:** the school is the data controller; GradePath processes school records on its behalf. Lawyer review of the
+   privacy notice and parent-consent wording before real school data is stored.
+6. **Order:** tenancy foundation first, then School Box sync.
+
+Consequence for entitlements: access must be computed on the server from two sources (an active personal plan, or an
+active enrolment in a school with an active subscription). This is designed in Phase 1 and built in Phase 5.
+
 ## 10. Not checked in this audit
 
 - The live Vercel deployment and Neon database (no access used).
