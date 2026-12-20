@@ -107,8 +107,10 @@ export async function verifyUser(db, email, password) {
   if (needsRehash(user.password_hash)) {
     // Upgrade the stored hash now that we hold the correct password. Only if it is still the row we checked.
     const fresh = await hashPassword(password);
-    await db.prepare("UPDATE users SET salt=?, password_hash=? WHERE id=? AND password_hash=?")
-      .run(fresh.salt, fresh.hash, user.id, user.password_hash).catch(() => {});
+    try {
+      await db.prepare("UPDATE users SET salt=?, password_hash=? WHERE id=? AND password_hash=?")
+        .run(fresh.salt, fresh.hash, user.id, user.password_hash);
+    } catch { /* the old hash still works; try again next sign-in */ }
   }
   return { id: user.id, email: user.email };
 }
