@@ -52,3 +52,22 @@ registered with that email, joined with the code, and saw the read-only view wit
 class-list status line and **Print login cards** checked with a stand-in bridge (printing stubbed).
 
 Not tested: Neon; Electron printing of login cards on the packaged app; 2,000-student imports for speed.
+## Phase 4: academic management (20 Dec 2026, branch `feat/saas-phase-4-academics`)
+
+| Suite | Result | What it covers |
+|---|---|---|
+| `npm run lint` | 131 files, 0 failed | |
+| `npm test` (web) | 146 pass, 0 fail | Includes the suites below |
+| `test/results-calc.test.mjs` | 4 pass | Ordinals (11th–13th, 21st…), grade boundaries, shared positions (1, 1, 3), band checks, a worked class with ties, missing marks, an archived assessment ignored, class statistics |
+| `test/academics.test.mjs` | 5 pass | Scheme must total 100 and is admin-only; score limits, decimals, students outside the class refused; subject teacher vs form teacher vs unassigned teacher; box marks scaled, typed marks kept unless overwrite; broadsheet and report card figures; comments rules; locking blocks the app and a direct SQL update (trigger); another school sees nothing |
+| `test/school-api.test.mjs` | 5 pass | Adds the Phase 4 routes over HTTP, including 403 for outsiders and 409 when locked |
+| `test/tenancy.test.mjs` | 13 pass | 004–007 roll back newest-first and re-apply |
+| `npm run build` | 61 files, 16 pages | |
+
+Manual (local server on PGlite, test accounts, browser pane): school with SS2 Gold, Mathematics and English, 3 students,
+scheme 20/20/60; a School Box "Week 3 test" upload brought into 2nd CA (17, 11, 19 of 20, matching the Maths section);
+a typed edit saved and the total updated; broadsheet positions and averages checked by hand; Ada's report card with
+comments and attendance; publish, a save from the stale sheet refused, unlock re-enabled the sheet.
+
+Not tested: the printed report card on paper (print layout only seen in code, not in a print preview); Neon; large
+classes (e.g. 60 students × 15 subjects) for speed.

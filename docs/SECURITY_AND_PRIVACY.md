@@ -61,3 +61,18 @@ school to export and delete its data, and a privacy notice for students and pare
 - Conflicts are recorded but not yet resolvable from the UI.
 - `exam_results.detail` is stored as received after validation of the top-level fields; its size is capped by the
   2.5 MB request limit, not per item.
+
+## Phase 4: scores and report cards
+
+| Store | What | Who can read |
+|---|---|---|
+| GradePath cloud (`scores`) | Each student's marks per assessment, subject and term; who entered them | Admins; the subject's teacher; the class's form teacher |
+| GradePath cloud (`report_comments`) | Form teacher and principal comments, attendance days | Admins; the class's form teacher |
+| GradePath cloud (`assessment_components`, `grading_bands`, `result_locks`) | The school's marking scheme, grades and lock state | Staff of the school |
+
+- Role checks run inside the school's Postgres transaction, so a request for another school's class or student finds
+  nothing (row-level security) before any role rule applies.
+- A teacher only reaches score sheets for subjects assigned to them, and the broadsheet and report cards only for a class
+  where they are the form teacher.
+- Locked and published results are protected by a database trigger as well as the app.
+- Score saves, School Box imports, scheme and grade changes, and lock/publish/unlock are written to the audit log.

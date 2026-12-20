@@ -60,6 +60,7 @@
   <script src="schools.js" defer></script>
   <script src="schools-ui.js" defer></script>
   <script src="school-admin-ui.js" defer></script>
+  <script src="academics-ui.js" defer></script>
   <script src="landing.js" defer></script>
 </head>
 <body>
@@ -1135,6 +1136,67 @@
                   </form>
                 </div>
                 <div class="table-wrap"><table id="sa-student-table"><thead><tr><th>Admission no.</th><th>Name</th><th>Class</th><th></th></tr></thead><tbody></tbody></table></div>
+              </details>
+              <label class="field" id="ac-term-field" hidden>Term for scores and results <select id="ac-term"></select></label>
+              <details class="sa-section" id="ac-scheme-section">
+                <summary>Assessment and grading</summary>
+                <p id="ac-scheme-summary" class="help"></p>
+                <p id="ac-grade-summary" class="help"></p>
+                <div class="ac-admin">
+                  <h4>How each subject is marked</h4>
+                  <div id="ac-components"></div>
+                  <p id="ac-component-total" class="status"></p>
+                  <div class="actions"><button id="ac-add-component" type="button">Add assessment</button><button id="ac-default-components" type="button" class="quiet">Use 1st CA 20, 2nd CA 20, Exam 60</button><button id="ac-save-components" type="button" class="primary">Save assessments</button></div>
+                  <p class="help">Removing an assessment keeps the marks already typed in, but they stop counting. A maximum can't go below a mark already entered.</p>
+                  <h4>Grades</h4>
+                  <div class="table-wrap"><table id="ac-bands"><thead><tr><th>Grade</th><th>From score</th><th>Remark</th><th></th></tr></thead><tbody></tbody></table></div>
+                  <div class="actions"><button id="ac-add-band" type="button">Add grade</button><button id="ac-default-bands" type="button" class="quiet">Use GradePath's default</button><button id="ac-save-bands" type="button" class="primary">Save grades</button></div>
+                </div>
+              </details>
+              <details class="sa-section" id="ac-scores-section">
+                <summary>Score entry</summary>
+                <label class="field">Class and subject <select id="ac-sheet"></select></label>
+                <p id="ac-sheet-help" class="help"></p>
+                <div id="ac-sheet-area" hidden>
+                  <p id="ac-sheet-state" class="help"></p>
+                  <div class="table-wrap"><table id="ac-score-table" class="ac-score-table"><thead></thead><tbody></tbody></table></div>
+                  <div class="actions"><button id="ac-save-scores" type="button" class="primary">Save scores</button></div>
+                  <details id="ac-box" class="ac-box" hidden>
+                    <summary>Bring in marks from a School Box exam</summary>
+                    <p class="help">Uses each student's latest result, scaled to the assessment's maximum (for example 15 of 20 questions right in a 20-mark CA gives 15). Only students linked to their GradePath record are included.</p>
+                    <div class="inline-form">
+                      <label class="field">Exam <select id="ac-box-exam"></select></label>
+                      <label class="field">Part of the paper <select id="ac-box-subject"></select></label>
+                      <label class="field">Counts towards <select id="ac-box-component"></select></label>
+                    </div>
+                    <label class="sa-pick-row"><input id="ac-box-overwrite" type="checkbox"> Replace marks that were typed in by hand</label>
+                    <div class="actions"><button id="ac-box-import" type="button" class="primary">Bring in marks</button></div>
+                  </details>
+                </div>
+              </details>
+              <details class="sa-section" id="ac-results-section">
+                <summary>Results and report cards</summary>
+                <label class="field">Class <select id="ac-result-class"></select></label>
+                <p id="ac-results-help" class="help"></p>
+                <div id="ac-board-area" hidden>
+                  <p id="ac-lock-state" class="help"></p>
+                  <div class="actions"><button id="ac-lock" type="button" hidden>Lock results</button><button id="ac-publish" type="button" class="primary" hidden>Publish results</button><button id="ac-unlock" type="button" class="quiet" hidden>Unlock</button></div>
+                  <div class="table-wrap"><table id="ac-broadsheet" class="ac-broadsheet"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+                  <p class="help">Positions share on a tie (two students on the same average are both 1st; the next is 3rd). A subject counts once any of its marks is entered.</p>
+                </div>
+                <section id="ac-card" class="ac-card" aria-label="Report card" hidden>
+                  <div class="actions ac-no-print"><button id="ac-card-print" type="button" class="primary">Print report card</button><button id="ac-card-close" type="button" class="quiet">Close</button></div>
+                  <article id="ac-card-body"></article>
+                  <form id="ac-comments" class="ac-no-print" novalidate>
+                    <div class="fields">
+                      <label class="field full">Form teacher's comment <textarea id="ac-form-comment" rows="2" maxlength="400"></textarea></label>
+                      <label class="field full" id="ac-principal-field">Principal's comment <textarea id="ac-principal-comment" rows="2" maxlength="400"></textarea></label>
+                      <label class="field">Days school opened <input id="ac-days-open" type="number" min="0" max="200" step="1"></label>
+                      <label class="field">Days present <input id="ac-days-present" type="number" min="0" max="200" step="1"></label>
+                    </div>
+                    <button type="submit">Save comments</button>
+                  </form>
+                </section>
               </details>
               <details class="sa-section sa-admin" id="sa-staff-section">
                 <summary>Staff</summary>

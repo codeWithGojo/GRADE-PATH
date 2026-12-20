@@ -2,7 +2,22 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: SaaS Phase 2, school records core (20 Dec 2026)
+## Latest checkpoint: Stage B / SaaS Phase 4, academic management (20 Dec 2026)
+- **Branch:** `feat/saas-phase-4-academics`, cut from `origin/main` @ `5579c48` (Phases 2 and 3 merged as PRs #14, #15).
+- **Done:** migration `007_academics` (assessment components, grading bands, scores, result locks with a trigger,
+  report comments; forced RLS). `server/results-calc.mjs` (totals, grades, competition-ranked positions, statistics),
+  `server/academics.mjs` (scheme, grades, score sheets, School Box marks into a CA, broadsheet, lock/publish, report
+  cards, comments; subject-teacher / form-teacher / admin rules). Routes in `server.mjs`. Web: `academics-ui.js`
+  (three sections on For schools, printable report card). CI fix from PR #14 already on main.
+  Docs: `docs/PHASE_4_ACADEMICS.md`; security notes, test report, STATUS updated.
+- **Last checks:** lint 131 files OK · `npm test` 146 pass · build 61 files, 16 pages. Manual flow in the browser pane on
+  a local PGlite server (scheme, box import, typed edit, broadsheet, report card, publish/unlock).
+- **Exact next step:** open the Phase 4 PR (owner), then Stage C, Phase 6 parent portal (parents linked to students,
+  published report cards and results only).
+- **Owner steps (not done):** migrations 004–007 on Neon, `gradepath_app` role, `GRADEPATH_SCHOOLS=on`.
+- **Open:** ₦1,000/month student plan? Print layout of report cards not yet checked on paper.
+
+## Checkpoint: SaaS Phase 2, school records core (20 Dec 2026)
 - **Branch:** `feat/saas-phase-2-school-core`, cut from `feat/saas-phase-3-school-box-sync` (merge Phase 3 first).
 - **Done:** Postgres migration `006_school_core` (sessions, terms with one current, classes, subjects, class subjects,
   students without accounts, enrolments, staff invites, `exam_results.student_id`; `(school_id, id)` foreign keys; forced
