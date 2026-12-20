@@ -3,7 +3,7 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: SaaS Phase 1 tenancy foundation (20 Dec 2026)
-- **Branch:** `feat/saas-phase-1-tenancy` (cut from `feat/saas-phase-0-audit`; not pushed).
+- **Branch:** `feat/saas-phase-1-tenancy` (cut from `feat/saas-phase-0-audit`; pushed).
 - **Done:** Postgres migration `004_tenancy` (schools, school_memberships, append-only audit_log, row-level security on all
   three, narrow down script), Drizzle schema (`server/tenancy-schema.mjs`), tenancy service (`server/tenancy.mjs`:
   createSchool, schoolsFor, inSchool, asPlatform, audit), pg wiring (`server/tenancy-pg.mjs`), migration runner
@@ -17,8 +17,8 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Exact next step:** Phase 2 (school management MVP): HTTP endpoints behind `inSchool`, staff invites, sessions/terms,
   classes, subjects, enrolment of students without accounts, super-admin school list. Decide how local dev runs school
   features (local Postgres or PGlite-backed dev mode).
-- **Open:** confirm whether the ₦1,000/month student plan stays beside ₦1,000/week. Push `fix/school-box-native-sqlite`,
-  `feat/saas-phase-0-audit`, `feat/saas-phase-1-tenancy` (all local only).
+- **Open:** confirm whether the ₦1,000/month student plan stays beside ₦1,000/week. All three branches pushed 20 Dec (`fix/school-box-native-sqlite`,
+  `feat/saas-phase-0-audit`, `feat/saas-phase-1-tenancy`).
 
 ## Checkpoint: SaaS Phase 0 audit (20 Dec 2026)
 - **Branch:** `feat/saas-phase-0-audit` (cut from `fix/school-box-native-sqlite` at `e2e70c1`; not pushed).
