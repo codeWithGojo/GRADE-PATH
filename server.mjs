@@ -23,6 +23,7 @@ import Routes from "./routes.js";
 import { cleanClientReport, logEvent, serverFailure } from "./server/errors.mjs";
 import { createTenancyFromPool } from "./server/tenancy-pg.mjs";
 import { createDevices } from "./server/devices.mjs";
+import { createSchoolCore } from "./server/school-core.mjs";
 export const staticFiles = new Map([
   ...Routes.routes.map(route => [route.path, "index.html"]),
   ["/", "index.html"], ["/index.html", "index.html"], ["/sw.js","sw.js"], ["/surfaces.js","surfaces.js"], ["/pal-mascot.js","pal-mascot.js"], ["/robots.txt", "robots.txt"], ["/sitemap.xml", "sitemap.xml"],
@@ -120,6 +121,7 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
   /* School features (Phase 1+) need Postgres row-level security; tests inject a PGlite-backed tenancy. */
   const tenancy = options.tenancy ?? (config.databaseUrl && config.schools ? createTenancyFromPool(db.pool) : null);
   const devices = tenancy ? createDevices(tenancy, options.deviceOptions) : null;
+  const schoolCore = tenancy ? createSchoolCore(tenancy) : null;
   const needSchools = () => { if (!tenancy) throw new AppError(503, "School accounts aren't switched on for this GradePath server yet."); };
   const billing = createBillingPlans(db, config.payment, fetcher);
   const tutor = createTutor(db, config.ai, billing, fetcher);
@@ -203,6 +205,11 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       if (pathname === "/api/device/status" && method === "GET") {
         await limit("device-status-" + clientIp(request), 60, 60_000);
         json(response, 200, await devices.status(secret));
+        return;
+      }
+      if (pathname === "/api/device/roster" && method === "GET") {
+        await limit("device-roster-" + clientIp(request), 30, 60_000);
+        json(response, 200, await devices.roster(secret));
         return;
       }
       if (pathname === "/api/device/sync" && method === "POST") {
@@ -442,19 +449,48 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
         return;
       }
     }
-    const schoolRoute = /^\/api\/schools\/([\w-]{1,64})\/(devices|results|sync-history)(?:\/([\w-]{1,64})\/(revoke))?$/.exec(pathname);
+    if (pathname === "/api/invites/accept" && method === "POST") {
+      needSchools();
+      await limit("invite-accept-" + user.id, 10, 600_000);
+      json(response, 200, await schoolCore.acceptInvite(user, await jsonBody(request, 500)));
+      return;
+    }
+    /* /api/schools/:schoolId/:area[/:itemId[/:action]]. Each handler checks role and school in Postgres. */
+    const schoolRoute = /^\/api\/schools\/([\w-]{1,64})\/([a-z-]{3,20})(?:\/([\w-]{1,64})(?:\/([a-z-]{3,20}))?)?$/.exec(pathname);
     if (schoolRoute) {
       needSchools();
-      const [, schoolId, area, deviceId, action] = schoolRoute;
-      if (area === "devices" && !deviceId && method === "GET") { json(response, 200, { devices: await devices.list(user, schoolId) }); return; }
-      if (area === "devices" && !deviceId && method === "POST") {
-        await limit("device-issue-" + user.id, 20, 3_600_000);
-        json(response, 201, await devices.issue(user, schoolId, await jsonBody(request, 1000)));
+      const [, schoolId, area, itemId = "", action = ""] = schoolRoute;
+      const key = method + " " + area + (itemId ? "/:id" : "") + (action ? "/" + action : "");
+      const body = size => jsonBody(request, size);
+      const query = new URL(request.url, "http://localhost").searchParams;
+      const routes = {
+        "GET devices": async () => ({ devices: await devices.list(user, schoolId) }),
+        "POST devices": async () => { await limit("device-issue-" + user.id, 20, 3_600_000); return [201, await devices.issue(user, schoolId, await body(1000))]; },
+        "POST devices/:id/revoke": async () => ({ device: await devices.revoke(user, schoolId, itemId) }),
+        "GET results": async () => ({ results: await devices.results(user, schoolId) }),
+        "GET sync-history": () => devices.history(user, schoolId),
+        "GET overview": () => schoolCore.overview(user, schoolId),
+        "POST sessions": async () => [201, { session: await schoolCore.addSession(user, schoolId, await body(200)) }],
+        "POST terms": async () => [201, { term: await schoolCore.addTerm(user, schoolId, await body(500)) }],
+        "POST terms/:id/current": async () => ({ currentTerm: await schoolCore.setCurrentTerm(user, schoolId, itemId) }),
+        "POST classes": async () => [201, { class: await schoolCore.addClass(user, schoolId, await body(500)) }],
+        "POST classes/:id": async () => ({ class: await schoolCore.updateClass(user, schoolId, itemId, await body(500)) }),
+        "POST classes/:id/subjects": async () => ({ subjects: await schoolCore.setClassSubjects(user, schoolId, itemId, await body(10_000)) }),
+        "POST subjects": async () => [201, { subject: await schoolCore.addSubject(user, schoolId, await body(300)) }],
+        "GET students": async () => ({ students: await schoolCore.listStudents(user, schoolId, { classId: query.get("classId") || "", status: query.get("status") || "active" }) }),
+        "POST students": async () => { await limit("student-add-" + user.id, 60, 3_600_000); return [201, await schoolCore.addStudents(user, schoolId, await body(600_000))]; },
+        "POST students/:id": async () => ({ student: await schoolCore.updateStudent(user, schoolId, itemId, await body(1000)) }),
+        "GET invites": async () => ({ invites: await schoolCore.listInvites(user, schoolId) }),
+        "POST invites": async () => { await limit("invite-create-" + user.id, 30, 3_600_000); return [201, await schoolCore.invite(user, schoolId, await body(500))]; },
+        "POST invites/:id/revoke": async () => schoolCore.revokeInvite(user, schoolId, itemId),
+        "POST staff/:id/remove": async () => schoolCore.removeStaff(user, schoolId, itemId, await body(200))
+      };
+      if (routes[key]) {
+        const result = await routes[key]();
+        const [status, data] = Array.isArray(result) ? result : [200, result];
+        json(response, status, data);
         return;
       }
-      if (area === "devices" && action === "revoke" && method === "POST") { json(response, 200, { device: await devices.revoke(user, schoolId, deviceId) }); return; }
-      if (area === "results" && !deviceId && method === "GET") { json(response, 200, { results: await devices.results(user, schoolId) }); return; }
-      if (area === "sync-history" && !deviceId && method === "GET") { json(response, 200, await devices.history(user, schoolId)); return; }
     }
     if (pathname === "/api/billing/start" && method === "POST") {
       await limit("checkout-" + user.id, 8, 60_000);

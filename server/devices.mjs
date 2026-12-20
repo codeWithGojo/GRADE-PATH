@@ -4,7 +4,7 @@
 import { createHash, randomBytes, randomInt, randomUUID } from "node:crypto";
 import { and, desc, eq, isNull, sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
-import { schools, schoolDevices, deviceCredentials, syncBatches, examResults, syncConflicts } from "./tenancy-schema.mjs";
+import { schools, schoolDevices, deviceCredentials, syncBatches, examResults, syncConflicts, students } from "./tenancy-schema.mjs";
 
 const hash = value => createHash("sha256").update(value).digest("hex");
 const ULID = /^[0-9A-HJKMNP-TV-Z]{26}$/;
@@ -157,7 +157,10 @@ export function createDevices(tenancy, { now = () => Date.now(), newId = () => r
       for (const item of input.results) {
         const { row, reason } = checkResult(item, at);
         if (!row) { counts.rejected++; outcome.push({ id: typeof item?.id === "string" ? item.id.slice(0, 26) : "", status: "rejected", reason }); continue; }
-        const [inserted] = await tx.insert(examResults).values({ ...row, schoolId: device.schoolId, deviceId: device.id, batchId, receivedAt: at })
+        // The cloud student the box linked this result to (Phase 2). Kept only if it is a student of this school.
+        const cloudId = clean(item.studentCloudId, 64);
+        const studentId = cloudId && (await tx.select({ id: students.id }).from(students).where(eq(students.id, cloudId)))[0]?.id || null;
+        const [inserted] = await tx.insert(examResults).values({ ...row, studentId, schoolId: device.schoolId, deviceId: device.id, batchId, receivedAt: at })
           .onConflictDoNothing().returning({ id: examResults.id });
         if (inserted) { counts.accepted++; outcome.push({ id: row.id, status: "accepted" }); continue; }
         const [existing] = await tx.select({ payloadHash: examResults.payloadHash }).from(examResults).where(eq(examResults.id, row.id));
@@ -179,7 +182,7 @@ export function createDevices(tenancy, { now = () => Date.now(), newId = () => r
     return tenancy.inSchool(user.id, schoolId, ["owner", "admin", "teacher"], tx => tx.select({
       id: examResults.id, examId: examResults.examId, examTitle: examResults.examTitle, template: examResults.template,
       studentLoginId: examResults.studentLoginId, studentName: examResults.studentName, className: examResults.className,
-      score: examResults.score, maxScore: examResults.maxScore, submittedAt: examResults.submittedAt, deviceId: examResults.deviceId
+      score: examResults.score, maxScore: examResults.maxScore, submittedAt: examResults.submittedAt, deviceId: examResults.deviceId, studentId: examResults.studentId
     }).from(examResults).orderBy(desc(examResults.submittedAt)).limit(take));
   }
 
@@ -192,5 +195,24 @@ export function createDevices(tenancy, { now = () => Date.now(), newId = () => r
     }));
   }
 
-  return { issue, list, revoke, register, status, sync, results, history };
+  /* Phase 2 down-sync: the students the box should know, i.e. active students in a class for the current session,
+     plus that session's classes. Names and classes only: no dates of birth or contact details leave the cloud. */
+  async function roster(plainSecret) {
+    return asDevice(plainSecret, async tx => {
+      const term = (await tx.execute(sql`SELECT t.id, t.number, t.session_id, s.name AS session_name FROM gradepath.terms t
+        JOIN gradepath.academic_sessions s ON s.id = t.session_id WHERE t.is_current`)).rows[0];
+      if (!term) return { term: null, classes: [], students: [] };
+      const classRows = (await tx.execute(sql`SELECT id, name, level FROM gradepath.classes WHERE status = 'active' ORDER BY name`)).rows;
+      const studentRows = (await tx.execute(sql`SELECT s.id, s.admission_no, s.full_name, c.name AS class_name FROM gradepath.students s
+        JOIN gradepath.enrolments e ON e.student_id = s.id AND e.session_id = ${term.session_id}
+        JOIN gradepath.classes c ON c.id = e.class_id WHERE s.status = 'active' ORDER BY c.name, s.full_name`)).rows;
+      return {
+        term: { id: term.id, number: term.number, session: term.session_name },
+        classes: classRows.map(row => ({ id: row.id, name: row.name, level: row.level })),
+        students: studentRows.map(row => ({ id: row.id, admissionNo: row.admission_no, fullName: row.full_name, className: row.class_name }))
+      };
+    });
+  }
+
+  return { issue, list, revoke, register, status, sync, results, history, roster };
 }

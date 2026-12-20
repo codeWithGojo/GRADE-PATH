@@ -4,7 +4,7 @@ const paths = new Set([
   "tutor", "client-error", "billing/start", "billing/verify", "billing/manage", "webhooks/paystack"
 ]);
 /* School and School Box routes carry ids, so they are matched by shape rather than listed. */
-const schoolPaths = /^(schools(\/[\w-]{1,64}\/(devices(\/[\w-]{1,64}\/revoke)?|results|sync-history))?|device\/(register|status|sync))$/;
+const schoolPaths = /^(schools(\/[\w-]{1,64}\/[a-z-]{3,20}(\/[\w-]{1,64}(\/[a-z-]{3,20})?)?)?|device\/(register|status|sync|roster)|invites\/accept)$/;
 const known = path => paths.has(path) || schoolPaths.test(path);
 const unavailable = { online: false, aiConfigured: false, billingMode: "", account: null };
 
