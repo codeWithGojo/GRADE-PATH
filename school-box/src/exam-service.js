@@ -1,7 +1,7 @@
 // Exam logic for School Box on top of the shared schema. Timing and scoring reuse the web app's cbt.js engine,
 // so a mock scores the same way on a phone at home and in a school lab.
 import { randomBytes, randomInt, scryptSync, timingSafeEqual } from "node:crypto";
-import { and, eq } from "drizzle-orm";
+import { and, asc, desc, eq, isNotNull, isNull } from "drizzle-orm";
 import { ulid } from "ulid";
 
 import { CBT, Bank } from "./shared.js";
@@ -582,7 +582,82 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
     });
   }
 
+  /* ---- Cloud sync queue (Phase 3). The outbox is filled by finish(); these read and mark it, never delete. ---- */
+
+  /* Results waiting to go up: not sent, not rejected by GradePath. Each item is self-contained, so the cloud
+     needs nothing else from the box. The session ULID is the result id, so a resend is recognised. */
+  function cloudQueue(limit = 200) {
+    const rows = db.select().from(outbox).where(and(eq(outbox.entity, "result"), isNull(outbox.sentAt), isNull(outbox.failedAt)))
+      .orderBy(asc(outbox.createdAt)).limit(limit).all();
+    const queue = [], broken = [];
+    for (const entry of rows) {
+      const session = db.select().from(sessions).where(eq(sessions.id, entry.entityId)).get();
+      const student = session && db.select().from(students).where(eq(students.id, session.studentId)).get();
+      const exam = session && db.select().from(exams).where(eq(exams.id, session.examId)).get();
+      if (!session || !student || !exam || session.status !== "submitted") { broken.push(entry.id); continue; }
+      const { result } = JSON.parse(entry.payload);
+      queue.push({ outboxId: entry.id, item: {
+        id: session.id, examId: exam.id, examTitle: exam.title, template: exam.template, studentRef: student.id,
+        studentLoginId: student.loginId, studentName: student.name, className: student.className,
+        score: session.score, maxScore: session.maxScore, submittedAt: session.submittedAt,
+        detail: { subjects: result?.subjects ?? [] }
+      } });
+    }
+    if (broken.length) markCloud(broken.map(outboxId => ({ outboxId, status: "rejected", reason: "The exam, student or session for this result is missing on this box." })));
+    return queue;
+  }
+
+  /* outcomes: [{ outboxId, status: accepted|duplicate|conflict|rejected, reason? }] from one upload. */
+  function markCloud(outcomes, at = clock()) {
+    db.transaction(tx => {
+      for (const { outboxId, status, reason = "" } of outcomes) {
+        const row = tx.select({ attempts: outbox.attempts }).from(outbox).where(eq(outbox.id, outboxId)).get();
+        if (!row) continue;
+        const set = status === "rejected"
+          ? { failedAt: at, lastError: String(reason).slice(0, 300), attempts: row.attempts + 1 }
+          : { sentAt: at, cloudStatus: status, lastError: String(reason).slice(0, 300), attempts: row.attempts + 1 };
+        tx.update(outbox).set(set).where(eq(outbox.id, outboxId)).run();
+      }
+    });
+  }
+
+  /* A whole upload failed (no connection, server error): count the try, keep everything queued. */
+  function noteCloudAttempt(outboxIds, error) {
+    db.transaction(tx => {
+      for (const id of outboxIds) {
+        const row = tx.select({ attempts: outbox.attempts }).from(outbox).where(eq(outbox.id, id)).get();
+        if (row) tx.update(outbox).set({ attempts: row.attempts + 1, lastError: String(error).slice(0, 300) }).where(eq(outbox.id, id)).run();
+      }
+    });
+  }
+
+  function cloudCounts() {
+    const rows = db.select({ sentAt: outbox.sentAt, failedAt: outbox.failedAt, cloudStatus: outbox.cloudStatus }).from(outbox).where(eq(outbox.entity, "result")).all();
+    return {
+      pending: rows.filter(row => !row.sentAt && !row.failedAt).length,
+      failed: rows.filter(row => row.failedAt).length,
+      sent: rows.filter(row => row.sentAt).length,
+      conflicts: rows.filter(row => row.cloudStatus === "conflict").length
+    };
+  }
+
+  /* Rejected uploads with the reason, newest first, for the desktop window. */
+  function failedUploads(limit = 20) {
+    return db.select().from(outbox).where(and(eq(outbox.entity, "result"), isNotNull(outbox.failedAt))).orderBy(desc(outbox.failedAt)).limit(limit).all()
+      .map(row => {
+        const session = db.select().from(sessions).where(eq(sessions.id, row.entityId)).get();
+        const student = session && db.select().from(students).where(eq(students.id, session.studentId)).get();
+        const exam = session && db.select().from(exams).where(eq(exams.id, session.examId)).get();
+        return { id: row.id, failedAt: row.failedAt, reason: row.lastError, student: student?.name ?? "", exam: exam?.title ?? "" };
+      });
+  }
+
+  function retryFailedUploads() {
+    return db.update(outbox).set({ failedAt: null, lastError: "" }).where(and(eq(outbox.entity, "result"), isNotNull(outbox.failedAt))).run().changes;
+  }
+
   return {
+    cloudQueue, markCloud, noteCloudAttempt, cloudCounts, failedUploads, retryFailedUploads, setting: readMeta, saveSetting: writeMeta,
     heartbeat, HEARTBEAT_MS, addQuestions, loadQuestionPack, addStudent, login, examsFor, createExam, setExamStatus, startSession, answer, submit, resetLogin, results, view, publicQuestion,
     addStaff, staffLogin, staffCount, listAdmins, resetAdminPin, health, changes, allExams, openExam, subjectSummary, createExamFromBank, importQuestions, importStudents, resetPin, listStudents, pauseExam, resumeExam, pauseStudent, resumeStudent, extend, closeExam, reportActivity, liveView
   };

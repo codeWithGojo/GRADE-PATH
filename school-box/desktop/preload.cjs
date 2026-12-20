@@ -1,4 +1,4 @@
-// The only bridge between the control panel page and the app: six named actions, no Node access.
+// The only bridge between the control panel page and the app: named actions only, no Node access.
 const { contextBridge, ipcRenderer } = require("electron");
 contextBridge.exposeInMainWorld("box", {
   status: () => ipcRenderer.invoke("box:status"),
@@ -12,5 +12,10 @@ contextBridge.exposeInMainWorld("box", {
   installUpdate: () => ipcRenderer.invoke("box:update-install"),
   onUpdate: listener => ipcRenderer.on("box:update", (event, state) => listener(state)),
   backup: choose => ipcRenderer.invoke("box:backup", choose),
-  openStaff: () => ipcRenderer.invoke("box:open-staff")
+  openStaff: () => ipcRenderer.invoke("box:open-staff"),
+  cloudStatus: () => ipcRenderer.invoke("box:cloud-status"),
+  cloudLink: input => ipcRenderer.invoke("box:cloud-link", input),
+  cloudSync: () => ipcRenderer.invoke("box:cloud-sync"),
+  cloudRetry: () => ipcRenderer.invoke("box:cloud-retry"),
+  cloudUnlink: () => ipcRenderer.invoke("box:cloud-unlink")
 });

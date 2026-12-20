@@ -82,6 +82,48 @@
     catch (error) { say("update-status", String(error.message).replace(/^Error invoking remote method '[^']+': (Error: )?/, ""), true); }
   });
 
+  /* GradePath cloud link (Phase 3). */
+  const when = ms => ms ? new Date(ms).toLocaleString() : "Never";
+  const clean = error => String(error.message).replace(/^Error invoking remote method '[^']+': (Error: )?/, "");
+  let cloudShown = false;
+  function renderCloud(c) {
+    const pill = $("cloud-pill");
+    const [text, tone] = !c.linked ? ["Not linked", "off"] : c.revoked ? ["Removed by school", "off"] : c.suspended ? ["School suspended", "warn"]
+      : c.syncing ? ["Syncing…", "on"] : c.connected ? ["Connected", "on"] : ["Offline — will retry", "warn"];
+    pill.textContent = text; pill.className = "pill " + tone;
+    $("cloud-form").hidden = c.linked && !c.revoked;
+    $("cloud-linked").hidden = !c.linked;
+    if (!cloudShown) { $("c-url").value = c.url; cloudShown = true; }
+    $("c-school").textContent = c.school ? c.school.name : "–";
+    $("c-device").textContent = c.device ? c.device.name : "–";
+    $("c-last").textContent = when(c.lastSuccessAt);
+    $("c-pending").textContent = c.counts.pending;
+    $("c-sent").textContent = c.counts.sent + (c.counts.conflicts ? " (" + c.counts.conflicts + " already on GradePath with different marks)" : "");
+    $("c-failed").textContent = c.counts.failed;
+    $("c-next").textContent = c.revoked ? "Stopped" : c.nextAttemptAt ? when(c.nextAttemptAt) : "–";
+    $("c-sync").disabled = c.syncing || c.revoked;
+    $("c-retry").hidden = !c.counts.failed;
+    $("c-failed-list").replaceChildren(...c.failed.map(f => Object.assign(document.createElement("li"), { textContent: f.student + " · " + f.exam + ": " + f.reason })));
+    // While linked, the line shows the last sync problem (or nothing). Unlinked, it keeps the last link error.
+    if (c.linked) say("cloud-status", c.lastError || "", Boolean(c.lastError));
+  }
+  async function cloud(fn) {
+    try { renderCloud(await fn()); }
+    catch (error) { say("cloud-status", clean(error), true); window.box.cloudStatus().then(renderCloud).catch(() => {}); }
+  }
+  $("cloud-form").addEventListener("submit", event => {
+    event.preventDefault();
+    say("cloud-status", "Linking…");
+    cloud(() => window.box.cloudLink({ code: $("c-code").value.trim(), url: $("c-url").value.trim() })).then(() => { $("c-code").value = ""; });
+  });
+  $("c-sync").addEventListener("click", () => { say("cloud-status", "Syncing…"); cloud(() => window.box.cloudSync()); });
+  $("c-retry").addEventListener("click", () => cloud(() => window.box.cloudRetry()));
+  $("c-unlink").addEventListener("click", () => {
+    if (window.confirm("Unlink this box from GradePath? Results stay on this computer. To upload again you'll need a new link code.")) cloud(() => window.box.cloudUnlink());
+  });
+  cloud(() => window.box.cloudStatus());
+  setInterval(() => window.box.cloudStatus().then(renderCloud).catch(() => {}), 5000);
+
   act(() => window.box.status());
   setInterval(() => act(() => window.box.status()), 3000);
 })();

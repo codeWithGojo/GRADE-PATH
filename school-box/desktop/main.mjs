@@ -1,6 +1,6 @@
 // GradePath School Box desktop app (Electron). The window is a control panel: start/stop the exam server,
 // show the address and QR code students use, health, backups, and the staff page. Logic is in src/controller.js.
-import { app, BrowserWindow, dialog, ipcMain, shell } from "electron";
+import { app, BrowserWindow, dialog, ipcMain, safeStorage, shell } from "electron";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import QRCode from "qrcode";
@@ -48,7 +48,25 @@ app.whenReady().then(async () => {
     }
     return;
   }
-  controller = createController({ databasePath: join(app.getPath("userData"), "school-box.sqlite"), port: Number(process.env.PORT) || 3000 });
+  /* The GradePath device secret is encrypted with the Windows user's key (DPAPI via safeStorage) before it is saved. */
+  const canEncrypt = safeStorage.isEncryptionAvailable();
+  controller = createController({
+    databasePath: join(app.getPath("userData"), "school-box.sqlite"), port: Number(process.env.PORT) || 3000,
+    cloud: {
+      appVersion: app.getVersion(),
+      protect: canEncrypt ? text => safeStorage.encryptString(text).toString("base64") : null,
+      unprotect: canEncrypt ? text => safeStorage.decryptString(Buffer.from(text, "base64")) : null
+    }
+  });
+  ipcMain.handle("box:cloud-status", async () => controller.cloud.status());
+  ipcMain.handle("box:cloud-link", async (event, input) => {
+    const state = await controller.cloud.link({ url: String(input?.url || ""), code: String(input?.code || "") });
+    controller.cloud.syncNow().catch(() => {});
+    return state;
+  });
+  ipcMain.handle("box:cloud-sync", async () => controller.cloud.syncNow());
+  ipcMain.handle("box:cloud-retry", async () => controller.cloud.retryFailed());
+  ipcMain.handle("box:cloud-unlink", async () => controller.cloud.unlink());
   /* Installed copies update from GitHub Releases; the portable .exe sets PORTABLE_EXECUTABLE_DIR and cannot. */
   const updates = createUpdates({
     updater: updaterPackage.autoUpdater,

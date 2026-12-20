@@ -2,7 +2,26 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: SaaS Phase 1 tenancy foundation (20 Dec 2026)
+## Latest checkpoint: Stage A / SaaS Phase 3, School Box sync (20 Dec 2026)
+- **Branch:** `feat/saas-phase-3-school-box-sync` (cut from `origin/main` @ `cde54ff`, which has Phases 0–1 merged).
+- **Brief:** "Master implementation prompt, Phases 3, 4, 6, 7 & 8", stages A–E in order. Stage A = Phase 3.
+- **Done:** Postgres migration `005_school_devices` (devices, hashed credentials, sync batches, insert-only exam results,
+  conflicts; forced RLS; only platform staff can change school status). `server/devices.mjs` (link codes, register,
+  idempotent sync, revoke, results, history). School and device routes in `server.mjs`; gateway passes them and the
+  `Authorization` header. Web card "Your school on GradePath" (`school-admin-ui.js`, on For schools). School Box:
+  `src/cloud.js` (link, encrypted secret, batched upload, backoff, revoked/suspended handling), outbox columns
+  (drizzle `0003_cloud_sync`), queue helpers in `exam-service.js`, controller `cloud`, IPC + preload, panel section.
+  School features are off unless `GRADEPATH_SCHOOLS=on`. Docs: `docs/PHASE_3_SCHOOL_BOX_SYNC.md`,
+  `docs/SECURITY_AND_PRIVACY.md`, `docs/INTEGRATION_TEST_REPORT.md`, STATUS.md section "School SaaS platform".
+- **Last checks:** lint 124 files OK · `npm test` 131 pass · build 60 files, 16 pages · School Box `npm test` 52 pass,
+  5 skipped. Manual: panel and web card checked in the browser pane; a real box DB linked to a local server and uploaded.
+- **Exact next step:** Phase 2 core (needed by Stage B and box down-sync): academic sessions/terms, classes, subjects,
+  student records without accounts, enrolment, staff invites; then box down-sync of students/classes; then Stage B
+  (Phase 4 academics).
+- **Owner steps (not done):** migrations 004+005 on Neon, `gradepath_app` role, then `GRADEPATH_SCHOOLS=on`.
+- **Open:** ₦1,000/month student plan beside ₦1,000/week? PR for this branch (needs GitHub sign-in or the owner).
+
+## Checkpoint: SaaS Phase 1 tenancy foundation (20 Dec 2026)
 - **Branch:** `feat/saas-phase-1-tenancy` (cut from `feat/saas-phase-0-audit`; pushed).
 - **Done:** Postgres migration `004_tenancy` (schools, school_memberships, append-only audit_log, row-level security on all
   three, narrow down script), Drizzle schema (`server/tenancy-schema.mjs`), tenancy service (`server/tenancy.mjs`:
