@@ -54,6 +54,7 @@
     $("sa-code").hidden = true;
     document.querySelectorAll("#school-admin .sa-admin").forEach(node => { node.hidden = !admin; });
     await loadRecords().catch(error => say(error.message, "error"));
+    document.dispatchEvent(new CustomEvent("gradepath-school", { detail: current }));
     const [devices, results, history] = await Promise.all([
       admin ? api("/schools/" + current.id + "/devices").then(data => data.devices) : [],
       api("/schools/" + current.id + "/results").then(data => data.results).catch(() => []),

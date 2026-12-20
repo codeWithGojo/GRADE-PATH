@@ -131,3 +131,46 @@ test("without the hosted database, school routes say so", async () => {
   assert.equal(response.status, 503);
   await new Promise(resolve => plain.close(resolve));
 });
+
+test("Phase 4 over HTTP: scheme, score entry, broadsheet, lock, report card, and outsiders refused", async () => {
+  const owner = await person("academics-owner@school.example");
+  const stranger = await person("academics-stranger@school.example");
+  const schoolId = (await call("/api/schools", { method: "POST", cookie: owner, body: { name: "Hope Academy", slug: "hope" } })).data.school.id;
+  const at = path => "/api/schools/" + schoolId + "/" + path;
+  const sessionId = (await call(at("sessions"), { method: "POST", cookie: owner, body: { name: "2026/2027" } })).data.session.id;
+  const termId = (await call(at("terms"), { method: "POST", cookie: owner, body: { sessionId, number: 1 } })).data.term.id;
+  await call(at("terms/" + termId + "/current"), { method: "POST", cookie: owner });
+  const classId = (await call(at("classes"), { method: "POST", cookie: owner, body: { name: "JSS1 Blue", level: "JSS1" } })).data.class.id;
+  const subjectId = (await call(at("subjects"), { method: "POST", cookie: owner, body: { name: "Basic Science" } })).data.subject.id;
+  await call(at("classes/" + classId + "/subjects"), { method: "POST", cookie: owner, body: { subjects: [{ subjectId }] } });
+  const added = await call(at("students"), { method: "POST", cookie: owner, body: { students: [
+    { admissionNo: "H/1", fullName: "Amaka Nwosu", className: "JSS1 Blue" }, { admissionNo: "H/2", fullName: "Tunde Bello", className: "JSS1 Blue" }] } });
+  const [amaka, tunde] = added.data.students;
+
+  assert.equal((await call(at("assessment"), { method: "POST", cookie: owner, body: { components: [{ name: "CA", maxScore: 30 }] } })).status, 400);
+  const scheme = await call(at("assessment"), { method: "POST", cookie: owner, body: { components: [{ name: "CA", maxScore: 40 }, { name: "Exam", maxScore: 60 }] } });
+  assert.equal(scheme.status, 200);
+  const [ca, exam] = scheme.data.components.map(c => c.id);
+  assert.equal((await call(at("assessment"), { cookie: stranger })).status, 403);
+
+  const saved = await call(at("scores"), { method: "POST", cookie: owner, body: { classId, subjectId, entries: [
+    { studentId: amaka.id, componentId: ca, score: 35 }, { studentId: amaka.id, componentId: exam, score: 50 },
+    { studentId: tunde.id, componentId: ca, score: 20 }, { studentId: tunde.id, componentId: exam, score: 25 }] } });
+  assert.deepEqual(saved.data, { saved: 4, cleared: 0 });
+  assert.equal((await call(at("scores"), { method: "POST", cookie: stranger, body: { classId, subjectId, entries: [{ studentId: amaka.id, componentId: ca, score: 1 }] } })).status, 403);
+
+  const sheet = await call(at("scores") + "?classId=" + classId + "&subjectId=" + subjectId, { cookie: owner });
+  assert.equal(sheet.data.students.find(s => s.id === amaka.id).scores[exam], 50);
+  const broadsheet = await call(at("broadsheet") + "?classId=" + classId, { cookie: owner });
+  assert.deepEqual(broadsheet.data.students.map(s => [s.fullName, s.average, s.positionText]), [["Amaka Nwosu", 85, "1st"], ["Tunde Bello", 45, "2nd"]]);
+  assert.equal((await call(at("broadsheet") + "?classId=" + classId, { cookie: stranger })).status, 403);
+
+  assert.equal((await call(at("result-locks"), { method: "POST", cookie: owner, body: { classId, status: "locked" } })).data.lock.status, "locked");
+  const blocked = await call(at("scores"), { method: "POST", cookie: owner, body: { classId, subjectId, entries: [{ studentId: amaka.id, componentId: ca, score: 1 }] } });
+  assert.equal(blocked.status, 409);
+
+  assert.equal((await call(at("report-cards/" + amaka.id), { method: "POST", cookie: owner, body: { formComment: "Keep it up.", principalComment: "Excellent." } })).status, 200);
+  const card = await call(at("report-cards/" + amaka.id), { cookie: owner });
+  assert.deepEqual([card.data.overall.positionText, card.data.subjects[0].grade, card.data.comments.principalComment], ["1st", "A1", "Excellent."]);
+  assert.equal((await call(at("report-cards/" + amaka.id), { cookie: stranger })).status, 403);
+});

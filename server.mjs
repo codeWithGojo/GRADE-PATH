@@ -24,12 +24,13 @@ import { cleanClientReport, logEvent, serverFailure } from "./server/errors.mjs"
 import { createTenancyFromPool } from "./server/tenancy-pg.mjs";
 import { createDevices } from "./server/devices.mjs";
 import { createSchoolCore } from "./server/school-core.mjs";
+import { createAcademics } from "./server/academics.mjs";
 export const staticFiles = new Map([
   ...Routes.routes.map(route => [route.path, "index.html"]),
   ["/", "index.html"], ["/index.html", "index.html"], ["/sw.js","sw.js"], ["/surfaces.js","surfaces.js"], ["/pal-mascot.js","pal-mascot.js"], ["/robots.txt", "robots.txt"], ["/sitemap.xml", "sitemap.xml"],
   ...["tokens", "styles", "surfaces", "learn", "landing", "cbt"].map(name => ["/" + name + ".css", name + ".css"]),
   ...["routes", "core", "catalog", "learn-core", "learn-content", "history-study", "history-extra", "history-peoples", "history-diagrams", "formulas-more", "languages-content", "learn", "landing", "account-lifecycle-ui", "app", "grades", "study", "exams", "ai-lab", "ai-lab-ui", "online", "school", "project-ideas", "projects", "experience", "appearance",
-    "errors", "bank", "bank-jamb", "bank-content", "frequency", "cbt", "cbt-ui", "library-ui", "retention", "quota", "schools", "schools-ui", "school-admin-ui"].map(name => ["/" + name + ".js", name + ".js"]),
+    "errors", "bank", "bank-jamb", "bank-content", "frequency", "cbt", "cbt-ui", "library-ui", "retention", "quota", "schools", "schools-ui", "school-admin-ui", "academics-ui"].map(name => ["/" + name + ".js", name + ".js"]),
   ...["fraunces.woff2", "fraunces-italic.woff2", "inter.woff"].map(name => ["/vendor/fonts/" + name, "vendor/fonts/" + name]), ["/favicon.svg", "favicon.svg"], ["/vendor/pdf.min.mjs", "vendor/pdf.min.mjs"],
   ["/vendor/pdf.worker.min.mjs", "vendor/pdf.worker.min.mjs"]
 ]);
@@ -122,6 +123,7 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
   const tenancy = options.tenancy ?? (config.databaseUrl && config.schools ? createTenancyFromPool(db.pool) : null);
   const devices = tenancy ? createDevices(tenancy, options.deviceOptions) : null;
   const schoolCore = tenancy ? createSchoolCore(tenancy) : null;
+  const academics = tenancy ? createAcademics(tenancy) : null;
   const needSchools = () => { if (!tenancy) throw new AppError(503, "School accounts aren't switched on for this GradePath server yet."); };
   const billing = createBillingPlans(db, config.payment, fetcher);
   const tutor = createTutor(db, config.ai, billing, fetcher);
@@ -483,7 +485,20 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
         "GET invites": async () => ({ invites: await schoolCore.listInvites(user, schoolId) }),
         "POST invites": async () => { await limit("invite-create-" + user.id, 30, 3_600_000); return [201, await schoolCore.invite(user, schoolId, await body(500))]; },
         "POST invites/:id/revoke": async () => schoolCore.revokeInvite(user, schoolId, itemId),
-        "POST staff/:id/remove": async () => schoolCore.removeStaff(user, schoolId, itemId, await body(200))
+        "POST staff/:id/remove": async () => schoolCore.removeStaff(user, schoolId, itemId, await body(200)),
+        // Phase 4: assessment scheme, scores, results and report cards (server/academics.mjs).
+        "GET assessment": () => academics.scheme(user, schoolId),
+        "POST assessment": async () => ({ components: await academics.setComponents(user, schoolId, await body(2000)) }),
+        "POST grading": async () => academics.setBands(user, schoolId, await body(3000)),
+        "GET my-sheets": async () => ({ sheets: await academics.mySheets(user, schoolId) }),
+        "GET scores": () => academics.scoreSheet(user, schoolId, { classId: query.get("classId") || "", subjectId: query.get("subjectId") || "", termId: query.get("termId") || "" }),
+        "POST scores": async () => { await limit("scores-save-" + user.id, 300, 3_600_000); return academics.saveScores(user, schoolId, await body(400_000)); },
+        "GET box-exams": async () => ({ exams: await academics.boxExams(user, schoolId, { classId: query.get("classId") || "", termId: query.get("termId") || "" }) }),
+        "POST box-exams": async () => academics.importBoxScores(user, schoolId, await body(1000)),
+        "GET broadsheet": () => academics.broadsheet(user, schoolId, { classId: query.get("classId") || "", termId: query.get("termId") || "" }),
+        "POST result-locks": async () => ({ lock: await academics.setLock(user, schoolId, await body(500)) }),
+        "GET report-cards/:id": () => academics.reportCard(user, schoolId, { studentId: itemId, termId: query.get("termId") || "" }),
+        "POST report-cards/:id": async () => ({ comments: await academics.saveComments(user, schoolId, { ...(await body(3000)), studentId: itemId }) })
       };
       if (routes[key]) {
         const result = await routes[key]();
