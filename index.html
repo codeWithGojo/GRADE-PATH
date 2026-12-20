@@ -1076,7 +1076,77 @@
               <button class="primary" type="submit">Create school</button>
             </form>
             <label class="field" id="sa-pick-field" hidden>School <select id="sa-pick"></select></label>
+            <form id="sa-join" class="inline-form" hidden novalidate>
+              <label class="field">Got an invite code from your school? <input id="sa-join-code" maxlength="64" autocomplete="off" spellcheck="false" required></label>
+              <button type="submit">Join school</button>
+            </form>
             <div id="sa-school" hidden>
+              <p id="sa-term" class="help"></p>
+              <details class="sa-section" id="sa-year">
+                <summary>Year and terms</summary>
+                <div class="sa-admin">
+                  <form id="sa-session-form" class="inline-form" novalidate>
+                    <label class="field">New session <input id="sa-session-name" placeholder="2026/2027" maxlength="9" required></label>
+                    <button type="submit">Add session</button>
+                  </form>
+                  <form id="sa-term-form" class="inline-form" novalidate>
+                    <label class="field">Session <select id="sa-term-session" required></select></label>
+                    <label class="field">Term <select id="sa-term-number"><option value="1">First</option><option value="2">Second</option><option value="3">Third</option></select></label>
+                    <label class="field">Starts <input id="sa-term-start" type="date"></label>
+                    <label class="field">Ends <input id="sa-term-end" type="date"></label>
+                    <button type="submit">Add term</button>
+                  </form>
+                </div>
+                <ul id="sa-sessions" class="list"></ul>
+              </details>
+              <details class="sa-section" id="sa-classes-section">
+                <summary>Classes and subjects</summary>
+                <div class="sa-admin">
+                  <form id="sa-class-form" class="inline-form" novalidate>
+                    <label class="field">Class name <input id="sa-class-name" maxlength="40" placeholder="SS2 Gold" required></label>
+                    <label class="field">Level <select id="sa-class-level" required></select></label>
+                    <label class="field">Form teacher <select id="sa-class-teacher"></select></label>
+                    <button type="submit">Add class</button>
+                  </form>
+                  <form id="sa-subject-form" class="inline-form" novalidate>
+                    <label class="field">Subject <input id="sa-subject-name" maxlength="60" placeholder="Mathematics" required></label>
+                    <label class="field">Short code (optional) <input id="sa-subject-code" maxlength="12" placeholder="MTH"></label>
+                    <button type="submit">Add subject</button>
+                  </form>
+                </div>
+                <ul id="sa-class-list" class="list"></ul>
+              </details>
+              <details class="sa-section" id="sa-students-section">
+                <summary>Students</summary>
+                <label class="field">Show <select id="sa-student-filter"></select></label>
+                <div class="sa-admin">
+                  <form id="sa-student-form" class="inline-form" novalidate>
+                    <label class="field">Admission no. <input id="sa-student-adm" maxlength="20" placeholder="GSS/2026/014" required></label>
+                    <label class="field">Full name <input id="sa-student-name" maxlength="80" required></label>
+                    <label class="field">Gender <select id="sa-student-gender"><option value="">–</option><option value="F">F</option><option value="M">M</option></select></label>
+                    <label class="field">Class <select id="sa-student-class"></select></label>
+                    <button type="submit">Add student</button>
+                  </form>
+                  <form id="sa-bulk-form" novalidate>
+                    <label class="field">Or paste a list, one student per line: admission no, full name, class (gender optional, 4th)
+                      <textarea id="sa-bulk" rows="4" spellcheck="false" placeholder="GSS/2026/001, Ada Obi, SS1 Blue, F"></textarea></label>
+                    <button type="submit">Add these students</button>
+                    <p class="help">Nothing is saved if any line has a problem; the message says which line. Copy columns from Excel and separate them with commas or tabs.</p>
+                  </form>
+                </div>
+                <div class="table-wrap"><table id="sa-student-table"><thead><tr><th>Admission no.</th><th>Name</th><th>Class</th><th></th></tr></thead><tbody></tbody></table></div>
+              </details>
+              <details class="sa-section sa-admin" id="sa-staff-section">
+                <summary>Staff</summary>
+                <form id="sa-invite-form" class="inline-form" novalidate>
+                  <label class="field">Email <input id="sa-invite-email" type="email" maxlength="120" required></label>
+                  <label class="field">Role <select id="sa-invite-role"><option value="teacher">Teacher</option><option value="admin">Admin</option></select></label>
+                  <button type="submit">Invite</button>
+                </form>
+                <p id="sa-invite-code" class="notice" hidden></p>
+                <ul id="sa-staff" class="list"></ul>
+                <ul id="sa-invites" class="list"></ul>
+              </details>
               <h3>School Boxes</h3>
               <p class="help">Each exam computer running School Box gets its own link code. Type the code into the box's <em>GradePath cloud</em> section. A code works once and expires after 24 hours.</p>
               <form id="sa-issue" class="inline-form" novalidate>

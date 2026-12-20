@@ -73,6 +73,48 @@ test("end to end: create a school, issue a code, link a box, upload, revoke", as
   assert.equal(refused.data.reason, "revoked");
 });
 
+test("school records over HTTP: term, class, students, teacher invite, and the box roster", async () => {
+  const owner = await person("head@records.example");
+  const teacherEmail = "teacher@records.example";
+  const teacher = await person(teacherEmail);
+  const schoolId = (await call("/api/schools", { method: "POST", cookie: owner, body: { name: "Records High", slug: "records-high" } })).data.school.id;
+  const post = (path, body, cookie = owner) => call("/api/schools/" + schoolId + path, { method: "POST", cookie, body: body ?? {} });
+
+  const session = (await post("/sessions", { name: "2026/2027" })).data.session;
+  const term = (await post("/terms", { sessionId: session.id, number: 1 })).data.term;
+  assert.equal((await post("/terms/" + term.id + "/current")).data.currentTerm.number, 1);
+  const klass = (await post("/classes", { name: "SS1 Blue", level: "SS1" })).data.class;
+  const added = await post("/students", { students: [
+    { admissionNo: "RH/001", fullName: "Ngozi Ade", className: "SS1 Blue" }, { admissionNo: "RH/002", fullName: "Tunde Bello", className: "SS1 Blue" },
+    { admissionNo: "RH/003", fullName: "Not Placed" }] });
+  assert.equal(added.status, 201);
+  assert.equal((await call("/api/schools/" + schoolId + "/students?classId=" + klass.id, { cookie: owner })).data.students.length, 2);
+  assert.equal((await post("/classes", { name: "Bad", level: "SS9" })).status, 400);
+  assert.equal((await call("/api/schools/" + schoolId + "/nothing-here", { cookie: owner })).status, 404);
+
+  // Invite a teacher; they accept with the token while signed in as the invited email.
+  const invited = await post("/invites", { email: teacherEmail, role: "teacher" });
+  assert.equal((await call("/api/schools/" + schoolId + "/overview", { cookie: teacher })).status, 403);
+  const accepted = await call("/api/invites/accept", { method: "POST", cookie: teacher, body: { token: invited.data.token } });
+  assert.equal(accepted.data.role, "teacher");
+  assert.deepEqual((await call("/api/schools/" + schoolId + "/overview", { cookie: teacher })).data.classes, [], "no classes assigned yet");
+  assert.equal((await post("/classes", { name: "T", level: "SS1" }, teacher)).status, 403);
+
+  // A linked box downloads the roster (placed, active students only) and its uploads link to cloud students.
+  const code = (await post("/devices", { name: "Lab" })).data.code;
+  const box = { authorization: "Device " + (await call("/api/device/register", { method: "POST", body: { code } })).data.secret };
+  const roster = (await call("/api/device/roster", { headers: box })).data;
+  assert.equal(roster.term.session, "2026/2027");
+  assert.deepEqual(roster.students.map(s => [s.admissionNo, s.className]), [["RH/001", "SS1 Blue"], ["RH/002", "SS1 Blue"]]);
+  assert.equal(Object.keys(roster.students[0]).sort().join(), "admissionNo,className,fullName,id", "only what the box needs");
+  const item = { ...result(50), studentCloudId: roster.students[0].id };
+  const outsider = { ...result(51), studentCloudId: "someone-elses-student" };
+  await call("/api/device/sync", { method: "POST", headers: box, body: { batchId: ulid(950), results: [item, outsider] } });
+  const stored = (await call("/api/schools/" + schoolId + "/results", { cookie: owner })).data.results;
+  assert.equal(stored.find(r => r.id === item.id).studentId, roster.students[0].id);
+  assert.equal(stored.find(r => r.id === outsider.id).studentId, null);
+});
+
 test("school routes still need a same-site browser request", async () => {
   const owner = await person("csrf@school.example");
   const response = await fetch(base + "/api/schools", { method: "POST", headers: { "content-type": "application/json", cookie: owner, origin: "https://evil.example" },

@@ -79,10 +79,13 @@
           <dt>Uploaded</dt><dd id="c-sent">0</dd>
           <dt>Refused by GradePath</dt><dd id="c-failed">0</dd>
           <dt>Next try</dt><dd id="c-next">–</dd>
+          <dt>Class lists</dt><dd id="c-roster">Not downloaded yet</dd>
         </dl>
+        <p class="notice-line" id="c-cards-note" hidden></p>
         <div class="actions">
           <button class="primary" type="button" id="c-sync">Sync now</button>
           <button type="button" id="c-retry" hidden>Retry refused results</button>
+          <button type="button" id="c-cards" hidden>Print login cards</button>
           <button type="button" id="c-unlink">Unlink</button>
         </div>
         <ul id="c-failed-list"></ul>
@@ -99,5 +102,6 @@
       <p class="status" id="backup-status" role="status"></p>
     </section>
   </main>
+  <section id="cards-print" aria-hidden="true"></section>
 </body>
 </html>

@@ -2,7 +2,24 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: Stage A / SaaS Phase 3, School Box sync (20 Dec 2026)
+## Latest checkpoint: SaaS Phase 2, school records core (20 Dec 2026)
+- **Branch:** `feat/saas-phase-2-school-core`, cut from `feat/saas-phase-3-school-box-sync` (merge Phase 3 first).
+- **Done:** Postgres migration `006_school_core` (sessions, terms with one current, classes, subjects, class subjects,
+  students without accounts, enrolments, staff invites, `exam_results.student_id`; `(school_id, id)` foreign keys; forced
+  RLS). `server/school-core.mjs`; table-driven `/api/schools/:id/...` routes, `/api/invites/accept`, `/api/device/roster`;
+  gateway pattern. Web card sections: year and terms, classes and subjects, students (single and pasted list), staff and
+  invite codes, teacher read-only view. School Box: `students.cloud_id` (drizzle 0004), `applyRoster`, roster pull in
+  `cloud.js`, results carry the cloud student id, panel class-list line and **Print login cards**.
+  Docs: `docs/PHASE_2_SCHOOL_CORE.md`; security notes, test report, STATUS updated.
+- **Last checks:** lint 126 files OK · `npm test` 136 pass · build 60 files, 16 pages · School Box 53 pass, 5 skipped.
+  Manual: whole records flow and teacher invite/join in the browser pane on a local PGlite server.
+- **Exact next step:** Stage B, Phase 4 academic management: assessment structure (CA/exam weights per school), score
+  entry by subject teachers per class and term, results computation and positions, report cards; School Box results
+  feeding CA scores.
+- **Owner steps (not done):** migrations 004–006 on Neon, `gradepath_app` role, `GRADEPATH_SCHOOLS=on`.
+- **Open:** ₦1,000/month student plan? PRs for the Phase 3 and Phase 2 branches (needs GitHub sign-in or the owner).
+
+## Checkpoint: Stage A / SaaS Phase 3, School Box sync (20 Dec 2026)
 - **Branch:** `feat/saas-phase-3-school-box-sync` (cut from `origin/main` @ `cde54ff`, which has Phases 0–1 merged).
 - **Brief:** "Master implementation prompt, Phases 3, 4, 6, 7 & 8", stages A–E in order. Stage A = Phase 3.
 - **Done:** Postgres migration `005_school_devices` (devices, hashed credentials, sync batches, insert-only exam results,

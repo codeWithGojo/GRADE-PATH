@@ -481,3 +481,18 @@ meter::-moz-meter-bar { background: var(--accent); }
 }
 .check-row { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; }
 .check-row input { margin-top: 4px; flex: none; }
+
+/* "Your school on GradePath" card (school-admin-ui.js). */
+#school-admin { margin-top: 18px; }
+#school-admin .inline-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 10px 0; }
+#school-admin .inline-form .field { flex: 1 1 160px; margin: 0; }
+#school-admin .sa-section { border-top: 1px solid var(--line, rgba(127,127,127,.25)); padding: 10px 0; }
+#school-admin .sa-section > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+#school-admin .list li { padding: 8px 0; border-bottom: 1px solid var(--line, rgba(127,127,127,.18)); list-style: none; }
+#school-admin .list ul { margin: 4px 0 0; padding-left: 1.1em; }
+#school-admin .list ul li { border: 0; padding: 2px 0; list-style: disc; }
+#school-admin .sa-pick-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; font-weight: 400; }
+#school-admin textarea { width: 100%; font: inherit; }
+#school-admin .table-wrap { overflow-x: auto; }
+#school-admin table { width: 100%; border-collapse: collapse; }
+#school-admin th, #school-admin td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line, rgba(127,127,127,.18)); }

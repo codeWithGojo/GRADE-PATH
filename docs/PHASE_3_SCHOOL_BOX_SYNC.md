@@ -103,8 +103,7 @@ Rollback: unset `GRADEPATH_SCHOOLS` (instant). To remove the tables, run `005_sc
 
 ## Not in this stage
 
-- Down-sync of students, classes and exam settings from GradePath to the box: needs Phase 2 (terms, classes,
-  subjects, enrolment), which does not exist yet.
+- Down-sync of exam settings from GradePath to the box. (Class lists: added in Phase 2, see `docs/PHASE_2_SCHOOL_CORE.md`.)
 - Resolving conflicts from the page (they are listed with counts; resolution is a Phase 4 results-management task).
-- Staff invites (teachers can read results once a membership exists; there is no invite flow yet).
+- Staff invites: added in Phase 2.
 - Super-admin views of devices across schools (Phase 8).

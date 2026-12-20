@@ -33,8 +33,9 @@ function define({ table, text, int, ms, index, uniqueIndex, primaryKey }) {
     name: text("name").notNull(),
     className: text("class_name").notNull().default(""),
     accessibility: text("accessibility").notNull().default("{}"), // JSON: { largeText, highContrast, extraTimePercent }
+    cloudId: text("cloud_id"), // GradePath student id, set by the roster download (Phase 2); null for box-only students
     ...synced()
-  }, t => [uniqueIndex("student_login").on(t.schoolId, t.loginId)]);
+  }, t => [uniqueIndex("student_login").on(t.schoolId, t.loginId), uniqueIndex("student_cloud").on(t.schoolId, t.cloudId)]);
 
   const questions = table("questions", {
     id: text("id").primaryKey(),

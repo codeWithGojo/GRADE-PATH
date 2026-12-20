@@ -20,4 +20,12 @@ input { font: inherit; padding: 10px; border-radius: 8px; border: 1px solid var(
 .pill { padding: 3px 10px; border-radius: 999px; background: #2a2a2e; font-size: .85rem; } .pill.on { background: #134d2a; } .pill.off { background: #4d1320; }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 8px 0; } .facts dt { color: var(--muted); } .facts dd { margin: 0; font-weight: 600; }
 .pill.warn { background: #5a4310; }
+.notice-line { border-left: 3px solid var(--red); padding: 6px 10px; background: #221316; }
+#cards-print { display: none; }
+@media print {
+  body { background: #fff; color: #000; } header, main { display: none; }
+  #cards-print { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .login-card { border: 1px dashed #000; padding: 10px; break-inside: avoid; font: 13px/1.4 system-ui, sans-serif; }
+  .login-card strong { display: block; font-size: 15px; } .login-card code { font: 700 16px ui-monospace, Consolas, monospace; }
+}
 #c-failed-list, #backup-list { margin: 8px 0 0; padding-left: 1.2em; color: var(--muted); font-size: .9rem; }

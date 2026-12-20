@@ -145,6 +145,55 @@ test("a result GradePath rejects is kept, explained, and can be retried", async 
   } finally { box.close(); }
 });
 
+test("class lists come down from GradePath; results go up linked to the cloud student", async () => {
+  const post = async (path, body) => (await fetch(cloudUrl + "/api/schools/" + schoolId + path, { method: "POST",
+    headers: { "content-type": "application/json", origin: cloudUrl, cookie: ownerCookie }, body: JSON.stringify(body) })).json();
+  const { box, service, sync } = openBox("roster.sqlite");
+  try {
+    await sync.link({ url: cloudUrl, code: await linkCode("Roster PC") });
+    // Before the school sets a current term there is nothing to download.
+    assert.equal((await sync.syncNow({ force: true })).roster.term, null);
+
+    const { session } = await post("/sessions", { name: "2026/2027" });
+    const { term } = await post("/terms", { sessionId: session.id, number: 1 });
+    await post("/terms/" + term.id + "/current", {});
+    await post("/classes", { name: "SS3 Gold", level: "SS3" });
+    await post("/students", { students: [
+      { admissionNo: "UC/2024/001", fullName: "Amaka Okafor", className: "SS3 Gold" },
+      { admissionNo: "UC/2024/002", fullName: "Musa Bello", className: "SS3 Gold" }
+    ] });
+    // A student the school already typed into the box with the same login ID is linked, not duplicated, and keeps their PIN.
+    const existing = service.addStudent({ loginId: "UC-2024-002", pin: "8642", name: "Musa B.", className: "SS3" });
+
+    let state = await sync.syncNow({ force: true });
+    assert.equal(state.roster.students, 2);
+    assert.equal(state.newCards, 1);
+    const cards = sync.takeCards();
+    assert.deepEqual(cards.map(c => [c.name, c.loginId, c.className]), [["Amaka Okafor", "UC-2024-001", "SS3 Gold"]]);
+    assert.match(cards[0].pin, /^\d{4}$/);
+    assert.equal(sync.takeCards().length, 0, "cards are handed over once");
+    assert.equal(service.login("UC-2024-002", "8642").id, existing, "existing PIN still works");
+    assert.equal(service.login("UC-2024-001", cards[0].pin).name, "Amaka Okafor");
+    assert.equal(service.listStudents().find(s => s.id === existing).name, "Musa Bello", "name follows GradePath");
+
+    // Running it again changes nothing; the cloud doesn't push PINs or delete box students.
+    state = await sync.syncNow({ force: true });
+    assert.equal(service.listStudents().length, 2);
+    assert.equal(state.newCards, 0);
+
+    // A result from a roster student arrives in GradePath linked to that student.
+    service.addQuestions(content.questions.filter(q => q.subject === "Mathematics"), content.passages);
+    const exam = service.createExam({ title: "SS3 test", template: "weekly", minutes: 30, subjects: [{ name: "Mathematics", questionIds: subjectIds("Mathematics").slice(0, 3) }] });
+    service.setExamStatus(exam, "open");
+    const view = service.startSession(exam, existing, "dev-r");
+    service.submit(view.sessionId, existing);
+    await sync.syncNow();
+    const uploaded = (await cloudResults()).find(r => r.id === view.sessionId);
+    const roll = await (await fetch(cloudUrl + "/api/schools/" + schoolId + "/students", { headers: { cookie: ownerCookie } })).json();
+    assert.equal(uploaded.studentId, roll.students.find(s => s.admissionNo === "UC/2024/002").id);
+  } finally { box.close(); }
+});
+
 test("a revoked box stops syncing, keeps its results, and can be linked again", async () => {
   const { box, service, sync } = openBox("revoked.sqlite");
   try {

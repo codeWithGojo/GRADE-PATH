@@ -103,6 +103,11 @@
     $("c-next").textContent = c.revoked ? "Stopped" : c.nextAttemptAt ? when(c.nextAttemptAt) : "–";
     $("c-sync").disabled = c.syncing || c.revoked;
     $("c-retry").hidden = !c.counts.failed;
+    $("c-roster").textContent = !c.roster ? "Not downloaded yet" : !c.roster.term ? "Your school has no current term on GradePath yet"
+      : c.roster.students + " students in " + c.roster.classes + " classes · " + c.roster.term.session + " term " + c.roster.term.number + " · " + when(c.roster.at);
+    $("c-cards").hidden = !c.newCards;
+    $("c-cards-note").hidden = !c.newCards;
+    $("c-cards-note").textContent = c.newCards ? "New students from GradePath: " + c.newCards + ". Print their login cards now: the PINs are shown only once and are lost if School Box closes." : "";
     $("c-failed-list").replaceChildren(...c.failed.map(f => Object.assign(document.createElement("li"), { textContent: f.student + " · " + f.exam + ": " + f.reason })));
     // While linked, the line shows the last sync problem (or nothing). Unlinked, it keeps the last link error.
     if (c.linked) say("cloud-status", c.lastError || "", Boolean(c.lastError));
@@ -118,6 +123,22 @@
   });
   $("c-sync").addEventListener("click", () => { say("cloud-status", "Syncing…"); cloud(() => window.box.cloudSync()); });
   $("c-retry").addEventListener("click", () => cloud(() => window.box.cloudRetry()));
+  /* New students' cards: fetched once from the app, printed, then cleared from the page. */
+  $("c-cards").addEventListener("click", async () => {
+    const cards = await window.box.cloudCards();
+    $("cards-print").replaceChildren(...cards.map(card => {
+      const box = document.createElement("div");
+      box.className = "login-card";
+      box.append(Object.assign(document.createElement("strong"), { textContent: card.name }), card.className, document.createElement("br"),
+        "Login ID: ", Object.assign(document.createElement("code"), { textContent: card.loginId }), document.createElement("br"),
+        "PIN: ", Object.assign(document.createElement("code"), { textContent: card.pin }));
+      return box;
+    }));
+    window.print();
+    $("cards-print").replaceChildren();
+    await window.box.cloudStatus().then(renderCloud).catch(() => {});
+    say("cloud-status", "Login cards for " + cards.length + " new students sent to the printer. If printing failed, reset those PINs on the staff page.");
+  });
   $("c-unlink").addEventListener("click", () => {
     if (window.confirm("Unlink this box from GradePath? Results stay on this computer. To upload again you'll need a new link code.")) cloud(() => window.box.cloudUnlink());
   });

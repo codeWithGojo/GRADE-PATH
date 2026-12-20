@@ -95,8 +95,8 @@ restricted `gradepath_app` role and sets `GRADEPATH_SCHOOLS=on` (`docs/PHASE_3_S
 |---|---|---|
 | 0. Audit | Done (merged) | `docs/SAAS_TRANSFORMATION_AUDIT.md` |
 | 1. Tenancy foundation (schools, memberships, audit log, RLS) | Done (merged) | `migrations/postgres/004_tenancy.*`, `server/tenancy*.mjs`, `docs/TENANCY.md` |
-| 2. School management core (terms, classes, subjects, enrolment, staff invites) | Not started | Needed before box down-sync and Phase 4 |
-| 3. School Box identity and result sync | Done on branch, not deployed | `migrations/postgres/005_school_devices.*`, `server/devices.mjs`, school/device routes in `server.mjs`, `school-admin-ui.js`, `school-box/src/cloud.js`, box window "GradePath cloud". Down-sync waits for Phase 2. `docs/PHASE_3_SCHOOL_BOX_SYNC.md` |
+| 2. School management core (terms, classes, subjects, enrolment, staff invites) | Done on branch, not deployed | `migrations/postgres/006_school_core.*`, `server/school-core.mjs`, records sections in `school-admin-ui.js`, box roster down-sync. `docs/PHASE_2_SCHOOL_CORE.md` |
+| 3. School Box identity and result sync | Done on branch, not deployed | `migrations/postgres/005_school_devices.*`, `server/devices.mjs`, school/device routes in `server.mjs`, `school-admin-ui.js`, `school-box/src/cloud.js`, box window "GradePath cloud". Class-list down-sync added in Phase 2. `docs/PHASE_3_SCHOOL_BOX_SYNC.md` |
 | 4. Academic management | Not started | |
 | 6. Parent portal | Not started | |
 | 7. Academic intelligence | Not started | |

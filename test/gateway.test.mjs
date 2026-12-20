@@ -25,11 +25,11 @@ test("gateway passes school and School Box routes, with the device's Authorizati
   const env = { GRADEPATH_BACKEND_ORIGIN: "https://backend.example.test" };
   const call = service => forward(new Request("https://gradepath.example.test/?service=" + service, {
     headers: { authorization: "Device " + "a".repeat(43) } }), env, send);
-  for (const service of ["schools", "schools/abc-123/devices", "schools/abc/devices/dev-1/revoke", "schools/abc/results", "schools/abc/sync-history", "device/status", "device/sync", "device/register"]) {
+  for (const service of ["schools", "schools/abc-123/devices", "schools/abc/devices/dev-1/revoke", "schools/abc/results", "schools/abc/sync-history", "device/status", "device/sync", "device/register", "device/roster", "invites/accept", "schools/abc/overview", "schools/abc/terms/t-1/current", "schools/abc/staff/u-1/remove"]) {
     assert.equal((await call(service)).status, 200, service);
   }
   assert.equal(seen.headers.get("authorization"), "Device " + "a".repeat(43));
-  for (const service of ["schools/abc", "schools/abc/members", "device/other", "schools/a/devices/b/delete", "schools/../x/results"]) {
+  for (const service of ["schools/abc", "schools/abc/x", "schools/abc/OVERVIEW", "device/other", "schools/a/devices/b/c/d", "schools/../x/results", "invites/list"]) {
     assert.equal((await call(service)).status, 404, service);
   }
 });
