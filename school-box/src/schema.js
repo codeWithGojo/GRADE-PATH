@@ -97,7 +97,13 @@ function define({ table, text, int, ms, index, uniqueIndex, primaryKey }) {
     entityId: text("entity_id").notNull(),
     payload: text("payload").notNull(),
     createdAt: ms("created_at").notNull(),
-    sentAt: ms("sent_at")
+    sentAt: ms("sent_at"),
+    /* Cloud sync bookkeeping (Phase 3). A row GradePath rejected keeps failed_at + last_error and is not retried
+       automatically; "Retry failed" clears them. Rows are never deleted. */
+    attempts: int("attempts").notNull().default(0),
+    lastError: text("last_error").notNull().default(""),
+    failedAt: ms("failed_at"),
+    cloudStatus: text("cloud_status").notNull().default("") // accepted | duplicate | conflict after upload
   }, t => [index("outbox_unsent").on(t.sentAt, t.createdAt)]);
 
   const changeLog = table("change_log", {

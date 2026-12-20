@@ -3,6 +3,9 @@ const paths = new Set([
   "account/email", "account/email/confirm", "account/study-profile", "admin/allowance", "account/profile", "password/forgot", "password/reset", "account", "account/verify", "account/verify/request", "account/export",
   "tutor", "client-error", "billing/start", "billing/verify", "billing/manage", "webhooks/paystack"
 ]);
+/* School and School Box routes carry ids, so they are matched by shape rather than listed. */
+const schoolPaths = /^(schools(\/[\w-]{1,64}\/(devices(\/[\w-]{1,64}\/revoke)?|results|sync-history))?|device\/(register|status|sync))$/;
+const known = path => paths.has(path) || schoolPaths.test(path);
 const unavailable = { online: false, aiConfigured: false, billingMode: "", account: null };
 
 function json(data, status = 200) {
@@ -12,7 +15,7 @@ function json(data, status = 200) {
 export async function forward(request, environment = process.env, send = fetch) {
   const url = new URL(request.url);
   const path = url.searchParams.get("service") || "";
-  if (!paths.has(path)) return json({ error: "Page not found." }, 404);
+  if (!known(path)) return json({ error: "Page not found." }, 404);
   const configured = environment.GRADEPATH_BACKEND_ORIGIN;
   const billing = environment.GRADEPATH_ENABLE_HOSTED_CHECKOUT === "true";
   if (!configured || (!billing && (path.startsWith("billing/") || path.startsWith("webhooks/")))) {
@@ -22,7 +25,7 @@ export async function forward(request, environment = process.env, send = fetch) 
     const upstream = new URL(configured);
     if (upstream.protocol !== "https:" || upstream.origin === url.origin || upstream.username || upstream.password) throw new Error();
     const headers = new Headers();
-    for (const name of ["content-type", "accept", "origin", "cookie", "x-paystack-signature"]) {
+    for (const name of ["content-type", "accept", "origin", "cookie", "x-paystack-signature", "authorization"]) {
       const value = request.headers.get(name);
       if (value) headers.set(name, value);
     }
@@ -54,7 +57,7 @@ export default async function gateway(req, res) {
   const origin = "https://" + req.headers.host;
   const url = new URL(req.url, origin);
   const path = url.searchParams.get("service") || url.pathname.replace(/^\/api\//, "");
-  if (process.env.DATABASE_URL && paths.has(path)) {
+  if (process.env.DATABASE_URL && known(path)) {
     const [{ createApp }, { settings }] = await Promise.all([import("../server.mjs"), import("../server/config.mjs")]);
     if (!application) {
       const config = settings(process.env);

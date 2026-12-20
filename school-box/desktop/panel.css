@@ -18,4 +18,6 @@ button.primary { background: var(--red); border-color: var(--red); font-weight: 
 label { display: grid; gap: 4px; margin-bottom: 10px; font-weight: 600; }
 input { font: inherit; padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: #000; color: var(--ink); }
 .pill { padding: 3px 10px; border-radius: 999px; background: #2a2a2e; font-size: .85rem; } .pill.on { background: #134d2a; } .pill.off { background: #4d1320; }
-#backup-list { margin: 8px 0 0; padding-left: 1.2em; color: var(--muted); font-size: .9rem; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 8px 0; } .facts dt { color: var(--muted); } .facts dd { margin: 0; font-weight: 600; }
+.pill.warn { background: #5a4310; }
+#c-failed-list, #backup-list { margin: 8px 0 0; padding-left: 1.2em; color: var(--muted); font-size: .9rem; }

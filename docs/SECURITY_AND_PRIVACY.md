@@ -1,0 +1,50 @@
+# Security and privacy notes (school platform)
+
+Living document, updated at the end of each stage. Not legal advice: the data-protection points need a lawyer's
+review before schools are signed up (Nigeria Data Protection Act 2023).
+
+## Tenant isolation
+
+- Every school table has `school_id` and **forced** row-level security in Postgres. Each request runs in a transaction
+  that sets `app.user_id`, `app.school_id` (and `app.platform` / `app.credential_hash` where used); policies read them
+  through `tenant_user()`, `tenant_school()`, `tenant_platform()`, `credential_hash()`.
+- The app must connect as a role with no superuser and no BYPASSRLS. The tenancy service checks this on first use and
+  refuses to run otherwise.
+- School ids from the browser are only used to *ask*; `inSchool` checks an active membership with an allowed role in the
+  database before any read or write. School Boxes never send a school id: it comes from their credential.
+- Tests run against real Postgres (PGlite) as that restricted role, and check that one school cannot read or write
+  another's rows, devices, results, batches or conflicts (`test/tenancy.test.mjs`, `test/devices.test.mjs`).
+
+## School Box credentials (Phase 3)
+
+| Item | Handling |
+|---|---|
+| Link code | 20 chars from a 30-letter alphabet (~98 bits), 24 h, single use, stored as SHA-256 only, shown once to the admin |
+| Device secret | 32 random bytes (base64url), stored in the cloud as SHA-256 only. On the box: encrypted with Windows DPAPI via Electron `safeStorage`; if that is unavailable it is stored as plain text and the status says `secretProtected: false` |
+| Revocation | Immediate: the next call gets 401 `revoked`. The box stops retrying |
+| Suspended school | Device calls get 403 `suspended`; staff calls are refused; only platform staff can change school status (trigger) |
+| Transport | `https://` required for the cloud address, except `localhost` for development |
+| Abuse | Per-IP limits on register (10/10 min), status and sync (60/min); per-user limits on creating schools and codes |
+| Audit | `device.issue`, `device.activate`, `device.revoke`, `school.create` in the append-only `audit_log` |
+
+Device routes skip the browser same-origin check on purpose (they carry no cookies); they accept only the
+`Authorization: Device` header.
+
+## Personal data held
+
+| Where | What | Who can see it |
+|---|---|---|
+| School Box (school's computer) | Student name, login id, class, PIN hash, answers, scores | Staff signed in to that box |
+| GradePath cloud (`exam_results`) | Student name, login id, class, exam title, score, per-subject breakdown, submit time, box id | That school's owner, admins, teachers |
+
+The school is the data controller for its students' records; GradePath processes them on its behalf (owner decision,
+20 Dec 2026). Needed before launch: a data-processing agreement, a retention period for synced results, a way for a
+school to export and delete its data, and a privacy notice for students and parents.
+
+## Known gaps
+
+- No retention or deletion job yet for synced results.
+- Rate limits are per IP; many schools behind one carrier NAT share a limit (generous enough for now).
+- Conflicts are recorded but not yet resolvable from the UI.
+- `exam_results.detail` is stored as received after validation of the top-level fields; its size is capped by the
+  2.5 MB request limit, not per item.

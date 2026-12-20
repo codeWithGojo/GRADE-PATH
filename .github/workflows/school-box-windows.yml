@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["feat/**"]
-    paths: ["school-box/**", "cbt.js", "bank.js", "bank-content.js", ".github/workflows/school-box-windows.yml"]
+    paths: ["school-box/**", "cbt.js", "bank.js", "bank-content.js", "server.mjs", "server/**", "migrations/postgres/**", "package-lock.json", ".github/workflows/school-box-windows.yml"]
 
 permissions:
   contents: read
@@ -26,7 +26,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
-      - run: npm ci
+      - name: Install web app packages (School Box's cloud sync test runs the real GradePath server)
+        working-directory: .
+        run: npm ci --ignore-scripts      - run: npm ci
       - name: School Box tests (on Windows)
         run: npm test
       - name: Build installer and portable zip

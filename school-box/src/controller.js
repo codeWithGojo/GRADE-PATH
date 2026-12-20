@@ -5,11 +5,15 @@ import { dirname } from "node:path";
 import { createServer } from "./server.js";
 import { lanAddresses } from "./lan.js";
 import { backupTo, listBackups } from "./backups.js";
+import { createCloudSync } from "./cloud.js";
 
 const AUTO_BACKUP_MS = 10 * 60_000;
 
-export function createController({ databasePath, port = 3000, host = "0.0.0.0", interfaces, clock = () => Date.now(), withQuestionPack = true } = {}) {
+export function createController({ databasePath, port = 3000, host = "0.0.0.0", interfaces, clock = () => Date.now(), withQuestionPack = true, cloud: cloudOptions = {}, autoSync = true } = {}) {
   let box = createServer({ databasePath, clock, withQuestionPack });
+  /* GradePath cloud link (Phase 3). Runs whether or not the exam server is on; exams never depend on it. */
+  const cloud = createCloudSync({ service: box.service, clock, ...cloudOptions });
+  if (autoSync) cloud.startAuto();
   let http = null, startedAt = null, backupFolder = null, lastBackup = null, autoTimer = null, lastError = "";
 
   async function start() {
@@ -79,7 +83,7 @@ export function createController({ databasePath, port = 3000, host = "0.0.0.0", 
     autoTimer.unref?.();
   }
 
-  async function close() { await stop(); await box.close(); }
+  async function close() { cloud.stopAuto(); await stop(); await box.close(); }
 
-  return { start, stop, status, createAdmin, listAdmins, resetAdminPin, backupNow, close, get service() { return box.service; } };
+  return { start, stop, status, createAdmin, listAdmins, resetAdminPin, backupNow, close, cloud, get service() { return box.service; } };
 }

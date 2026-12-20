@@ -21,12 +21,14 @@ import { issueToken, consumeToken, markVerified, exportAccount, deleteAccount } 
 const root = fileURLToPath(new URL(".", import.meta.url));
 import Routes from "./routes.js";
 import { cleanClientReport, logEvent, serverFailure } from "./server/errors.mjs";
+import { createTenancyFromPool } from "./server/tenancy-pg.mjs";
+import { createDevices } from "./server/devices.mjs";
 export const staticFiles = new Map([
   ...Routes.routes.map(route => [route.path, "index.html"]),
   ["/", "index.html"], ["/index.html", "index.html"], ["/sw.js","sw.js"], ["/surfaces.js","surfaces.js"], ["/pal-mascot.js","pal-mascot.js"], ["/robots.txt", "robots.txt"], ["/sitemap.xml", "sitemap.xml"],
   ...["tokens", "styles", "surfaces", "learn", "landing", "cbt"].map(name => ["/" + name + ".css", name + ".css"]),
   ...["routes", "core", "catalog", "learn-core", "learn-content", "history-study", "history-extra", "history-peoples", "history-diagrams", "formulas-more", "languages-content", "learn", "landing", "account-lifecycle-ui", "app", "grades", "study", "exams", "ai-lab", "ai-lab-ui", "online", "school", "project-ideas", "projects", "experience", "appearance",
-    "errors", "bank", "bank-jamb", "bank-content", "frequency", "cbt", "cbt-ui", "library-ui", "retention", "quota", "schools", "schools-ui"].map(name => ["/" + name + ".js", name + ".js"]),
+    "errors", "bank", "bank-jamb", "bank-content", "frequency", "cbt", "cbt-ui", "library-ui", "retention", "quota", "schools", "schools-ui", "school-admin-ui"].map(name => ["/" + name + ".js", name + ".js"]),
   ...["fraunces.woff2", "fraunces-italic.woff2", "inter.woff"].map(name => ["/vendor/fonts/" + name, "vendor/fonts/" + name]), ["/favicon.svg", "favicon.svg"], ["/vendor/pdf.min.mjs", "vendor/pdf.min.mjs"],
   ["/vendor/pdf.worker.min.mjs", "vendor/pdf.worker.min.mjs"]
 ]);
@@ -113,8 +115,12 @@ function credentials(input) {
   return { email, password };
 }
 
-export function createApp(config, fetcher = globalThis.fetch) {
+export function createApp(config, fetcher = globalThis.fetch, options = {}) {
   const db = config.databaseUrl ? postgres(config.databaseUrl) : createDatabase(config.database);
+  /* School features (Phase 1+) need Postgres row-level security; tests inject a PGlite-backed tenancy. */
+  const tenancy = options.tenancy ?? (config.databaseUrl && config.schools ? createTenancyFromPool(db.pool) : null);
+  const devices = tenancy ? createDevices(tenancy, options.deviceOptions) : null;
+  const needSchools = () => { if (!tenancy) throw new AppError(503, "School accounts aren't switched on for this GradePath server yet."); };
   const billing = createBillingPlans(db, config.payment, fetcher);
   const tutor = createTutor(db, config.ai, billing, fetcher);
   const localBuild = Date.now().toString(36);
@@ -182,6 +188,29 @@ export function createApp(config, fetcher = globalThis.fetch) {
       await billing.webhook(await body(request, 250_000), request.headers["x-paystack-signature"]);
       json(response, 200, { received: true });
       return;
+    }
+
+    /* School Box devices are programs, not browsers: no cookie and no Origin. They prove themselves with the
+       secret issued at registration (Authorization: Device <secret>); the school comes from that secret. */
+    if (pathname.startsWith("/api/device/")) {
+      needSchools();
+      const secret = /^Device ([\w-]{43})$/.exec(request.headers.authorization || "")?.[1] || "";
+      if (pathname === "/api/device/register" && method === "POST") {
+        await limit("device-register-" + clientIp(request), 10, 600_000);
+        json(response, 201, await devices.register(await jsonBody(request, 2000)));
+        return;
+      }
+      if (pathname === "/api/device/status" && method === "GET") {
+        await limit("device-status-" + clientIp(request), 60, 60_000);
+        json(response, 200, await devices.status(secret));
+        return;
+      }
+      if (pathname === "/api/device/sync" && method === "POST") {
+        await limit("device-sync-" + clientIp(request), 60, 60_000);
+        json(response, 200, await devices.sync(secret, await jsonBody(request, 2_500_000)));
+        return;
+      }
+      throw new AppError(404, "Page not found.");
     }
 
     const origin = ["POST", "DELETE", "PUT"].includes(method) ? sameOrigin(request, config.publicOrigin) : "";
@@ -403,6 +432,30 @@ export function createApp(config, fetcher = globalThis.fetch) {
       }
       return;
     }
+    /* Schools. Every route below checks the signed-in user's membership and role in the database (inSchool). */
+    if (pathname === "/api/schools") {
+      needSchools();
+      if (method === "GET") { json(response, 200, { schools: await tenancy.schoolsFor(user.id) }); return; }
+      if (method === "POST") {
+        await limit("school-create-" + user.id, 5, 3_600_000);
+        json(response, 201, { school: await tenancy.createSchool(user, await jsonBody(request, 1000)) });
+        return;
+      }
+    }
+    const schoolRoute = /^\/api\/schools\/([\w-]{1,64})\/(devices|results|sync-history)(?:\/([\w-]{1,64})\/(revoke))?$/.exec(pathname);
+    if (schoolRoute) {
+      needSchools();
+      const [, schoolId, area, deviceId, action] = schoolRoute;
+      if (area === "devices" && !deviceId && method === "GET") { json(response, 200, { devices: await devices.list(user, schoolId) }); return; }
+      if (area === "devices" && !deviceId && method === "POST") {
+        await limit("device-issue-" + user.id, 20, 3_600_000);
+        json(response, 201, await devices.issue(user, schoolId, await jsonBody(request, 1000)));
+        return;
+      }
+      if (area === "devices" && action === "revoke" && method === "POST") { json(response, 200, { device: await devices.revoke(user, schoolId, deviceId) }); return; }
+      if (area === "results" && !deviceId && method === "GET") { json(response, 200, { results: await devices.results(user, schoolId) }); return; }
+      if (area === "sync-history" && !deviceId && method === "GET") { json(response, 200, await devices.history(user, schoolId)); return; }
+    }
     if (pathname === "/api/billing/start" && method === "POST") {
       await limit("checkout-" + user.id, 8, 60_000);
       const input = await jsonBody(request, 500).catch(() => ({}));
@@ -433,7 +486,7 @@ export function createApp(config, fetcher = globalThis.fetch) {
     if (!config.databaseUrl) localQueue = pending.catch(() => {});
     pending.catch(error => {
       if (response.headersSent || response.destroyed) return;
-      if (error instanceof AppError) json(response, error.status, { error: error.message });
+      if (error instanceof AppError) json(response, error.status, error.reason ? { error: error.message, reason: error.reason } : { error: error.message });
       else {
         logEvent("error", "server_error", { ...serverFailure(error, request, new URL(request.url, "http://localhost").pathname), ms: Date.now() - started });
         json(response, 500, { error: "GradePath could not complete this request." });

@@ -18,3 +18,18 @@ test("gateway forwards the real client IP and download header, and allows accoun
   assert.match(result.headers.get("content-disposition"), /attachment/);
   assert.equal((await forward(new Request("https://gradepath.example.test/?service=nope"), env, send)).status, 404);
 });
+
+test("gateway passes school and School Box routes, with the device's Authorization header, and nothing similar", async () => {
+  let seen;
+  const send = async (url, init) => { seen = { url: String(url), headers: init.headers }; return new Response("{}"); };
+  const env = { GRADEPATH_BACKEND_ORIGIN: "https://backend.example.test" };
+  const call = service => forward(new Request("https://gradepath.example.test/?service=" + service, {
+    headers: { authorization: "Device " + "a".repeat(43) } }), env, send);
+  for (const service of ["schools", "schools/abc-123/devices", "schools/abc/devices/dev-1/revoke", "schools/abc/results", "schools/abc/sync-history", "device/status", "device/sync", "device/register"]) {
+    assert.equal((await call(service)).status, 200, service);
+  }
+  assert.equal(seen.headers.get("authorization"), "Device " + "a".repeat(43));
+  for (const service of ["schools/abc", "schools/abc/members", "device/other", "schools/a/devices/b/delete", "schools/../x/results"]) {
+    assert.equal((await call(service)).status, 404, service);
+  }
+});

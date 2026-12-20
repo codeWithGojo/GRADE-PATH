@@ -61,6 +61,35 @@
       <div class="card"><h3>Free disk space</h3><p class="big" id="disk">–</p></div>
     </section>
 
+    <section class="card" id="cloud-card">
+      <h2>GradePath cloud <span id="cloud-pill" class="pill off">Not linked</span></h2>
+      <p class="help">Optional. When this computer has internet, submitted results are copied to your school's GradePath account. Exams never wait for it, and nothing is lost offline.</p>
+      <form id="cloud-form">
+        <p class="help">On GradePath, open your school, choose <em>School Boxes</em> then <em>Add a School Box</em>, and type the code here. It works once and expires after 24 hours.</p>
+        <label>Link code <input id="c-code" required autocomplete="off" spellcheck="false" placeholder="ABCDE-FGHJK-MNPQR-STVWX"></label>
+        <label>GradePath address <input id="c-url" required spellcheck="false"></label>
+        <button class="primary" type="submit">Link this box</button>
+      </form>
+      <div id="cloud-linked" hidden>
+        <dl class="facts">
+          <dt>School</dt><dd id="c-school">–</dd>
+          <dt>This box</dt><dd id="c-device">–</dd>
+          <dt>Last successful sync</dt><dd id="c-last">Never</dd>
+          <dt>Waiting to upload</dt><dd id="c-pending">0</dd>
+          <dt>Uploaded</dt><dd id="c-sent">0</dd>
+          <dt>Refused by GradePath</dt><dd id="c-failed">0</dd>
+          <dt>Next try</dt><dd id="c-next">–</dd>
+        </dl>
+        <div class="actions">
+          <button class="primary" type="button" id="c-sync">Sync now</button>
+          <button type="button" id="c-retry" hidden>Retry refused results</button>
+          <button type="button" id="c-unlink">Unlink</button>
+        </div>
+        <ul id="c-failed-list"></ul>
+      </div>
+      <p class="status" id="cloud-status" role="status" aria-live="polite"></p>
+    </section>
+
     <section class="card">
       <h2>Backups</h2>
       <p class="help">Copies the exam database to a USB drive or second disk. While the server runs, a new copy is made every 10 minutes. It is safe during an exam.</p>

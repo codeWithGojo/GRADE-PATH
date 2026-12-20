@@ -59,6 +59,7 @@
   <script src="library-ui.js" defer></script>
   <script src="schools.js" defer></script>
   <script src="schools-ui.js" defer></script>
+  <script src="school-admin-ui.js" defer></script>
   <script src="landing.js" defer></script>
 </head>
 <body>
@@ -1062,6 +1063,34 @@
               </section>
             </div>
           </div>
+          <!-- School accounts (Phase 1/3). Filled by school-admin-ui.js; needs a GradePath account and the hosted database. -->
+          <section class="card" id="school-admin" aria-labelledby="school-admin-title">
+            <div class="section-head"><h2 id="school-admin-title">Your school on GradePath</h2><span class="tag" id="sa-role" hidden></span></div>
+            <p id="sa-intro" class="help">Sign in to set up your school, link School Boxes and see results uploaded from them.</p>
+            <a class="button" id="sa-signin" href="#account" hidden>Sign in</a>
+            <form id="sa-create" hidden novalidate>
+              <div class="fields">
+                <label class="field">School name <input id="sa-name" maxlength="120" autocomplete="organization" required></label>
+                <label class="field">Short address (letters, numbers, hyphens) <input id="sa-slug" maxlength="40" pattern="[a-z0-9-]{3,40}" spellcheck="false" required></label>
+              </div>
+              <button class="primary" type="submit">Create school</button>
+            </form>
+            <label class="field" id="sa-pick-field" hidden>School <select id="sa-pick"></select></label>
+            <div id="sa-school" hidden>
+              <h3>School Boxes</h3>
+              <p class="help">Each exam computer running School Box gets its own link code. Type the code into the box's <em>GradePath cloud</em> section. A code works once and expires after 24 hours.</p>
+              <form id="sa-issue" class="inline-form" novalidate>
+                <label class="field">Name for this box <input id="sa-device-name" maxlength="60" placeholder="ICT lab PC" required></label>
+                <button class="primary" type="submit">Add a School Box</button>
+              </form>
+              <p id="sa-code" class="notice" hidden></p>
+              <ul id="sa-devices" class="list"></ul>
+              <h3>Latest results from School Boxes</h3>
+              <div class="table-wrap"><table id="sa-results"><thead><tr><th>Student</th><th>Class</th><th>Exam</th><th>Score</th><th>Submitted</th></tr></thead><tbody></tbody></table></div>
+              <p id="sa-sync" class="help"></p>
+            </div>
+            <p id="sa-status" class="status" role="status" aria-live="polite"></p>
+          </section>
         </section>
 
         <section class="page" id="account" aria-labelledby="account-heading" hidden>

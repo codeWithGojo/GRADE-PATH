@@ -68,7 +68,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 
 | Item | Status |
 |---|---|
-| `/school-box` | Partial (`feat/phase-3-school-box`) | Done: shared Drizzle schema, migrations 0000–0002, exam service, LAN API, student exam page, staff roles + API, admin page (templates, live invigilation, pause/extend/reset/close, results, Excel/CSV student import with printable login cards, PIN reset), outage- and pause-aware clock. Desktop app (Electron control panel, QR, health, USB backups), Windows installer via CI, portable zip, setup guide, Excel/CSV question import. Not yet: Word import, code signing, reports (item analysis, report cards, slips), WAEC theory marking, licence, cloud sync. |
+| `/school-box` | Partial (`feat/phase-3-school-box`) | Done: shared Drizzle schema, migrations 0000–0002, exam service, LAN API, student exam page, staff roles + API, admin page (templates, live invigilation, pause/extend/reset/close, results, Excel/CSV student import with printable login cards, PIN reset), outage- and pause-aware clock. Desktop app (Electron control panel, QR, health, USB backups), Windows installer via CI, portable zip, setup guide, Excel/CSV question import. Cloud sync of results: built on `feat/saas-phase-3-school-box-sync` (see "School SaaS platform" below). Not yet: Word import, code signing, reports (item analysis, report cards, slips), WAEC theory marking, licence, down-sync of students/classes. |
 
 ## Phase 4: WAEC/NECO track + expansion
 
@@ -85,6 +85,23 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Accessibility | Partial | Reduced motion, labels; no screen-reader audit. |
 | Analytics | Not started | |
 
+## School SaaS platform (roadmap section 11)
+
+Owner decisions and the full plan: `docs/SAAS_TRANSFORMATION_AUDIT.md`. Nothing below is switched on in production:
+school features stay off until the owner applies Postgres migrations 004 and 005, moves `DATABASE_URL` to the
+restricted `gradepath_app` role and sets `GRADEPATH_SCHOOLS=on` (`docs/PHASE_3_SCHOOL_BOX_SYNC.md`).
+
+| Phase | Status | Where |
+|---|---|---|
+| 0. Audit | Done (merged) | `docs/SAAS_TRANSFORMATION_AUDIT.md` |
+| 1. Tenancy foundation (schools, memberships, audit log, RLS) | Done (merged) | `migrations/postgres/004_tenancy.*`, `server/tenancy*.mjs`, `docs/TENANCY.md` |
+| 2. School management core (terms, classes, subjects, enrolment, staff invites) | Not started | Needed before box down-sync and Phase 4 |
+| 3. School Box identity and result sync | Done on branch, not deployed | `migrations/postgres/005_school_devices.*`, `server/devices.mjs`, school/device routes in `server.mjs`, `school-admin-ui.js`, `school-box/src/cloud.js`, box window "GradePath cloud". Down-sync waits for Phase 2. `docs/PHASE_3_SCHOOL_BOX_SYNC.md` |
+| 4. Academic management | Not started | |
+| 6. Parent portal | Not started | |
+| 7. Academic intelligence | Not started | |
+| 8. Platform super-admin | Not started | |
+| School billing (monthly tiers; ₦1,000/week for students outside a school) | Not started | Pricing copy unchanged; monthly student plan still to confirm |
 ## Content rules check
 
 - `catalog.js` questions are original and the UI already says they are not past papers. New bank keeps that: every question renders its source label.
