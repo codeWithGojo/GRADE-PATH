@@ -2,6 +2,7 @@
 // No internet needed. Bind 0.0.0.0:3000 so other devices on the Wi-Fi/LAN can reach it.
 import express from "express";
 import { randomBytes } from "node:crypto";
+import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { openDatabase } from "./db.js";
 import { sharedPath } from "./shared.js";
@@ -202,7 +203,9 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
   };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// Run directly (`npm start` / `node src/server.js`). Compare file paths, not a hand-built URL:
+// on Windows import.meta.url is file:///C:/... while argv[1] is C:\..., so a string match never fires.
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const box = createServer({ databasePath: process.env.SCHOOL_BOX_DB || "school-box.sqlite" });
   await box.listen(Number(process.env.PORT) || 3000);
   console.log("GradePath School Box exam server on port " + (Number(process.env.PORT) || 3000));
