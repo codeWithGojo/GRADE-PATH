@@ -11,3 +11,5 @@ export const sharedPath = name => fileURLToPath(new URL(name, sharedDir));
 const require = createRequire(import.meta.url);
 export const CBT = require(sharedPath("cbt.js"));
 export const Bank = require(sharedPath("bank.js"));
+/* GradePath's own labelled questions (bank-content.js, which includes the JAMB-style set in bank-jamb.js). */
+export const questionPack = () => require(sharedPath("bank-content.js"));

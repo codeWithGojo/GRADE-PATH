@@ -66,12 +66,27 @@
       label.innerHTML = '<input type="checkbox" value="' + esc(subject) + '"> ' + esc(subject) + " <small>(" + count + ")</small>";
       return label;
     }));
+    if (!bank.subjects.length) {
+      const hint = document.createElement("p");
+      hint.className = "hint";
+      hint.textContent = "No questions on this box yet. Import a question sheet under Question bank below.";
+      $("c-subjects").append(hint);
+    }
     templateChanged();
   }
+  /* JAMB mock: students pick their own combination, so every subject starts ticked (untick any the school
+     doesn't offer) and Use of English is always included. Other templates: the teacher picks. */
   function templateChanged() {
     const t = bank.templates[$("c-template").value];
     $("c-minutes").value = t.minutes;
-    $("c-subjects-legend").textContent = t.subjects ? "Subjects (choose " + t.subjects + (t.firstSubject ? ", including " + t.firstSubject : "") + ")" : "Subjects";
+    $("c-subjects-legend").textContent = t.studentChoice
+      ? "Subjects students can choose from (each student picks " + (t.subjects - 1) + " to write with " + t.firstSubject + ")"
+      : t.subjects ? "Subjects (choose " + t.subjects + (t.firstSubject ? ", including " + t.firstSubject : "") + ")" : "Subjects";
+    for (const input of $("c-subjects").querySelectorAll("input")) {
+      const required = Boolean(t.firstSubject) && input.value === t.firstSubject;
+      input.checked = Boolean(t.studentChoice) || required;
+      input.disabled = Boolean(t.studentChoice) && required;
+    }
   }
   $("c-template").addEventListener("change", templateChanged);
   $("create-form").addEventListener("submit", async event => {
@@ -90,8 +105,10 @@
     const exams = await api("/exams");
     $("exam-rows").replaceChildren(...exams.map(exam => {
       const row = document.createElement("tr");
-      row.innerHTML = "<td><strong>" + esc(exam.title) + "</strong><br><small>" + esc(exam.subjects.map(s => s.name + " (" + s.count + ")").join(" · ")) + " · " + exam.minutes + " min</small></td>" +
-        "<td>" + esc(exam.template) + "</td><td><span class=\"pill " + (exam.status === "open" && !exam.paused ? "on" : exam.paused ? "warn" : "") + "\">" + (exam.paused ? "paused" : esc(exam.status)) + "</span></td><td></td>";
+      const subjects = exam.subjects.map(s => s.name + " (" + s.count + ")").join(" · ");
+      const detail = exam.choice ? "Students pick " + exam.choice.pick + " with " + exam.choice.required + " from: " + subjects : subjects;
+      row.innerHTML = "<td><strong>" + esc(exam.title) + "</strong><br><small>" + esc(detail) + " · " + exam.minutes + " min</small></td>" +
+        "<td>" + esc(exam.templateLabel || exam.template) + "</td><td><span class=\"pill " + (exam.status === "open" && !exam.paused ? "on" : exam.paused ? "warn" : "") + "\">" + (exam.paused ? "paused" : esc(exam.status)) + "</span></td><td></td>";
       const cell = row.lastElementChild;
       const add = (label, fn) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.addEventListener("click", fn); cell.append(b); };
       if (exam.status !== "closed") add("Live room", () => openLive(exam));

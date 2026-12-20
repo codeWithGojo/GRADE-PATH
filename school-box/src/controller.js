@@ -8,8 +8,8 @@ import { backupTo, listBackups } from "./backups.js";
 
 const AUTO_BACKUP_MS = 10 * 60_000;
 
-export function createController({ databasePath, port = 3000, host = "0.0.0.0", interfaces, clock = () => Date.now() } = {}) {
-  let box = createServer({ databasePath, clock });
+export function createController({ databasePath, port = 3000, host = "0.0.0.0", interfaces, clock = () => Date.now(), withQuestionPack = true } = {}) {
+  let box = createServer({ databasePath, clock, withQuestionPack });
   let http = null, startedAt = null, backupFolder = null, lastBackup = null, autoTimer = null, lastError = "";
 
   async function start() {

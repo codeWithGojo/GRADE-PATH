@@ -28,6 +28,16 @@
       <p class="status" id="exams-status" role="status"></p>
       <button type="button" id="refresh-exams">Refresh</button>
     </section>
+    <section id="choose" class="card" hidden>
+      <h1 id="choose-title">Choose your subjects</h1>
+      <p id="choose-help"></p>
+      <form id="choose-form">
+        <fieldset class="subject-picks"><legend id="choose-legend">Your subjects</legend><div id="choose-list"></div></fieldset>
+        <button class="primary" type="submit" id="choose-start">Start exam</button>
+        <button type="button" id="choose-back">Back</button>
+        <p class="status" id="choose-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
     <p class="paused-note" id="paused" role="alert" hidden>The exam is paused by the invigilator. Your answers are saved and your time has stopped.</p>
     <section id="exam" hidden>
       <nav class="tabs" id="tabs" aria-label="Subjects"></nav>

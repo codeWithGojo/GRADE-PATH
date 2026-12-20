@@ -33,7 +33,7 @@
   }
 
   function show(id) {
-    for (const section of ["login", "exams", "exam", "done"]) $(section).hidden = section !== id;
+    for (const section of ["login", "exams", "choose", "exam", "done"]) $(section).hidden = section !== id;
     $("timer").hidden = id !== "exam";
     $("who").textContent = student ? student.name + (student.className ? " · " + student.className : "") : "";
   }
@@ -71,12 +71,13 @@
         const row = document.createElement("div");
         row.className = "exam-item";
         const label = document.createElement("div");
-        label.innerHTML = "<strong>" + B.escapeHtml(item.title) + "</strong><br><small>" + B.escapeHtml(item.subjects.join(" · ")) + " · " + item.minutes + " min</small>";
+        const subjects = item.choice && !item.session ? item.choice.required + " + " + item.choice.pick + " subjects you choose" : item.subjects.join(" · ");
+        label.innerHTML = "<strong>" + B.escapeHtml(item.title) + "</strong><br><small>" + B.escapeHtml(subjects) + " · " + item.minutes + " min</small>";
         const go = document.createElement("button");
         go.className = "primary";
         go.textContent = item.session === "submitted" ? "Submitted" : "Start";
         go.disabled = item.session === "submitted";
-        go.addEventListener("click", () => startExam(item.id));
+        go.addEventListener("click", () => item.choice && !item.session ? chooseSubjects(item) : startExam(item.id));
         row.append(label, go);
         return row;
       }));
@@ -85,9 +86,44 @@
   }
   $("refresh-exams").addEventListener("click", listExams);
 
-  async function startExam(examId) {
+  /* JAMB-style exam: the student picks their own combination before the clock starts. */
+  let choosing = null;
+  function chooseSubjects(item) {
+    choosing = item;
+    const { required, pick, options } = item.choice;
+    $("choose-title").textContent = item.title;
+    $("choose-help").textContent = required + " is compulsory. Choose " + pick + " more subjects, the ones in your JAMB combination. You can't change them after you start.";
+    $("choose-legend").textContent = "Your subjects (" + required + " + " + pick + ")";
+    const fixed = document.createElement("label");
+    fixed.innerHTML = '<input type="checkbox" checked disabled> ' + B.escapeHtml(required);
+    $("choose-list").replaceChildren(fixed, ...options.map(name => {
+      const label = document.createElement("label");
+      const box = document.createElement("input");
+      box.type = "checkbox"; box.value = name; box.name = "pick";
+      box.addEventListener("change", updateChoice);
+      label.append(box, " " + name);
+      return label;
+    }));
+    updateChoice();
+    show("choose");
+  }
+  function updateChoice() {
+    const boxes = [...$("choose-list").querySelectorAll("input[name=pick]")];
+    const picked = boxes.filter(box => box.checked).length, pick = choosing.choice.pick;
+    for (const box of boxes) box.disabled = !box.checked && picked >= pick;
+    $("choose-start").disabled = picked !== pick;
+    status("choose-status", picked === pick ? "Ready. The timer starts when you press Start exam." : "Chosen " + picked + " of " + pick + ".");
+  }
+  $("choose-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const subjects = [...$("choose-list").querySelectorAll("input[name=pick]:checked")].map(box => box.value);
+    if (subjects.length === choosing.choice.pick) startExam(choosing.id, subjects);
+  });
+  $("choose-back").addEventListener("click", listExams);
+
+  async function startExam(examId, subjects) {
     try {
-      exam = await api("/session/start", { examId });
+      exam = await api("/session/start", subjects ? { examId, subjects } : { examId });
       store.set("exam", examId);
       if (exam.status === "submitted") return finished();
       deadline = Date.now() + exam.remainingMs;

@@ -5,7 +5,7 @@ import { randomBytes } from "node:crypto";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { openDatabase } from "./db.js";
-import { sharedPath } from "./shared.js";
+import { sharedPath, questionPack } from "./shared.js";
 import { createExamService, ExamError, TEMPLATES } from "./exam-service.js";
 import { studentsFromCsv, studentsFromXlsx, questionsFromCsv, questionsFromXlsx } from "./import.js";
 
@@ -13,9 +13,11 @@ const FAILED_LOGIN_LIMIT = 8;          // per login ID, per window
 const FAILED_LOGIN_WINDOW_MS = 10 * 60_000;
 const TOKEN_LIFETIME_MS = 12 * 60 * 60_000; // sign-ins expire after 12 hours (shared lab PCs)
 
-export function createServer({ databasePath = ":memory:", schoolId = "school-1", clock = () => Date.now() } = {}) {
+/* withQuestionPack: load GradePath's built-in questions (the real box and desktop app do; tests start empty). */
+export function createServer({ databasePath = ":memory:", schoolId = "school-1", clock = () => Date.now(), withQuestionPack = false } = {}) {
   const box = openDatabase(databasePath);
   const service = createExamService({ ...box, schoolId, clock });
+  if (withQuestionPack) service.loadQuestionPack(questionPack());
   const tokens = new Map();   // token -> { studentId, device }
   const staffTokens = new Map(); // token -> { staffId, role, name }
   const failures = new Map(); // LOGINID -> [timestamps]
@@ -145,7 +147,8 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
 
   app.get("/api/exams", auth, (request, response) => response.json(service.examsFor(request.student.studentId)));
   app.post("/api/session/start", auth, (request, response) => {
-    response.json(service.startSession(String(request.body?.examId || ""), request.student.studentId, request.student.device));
+    const chosen = Array.isArray(request.body?.subjects) ? request.body.subjects.slice(0, 20).map(String) : null;
+    response.json(service.startSession(String(request.body?.examId || ""), request.student.studentId, request.student.device, chosen));
   });
   app.post("/api/session/answer", auth, (request, response) => {
     const { sessionId, questionId, choice } = request.body || {};
@@ -206,7 +209,7 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
 // Run directly (`npm start` / `node src/server.js`). Compare file paths, not a hand-built URL:
 // on Windows import.meta.url is file:///C:/... while argv[1] is C:\..., so a string match never fires.
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const box = createServer({ databasePath: process.env.SCHOOL_BOX_DB || "school-box.sqlite" });
+  const box = createServer({ databasePath: process.env.SCHOOL_BOX_DB || "school-box.sqlite", withQuestionPack: true });
   await box.listen(Number(process.env.PORT) || 3000);
   console.log("GradePath School Box exam server on port " + (Number(process.env.PORT) || 3000));
   for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, async () => { await box.close(); process.exit(0); });

@@ -116,7 +116,7 @@ test("templates build exams from the bank with their rules", () => {
   try {
     assert.ok(r.service.subjectSummary().find(s => s.subject === "Mathematics").count > 5);
     assert.throws(() => r.service.createExamFromBank({ title: "X", template: "jamb", subjectNames: ["Mathematics", "Physics", "Chemistry", "Biology"] }), /must include Use of English/);
-    assert.throws(() => r.service.createExamFromBank({ title: "X", template: "jamb", subjectNames: ["Use of English", "Physics"] }), /needs 4 subjects/);
+    assert.throws(() => r.service.createExamFromBank({ title: "X", template: "jamb", subjectNames: ["Use of English", "Physics"] }), /needs Use of English and at least 3 other subjects/);
     assert.throws(() => r.service.createExamFromBank({ title: "X", template: "weekly", subjectNames: ["Geography"] }), /No questions for Geography/);
     const id = r.service.createExamFromBank({ title: "JAMB Mock 3", template: "jamb", subjectNames: ["Physics", "Use of English", "Chemistry", "Mathematics"] }, r.invigilator);
     const exam = r.service.allExams().find(e => e.id === id);

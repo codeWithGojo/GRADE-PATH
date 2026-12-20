@@ -11,11 +11,22 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
      (it has a `binding.gyp`). `allowScripts` now denies that step, so the shipped N-API binary
      (`prebuilds/win32-x64.node`) is used in Node and Electron. If better-sqlite3 is upgraded, update its `allowScripts` key.
   New guard tests: `school-box/test/startup.test.js`.
-- **Last checks:** `npm run lint` 111 files OK · `npm test` 103 pass · `npm run build` 59 files, 16 pages · School Box 41 pass / 0 fail / 5 skipped (Playwright/display e2e)
+- **Done (owner request, 20 Dec):** School Box works with no import, and JAMB students pick their own combination.
+  1. Every box loads GradePath's question pack (`bank-content.js`, incl. the 106 JAMB-style questions) on start
+     (`loadQuestionPack`, rows with `school_id` null; upserts, so reloading never duplicates). Importing is optional.
+     Tests and `createServer()` start empty; the real box (`node src/server.js`, desktop controller) loads it.
+  2. JAMB mock: all subjects with questions start ticked (Use of English locked on); untick any the school doesn't offer.
+     If more than 4 are offered, each student picks 3 + Use of English on a "Choose your subjects" screen before the
+     clock starts (`choiceFor`, `chosenSubjects`, `POST /api/session/start { subjects }`); the choice is fixed once started.
+     Exactly 4 ticked = one fixed combination for everyone (old behaviour). Other templates unchanged.
+  3. Exams table shows "JAMB mock" instead of `jamb`; empty bank shows a hint. Tests: `school-box/test/student-choice.test.js`.
+  No schema change: the offered subjects live in `exams.subjects`, the student's choice in the session state.
+- **Last checks:** `npm run lint` 112 files OK · `npm test` 103 pass · `npm run build` 59 files, 16 pages · School Box 47 pass / 0 fail / 5 skipped (Playwright/display e2e)
 - **Manually tested in a browser (local test box):** staff sign-in, question + student CSV import, login cards, JAMB mock create/open,
   student keys + autosave + refresh resume, live room, pause/resume/+10 min, submit (score correct), results.
-- **Exact next step:** smaller UI items from testing: empty-bank hint next to "Subjects", show template label ("JAMB mock") not `jamb`
-  in the Exams table, clear the stale "Exam created as a draft" note, and stop the Live room re-render from swallowing clicks.
+- **Exact next step:** remaining UI items from testing: clear the stale "Exam created as a draft" note, stop the Live room
+  re-render (every 5 s) from swallowing clicks, and clear a staff member's wrong-PIN lock when their PIN is reset
+  (`controller.resetAdminPin`). Then rebuild the portable app so the owner's box gets the question pack and student choice.
   Not yet tested by hand: Wi-Fi drop, wrong-PIN lockout, desktop window (QR, USB backup), .xlsx import.
 
 ## Earlier position
