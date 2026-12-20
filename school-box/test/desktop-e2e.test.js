@@ -27,6 +27,28 @@ test("desktop app: first admin, server with address and QR, backup, stop", { ski
     assert.match(await win.textContent("#url"), /^http:\/\/.+:3917$/);
     assert.equal(await win.isVisible("#qr"), true);
     assert.equal((await fetch("http://127.0.0.1:3917/api/health")).status, 200);
+    /* Staff sign-in through "Open staff page", then forgotten-PIN recovery and sign-in with the new PIN. */
+    const signIn = async pin => {
+      const [staffWin] = await Promise.all([app.waitForEvent("window"), win.click("#staff")]);
+      await staffWin.waitForSelector("#login-form");
+      await staffWin.fill("#login-id", "admin-1"); await staffWin.fill("#login-pin", pin);
+      await staffWin.click("#login-form button[type=submit]");
+      await staffWin.waitForTimeout(800);
+      const result = { url: staffWin.url(), message: await staffWin.textContent("#login-status"), signedIn: await staffWin.isHidden("#login") };
+      await staffWin.close();
+      return result;
+    };
+    const first = await signIn("482916");
+    console.log("staff sign-in:", JSON.stringify(first));
+    assert.equal(first.signedIn, true, first.message);
+    await win.waitForSelector("#admin-recovery:not([hidden])");
+    win.once("dialog", dialog => dialog.accept());
+    await win.click("#recovery-form button");
+    await win.waitForFunction(() => /New PIN/.test(document.getElementById("recovery-status").textContent));
+    const newPin = /(\d{8})/.exec(await win.textContent("#recovery-status"))[1];
+    const second = await signIn(newPin);
+    console.log("after reset:", JSON.stringify(second));
+    assert.equal(second.signedIn, true, second.message);
     await app.evaluate(({ dialog }, folder) => { dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [folder] }); }, usb);
     await win.click("#choose-backup");
     await win.waitForFunction(() => document.querySelectorAll("#backup-list li").length === 1);

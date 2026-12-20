@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import QRCode from "qrcode";
 import { createController } from "../src/controller.js";
+import { createUpdates } from "../src/updates.js";
+import updaterPackage from "electron-updater";
 
 let controller, panel;
 
@@ -23,12 +25,46 @@ function createPanel() {
   panel.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:\/\//.test(url)) shell.openExternal(url); return { action: "deny" }; });
 }
 
+/* One copy at a time: a second copy would fight over port 3000 and the same database, and staff could end up
+   signing in to the old copy. Opening it again just brings the existing window forward. */
+if (!process.argv.includes("--verify-native-sqlite") && !app.requestSingleInstanceLock()) app.exit(0);
+app.on("second-instance", () => { if (panel) { if (panel.isMinimized()) panel.restore(); panel.focus(); } });
+
 app.whenReady().then(async () => {
+  if (process.argv.includes("--verify-native-sqlite")) {
+    try {
+      const { openDatabase } = await import("../src/db.js");
+      const { sqlite } = openDatabase(":memory:");
+      const row = sqlite.prepare("SELECT sqlite_version() AS version").get();
+      if (!row?.version) throw new Error("SQLite returned no version.");
+      sqlite.close();
+      const { Bank, CBT } = await import("../src/shared.js");
+      if (typeof Bank.normalizeQuestion !== "function" || !CBT) throw new Error("Shared question engine did not load.");
+      console.log("Packaged better-sqlite3 opened and migrated successfully (SQLite " + row.version + ").");
+      app.quit();
+    } catch (error) {
+      console.error("Packaged better-sqlite3 smoke check failed:", error);
+      app.exit(1);
+    }
+    return;
+  }
   controller = createController({ databasePath: join(app.getPath("userData"), "school-box.sqlite"), port: Number(process.env.PORT) || 3000 });
+  /* Installed copies update from GitHub Releases; the portable .exe sets PORTABLE_EXECUTABLE_DIR and cannot. */
+  const updates = createUpdates({
+    updater: updaterPackage.autoUpdater,
+    enabled: app.isPackaged && !process.env.PORTABLE_EXECUTABLE_DIR,
+    isServerRunning: () => controller.status().running,
+    onChange: state => panel?.webContents.send("box:update", state)
+  });
+  ipcMain.handle("box:update-state", async () => updates.state());
+  ipcMain.handle("box:update-check", async () => updates.check());
+  ipcMain.handle("box:update-install", async () => updates.install());
   ipcMain.handle("box:status", async () => withQr(controller.status()));
   ipcMain.handle("box:start", async () => withQr(await controller.start()));
   ipcMain.handle("box:stop", async () => withQr(await controller.stop()));
   ipcMain.handle("box:create-admin", async (event, input) => withQr(controller.createAdmin(input)));
+  ipcMain.handle("box:list-admins", async () => controller.listAdmins());
+  ipcMain.handle("box:reset-admin-pin", async (event, staffId) => controller.resetAdminPin(staffId));
   ipcMain.handle("box:backup", async (event, choose) => {
     let folder;
     if (choose) {
@@ -47,6 +83,7 @@ app.whenReady().then(async () => {
     return true;
   });
   createPanel();
+  updates.start();
   if (process.env.SCHOOL_BOX_AUTOSTART !== "0") await controller.start();
 });
 

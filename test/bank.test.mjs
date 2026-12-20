@@ -93,3 +93,24 @@ test("school-written questions are labelled as the school's, never as GradePath 
   assert.deepEqual(q.source, { kind: "school", exam: "JAMB", year: 2020 });
   assert.equal(bank.sourceLabel(q.source), "Set by your school");
 });
+
+test("JAMB-style originals: valid, unique, labelled, and options shuffled consistently", () => {
+  const jamb = require("../bank-jamb.js");
+  const list = jamb.questions();
+  assert.ok(list.length >= 100);
+  assert.equal(new Set(list.map(q => q.id)).size, list.length);
+  for (const q of list) {
+    assert.deepEqual(bank.validateQuestion(bank.normalizeQuestion(q)), [], q.id);
+    assert.equal(bank.sourceLabel(q.source), "GradePath original");
+    assert.equal(q.review.status, "draft");
+    assert.doesNotMatch(q.stem + q.options.join(" "), /\\\(|\\mathrm/);
+  }
+  for (const item of jamb.items) {
+    const q = jamb.toQuestion(item);
+    assert.equal(q.options[q.answer], jamb.plain(item.options[item.answer]), item.id);
+    assert.deepEqual(jamb.toQuestion(item).options, q.options);
+    assert.equal(item.source_label, jamb.LABEL);
+  }
+  assert.ok(new Set(list.map(q => q.answer)).size >= 3, "answers are not all in one position");
+  assert.ok(content.questions.some(q => q.id === "CHE-RATE-13.9-0001"));
+});

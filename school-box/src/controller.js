@@ -55,6 +55,15 @@ export function createController({ databasePath, port = 3000, host = "0.0.0.0", 
     return status();
   }
 
+  function listAdmins() { return box.service.listAdmins(); }
+
+  /* Desktop window only: new PIN for a chosen admin, shown once on the server PC. */
+  function resetAdminPin(staffId) {
+    const result = box.service.resetAdminPin(staffId);
+    box.signOutStaff(result.id);
+    return result;
+  }
+
   async function backupNow(folder = backupFolder) {
     if (!folder) throw new Error("Choose a backup folder first (a USB drive or a second disk).");
     backupFolder = folder;
@@ -72,5 +81,5 @@ export function createController({ databasePath, port = 3000, host = "0.0.0.0", 
 
   async function close() { await stop(); await box.close(); }
 
-  return { start, stop, status, createAdmin, backupNow, close, get service() { return box.service; } };
+  return { start, stop, status, createAdmin, listAdmins, resetAdminPin, backupNow, close, get service() { return box.service; } };
 }

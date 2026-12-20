@@ -1,0 +1,36 @@
+name: School Box release
+
+# Publishes a School Box installer to GitHub Releases. Installed copies check this
+# and update themselves. To release: bump "version" in school-box/package.json,
+# commit, then push a tag such as school-box-v0.2.0 (it must match the version).
+on:
+  push:
+    tags: ["school-box-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: school-box
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: school-box/package-lock.json
+      - name: Tag matches package version
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json | ConvertFrom-Json).version
+          if ("${{ github.ref_name }}" -ne "school-box-v$version") { throw "Tag ${{ github.ref_name }} does not match package.json version $version." }
+      - run: npm ci
+      - run: npm test
+      - name: Build and publish the installer
+        run: npm run release:win
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

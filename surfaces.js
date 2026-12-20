@@ -6,10 +6,11 @@
     if (e.isTrusted && e.target.closest("button:enabled, .button") && navigator.vibrate && matchMedia("(pointer:coarse)").matches) navigator.vibrate(8);
   });
   for (const button of document.querySelectorAll("[data-pal]")) button.addEventListener("click", () => {
-    const mode = {"Explain a concept":"explain","Plan my revision":"revision","Review my code":"code"}[button.dataset.pal];
+    const mode = {"Explain a concept":"explain","Plan my revision":"revision","Review my code":"code","Plan my JAMB path":"admissions"}[button.dataset.pal];
     byId("tutor-mode").value = mode;
     byId("tutor-mode").dispatchEvent(new Event("change"));
-    byId("pal-options").open = mode === "code";
+    byId("pal-options").open = mode === "code" || mode === "admissions";
+    if (mode === "admissions") byId("tutor-question").value = "My future aspiration is ____. My strongest subjects are ____. My O'Level results/subjects are ____. I prefer universities in ____ and my budget is _____. Recommend matching courses, the JAMB subject combination and O'Level requirements, and official universities with the latest published cutoff and session.";
     byId("tutor-question").focus();
   });
 
