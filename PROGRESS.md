@@ -2,7 +2,23 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Current position
+## Latest checkpoint (20 Dec 2026)
+- **Branch:** `fix/school-box-native-sqlite` (tracks `origin/fix/school-box-native-sqlite`)
+- **Done:** fixed two Windows setup bugs found in local testing.
+  1. `npm start` / `node src/server.js` in `school-box` exited silently on Windows: the "run directly" check compared
+     `file://` + a backslash path with `import.meta.url`. Now compares resolved file paths (same as root `server.mjs`).
+  2. `npm ci` in `school-box` failed without Visual Studio + Windows SDK: npm ran `node-gyp rebuild` for better-sqlite3
+     (it has a `binding.gyp`). `allowScripts` now denies that step, so the shipped N-API binary
+     (`prebuilds/win32-x64.node`) is used in Node and Electron. If better-sqlite3 is upgraded, update its `allowScripts` key.
+  New guard tests: `school-box/test/startup.test.js`.
+- **Last checks:** `npm run lint` 111 files OK · `npm test` 103 pass · `npm run build` 59 files, 16 pages · School Box 41 pass / 0 fail / 5 skipped (Playwright/display e2e)
+- **Manually tested in a browser (local test box):** staff sign-in, question + student CSV import, login cards, JAMB mock create/open,
+  student keys + autosave + refresh resume, live room, pause/resume/+10 min, submit (score correct), results.
+- **Exact next step:** smaller UI items from testing: empty-bank hint next to "Subjects", show template label ("JAMB mock") not `jamb`
+  in the Exams table, clear the stale "Exam created as a draft" note, and stop the Live room re-render from swallowing clicks.
+  Not yet tested by hand: Wi-Fi drop, wrong-PIN lockout, desktop window (QR, USB backup), .xlsx import.
+
+## Earlier position
 - **Branch:** `feat/history-and-languages` (from `feat/phase-3-school-box`; owner asked to expand Nigerian History and start languages)
 - **Phase 3 branch:** `feat/phase-3-school-box` (local only; branched from `feat/phase-2-money-retention` @ `ba520c5`)
 - **Phase 2 branch:** `feat/phase-2-money-retention` (local only)
