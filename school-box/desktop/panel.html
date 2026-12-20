@@ -22,6 +22,24 @@
       </form>
     </section>
 
+    <section class="card" id="admin-recovery" hidden>
+      <h2>Forgot an admin PIN?</h2>
+      <p>Only works here, on the exam server computer. Pick the admin and get a new 8-digit PIN. Their old PIN stops working and they are signed out.</p>
+      <form id="recovery-form">
+        <label>Admin <select id="r-admin" required></select></label>
+        <button type="submit">Give a new PIN</button>
+        <p class="status" id="recovery-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card" id="update-card">
+      <h2>Updates</h2>
+      <p id="update-text">Checking…</p>
+      <button type="button" id="update-install" class="primary" hidden>Restart and install update</button>
+      <button type="button" id="update-check">Check for updates</button>
+      <p class="status" id="update-status" role="status" aria-live="polite"></p>
+    </section>
+
     <section class="card hero">
       <div>
         <h2>Students join here</h2>

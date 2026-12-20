@@ -174,8 +174,13 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
   });
 
   let beat = null;
+  /* After a PIN reset, sign that staff member out everywhere (an old session may belong to whoever caused it). */
+  function signOutStaff(staffId) {
+    for (const [token, who] of staffTokens) if (who.staffId === staffId) staffTokens.delete(token);
+  }
+
   return {
-    app, service, box,
+    app, service, box, signOutStaff,
     listen(port = 3000, host = "0.0.0.0") {
       beat = setInterval(() => service.heartbeat(), service.HEARTBEAT_MS);
       beat.unref?.();

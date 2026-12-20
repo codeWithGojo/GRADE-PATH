@@ -188,7 +188,7 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
 
   function login(loginId, pin) {
     const student = db.select().from(students).where(and(eq(students.schoolId, schoolId), eq(students.loginId, String(loginId || "").toUpperCase()))).get();
-    if (!student || !checkPin(pin, student.pinHash)) throw new ExamError(401, "Check your login ID and PIN.");
+    if (!student || !checkPin(pin, student.pinHash)) throw new ExamError(401, "Check your login ID and PIN. Staff sign in on the staff page (/admin.html).");
     return { id: student.id, name: student.name, className: student.className };
   }
 
@@ -380,6 +380,23 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
     return id;
   }
 
+  /* Desktop-only recovery: lists admins so the person at the server PC can pick one to reset. */
+  function listAdmins() {
+    return db.select({ id: staff.id, loginId: staff.loginId, name: staff.name }).from(staff)
+      .where(and(eq(staff.schoolId, schoolId), eq(staff.role, "admin"))).all();
+  }
+
+  /* Forgotten admin PIN: only reachable from the desktop window on the server PC (never over the LAN).
+     Physical access to that PC is the proof of authority. Returns the new 8-digit PIN once; it is logged. */
+  function resetAdminPin(staffId) {
+    const row = db.select().from(staff).where(and(eq(staff.id, String(staffId || "")), eq(staff.schoolId, schoolId), eq(staff.role, "admin"))).get();
+    if (!row) throw new ExamError(404, "Admin not found.");
+    const pin = String(randomInt(0, 100_000_000)).padStart(8, "0");
+    db.update(staff).set({ pinHash: hashPin(pin), updatedAt: clock() }).where(eq(staff.id, row.id)).run();
+    log(null, "staff.admin-pin-reset-on-server-pc", { staffId: row.id, loginId: row.loginId });
+    return { id: row.id, loginId: row.loginId, name: row.name, pin };
+  }
+
   function staffCount() { return db.select({ id: staff.id }).from(staff).where(eq(staff.schoolId, schoolId)).all().length; }
 
   /* For the desktop health panel: devices seen in the last 30 s and papers still being written. */
@@ -530,6 +547,6 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
 
   return {
     heartbeat, HEARTBEAT_MS, addQuestions, addStudent, login, examsFor, createExam, setExamStatus, startSession, answer, submit, resetLogin, results, view, publicQuestion,
-    addStaff, staffLogin, staffCount, health, changes, allExams, openExam, subjectSummary, createExamFromBank, importQuestions, importStudents, resetPin, listStudents, pauseExam, resumeExam, pauseStudent, resumeStudent, extend, closeExam, reportActivity, liveView
+    addStaff, staffLogin, staffCount, listAdmins, resetAdminPin, health, changes, allExams, openExam, subjectSummary, createExamFromBank, importQuestions, importStudents, resetPin, listStudents, pauseExam, resumeExam, pauseStudent, resumeStudent, extend, closeExam, reportActivity, liveView
   };
 }
