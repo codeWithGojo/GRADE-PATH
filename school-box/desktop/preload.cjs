@@ -17,5 +17,6 @@ contextBridge.exposeInMainWorld("box", {
   cloudLink: input => ipcRenderer.invoke("box:cloud-link", input),
   cloudSync: () => ipcRenderer.invoke("box:cloud-sync"),
   cloudRetry: () => ipcRenderer.invoke("box:cloud-retry"),
-  cloudUnlink: () => ipcRenderer.invoke("box:cloud-unlink")
+  cloudUnlink: () => ipcRenderer.invoke("box:cloud-unlink"),
+  cloudCards: () => ipcRenderer.invoke("box:cloud-cards")
 });

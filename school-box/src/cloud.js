@@ -9,6 +9,7 @@ const MAX_BATCHES_PER_RUN = 20;
 const TICK_MS = 30_000;
 const IDLE_MS = 5 * 60_000;
 const HISTORY = 20;
+const ROSTER_EVERY_MS = 30 * 60_000;
 
 /* 30 s, 1 min, 2 min ... capped at 30 min, with a little jitter so many boxes don't retry together. */
 export function backoffMs(failures, random = Math.random) {
@@ -28,6 +29,8 @@ export function checkCloudUrl(value) {
 /* service: the box's exam service. protect/unprotect: encrypt the device secret at rest (Electron safeStorage). */
 export function createCloudSync({ service, fetch = globalThis.fetch, clock = () => Date.now(), protect = null, unprotect = null, appVersion = "", random = Math.random }) {
   let running = null, timer = null;
+  /* New students' login cards from the last roster download. Memory only: PINs are never written to disk. */
+  let newCards = [];
   const read = () => service.setting("cloud") || {};
   const save = patch => { const next = { ...read(), ...patch }; service.saveSetting("cloud", next); return next; };
 
@@ -65,7 +68,8 @@ export function createCloudSync({ service, fetch = globalThis.fetch, clock = () 
       school: state.school || null, revoked: Boolean(state.revoked), suspended: Boolean(state.suspended), secretProtected: Boolean(state.secretProtected),
       linkedAt: state.linkedAt || null, lastSuccessAt: state.lastSuccessAt || null, lastAttemptAt: state.lastAttemptAt || null,
       lastError: state.lastError || "", nextAttemptAt: state.nextAttemptAt || null, connected: Boolean(state.connected), syncing: Boolean(running),
-      counts: service.cloudCounts(), failed: service.failedUploads(10), history: state.history || []
+      counts: service.cloudCounts(), failed: service.failedUploads(10), history: state.history || [],
+      roster: state.roster || null, newCards: newCards.length
     };
   }
 
@@ -97,7 +101,17 @@ export function createCloudSync({ service, fetch = globalThis.fetch, clock = () 
     return save({ history: [{ at: clock(), ...entry }, ...(state.history || [])].slice(0, HISTORY) });
   }
 
-  async function run() {
+  /* Class lists from GradePath (Phase 2). Skipped while the school has no current term. */
+  async function pullRoster(state, secret, force) {
+    if (!force && state.roster?.at && clock() - state.roster.at < ROSTER_EVERY_MS) return null;
+    const data = await request(state.url + "/api/device/roster", { secret });
+    const applied = data.term ? service.applyRoster(data.students) : { added: 0, updated: 0, linked: 0, cards: [] };
+    newCards = [...newCards, ...applied.cards];
+    save({ roster: { at: clock(), term: data.term, students: data.students.length, classes: data.classes.length } });
+    return applied;
+  }
+
+  async function run(force = false) {
     const state = read();
     const secret = secretOf(state);
     if (!secret) throw new Error("Link this box to GradePath first.");
@@ -129,8 +143,11 @@ export function createCloudSync({ service, fetch = globalThis.fetch, clock = () 
         }
         if (++batches >= MAX_BATCHES_PER_RUN) break;
       }
+      const roster = await pullRoster(read(), secret, force);
       save({ connected: true, suspended: false, lastSuccessAt: clock(), lastError: "", failures: 0, nextAttemptAt: clock() + IDLE_MS });
-      if (totals.sent) remember({ ok: true, ...totals });
+      if (totals.sent || roster?.added || roster?.updated || roster?.linked) {
+        remember({ ok: true, ...totals, ...(roster ? { studentsAdded: roster.added, studentsUpdated: roster.updated + roster.linked } : {}) });
+      }
       return status();
     } catch (error) {
       const failures = (read().failures || 0) + 1;
@@ -143,10 +160,17 @@ export function createCloudSync({ service, fetch = globalThis.fetch, clock = () 
     }
   }
 
-  /* One run at a time; a second call waits for the first. */
-  function syncNow() {
-    running ??= run().finally(() => { running = null; });
+  /* One run at a time; a second call waits for the first. force: also download class lists now. */
+  function syncNow({ force = false } = {}) {
+    running ??= run(force).finally(() => { running = null; });
     return running;
+  }
+
+  /* Hands over the new students' login cards once (for printing) and forgets them. */
+  function takeCards() {
+    const cards = newCards;
+    newCards = [];
+    return cards;
   }
 
   function retryFailed() {
@@ -168,5 +192,5 @@ export function createCloudSync({ service, fetch = globalThis.fetch, clock = () 
 
   function stopAuto() { clearInterval(timer); timer = null; }
 
-  return { status, link, unlink, syncNow, retryFailed, startAuto, stopAuto };
+  return { status, link, unlink, syncNow, retryFailed, startAuto, stopAuto, takeCards };
 }

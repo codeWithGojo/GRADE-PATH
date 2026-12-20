@@ -598,13 +598,63 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
       const { result } = JSON.parse(entry.payload);
       queue.push({ outboxId: entry.id, item: {
         id: session.id, examId: exam.id, examTitle: exam.title, template: exam.template, studentRef: student.id,
-        studentLoginId: student.loginId, studentName: student.name, className: student.className,
+        studentLoginId: student.loginId, studentName: student.name, className: student.className, studentCloudId: student.cloudId || undefined,
         score: session.score, maxScore: session.maxScore, submittedAt: session.submittedAt,
         detail: { subjects: result?.subjects ?? [] }
       } });
     }
     if (broken.length) markCloud(broken.map(outboxId => ({ outboxId, status: "rejected", reason: "The exam, student or session for this result is missing on this box." })));
     return queue;
+  }
+
+  /* Phase 2 down-sync: brings GradePath's class lists onto the box. For each cloud student: update the box student
+     already linked to it; else link a box student with the same login ID (admission number); else add one with a new
+     4-digit PIN. Login IDs and PINs of existing students never change, and no box student is deleted.
+     Returns { added, updated, linked, cards } where cards hold the new students' PINs (shown once, never stored). */
+  function applyRoster(list) {
+    if (!Array.isArray(list)) throw new ExamError(400, "The roster from GradePath is not a list.");
+    const rows = db.select().from(students).where(eq(students.schoolId, schoolId)).all();
+    const byCloud = new Map(rows.filter(row => row.cloudId).map(row => [row.cloudId, row]));
+    const byLogin = new Map(rows.map(row => [row.loginId, row]));
+    const result = { added: 0, updated: 0, linked: 0, unchanged: 0, cards: [] };
+    const now = clock();
+    db.transaction(tx => {
+      for (const item of list) {
+        const cloudId = String(item?.id || "").slice(0, 64);
+        const name = String(item?.fullName || "").trim().slice(0, 80);
+        const className = String(item?.className || "").trim().slice(0, 40);
+        if (!cloudId || !name) continue;
+        const wanted = String(item.admissionNo || "").toUpperCase().replace(/[^A-Z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 20);
+        let row = byCloud.get(cloudId);
+        if (!row && wanted.length >= 3 && byLogin.get(wanted) && !byLogin.get(wanted).cloudId) {
+          row = byLogin.get(wanted);
+          tx.update(students).set({ cloudId, name, className, updatedAt: now }).where(eq(students.id, row.id)).run();
+          byCloud.set(cloudId, { ...row, cloudId });
+          result.linked++;
+          continue;
+        }
+        if (row) {
+          if (row.name === name && row.className === className) { result.unchanged++; continue; }
+          tx.update(students).set({ name, className, updatedAt: now }).where(eq(students.id, row.id)).run();
+          result.updated++;
+          continue;
+        }
+        let loginId = wanted.length >= 3 && !byLogin.has(wanted) ? wanted : "";
+        for (let n = 1; !loginId; n++) {
+          const candidate = (wanted || "STU").slice(0, 15) + "-" + n;
+          if (!byLogin.has(candidate)) loginId = candidate;
+        }
+        const pin = String(randomInt(0, 10000)).padStart(4, "0");
+        const id = ulid();
+        tx.insert(students).values({ id, schoolId, loginId, pinHash: hashPin(pin), name, className, cloudId, updatedAt: now }).run();
+        byLogin.set(loginId, { id, loginId, cloudId });
+        byCloud.set(cloudId, { id, loginId, cloudId, name, className });
+        result.cards.push({ name, className, loginId, pin });
+        result.added++;
+      }
+    });
+    if (result.added || result.updated || result.linked) log(null, "students.roster", { added: result.added, updated: result.updated, linked: result.linked });
+    return result;
   }
 
   /* outcomes: [{ outboxId, status: accepted|duplicate|conflict|rejected, reason? }] from one upload. */
@@ -657,7 +707,7 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
   }
 
   return {
-    cloudQueue, markCloud, noteCloudAttempt, cloudCounts, failedUploads, retryFailedUploads, setting: readMeta, saveSetting: writeMeta,
+    applyRoster, cloudQueue, markCloud, noteCloudAttempt, cloudCounts, failedUploads, retryFailedUploads, setting: readMeta, saveSetting: writeMeta,
     heartbeat, HEARTBEAT_MS, addQuestions, loadQuestionPack, addStudent, login, examsFor, createExam, setExamStatus, startSession, answer, submit, resetLogin, results, view, publicQuestion,
     addStaff, staffLogin, staffCount, listAdmins, resetAdminPin, health, changes, allExams, openExam, subjectSummary, createExamFromBank, importQuestions, importStudents, resetPin, listStudents, pauseExam, resumeExam, pauseStudent, resumeStudent, extend, closeExam, reportActivity, liveView
   };

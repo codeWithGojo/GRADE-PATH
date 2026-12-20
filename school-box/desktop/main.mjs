@@ -64,7 +64,8 @@ app.whenReady().then(async () => {
     controller.cloud.syncNow().catch(() => {});
     return state;
   });
-  ipcMain.handle("box:cloud-sync", async () => controller.cloud.syncNow());
+  ipcMain.handle("box:cloud-sync", async () => controller.cloud.syncNow({ force: true }));
+  ipcMain.handle("box:cloud-cards", async () => controller.cloud.takeCards());
   ipcMain.handle("box:cloud-retry", async () => controller.cloud.retryFailed());
   ipcMain.handle("box:cloud-unlink", async () => controller.cloud.unlink());
   /* Installed copies update from GitHub Releases; the portable .exe sets PORTABLE_EXECUTABLE_DIR and cannot. */
