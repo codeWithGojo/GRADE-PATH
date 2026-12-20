@@ -141,7 +141,14 @@
   function drawLive(live) {
     const s = live.students;
     const online = s.filter(x => x.online).length, done = s.filter(x => x.status === "submitted").length;
-    status("live-summary", s.length + " started · " + online + " online · " + done + " submitted" + (live.exam.paused ? " · EXAM PAUSED" : ""));
+    const closed = live.exam.status === "closed";
+    $("live-title").textContent = (closed ? "Ended: " : "Live: ") + live.exam.title;
+    $("live-where").textContent = closed ? "Stopped at" : "Now on";
+    $("live-time").textContent = closed ? "Score" : "Time left / score";
+    if (closed) clearInterval(liveTimer);
+    status("live-summary", closed
+      ? "This exam is closed. Every paper is submitted and marked. " + done + " of " + s.length + " submitted. Open Results for the marks."
+      : s.length + " started · " + online + " online · " + done + " submitted" + (live.exam.paused ? " · EXAM PAUSED" : ""));
     const actions = $("live-actions");
     actions.replaceChildren();
     const add = (label, fn, primary = false) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; if (primary) b.className = "primary"; b.addEventListener("click", fn); actions.append(b); };
@@ -242,14 +249,71 @@
     const rows = await api("/exams/" + exam.id + "/results");
     $("results-card").hidden = false;
     $("results-title").textContent = "Results: " + exam.title;
+    /* JAMB students choose their own subjects, so the columns are every subject anyone took, Use of English first. */
+    const names = [...new Set(rows.flatMap(row => row.subjects.map(subject => subject.name)))]
+      .sort((a, b) => (b === "Use of English") - (a === "Use of English") || a.localeCompare(b));
+    $("result-head").innerHTML = "<th>Position</th><th>Student</th><th>Login ID</th>" + names.map(name => '<th class="num">' + esc(name) + "</th>").join("") + '<th class="num">Total</th><th></th>';
     $("result-rows").replaceChildren(...rows.map(row => {
       const tr = document.createElement("tr");
-      tr.innerHTML = "<td>" + row.position + "</td><td>" + esc(row.name) + "</td><td>" + esc(row.loginId) + "</td><td>" + row.score + " / " + row.maxScore + "</td>";
+      const by = new Map(row.subjects.map(subject => [subject.name, subject]));
+      tr.innerHTML = "<td>" + row.position + "</td><td>" + esc(row.name) + "</td><td>" + esc(row.loginId) + "</td>" +
+        names.map(name => { const x = by.get(name); return '<td class="num"' + (x ? ' title="' + x.correct + " of " + x.total + ' correct"' : "") + ">" + (x ? x.score : "–") + "</td>"; }).join("") +
+        '<td class="num"><strong>' + row.score + " / " + row.maxScore + "</strong></td><td></td>";
+      const open = document.createElement("button");
+      open.type = "button"; open.textContent = "Corrections";
+      open.addEventListener("click", () => showCorrections(exam, row).catch(error => alert(error.message)));
+      tr.lastElementChild.append(open);
       return tr;
     }));
+    if (!rows.length) $("result-rows").innerHTML = '<tr><td colspan="' + (names.length + 5) + '">No papers submitted yet.</td></tr>';
     $("results-card").scrollIntoView({ behavior: "smooth" });
   }
   $("print-results").addEventListener("click", () => window.print());
+
+  /* ---- Corrections: one student's marked paper ---- */
+  const B = window.GradePathBank;
+  const rich = value => B ? B.richHtml(value) : esc(value);
+  const LETTERS = "ABCDE";
+  let marked = null;
+  async function showCorrections(exam, row) {
+    marked = await api("/exams/" + exam.id + "/students/" + row.studentId + "/corrections");
+    $("corrections-card").hidden = false;
+    $("corrections-title").textContent = "Corrections: " + marked.student.name + " · " + marked.exam.title;
+    const parts = marked.subjects.map(subject => subject.name + " " + subject.score + " (" + subject.correct + "/" + subject.total + ")");
+    status("corrections-summary", marked.student.loginId + " · Total " + marked.score + " / " + marked.maxScore + " · " + parts.join(" · "));
+    drawCorrections();
+    $("corrections-card").scrollIntoView({ behavior: "smooth" });
+  }
+  function drawCorrections() {
+    if (!marked) return;
+    const onlyWrong = $("corrections-wrong").checked;
+    $("corrections-body").replaceChildren(...marked.subjects.map(subject => {
+      const block = document.createElement("section");
+      block.className = "subject-block";
+      const shown = subject.questions.filter(q => !onlyWrong || !q.correct);
+      block.innerHTML = "<h3>" + esc(subject.name) + " · " + subject.score + " / 100 · " + subject.correct + " of " + subject.total + " correct, " + (subject.total - subject.answered) + " skipped</h3>" +
+        (shown.length ? "" : "<p class=\"hint\">All correct.</p>") +
+        shown.map(q => {
+          if (q.missing) return '<div class="marked skipped"><strong>Q' + q.number + "</strong> This question is no longer in the bank.</div>";
+          const kind = q.correct ? "right" : q.given === null ? "skipped" : "wrong";
+          const verdict = q.correct ? "Correct" : q.given === null ? "Not answered · answer " + LETTERS[q.answer] : "Chose " + LETTERS[q.given] + " · answer " + LETTERS[q.answer];
+          return '<div class="marked ' + kind + '"><strong>Q' + q.number + " · " + verdict + "</strong>" + (q.topic ? ' <small class="hint">' + esc(q.topic) + "</small>" : "") +
+            (q.passage ? '<p class="passage"><strong>' + esc(q.passage.title) + "</strong> " + rich(q.passage.text) + "</p>" : "") +
+            '<div class="stem">' + rich(q.stem) + "</div>" +
+            (q.image ? '<img alt="' + esc(q.image.alt) + '" src="' + esc(q.image.src) + '">' : "") +
+            "<ol>" + q.options.map((option, i) => "<li" + (i === q.answer ? ' class="key"' : i === q.given ? ' class="picked-wrong"' : "") + ">" + rich(option) + (i === q.answer ? " ✓" : i === q.given ? " ✗ (their answer)" : "") + "</li>").join("") + "</ol>" +
+            (q.explanation ? '<p class="why">' + rich(q.explanation) + "</p>" : "") + "</div>";
+        }).join("");
+      return block;
+    }));
+  }
+  $("corrections-wrong").addEventListener("change", drawCorrections);
+  $("close-corrections").addEventListener("click", () => { $("corrections-card").hidden = true; marked = null; });
+  $("print-corrections").addEventListener("click", () => {
+    document.body.classList.add("printing-corrections");
+    window.print();
+    document.body.classList.remove("printing-corrections");
+  });
 
   render();
 })();

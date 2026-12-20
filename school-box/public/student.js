@@ -33,7 +33,7 @@
   }
 
   function show(id) {
-    for (const section of ["login", "exams", "choose", "exam", "done"]) $(section).hidden = section !== id;
+    for (const section of ["login", "exams", "choose", "exam", "done", "review"]) $(section).hidden = section !== id;
     $("timer").hidden = id !== "exam";
     $("who").textContent = student ? student.name + (student.className ? " · " + student.className : "") : "";
   }
@@ -75,9 +75,9 @@
         label.innerHTML = "<strong>" + B.escapeHtml(item.title) + "</strong><br><small>" + B.escapeHtml(subjects) + " · " + item.minutes + " min</small>";
         const go = document.createElement("button");
         go.className = "primary";
-        go.textContent = item.session === "submitted" ? "Submitted" : "Start";
-        go.disabled = item.session === "submitted";
-        go.addEventListener("click", () => item.choice && !item.session ? chooseSubjects(item) : startExam(item.id));
+        go.textContent = item.corrections ? "See corrections" : item.session === "submitted" ? "Submitted" : "Start";
+        go.disabled = item.session === "submitted" && !item.corrections;
+        go.addEventListener("click", () => item.corrections ? openReview(item.id) : item.choice && !item.session ? chooseSubjects(item) : startExam(item.id));
         row.append(label, go);
         return row;
       }));
@@ -277,6 +277,39 @@
     $("score").textContent = exam.score !== null && exam.score !== undefined ? exam.score + " / " + exam.maxScore : "";
     show("done");
   }
+
+  /* Corrections: the marked paper, available once the teacher has closed the exam for everyone. */
+  let review = null;
+  async function openReview(examId) {
+    try { review = await api("/exams/" + examId + "/corrections"); }
+    catch (error) { if (error.message !== "signed out") status("exams-status", error.message, true); return; }
+    $("review-title").textContent = "Corrections: " + review.exam.title;
+    $("review-score").textContent = review.score + " / " + review.maxScore;
+    $("review-subjects").textContent = review.subjects.map(s => s.name + " " + s.score + "/100 (" + s.correct + " of " + s.total + " right)").join(" · ");
+    drawReview();
+    show("review");
+    window.scrollTo(0, 0);
+  }
+  function drawReview() {
+    if (!review) return;
+    const onlyWrong = $("review-wrong").checked;
+    $("review-body").innerHTML = review.subjects.map(subject => {
+      const shown = subject.questions.filter(q => !onlyWrong || !q.correct);
+      return "<h2>" + B.escapeHtml(subject.name) + "</h2>" + (shown.length ? "" : "<p>All correct. Well done.</p>") + shown.map(q => {
+        if (q.missing) return '<div class="marked skipped"><strong>Question ' + q.number + "</strong> is no longer in the question bank.</div>";
+        const kind = q.correct ? "right" : q.given === null ? "skipped" : "wrong";
+        const verdict = q.correct ? "Correct" : q.given === null ? "You didn't answer · the answer is " + "ABCDE"[q.answer] : "You chose " + "ABCDE"[q.given] + " · the answer is " + "ABCDE"[q.answer];
+        return '<div class="marked ' + kind + '"><p class="meta">Question ' + q.number + " · " + verdict + "</p>" +
+          (q.passage ? '<div class="passage"><strong>' + B.escapeHtml(q.passage.title) + "</strong><p>" + B.richHtml(q.passage.text) + "</p></div>" : "") +
+          '<p class="stem">' + B.richHtml(q.stem) + "</p>" +
+          (q.image ? '<img class="figure" alt="' + B.escapeHtml(q.image.alt) + '" src="' + B.escapeHtml(q.image.src) + '">' : "") +
+          "<ol class=\"marked-options\">" + q.options.map((option, i) => "<li" + (i === q.answer ? ' class="key"' : i === q.given ? ' class="picked-wrong"' : "") + ">" + B.richHtml(option) + (i === q.answer ? " ✓" : i === q.given ? " ✗" : "") + "</li>").join("") + "</ol>" +
+          (q.explanation ? '<p class="why">' + B.richHtml(q.explanation) + "</p>" : "") + "</div>";
+      }).join("");
+    }).join("");
+  }
+  $("review-wrong").addEventListener("change", drawReview);
+  $("review-back").addEventListener("click", () => { review = null; listExams(); });
 
   $("prev").addEventListener("click", () => step(-1));
   $("next").addEventListener("click", () => step(1));

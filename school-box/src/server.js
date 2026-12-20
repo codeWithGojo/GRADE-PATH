@@ -103,6 +103,8 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
   });
   app.get("/api/staff/exams/:examId/live", staffAuth("invigilate"), (request, response) => response.json(service.liveView(examId(request))));
   app.get("/api/staff/exams/:examId/results", staffAuth("teach"), (request, response) => response.json(service.results(examId(request))));
+  app.get("/api/staff/exams/:examId/students/:studentId/corrections", staffAuth("teach"),
+    (request, response) => response.json(service.corrections(examId(request), String(request.params.studentId))));
   const examActions = { open: "openExam", pause: "pauseExam", resume: "resumeExam", close: "closeExam" };
   app.post("/api/staff/exams/:examId/:action", staffAuth("invigilate"), (request, response, next) => {
     const action = request.params.action;
@@ -146,6 +148,8 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
   app.get("/api/staff/changes", staffAuth("admin"), (request, response) => response.json(service.changes()));
 
   app.get("/api/exams", auth, (request, response) => response.json(service.examsFor(request.student.studentId)));
+  app.get("/api/exams/:examId/corrections", auth,
+    (request, response) => response.json(service.corrections(String(request.params.examId), request.student.studentId, { asStudent: true })));
   app.post("/api/session/start", auth, (request, response) => {
     const chosen = Array.isArray(request.body?.subjects) ? request.body.subjects.slice(0, 20).map(String) : null;
     response.json(service.startSession(String(request.body?.examId || ""), request.student.studentId, request.student.device, chosen));

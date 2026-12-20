@@ -219,7 +219,7 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
     return db.select().from(exams).where(eq(exams.schoolId, schoolId)).all()
       .filter(exam => exam.status === "open" || mine.has(exam.id))
       .map(exam => ({ id: exam.id, title: exam.title, minutes: exam.minutes, status: exam.status, subjects: JSON.parse(exam.subjects).map(subject => subject.name),
-        choice: choiceFor(exam), session: mine.get(exam.id) || null }));
+        choice: choiceFor(exam), session: mine.get(exam.id) || null, corrections: exam.status === "closed" && mine.get(exam.id) === "submitted" }));
   }
 
   /* Whether students pick their own subjects for this exam: { required, pick, options } or null (fixed subjects). */
@@ -569,17 +569,56 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
     log(staffId, "student.reset-login", { examId, studentId });
   }
 
+  /* Re-scores a submitted paper from its saved state (the same CBT.score used at submission), with each subject's
+     mark out of 100. The cache keeps one parsed copy of each question across a whole class. */
+  function scorePaper(state, cache = {}) {
+    const ids = state.subjects.flatMap(subject => subject.questionIds);
+    const missing = ids.filter(id => !(id in cache));
+    Object.assign(cache, questionMap(missing));
+    for (const id of missing) if (!(id in cache)) cache[id] = null;
+    return CBT.score(state, cache);
+  }
+
   function results(examId) {
-    const rows = db.select({ studentId: sessions.studentId, score: sessions.score, maxScore: sessions.maxScore, name: students.name, loginId: students.loginId })
+    const cache = {};
+    const rows = db.select({ studentId: sessions.studentId, score: sessions.score, maxScore: sessions.maxScore, state: sessions.state, name: students.name, loginId: students.loginId })
       .from(sessions).innerJoin(students, eq(students.id, sessions.studentId))
       .where(and(eq(sessions.examId, examId), eq(sessions.status, "submitted"))).all()
       .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
     /* Standard competition ranking: ties share a position (1, 2, 2, 4). */
     let position = 0;
-    return rows.map((row, i) => {
+    return rows.map(({ state, ...row }, i) => {
       if (i === 0 || rows[i - 1].score !== row.score) position = i + 1;
-      return { ...row, position };
+      const subjects = scorePaper(parse(state), cache).subjects.map(({ name, score, correct, answered, total }) => ({ name, score, correct, answered, total }));
+      return { ...row, position, subjects };
     });
+  }
+
+  /* One student's marked paper: every question with their answer, the right answer and the explanation.
+     Staff (teachers, admins) can open it once the paper is submitted; the student only after the exam closes,
+     so no answer key reaches the room while anyone is still writing. */
+  function corrections(examId, studentId, { asStudent = false } = {}) {
+    const exam = examRow(examId);
+    const row = exam && db.select().from(sessions).where(and(eq(sessions.examId, examId), eq(sessions.studentId, studentId))).get();
+    if (!row || row.status !== "submitted") throw new ExamError(404, asStudent ? "You haven't submitted this exam." : "This student hasn't submitted this exam.");
+    if (asStudent && exam.status !== "closed") throw new ExamError(409, "Corrections open when your teacher closes the exam for everyone.");
+    const student = db.select().from(students).where(eq(students.id, studentId)).get();
+    const state = parse(row.state);
+    const cache = {};
+    const marked = scorePaper(state, cache);
+    return {
+      exam: { id: exam.id, title: exam.title }, student: { name: student?.name ?? "", loginId: student?.loginId ?? "" },
+      score: row.score, maxScore: row.maxScore, submittedAt: row.submittedAt,
+      subjects: state.subjects.map((subject, s) => ({
+        name: subject.name, score: marked.subjects[s].score, correct: marked.subjects[s].correct, answered: marked.subjects[s].answered, total: marked.subjects[s].total,
+        questions: subject.questionIds.map((id, i) => {
+          const q = cache[id];
+          const given = state.answers[id] ?? null;
+          if (!q) return { number: i + 1, id, missing: true, given, answer: null, correct: false };
+          return { number: i + 1, ...publicQuestion(q), given, answer: q.answer, correct: given === q.answer, explanation: q.explanation || "" };
+        })
+      }))
+    };
   }
 
   /* ---- Cloud sync queue (Phase 3). The outbox is filled by finish(); these read and mark it, never delete. ---- */
@@ -708,7 +747,7 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
 
   return {
     applyRoster, cloudQueue, markCloud, noteCloudAttempt, cloudCounts, failedUploads, retryFailedUploads, setting: readMeta, saveSetting: writeMeta,
-    heartbeat, HEARTBEAT_MS, addQuestions, loadQuestionPack, addStudent, login, examsFor, createExam, setExamStatus, startSession, answer, submit, resetLogin, results, view, publicQuestion,
+    heartbeat, HEARTBEAT_MS, addQuestions, loadQuestionPack, addStudent, login, examsFor, createExam, setExamStatus, startSession, answer, submit, resetLogin, results, corrections, view, publicQuestion,
     addStaff, staffLogin, staffCount, listAdmins, resetAdminPin, health, changes, allExams, openExam, subjectSummary, createExamFromBank, importQuestions, importStudents, resetPin, listStudents, pauseExam, resumeExam, pauseStudent, resumeStudent, extend, closeExam, reportActivity, liveView
   };
 }

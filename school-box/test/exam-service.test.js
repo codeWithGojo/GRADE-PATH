@@ -191,3 +191,45 @@ test("passages travel with their questions and students see their exams", () => 
     void draft;
   } finally { box.close(); }
 });
+
+test("results show each subject's mark; corrections show every question, for staff now and students after close", () => {
+  const { box, service } = setup();
+  try {
+    service.addQuestions(content.questions, content.passages);
+    const ada = service.addStudent({ loginId: "SS3-001", pin: "4821", name: "Ada" });
+    const bayo = service.addStudent({ loginId: "SS3-002", pin: "4822", name: "Bayo" });
+    const exam = service.createExam({ title: "Mock", subjects: jamb(), status: "open" });
+    const a = service.startSession(exam, ada, "d1");
+    const b = service.startSession(exam, bayo, "d2");
+    const key = id => content.questions.find(q => q.id === id).answer;
+    // Ada: every English question right, first maths question wrong, the rest skipped.
+    const english = a.subjects[0].questionIds, maths = a.subjects[1].questionIds;
+    for (const id of english) service.answer(a.sessionId, ada, id, key(id));
+    service.answer(a.sessionId, ada, maths[0], (key(maths[0]) + 1) % 4);
+    service.submit(a.sessionId, ada);
+
+    const [top] = service.results(exam);
+    assert.equal(top.name, "Ada");
+    assert.deepEqual(top.subjects.map(s => [s.name, s.score, s.correct, s.answered]),
+      [["Use of English", 100, english.length, english.length], ["Mathematics", 0, 0, 1], ["Physics", 0, 0, 0], ["Chemistry", 0, 0, 0]]);
+    assert.equal(top.subjects.reduce((sum, s) => sum + s.score, 0), top.score, "subject marks add up to the total");
+
+    const paper = service.corrections(exam, ada);
+    assert.equal(paper.score, 100);
+    const m = paper.subjects[1].questions[0];
+    assert.deepEqual([m.number, m.correct, m.given, m.answer], [1, false, (key(maths[0]) + 1) % 4, key(maths[0])]);
+    assert.ok(m.stem && m.options.length >= 4, "the question itself is shown");
+    assert.equal(typeof m.explanation, "string");
+    assert.equal(paper.subjects[2].questions[0].given, null, "skipped questions are marked as not answered");
+
+    assert.throws(() => service.corrections(exam, bayo), /hasn't submitted/, "no corrections for a paper still being written");
+    assert.throws(() => service.corrections(exam, ada, { asStudent: true }), /closes the exam/, "students wait until the exam closes");
+    assert.equal(service.examsFor(ada).find(e => e.id === exam).corrections, false);
+
+    service.closeExam(exam);
+    assert.equal(service.corrections(exam, ada, { asStudent: true }).subjects[0].questions.every(q => q.correct), true);
+    assert.equal(service.examsFor(ada).find(e => e.id === exam).corrections, true);
+    assert.equal(service.corrections(exam, bayo, { asStudent: true }).score, 0, "closing submits Bayo's blank paper, which he can then review");
+    void b;
+  } finally { box.close(); }
+});

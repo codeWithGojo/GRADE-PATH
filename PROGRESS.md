@@ -2,7 +2,16 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: Stage C / SaaS Phase 6, parent and guardian portal (20 Dec 2026)
+## Latest checkpoint: School Box results by subject and corrections (20 Dec 2026)
+- **Branch:** `feat/school-box-results-corrections` (from main).
+- **Done:** Results show each subject's mark out of 100 next to the total (a dash where a student didn't take a subject).
+  A "Corrections" button opens a student's marked paper: every question, their answer, the right answer and the explanation,
+  with a "wrong or skipped only" filter and its own print. Students get "See corrections" under their exams once the exam
+  is closed for everyone (never while anyone is still writing). A Live room left open when an exam closes now reads "Ended",
+  "Stopped at" and "Score" and stops refreshing.
+- **Exact next step:** owner opens the PR; then Stage D (Phase 7).
+
+## Checkpoint: Stage C / SaaS Phase 6, parent and guardian portal (20 Dec 2026)
 - **Branch:** `feat/saas-phase-6-parent-portal`, cut from `feat/saas-phase-4-academics` (merge Phase 4 first).
 - **Done:** migration `008_guardians` (guardians, consented links, one-time invites, announcements, notifications,
   append-only access log; forced RLS with own-row policies). `server/guardians.mjs`; guardian routes

@@ -28,3 +28,24 @@ fieldset { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 12px;
   body.printing-cards .login-card { border: 1px dashed #000; color: #000; }
   body.printing-cards .login-card dt, body.printing-cards .login-card small { color: #333; }
 }
+
+/* Results by subject and marked papers (corrections) */
+.table-scroll { overflow-x: auto; }
+.table td.num, .table th.num { text-align: right; white-space: nowrap; }
+.hint { color: var(--muted); font-size: .9rem; margin: 0 0 8px; }
+label.inline { display: flex; gap: 6px; align-items: center; font-weight: 500; margin: 0 8px 0 0; }
+.subject-block { margin: 18px 0 6px; }
+.subject-block h3 { font-family: Georgia, serif; font-weight: 500; margin: 0 0 6px; }
+.marked { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
+.marked.right { border-left: 6px solid #1f8a4c; } .marked.wrong { border-left: 6px solid #c8102e; } .marked.skipped { border-left: 6px solid #8a6d00; }
+.marked .stem { margin: 4px 0 8px; }
+.marked ol { margin: 0 0 6px; padding-left: 1.6em; list-style: upper-alpha; }
+.marked li.key { color: #5bd38a; font-weight: 600; } .marked li.picked-wrong { color: #ff7b8f; text-decoration: line-through; }
+.marked .why { color: var(--muted); margin: 6px 0 0; }
+.marked .passage { color: var(--muted); font-size: .9rem; margin: 0 0 6px; }
+.marked img { max-width: 100%; }
+@media print {
+  body.printing-corrections #results-card, body.printing-corrections .bar, body.printing-corrections #corrections-card .actions { display: none !important; }
+  body.printing-corrections #corrections-card { display: block !important; }
+  .marked { break-inside: avoid; border-color: #999; } .marked li.key { color: #000; } .marked li.picked-wrong { color: #000; } .marked .why, .marked .passage, .hint { color: #333; }
+}

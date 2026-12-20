@@ -6,6 +6,7 @@
   <title>GradePath School Box · Staff</title>
   <link rel="stylesheet" href="student.css">
   <link rel="stylesheet" href="admin.css">
+  <script src="lib/bank.js" defer></script>
   <script src="admin.js" defer></script>
 </head>
 <body>
@@ -74,13 +75,25 @@
         <h2 id="live-title">Live</h2>
         <p class="status" id="live-summary" role="status"></p>
         <div class="actions" id="live-actions"></div>
-        <table class="table"><thead><tr><th>Student</th><th>Status</th><th>Answered</th><th>Now on</th><th>Time left / score</th><th>Warnings</th><th></th></tr></thead><tbody id="live-rows"></tbody></table>
+        <table class="table"><thead><tr><th>Student</th><th>Status</th><th>Answered</th><th id="live-where">Now on</th><th id="live-time">Time left / score</th><th>Warnings</th><th></th></tr></thead><tbody id="live-rows"></tbody></table>
       </section>
 
       <section class="card" id="results-card" hidden>
         <h2 id="results-title">Results</h2>
-        <table class="table"><thead><tr><th>Position</th><th>Student</th><th>Login ID</th><th>Score</th></tr></thead><tbody id="result-rows"></tbody></table>
+        <p class="hint">Each subject is marked out of 100, so a JAMB mock is out of 400. A dash means the student didn't take that subject.</p>
+        <div class="table-scroll"><table class="table"><thead><tr id="result-head"></tr></thead><tbody id="result-rows"></tbody></table></div>
         <button type="button" id="print-results">Print results</button>
+      </section>
+
+      <section class="card" id="corrections-card" hidden>
+        <h2 id="corrections-title">Corrections</h2>
+        <p class="status" id="corrections-summary"></p>
+        <div class="actions">
+          <label class="inline"><input type="checkbox" id="corrections-wrong"> Show only questions they got wrong or skipped</label>
+          <button type="button" id="print-corrections">Print corrections</button>
+          <button type="button" id="close-corrections">Close</button>
+        </div>
+        <div id="corrections-body"></div>
       </section>
     </div>
   </main>
