@@ -86,6 +86,8 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
   No code, schema or pricing changed. Key findings: no tenancy on the web side; School Box outbox is never sent and every
   box uses `school-1`; two migration tracks with different numbering and no Postgres runner; free-tier quotas are
   browser-only; school pricing in the brief differs from the roadmap.
+- **School Box installer (20 Dec, 21:27)** from `feat/neon-production-hardening` HEAD: `school-box/dist/GradePath School Box Setup 0.1.0.exe`
+  (not committed). School Box tests 53 pass / 0 fail / 5 skipped; packaged native SQLite verified; admin.js has the JAMB choice UI.
 - **School Box portable build** of `e2e70c1`: `school-box/dist/GradePath School Box 0.1.0.exe` (not committed), native SQLite
   verified with `--verify-native-sqlite`, question pack files present in app.asar.
 - **Last checks:** lint 112 files OK · `npm test` 103 pass · build 59 files, 16 pages.
