@@ -2,14 +2,21 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: Neon production hardening (20 Dec 2026), PAUSED AT CHECKPOINT (usage limit)
-- **Branch:** `feat/neon-production-hardening` (from `feat/saas-phase-6-parent-portal` after WIP commit 22d17b6). The "Gradepath local testing" session edits this same folder; stage files by name.
-- **Neon:** project gradepath (PG 18.7). `main` and `production` (br-summer-voice-bglnf5nw) at migrations 1-3, 2 users, 0 payments; only login role gradepath_owner (BYPASSRLS); no gradepath_app; 6 h history. Production NOT changed.
-- **Staging:** branch `staging` = br-polished-snow-bgq3b7m5 (from production). Applied 004-007 as gradepath_owner. **Not yet: 008, 009.**
-- **Done in code:** migration 009 (gradepath_app role, least-privilege grants, restrictive role-aware RLS, indexes); stricter role check; SET LOCAL timeouts; TLS guard; Argon2id with scrypt upgrade; tests rls-security (11) + credentials (4). lint 137 OK, npm test 168/168.
-- **Exact next step:** apply 008 + 009 to staging; run RLS checks there as SET ROLE gradepath_app; EXPLAIN on seeded data; write the five docs + TENANCY/STATUS; npm run build; GO/NO-GO; ask owner to approve the production plan.
-- **Owner pending:** production approval (not given); gradepath_app password + Vercel DATABASE_URL; protect production branch; longer history retention.
-- **Residual risk:** RLS reads are school-level; GUC context trusts the app connection.
+## Latest checkpoint: Neon production hardening, DONE on branch (21 Dec 2026)
+- **Branch:** `feat/neon-production-hardening` (pushed). Overlaps with Phase 6 branch `feat/saas-phase-6-parent-portal`
+  (f210a83 has identical-content copies of guardians.mjs / Phase 6 docs edits that landed in e5cc247): merge Phase 6 first.
+- **Done:** migration 009 (gradepath_app role, least-privilege grants, restrictive role-aware RLS, indexes); stricter role
+  check; transaction-local timeouts; TLS guard; Argon2id with scrypt upgrade; tests rls-security (11) + credentials (4);
+  docs NEON_PRODUCTION_SETUP, PRODUCTION_DATABASE_SECURITY, PRODUCTION_VERIFICATION_REPORT, DATABASE_BACKUP_AND_RECOVERY,
+  DATABASE_PERFORMANCE; TENANCY.md and STATUS.md updated.
+- **Neon:** `staging` (br-polished-snow-bgq3b7m5) has migrations 1-9, seeded `stg-*` test schools (1,250 students, 37,500
+  scores) and a staging-only grant (gradepath_app TO gradepath_owner, SET only) for testing. All RLS attack checks passed
+  there as gradepath_app. Restore drill branch `restore-test-20261221` (safe to delete). **Production unchanged (migrations 1-3).**
+- **Last checks:** lint 137 OK, npm test 168/168, build 62 files 17 pages.
+- **Verdict:** NO-GO for GRADEPATH_SCHOOLS=on until the owner rollout; GO to roll out migrations after approval.
+- **Exact next step (owner):** approve the production rollout in docs/NEON_PRODUCTION_SETUP.md; set gradepath_app password +
+  Vercel DATABASE_URL (pooled, sslmode=require); snapshot schedule / longer retention; protect production branch;
+  confirm Vercel env (not visible to the Vercel connector here).
 
 ## Latest checkpoint: Stage B / SaaS Phase 4, academic management (20 Dec 2026)
 - **Branch:** `feat/saas-phase-4-academics`, cut from `origin/main` @ `5579c48` (Phases 2 and 3 merged as PRs #14, #15).
