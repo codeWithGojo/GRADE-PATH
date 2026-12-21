@@ -2,7 +2,26 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: Stage C / SaaS Phase 6, parent and guardian portal (20 Dec 2026)
+## Latest checkpoint: Neon production hardening, DONE on branch (21 Dec 2026)
+- **Branch:** `feat/neon-production-hardening` (pushed), with `main` merged in (Phase 4 PR #16 and Phase 6 PR #17).
+- **Done:** migration 009 (gradepath_app role, least-privilege grants, restrictive role-aware RLS, indexes); stricter role
+  check; transaction-local timeouts; TLS guard; Argon2id with scrypt upgrade; tests rls-security (11) + credentials (4);
+  docs NEON_PRODUCTION_SETUP, PRODUCTION_DATABASE_SECURITY, PRODUCTION_VERIFICATION_REPORT, DATABASE_BACKUP_AND_RECOVERY,
+  DATABASE_PERFORMANCE; TENANCY.md and STATUS.md updated.
+- **Neon:** `staging` (br-polished-snow-bgq3b7m5) has migrations 1-9, seeded `stg-*` test schools (1,250 students, 37,500
+  scores) and a staging-only grant (gradepath_app TO gradepath_owner, SET only) for testing. All RLS attack checks passed
+  there as gradepath_app. Restore drill branch `restore-test-20261221` (safe to delete). 
+- **Last checks:** lint 137 OK, npm test 168/168, build 62 files 17 pages.
+- **Production rollout (owner approved, 21 Dec ~04:15 UTC):** backup branch `pre-009-20261221` (br-rapid-cake-bgpeaoug), then 004-009
+  applied to `production` one transaction each; verified: migrations 1-9, 26 tables forced RLS, 85/39 policies, data unchanged.
+- **21 Dec ~04:35 UTC:** owner set gradepath_app LOGIN + password and switched Vercel Production DATABASE_URL (pooled);
+  production now sees the site connect as gradepath_app and a sign-in session was written. Neon branch protection refused (plan).
+- **Verdict:** NO-GO for GRADEPATH_SCHOOLS=on until backups are extended (6 h history, no snapshots) and this branch is merged and deployed.
+- **Exact next step (owner):** merge this branch into `main` (PR) so Argon2id, the stricter role check, timeouts and the
+  TLS guard deploy; then decide on Neon backups (paid plan) before `GRADEPATH_SCHOOLS=on`.
+
+
+## Checkpoint: Stage C / SaaS Phase 6, parent and guardian portal (20 Dec 2026)
 - **Branch:** `feat/saas-phase-6-parent-portal`, cut from `feat/saas-phase-4-academics` (merge Phase 4 first).
 - **Done:** migration `008_guardians` (guardians, consented links, one-time invites, announcements, notifications,
   append-only access log; forced RLS with own-row policies). `server/guardians.mjs`; guardian routes
@@ -91,6 +110,8 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
   No code, schema or pricing changed. Key findings: no tenancy on the web side; School Box outbox is never sent and every
   box uses `school-1`; two migration tracks with different numbering and no Postgres runner; free-tier quotas are
   browser-only; school pricing in the brief differs from the roadmap.
+- **School Box installer (20 Dec, 21:27)** from `feat/neon-production-hardening` HEAD: `school-box/dist/GradePath School Box Setup 0.1.0.exe`
+  (not committed). School Box tests 53 pass / 0 fail / 5 skipped; packaged native SQLite verified; admin.js has the JAMB choice UI.
 - **School Box portable build** of `e2e70c1`: `school-box/dist/GradePath School Box 0.1.0.exe` (not committed), native SQLite
   verified with `--verify-native-sqlite`, question pack files present in app.asar.
 - **Last checks:** lint 112 files OK · `npm test` 103 pass · build 59 files, 16 pages.
