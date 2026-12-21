@@ -11,10 +11,12 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
   DATABASE_PERFORMANCE; TENANCY.md and STATUS.md updated.
 - **Neon:** `staging` (br-polished-snow-bgq3b7m5) has migrations 1-9, seeded `stg-*` test schools (1,250 students, 37,500
   scores) and a staging-only grant (gradepath_app TO gradepath_owner, SET only) for testing. All RLS attack checks passed
-  there as gradepath_app. Restore drill branch `restore-test-20261221` (safe to delete). **Production unchanged (migrations 1-3).**
+  there as gradepath_app. Restore drill branch `restore-test-20261221` (safe to delete). 
 - **Last checks:** lint 137 OK, npm test 168/168, build 62 files 17 pages.
-- **Verdict:** NO-GO for GRADEPATH_SCHOOLS=on until the owner rollout; GO to roll out migrations after approval.
-- **Exact next step (owner):** approve the production rollout in docs/NEON_PRODUCTION_SETUP.md; set gradepath_app password +
+- **Production rollout (owner approved, 21 Dec ~04:15 UTC):** backup branch `pre-009-20261221` (br-rapid-cake-bgpeaoug), then 004-009
+  applied to `production` one transaction each; verified: migrations 1-9, 26 tables forced RLS, 85/39 policies, data unchanged.
+- **Verdict:** NO-GO for GRADEPATH_SCHOOLS=on until DATABASE_URL uses gradepath_app and backups are extended.
+- **Exact next step (owner):** NEON_PRODUCTION_SETUP step 4 onward: set gradepath_app password +
   Vercel DATABASE_URL (pooled, sslmode=require); snapshot schedule / longer retention; protect production branch;
   confirm Vercel env (not visible to the Vercel connector here).
 

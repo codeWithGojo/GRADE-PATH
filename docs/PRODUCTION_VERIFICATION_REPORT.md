@@ -1,15 +1,16 @@
 # Production verification report — Neon database readiness
 
-Date: 20–21 Dec 2026. Branch: `feat/neon-production-hardening`. Production database: **not modified**.
+Date: 20–21 Dec 2026. Branch: `feat/neon-production-hardening`. Production database: **migrations 004–009 applied on
+21 Dec 2026 ~04:15 UTC with the owner's approval** (see "Production rollout" below).
 
-## Recommendation: **NO-GO** for switching school features on in production — **GO** to roll out the migrations
+## Recommendation: **NO-GO** for switching school features on in production (migrations now applied)
 
-The code, migrations and security boundary are ready and verified on a copy of production. Production itself is
-still at migration 3 and running as a BYPASSRLS role, backups cover only 6 hours, and the Vercel configuration could
+The code, migrations and security boundary are ready and verified on a copy of production. Production now has
+migrations 1–9, but the app still connects as a BYPASSRLS role, backups cover only 6 hours, and the Vercel configuration could
 not be inspected. School features must stay off (`GRADEPATH_SCHOOLS` unset) until the blocking items below are done.
 
 ### Blocking before `GRADEPATH_SCHOOLS=on` (owner)
-1. Approve and run the rollout in `docs/NEON_PRODUCTION_SETUP.md` (migrations 4–9 on `production`).
+1. ~~Apply migrations 4–9 on `production`~~ — done 21 Dec 2026.
 2. Give `gradepath_app` a password; switch Vercel Production `DATABASE_URL` to it (pooled host, `sslmode=require`).
 3. Backups: snapshot schedule or longer history retention (`docs/DATABASE_BACKUP_AND_RECOVERY.md`).
 4. Protect the `production` branch in Neon.
@@ -74,7 +75,29 @@ To test as the app role, staging only: `GRANT gradepath_app TO gradepath_owner W
 - School Box sync against Neon staging (covered by PGlite tests with the same migrations).
 - Concurrency/load beyond single-query plans.
 
-## Post-rollout checks (run after the owner applies the rollout)
+## Production rollout (21 Dec 2026)
+
+1. Backup branch `pre-009-20261221` (`br-rapid-cake-bgpeaoug`) created from `production` immediately before.
+2. Pre-check: `schema_migrations` = 1, 2, 3; no school tables; no `gradepath_app`; 2 users, 1 session.
+3. Applied 004, 005, 006, 007, 008, 009 as `gradepath_owner`, one transaction per file (same statements as staging).
+   All succeeded.
+4. Post-check on `production`:
+
+| Check | Result |
+|---|---|
+| `schema_migrations` | 1–9 |
+| `gradepath_app` | NOLOGIN, no superuser/BYPASSRLS/createdb/createrole/replication/inherit; member of no role |
+| Members of `gradepath_app` | `gradepath_owner` with ADMIN only (Postgres 16+ automatic creator grant; no SET, no INHERIT) |
+| Tables with `school_id` / lacking forced RLS | 26 / none |
+| Policies / restrictive / SECURITY DEFINER | 85 / 39 / none (identical to staging) |
+| App privileges | no UPDATE on audit_log, no DELETE on exam_results, no INSERT on schema_migrations, no CREATE; SELECT on users and INSERT on payments kept |
+| Existing data | 2 users, 1 session, 0 subscriptions, 0 payments, 0 backups — unchanged; 0 schools |
+
+The live app is unaffected: it still uses its current `DATABASE_URL` (expected `gradepath_owner`), the new tables are
+empty, and school routes stay off without `GRADEPATH_SCHOOLS=on`. Attack tests were not repeated on production (that
+would need a SET grant to the owner); the catalog is identical to staging, where every case passed.
+
+## Post-rollout checks (owner, after switching DATABASE_URL to gradepath_app)
 
 1. `SELECT version FROM gradepath.schema_migrations ORDER BY 1` → 1…9.
 2. Re-run the catalog query from this report on `production` (role attributes, forced RLS, privileges).
