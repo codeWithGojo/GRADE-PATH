@@ -17,6 +17,7 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **21 Dec ~04:35 UTC:** owner set gradepath_app LOGIN + password and switched Vercel Production DATABASE_URL (pooled);
   production now sees the site connect as gradepath_app and a sign-in session was written. Neon branch protection refused (plan).
 - **Verdict:** NO-GO for GRADEPATH_SCHOOLS=on until backups are extended (6 h history, no snapshots) and this branch is merged and deployed.
+- **Handover:** `docs/HANDOFF.md` (for the partner taking over the remaining work).
 - **Exact next step (owner):** merge this branch into `main` (PR) so Argon2id, the stricter role check, timeouts and the
   TLS guard deploy; then decide on Neon backups (paid plan) before `GRADEPATH_SCHOOLS=on`.
 
