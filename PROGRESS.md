@@ -3,8 +3,7 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: Neon production hardening, DONE on branch (21 Dec 2026)
-- **Branch:** `feat/neon-production-hardening` (pushed). Overlaps with Phase 6 branch `feat/saas-phase-6-parent-portal`
-  (f210a83 has identical-content copies of guardians.mjs / Phase 6 docs edits that landed in e5cc247): merge Phase 6 first.
+- **Branch:** `feat/neon-production-hardening` (pushed), with `main` merged in (Phase 4 PR #16 and Phase 6 PR #17).
 - **Done:** migration 009 (gradepath_app role, least-privilege grants, restrictive role-aware RLS, indexes); stricter role
   check; transaction-local timeouts; TLS guard; Argon2id with scrypt upgrade; tests rls-security (11) + credentials (4);
   docs NEON_PRODUCTION_SETUP, PRODUCTION_DATABASE_SECURITY, PRODUCTION_VERIFICATION_REPORT, DATABASE_BACKUP_AND_RECOVERY,
@@ -17,12 +16,26 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
   applied to `production` one transaction each; verified: migrations 1-9, 26 tables forced RLS, 85/39 policies, data unchanged.
 - **21 Dec ~04:35 UTC:** owner set gradepath_app LOGIN + password and switched Vercel Production DATABASE_URL (pooled);
   production now sees the site connect as gradepath_app and a sign-in session was written. Neon branch protection refused (plan).
-- **Verdict:** NO-GO for GRADEPATH_SCHOOLS=on until backups are extended (6 h history, no snapshots) and Phase 4/6 + this branch are merged and deployed.
-- **Exact next step (owner):** NEON_PRODUCTION_SETUP step 4 onward: set gradepath_app password +
-  Vercel DATABASE_URL (pooled, sslmode=require); snapshot schedule / longer retention; protect production branch;
-  confirm Vercel env (not visible to the Vercel connector here).
+- **Verdict:** NO-GO for GRADEPATH_SCHOOLS=on until backups are extended (6 h history, no snapshots) and this branch is merged and deployed.
+- **Exact next step (owner):** merge this branch into `main` (PR) so Argon2id, the stricter role check, timeouts and the
+  TLS guard deploy; then decide on Neon backups (paid plan) before `GRADEPATH_SCHOOLS=on`.
 
-## Latest checkpoint: Stage B / SaaS Phase 4, academic management (20 Dec 2026)
+
+## Checkpoint: Stage C / SaaS Phase 6, parent and guardian portal (20 Dec 2026)
+- **Branch:** `feat/saas-phase-6-parent-portal`, cut from `feat/saas-phase-4-academics` (merge Phase 4 first).
+- **Done:** migration `008_guardians` (guardians, consented links, one-time invites, announcements, notifications,
+  append-only access log; forced RLS with own-row policies). `server/guardians.mjs`; guardian routes
+  (`/api/guardian/...`, `/api/notifications`) and school routes; publishing results notifies guardians. Parents page
+  (`/parents`) and For schools sections in `parents-ui.js`. Email via the existing mailer; WhatsApp/SMS stubs.
+  Docs: `docs/PHASE_6_PARENT_PORTAL.md`; security notes, test report, STATUS updated.
+- **Note:** a parallel session ("Neon production hardening", branch `feat/neon-production-hardening`, cut from this one)
+  now has the shared folder checked out; this branch was finished in a separate worktree. Its migration 009 tightens
+  RLS further and depends on 008.
+- **Exact next step:** owner opens the Phase 4 and Phase 6 PRs; then Stage D, Phase 7 academic intelligence.
+- **Owner steps (not done):** migrations 004–008 on Neon, `gradepath_app` role, `GRADEPATH_SCHOOLS=on`.
+- **Open:** ₦1,000/month student plan? Scheduled sender for pending notification emails.
+
+## Checkpoint: Stage B / SaaS Phase 4, academic management (20 Dec 2026)
 - **Branch:** `feat/saas-phase-4-academics`, cut from `origin/main` @ `5579c48` (Phases 2 and 3 merged as PRs #14, #15).
 - **Done:** migration `007_academics` (assessment components, grading bands, scores, result locks with a trigger,
   report comments; forced RLS). `server/results-calc.mjs` (totals, grades, competition-ranked positions, statistics),

@@ -88,8 +88,8 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 ## School SaaS platform (roadmap section 11)
 
 Owner decisions and the full plan: `docs/SAAS_TRANSFORMATION_AUDIT.md`. Nothing below is switched on in production:
-migrations 004–009 are on production since 21 Dec 2026; school features stay off until the owner moves `DATABASE_URL` to the
-restricted `gradepath_app` role and sets `GRADEPATH_SCHOOLS=on` (`docs/PHASE_3_SCHOOL_BOX_SYNC.md`).
+migrations 004–009 are on production since 21 Dec 2026 and the site connects as the restricted `gradepath_app` role; school
+features stay off until the owner extends backups and sets `GRADEPATH_SCHOOLS=on` (`docs/PHASE_3_SCHOOL_BOX_SYNC.md`).
 
 | Phase | Status | Where |
 |---|---|---|
@@ -97,9 +97,9 @@ restricted `gradepath_app` role and sets `GRADEPATH_SCHOOLS=on` (`docs/PHASE_3_S
 | 1. Tenancy foundation (schools, memberships, audit log, RLS) | Done (merged) | `migrations/postgres/004_tenancy.*`, `server/tenancy*.mjs`, `docs/TENANCY.md` |
 | 2. School management core (terms, classes, subjects, enrolment, staff invites) | Done (merged), not deployed | `migrations/postgres/006_school_core.*`, `server/school-core.mjs`, records sections in `school-admin-ui.js`, box roster down-sync. `docs/PHASE_2_SCHOOL_CORE.md` |
 | 3. School Box identity and result sync | Done (merged), not deployed | `migrations/postgres/005_school_devices.*`, `server/devices.mjs`, school/device routes in `server.mjs`, `school-admin-ui.js`, `school-box/src/cloud.js`, box window "GradePath cloud". Class-list down-sync added in Phase 2. `docs/PHASE_3_SCHOOL_BOX_SYNC.md` |
-| 6. Parent and guardian portal (consented links, published report cards, notifications, access log) | Done on branch, not deployed | `migrations/postgres/008_guardians.*`, `server/guardians.mjs`, `parents-ui.js` (Parents page and For schools sections). `docs/PHASE_6_PARENT_PORTAL.md` |
-| Neon production hardening (least-privilege role, role-aware RLS, Argon2id, TLS, timeouts, backups, performance) | Done on branch; verified on Neon `staging`; **migrations 004–009 applied to production 21 Dec 2026**; **NO-GO for `GRADEPATH_SCHOOLS=on`** until the app uses `gradepath_app` and backups are extended | `migrations/postgres/009_*`, `docs/NEON_PRODUCTION_SETUP.md`, `docs/PRODUCTION_DATABASE_SECURITY.md`, `docs/PRODUCTION_VERIFICATION_REPORT.md`, `docs/DATABASE_BACKUP_AND_RECOVERY.md`, `docs/DATABASE_PERFORMANCE.md` |
-| 4. Academic management (assessments, grades, scores, School Box marks into CA, broadsheet, positions, locks, report cards) | Done on branch, not deployed | `migrations/postgres/007_academics.*`, `server/results-calc.mjs`, `server/academics.mjs`, `academics-ui.js`. `docs/PHASE_4_ACADEMICS.md` |
+| 6. Parent and guardian portal (consented links, published report cards, notifications, access log) | Done (merged) | `migrations/postgres/008_guardians.*`, `server/guardians.mjs`, `parents-ui.js` (Parents page and For schools sections). `docs/PHASE_6_PARENT_PORTAL.md` |
+| Neon production hardening (least-privilege role, role-aware RLS, Argon2id, TLS, timeouts, backups, performance) | Done on branch; verified on Neon `staging`; **migrations 004–009 applied to production 21 Dec 2026**; site uses `gradepath_app` since 21 Dec; **NO-GO for `GRADEPATH_SCHOOLS=on`** until backups are extended | `migrations/postgres/009_*`, `docs/NEON_PRODUCTION_SETUP.md`, `docs/PRODUCTION_DATABASE_SECURITY.md`, `docs/PRODUCTION_VERIFICATION_REPORT.md`, `docs/DATABASE_BACKUP_AND_RECOVERY.md`, `docs/DATABASE_PERFORMANCE.md` |
+| 4. Academic management (assessments, grades, scores, School Box marks into CA, broadsheet, positions, locks, report cards) | Done (merged) | `migrations/postgres/007_academics.*`, `server/results-calc.mjs`, `server/academics.mjs`, `academics-ui.js`. `docs/PHASE_4_ACADEMICS.md` |
 | 7. Academic intelligence | Not started | |
 | 8. Platform super-admin | Not started | |
 | School billing (monthly tiers; ₦1,000/week for students outside a school) | Not started | Pricing copy unchanged; monthly student plan still to confirm |
