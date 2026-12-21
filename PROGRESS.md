@@ -15,7 +15,9 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Last checks:** lint 137 OK, npm test 168/168, build 62 files 17 pages.
 - **Production rollout (owner approved, 21 Dec ~04:15 UTC):** backup branch `pre-009-20261221` (br-rapid-cake-bgpeaoug), then 004-009
   applied to `production` one transaction each; verified: migrations 1-9, 26 tables forced RLS, 85/39 policies, data unchanged.
-- **Verdict:** NO-GO for GRADEPATH_SCHOOLS=on until DATABASE_URL uses gradepath_app and backups are extended.
+- **21 Dec ~04:35 UTC:** owner set gradepath_app LOGIN + password and switched Vercel Production DATABASE_URL (pooled);
+  production now sees the site connect as gradepath_app and a sign-in session was written. Neon branch protection refused (plan).
+- **Verdict:** NO-GO for GRADEPATH_SCHOOLS=on until backups are extended (6 h history, no snapshots) and Phase 4/6 + this branch are merged and deployed.
 - **Exact next step (owner):** NEON_PRODUCTION_SETUP step 4 onward: set gradepath_app password +
   Vercel DATABASE_URL (pooled, sslmode=require); snapshot schedule / longer retention; protect production branch;
   confirm Vercel env (not visible to the Vercel connector here).

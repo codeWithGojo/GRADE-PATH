@@ -97,6 +97,13 @@ The live app is unaffected: it still uses its current `DATABASE_URL` (expected `
 empty, and school routes stay off without `GRADEPATH_SCHOOLS=on`. Attack tests were not repeated on production (that
 would need a SET grant to the owner); the catalog is identical to staging, where every case passed.
 
+## App role switch (21 Dec 2026, ~04:35 UTC)
+
+The owner gave `gradepath_app` LOGIN and a password in the Neon SQL Editor and pointed the Vercel Production
+`DATABASE_URL` at it (pooled host). `pg_stat_activity` on `production` then showed the site connecting as
+`gradepath_app` via pgbouncer, and a sign-in session row was written successfully. Neon branch protection was
+refused by the current plan; backups are still 6 h history with no snapshots.
+
 ## Post-rollout checks (owner, after switching DATABASE_URL to gradepath_app)
 
 1. `SELECT version FROM gradepath.schema_migrations ORDER BY 1` → 1…9.
