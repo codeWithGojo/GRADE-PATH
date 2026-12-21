@@ -60,7 +60,7 @@ Credentials are never shared in chat, files or commits.
 ### Student app
 | Item | State | Blocked on |
 |---|---|---|
-| 500 JAMB questions | 49 original questions | Owner: who authors or licenses content |
+| 500 JAMB questions | 106 JAMB-style (`bank-jamb.js`) + 154 practice (`bank-content.js`) | Nothing: write originals from the 2027 syllabuses (later) |
 | Paystack plans, pause/resume | Partial, test mode | Pause needs a schema decision |
 | Pricing section | Not started | Owner pricing copy |
 | Theory practice and marking UI | Schema only (`bank.js`) | Nothing |
