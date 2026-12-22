@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Calculate your CGPA on a 5.0 or 4.0 scale and see what GPA you need across your remaining units. Track school results, plan revision and practise offline. No signup required for local study tools.">
   <link rel="canonical" href="https://gradepath-theta.vercel.app/">
@@ -64,6 +63,11 @@
   <script src="academics-ui.js" defer></script>
   <script src="insights-ui.js" defer></script>
   <script src="platform-ui.js" defer></script>
+  <script src="workspace-kit.js" defer></script>
+  <script src="plans-ui.js" defer></script>
+  <script src="school-ops-ui.js" defer></script>
+  <script src="student-ui.js" defer></script>
+  <script src="centre-ui.js" defer></script>
   <script src="parents-ui.js" defer></script>
   <script src="landing.js" defer></script>
 </head>
@@ -334,8 +338,10 @@
           <div class="nav-group">
             <p class="nav-label">You</p>
             <a href="#account">Account &amp; Plus</a>
+            <a href="#myschool">My school</a>
             <a href="#parents">Parents</a>
             <a href="#schools">For schools</a>
+            <a href="#centres">CBT centres</a>
           </div>
         </nav>
         <div class="sidebar-foot">
@@ -1028,6 +1034,11 @@
         <!-- Account -->
         <section class="page" id="schools" aria-labelledby="schools-heading" hidden>
           <div class="page-heading"><p class="eyebrow">GradePath School Box · in development</p><h1 id="schools-heading" tabindex="-1">For schools and tutorial centres</h1><p>Run JAMB-style CBT mocks on your own Wi-Fi or computer lab, with no internet needed during the exam, and get results the same day.</p></div>
+          <!-- Daily school work. Filled by school-ops-ui.js for staff of the open school. -->
+          <section class="card ws" id="school-ops" aria-labelledby="school-ops-title" hidden>
+            <h2 id="school-ops-title">Run your school</h2>
+            <div id="school-ops-body"></div>
+          </section>
           <p class="notice"><strong>School Box is still being built.</strong> While we finish it, we're offering free SS3 mock days to a small number of schools. Nothing below is for sale yet, and there is no charge for a mock day.</p>
           <div class="split wide-left">
             <div class="stack">
@@ -1078,6 +1089,7 @@
             <label class="field">Search <input id="pf-search" type="search" maxlength="60" placeholder="School name or owner email"></label>
             <div class="table-wrap"><table id="pf-table"><thead><tr><th>School</th><th>Owner</th><th>Students</th><th>Staff</th><th>Boxes</th><th>Last sync</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div>
             <p id="pf-status" class="status" role="status" aria-live="polite"></p>
+            <div id="platform-more" class="ws"></div>
           </section>
           <!-- School accounts (Phase 1/3). Filled by school-admin-ui.js; needs a GradePath account and the hosted database. -->
           <section class="card" id="school-admin" aria-labelledby="school-admin-title">
@@ -1298,6 +1310,10 @@
             </div>
             <p id="sa-status" class="status" role="status" aria-live="polite"></p>
           </section>
+          <section class="card ws" id="organisations" aria-labelledby="organisations-title">
+            <h2 id="organisations-title">Groups of schools</h2>
+            <div id="organisations-body"></div>
+          </section>
         </section>
 
         <section class="page" id="parents" aria-labelledby="parents-heading" hidden>
@@ -1334,6 +1350,7 @@
               <div class="actions ac-no-print"><button id="pp-card-print" type="button" class="primary">Print report card</button><button id="pp-card-close" type="button" class="quiet">Close</button></div>
               <article id="pp-card-body"></article>
             </section>
+            <div id="pp-more" class="ws"></div>
             <h3>School Box tests</h3>
             <ul id="pp-exams" class="list"></ul>
             <h3>Announcements</h3>
@@ -1343,6 +1360,26 @@
               <button id="pp-withdraw" type="button">Withdraw my consent</button>
             </details>
           </section>
+        </section>
+
+        <section class="page" id="myschool" aria-labelledby="myschool-heading" hidden>
+          <div class="page-heading"><p class="eyebrow">Students</p><h1 id="myschool-heading" tabindex="-1">My school</h1><p>Your timetable, work, attendance and results, shared by your school.</p></div>
+          <section class="card ws" aria-label="My school" id="myschool-body"><p class="help">Loading…</p></section>
+        </section>
+
+        <section class="page" id="apply" aria-labelledby="apply-heading" hidden>
+          <div class="page-heading"><p class="eyebrow">Admissions</p><h1 id="apply-heading" tabindex="-1">Apply to a school</h1><p>Send an application online and check the decision. You don't need an account.</p></div>
+          <section class="card ws" aria-label="Apply to a school" id="apply-body"><p class="help">Loading…</p></section>
+        </section>
+
+        <section class="page" id="centres" aria-labelledby="centres-heading" hidden>
+          <div class="page-heading"><p class="eyebrow">CBT centres</p><h1 id="centres-heading" tabindex="-1">Run your CBT centre</h1><p>Labs, bookings, invigilators, live exams and results in one place.</p></div>
+          <section class="card ws" aria-label="Run your CBT centre" id="centres-body"><p class="help">Loading…</p></section>
+        </section>
+
+        <section class="page" id="exam" aria-labelledby="exam-heading" hidden>
+          <div class="page-heading"><p class="eyebrow">Exam hall</p><h1 id="exam-heading" tabindex="-1">Sit an exam</h1><p>Use the exam code from your CBT centre, or book a seat from the centre's link.</p></div>
+          <div class="ws stack" id="exam-body"><p class="help">Loading…</p></div>
         </section>
 
         <section class="page" id="account" aria-labelledby="account-heading" hidden>

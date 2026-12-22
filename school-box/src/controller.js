@@ -14,6 +14,12 @@ export function createController({ databasePath, port = 3000, host = "0.0.0.0", 
   /* GradePath cloud link (Phase 3). Runs whether or not the exam server is on; exams never depend on it. */
   const cloud = createCloudSync({ service: box.service, clock, ...cloudOptions });
   if (autoSync) cloud.startAuto();
+  /* What the staff page may know about this computer: no folder paths, addresses or link details. */
+  box.systemStatus = () => {
+    const link = cloud.status();
+    return { studentUrl: http ? status().studentUrl : null, lastBackupAt: lastBackup?.at ?? null, backupFolderChosen: Boolean(backupFolder),
+      cloud: { linked: Boolean(link.linked && !link.revoked), connected: Boolean(link.connected), syncing: Boolean(link.syncing), lastSuccessAt: link.lastSuccessAt ?? null } };
+  };
   let http = null, startedAt = null, backupFolder = null, lastBackup = null, autoTimer = null, lastError = "";
 
   async function start() {

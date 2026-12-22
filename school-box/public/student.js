@@ -35,6 +35,8 @@
   function show(id) {
     for (const section of ["login", "exams", "choose", "exam", "done"]) $(section).hidden = section !== id;
     $("timer").hidden = id !== "exam";
+    document.body.classList.toggle("writing", id === "exam");
+    if ($("submit-dialog").open) $("submit-dialog").close();
     $("who").textContent = student ? student.name + (student.className ? " · " + student.className : "") : "";
   }
   const status = (id, text, error = false) => { $(id).textContent = text; $(id).classList.toggle("error", error); };
@@ -253,11 +255,25 @@
     draw();
   }
 
+  function askToSubmit(left) {
+    const box = $("submit-dialog");
+    $("submit-text").textContent = (left ? "You have " + left + (left === 1 ? " unanswered question. " : " unanswered questions. ") : "You have answered every question. ") + "You can't change your answers after you submit.";
+    box.showModal();
+    return new Promise(resolve => {
+      const done = answer => { box.removeEventListener("close", no); $("submit-yes").onclick = $("submit-no").onclick = null; if (box.open) box.close(); resolve(answer); };
+      const no = () => done(false);
+      box.addEventListener("close", no);
+      $("submit-yes").onclick = () => done(true);
+      $("submit-no").onclick = no;
+    });
+  }
+
   async function submit(auto = false) {
     if (!exam || exam.status === "submitted") return;
     if (!auto) {
       const left = exam.subjects.flatMap(subject => subject.questionIds).filter(id => exam.answers[id] === undefined).length;
-      if (!confirm(left ? "You have " + left + " unanswered questions. Submit anyway?" : "Submit your exam now?")) return;
+      if (!(await askToSubmit(left))) return;
+      if (!exam || exam.status === "submitted") return; // time ran out while the question was open
     }
     clearInterval(timer);
     try {
@@ -283,7 +299,7 @@
   $("submit").addEventListener("click", () => submit(false));
   $("back").addEventListener("click", listExams);
   document.addEventListener("keydown", event => {
-    if ($("exam").hidden || event.ctrlKey || event.metaKey || event.altKey || event.target.closest("input")) return;
+    if ($("exam").hidden || $("submit-dialog").open || event.ctrlKey || event.metaKey || event.altKey || event.target.closest("input")) return;
     const action = CBT.keyAction(event.key);
     if (!action) return;
     event.preventDefault();

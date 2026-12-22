@@ -26,7 +26,7 @@ const validDate = value => {
   return value;
 };
 
-export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () => randomUUID(), token = () => randomBytes(24).toString("base64url") } = {}) {
+export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () => randomUUID(), token = () => randomBytes(24).toString("base64url"), limits = null } = {}) {
   /* Turns database rule violations into messages a school admin can act on. */
   async function guarded(work, messages = {}) {
     try { return await work(); }
@@ -235,6 +235,7 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
       seen.add(row.admissionNo);
     }
     return tenancy.inSchool(user.id, schoolId, ADMINS, async tx => {
+      await limits?.check(tx, schoolId, "students", parsed.length);
       const term = await currentTerm(tx);
       const classRows = await tx.select({ id: classes.id, name: classes.name }).from(classes).where(eq(classes.status, "active"));
       const byName = new Map(classRows.map(c => [c.name.toLowerCase(), c.id]));
@@ -310,6 +311,7 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
     const at = now();
     return tenancy.inSchool(user.id, schoolId, ADMINS, async (tx, roles) => {
       if (role === "admin" && !roles.includes("owner")) throw new AppError(403, "Only the school owner can invite admins.");
+      await limits?.check(tx, schoolId, "staff", 1);
       const row = { id: newId(), schoolId, email, role, tokenHash: hash(plain), expiresAt: at + INVITE_LIFETIME, createdBy: user.id, createdAt: at };
       await tx.insert(schoolInvites).values(row);
       await tenancy.audit(tx, { schoolId, actorId: user.id, action: "invite.create", target: row.id, detail: { email, role } });

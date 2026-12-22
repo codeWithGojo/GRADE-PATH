@@ -18,6 +18,7 @@
 
   const params = new URLSearchParams(location.search);
   let callbackReference = params.get("reference") || params.get("trxref") || "";
+  if (callbackReference.startsWith("gpi-")) callbackReference = ""; // a school, organisation or centre payment: plans-ui.js checks it
   if (!/^[A-Za-z0-9.-]{4,120}$/.test(callbackReference)) callbackReference = "";
 
   async function api(path, method = "GET", data) {

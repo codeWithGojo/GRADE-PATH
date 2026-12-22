@@ -29,12 +29,15 @@ import { createIntelligence } from "./server/intelligence.mjs";
 import { createPlatform } from "./server/platform.mjs";
 import { createGuardians } from "./server/guardians.mjs";
 import { createChannels } from "./server/digest.mjs";
+import { createSchoolFeatures } from "./server/school-routes.mjs";
+import { createInstitutions, PUBLIC_INSTITUTION, SIGNED_INSTITUTION } from "./server/institution-routes.mjs";
+import { createInstitutionBilling } from "./server/institution-billing.mjs";
 export const staticFiles = new Map([
   ...Routes.routes.map(route => [route.path, "index.html"]),
   ["/", "index.html"], ["/index.html", "index.html"], ["/sw.js","sw.js"], ["/surfaces.js","surfaces.js"], ["/pal-mascot.js","pal-mascot.js"], ["/robots.txt", "robots.txt"], ["/sitemap.xml", "sitemap.xml"],
   ...["tokens", "styles", "surfaces", "learn", "landing", "cbt"].map(name => ["/" + name + ".css", name + ".css"]),
   ...["routes", "core", "catalog", "learn-core", "learn-content", "history-study", "history-extra", "history-peoples", "history-diagrams", "formulas-more", "languages-content", "learn", "landing", "account-lifecycle-ui", "app", "grades", "study", "exams", "ai-lab", "ai-lab-ui", "online", "school", "project-ideas", "projects", "experience", "appearance",
-    "errors", "bank", "bank-jamb", "bank-content", "qbank", "frequency", "cbt", "cbt-ui", "library-ui", "retention", "quota", "schools", "schools-ui", "school-admin-ui", "academics-ui", "insights-ui", "platform-ui", "parents-ui"].map(name => ["/" + name + ".js", name + ".js"]),
+    "errors", "bank", "bank-jamb", "bank-content", "qbank", "frequency", "cbt", "cbt-ui", "library-ui", "retention", "quota", "schools", "schools-ui", "school-admin-ui", "academics-ui", "insights-ui", "platform-ui", "parents-ui", "workspace-kit", "school-ops-ui", "plans-ui", "student-ui", "centre-ui"].map(name => ["/" + name + ".js", name + ".js"]),
   ...["fraunces.woff2", "fraunces-italic.woff2", "inter.woff"].map(name => ["/vendor/fonts/" + name, "vendor/fonts/" + name]), ["/favicon.svg", "favicon.svg"], ["/vendor/pdf.min.mjs", "vendor/pdf.min.mjs"],
   ["/vendor/pdf.worker.min.mjs", "vendor/pdf.worker.min.mjs"]
 ]);
@@ -125,8 +128,6 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
   const db = config.databaseUrl ? postgres(config.databaseUrl) : createDatabase(config.database);
   /* School features (Phase 1+) need Postgres row-level security; tests inject a PGlite-backed tenancy. */
   const tenancy = options.tenancy ?? (config.databaseUrl && config.schools ? createTenancyFromPool(db.pool) : null);
-  const devices = tenancy ? createDevices(tenancy, options.deviceOptions) : null;
-  const schoolCore = tenancy ? createSchoolCore(tenancy) : null;
   const academics = tenancy ? createAcademics(tenancy) : null;
   const intelligence = tenancy ? createIntelligence(tenancy) : null;
   const platform = tenancy ? createPlatform(tenancy) : null;
@@ -146,6 +147,13 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
   const mailer = createMailer(config.mail ?? {}, fetcher);
   /* Phase 6: guardians need a verified email wherever email is set up; notices go by email first (WhatsApp/SMS stubs). */
   const guardians = tenancy ? createGuardians(tenancy, academics, { channels: createChannels({ mailer }), publicOrigin: config.publicOrigin, requireVerifiedEmail: mailer.enabled }) : null;
+  /* Institutional plans decide what a school or centre may add (students, staff, storage, labs…). */
+  const plans = tenancy ? createInstitutionBilling(tenancy, config.payment, fetcher, { mailer }) : null;
+  const limits = plans?.limits ?? null;
+  const devices = tenancy ? createDevices(tenancy, { ...options.deviceOptions, limits }) : null;
+  const schoolCore = tenancy ? createSchoolCore(tenancy, { limits }) : null;
+  const features = tenancy ? createSchoolFeatures(tenancy, { guardians, academics, limits }) : null;
+  const institutions = tenancy ? createInstitutions(features.kit, plans) : null;
   const clientIp = request => (config.trustProxy && String(request.headers["x-gradepath-client-ip"] || "").slice(0, 64))
     || request.socket.remoteAddress || "unknown";
 
@@ -204,7 +212,8 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
     if (!pathname.startsWith("/api/")) throw new AppError(404, "Page not found.");
 
     if (pathname === "/api/webhooks/paystack" && method === "POST") {
-      await billing.webhook(await body(request, 250_000), request.headers["x-paystack-signature"]);
+      const raw = await body(request, 250_000), signature = request.headers["x-paystack-signature"];
+      if (!await plans?.webhook(raw, signature)) await billing.webhook(raw, signature);
       json(response, 200, { received: true });
       return;
     }
@@ -245,6 +254,15 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       if (report) logEvent("error", "client_error", report);
       response.writeHead(204, { "Cache-Control": "no-store" });
       response.end();
+      return;
+    }
+    /* Applying to a school needs no account (server/school-routes.mjs). */
+    /* So does booking a CBT seat and sitting the exam (server/institution-routes.mjs). */
+    if (pathname.startsWith("/api/admissions/") || pathname.startsWith("/api/applications/") || PUBLIC_INSTITUTION.test(pathname)) {
+      needSchools();
+      const result = await (PUBLIC_INSTITUTION.test(pathname) ? institutions : features).publicRoute({ pathname, method, ip: clientIp(request), body: size => jsonBody(request, size), limit });
+      if (!result) throw new AppError(404, "Page not found.");
+      json(response, ...result);
       return;
     }
     const user = await userFromSession(db, request);
@@ -387,6 +405,8 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       if ((await billing.summary(user.id)).hasSubscription) {
         throw new AppError(409, "Cancel your GradePath Plus subscription from Manage subscription first, then delete your account.");
       }
+      const owned = tenancy ? await tenancy.onlyOwnerOf(user.id) : [];
+      if (owned.length) throw new AppError(409, "You're the only owner of " + owned.slice(0, 3).join(", ") + ". Ask GradePath to pass it to someone else, then delete your account.");
       await deleteAccount(db, user.id);
       response.setHeader("Set-Cookie", await clearSession(db, request, origin.startsWith("https:")));
       json(response, 200, await serviceStatus(null));
@@ -466,6 +486,13 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
         return;
       }
     }
+    if (SIGNED_INSTITUTION.test(pathname)) {
+      needSchools();
+      const result = await institutions.signedRoute({ pathname, method, user, query: new URL(request.url, "http://localhost").searchParams, body: size => jsonBody(request, size), limit, origin: config.publicOrigin || origin });
+      if (!result) throw new AppError(404, "Page not found.");
+      json(response, 200, result);
+      return;
+    }
     /* Phase 8: GradePath admins only (checked in the database by asPlatform). */
     if (pathname === "/api/platform/schools" && method === "GET") {
       needSchools();
@@ -483,6 +510,13 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       needSchools();
       await limit("invite-accept-" + user.id, 10, 600_000);
       json(response, 200, await schoolCore.acceptInvite(user, await jsonBody(request, 500)));
+      return;
+    }
+    if (/^\/api\/(student($|\/)|guardian\/children\/[\w-]+\/(record|messages|files))/.test(pathname)) {
+      needSchools();
+      const result = await features.personalRoute({ pathname, method, user, body: size => jsonBody(request, size), limit });
+      if (!result) throw new AppError(404, "Page not found.");
+      json(response, 200, result);
       return;
     }
     /* Phase 6, guardian side: only the signed-in user's own consented links reach any student (server/guardians.mjs). */
@@ -513,6 +547,7 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       const body = size => jsonBody(request, size);
       const query = new URL(request.url, "http://localhost").searchParams;
       const routes = {
+        ...features.schoolRoutes({ user, schoolId, itemId, query, body, limit }),
         "GET devices": async () => ({ devices: await devices.list(user, schoolId) }),
         "POST devices": async () => { await limit("device-issue-" + user.id, 20, 3_600_000); return [201, await devices.issue(user, schoolId, await body(1000))]; },
         "POST devices/:id/revoke": async () => ({ device: await devices.revoke(user, schoolId, itemId) }),

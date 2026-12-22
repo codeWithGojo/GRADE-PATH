@@ -25,10 +25,10 @@ test("student page: sign in, answer with keys, survive refresh and a Wi-Fi drop,
     await page.goto(base + "/");
     await page.fill("#login-id", "ss3-001");
     await page.fill("#login-pin", "0000");
-    await page.click("#login-form button");
+    await page.click("#login-form button[type=submit]");
     await page.waitForSelector("#login-status.error");
     await page.fill("#login-pin", "4821");
-    await page.click("#login-form button");
+    await page.click("#login-form button[type=submit]");
     await page.click("#exam-list button");
     await page.waitForSelector(".option");
     assert.match(await page.textContent(".meta"), /GradePath/);
@@ -71,6 +71,10 @@ test("student page: sign in, answer with keys, survive refresh and a Wi-Fi drop,
     await page.waitForSelector("#paused", { state: "hidden" });
 
     await page.click("#submit");
+    await page.click("#submit-no");
+    assert.equal(await page.isVisible("#exam"), true, "can go back to the exam");
+    await page.click("#submit");
+    await page.click("#submit-yes");
     await page.waitForSelector("#done:not([hidden])");
     assert.match(await page.textContent("#score"), /\/ 400$/);
     assert.equal(box.service.results(exam).length, 1);

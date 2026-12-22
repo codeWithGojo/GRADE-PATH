@@ -3,6 +3,18 @@
 Source of truth: "GradePath product roadmap" (Claude Doc). Audited 15 Dec 2026 against `main` @ `3c69a01`; Phase 1 rows updated for branch `feat/phase-1-exam-core`.
 Status words: **Done** (built and tested), **Partial** (some of it exists), **Not started**.
 
+## Upgrade of 22 Dec 2026 (branch `feat/upgrade-1-school-box`, not merged)
+
+| Item | Status | Where |
+|---|---|---|
+| School Box redesign, themes, copied-PIN fix | Done | `DESIGN.md`, `docs/SCHOOL_BOX_AUTHENTICATION_FIX.md` |
+| School management | Done, small gaps | `docs/SCHOOL_OPERATIONS.md` |
+| Independent CBT centres | Done for objective exams | `docs/CBT_CENTRES.md` |
+| Plans and organisations | Built; prices and Paystack test run needed | `docs/INSTITUTIONAL_BILLING.md` |
+| Student and parent portals | Done | `docs/SCHOOL_OPERATIONS.md` |
+| WAEC theory marking, WhatsApp, SMS, load test | Not started | `docs/CBT_RELIABILITY_AND_INTEGRATIONS.md` |
+| Production | **NO-GO** until the owner's items are closed | `docs/NEON_PRODUCTION_READINESS_AUDIT.md` |
+
 ## Stack (as found)
 
 | Concern | What the repo uses |

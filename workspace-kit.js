@@ -1,0 +1,167 @@
+/* Shared pieces for the school, student, CBT centre and plan screens: requests, forms, tables, tabs and files.
+   Text always goes in as text, never as HTML, so nothing a person types can run as code. */
+(function () {
+  "use strict";
+
+  /* h("p", { className: "help" }, "text", node…) */
+  function h(tag, props = {}, ...children) {
+    const el = document.createElement(tag);
+    for (const [key, value] of Object.entries(props || {})) {
+      if (value === undefined || value === null) continue;
+      if (key.startsWith("on")) el.addEventListener(key.slice(2), value);
+      else if (key in el && key !== "list") el[key] = value;
+      else el.setAttribute(key, value);
+    }
+    el.append(...children.flat().filter(c => c !== null && c !== undefined && c !== false));
+    return el;
+  }
+
+  async function api(path, method = "GET", data) {
+    let response;
+    try {
+      response = await fetch("/api" + path, { method, credentials: "same-origin", cache: "no-store", signal: AbortSignal.timeout(40_000), headers: data ? { "Content-Type": "application/json" } : undefined, body: data ? JSON.stringify(data) : undefined });
+    } catch { throw Object.assign(new Error("No connection. Check your internet and try again."), { status: 0 }); }
+    let result = {};
+    try { result = await response.json(); } catch { /* not JSON */ }
+    if (!response.ok) throw Object.assign(new Error(result.error || "GradePath couldn't complete that."), { status: response.status });
+    return result;
+  }
+
+  const money = kobo => "₦" + (Number(kobo || 0) / 100).toLocaleString("en-NG", { minimumFractionDigits: kobo % 100 ? 2 : 0, maximumFractionDigits: 2 });
+  const when = ms => ms ? new Date(ms).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" }) : "";
+  const date = value => value ? new Date(typeof value === "string" ? value + "T12:00:00" : value).toLocaleDateString("en-NG", { dateStyle: "medium" }) : "";
+  const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 10); };
+  const percent = value => value === null || value === undefined ? "–" : value + "%";
+  const words = value => { const s = String(value || "").replace(/[_-]/g, " "); return s.charAt(0).toUpperCase() + s.slice(1); };
+  const tag = (text, tone) => h("span", { className: "tag", "data-tone": tone }, words(text));
+  const button = (text, onclick, className = "") => h("button", { type: "button", className, onclick }, text);
+
+  /* A named status line, announced to screen readers. */
+  function status() {
+    const el = h("p", { className: "status", role: "status" });
+    return { el, say(text, tone = "") { el.textContent = text; el.dataset.tone = tone; } };
+  }
+
+  /* Runs an action once: buttons can't be pressed twice while it works, and errors land in the status line. */
+  async function act(line, work, done, trigger) {
+    if (trigger?.getAttribute("aria-busy") === "true") return undefined;
+    trigger?.setAttribute("aria-busy", "true");
+    line.say("Working…");
+    try { const result = (await work()) ?? true; line.say(typeof done === "function" ? done(result) : done || "", "success"); return result; } // undefined means it failed
+    catch (error) { line.say(error.message, "error"); return undefined; }
+    finally { trigger?.removeAttribute("aria-busy"); }
+  }
+
+  function readFile(file) {
+    if (file.size > 2_097_152) return Promise.reject(new Error("Choose a file up to 2 MB."));
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve({ name: file.name, data: String(reader.result).split(",")[1] || "" });
+      reader.onerror = () => reject(new Error("That file couldn't be read."));
+      reader.readAsDataURL(file);
+    });
+  }
+  function openFile({ name, mime, data }) {
+    const bytes = Uint8Array.from(atob(data), c => c.charCodeAt(0)), url = URL.createObjectURL(new Blob([bytes], { type: mime }));
+    h("a", { href: url, download: name }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  }
+  const fileButtons = (files, load, line) => files.map(f => button("Download " + (f.label || f.name), event => act(line, async () => openFile(await load(f.id)), "Downloaded.", event.currentTarget), "quiet"));
+
+  /* fields: { name, label, type, options: [[value, text]], value, required, max, min, step, hint, multiple, rows, accept }.
+     submit gets { name: value }; datetime-local gives milliseconds, file gives { name, data } or undefined. */
+  function form({ fields, submit, onsubmit, className = "", keep = false, done = "Saved." }) {
+    const inputs = {}, line = status();
+    const grid = h("div", { className: "fields ws-fields" }, fields.map(f => {
+      const common = { name: f.name, required: Boolean(f.required), disabled: Boolean(f.disabled) };
+      let input;
+      if (f.type === "select") input = h("select", { ...common, multiple: Boolean(f.multiple), size: f.multiple ? Math.min(8, Math.max(3, f.options.length)) : undefined }, f.options.map(([value, text]) => h("option", { value, selected: f.multiple ? (f.value || []).includes(value) : String(f.value ?? "") === String(value) }, text)));
+      else if (f.type === "textarea") input = h("textarea", { ...common, rows: f.rows || 4, maxLength: f.max || 5000, value: f.value ?? "", placeholder: f.placeholder });
+      else if (f.type === "checkbox") input = h("input", { ...common, type: "checkbox", checked: Boolean(f.value) });
+      else input = h("input", { ...common, type: f.type || "text", value: f.type === "file" ? undefined : f.value ?? "", maxLength: ["text", "email", "tel", undefined].includes(f.type) ? f.max || 200 : undefined, min: f.min, max: f.type && f.max !== undefined ? f.max : undefined, step: f.step, accept: f.accept, placeholder: f.placeholder, autocomplete: f.autocomplete || "off", inputMode: f.inputMode });
+      inputs[f.name] = input;
+      if (f.type === "checkbox") return h("label", { className: "ws-check" }, input, " ", f.label);
+      return h("label", { className: "field" + (f.wide ? " ws-wide" : "") }, f.label, input, f.hint ? h("span", { className: "help" }, f.hint) : null);
+    }));
+    const go = h("button", { type: "submit", className: "primary" }, submit);
+    const el = h("form", { className: "ws-form " + className, noValidate: true, onsubmit: async event => {
+      event.preventDefault();
+      const bad = Object.values(inputs).find(i => !i.checkValidity());
+      if (bad) { bad.reportValidity(); return; }
+      await act(line, async () => {
+        const values = {};
+        for (const f of fields) {
+          const i = inputs[f.name];
+          values[f.name] = f.type === "checkbox" ? i.checked : f.multiple ? [...i.selectedOptions].map(o => o.value) : f.type === "file" ? (i.files[0] ? await readFile(i.files[0]) : undefined) : f.type === "datetime-local" ? (i.value ? new Date(i.value).getTime() : null) : i.value;
+        }
+        const result = await onsubmit(values, line);
+        if (!keep) el.reset();
+        return result;
+      }, result => typeof done === "function" ? done(result) : done, go);
+    } }, grid, h("div", { className: "actions" }, go), line.el);
+    return Object.assign(el, { inputs, line });
+  }
+
+  /* columns: [heading, row => text or node, { num: true }] */
+  function table(columns, list, { empty = "Nothing here yet.", caption } = {}) {
+    if (!list.length) return h("p", { className: "empty" }, empty);
+    return h("div", { className: "table-wrap", tabIndex: 0, role: "region", "aria-label": caption || columns[0][0] },
+      h("table", { className: "ws-table" }, caption ? h("caption", { className: "sr-only" }, caption) : null,
+        h("thead", {}, h("tr", {}, columns.map(([text, , o]) => h("th", { scope: "col", className: o?.num ? "num" : "" }, text)))),
+        h("tbody", {}, list.map(row => h("tr", {}, columns.map(([, cell, o]) => { const value = cell(row); return h("td", { className: o?.num ? "num" : "" }, Array.isArray(value) ? value : [value ?? ""]); }))))));
+  }
+  const stats = list => h("dl", { className: "ws-stats" }, list.filter(Boolean).map(([label, value, note]) => h("div", {}, h("dt", {}, label), h("dd", {}, String(value)), note ? h("dd", { className: "help" }, note) : null)));
+  const more = (summary, ...body) => h("details", { className: "ws-more" }, h("summary", {}, summary), ...body);
+  const heading = (text, help) => [h("h3", {}, text), help ? h("p", { className: "help" }, help) : null].filter(Boolean);
+
+  /* Tabs that load when opened. items: [{ id, label, render: async (panel, reload) => {} }]. Arrow keys move between tabs. */
+  function tabs(host, items, name) {
+    const list = h("div", { className: "ws-tabs", role: "tablist", "aria-label": name }), panel = h("div", { className: "ws-panel", role: "tabpanel", tabIndex: -1 });
+    let open = null, turn = 0;
+    const prefix = "ws-" + name.toLowerCase().replace(/[^a-z]+/g, "-") + "-";
+    panel.id = prefix + "panel";
+    async function show(id) {
+      open = id; const mine = ++turn;
+      for (const b of list.children) { const on = b.dataset.tab === id; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; }
+      panel.setAttribute("aria-labelledby", prefix + id);
+      panel.setAttribute("aria-busy", "true");
+      const next = h("div", { className: "ws-stack" });
+      next.append = (...parts) => Element.prototype.append.apply(next, parts.flat().filter(Boolean)); // skip parts a role doesn't see
+      try { await items.find(i => i.id === id).render(next, () => show(id)); }
+      catch (error) { next.replaceChildren(h("p", { className: "status", role: "alert", "data-tone": "error" }, error.message), button("Try again", () => show(id))); }
+      if (mine !== turn) return; // a later tab was opened while this one loaded
+      panel.replaceChildren(next); panel.removeAttribute("aria-busy");
+    }
+    list.append(...items.map(i => h("button", { type: "button", role: "tab", id: prefix + i.id, "data-tab": i.id, "aria-controls": panel.id, onclick: () => show(i.id) }, i.label)));
+    list.addEventListener("keydown", event => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key], all = [...list.children], at = all.indexOf(document.activeElement);
+      const next = step ? all[(at + step + all.length) % all.length] : event.key === "Home" ? all[0] : event.key === "End" ? all.at(-1) : null;
+      if (next) { event.preventDefault(); next.focus(); next.click(); }
+    });
+    host.replaceChildren(list, panel);
+    show(items[0].id);
+    return { show, reload: () => show(open) };
+  }
+
+  /* A one-time code shown once, with a copy button. */
+  function secret(title, code, note) {
+    const line = status();
+    return h("div", { className: "notice ws-code" }, h("strong", {}, title), h("code", {}, code), button("Copy", event => act(line, () => navigator.clipboard.writeText(code), "Copied.", event.currentTarget)), h("p", { className: "help" }, note), line.el);
+  }
+
+  /* Runs `load` when the page is on screen and the session is known, and again after signing in or out. */
+  function onPage(page, load, { session = true } = {}) {
+    const section = document.getElementById(page);
+    let done = false;
+    const ready = () => { if (section && !section.hidden && !done && location.protocol !== "file:") { done = true; load(); } };
+    // Public pages (applying, sitting an exam) must not redraw while someone is using them.
+    if (session) window.addEventListener("gradepath-session", () => { done = false; ready(); });
+    if (section) new MutationObserver(ready).observe(section, { attributes: true, attributeFilter: ["hidden"] });
+    ready();
+  }
+  /* What to show when the server says no: sign in, not switched on, or the message. */
+  const gate = (error, signIn) => error.status === 401 ? [h("p", { className: "help" }, signIn), h("a", { className: "button primary", href: "#account" }, "Sign in")]
+    : [h("p", { className: "notice" }, error.status === 503 ? "This part of GradePath isn't switched on yet." : error.message)];
+
+  window.GradePathKit = { h, api, money, when, date, today, percent, words, tag, button, status, act, form, table, stats, more, heading, tabs, secret, onPage, gate, openFile, fileButtons };
+})();

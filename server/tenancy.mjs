@@ -33,7 +33,7 @@ export function createTenancy(db, { now = () => Date.now(), newId = () => random
     roleChecked = true;
   }
 
-  async function withContext({ userId = "", schoolId = "", platform = false, credentialHash = "" }, work) {
+  async function withContext({ userId = "", schoolId = "", platform = false, credentialHash = "", centreId = "", orgId = "" }, work) {
     return db.transaction(async tx => {
       await checkRole(tx);
       // Transaction-local only (is_local = true): nothing survives into the next request on a pooled connection.
@@ -41,7 +41,8 @@ export function createTenancy(db, { now = () => Date.now(), newId = () => random
         set_config('idle_in_transaction_session_timeout', ${IDLE_TIMEOUT}, true),
         set_config('app.user_id', ${String(userId)}, true),
         set_config('app.school_id', ${String(schoolId)}, true), set_config('app.platform', ${platform ? "on" : ""}, true),
-        set_config('app.credential_hash', ${String(credentialHash)}, true)`);
+        set_config('app.credential_hash', ${String(credentialHash)}, true), set_config('app.centre_id', ${String(centreId)}, true),
+        set_config('app.org_id', ${String(orgId)}, true)`);
       return work(tx);
     });
   }
@@ -110,5 +111,14 @@ export function createTenancy(db, { now = () => Date.now(), newId = () => random
     });
   }
 
-  return { withContext, createSchool, schoolsFor, inSchool, asPlatform, audit };
+  /* Schools, centres and organisations that would have nobody in charge if this account went. */
+  const onlyOwnerOf = userId => withContext({ userId: String(userId), platform: true }, async tx => (await tx.execute(sql`
+    SELECT x.name FROM gradepath.school_memberships m JOIN gradepath.schools x ON x.id = m.school_id WHERE m.user_id = ${String(userId)} AND m.role = 'owner' AND m.status = 'active'
+      AND NOT EXISTS (SELECT 1 FROM gradepath.school_memberships o WHERE o.school_id = m.school_id AND o.role = 'owner' AND o.status = 'active' AND o.user_id <> m.user_id)
+    UNION ALL SELECT x.name FROM gradepath.centre_members m JOIN gradepath.centres x ON x.id = m.centre_id WHERE m.user_id = ${String(userId)} AND m.role = 'owner' AND m.status = 'active'
+      AND NOT EXISTS (SELECT 1 FROM gradepath.centre_members o WHERE o.centre_id = m.centre_id AND o.role = 'owner' AND o.status = 'active' AND o.user_id <> m.user_id)
+    UNION ALL SELECT x.name FROM gradepath.organisation_members m JOIN gradepath.organisations x ON x.id = m.organisation_id WHERE m.user_id = ${String(userId)} AND m.role = 'owner' AND m.status = 'active'
+      AND NOT EXISTS (SELECT 1 FROM gradepath.organisation_members o WHERE o.organisation_id = m.organisation_id AND o.role = 'owner' AND o.status = 'active' AND o.user_id <> m.user_id)`)).rows.map(r => r.name));
+
+  return { withContext, createSchool, schoolsFor, inSchool, asPlatform, audit, onlyOwnerOf };
 }

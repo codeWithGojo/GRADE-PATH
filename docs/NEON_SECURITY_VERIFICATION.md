@@ -15,7 +15,7 @@ Production was checked by catalog only (22 Dec).
 | Parent writing school records | rejected | Pass | staging, PGlite |
 | Non-platform user calling platform routes | refused | Pass | `test/platform.test.mjs` |
 | App role editing the audit log | permission denied | Pass | staging, PGlite |
-| Cross-organisation, centre ↔ school | own rows only | See the tracker: these tables are new in this branch | PGlite |
+| Cross-organisation, centre ↔ school, centre ↔ centre | own rows only | Pass | PGlite only (`test/institutions.test.mjs`, `test/centres.test.mjs`, `test/rls-security.test.mjs`). Not on Neon: migrations 010–012 are not applied there. |
 
 ## Password security
 
