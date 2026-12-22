@@ -120,6 +120,16 @@ try {
   await x.getByRole("button", { name: "Submit exam" }).click(); await x.getByText("Exam submitted").waitFor(); assert.match(await x.locator("#exam-body").innerText(), /67 \/ 100/); await shot(x, "exam-done"); step("the server marks it: 67 / 100");
   await tab(c, "Results"); assert.match(await c.locator("#centres-body").innerText(), /67 \/ 100/); for (const name of ["Dashboard", "Candidates", "People", "Activity", "GradePath plan", "Centre details"]) await tab(c, name);
 
+  /* A full GradePath mathematics paper: every formula formatted, the diagram drawn */
+  const at2 = "/centres/" + (await call("/centres", { cookie: hub.cookie })).data.centres[0].id + "/", room = (await post(at2 + "labs", { name: "Second hall", capacity: 5 }, hub)).lab.id, maths = (await call(at2 + "exams", { cookie: hub.cookie })).data.subjects.gradepath.find(x => x.subject === "Mathematics").count;
+  const paper = (await post(at2 + "exams", { title: "Maths", source: "gradepath", minutes: 60, subjects: [{ name: "Mathematics", count: maths }] }, hub)).exam.id; await post(at2 + "exams/" + paper, { status: "open" }, hub);
+  const sitting = (await post(at2 + "sessions", { examId: paper, labId: room, startsAt: Date.now() + 60_000, capacity: 2 }, hub)).session.id, booked = (await post(at2 + "bookings", { sessionId: sitting, fullName: "Bola Ade", phone: "08032222222" }, hub)).booking;
+  const [row] = (await call(at2 + "sessions/" + sitting, { cookie: hub.cookie })).data.bookings; await post(at2 + "candidates/" + row.candidateId, { verification: "verified" }, hub); await post(at2 + "bookings/" + row.id + "/check-in", {}, hub);
+  await post(at2 + "sessions/" + sitting + "/status", { status: "running" }, hub);
+  const y = await open(null, "/exam-hall"); await y.locator("#exam-body").getByLabel("Your exam code").fill(booked.code); await y.getByRole("button", { name: "Enter", exact: true }).click(); await y.getByRole("button", { name: "Start my exam" }).click(); let formulas = 0, pictures = 0;
+  for (let i = 0; i < maths; i++) { const q = y.locator("#exam-body .cbt-question"); await q.waitFor(); if ((await q.innerText()).includes("$")) problems.push("raw maths: " + (await q.innerText()).slice(0, 80)); formulas += await q.locator(".m").count(); if (await q.locator("img").count()) { await y.waitForFunction(() => document.querySelector("#exam-body img")?.naturalWidth > 0); pictures += 1; await shot(y, "exam-diagram"); } await y.keyboard.press("n"); }
+  assert.ok(formulas > 0 && pictures > 0, "formulas " + formulas + ", pictures " + pictures); step("a full maths paper shows its formulas and diagram");
+
   /* Phone width and dark theme */
   for (const [who, path, name, tabs] of [[owner, "/for-schools", "phone-school", ["School fees", "Timetable", "GradePath plan"]], [hub, "/cbt-centres", "phone-centre", ["Sessions", "Exams"]], [pupil, "/my-school", "phone-student", ["Assignments"]], [null, "/apply?school=unity", "phone-apply", []], [null, "/exam-hall?centre=ibadan-hub", "phone-exam", []]]) {
     const m = await open(who, path, { viewport: { width: 375, height: 812 }, colorScheme: "dark" }); await m.waitForTimeout(900); await settle(m); await overflow(m, name); for (const t of tabs) { await tab(m, t); await overflow(m, name + " " + t); } await shot(m, name); await m.context().close();

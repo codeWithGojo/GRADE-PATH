@@ -166,6 +166,9 @@
     hall.querySelector("h2").focus();
   }
 
+  /* Question text with maths and underlining. richHtml escapes everything else, so a question can't carry code. */
+  const rich = (tag, props, text) => { const el = h(tag, props); el.innerHTML = window.GradePathBank.richHtml(text); return el; };
+
   function write(v) {
     clearInterval(timer); clearInterval(saver);
     const list = v.subjects.flatMap(s => s.questions.map((q, i) => ({ ...q, subject: s.name, n: i + 1, of: s.questions.length }))), answers = { ...v.answers };
@@ -196,8 +199,8 @@
     function choose(q, index) { answers[q.id] = index; waiting[q.id] = index; keep(); note(); draw(); question.querySelector('[aria-checked="true"]').focus({ preventScroll: true }); clearTimeout(write.soon); write.soon = setTimeout(send, 900); }
     function draw(focus) {
       const q = list[at];
-      question.replaceChildren(...[h("p", { className: "cbt-meta" }, q.subject + " · question " + q.n + " of " + q.of), q.passage ? h("details", { className: "cbt-passage", open: true }, h("summary", {}, "Passage"), h("p", {}, typeof q.passage === "string" ? q.passage : q.passage.text || "")) : null, h("p", { className: "cbt-stem" }, q.stem),
-        h("div", { className: "cbt-options", role: "radiogroup", "aria-label": "Answers" }, q.options.map((o, i) => h("button", { type: "button", className: "cbt-option", role: "radio", "aria-checked": String(answers[q.id] === i), onclick: () => choose(q, i) }, h("span", { className: "cbt-letter", "aria-hidden": "true" }, String.fromCharCode(65 + i)), h("span", {}, o))))].filter(Boolean));
+      question.replaceChildren(...[h("p", { className: "cbt-meta" }, q.subject + " · question " + q.n + " of " + q.of), q.passage ? h("details", { className: "cbt-passage", open: true }, h("summary", {}, "Passage"), rich("p", {}, typeof q.passage === "string" ? q.passage : q.passage.text || "")) : null, rich("p", { className: "cbt-stem" }, q.stem), q.image ? h("img", { className: "cbt-figure", src: q.image.src, alt: q.image.alt || "Diagram for this question" }) : null,
+        h("div", { className: "cbt-options", role: "radiogroup", "aria-label": "Answers" }, q.options.map((o, i) => h("button", { type: "button", className: "cbt-option", role: "radio", "aria-checked": String(answers[q.id] === i), onclick: () => choose(q, i) }, h("span", { className: "cbt-letter", "aria-hidden": "true" }, String.fromCharCode(65 + i)), rich("span", {}, o))))].filter(Boolean));
       grid.replaceChildren(...list.map((x, i) => h("button", { type: "button", className: (answers[x.id] !== undefined ? "answered " : "") + (i === at ? "current" : ""), "aria-label": x.subject + " question " + x.n + (answers[x.id] !== undefined ? ", answered" : ", not answered"), "aria-current": i === at ? "true" : undefined, onclick: () => { at = i; draw(true); } }, String(x.n))));
       if (focus) question.focus({ preventScroll: true });
     }

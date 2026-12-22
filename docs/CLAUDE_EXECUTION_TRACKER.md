@@ -32,5 +32,6 @@ Percentages are judgement, not measurement: how much of the brief is built *and*
 
 ## Bugs the browser test found and fixed
 
+Maths shown as raw code and diagrams missing in the exam hall (now covered by a full mathematics paper).
 The word "null" on screen; panels not refreshing after a payment; student billing catching school payments; staff "on leave" and
 document "refuse" sending values the database rejects; a `<base>` tag that logged an error on every page.
