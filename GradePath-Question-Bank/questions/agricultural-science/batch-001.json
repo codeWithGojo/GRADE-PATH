@@ -1,0 +1,1973 @@
+{
+ "subject": "Agricultural Science",
+ "batch": 1,
+ "passages": {},
+ "questions": [
+  {
+   "id": "AGR-A1-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A1",
+   "topic": "Meaning and scope of agriculture",
+   "subtopic": "Meaning and scope of agriculture",
+   "question": "The branch of agriculture that deals with the growing of vegetables, fruits and flowers is",
+   "options": {
+    "A": "horticulture",
+    "B": "silviculture",
+    "C": "apiculture",
+    "D": "aquaculture"
+   },
+   "correct_answer": "A",
+   "explanation": "Silviculture is the growing of forest trees, apiculture is bee-keeping and aquaculture is the rearing of water animals and plants.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Identify branches of agriculture",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Meaning and Scope of Agriculture (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-A1-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A1",
+   "topic": "Meaning and scope of agriculture",
+   "subtopic": "Meaning and scope of agriculture",
+   "question": "Subsistence farming differs from commercial farming because a subsistence farmer",
+   "options": {
+    "A": "sells nearly all of his produce",
+    "B": "uses large tractors and harvesters",
+    "C": "produces mainly to feed his family",
+    "D": "grows only crops meant for export"
+   },
+   "correct_answer": "C",
+   "explanation": "Any small surplus may be sold, but the main purpose is home consumption. Commercial farming is carried on for profit.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify branches of agriculture",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Meaning and Scope of Agriculture (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-A2-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A2",
+   "topic": "Importance of agriculture",
+   "subtopic": "Importance of agriculture",
+   "question": "Which of these is a contribution of agriculture to industry?",
+   "options": {
+    "A": "Supply of electricity",
+    "B": "Repair of machines",
+    "C": "Supply of raw materials",
+    "D": "Building of roads"
+   },
+   "correct_answer": "C",
+   "explanation": "Cotton, cocoa, rubber and hides are examples of farm products that factories process.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "State the contributions of agriculture",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Importance of Agriculture (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-A3-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A3",
+   "topic": "Agricultural ecology",
+   "subtopic": "Agricultural ecology",
+   "question": "Which of these is a biotic factor that affects crop production?",
+   "options": {
+    "A": "Pests",
+    "B": "Rainfall",
+    "C": "Soil acidity",
+    "D": "Temperature"
+   },
+   "correct_answer": "A",
+   "explanation": "Biotic factors are living things, such as pests, disease organisms and earthworms. The others are non-living factors.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain factors that affect production",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Agricultural Ecology (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-A3-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A3",
+   "topic": "Agricultural ecology",
+   "subtopic": "Agricultural ecology",
+   "question": "Crops such as yam and maize grow well in the Guinea savanna because the zone has",
+   "options": {
+    "A": "salt water throughout the year",
+    "B": "very little rain and shallow soil",
+    "C": "moderate rainfall and good sunlight",
+    "D": "thick forest that shades the ground"
+   },
+   "correct_answer": "C",
+   "explanation": "The zone is often called the food basket of Nigeria since both root crops and grains do well there.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain factors that affect production",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Agricultural Ecology (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-A4-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A4",
+   "topic": "Agricultural genetics",
+   "subtopic": "Agricultural genetics",
+   "question": "A pure black bull (BB) is mated with a red cow (bb). Black is dominant. What percentage of the calves will be black?",
+   "options": {
+    "A": "75%",
+    "B": "100%",
+    "C": "50%",
+    "D": "25%"
+   },
+   "correct_answer": "B",
+   "explanation": "Every calf receives B from the bull and b from the cow. All are Bb and so appear black.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve simple problems in crop and animal improvement",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Agricultural Genetics (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-A4-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A4",
+   "topic": "Agricultural genetics",
+   "subtopic": "Agricultural genetics",
+   "question": "When two Bb cattle are crossed, black being dominant to red, what ratio of black to red calves is expected?",
+   "options": {
+    "A": "3 : 1",
+    "B": "1 : 1",
+    "C": "1 : 3",
+    "D": "9 : 7"
+   },
+   "correct_answer": "A",
+   "explanation": "The cross gives BB, Bb, Bb and bb. Three of the four types are black and only bb is red.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Solve simple problems in crop and animal improvement",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Agricultural Genetics (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-A4-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A4",
+   "topic": "Agricultural genetics",
+   "subtopic": "Agricultural genetics",
+   "question": "The crossing of closely related animals, such as brother and sister, is known as",
+   "options": {
+    "A": "inbreeding",
+    "B": "cross-breeding",
+    "C": "grading up",
+    "D": "hybridization"
+   },
+   "correct_answer": "A",
+   "explanation": "Inbreeding fixes desired characters but may lead to weakness in the offspring. Cross-breeding mates animals of different breeds.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Solve simple problems in crop and animal improvement",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Agricultural Genetics (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-A5-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A5",
+   "topic": "Farm inputs",
+   "subtopic": "Farm inputs",
+   "question": "Which of the following is a farm input?",
+   "options": {
+    "A": "Harvested maize",
+    "B": "Palm oil sold",
+    "C": "Eggs collected",
+    "D": "Fertilizer"
+   },
+   "correct_answer": "D",
+   "explanation": "Inputs are used in production, for example seeds, fertilizers, feeds and tools. The others are outputs.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Classify farm inputs",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Farm Inputs (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-A6-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A6",
+   "topic": "History of agricultural development in West Africa",
+   "subtopic": "History of agricultural development in West Africa",
+   "question": "Before settled farming developed, early people got their food mainly by",
+   "options": {
+    "A": "mechanized farming",
+    "B": "fish farming in ponds",
+    "C": "importing grains",
+    "D": "hunting and gathering"
+   },
+   "correct_answer": "D",
+   "explanation": "People later learnt to plant crops and tame animals, which allowed them to live in one place.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Trace the development of agriculture",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: History of Agricultural Development (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-A7-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A7",
+   "topic": "Roles of government and NGOs in agriculture",
+   "subtopic": "Roles of government and NGOs in agriculture",
+   "question": "Government gives subsidies on fertilizer in order to",
+   "options": {
+    "A": "stop farmers from using it",
+    "B": "lower the cost to farmers",
+    "C": "raise the price of food",
+    "D": "increase its own tax income"
+   },
+   "correct_answer": "B",
+   "explanation": "The government pays part of the price, so more farmers can afford the fertilizer and increase their yield.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain support for agriculture",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Roles of Government and NGOs (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B1-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B1",
+   "topic": "Rocks and soil formation",
+   "subtopic": "Rocks and soil formation",
+   "question": "Which of these is a biological agent of weathering?",
+   "options": {
+    "A": "Running water",
+    "B": "Changes in temperature",
+    "C": "Wind",
+    "D": "Plant roots"
+   },
+   "correct_answer": "D",
+   "explanation": "Roots grow into cracks and split the rock. The other agents are physical.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain soil formation and composition",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Rocks and Soil formation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B1-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B1",
+   "topic": "Rocks and soil formation",
+   "subtopic": "Rocks and soil formation",
+   "question": "A soil sample weighs 50 g when fresh and 42 g after drying in an oven at 105 °C. What is its moisture content as a percentage of the fresh weight?",
+   "options": {
+    "A": "19%",
+    "B": "8%",
+    "C": "84%",
+    "D": "16%"
+   },
+   "correct_answer": "D",
+   "explanation": "The water lost is 50 - 42 = 8 g. As a percentage of the fresh weight, it is 8 ÷ 50 × 100 = 16%.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Explain soil formation and composition",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Rocks and Soil formation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(50-42)/50*100"
+   }
+  },
+  {
+   "id": "AGR-B2-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B2",
+   "topic": "Soil water and soil conservation",
+   "subtopic": "Soil water and soil conservation",
+   "question": "Which form of soil water is most available to plants?",
+   "options": {
+    "A": "Gravitational water",
+    "B": "Hygroscopic water",
+    "C": "Capillary water",
+    "D": "Water vapour"
+   },
+   "correct_answer": "C",
+   "explanation": "Capillary water is held in the small spaces and can be taken up by roots. Gravitational water drains away, and hygroscopic water is held too tightly.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain water retention and erosion control",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Soil Water and Soil Conservation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B2-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B2",
+   "topic": "Soil water and soil conservation",
+   "subtopic": "Soil water and soil conservation",
+   "question": "Which practice best controls erosion on sloping land?",
+   "options": {
+    "A": "Making ridges across the slope",
+    "B": "Making ridges down the slope",
+    "C": "Removing all the cover crops",
+    "D": "Grazing many animals on it"
+   },
+   "correct_answer": "A",
+   "explanation": "Ridges along the contour hold back running water so that it soaks in. Ridges down the slope act as channels.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain water retention and erosion control",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Soil Water and Soil Conservation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B3-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B3",
+   "topic": "Soil fertility",
+   "subtopic": "Soil fertility",
+   "question": "The older leaves of maize show purple colouring and the roots are poorly developed. The soil most likely lacks",
+   "options": {
+    "A": "phosphorus",
+    "B": "nitrogen",
+    "C": "calcium",
+    "D": "iron"
+   },
+   "correct_answer": "A",
+   "explanation": "Phosphorus is needed for root growth and energy transfer. Lack of nitrogen causes yellowing of the older leaves.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify nutrients and ways of maintaining fertility",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Soil Fertility (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B3-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B3",
+   "topic": "Soil fertility",
+   "subtopic": "Soil fertility",
+   "question": "Lime is added to a soil mainly to",
+   "options": {
+    "A": "increase its acidity",
+    "B": "reduce its acidity",
+    "C": "kill its earthworms",
+    "D": "remove its nitrogen"
+   },
+   "correct_answer": "B",
+   "explanation": "Lime raises the pH and supplies calcium. Many nutrients become easier for crops to obtain.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify nutrients and ways of maintaining fertility",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Soil Fertility (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B3-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B3",
+   "topic": "Soil fertility",
+   "subtopic": "Soil fertility",
+   "question": "How much NPK 20-10-10 fertilizer is needed to supply 60 kg of nitrogen?",
+   "options": {
+    "A": "120 kg",
+    "B": "600 kg",
+    "C": "1,200 kg",
+    "D": "300 kg"
+   },
+   "correct_answer": "D",
+   "explanation": "The first figure shows that the fertilizer contains 20% nitrogen. So the quantity is 60 × 100 ÷ 20 = 300 kg.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Identify nutrients and ways of maintaining fertility",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Soil Fertility (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "60*100/20"
+   }
+  },
+  {
+   "id": "AGR-B4-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B4",
+   "topic": "Land preparation and soil tillage",
+   "subtopic": "Land preparation and soil tillage",
+   "question": "One benefit of zero tillage is that it",
+   "options": {
+    "A": "buries all the weed seeds",
+    "B": "loosens hard soil deeply",
+    "C": "helps to reduce soil erosion",
+    "D": "exposes the soil to the sun"
+   },
+   "correct_answer": "C",
+   "explanation": "The soil is left covered and undisturbed, so wind and rain carry less of it away. Weeds are often controlled with herbicides.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain tillage practices",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Land Preparation and Soil Tillage (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B5-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B5",
+   "topic": "Plant forms and functions",
+   "subtopic": "Plant forms and functions",
+   "question": "The part of the yam plant that is eaten is a",
+   "options": {
+    "A": "root nodule",
+    "B": "fruit",
+    "C": "stem tuber",
+    "D": "flower bud"
+   },
+   "correct_answer": "C",
+   "explanation": "The yam tuber is a swollen stem that stores starch. Cassava is a root tuber.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Relate plant parts to their functions",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Plant Forms and Functions (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B6-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B6",
+   "topic": "Growth, development and reproduction",
+   "subtopic": "Growth, development and reproduction",
+   "question": "Out of 80 maize seeds planted in a test, 68 germinated. What was the germination percentage?",
+   "options": {
+    "A": "68%",
+    "B": "80%",
+    "C": "15%",
+    "D": "85%"
+   },
+   "correct_answer": "D",
+   "explanation": "Germination percentage is the number that germinated divided by the number planted: 68 ÷ 80 × 100 = 85%.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Explain germination, growth and seed viability",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Development (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "68/80*100"
+   }
+  },
+  {
+   "id": "AGR-B7-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B7",
+   "topic": "Plant propagation methods",
+   "subtopic": "Plant propagation methods",
+   "question": "Which crop is commonly propagated by suckers?",
+   "options": {
+    "A": "Maize",
+    "B": "Plantain",
+    "C": "Cowpea",
+    "D": "Tomato"
+   },
+   "correct_answer": "B",
+   "explanation": "Plantain and banana produce suckers from an underground stem. The other crops are grown from seed.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain methods of propagation",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Plant Propagation Methods (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B7-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B7",
+   "topic": "Plant propagation methods",
+   "subtopic": "Plant propagation methods",
+   "question": "In budding, the plant that provides the root system is called the",
+   "options": {
+    "A": "scion",
+    "B": "stock",
+    "C": "sucker",
+    "D": "cutting"
+   },
+   "correct_answer": "B",
+   "explanation": "The scion is the bud or shoot placed on the stock. The two unite at the cambium and grow as one plant.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain methods of propagation",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Plant Propagation Methods (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B8-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B8",
+   "topic": "Cropping systems and planting patterns",
+   "subtopic": "Cropping systems and planting patterns",
+   "question": "The growing of two or more crops on the same land at the same time is",
+   "options": {
+    "A": "monocropping",
+    "B": "crop rotation",
+    "C": "mixed farming",
+    "D": "mixed cropping"
+   },
+   "correct_answer": "D",
+   "explanation": "Mixed farming combines crops and animals. Crop rotation grows different crops one after another in a planned order.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare cropping systems and calculate plant population",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Cropping Systems (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B8-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B8",
+   "topic": "Cropping systems and planting patterns",
+   "subtopic": "Cropping systems and planting patterns",
+   "question": "Maize is planted at a spacing of 100 cm by 50 cm with one plant per stand. How many plants are there on one hectare?",
+   "options": {
+    "A": "10,000",
+    "B": "5,000",
+    "C": "40,000",
+    "D": "20,000"
+   },
+   "correct_answer": "D",
+   "explanation": "Each plant occupies 1 m × 0.5 m = 0.5 m². One hectare is 10,000 m², so there are 10,000 ÷ 0.5 = 20,000 plants.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Compare cropping systems and calculate plant population",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Cropping Systems (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "10000/(1*0.5)"
+   }
+  },
+  {
+   "id": "AGR-B9-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B9",
+   "topic": "Crop husbandry",
+   "subtopic": "Crop husbandry",
+   "question": "Which of these crops is a legume?",
+   "options": {
+    "A": "Cassava",
+    "B": "Rice",
+    "C": "Cowpea",
+    "D": "Yam"
+   },
+   "correct_answer": "C",
+   "explanation": "Legumes bear pods and have root nodules with bacteria that fix nitrogen. Rice is a cereal, while yam and cassava are tuber crops.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe the production of common crops",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Crop Husbandry (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B9-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B9",
+   "topic": "Crop husbandry",
+   "subtopic": "Crop husbandry",
+   "question": "Cocoa seedlings are provided with shade when they are young in order to",
+   "options": {
+    "A": "attract insects to the flowers",
+    "B": "protect them from strong sun",
+    "C": "reduce the amount of humus",
+    "D": "hasten the ripening of pods"
+   },
+   "correct_answer": "B",
+   "explanation": "Plantain or cocoyam is often used as a temporary shade crop. Too much sun dries out the young plants.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Describe the production of common crops",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Crop Husbandry (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B9-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B9",
+   "topic": "Crop husbandry",
+   "subtopic": "Crop husbandry",
+   "question": "The process of removing extra seedlings to leave the correct number per stand is",
+   "options": {
+    "A": "thinning",
+    "B": "supplying",
+    "C": "mulching",
+    "D": "staking"
+   },
+   "correct_answer": "A",
+   "explanation": "Supplying is the opposite: it replaces seeds that failed to grow. Mulching covers the soil round the plant.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe the production of common crops",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Crop Husbandry (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B9-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B9",
+   "topic": "Crop husbandry",
+   "subtopic": "Crop husbandry",
+   "question": "Harvested cocoa beans are fermented before drying mainly to",
+   "options": {
+    "A": "increase the number of beans in each pod",
+    "B": "develop their flavour and remove the pulp",
+    "C": "change their colour to bright yellow",
+    "D": "prepare them for planting in nurseries"
+   },
+   "correct_answer": "B",
+   "explanation": "Fermentation for several days in heaps or boxes improves the taste and quality of cocoa.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Describe the production of common crops",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Crop Husbandry (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B10-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B10",
+   "topic": "Pasture and forage crops",
+   "subtopic": "Pasture and forage crops",
+   "question": "Which of these is a forage legume?",
+   "options": {
+    "A": "Elephant grass",
+    "B": "Guinea grass",
+    "C": "Maize",
+    "D": "Stylosanthes"
+   },
+   "correct_answer": "D",
+   "explanation": "Stylosanthes is rich in protein and also adds nitrogen to the soil. The other three are grasses.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify forage crops and pasture management",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Pasture and Forage Crops (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B10-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B10",
+   "topic": "Pasture and forage crops",
+   "subtopic": "Pasture and forage crops",
+   "question": "Allowing animals to graze one part of a pasture while the other parts recover is",
+   "options": {
+    "A": "continuous grazing",
+    "B": "zero grazing",
+    "C": "rotational grazing",
+    "D": "nomadic herding"
+   },
+   "correct_answer": "C",
+   "explanation": "Rotational grazing gives the grass time to grow again and helps to control parasites. In zero grazing, fodder is cut and carried to the animals.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify forage crops and pasture management",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Pasture and Forage Crops (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B11-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B11",
+   "topic": "Floriculture",
+   "subtopic": "Floriculture",
+   "question": "Plants such as Ixora that are grown in a row to form a fence are used as",
+   "options": {
+    "A": "hedges",
+    "B": "lawns",
+    "C": "cover crops",
+    "D": "potted fruits"
+   },
+   "correct_answer": "A",
+   "explanation": "A hedge marks a boundary, gives privacy and beautifies the surroundings when it is trimmed regularly.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Explain the use of ornamental plants",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Floriculture (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B12-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B12",
+   "topic": "Weeds",
+   "subtopic": "Weeds",
+   "question": "A weed is best defined as a plant that",
+   "options": {
+    "A": "grows where it is not wanted",
+    "B": "has no leaves or flowers",
+    "C": "is always poisonous to people",
+    "D": "can never be eaten by animals"
+   },
+   "correct_answer": "A",
+   "explanation": "Even a useful crop, such as maize growing in a bed of vegetables, may be a weed.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain the effects and control of weeds",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Weeds (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B12-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B12",
+   "topic": "Weeds",
+   "subtopic": "Weeds",
+   "question": "The use of chemicals to kill weeds may harm the environment by",
+   "options": {
+    "A": "polluting nearby streams",
+    "B": "adding humus to the soil",
+    "C": "increasing the number of bees",
+    "D": "reducing the cost of labour"
+   },
+   "correct_answer": "A",
+   "explanation": "Rain can wash herbicides into water, where they may poison fish and other organisms. Lower labour cost is a benefit.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain the effects and control of weeds",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Weeds (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B13-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B13",
+   "topic": "Crop diseases",
+   "subtopic": "Crop diseases",
+   "question": "Cassava mosaic disease is caused by",
+   "options": {
+    "A": "a fungus",
+    "B": "a virus",
+    "C": "a bacterium",
+    "D": "a nematode"
+   },
+   "correct_answer": "B",
+   "explanation": "The virus is spread by whiteflies and by planting infected cuttings. Resistant varieties and clean cuttings help to control it.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify the causes and control of diseases",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Crop Diseases (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B13-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B13",
+   "topic": "Crop diseases",
+   "subtopic": "Crop diseases",
+   "question": "Black pod disease attacks",
+   "options": {
+    "A": "cocoa",
+    "B": "maize",
+    "C": "groundnut",
+    "D": "cassava"
+   },
+   "correct_answer": "A",
+   "explanation": "It is a fungal disease that is most serious in wet weather. Infected pods are removed and trees are sprayed with fungicide.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify the causes and control of diseases",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Crop Diseases (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B14-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B14",
+   "topic": "Crop pests",
+   "subtopic": "Crop pests",
+   "question": "A grasshopper that eats the leaves of crops belongs to which group of pests?",
+   "options": {
+    "A": "Biting and chewing insects",
+    "B": "Piercing and sucking insects",
+    "C": "Boring insects",
+    "D": "Storage insects"
+   },
+   "correct_answer": "A",
+   "explanation": "Grasshoppers have strong jaws for cutting leaves. Aphids pierce and suck, while stem borers live inside the plant.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Classify pests and explain control",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Crop Pests (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B14-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B14",
+   "topic": "Crop pests",
+   "subtopic": "Crop pests",
+   "question": "Using ladybird beetles to reduce the number of aphids on a crop is an example of",
+   "options": {
+    "A": "biological control",
+    "B": "chemical control",
+    "C": "cultural control",
+    "D": "physical control"
+   },
+   "correct_answer": "A",
+   "explanation": "A natural enemy is used against the pest. Crop rotation and early planting are cultural methods.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Classify pests and explain control",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Crop Pests (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B15-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B15",
+   "topic": "Forest management",
+   "subtopic": "Forest management",
+   "question": "Growing food crops among young forest trees until the trees form a canopy is called",
+   "options": {
+    "A": "selective felling",
+    "B": "shifting cultivation",
+    "C": "deforestation",
+    "D": "taungya system"
+   },
+   "correct_answer": "D",
+   "explanation": "Farmers care for the trees while they tend their crops. Selective felling is the cutting of mature trees only.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain forest conservation practices",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Forest Management (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B15-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B15",
+   "topic": "Forest management",
+   "subtopic": "Forest management",
+   "question": "Which practice best ensures that timber will be available in future?",
+   "options": {
+    "A": "Burning the forest every dry season",
+    "B": "Planting trees to replace those cut",
+    "C": "Cutting all the trees at one time",
+    "D": "Allowing free grazing by goats"
+   },
+   "correct_answer": "B",
+   "explanation": "Replanting, or afforestation of cut areas, together with controlled felling keeps the forest productive.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain forest conservation practices",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Forest Management (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C1-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C1",
+   "topic": "Forms and classification of farm animals",
+   "subtopic": "Forms and classification of farm animals",
+   "question": "Which of these animals is a ruminant?",
+   "options": {
+    "A": "Pig",
+    "B": "Rabbit",
+    "C": "Goat",
+    "D": "Fowl"
+   },
+   "correct_answer": "C",
+   "explanation": "Goats have a stomach with four parts and chew the cud. Pigs, rabbits and fowls are non-ruminants.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Classify farm animals",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Forms and classification of major farm (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C2-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C2",
+   "topic": "General terminologies in animal husbandry",
+   "subtopic": "General terminologies in animal husbandry",
+   "question": "A female pig that has given birth is called a",
+   "options": {
+    "A": "gilt",
+    "B": "boar",
+    "C": "barrow",
+    "D": "sow"
+   },
+   "correct_answer": "D",
+   "explanation": "A gilt is a young female that has not farrowed. A boar is a mature male, and a barrow is a castrated male.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Use terms for farm animals correctly",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: General terminologies in animal (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C2-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C2",
+   "topic": "General terminologies in animal husbandry",
+   "subtopic": "General terminologies in animal husbandry",
+   "question": "The act of giving birth in cattle is called",
+   "options": {
+    "A": "kidding",
+    "B": "calving",
+    "C": "lambing",
+    "D": "farrowing"
+   },
+   "correct_answer": "B",
+   "explanation": "Goats kid, sheep lamb and pigs farrow. Each term comes from the name for the young or from the act of birth.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Use terms for farm animals correctly",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: General terminologies in animal (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C3-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C3",
+   "topic": "Anatomy and physiology of farm animals",
+   "subtopic": "Anatomy and physiology of farm animals",
+   "question": "In which part of the ruminant stomach does most digestion of cellulose by microorganisms occur?",
+   "options": {
+    "A": "Abomasum",
+    "B": "Omasum",
+    "C": "Rumen",
+    "D": "Reticulum"
+   },
+   "correct_answer": "C",
+   "explanation": "The rumen is the largest chamber and contains bacteria and protozoa. The abomasum is the true stomach that secretes gastric juice.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Relate organs to their functions",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Anatomy and physiology of farm (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C3-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C3",
+   "topic": "Anatomy and physiology of farm animals",
+   "subtopic": "Anatomy and physiology of farm animals",
+   "question": "In a fowl, food is ground up in the",
+   "options": {
+    "A": "gizzard",
+    "B": "crop",
+    "C": "proventriculus",
+    "D": "cloaca"
+   },
+   "correct_answer": "A",
+   "explanation": "The gizzard has thick muscles and contains small stones. The crop stores and softens the food first.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Relate organs to their functions",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Anatomy and physiology of farm (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C4-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C4",
+   "topic": "Reproduction in farm animals",
+   "subtopic": "Reproduction in farm animals",
+   "question": "What is the average gestation period of a sow?",
+   "options": {
+    "A": "21 days",
+    "B": "150 days",
+    "C": "283 days",
+    "D": "114 days"
+   },
+   "correct_answer": "D",
+   "explanation": "It is easily remembered as three months, three weeks and three days. That of a ewe or doe is about 150 days and of a cow about 283 days.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain reproduction and gestation",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Reproduction in farm animals (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C4-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C4",
+   "topic": "Reproduction in farm animals",
+   "subtopic": "Reproduction in farm animals",
+   "question": "An advantage of artificial insemination is that",
+   "options": {
+    "A": "no trained person is ever needed",
+    "B": "one good male can serve many females",
+    "C": "the gestation period becomes shorter",
+    "D": "every birth produces twins"
+   },
+   "correct_answer": "B",
+   "explanation": "Semen from a superior male can be shared widely and stored. It also reduces the spread of diseases through mating.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain reproduction and gestation",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Reproduction in farm animals (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C5-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C5",
+   "topic": "Animal nutrition",
+   "subtopic": "Animal nutrition",
+   "question": "The first milk produced by a mammal after birth, which gives the young protection against disease, is",
+   "options": {
+    "A": "whey",
+    "B": "casein",
+    "C": "colostrum",
+    "D": "skimmed milk"
+   },
+   "correct_answer": "C",
+   "explanation": "Colostrum is rich in antibodies, protein and vitamins. The young should receive it soon after birth.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Classify feeds and explain feeding",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Animal nutrition (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C5-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C5",
+   "topic": "Animal nutrition",
+   "subtopic": "Animal nutrition",
+   "question": "Which feed ingredient is added to a poultry ration mainly as a source of protein?",
+   "options": {
+    "A": "Maize",
+    "B": "Groundnut cake",
+    "C": "Palm oil",
+    "D": "Oyster shell"
+   },
+   "correct_answer": "B",
+   "explanation": "Maize and palm oil supply mostly energy, while oyster shell supplies calcium for egg shells.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Classify feeds and explain feeding",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Animal nutrition (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C6-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C6",
+   "topic": "Livestock management",
+   "subtopic": "Livestock management",
+   "question": "In the intensive system of keeping poultry, the birds are",
+   "options": {
+    "A": "left to find their own food",
+    "B": "moved from village to village",
+    "C": "let out during the day only",
+    "D": "kept indoors all the time"
+   },
+   "correct_answer": "D",
+   "explanation": "The farmer provides all feed, water and care. The system allows many birds to be kept but needs much capital.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Describe systems of management",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Livestock management (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C6-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C6",
+   "topic": "Livestock management",
+   "subtopic": "Livestock management",
+   "question": "A flock of 200 laying hens produced 150 eggs in one day. What was the rate of lay for that day?",
+   "options": {
+    "A": "50%",
+    "B": "133%",
+    "C": "75%",
+    "D": "25%"
+   },
+   "correct_answer": "C",
+   "explanation": "The rate of lay is the number of eggs divided by the number of hens: 150 ÷ 200 × 100 = 75%.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Describe systems of management",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Livestock management (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "150/200*100"
+   }
+  },
+  {
+   "id": "AGR-C7-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C7",
+   "topic": "Animal health",
+   "subtopic": "Animal health",
+   "question": "Newcastle disease affects",
+   "options": {
+    "A": "poultry",
+    "B": "cattle",
+    "C": "pigs",
+    "D": "goats"
+   },
+   "correct_answer": "A",
+   "explanation": "It is a viral disease that spreads quickly and kills many birds. Vaccination is the main means of control.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify diseases and their control",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Animal Health (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C7-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C7",
+   "topic": "Animal health",
+   "subtopic": "Animal health",
+   "question": "Trypanosomiasis in cattle is transmitted by the",
+   "options": {
+    "A": "mosquito",
+    "B": "tick",
+    "C": "tsetse fly",
+    "D": "housefly"
+   },
+   "correct_answer": "C",
+   "explanation": "The fly carries the protozoan from animal to animal. Breeds such as the N'Dama and Muturu are more tolerant of the disease.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify diseases and their control",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Animal Health (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C7-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C7",
+   "topic": "Animal health",
+   "subtopic": "Animal health",
+   "question": "Which of these farm animal parasites is an endoparasite with a water snail as its intermediate host?",
+   "options": {
+    "A": "Tick",
+    "B": "Liver fluke",
+    "C": "Louse",
+    "D": "Mite"
+   },
+   "correct_answer": "B",
+   "explanation": "The liver fluke lives in the bile ducts of sheep and cattle and spends part of its life in a water snail. Ticks, lice and mites live on the outside of the body.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Identify diseases and their control",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Animal Health (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C8-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C8",
+   "topic": "Fisheries and wildlife",
+   "subtopic": "Fisheries and wildlife",
+   "question": "Fertilizer may be added to a fish pond in order to",
+   "options": {
+    "A": "make the water colder",
+    "B": "remove oxygen from the water",
+    "C": "increase the growth of plankton",
+    "D": "stop the fish from breeding"
+   },
+   "correct_answer": "C",
+   "explanation": "Plankton serves as natural food for the fish. Too much fertilizer can use up the oxygen and harm them.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain fish farming and wildlife conservation",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Fisheries and Wildlife (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C8-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C8",
+   "topic": "Fisheries and wildlife",
+   "subtopic": "Fisheries and wildlife",
+   "question": "Which of these is a good method of conserving wildlife?",
+   "options": {
+    "A": "Hunting during breeding seasons",
+    "B": "Burning the bush each year",
+    "C": "Establishing game reserves",
+    "D": "Fishing with poisonous chemicals"
+   },
+   "correct_answer": "C",
+   "explanation": "Animals can live and breed in reserves without being disturbed by hunters. The other practices destroy wildlife.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain fish farming and wildlife conservation",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Fisheries and Wildlife (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C9-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C9",
+   "topic": "Bee-keeping",
+   "subtopic": "Bee-keeping",
+   "question": "Which member of a bee colony lays the eggs?",
+   "options": {
+    "A": "Worker",
+    "B": "Queen",
+    "C": "Drone",
+    "D": "Soldier"
+   },
+   "correct_answer": "B",
+   "explanation": "A colony normally has one queen. Workers collect nectar and pollen, and drones mate with the queen.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain the products and members of a bee colony",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Bee-keeping (PDF page 15)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-D1-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-D1",
+   "topic": "Factors of agricultural production",
+   "subtopic": "Factors of agricultural production",
+   "question": "Farm buildings and tractors are examples of",
+   "options": {
+    "A": "fixed capital",
+    "B": "circulating capital",
+    "C": "natural resources",
+    "D": "skilled labour"
+   },
+   "correct_answer": "A",
+   "explanation": "Fixed capital is used again and again over several years. Seeds and fertilizers are used up in one season and are circulating capital.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain land, labour, capital and management",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Factors of agricultural production (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-D2-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-D2",
+   "topic": "Basic economic principles",
+   "subtopic": "Basic economic principles",
+   "question": "A farmer keeps adding fertilizer to a fixed plot until each extra bag gives a smaller increase in yield. This shows the law of",
+   "options": {
+    "A": "supply",
+    "B": "diminishing returns",
+    "C": "demand",
+    "D": "comparative advantage"
+   },
+   "correct_answer": "B",
+   "explanation": "With land fixed, extra units of a variable input add less and less to output after a certain point.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Apply economic principles to farming",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Basic Economic Principles (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-D3-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-D3",
+   "topic": "Farm management, marketing and extension",
+   "subtopic": "Farm management, marketing and extension",
+   "question": "A farmer spent ₦240,000 on a crop of maize and sold it for ₦330,000. What was the profit?",
+   "options": {
+    "A": "₦330,000",
+    "B": "₦570,000",
+    "C": "₦110,000",
+    "D": "₦90,000"
+   },
+   "correct_answer": "D",
+   "explanation": "Profit is total revenue less total cost: ₦330,000 - ₦240,000 = ₦90,000.  A farm account shows both figures.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Keep farm records and explain marketing and extension",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Extension (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "330000-240000"
+   }
+  },
+  {
+   "id": "AGR-D3-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-D3",
+   "topic": "Farm management, marketing and extension",
+   "subtopic": "Farm management, marketing and extension",
+   "question": "The main work of an agricultural extension officer is to",
+   "options": {
+    "A": "fix the market price of all crops",
+    "B": "teach farmers improved practices",
+    "C": "arrest farmers who burn bush",
+    "D": "own large farms for the state"
+   },
+   "correct_answer": "B",
+   "explanation": "The officer carries the results of research to farmers and takes farmers' problems back to the research institutes.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Keep farm records and explain marketing and extension",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Extension (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-E1-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E1",
+   "topic": "Farm surveying and farmstead planning",
+   "subtopic": "Farm surveying and farmstead planning",
+   "question": "When a farmstead is planned, the animal houses should be placed",
+   "options": {
+    "A": "beside the well that supplies water",
+    "B": "up the wind from the living quarters",
+    "C": "in the lowest and wettest part",
+    "D": "down the wind from the farmer's house"
+   },
+   "correct_answer": "D",
+   "explanation": "This keeps smells and flies away from the living area. Placing them near the well could pollute the water.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify survey equipment and plan a farmstead",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Farm surveying (PDF page 20)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-E2-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E2",
+   "topic": "Simple farm tools",
+   "subtopic": "Simple farm tools",
+   "question": "A farmer who has finished using a hoe should",
+   "options": {
+    "A": "leave it in the soil until next use",
+    "B": "wash, dry and oil it before storage",
+    "C": "store it wet to keep it soft",
+    "D": "hang it outside in the rain"
+   },
+   "correct_answer": "B",
+   "explanation": "Cleaning and oiling prevent rust and make the tool last longer.  Tools should be kept in a dry place.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Choose and care for farm tools",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Simple farm tools (PDF page 20)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-E3-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E3",
+   "topic": "Farm machinery and implements",
+   "subtopic": "Farm machinery and implements",
+   "question": "Which implement is used to break up large clods of soil after ploughing?",
+   "options": {
+    "A": "Harrow",
+    "B": "Mower",
+    "C": "Baler",
+    "D": "Ridger"
+   },
+   "correct_answer": "A",
+   "explanation": "The harrow produces a finer seedbed. The ridger makes ridges, the mower cuts grass and the baler packs hay.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "State the uses of farm implements",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Farm machinery and implements (PDF page 20)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-E3-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E3",
+   "topic": "Farm machinery and implements",
+   "subtopic": "Farm machinery and implements",
+   "question": "Through which part of a tractor is power passed to an implement such as a sprayer or mower?",
+   "options": {
+    "A": "Exhaust pipe",
+    "B": "Steering wheel",
+    "C": "Power take-off shaft",
+    "D": "Radiator"
+   },
+   "correct_answer": "C",
+   "explanation": "The turning shaft at the rear of the tractor drives machines attached to it. The radiator only cools the engine.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "State the uses of farm implements",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Farm machinery and implements (PDF page 20)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-E4-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E4",
+   "topic": "Mechanization and sources of farm power",
+   "subtopic": "Mechanization and sources of farm power",
+   "question": "Which factor most limits the use of large tractors on small farms in Nigeria?",
+   "options": {
+    "A": "The lack of any crops to grow",
+    "B": "The absence of sunlight",
+    "C": "The large size of each plot",
+    "D": "The high cost of the machines"
+   },
+   "correct_answer": "D",
+   "explanation": "Many farmers have small, scattered plots and little capital. Hiring services and co-operatives can help.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Compare sources of farm power",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Mechanization (PDF page 21)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-E5-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E5",
+   "topic": "Processing and storage",
+   "subtopic": "Processing and storage",
+   "question": "Grains are dried well before they are stored in order to",
+   "options": {
+    "A": "increase their weight",
+    "B": "prevent the growth of moulds",
+    "C": "make them germinate early",
+    "D": "attract useful insects"
+   },
+   "correct_answer": "B",
+   "explanation": "Damp grain heats up and becomes mouldy, which may produce poisons such as aflatoxin.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain methods of processing and storage",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Processing and storage (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-E6-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E6",
+   "topic": "Introduction to biotechnology",
+   "subtopic": "Introduction to biotechnology",
+   "question": "Tissue culture is useful in yam and banana production mainly because it gives",
+   "options": {
+    "A": "planting materials free from disease",
+    "B": "plants that need no water or soil",
+    "C": "fruits that never become ripe",
+    "D": "seeds that can be stored for ever"
+   },
+   "correct_answer": "A",
+   "explanation": "Clean plantlets are raised from small pieces of tissue under sterile conditions and can be multiplied quickly.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain uses of biotechnology in agriculture",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Introduction to biotechnology (PDF page 21)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-E7-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E7",
+   "topic": "Application of ICT in agriculture",
+   "subtopic": "Application of ICT in agriculture",
+   "question": "A farmer can use a mobile phone to improve sales by",
+   "options": {
+    "A": "spraying insects on the crops",
+    "B": "measuring the depth of the soil",
+    "C": "checking prices in different markets",
+    "D": "increasing the rainfall on the farm"
+   },
+   "correct_answer": "C",
+   "explanation": "Information on prices helps the farmer to decide where and when to sell. Weather reports are also useful.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Explain the use of ICT on farms",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Application of ICT in agriculture (PDF page 21)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-E8-0001",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E8",
+   "topic": "Introduction to agricultural research",
+   "subtopic": "Introduction to agricultural research",
+   "question": "In a field experiment on fertilizer, some plots receive no fertilizer at all. These plots serve as",
+   "options": {
+    "A": "the replicate",
+    "B": "the treatment",
+    "C": "the border row",
+    "D": "the control"
+   },
+   "correct_answer": "D",
+   "explanation": "The yield of the treated plots is compared with that of the control. Replication means repeating each treatment on several plots.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain simple field experiments",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Introduction to agricultural research (PDF page 22)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

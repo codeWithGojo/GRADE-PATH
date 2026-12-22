@@ -4,7 +4,8 @@
   const { byId, onPage, replaceOptions, renderList, row } = GP;
   const B = window.GradePathBank, F = window.GradePathFrequency;
   const content = window.GradePathBankContent;
-  const questions = content.questions.map(B.normalizeQuestion).filter(q => !B.validateQuestion(q).length);
+  const store = window.GradePathBankStore; // shared with the mock screen, so a loaded subject appears in both
+  const questions = store.questions;
   const query = { exam: "", year: "", subject: "", topic: "" };
   const selects = { exam: "lib-exam", year: "lib-year", subject: "lib-subject", topic: "lib-topic" };
   const plural = { exam: "All exams", year: "All years", subject: "All subjects", topic: "All topics" };
@@ -32,7 +33,7 @@
 
   function render() {
     const facets = B.browse(questions, query);
-    const options = { exam: facets.exams, year: facets.years, subject: facets.subjects, topic: facets.topics };
+    const options = { exam: facets.exams, year: facets.years, subject: query.year ? facets.subjects : [...new Set([...facets.subjects, ...store.packNames()])].sort(), topic: facets.topics };
     for (const [name, id] of Object.entries(selects)) {
       replaceOptions(byId(id), options[name].map(value => [String(value), String(value)]), plural[name]);
       byId(id).value = String(query[name]);
@@ -76,6 +77,7 @@
       query[name] = name === "year" && byId(id).value ? Number(byId(id).value) : byId(id).value;
       if (name === "subject") query.topic = "";
       render();
+      if (name === "subject" && query.subject) store.loadSubjects([query.subject]).then(render, error => GP.status("lib-status", error.message, "error"));
     });
   }
 
@@ -88,5 +90,5 @@
     window.GradePathStartPractice({ ids: set.questions, minutes: set.minutes || 60, label });
   }));
 
-  onPage(current => { if (current === "library") render(); });
+  onPage(current => { if (current === "library") { render(); store.packIndex().then(render); } });
 })();

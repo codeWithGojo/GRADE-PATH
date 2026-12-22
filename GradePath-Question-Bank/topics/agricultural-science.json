@@ -1,0 +1,302 @@
+{
+  "subject": "Agricultural Science",
+  "code": "AGR",
+  "slug": "agricultural-science",
+  "target": 800,
+  "topics": [
+    {
+      "code": "AGR-A1",
+      "title": "Meaning and scope of agriculture",
+      "target": 15,
+      "syllabus_heading": "Meaning and Scope of Agriculture",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "AGR-A2",
+      "title": "Importance of agriculture",
+      "target": 15,
+      "syllabus_heading": "Importance of Agriculture",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "AGR-A3",
+      "title": "Agricultural ecology",
+      "target": 22,
+      "syllabus_heading": "Agricultural Ecology",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "AGR-A4",
+      "title": "Agricultural genetics",
+      "target": 22,
+      "syllabus_heading": "Agricultural Genetics",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "AGR-A5",
+      "title": "Farm inputs",
+      "target": 15,
+      "syllabus_heading": "Farm Inputs",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "AGR-A6",
+      "title": "History of agricultural development in West Africa",
+      "target": 15,
+      "syllabus_heading": "History of Agricultural Development",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "AGR-A7",
+      "title": "Roles of government and NGOs in agriculture",
+      "target": 15,
+      "syllabus_heading": "Roles of Government and NGOs",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "AGR-B1",
+      "title": "Rocks and soil formation",
+      "target": 22,
+      "syllabus_heading": "Rocks and Soil formation",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "AGR-B2",
+      "title": "Soil water and soil conservation",
+      "target": 22,
+      "syllabus_heading": "Soil Water and Soil Conservation",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "AGR-B3",
+      "title": "Soil fertility",
+      "target": 22,
+      "syllabus_heading": "Soil Fertility",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "AGR-B4",
+      "title": "Land preparation and soil tillage",
+      "target": 15,
+      "syllabus_heading": "Land Preparation and Soil Tillage",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "AGR-B5",
+      "title": "Plant forms and functions",
+      "target": 15,
+      "syllabus_heading": "Plant Forms and Functions",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "AGR-B6",
+      "title": "Growth, development and reproduction",
+      "target": 15,
+      "syllabus_heading": "Development",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "AGR-B7",
+      "title": "Plant propagation methods",
+      "target": 22,
+      "syllabus_heading": "Plant Propagation Methods",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "AGR-B8",
+      "title": "Cropping systems and planting patterns",
+      "target": 15,
+      "syllabus_heading": "Cropping Systems",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "AGR-B9",
+      "title": "Crop husbandry",
+      "target": 37,
+      "syllabus_heading": "Crop Husbandry",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "AGR-B10",
+      "title": "Pasture and forage crops",
+      "target": 15,
+      "syllabus_heading": "Pasture and Forage Crops",
+      "syllabus_pdf_page": 8
+    },
+    {
+      "code": "AGR-B11",
+      "title": "Floriculture",
+      "target": 15,
+      "syllabus_heading": "Floriculture",
+      "syllabus_pdf_page": 9
+    },
+    {
+      "code": "AGR-B12",
+      "title": "Weeds",
+      "target": 15,
+      "syllabus_heading": "Weeds",
+      "syllabus_pdf_page": 9
+    },
+    {
+      "code": "AGR-B13",
+      "title": "Crop diseases",
+      "target": 22,
+      "syllabus_heading": "Crop Diseases",
+      "syllabus_pdf_page": 9
+    },
+    {
+      "code": "AGR-B14",
+      "title": "Crop pests",
+      "target": 22,
+      "syllabus_heading": "Crop Pests",
+      "syllabus_pdf_page": 9
+    },
+    {
+      "code": "AGR-B15",
+      "title": "Forest management",
+      "target": 22,
+      "syllabus_heading": "Forest Management",
+      "syllabus_pdf_page": 10
+    },
+    {
+      "code": "AGR-C1",
+      "title": "Forms and classification of farm animals",
+      "target": 15,
+      "syllabus_heading": "Forms and classification of major farm",
+      "syllabus_pdf_page": 12
+    },
+    {
+      "code": "AGR-C2",
+      "title": "General terminologies in animal husbandry",
+      "target": 15,
+      "syllabus_heading": "General terminologies in animal",
+      "syllabus_pdf_page": 12
+    },
+    {
+      "code": "AGR-C3",
+      "title": "Anatomy and physiology of farm animals",
+      "target": 29,
+      "syllabus_heading": "Anatomy and physiology of farm",
+      "syllabus_pdf_page": 12
+    },
+    {
+      "code": "AGR-C4",
+      "title": "Reproduction in farm animals",
+      "target": 22,
+      "syllabus_heading": "Reproduction in farm animals",
+      "syllabus_pdf_page": 13
+    },
+    {
+      "code": "AGR-C5",
+      "title": "Animal nutrition",
+      "target": 22,
+      "syllabus_heading": "Animal nutrition",
+      "syllabus_pdf_page": 13
+    },
+    {
+      "code": "AGR-C6",
+      "title": "Livestock management",
+      "target": 29,
+      "syllabus_heading": "Livestock management",
+      "syllabus_pdf_page": 13
+    },
+    {
+      "code": "AGR-C7",
+      "title": "Animal health",
+      "target": 29,
+      "syllabus_heading": "Animal Health",
+      "syllabus_pdf_page": 13
+    },
+    {
+      "code": "AGR-C8",
+      "title": "Fisheries and wildlife",
+      "target": 22,
+      "syllabus_heading": "Fisheries and Wildlife",
+      "syllabus_pdf_page": 14
+    },
+    {
+      "code": "AGR-C9",
+      "title": "Bee-keeping",
+      "target": 15,
+      "syllabus_heading": "Bee-keeping",
+      "syllabus_pdf_page": 15
+    },
+    {
+      "code": "AGR-D1",
+      "title": "Factors of agricultural production",
+      "target": 15,
+      "syllabus_heading": "Factors of agricultural production",
+      "syllabus_pdf_page": 16
+    },
+    {
+      "code": "AGR-D2",
+      "title": "Basic economic principles",
+      "target": 22,
+      "syllabus_heading": "Basic Economic Principles",
+      "syllabus_pdf_page": 17
+    },
+    {
+      "code": "AGR-D3",
+      "title": "Farm management, marketing and extension",
+      "target": 44,
+      "syllabus_heading": "Extension",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "AGR-E1",
+      "title": "Farm surveying and farmstead planning",
+      "target": 14,
+      "syllabus_heading": "Farm surveying",
+      "syllabus_pdf_page": 20
+    },
+    {
+      "code": "AGR-E2",
+      "title": "Simple farm tools",
+      "target": 14,
+      "syllabus_heading": "Simple farm tools",
+      "syllabus_pdf_page": 20
+    },
+    {
+      "code": "AGR-E3",
+      "title": "Farm machinery and implements",
+      "target": 22,
+      "syllabus_heading": "Farm machinery and implements",
+      "syllabus_pdf_page": 20
+    },
+    {
+      "code": "AGR-E4",
+      "title": "Mechanization and sources of farm power",
+      "target": 14,
+      "syllabus_heading": "Mechanization",
+      "syllabus_pdf_page": 21
+    },
+    {
+      "code": "AGR-E5",
+      "title": "Processing and storage",
+      "target": 14,
+      "syllabus_heading": "Processing and storage",
+      "syllabus_pdf_page": 8
+    },
+    {
+      "code": "AGR-E6",
+      "title": "Introduction to biotechnology",
+      "target": 14,
+      "syllabus_heading": "Introduction to biotechnology",
+      "syllabus_pdf_page": 21
+    },
+    {
+      "code": "AGR-E7",
+      "title": "Application of ICT in agriculture",
+      "target": 7,
+      "syllabus_heading": "Application of ICT in agriculture",
+      "syllabus_pdf_page": 21
+    },
+    {
+      "code": "AGR-E8",
+      "title": "Introduction to agricultural research",
+      "target": 7,
+      "syllabus_heading": "Introduction to agricultural research",
+      "syllabus_pdf_page": 22
+    }
+  ]
+}

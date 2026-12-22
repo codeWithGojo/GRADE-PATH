@@ -5,12 +5,18 @@ const root = new URL('../', import.meta.url);
 const output = new URL('dist/', root);
 await rm(output, { recursive: true, force: true });
 await mkdir(new URL('vendor/fonts/', output), { recursive: true });
-const files = ['index.html', 'tokens.css', 'styles.css', 'surfaces.css', 'learn.css', 'landing.css', 'surfaces.js', 'errors.js', 'pal-mascot.js', 'favicon.svg', 'routes.js', 'core.js', 'retention.js', 'quota.js', 'catalog.js', 'bank.js', 'bank-jamb.js', 'bank-content.js', 'frequency.js', 'cbt.js', 'cbt-ui.js', 'library-ui.js', 'schools.js', 'schools-ui.js', 'school-admin-ui.js', 'academics-ui.js', 'insights-ui.js', 'platform-ui.js', 'parents-ui.js', 'cbt.css', 'learn-core.js', 'learn-content.js', 'history-study.js', 'history-extra.js', 'history-peoples.js', 'history-diagrams.js', 'formulas-more.js', 'languages-content.js', 'learn.js', 'landing.js', 'account-lifecycle-ui.js', 'app.js', 'grades.js', 'study.js', 'exams.js', 'ai-lab.js', 'ai-lab-ui.js', 'online.js', 'school.js', 'project-ideas.js', 'projects.js', 'appearance.js', 'experience.js', 'robots.txt', 'sitemap.xml', 'vendor/pdf.min.mjs', 'vendor/pdf.worker.min.mjs', 'vendor/PDFJS-LICENSE.txt', 'vendor/fonts/fraunces.woff2', 'vendor/fonts/fraunces-italic.woff2', 'vendor/fonts/fraunces-OFL.txt', 'vendor/fonts/inter.woff', 'vendor/fonts/inter-OFL.txt'];
+const files = ['index.html', 'tokens.css', 'styles.css', 'surfaces.css', 'learn.css', 'landing.css', 'surfaces.js', 'errors.js', 'pal-mascot.js', 'favicon.svg', 'routes.js', 'core.js', 'retention.js', 'quota.js', 'catalog.js', 'bank.js', 'bank-jamb.js', 'bank-content.js', 'qbank.js', 'frequency.js', 'cbt.js', 'cbt-ui.js', 'library-ui.js', 'schools.js', 'schools-ui.js', 'school-admin-ui.js', 'academics-ui.js', 'insights-ui.js', 'platform-ui.js', 'parents-ui.js', 'cbt.css', 'learn-core.js', 'learn-content.js', 'history-study.js', 'history-extra.js', 'history-peoples.js', 'history-diagrams.js', 'formulas-more.js', 'languages-content.js', 'learn.js', 'landing.js', 'account-lifecycle-ui.js', 'app.js', 'grades.js', 'study.js', 'exams.js', 'ai-lab.js', 'ai-lab-ui.js', 'online.js', 'school.js', 'project-ideas.js', 'projects.js', 'appearance.js', 'experience.js', 'robots.txt', 'sitemap.xml', 'vendor/pdf.min.mjs', 'vendor/pdf.worker.min.mjs', 'vendor/PDFJS-LICENSE.txt', 'vendor/fonts/fraunces.woff2', 'vendor/fonts/fraunces-italic.woff2', 'vendor/fonts/fraunces-OFL.txt', 'vendor/fonts/inter.woff', 'vendor/fonts/inter-OFL.txt'];
 for (const file of files) await copyFile(new URL(file, root), new URL(file, output));
 const digest = createHash("sha256");
 for (const file of [...files, "sw.js"]) digest.update(await readFile(new URL(file, root)));
 const worker = (await readFile(new URL("sw.js", root), "utf8")).replace("__BUILD__", digest.digest("hex").slice(0, 16));
 await writeFile(new URL("sw.js", output), worker);
+
+/* Published syllabus questions, one file per subject (unapproved questions never leave the repository). */
+const { writePacks } = await import("./qbank/pack.mjs");
+const { fileURLToPath } = await import("node:url");
+const published = writePacks(fileURLToPath(new URL("qbank/", output)));
+console.log(`Question bank: ${published} published questions.`);
 
 /* One HTML file per page (dist/nigerian-history/index.html …) with its own title, description,
    canonical address and link preview, so each page can be found, shared and indexed on its own. */

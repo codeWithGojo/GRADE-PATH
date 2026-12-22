@@ -1,0 +1,64 @@
+{
+  "subject": "Arabic",
+  "code": "ARB",
+  "slug": "arabic",
+  "target": 800,
+  "topics": [
+    {
+      "code": "ARB-A",
+      "title": "Comprehension",
+      "target": 110,
+      "syllabus_heading": "COMPREHENSION",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "ARB-B",
+      "title": "Translation",
+      "target": 94,
+      "syllabus_heading": "TRANSLATION",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "ARB-C1",
+      "title": "Grammar: nouns, pronouns, gender, number and constructs",
+      "target": 126,
+      "syllabus_heading": "Demonstrative, relative pronouns",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "ARB-C2",
+      "title": "Grammar: verbs and their moods",
+      "target": 110,
+      "syllabus_heading": "The imperfect verb",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "ARB-C3",
+      "title": "Grammar: modifiers, derived nouns and sentence roles",
+      "target": 110,
+      "syllabus_heading": "modifiers",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "ARB-C4",
+      "title": "Grammar: numerals and conditional sentences",
+      "target": 47,
+      "syllabus_heading": "Numeral",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "ARB-D",
+      "title": "Composition",
+      "target": 78,
+      "syllabus_heading": "COMPOSITION",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "ARB-E",
+      "title": "Arabic literature",
+      "target": 125,
+      "syllabus_heading": "ARABIC LITERATURE",
+      "syllabus_pdf_page": 3
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "subject": "Biology",
+  "code": "BIO",
+  "slug": "biology",
+  "target": 800,
+  "topics": [
+    {
+      "code": "BIO-A1",
+      "title": "Living organisms",
+      "target": 43,
+      "syllabus_heading": "Living organisms",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "BIO-A2",
+      "title": "Evolution among plants and animals",
+      "target": 43,
+      "syllabus_heading": "Evolution among the following",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "BIO-A3",
+      "title": "Structural, functional and behavioural adaptations",
+      "target": 34,
+      "syllabus_heading": "behavioural",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "BIO-B1",
+      "title": "Internal structure of a flowering plant and mammal",
+      "target": 34,
+      "syllabus_heading": "Internal structure of a flowering plant",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "BIO-B2",
+      "title": "Nutrition",
+      "target": 60,
+      "syllabus_heading": "Nutrition",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "BIO-B3",
+      "title": "Transport",
+      "target": 43,
+      "syllabus_heading": "Transport",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "BIO-B4",
+      "title": "Respiration",
+      "target": 34,
+      "syllabus_heading": "Respiration",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "BIO-B5",
+      "title": "Excretion",
+      "target": 34,
+      "syllabus_heading": "Excretion",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "BIO-B6",
+      "title": "Support and movement",
+      "target": 34,
+      "syllabus_heading": "Support and movement",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "BIO-B7",
+      "title": "Reproduction",
+      "target": 51,
+      "syllabus_heading": "Reproduction",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "BIO-B8",
+      "title": "Growth",
+      "target": 17,
+      "syllabus_heading": "Growth",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "BIO-B9",
+      "title": "Co-ordination and control",
+      "target": 51,
+      "syllabus_heading": "Co-ordination and control",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "BIO-C1",
+      "title": "Factors affecting distribution of organisms",
+      "target": 25,
+      "syllabus_heading": "Factors affecting the distribution",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "BIO-C2",
+      "title": "Symbiotic interactions",
+      "target": 34,
+      "syllabus_heading": "Symbiotic interactions",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "BIO-C3",
+      "title": "Natural habitats",
+      "target": 17,
+      "syllabus_heading": "Natural Habitats",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "BIO-C4",
+      "title": "Local (Nigerian) biomes",
+      "target": 17,
+      "syllabus_heading": "Local (Nigerian) Biomes",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "BIO-C5",
+      "title": "Ecology of populations",
+      "target": 34,
+      "syllabus_heading": "The Ecology of Populations",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "BIO-C6",
+      "title": "Soil",
+      "target": 25,
+      "syllabus_heading": "SOIL",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "BIO-C7",
+      "title": "Humans and environment",
+      "target": 43,
+      "syllabus_heading": "Humans and Environment",
+      "syllabus_pdf_page": 8
+    },
+    {
+      "code": "BIO-D1",
+      "title": "Variation in population",
+      "target": 25,
+      "syllabus_heading": "Variation",
+      "syllabus_pdf_page": 10
+    },
+    {
+      "code": "BIO-D2",
+      "title": "Heredity",
+      "target": 51,
+      "syllabus_heading": "Heredity",
+      "syllabus_pdf_page": 10
+    },
+    {
+      "code": "BIO-D3",
+      "title": "Biotechnology",
+      "target": 17,
+      "syllabus_heading": "Biotechnology",
+      "syllabus_pdf_page": 11
+    },
+    {
+      "code": "BIO-E1",
+      "title": "Theories of evolution",
+      "target": 17,
+      "syllabus_heading": "Theories of evolution",
+      "syllabus_pdf_page": 11
+    },
+    {
+      "code": "BIO-E2",
+      "title": "Evidence of evolution",
+      "target": 17,
+      "syllabus_heading": "Evidence of evolution",
+      "syllabus_pdf_page": 11
+    }
+  ]
+}

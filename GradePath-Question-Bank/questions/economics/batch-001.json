@@ -1,0 +1,1699 @@
+{
+ "subject": "Economics",
+ "batch": 1,
+ "passages": {},
+ "questions": [
+  {
+   "id": "ECO-1-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-1",
+   "topic": "Economics as a science",
+   "subtopic": "Economics as a science",
+   "question": "The basic economic problem that faces every society is",
+   "options": {
+    "A": "unemployment",
+    "B": "scarcity",
+    "C": "inflation",
+    "D": "overpopulation"
+   },
+   "correct_answer": "B",
+   "explanation": "Human wants are unlimited but the means of satisfying them are limited. Because of this, every society has to make choices.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain basic concepts of economics",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Economics as a science (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-1-0002",
+   "subject": "Economics",
+   "topic_code": "ECO-1",
+   "topic": "Economics as a science",
+   "subtopic": "Economics as a science",
+   "question": "A student has ₦5,000 and can buy either a textbook or a pair of shoes. If the student buys the textbook, the opportunity cost is",
+   "options": {
+    "A": "the ₦5,000 spent",
+    "B": "the textbook",
+    "C": "the pair of shoes",
+    "D": "the money left over"
+   },
+   "correct_answer": "C",
+   "explanation": "Opportunity cost is the best alternative given up when a choice is made. Here the shoes are what the student goes without.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain basic concepts of economics",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Economics as a science (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-1-0003",
+   "subject": "Economics",
+   "topic_code": "ECO-1",
+   "topic": "Economics as a science",
+   "subtopic": "Economics as a science",
+   "question": "A list of wants arranged in order of importance is",
+   "options": {
+    "A": "a demand schedule",
+    "B": "a budget line",
+    "C": "a scale of preference",
+    "D": "a price index"
+   },
+   "correct_answer": "C",
+   "explanation": "A scale of preference helps a consumer to satisfy the most pressing wants first. A demand schedule relates prices to quantities.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain basic concepts of economics",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Economics as a science (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-1-0004",
+   "subject": "Economics",
+   "topic_code": "ECO-1",
+   "topic": "Economics as a science",
+   "subtopic": "Economics as a science",
+   "question": "Which of these is a normative statement?",
+   "options": {
+    "A": "The price of rice rose by 5% last year",
+    "B": "Demand usually falls when price rises",
+    "C": "Nigeria exports crude oil and cocoa",
+    "D": "Government ought to subsidize fertilizer"
+   },
+   "correct_answer": "D",
+   "explanation": "A normative statement gives an opinion about what should be. The others are positive statements that can be tested with facts.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain basic concepts of economics",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Economics as a science (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-2-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-2",
+   "topic": "Economic systems",
+   "subtopic": "Economic systems",
+   "question": "In a free market economy, what to produce is decided mainly by",
+   "options": {
+    "A": "a central planning board",
+    "B": "the price mechanism",
+    "C": "the armed forces",
+    "D": "religious leaders"
+   },
+   "correct_answer": "B",
+   "explanation": "Prices act as signals: producers move resources towards goods for which consumers are ready to pay more.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare economic systems",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Economic Systems (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-2-0002",
+   "subject": "Economics",
+   "topic_code": "ECO-2",
+   "topic": "Economic systems",
+   "subtopic": "Economic systems",
+   "question": "A feature of a mixed economy is that",
+   "options": {
+    "A": "all the means of production belong to the state",
+    "B": "private and public enterprises exist together",
+    "C": "the government takes no part in business",
+    "D": "goods are shared equally by all citizens"
+   },
+   "correct_answer": "B",
+   "explanation": "In a mixed economy, such as that of Nigeria, private firms operate beside government undertakings, and the state regulates business.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare economic systems",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Economic Systems (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-3-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-3",
+   "topic": "Methods and tools of economic analysis",
+   "subtopic": "Methods and tools of economic analysis",
+   "question": "The daily sales of a kiosk for five days were ₦4,000, ₦6,000, ₦5,000, ₦9,000 and ₦6,000. What were the mean daily sales?",
+   "options": {
+    "A": "₦6,000",
+    "B": "₦5,000",
+    "C": "₦7,500",
+    "D": "₦30,000"
+   },
+   "correct_answer": "A",
+   "explanation": "The total sales are ₦30,000. Dividing by the five days gives a mean of ₦6,000 a day.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Calculate and interpret simple statistics",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Methods and Tools of Economic Analysis (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(4000+6000+5000+9000+6000)/5"
+   }
+  },
+  {
+   "id": "ECO-3-0002",
+   "subject": "Economics",
+   "topic_code": "ECO-3",
+   "topic": "Methods and tools of economic analysis",
+   "subtopic": "Methods and tools of economic analysis",
+   "question": "Which chart is best for showing the share of each sector in a country's total output?",
+   "options": {
+    "A": "Line graph",
+    "B": "Scatter diagram",
+    "C": "Pie chart",
+    "D": "Histogram"
+   },
+   "correct_answer": "C",
+   "explanation": "A pie chart divides a circle in proportion to the parts of a total. A line graph is better for changes over time.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Calculate and interpret simple statistics",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Methods and Tools of Economic Analysis (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-3-0003",
+   "subject": "Economics",
+   "topic_code": "ECO-3",
+   "topic": "Methods and tools of economic analysis",
+   "subtopic": "Methods and tools of economic analysis",
+   "question": "Reasoning from particular observations to a general conclusion is known as the",
+   "options": {
+    "A": "inductive method",
+    "B": "deductive method",
+    "C": "normative method",
+    "D": "graphical method"
+   },
+   "correct_answer": "A",
+   "explanation": "Induction starts with facts and builds a theory. Deduction begins with a general principle and applies it to particular cases.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Calculate and interpret simple statistics",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Methods and Tools of Economic Analysis (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-4-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-4",
+   "topic": "Theory of demand",
+   "subtopic": "Theory of demand",
+   "question": "Which of these would cause a movement along the demand curve for bread?",
+   "options": {
+    "A": "A change in consumers' income",
+    "B": "A change in the price of yam",
+    "C": "A change in population",
+    "D": "A change in the price of bread"
+   },
+   "correct_answer": "D",
+   "explanation": "A change in the good's own price moves consumers along the same curve. The other changes shift the whole curve.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Apply demand and elasticity concepts",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Demand (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-4-0002",
+   "subject": "Economics",
+   "topic_code": "ECO-4",
+   "topic": "Theory of demand",
+   "subtopic": "Theory of demand",
+   "question": "When the price of a good falls from ₦100 to ₦90, the quantity demanded rises from 200 to 240 units. What is the price elasticity of demand, ignoring the sign?",
+   "options": {
+    "A": "0.5",
+    "B": "2.0",
+    "C": "1.0",
+    "D": "4.0"
+   },
+   "correct_answer": "B",
+   "explanation": "Quantity rises by 40/200 = 20% and price falls by 10/100 = 10%. Elasticity is 20 ÷ 10 = 2.0, so demand is elastic.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply demand and elasticity concepts",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Demand (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(40/200)/(10/100)"
+   }
+  },
+  {
+   "id": "ECO-4-0003",
+   "subject": "Economics",
+   "topic_code": "ECO-4",
+   "topic": "Theory of demand",
+   "subtopic": "Theory of demand",
+   "question": "If the price of butter rises, the demand for margarine will most likely",
+   "options": {
+    "A": "decrease",
+    "B": "remain the same",
+    "C": "increase",
+    "D": "fall to zero"
+   },
+   "correct_answer": "C",
+   "explanation": "Butter and margarine are substitutes. When one becomes dearer, some consumers turn to the other.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Apply demand and elasticity concepts",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Demand (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-4-0004",
+   "subject": "Economics",
+   "topic_code": "ECO-4",
+   "topic": "Theory of demand",
+   "subtopic": "Theory of demand",
+   "question": "Goods such as cars and petrol that are used together are said to be in",
+   "options": {
+    "A": "competitive demand",
+    "B": "derived demand",
+    "C": "composite demand",
+    "D": "joint demand"
+   },
+   "correct_answer": "D",
+   "explanation": "Complementary goods are demanded jointly to satisfy one want. Composite demand is for a good that has several uses.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Apply demand and elasticity concepts",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Demand (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-4-0005",
+   "subject": "Economics",
+   "topic_code": "ECO-4",
+   "topic": "Theory of demand",
+   "subtopic": "Theory of demand",
+   "question": "A good whose demand falls as consumers' income rises is",
+   "options": {
+    "A": "an inferior good",
+    "B": "a normal good",
+    "C": "a free good",
+    "D": "a luxury good"
+   },
+   "correct_answer": "A",
+   "explanation": "As people grow richer they replace inferior goods with better ones. Demand for normal goods rises with income.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Apply demand and elasticity concepts",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Demand (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-5-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-5",
+   "topic": "Theory of consumer behaviour",
+   "subtopic": "Theory of consumer behaviour",
+   "question": "The total utility from 4 oranges is 40 units and that from 5 oranges is 46 units. What is the marginal utility of the fifth orange?",
+   "options": {
+    "A": "46 units",
+    "B": "6 units",
+    "C": "9.2 units",
+    "D": "86 units"
+   },
+   "correct_answer": "B",
+   "explanation": "Marginal utility is the addition to total utility from one more unit: 46 - 40 = 6 units.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply utility concepts",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Consumer Behaviour (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "46-40"
+   }
+  },
+  {
+   "id": "ECO-5-0002",
+   "subject": "Economics",
+   "topic_code": "ECO-5",
+   "topic": "Theory of consumer behaviour",
+   "subtopic": "Theory of consumer behaviour",
+   "question": "Total utility is at its greatest when marginal utility is",
+   "options": {
+    "A": "one",
+    "B": "zero",
+    "C": "rising",
+    "D": "negative"
+   },
+   "correct_answer": "B",
+   "explanation": "Total utility goes on rising as long as marginal utility is positive. It is at its peak where an extra unit adds nothing.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Apply utility concepts",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Consumer Behaviour (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-5-0003",
+   "subject": "Economics",
+   "topic_code": "ECO-5",
+   "topic": "Theory of consumer behaviour",
+   "subtopic": "Theory of consumer behaviour",
+   "question": "The difference between what a consumer is ready to pay for a good and what he actually pays is",
+   "options": {
+    "A": "consumer surplus",
+    "B": "producer surplus",
+    "C": "normal profit",
+    "D": "marginal cost"
+   },
+   "correct_answer": "A",
+   "explanation": "A person ready to pay ₦500 for a good that sells at ₦300 enjoys a surplus of ₦200.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Apply utility concepts",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Consumer Behaviour (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-6-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-6",
+   "topic": "Theory of supply",
+   "subtopic": "Theory of supply",
+   "question": "A new machine lowers the cost of producing shoes. The supply curve of shoes will shift to the",
+   "options": {
+    "A": "left",
+    "B": "right",
+    "C": "vertical axis",
+    "D": "origin"
+   },
+   "correct_answer": "B",
+   "explanation": "Lower costs make producers willing to supply more at every price. This is an increase in supply.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain supply and its elasticity",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Supply (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-6-0002",
+   "subject": "Economics",
+   "topic_code": "ECO-6",
+   "topic": "Theory of supply",
+   "subtopic": "Theory of supply",
+   "question": "Hide and meat are obtained from the same cow, so they are said to be in",
+   "options": {
+    "A": "joint supply",
+    "B": "competitive supply",
+    "C": "fixed supply",
+    "D": "composite supply"
+   },
+   "correct_answer": "A",
+   "explanation": "When more cattle are killed for meat, more hides also become available. The two products come out of one process.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain supply and its elasticity",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Supply (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-6-0003",
+   "subject": "Economics",
+   "topic_code": "ECO-6",
+   "topic": "Theory of supply",
+   "subtopic": "Theory of supply",
+   "question": "The supply of fresh tomatoes is inelastic in the very short run mainly because they",
+   "options": {
+    "A": "have a great many close substitutes",
+    "B": "cannot be stored for long or grown at once",
+    "C": "are bought by only a few consumers",
+    "D": "can be imported at any time"
+   },
+   "correct_answer": "B",
+   "explanation": "Farmers must sell what they have harvested before it spoils and need time to grow more. A change in price therefore has little effect.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain supply and its elasticity",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Supply (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-7-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-7",
+   "topic": "Theory of price determination",
+   "subtopic": "Theory of price determination",
+   "question": "The demand and supply functions for a good are Qd = 100 - 2P and Qs = 10 + 4P. What is the equilibrium price?",
+   "options": {
+    "A": "18",
+    "B": "45",
+    "C": "15",
+    "D": "55"
+   },
+   "correct_answer": "C",
+   "explanation": "At equilibrium, 100 - 2P = 10 + 4P. This gives 6P = 90 and P = 15.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Determine equilibrium price",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Price Determination (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(100-10)/(4+2)"
+   }
+  },
+  {
+   "id": "ECO-7-0002",
+   "subject": "Economics",
+   "topic_code": "ECO-7",
+   "topic": "Theory of price determination",
+   "subtopic": "Theory of price determination",
+   "question": "If the government fixes a maximum price below the equilibrium price, the likely result is",
+   "options": {
+    "A": "a surplus of the good",
+    "B": "a shortage of the good",
+    "C": "a fall in demand",
+    "D": "a rise in supply"
+   },
+   "correct_answer": "B",
+   "explanation": "At the low price buyers want more while sellers offer less. Queues, rationing and black markets may follow.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Determine equilibrium price",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Price Determination (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-7-0003",
+   "subject": "Economics",
+   "topic_code": "ECO-7",
+   "topic": "Theory of price determination",
+   "subtopic": "Theory of price determination",
+   "question": "An increase in demand with supply unchanged will cause the equilibrium",
+   "options": {
+    "A": "price and quantity to fall",
+    "B": "price to rise and quantity to fall",
+    "C": "price to fall and quantity to rise",
+    "D": "price and quantity to rise"
+   },
+   "correct_answer": "D",
+   "explanation": "The demand curve shifts to the right along the same supply curve, so more is bought at a higher price.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Determine equilibrium price",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Price Determination (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-8-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-8",
+   "topic": "Theory of production",
+   "subtopic": "Theory of production",
+   "question": "The law of diminishing returns applies when",
+   "options": {
+    "A": "all the factors are increased together",
+    "B": "the price of the product falls",
+    "C": "technology improves every season",
+    "D": "more of one factor is added to fixed factors"
+   },
+   "correct_answer": "D",
+   "explanation": "It is a short-run law. After a point, each extra unit of the variable factor adds less to output than the one before.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Apply the laws of returns and scale",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Production (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-8-0002",
+   "subject": "Economics",
+   "topic_code": "ECO-8",
+   "topic": "Theory of production",
+   "subtopic": "Theory of production",
+   "question": "Five workers produce 60 bags of maize and six workers produce 69 bags. What is the marginal product of the sixth worker?",
+   "options": {
+    "A": "11.5 bags",
+    "B": "12 bags",
+    "C": "129 bags",
+    "D": "9 bags"
+   },
+   "correct_answer": "D",
+   "explanation": "Marginal product is the change in total output from one more worker: 69 - 60 = 9 bags.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply the laws of returns and scale",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Production (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "69-60"
+   }
+  },
+  {
+   "id": "ECO-8-0003",
+   "subject": "Economics",
+   "topic_code": "ECO-8",
+   "topic": "Theory of production",
+   "subtopic": "Theory of production",
+   "question": "Which of these is an internal economy of scale?",
+   "options": {
+    "A": "Good roads built by the government nearby",
+    "B": "Training schools shared by the whole industry",
+    "C": "A supply of skilled workers in the area",
+    "D": "Buying raw materials in bulk at a discount"
+   },
+   "correct_answer": "D",
+   "explanation": "Internal economies arise from the growth of the firm itself. The others are external economies enjoyed by all the firms in an area.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Apply the laws of returns and scale",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Production (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-9-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-9",
+   "topic": "Theory of costs and revenue",
+   "subtopic": "Theory of costs and revenue",
+   "question": "A firm has a fixed cost of ₦20,000 and a variable cost of ₦30 per unit. What is the average total cost of producing 1,000 units?",
+   "options": {
+    "A": "₦30",
+    "B": "₦20",
+    "C": "₦80",
+    "D": "₦50"
+   },
+   "correct_answer": "D",
+   "explanation": "Total cost is ₦20,000 + ₦30,000 = ₦50,000. Dividing by 1,000 units gives ₦50 per unit.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Calculate costs and revenue",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Theory of Costs and Revenue (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(20000+30*1000)/1000"
+   }
+  },
+  {
+   "id": "ECO-9-0002",
+   "subject": "Economics",
+   "topic_code": "ECO-9",
+   "topic": "Theory of costs and revenue",
+   "subtopic": "Theory of costs and revenue",
+   "question": "Which of these is a fixed cost to a bakery?",
+   "options": {
+    "A": "Cost of flour",
+    "B": "Cost of sugar",
+    "C": "Rent of the building",
+    "D": "Cost of wrapping paper"
+   },
+   "correct_answer": "C",
+   "explanation": "Rent must be paid whether or not bread is baked. The cost of materials changes with output.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Calculate costs and revenue",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Theory of Costs and Revenue (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-9-0003",
+   "subject": "Economics",
+   "topic_code": "ECO-9",
+   "topic": "Theory of costs and revenue",
+   "subtopic": "Theory of costs and revenue",
+   "question": "The total cost of 10 units is ₦500 and that of 11 units is ₦540. What is the marginal cost of the eleventh unit?",
+   "options": {
+    "A": "₦49",
+    "B": "₦40",
+    "C": "₦50",
+    "D": "₦1,040"
+   },
+   "correct_answer": "B",
+   "explanation": "Marginal cost is the addition to total cost from producing one more unit: ₦540 - ₦500 = ₦40.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Calculate costs and revenue",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Theory of Costs and Revenue (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "540-500"
+   }
+  },
+  {
+   "id": "ECO-10-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-10",
+   "topic": "Market structures",
+   "subtopic": "Market structures",
+   "question": "A firm in a perfectly competitive market is a price taker because",
+   "options": {
+    "A": "the government fixes all its prices",
+    "B": "its output is a tiny part of market supply",
+    "C": "its product differs from all others",
+    "D": "buyers do not know market prices"
+   },
+   "correct_answer": "B",
+   "explanation": "There are many sellers of an identical product and buyers have full information. No single firm can influence the price.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare market structures",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Market Structures (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-10-0002",
+   "subject": "Economics",
+   "topic_code": "ECO-10",
+   "topic": "Market structures",
+   "subtopic": "Market structures",
+   "question": "A firm maximizes its profit at the output where",
+   "options": {
+    "A": "marginal cost equals marginal revenue",
+    "B": "average cost equals total cost",
+    "C": "total revenue is at its highest",
+    "D": "marginal revenue is negative"
+   },
+   "correct_answer": "A",
+   "explanation": "If marginal revenue is above marginal cost, extra output adds to profit. If it is below, extra output reduces profit.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare market structures",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Market Structures (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-10-0003",
+   "subject": "Economics",
+   "topic_code": "ECO-10",
+   "topic": "Market structures",
+   "subtopic": "Market structures",
+   "question": "A market with only a few large sellers is",
+   "options": {
+    "A": "a monopoly",
+    "B": "a monopsony",
+    "C": "an oligopoly",
+    "D": "perfect competition"
+   },
+   "correct_answer": "C",
+   "explanation": "In an oligopoly the firms watch one another's decisions closely. A monopsony has one buyer.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare market structures",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Market Structures (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-10-0004",
+   "subject": "Economics",
+   "topic_code": "ECO-10",
+   "topic": "Market structures",
+   "subtopic": "Market structures",
+   "question": "A monopolist charges a higher price for electricity in one town than in another for the same service. This is",
+   "options": {
+    "A": "price control",
+    "B": "perfect competition",
+    "C": "price discrimination",
+    "D": "resale price maintenance"
+   },
+   "correct_answer": "C",
+   "explanation": "It is possible when the markets can be kept apart and their elasticities of demand differ.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Compare market structures",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Market Structures (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-11-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-11",
+   "topic": "National income",
+   "subtopic": "National income",
+   "question": "A country has consumption of ₦600m, investment of ₦200m, government spending of ₦150m, exports of ₦90m and imports of ₦40m. What is its gross domestic product?",
+   "options": {
+    "A": "₦950m",
+    "B": "₦1,000m",
+    "C": "₦1,080m",
+    "D": "₦900m"
+   },
+   "correct_answer": "B",
+   "explanation": "By the expenditure method, GDP = C + I + G + (X - M) = 600 + 200 + 150 + 50 = ₦1,000m.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Measure and interpret national income",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: National Income (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "600+200+150+90-40"
+   }
+  },
+  {
+   "id": "ECO-11-0002",
+   "subject": "Economics",
+   "topic_code": "ECO-11",
+   "topic": "National income",
+   "subtopic": "National income",
+   "question": "A country has a national income of ₦800 million and a population of 4 million. What is its income per head?",
+   "options": {
+    "A": "₦320",
+    "B": "₦2,000",
+    "C": "₦3,200",
+    "D": "₦200"
+   },
+   "correct_answer": "D",
+   "explanation": "Income per head is national income divided by population: ₦800 million ÷ 4 million = ₦200.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Measure and interpret national income",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: National Income (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "800/4"
+   }
+  },
+  {
+   "id": "ECO-11-0003",
+   "subject": "Economics",
+   "topic_code": "ECO-11",
+   "topic": "National income",
+   "subtopic": "National income",
+   "question": "Which of these should be left out when national income is measured, so as to avoid double counting?",
+   "options": {
+    "A": "Flour sold to a baker",
+    "B": "Bread sold to a family",
+    "C": "A teacher's salary",
+    "D": "Rent earned on a house"
+   },
+   "correct_answer": "A",
+   "explanation": "Flour used by a baker is an intermediate good whose value is already in the price of bread.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Measure and interpret national income",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: National Income (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-12-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-12",
+   "topic": "Money and inflation",
+   "subtopic": "Money and inflation",
+   "question": "In a barter system, a trader who has yams and wants cloth must find someone who has cloth and wants yams. This problem is called lack of",
+   "options": {
+    "A": "double coincidence of wants",
+    "B": "a store of value",
+    "C": "divisibility of goods",
+    "D": "a standard of payment"
+   },
+   "correct_answer": "A",
+   "explanation": "Both parties must want what the other offers at the same time. Money removes the problem by serving as a medium of exchange.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain money and changes in its value",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Money and Inflation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-12-0002",
+   "subject": "Economics",
+   "topic_code": "ECO-12",
+   "topic": "Money and inflation",
+   "subtopic": "Money and inflation",
+   "question": "Which group is most likely to gain during a period of unexpected inflation?",
+   "options": {
+    "A": "Creditors",
+    "B": "Pensioners on fixed incomes",
+    "C": "Savers of cash",
+    "D": "Debtors"
+   },
+   "correct_answer": "D",
+   "explanation": "Debtors pay back money that is worth less than when they borrowed it. Creditors and fixed-income earners lose.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain money and changes in its value",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Money and Inflation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-12-0003",
+   "subject": "Economics",
+   "topic_code": "ECO-12",
+   "topic": "Money and inflation",
+   "subtopic": "Money and inflation",
+   "question": "If the money supply is ₦500m, the velocity of circulation is 4 and the number of transactions is 200m, what is the average price level according to the quantity theory?",
+   "options": {
+    "A": "₦2.50",
+    "B": "₦40",
+    "C": "₦10",
+    "D": "₦25"
+   },
+   "correct_answer": "C",
+   "explanation": "From MV = PT, P = MV ÷ T = 500 × 4 ÷ 200 = ₦10.  The theory links the price level with the money supply.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Explain money and changes in its value",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Money and Inflation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "500*4/200"
+   }
+  },
+  {
+   "id": "ECO-13-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-13",
+   "topic": "Financial institutions",
+   "subtopic": "Financial institutions",
+   "question": "To reduce the amount of money in circulation, a central bank may",
+   "options": {
+    "A": "sell government securities to the public",
+    "B": "lower the bank rate",
+    "C": "reduce the cash reserve ratio",
+    "D": "print more currency notes"
+   },
+   "correct_answer": "A",
+   "explanation": "Payment for the securities takes money out of the banks. The other actions would increase the money supply.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain the roles of banks and markets",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Financial Institutions (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-13-0002",
+   "subject": "Economics",
+   "topic_code": "ECO-13",
+   "topic": "Financial institutions",
+   "subtopic": "Financial institutions",
+   "question": "The capital market mainly provides",
+   "options": {
+    "A": "overnight loans",
+    "B": "long-term loans",
+    "C": "foreign exchange",
+    "D": "insurance cover"
+   },
+   "correct_answer": "B",
+   "explanation": "Shares, bonds and debentures are dealt with in the capital market. The money market deals with short-term funds.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain the roles of banks and markets",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Financial Institutions (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-13-0003",
+   "subject": "Economics",
+   "topic_code": "ECO-13",
+   "topic": "Financial institutions",
+   "subtopic": "Financial institutions",
+   "question": "The main aim of a commercial bank, unlike that of a central bank, is to",
+   "options": {
+    "A": "issue currency",
+    "B": "control other banks",
+    "C": "make profit",
+    "D": "manage foreign reserves"
+   },
+   "correct_answer": "C",
+   "explanation": "Commercial banks belong to shareholders who expect a return. A central bank serves the interest of the whole economy.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain the roles of banks and markets",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Financial Institutions (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-14-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-14",
+   "topic": "Public finance",
+   "subtopic": "Public finance",
+   "question": "A tax that takes a larger percentage of income as income rises is",
+   "options": {
+    "A": "regressive",
+    "B": "progressive",
+    "C": "proportional",
+    "D": "indirect"
+   },
+   "correct_answer": "B",
+   "explanation": "Under a proportional tax everyone pays the same percentage. A regressive tax takes a smaller percentage from the rich.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain taxation and budgets",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Public Finance (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-14-0002",
+   "subject": "Economics",
+   "topic_code": "ECO-14",
+   "topic": "Public finance",
+   "subtopic": "Public finance",
+   "question": "When planned government spending is greater than expected revenue, the budget is said to be",
+   "options": {
+    "A": "in surplus",
+    "B": "balanced",
+    "C": "in deficit",
+    "D": "supplementary"
+   },
+   "correct_answer": "C",
+   "explanation": "A deficit budget may be used to increase employment. The gap is usually filled by borrowing.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain taxation and budgets",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Public Finance (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-14-0003",
+   "subject": "Economics",
+   "topic_code": "ECO-14",
+   "topic": "Public finance",
+   "subtopic": "Public finance",
+   "question": "Which of these is an indirect tax?",
+   "options": {
+    "A": "Personal income tax",
+    "B": "Company income tax",
+    "C": "Value added tax",
+    "D": "Capital gains tax"
+   },
+   "correct_answer": "C",
+   "explanation": "Value added tax is collected through the prices of goods and services. The others are paid directly from income or gains.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain taxation and budgets",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Public Finance (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-15-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-15",
+   "topic": "Economic growth and development",
+   "subtopic": "Economic growth and development",
+   "question": "Economic development differs from economic growth because it includes",
+   "options": {
+    "A": "better living conditions for the people",
+    "B": "a rise in total output only",
+    "C": "an increase in population",
+    "D": "a rise in the general price level"
+   },
+   "correct_answer": "A",
+   "explanation": "Growth is an increase in output. Development also covers health, education, employment and a fairer distribution of income.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Distinguish growth from development",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Economic Growth and Development (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-16-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-16",
+   "topic": "Agriculture in Nigeria",
+   "subtopic": "Agriculture in Nigeria",
+   "question": "Which measure would best reduce the loss of farm produce after harvest?",
+   "options": {
+    "A": "Provision of storage facilities",
+    "B": "An increase in school fees",
+    "C": "A ban on farm machinery",
+    "D": "Higher taxes on farmers"
+   },
+   "correct_answer": "A",
+   "explanation": "Much produce spoils because of poor storage and transport. Silos, cold rooms and good roads cut the losses.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain the problems of agriculture",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Agriculture in Nigeria (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-17-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-17",
+   "topic": "Industry and industrialization",
+   "subtopic": "Industry and industrialization",
+   "question": "A cement factory is usually built near deposits of limestone because limestone is",
+   "options": {
+    "A": "found close to every market",
+    "B": "easily damaged by sunlight",
+    "C": "imported through the seaports",
+    "D": "bulky and costly to transport"
+   },
+   "correct_answer": "D",
+   "explanation": "The raw material loses weight in processing, so it is cheaper to carry the finished cement than the stone.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain the location of industry",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Industry and Industrialization (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-18-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-18",
+   "topic": "Natural resources and the Nigerian economy",
+   "subtopic": "Natural resources and the Nigerian economy",
+   "question": "A country that depends on crude oil for most of its export earnings runs the risk that",
+   "options": {
+    "A": "its farmers will produce too much food for export",
+    "B": "other countries will refuse to sell it goods",
+    "C": "its currency will be replaced with gold",
+    "D": "a fall in oil price will reduce its income sharply"
+   },
+   "correct_answer": "D",
+   "explanation": "World oil prices change often. Diversifying into agriculture and manufacturing makes earnings steadier.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Assess the role of natural resources",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Natural Resources (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-19-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-19",
+   "topic": "Business organizations",
+   "subtopic": "Business organizations",
+   "question": "The owners of a public limited company are its",
+   "options": {
+    "A": "directors",
+    "B": "debenture holders",
+    "C": "shareholders",
+    "D": "managers"
+   },
+   "correct_answer": "C",
+   "explanation": "Shareholders own the company and elect directors to run it. Debenture holders are creditors.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare forms of business organization",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Business Organizations (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-19-0002",
+   "subject": "Economics",
+   "topic_code": "ECO-19",
+   "topic": "Business organizations",
+   "subtopic": "Business organizations",
+   "question": "Which of these is a disadvantage of a sole proprietorship?",
+   "options": {
+    "A": "Quick decision making",
+    "B": "Close contact with customers",
+    "C": "Secrecy of accounts",
+    "D": "Unlimited liability"
+   },
+   "correct_answer": "D",
+   "explanation": "The owner's private property may be taken to pay the debts of the business. The other three points are advantages.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare forms of business organization",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Business Organizations (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-20-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-20",
+   "topic": "Population",
+   "subtopic": "Population",
+   "question": "A town of 50,000 people occupies 250 square kilometres. What is its population density?",
+   "options": {
+    "A": "125 per km²",
+    "B": "500 per km²",
+    "C": "200 per km²",
+    "D": "2,000 per km²"
+   },
+   "correct_answer": "C",
+   "explanation": "Density is population divided by land area: 50,000 ÷ 250 = 200 people per square kilometre.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Interpret population facts",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Population (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "50000/250"
+   }
+  },
+  {
+   "id": "ECO-20-0002",
+   "subject": "Economics",
+   "topic_code": "ECO-20",
+   "topic": "Population",
+   "subtopic": "Population",
+   "question": "According to Malthus, population tends to grow",
+   "options": {
+    "A": "faster than the supply of food",
+    "B": "at the same rate as food supply",
+    "C": "only when food is imported",
+    "D": "more slowly than industry"
+   },
+   "correct_answer": "A",
+   "explanation": "Malthus held that population grows geometrically but food only arithmetically. He did not foresee great advances in technology.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Interpret population facts",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Population (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-21-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-21",
+   "topic": "International trade",
+   "subtopic": "International trade",
+   "question": "The theory of comparative cost was developed by",
+   "options": {
+    "A": "David Ricardo",
+    "B": "Adam Smith",
+    "C": "Thomas Malthus",
+    "D": "John Maynard Keynes"
+   },
+   "correct_answer": "A",
+   "explanation": "Ricardo showed that two countries can gain from trade even if one of them produces both goods more cheaply. Smith wrote on absolute advantage.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain trade concepts",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: International Trade (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-21-0002",
+   "subject": "Economics",
+   "topic_code": "ECO-21",
+   "topic": "International trade",
+   "subtopic": "International trade",
+   "question": "The index of export prices is 120 and that of import prices is 150. What are the terms of trade?",
+   "options": {
+    "A": "80",
+    "B": "125",
+    "C": "30",
+    "D": "270"
+   },
+   "correct_answer": "A",
+   "explanation": "The terms of trade are export price index ÷ import price index × 100 = 120 ÷ 150 × 100 = 80, which is unfavourable.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Explain trade concepts",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: International Trade (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "120/150*100"
+   }
+  },
+  {
+   "id": "ECO-21-0003",
+   "subject": "Economics",
+   "topic_code": "ECO-21",
+   "topic": "International trade",
+   "subtopic": "International trade",
+   "question": "A tax placed on imported goods is called",
+   "options": {
+    "A": "a quota",
+    "B": "an embargo",
+    "C": "a subsidy",
+    "D": "a tariff"
+   },
+   "correct_answer": "D",
+   "explanation": "A quota limits the quantity that may be imported, and an embargo is a complete ban.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain trade concepts",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: International Trade (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-22-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-22",
+   "topic": "International economic organizations",
+   "subtopic": "International economic organizations",
+   "question": "Which body gives short-term loans to member countries that have balance of payments problems?",
+   "options": {
+    "A": "World Health Organization",
+    "B": "African Union",
+    "C": "International Monetary Fund",
+    "D": "International Labour Organization"
+   },
+   "correct_answer": "C",
+   "explanation": "The IMF helps members with temporary payment difficulties. The World Bank gives mostly long-term development loans.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "State the aims of economic organizations",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: International Economic Organizations (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-22-0002",
+   "subject": "Economics",
+   "topic_code": "ECO-22",
+   "topic": "International economic organizations",
+   "subtopic": "International economic organizations",
+   "question": "The Economic Community of West African States was founded in 1975 by the Treaty of",
+   "options": {
+    "A": "Lagos",
+    "B": "Accra",
+    "C": "Abuja",
+    "D": "Dakar"
+   },
+   "correct_answer": "A",
+   "explanation": "The treaty that set up ECOWAS was signed in Lagos in May 1975. Its aim is to promote economic co-operation in the region.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "State the aims of economic organizations",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: International Economic Organizations (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-23-0001",
+   "subject": "Economics",
+   "topic_code": "ECO-23",
+   "topic": "Factors of production and their theories",
+   "subtopic": "Factors of production and their theories",
+   "question": "The reward for the entrepreneur is",
+   "options": {
+    "A": "interest",
+    "B": "rent",
+    "C": "wages",
+    "D": "profit"
+   },
+   "correct_answer": "D",
+   "explanation": "The entrepreneur organizes the other factors and bears the risk. Land earns rent, labour earns wages and capital earns interest.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain factors and their rewards",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Factors of Production (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-23-0002",
+   "subject": "Economics",
+   "topic_code": "ECO-23",
+   "topic": "Factors of production and their theories",
+   "subtopic": "Factors of production and their theories",
+   "question": "A worker who changes from teaching to farming shows",
+   "options": {
+    "A": "geographical mobility of labour",
+    "B": "occupational mobility of labour",
+    "C": "division of labour",
+    "D": "efficiency of labour"
+   },
+   "correct_answer": "B",
+   "explanation": "Occupational mobility is movement from one type of job to another. Geographical mobility is movement from place to place.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain factors and their rewards",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Factors of Production (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

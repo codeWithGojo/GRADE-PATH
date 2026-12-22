@@ -1,0 +1,1804 @@
+{
+ "subject": "Physical and Health Education",
+ "batch": 1,
+ "passages": {},
+ "questions": [
+  {
+   "id": "PHE-A1-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-A1",
+   "topic": "Principles, scope and philosophy of physical education",
+   "subtopic": "History, scope and philosophy of physical education",
+   "question": "The ancient Olympic Games were held in honour of",
+   "options": {
+    "A": "Apollo",
+    "B": "Poseidon",
+    "C": "Athena",
+    "D": "Zeus"
+   },
+   "correct_answer": "D",
+   "explanation": "They took place at Olympia in Greece. The Pythian Games at Delphi honoured Apollo, and the Isthmian Games honoured Poseidon.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Trace the development of physical education",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Principles, meaning, scope and philosophy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-A1-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-A1",
+   "topic": "Principles, scope and philosophy of physical education",
+   "subtopic": "History, scope and philosophy of physical education",
+   "question": "Physical training in ancient Sparta was aimed mainly at producing",
+   "options": {
+    "A": "skilled musicians",
+    "B": "wealthy traders",
+    "C": "famous teachers",
+    "D": "strong soldiers"
+   },
+   "correct_answer": "D",
+   "explanation": "Sparta was a military state. Athens aimed at a balanced development of body and mind.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Trace the development of physical education",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Principles, meaning, scope and philosophy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-A1-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-A1",
+   "topic": "Principles, scope and philosophy of physical education",
+   "subtopic": "History, scope and philosophy of physical education",
+   "question": "Physical education is best described as education that",
+   "options": {
+    "A": "trains a few gifted athletes to win gold medals",
+    "B": "uses physical activity to develop the whole person",
+    "C": "replaces classroom subjects with games each day",
+    "D": "teaches students to watch sports on television"
+   },
+   "correct_answer": "B",
+   "explanation": "It seeks physical, mental, social and emotional development through selected physical activities.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Trace the development of physical education",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Principles, meaning, scope and philosophy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-A2-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-A2",
+   "topic": "Philosophy and settings of health education",
+   "subtopic": "Health education and its settings",
+   "question": "A company teaches its factory workers how to lift loads without hurting their backs. The setting of this health education is",
+   "options": {
+    "A": "workplace-based",
+    "B": "school-based",
+    "C": "home-based",
+    "D": "hospital-based"
+   },
+   "correct_answer": "A",
+   "explanation": "The setting is the place where the learning is given. Here the employer reaches workers at their place of work.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Distinguish health education from health promotion",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Philosophy, objectives and settings of Health (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-A2-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-A2",
+   "topic": "Philosophy and settings of health education",
+   "subtopic": "Health education and its settings",
+   "question": "Health promotion is wider than health education because it also includes",
+   "options": {
+    "A": "policies and services that support healthy living",
+    "B": "lessons on hygiene given by the class teacher",
+    "C": "talks on good eating habits given at the clinic",
+    "D": "posters that explain how a disease is spread"
+   },
+   "correct_answer": "A",
+   "explanation": "Health education gives knowledge and skills. Health promotion adds laws, facilities and community action.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish health education from health promotion",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Philosophy, objectives and settings of Health (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B1-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B1",
+   "topic": "Cells, tissues and systems",
+   "subtopic": "Cells, tissues and cell division",
+   "question": "Which part of the cell controls its activities?",
+   "options": {
+    "A": "Nucleus",
+    "B": "Cytoplasm",
+    "C": "Cell membrane",
+    "D": "Vacuole"
+   },
+   "correct_answer": "A",
+   "explanation": "The nucleus contains the chromosomes. The cell membrane controls what enters and leaves the cell.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Identify cell structures and their functions",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Cells, Tissues and Systems (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B1-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B1",
+   "topic": "Cells, tissues and systems",
+   "subtopic": "Cells, tissues and cell division",
+   "question": "In which part of the cell is most of the energy for muscular work released?",
+   "options": {
+    "A": "Ribosomes",
+    "B": "Mitochondria",
+    "C": "Nucleolus",
+    "D": "Cell membrane"
+   },
+   "correct_answer": "B",
+   "explanation": "Aerobic respiration takes place mainly there, so muscle cells contain many of them. Ribosomes make protein.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify cell structures and their functions",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Cells, Tissues and Systems (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B1-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B1",
+   "topic": "Cells, tissues and systems",
+   "subtopic": "Cells, tissues and cell division",
+   "question": "Meiosis differs from mitosis because meiosis",
+   "options": {
+    "A": "takes place in the skin cells",
+    "B": "produces two identical cells",
+    "C": "halves the number of chromosomes",
+    "D": "is used for healing wounds"
+   },
+   "correct_answer": "C",
+   "explanation": "Meiosis forms the sperm and egg cells. Mitosis gives identical cells for growth and repair.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Identify cell structures and their functions",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Cells, Tissues and Systems (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B2-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B2",
+   "topic": "Skeletal system",
+   "subtopic": "Bones, joints and movement",
+   "question": "Which type of joint is found at the hip?",
+   "options": {
+    "A": "Hinge",
+    "B": "Pivot",
+    "C": "Ball and socket",
+    "D": "Gliding"
+   },
+   "correct_answer": "C",
+   "explanation": "It allows movement in many directions, as at the shoulder. The elbow and knee are hinge joints.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Relate joints to movement",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Skeletal system (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B2-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B2",
+   "topic": "Skeletal system",
+   "subtopic": "Bones, joints and movement",
+   "question": "Which of these bones belongs to the axial skeleton?",
+   "options": {
+    "A": "Femur",
+    "B": "Sternum",
+    "C": "Humerus",
+    "D": "Tibia"
+   },
+   "correct_answer": "B",
+   "explanation": "The axial skeleton is made up of the skull, vertebral column, ribs and sternum. The limbs belong to the appendicular skeleton.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Relate joints to movement",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Skeletal system (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B2-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B2",
+   "topic": "Skeletal system",
+   "subtopic": "Bones, joints and movement",
+   "question": "A player bends the elbow to bring the hand to the shoulder. The movement at the elbow is",
+   "options": {
+    "A": "extension",
+    "B": "abduction",
+    "C": "rotation",
+    "D": "flexion"
+   },
+   "correct_answer": "D",
+   "explanation": "Flexion reduces the angle at a joint and extension increases it. Abduction moves a part away from the middle of the body.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Relate joints to movement",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Skeletal system (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B3-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B3",
+   "topic": "Muscular system",
+   "subtopic": "Muscles and contraction",
+   "question": "The large muscle at the front of the thigh that straightens the knee is the",
+   "options": {
+    "A": "hamstring",
+    "B": "gastrocnemius",
+    "C": "quadriceps",
+    "D": "deltoid"
+   },
+   "correct_answer": "C",
+   "explanation": "The hamstrings at the back of the thigh bend the knee. The deltoid is at the shoulder.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Name muscles and types of contraction",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Muscular System (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B3-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B3",
+   "topic": "Muscular system",
+   "subtopic": "Muscles and contraction",
+   "question": "A student pushes hard against a wall that does not move. The muscle contraction is",
+   "options": {
+    "A": "isotonic",
+    "B": "involuntary",
+    "C": "isometric",
+    "D": "rhythmic"
+   },
+   "correct_answer": "C",
+   "explanation": "Tension increases but the muscle does not change its length. In isotonic contraction the muscle shortens or lengthens.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Name muscles and types of contraction",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Muscular System (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B4-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B4",
+   "topic": "Nervous system and sense organs",
+   "subtopic": "Nervous system and sense organs",
+   "question": "The part of the brain that is mainly responsible for balance and coordination is the",
+   "options": {
+    "A": "cerebrum",
+    "B": "cerebellum",
+    "C": "medulla oblongata",
+    "D": "hypothalamus"
+   },
+   "correct_answer": "B",
+   "explanation": "A gymnast depends on it. The medulla controls breathing and heartbeat, and the cerebrum deals with thought.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain nervous control and the senses",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Nervous System and Sense organs (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B4-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B4",
+   "topic": "Nervous system and sense organs",
+   "subtopic": "Nervous system and sense organs",
+   "question": "Pulling the hand quickly from a hot object without thinking is an example of",
+   "options": {
+    "A": "a reflex action",
+    "B": "a learned skill",
+    "C": "a voluntary action",
+    "D": "a conditioned habit"
+   },
+   "correct_answer": "A",
+   "explanation": "The message passes through the spinal cord, so the response comes before the brain has time to decide.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Explain nervous control and the senses",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Nervous System and Sense organs (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B5-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B5",
+   "topic": "Circulatory system",
+   "subtopic": "Heart, blood vessels and blood",
+   "question": "Which blood cells carry oxygen round the body?",
+   "options": {
+    "A": "White blood cells",
+    "B": "Platelets",
+    "C": "Red blood cells",
+    "D": "Lymph cells"
+   },
+   "correct_answer": "C",
+   "explanation": "They contain haemoglobin, which combines with oxygen in the lungs. Platelets help the blood to clot.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain the circulation of blood",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Circulatory System (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B5-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B5",
+   "topic": "Circulatory system",
+   "subtopic": "Heart, blood vessels and blood",
+   "question": "Which blood vessel carries oxygenated blood from the lungs to the heart?",
+   "options": {
+    "A": "Pulmonary artery",
+    "B": "Vena cava",
+    "C": "Pulmonary vein",
+    "D": "Coronary artery"
+   },
+   "correct_answer": "C",
+   "explanation": "It is the only vein in the adult that carries oxygenated blood. The pulmonary artery takes deoxygenated blood to the lungs.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the circulation of blood",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Circulatory System (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B5-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B5",
+   "topic": "Circulatory system",
+   "subtopic": "Heart, blood vessels and blood",
+   "question": "An athlete has a heart rate of 150 beats per minute and a stroke volume of 100 ml. What is the cardiac output?",
+   "options": {
+    "A": "15 litres per minute",
+    "B": "1.5 litres per minute",
+    "C": "25 litres per minute",
+    "D": "250 litres per minute"
+   },
+   "correct_answer": "A",
+   "explanation": "Cardiac output is heart rate × stroke volume: 150 × 100 = 15,000 ml, which is 15 litres per minute.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Explain the circulation of blood",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Circulatory System (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "150*100/1000"
+   }
+  },
+  {
+   "id": "PHE-B6-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B6",
+   "topic": "Respiratory system",
+   "subtopic": "Breathing and respiration",
+   "question": "During inspiration, the diaphragm",
+   "options": {
+    "A": "relaxes and curves up",
+    "B": "stops moving for a while",
+    "C": "pushes the ribs inwards",
+    "D": "contracts and flattens"
+   },
+   "correct_answer": "D",
+   "explanation": "The chest becomes larger, the pressure inside falls and air enters the lungs. The opposite takes place in expiration.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain inspiration, expiration and respiration",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Respiratory System (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B6-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B6",
+   "topic": "Respiratory system",
+   "subtopic": "Breathing and respiration",
+   "question": "The substance that builds up in a sprinter's muscles when oxygen is in short supply is",
+   "options": {
+    "A": "amino acid",
+    "B": "glycogen",
+    "C": "urea",
+    "D": "lactic acid"
+   },
+   "correct_answer": "D",
+   "explanation": "It is a product of anaerobic respiration and is linked with fatigue. Extra oxygen taken in after the race helps to remove it.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain inspiration, expiration and respiration",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Respiratory System (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B7-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B7",
+   "topic": "Excretory system",
+   "subtopic": "Kidney, skin and lungs in excretion",
+   "question": "Which organ removes urea from the blood to form urine?",
+   "options": {
+    "A": "Heart",
+    "B": "Stomach",
+    "C": "Spleen",
+    "D": "Kidney"
+   },
+   "correct_answer": "D",
+   "explanation": "Blood is filtered in the nephrons, and useful substances are taken back. The urine passes to the bladder.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain excretion",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Excretory System (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B7-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B7",
+   "topic": "Excretory system",
+   "subtopic": "Kidney, skin and lungs in excretion",
+   "question": "Sweating helps an athlete to cool down because",
+   "options": {
+    "A": "evaporation of the sweat takes heat from the skin",
+    "B": "the sweat stops the muscles from producing heat",
+    "C": "the salt in the sweat blocks heat from the sun",
+    "D": "losing water makes the heart beat more slowly"
+   },
+   "correct_answer": "A",
+   "explanation": "Turning liquid sweat into vapour needs heat, which is drawn from the body. Lost water should be replaced by drinking.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain excretion",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Excretory System (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B8-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B8",
+   "topic": "Somatotypes and posture",
+   "subtopic": "Body types, posture and postural defects",
+   "question": "A tall, thin athlete with long limbs and little fat is",
+   "options": {
+    "A": "a mesomorph",
+    "B": "an ectomorph",
+    "C": "an endomorph",
+    "D": "a hypermorph"
+   },
+   "correct_answer": "B",
+   "explanation": "This body type suits long distance running. A mesomorph is muscular and an endomorph is round with more fat.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Relate body types and posture to performance",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Somatotypes and Posture (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B8-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B8",
+   "topic": "Somatotypes and posture",
+   "subtopic": "Body types, posture and postural defects",
+   "question": "A sideways curving of the spine is known as",
+   "options": {
+    "A": "kyphosis",
+    "B": "scoliosis",
+    "C": "lordosis",
+    "D": "flat foot"
+   },
+   "correct_answer": "B",
+   "explanation": "Kyphosis is a round upper back, and lordosis is a hollow lower back.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Relate body types and posture to performance",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Somatotypes and Posture (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-C1-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C1",
+   "topic": "Track and field athletics",
+   "subtopic": "Track and field events",
+   "question": "How many hurdles does each runner clear in the men's 110 metres hurdles race?",
+   "options": {
+    "A": "10",
+    "B": "8",
+    "C": "12",
+    "D": "6"
+   },
+   "correct_answer": "A",
+   "explanation": "Ten hurdles are set in each lane in the sprint hurdles. The 400 metres hurdles race also has ten.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Apply techniques and rules in athletics",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: athletics (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-C1-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C1",
+   "topic": "Track and field athletics",
+   "subtopic": "Track and field events",
+   "question": "How many laps of a 400-metre track are run in a 5,000-metre race?",
+   "options": {
+    "A": "10",
+    "B": "$12\\frac{1}{2}$",
+    "C": "$25\\frac{1}{2}$",
+    "D": "15"
+   },
+   "correct_answer": "B",
+   "explanation": "Divide the distance by the length of a lap: 5,000 ÷ 400 = 12.5 laps.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply techniques and rules in athletics",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: athletics (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "5000/400"
+   }
+  },
+  {
+   "id": "PHE-C1-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C1",
+   "topic": "Track and field athletics",
+   "subtopic": "Track and field events",
+   "question": "The non-visual baton change is normally used in the 4 × 100 metres relay because",
+   "options": {
+    "A": "it needs only one runner",
+    "B": "the baton is much heavier",
+    "C": "the runners are very tired",
+    "D": "it saves time at high speed"
+   },
+   "correct_answer": "D",
+   "explanation": "The receiver runs without looking back and keeps up speed. In the 4 × 400 metres, the tired incoming runner makes a visual change safer.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Apply techniques and rules in athletics",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: athletics (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-C1-0004",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C1",
+   "topic": "Track and field athletics",
+   "subtopic": "Track and field events",
+   "question": "What is the correct order of the three phases of the triple jump after the run-up?",
+   "options": {
+    "A": "Step, hop, jump",
+    "B": "Hop, step, jump",
+    "C": "Jump, hop, step",
+    "D": "Hop, jump, step"
+   },
+   "correct_answer": "B",
+   "explanation": "The athlete lands on the take-off foot in the hop, on the other foot in the step and then jumps into the sand pit.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Apply techniques and rules in athletics",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: athletics (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-C1-0005",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C1",
+   "topic": "Track and field athletics",
+   "subtopic": "Track and field events",
+   "question": "In a long jump competition, two athletes have the same best jump of 7.20 m. The winner is the one with the",
+   "options": {
+    "A": "better second-best jump",
+    "B": "faster run-up speed",
+    "C": "fewer number of fouls",
+    "D": "lower starting number"
+   },
+   "correct_answer": "A",
+   "explanation": "A tie in the horizontal jumps is settled by comparing the next best valid distance of each athlete.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Apply techniques and rules in athletics",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: athletics (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-C2-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C2",
+   "topic": "Ball games",
+   "subtopic": "Football and basketball",
+   "question": "How many players of one basketball team are on the court during play?",
+   "options": {
+    "A": "Six",
+    "B": "Seven",
+    "C": "Eleven",
+    "D": "Five"
+   },
+   "correct_answer": "D",
+   "explanation": "Each team also has substitutes on the bench. A football team has eleven players on the field.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain skills and rules of ball games",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Ball Games (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-C2-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C2",
+   "topic": "Ball games",
+   "subtopic": "Football and basketball",
+   "question": "A basketball player scores 4 three-point shots, 5 field goals from inside the arc and 3 free throws. How many points is this?",
+   "options": {
+    "A": "12",
+    "B": "22",
+    "C": "27",
+    "D": "25"
+   },
+   "correct_answer": "D",
+   "explanation": "A free throw is worth 1 point, so the total is 4 × 3 + 5 × 2 + 3 × 1 = 12 + 10 + 3 = 25 points.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Explain skills and rules of ball games",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Ball Games (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "4*3+5*2+3"
+   }
+  },
+  {
+   "id": "PHE-C2-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C2",
+   "topic": "Ball games",
+   "subtopic": "Football and basketball",
+   "question": "In football, a direct free kick to the attacking team is changed to a penalty kick when the foul is committed by a defender",
+   "options": {
+    "A": "near the centre circle of the field",
+    "B": "behind the attacking team's goal line",
+    "C": "inside the defender's own penalty area",
+    "D": "close to the corner flag on either side"
+   },
+   "correct_answer": "C",
+   "explanation": "The kick is taken from the penalty mark, 11 metres from the goal line. Outside the area it remains a free kick.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain skills and rules of ball games",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Ball Games (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-C2-0004",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C2",
+   "topic": "Ball games",
+   "subtopic": "Football and basketball",
+   "question": "A basketball player who stops dribbling, holds the ball and then dribbles again has committed",
+   "options": {
+    "A": "a double dribble",
+    "B": "a personal foul",
+    "C": "a jump ball",
+    "D": "goaltending"
+   },
+   "correct_answer": "A",
+   "explanation": "It is a violation, and the ball is given to the other team. A personal foul involves illegal contact.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain skills and rules of ball games",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Ball Games (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-C3-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C3",
+   "topic": "Racket games",
+   "subtopic": "Table tennis and badminton",
+   "question": "The object that is hit over the net in badminton is called a",
+   "options": {
+    "A": "shuttlecock",
+    "B": "celluloid ball",
+    "C": "puck",
+    "D": "discus"
+   },
+   "correct_answer": "A",
+   "explanation": "It is made of feathers or synthetic material fixed in a rounded cork base.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain skills and rules of racket games",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Racket Games (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-C3-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C3",
+   "topic": "Racket games",
+   "subtopic": "Table tennis and badminton",
+   "question": "A game of table tennis is normally won by the player who first scores",
+   "options": {
+    "A": "15 points",
+    "B": "21 points",
+    "C": "11 points",
+    "D": "25 points"
+   },
+   "correct_answer": "C",
+   "explanation": "The player must also lead by two points, so play continues after 10–10. A badminton game is played to 21 points.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain skills and rules of racket games",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Racket Games (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-D1-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-D1",
+   "topic": "Food and nutrition",
+   "subtopic": "Nutrients, balanced diet and nutrition",
+   "question": "Which nutrient is the main source of quick energy for a sprinter?",
+   "options": {
+    "A": "Carbohydrate",
+    "B": "Protein",
+    "C": "Mineral salts",
+    "D": "Roughage"
+   },
+   "correct_answer": "A",
+   "explanation": "It is digested to glucose, which is stored as glycogen in the muscles and liver.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Apply nutrition to health and sport",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-D1-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-D1",
+   "topic": "Food and nutrition",
+   "subtopic": "Nutrients, balanced diet and nutrition",
+   "question": "A child has a swollen stomach, thin limbs and reddish hair. The child most likely lacks enough",
+   "options": {
+    "A": "vitamin C",
+    "B": "protein",
+    "C": "iodine",
+    "D": "roughage"
+   },
+   "correct_answer": "B",
+   "explanation": "These are signs of kwashiorkor. The child needs foods such as beans, eggs, fish and milk.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Apply nutrition to health and sport",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-D1-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-D1",
+   "topic": "Food and nutrition",
+   "subtopic": "Nutrients, balanced diet and nutrition",
+   "question": "Milk is pasteurized in order to",
+   "options": {
+    "A": "add calcium to the milk",
+    "B": "kill harmful germs in it",
+    "C": "remove all of its water",
+    "D": "turn it into solid cheese"
+   },
+   "correct_answer": "B",
+   "explanation": "The milk is heated for a short time and cooled quickly, so germs are destroyed with little loss of food value.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Apply nutrition to health and sport",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-D3-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-D3",
+   "topic": "Drugs",
+   "subtopic": "Drug use, misuse and abuse",
+   "question": "Caffeine, found in coffee and kola nut, belongs to the class of drugs called",
+   "options": {
+    "A": "sedatives",
+    "B": "narcotics",
+    "C": "hallucinogens",
+    "D": "stimulants"
+   },
+   "correct_answer": "D",
+   "explanation": "Stimulants speed up the activity of the nervous system. Sedatives slow it down.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain types and effects of drugs",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Drugs (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-D3-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-D3",
+   "topic": "Drugs",
+   "subtopic": "Drug use, misuse and abuse",
+   "question": "An athlete takes anabolic steroids to build muscle before a competition. This is mainly condemned because it",
+   "options": {
+    "A": "makes the athlete run slower",
+    "B": "is too cheap to be effective",
+    "C": "improves only mental skills",
+    "D": "is unfair and damages health"
+   },
+   "correct_answer": "D",
+   "explanation": "Such drugs are banned ergogenic aids. They may harm the heart and liver and lead to a ban from sport.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain types and effects of drugs",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Drugs (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-E1-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-E1",
+   "topic": "Physical fitness",
+   "subtopic": "Components of fitness and conditioning",
+   "question": "Which of these is a health-related component of physical fitness?",
+   "options": {
+    "A": "Reaction time",
+    "B": "Agility",
+    "C": "Balance",
+    "D": "Cardiovascular endurance"
+   },
+   "correct_answer": "D",
+   "explanation": "Health-related components also include strength, flexibility and body composition. The others are skill-related.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain fitness and training programmes",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Physical fitness (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-E1-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-E1",
+   "topic": "Physical fitness",
+   "subtopic": "Components of fitness and conditioning",
+   "question": "Which activity is mainly anaerobic?",
+   "options": {
+    "A": "A 100 metres sprint",
+    "B": "A marathon race",
+    "C": "Slow jogging for an hour",
+    "D": "Long distance cycling"
+   },
+   "correct_answer": "A",
+   "explanation": "It is very intense and lasts a few seconds, so energy is released mostly without oxygen.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain fitness and training programmes",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Physical fitness (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-E1-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-E1",
+   "topic": "Physical fitness",
+   "subtopic": "Components of fitness and conditioning",
+   "question": "Using the rule 220 minus age, find 70% of the maximum heart rate of a 20-year-old student.",
+   "options": {
+    "A": "154 beats per minute",
+    "B": "200 beats per minute",
+    "C": "126 beats per minute",
+    "D": "140 beats per minute"
+   },
+   "correct_answer": "D",
+   "explanation": "The maximum is 220 − 20 = 200 beats per minute, and 70% of 200 is 140. This gives a moderate training level.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Explain fitness and training programmes",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Physical fitness (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.7*(220-20)"
+   }
+  },
+  {
+   "id": "PHE-F1-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-F1",
+   "topic": "Recreation and leisure",
+   "subtopic": "Recreation and leisure",
+   "question": "Which of these is an indoor recreational activity?",
+   "options": {
+    "A": "Hiking",
+    "B": "Ayo",
+    "C": "Camping",
+    "D": "Bird watching"
+   },
+   "correct_answer": "B",
+   "explanation": "It is a traditional board game played with seeds. The other activities take place in the open.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Distinguish recreation from competitive sport",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Recreation and leisure (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-F1-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-F1",
+   "topic": "Recreation and leisure",
+   "subtopic": "Recreation and leisure",
+   "question": "Recreational activity differs from competitive sport mainly because it is done",
+   "options": {
+    "A": "under strict fixed rules",
+    "B": "to win prizes and medals",
+    "C": "freely for enjoyment",
+    "D": "before paid officials"
+   },
+   "correct_answer": "C",
+   "explanation": "People choose recreation in their leisure time for pleasure and refreshment, and winning is not the main aim.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Distinguish recreation from competitive sport",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Recreation and leisure (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-F2-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-F2",
+   "topic": "Dance",
+   "subtopic": "Dance",
+   "question": "Atilogwu, an energetic dance with acrobatic movements, comes from the",
+   "options": {
+    "A": "Igbo",
+    "B": "Hausa",
+    "C": "Yoruba",
+    "D": "Tiv"
+   },
+   "correct_answer": "A",
+   "explanation": "It is performed by youths in south-eastern Nigeria. Swange is associated with the Tiv and Bata with the Yoruba.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify dances and their importance",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Dance (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-G1-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-G1",
+   "topic": "First aid",
+   "subtopic": "First aid for injuries and special conditions",
+   "question": "First aid is the",
+   "options": {
+    "A": "treatment given by a doctor in the hospital",
+    "B": "drug given to a patient after an operation",
+    "C": "immediate help given before medical care",
+    "D": "exercise done to regain strength after illness"
+   },
+   "correct_answer": "C",
+   "explanation": "Its aims are to preserve life, prevent the condition from getting worse and promote recovery.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Give correct first aid",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: First Aid (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-G1-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-G1",
+   "topic": "First aid",
+   "subtopic": "First aid for injuries and special conditions",
+   "question": "A sprain is an injury to a",
+   "options": {
+    "A": "muscle",
+    "B": "bone",
+    "C": "ligament",
+    "D": "nerve"
+   },
+   "correct_answer": "C",
+   "explanation": "It happens when a joint is twisted beyond its normal range. A strain is an injury to a muscle or tendon.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Give correct first aid",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: First Aid (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-G1-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-G1",
+   "topic": "First aid",
+   "subtopic": "First aid for injuries and special conditions",
+   "question": "A footballer has a suspected broken leg. The first aider should",
+   "options": {
+    "A": "pull the leg to straighten it at once",
+    "B": "ask the player to walk to the clinic",
+    "C": "massage the leg with hot balm",
+    "D": "keep the leg still and call for help"
+   },
+   "correct_answer": "D",
+   "explanation": "Movement of the broken ends can damage nerves and blood vessels. The limb is supported with a splint before moving the player.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Give correct first aid",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: First Aid (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-G2-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-G2",
+   "topic": "Safety education",
+   "subtopic": "Accidents, disasters and safety",
+   "question": "Which of these is a natural disaster?",
+   "options": {
+    "A": "Bomb blast",
+    "B": "Flood",
+    "C": "Plane crash",
+    "D": "Gas explosion"
+   },
+   "correct_answer": "B",
+   "explanation": "It is caused by forces of nature such as heavy rainfall. The others result from human action or faulty equipment.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Prevent accidents and respond to disasters",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Safety Education (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-G2-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-G2",
+   "topic": "Safety education",
+   "subtopic": "Accidents, disasters and safety",
+   "question": "The best way to prevent accidents during javelin practice is to",
+   "options": {
+    "A": "let several athletes throw towards each other",
+    "B": "throw only when the landing area is clear",
+    "C": "run to fetch the javelin while others throw",
+    "D": "carry the javelin with its point facing friends"
+   },
+   "correct_answer": "B",
+   "explanation": "A thrower must wait for a signal, and the javelin should be carried upright with the point down.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Prevent accidents and respond to disasters",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Safety Education (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-H1-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-H1",
+   "topic": "National and institutional sports competitions",
+   "subtopic": "National and institutional competitions",
+   "question": "The sports competition for Nigerian universities is known as",
+   "options": {
+    "A": "NIPOGA",
+    "B": "NATCEGA",
+    "C": "NUGA",
+    "D": "NSSF"
+   },
+   "correct_answer": "C",
+   "explanation": "NIPOGA is for polytechnics and NATCEGA is for colleges of education.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify national and institutional games",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Sports competitions at national level (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-H3-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-H3",
+   "topic": "International competitions and governing bodies",
+   "subtopic": "International competitions and governing bodies",
+   "question": "The body that governs football throughout the world is",
+   "options": {
+    "A": "FIBA",
+    "B": "FIFA",
+    "C": "IOC",
+    "D": "ITTF"
+   },
+   "correct_answer": "B",
+   "explanation": "FIBA is for basketball, ITTF is for table tennis and the IOC is in charge of the Olympic Games.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Identify international sports bodies",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: International sports competitions (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-H3-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-H3",
+   "topic": "International competitions and governing bodies",
+   "subtopic": "International competitions and governing bodies",
+   "question": "The first All-Africa Games, held in 1965, took place in",
+   "options": {
+    "A": "Lagos",
+    "B": "Algiers",
+    "C": "Nairobi",
+    "D": "Brazzaville"
+   },
+   "correct_answer": "D",
+   "explanation": "The capital of Congo was the host. Lagos hosted the second edition in 1973.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify international sports bodies",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: International sports competitions (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-I1-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-I1",
+   "topic": "Disability and adapted physical activities",
+   "subtopic": "Disability and adapted physical activity",
+   "question": "Which change would help visually impaired students to play football?",
+   "options": {
+    "A": "Using a smaller and lighter ball",
+    "B": "Playing without any goalkeeper",
+    "C": "Using a ball that makes a sound",
+    "D": "Painting the ball a dark colour"
+   },
+   "correct_answer": "C",
+   "explanation": "The players follow the sound of a bell or rattle in the ball. Adapted activities change rules or equipment to suit the learner.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Adapt activities for people with special needs",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Meaning and types of disability (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-I1-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-I1",
+   "topic": "Disability and adapted physical activities",
+   "subtopic": "Disability and adapted physical activity",
+   "question": "The social problem that a disabled child in school is most likely to suffer when other pupils avoid the child is",
+   "options": {
+    "A": "fatigue",
+    "B": "obesity",
+    "C": "isolation",
+    "D": "fracture"
+   },
+   "correct_answer": "C",
+   "explanation": "Including the child in games and group work builds friendship and confidence.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Adapt activities for people with special needs",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Meaning and types of disability (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-J1-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-J1",
+   "topic": "Personal and community health",
+   "subtopic": "Personal, community and environmental health",
+   "question": "A person who sees near objects clearly but not distant ones suffers from",
+   "options": {
+    "A": "hypermetropia",
+    "B": "astigmatism",
+    "C": "myopia",
+    "D": "cataract"
+   },
+   "correct_answer": "C",
+   "explanation": "The defect, also called short sight, is corrected with concave lenses. Long sight is corrected with convex lenses.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Promote personal and community health",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Personal Health (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-J1-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-J1",
+   "topic": "Personal and community health",
+   "subtopic": "Personal, community and environmental health",
+   "question": "Oral rehydration therapy is given to a child who has",
+   "options": {
+    "A": "toothache",
+    "B": "diarrhoea",
+    "C": "ringworm",
+    "D": "short sight"
+   },
+   "correct_answer": "B",
+   "explanation": "The solution of clean water, sugar and salt replaces the fluid and salts that have been lost.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Promote personal and community health",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Personal Health (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-J1-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-J1",
+   "topic": "Personal and community health",
+   "subtopic": "Personal, community and environmental health",
+   "question": "Water is boiled before drinking in order to",
+   "options": {
+    "A": "kill disease germs",
+    "B": "give it a sweet taste",
+    "C": "make it look coloured",
+    "D": "add minerals to it"
+   },
+   "correct_answer": "A",
+   "explanation": "Boiling destroys the germs that cause cholera, typhoid and dysentery. It does not remove dissolved salts.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Promote personal and community health",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Personal Health (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-K1-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-K1",
+   "topic": "Communicable and non-communicable diseases",
+   "subtopic": "Communicable and non-communicable diseases",
+   "question": "Which of these diseases is non-communicable?",
+   "options": {
+    "A": "Tuberculosis",
+    "B": "Cholera",
+    "C": "Measles",
+    "D": "Hypertension"
+   },
+   "correct_answer": "D",
+   "explanation": "High blood pressure cannot be passed from one person to another. The other diseases are caused by germs.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Prevent and control diseases",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Communicable diseases (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-K1-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-K1",
+   "topic": "Communicable and non-communicable diseases",
+   "subtopic": "Communicable and non-communicable diseases",
+   "question": "Sleeping sickness, or trypanosomiasis, is spread by the",
+   "options": {
+    "A": "tsetse fly",
+    "B": "housefly",
+    "C": "blackfly",
+    "D": "mosquito"
+   },
+   "correct_answer": "A",
+   "explanation": "The insect passes the parasite into the blood when it bites. The mosquito spreads malaria and yellow fever.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Prevent and control diseases",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Communicable diseases (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-K1-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-K1",
+   "topic": "Communicable and non-communicable diseases",
+   "subtopic": "Communicable and non-communicable diseases",
+   "question": "Two parents each have the genotype AS. What is the chance that a child of theirs will have sickle cell disease (SS)?",
+   "options": {
+    "A": "50%",
+    "B": "75%",
+    "C": "25%",
+    "D": "100%"
+   },
+   "correct_answer": "C",
+   "explanation": "The possible children are AA, AS, AS and SS, so one out of four, or 25%, is SS. Genotype screening before marriage is advised.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Prevent and control diseases",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Communicable diseases (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1/4*100"
+   }
+  },
+  {
+   "id": "PHE-L1-0001",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-L1",
+   "topic": "Family life, sexuality education and family planning",
+   "subtopic": "Family life and family planning",
+   "question": "Which method of family planning also helps to prevent sexually transmitted infections?",
+   "options": {
+    "A": "Condom",
+    "B": "Contraceptive pill",
+    "C": "Intra-uterine device",
+    "D": "Injectable hormone"
+   },
+   "correct_answer": "A",
+   "explanation": "It is a barrier that stops contact with body fluids. The other methods prevent pregnancy only. Abstinence gives complete protection.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain family life and family planning",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Human sexuality education (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-L1-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-L1",
+   "topic": "Family life, sexuality education and family planning",
+   "subtopic": "Family life and family planning",
+   "question": "The main aim of family planning is to help couples to",
+   "options": {
+    "A": "have as many children as they can in a few years",
+    "B": "decide the number and spacing of their children",
+    "C": "choose the sex of each child before it is born",
+    "D": "avoid any contact with health workers"
+   },
+   "correct_answer": "B",
+   "explanation": "Good spacing protects the health of the mother and children and helps the family to use its income well.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Explain family life and family planning",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Human sexuality education (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 // cbt.js and bank.js are shared with the GradePath web app. In the repo they live two folders up;
 // in the packaged desktop app they are copied into school-box/shared/ (scripts/copy-shared.js).
 import { createRequire } from "node:module";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const bundled = new URL("../shared/", import.meta.url);
@@ -12,4 +12,10 @@ const require = createRequire(import.meta.url);
 export const CBT = require(sharedPath("cbt.js"));
 export const Bank = require(sharedPath("bank.js"));
 /* GradePath's own labelled questions (bank-content.js, which includes the JAMB-style set in bank-jamb.js). */
-export const questionPack = () => require(sharedPath("bank-content.js"));
+/* The packaged box also carries the published syllabus questions (shared/qbank/, written by copy-shared.js). */
+export function questionPack() {
+  const base = require(sharedPath("bank-content.js")), folder = sharedPath("qbank");
+  if (!existsSync(folder)) return base;
+  const packs = readdirSync(folder).filter(name => name.endsWith(".json") && name !== "index.json").map(name => JSON.parse(readFileSync(folder + "/" + name, "utf8")));
+  return { ...base, passages: Object.assign({}, base.passages, ...packs.map(pack => pack.passages)), questions: base.questions.concat(...packs.map(pack => pack.questions)) };
+}

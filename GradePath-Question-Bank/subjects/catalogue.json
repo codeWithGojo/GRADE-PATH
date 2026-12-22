@@ -1,0 +1,234 @@
+{
+  "cycle": "2027 UTME",
+  "source": "The 25 subject syllabuses JAMB issued for 2027",
+  "not_offered": [
+    "Further Mathematics"
+  ],
+  "subjects": [
+    {
+      "subject": "Use of English",
+      "code": "ENG",
+      "slug": "use-of-english",
+      "compulsory": true,
+      "mock_questions": 60,
+      "bank_target": 800,
+      "topics": 14
+    },
+    {
+      "subject": "Mathematics",
+      "code": "MTH",
+      "slug": "mathematics",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 23
+    },
+    {
+      "subject": "Physics",
+      "code": "PHY",
+      "slug": "physics",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 39
+    },
+    {
+      "subject": "Chemistry",
+      "code": "CHM",
+      "slug": "chemistry",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 17
+    },
+    {
+      "subject": "Biology",
+      "code": "BIO",
+      "slug": "biology",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 24
+    },
+    {
+      "subject": "Agricultural Science",
+      "code": "AGR",
+      "slug": "agricultural-science",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 42
+    },
+    {
+      "subject": "Economics",
+      "code": "ECO",
+      "slug": "economics",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 23
+    },
+    {
+      "subject": "Government",
+      "code": "GOV",
+      "slug": "government",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 32
+    },
+    {
+      "subject": "Literature in English",
+      "code": "LIT",
+      "slug": "literature-in-english",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 15
+    },
+    {
+      "subject": "Commerce",
+      "code": "COM",
+      "slug": "commerce",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 16
+    },
+    {
+      "subject": "Principles of Accounts",
+      "code": "ACC",
+      "slug": "principles-of-accounts",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 18
+    },
+    {
+      "subject": "Geography",
+      "code": "GEO",
+      "slug": "geography",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 19
+    },
+    {
+      "subject": "History",
+      "code": "HIS",
+      "slug": "history",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 42
+    },
+    {
+      "subject": "Christian Religious Studies",
+      "code": "CRS",
+      "slug": "christian-religious-studies",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 52
+    },
+    {
+      "subject": "Islamic Studies",
+      "code": "IRS",
+      "slug": "islamic-studies",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 20
+    },
+    {
+      "subject": "Computer Studies",
+      "code": "CMP",
+      "slug": "computer-studies",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 27
+    },
+    {
+      "subject": "Home Economics",
+      "code": "HEC",
+      "slug": "home-economics",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 25
+    },
+    {
+      "subject": "Physical and Health Education",
+      "code": "PHE",
+      "slug": "physical-and-health-education",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 26
+    },
+    {
+      "subject": "Art",
+      "code": "ART",
+      "slug": "art",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 13
+    },
+    {
+      "subject": "Music",
+      "code": "MUS",
+      "slug": "music",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 20
+    },
+    {
+      "subject": "French",
+      "code": "FRE",
+      "slug": "french",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 4
+    },
+    {
+      "subject": "Arabic",
+      "code": "ARB",
+      "slug": "arabic",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 8
+    },
+    {
+      "subject": "Hausa",
+      "code": "HAU",
+      "slug": "hausa",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 10
+    },
+    {
+      "subject": "Igbo",
+      "code": "IGB",
+      "slug": "igbo",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 12
+    },
+    {
+      "subject": "Yoruba",
+      "code": "YOR",
+      "slug": "yoruba",
+      "compulsory": false,
+      "mock_questions": 40,
+      "bank_target": 800,
+      "topics": 9
+    }
+  ]
+}

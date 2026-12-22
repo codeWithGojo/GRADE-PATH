@@ -28,7 +28,8 @@ jobs:
           node-version: "24"
       - name: Install web app packages (School Box's cloud sync test runs the real GradePath server)
         working-directory: .
-        run: npm ci --ignore-scripts      - run: npm ci
+        run: npm ci --ignore-scripts
+      - run: npm ci
       - name: School Box tests (on Windows)
         run: npm test
       - name: Build installer and portable zip

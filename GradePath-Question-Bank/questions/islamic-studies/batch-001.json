@@ -1,0 +1,1604 @@
+{
+ "subject": "Islamic Studies",
+ "batch": 1,
+ "passages": {},
+ "questions": [
+  {
+   "id": "IRS-1-0001",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-1",
+   "topic": "Revelation of the Glorious Qur'an",
+   "subtopic": "Revelation of the Glorious Qur'an",
+   "question": "In which cave did Prophet Muhammad (SAW) receive the first revelation?",
+   "options": {
+    "A": "Thawr",
+    "B": "Hira",
+    "C": "Uhud",
+    "D": "Safa"
+   },
+   "correct_answer": "B",
+   "explanation": "He used to withdraw to the cave of Hira for worship and thought. Thawr is the cave in which he hid during the Hijrah.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain the revelation and preservation of the Qur'an",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Revelation of the Glorious (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-1-0002",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-1",
+   "topic": "Revelation of the Glorious Qur'an",
+   "subtopic": "Revelation of the Glorious Qur'an",
+   "question": "Which Companion was put in charge of writing down the first complete collection of the Qur'an?",
+   "options": {
+    "A": "Bilal bn Rabah",
+    "B": "Khalid bn al-Walid",
+    "C": "Zayd bn Thabit",
+    "D": "Salman al-Farisi"
+   },
+   "correct_answer": "C",
+   "explanation": "Abu Bakr gave him the task after many who knew the Qur'an by heart had died at the battle of Yamamah.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the revelation and preservation of the Qur'an",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Revelation of the Glorious (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-1-0003",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-1",
+   "topic": "Revelation of the Glorious Qur'an",
+   "subtopic": "Revelation of the Glorious Qur'an",
+   "question": "Makkan suwar are generally marked by",
+   "options": {
+    "A": "short verses that stress belief in one God",
+    "B": "long verses on the laws of inheritance",
+    "C": "rules on the sharing of war booty",
+    "D": "detailed rules on marriage and divorce"
+   },
+   "correct_answer": "A",
+   "explanation": "They deal mostly with Tawhid, the Hereafter and moral conduct. Laws on family and public life are found mainly in Madinan suwar.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain the revelation and preservation of the Qur'an",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Revelation of the Glorious (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-2-0001",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-2",
+   "topic": "Tafsir",
+   "subtopic": "Tafsir",
+   "question": "Tafsir means the",
+   "options": {
+    "A": "correct recitation of the Qur'an",
+    "B": "explanation of the Qur'an",
+    "C": "translation of the Hadith",
+    "D": "memorization of prayers"
+   },
+   "correct_answer": "B",
+   "explanation": "It makes the meanings of the verses clear. The science of correct recitation is Tajwid.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain the meaning and types of Tafsir",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Tafsir (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-2-0002",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-2",
+   "topic": "Tafsir",
+   "subtopic": "Tafsir",
+   "question": "Tafsir that depends on the Qur'an itself, the Hadith and reports from the Companions is called",
+   "options": {
+    "A": "Tafsir bid-dirayah",
+    "B": "Tafsir bil-isharah",
+    "C": "Tafsir bir-riwayah",
+    "D": "Tafsir bil-hawa"
+   },
+   "correct_answer": "C",
+   "explanation": "It is also known as Tafsir bil-ma'thur, explanation by transmitted reports. Tafsir bid-dirayah makes use of reasoned opinion based on knowledge.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the meaning and types of Tafsir",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Tafsir (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-3-0001",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-3",
+   "topic": "Introduction to Tajwid",
+   "subtopic": "Introduction to Tajwid",
+   "question": "The main purpose of Tajwid is to",
+   "options": {
+    "A": "explain the reasons for each revelation",
+    "B": "give each letter its right sound in recitation",
+    "C": "arrange the suwar by the order of revelation",
+    "D": "translate the Qur'an into other languages"
+   },
+   "correct_answer": "B",
+   "explanation": "It guards the reciter against errors that may change the meaning of the words.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain the importance of Tajwid",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Introduction to Tajwid (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-4-0001",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-4",
+   "topic": "Study of prescribed chapters with Arabic text",
+   "subtopic": "Study of prescribed chapters with Arabic text",
+   "question": "With which surah does the Qur'an open?",
+   "options": {
+    "A": "Al-Fatihah",
+    "B": "Al-Ikhlas",
+    "C": "An-Nas",
+    "D": "Al-Baqarah"
+   },
+   "correct_answer": "A",
+   "explanation": "Its name means the Opening. It has seven verses and is recited in every rak'ah of Salah.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Deduce lessons from prescribed suwar",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Study of the Arabic text of the following (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-4-0002",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-4",
+   "topic": "Study of prescribed chapters with Arabic text",
+   "subtopic": "Study of prescribed chapters with Arabic text",
+   "question": "Surat al-Asr teaches that all people are in loss except those who believe, do good deeds and urge one another to",
+   "options": {
+    "A": "wealth and power",
+    "B": "travel and trade",
+    "C": "silence and sleep",
+    "D": "truth and patience"
+   },
+   "correct_answer": "D",
+   "explanation": "This is the lesson of Q.103:1-3. Faith must be joined with action and mutual advice.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Deduce lessons from prescribed suwar",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Study of the Arabic text of the following (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-4-0003",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-4",
+   "topic": "Study of prescribed chapters with Arabic text",
+   "subtopic": "Study of prescribed chapters with Arabic text",
+   "question": "Surat al-Ma'un condemns those who pray but",
+   "options": {
+    "A": "recite the Qur'an slowly",
+    "B": "refuse small acts of kindness",
+    "C": "fast on extra days",
+    "D": "give Zakah in secret"
+   },
+   "correct_answer": "B",
+   "explanation": "Q.107 criticizes people who are careless of their prayers, pray to be seen and withhold ordinary help from neighbours.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Deduce lessons from prescribed suwar",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Study of the Arabic text of the following (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-4-0004",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-4",
+   "topic": "Study of prescribed chapters with Arabic text",
+   "subtopic": "Study of prescribed chapters with Arabic text",
+   "question": "Surat al-Masad speaks of the punishment of which opponent of the Prophet (SAW)?",
+   "options": {
+    "A": "Abu Jahl",
+    "B": "Abu Lahab",
+    "C": "Abu Sufyan",
+    "D": "Umayyah bn Khalaf"
+   },
+   "correct_answer": "B",
+   "explanation": "He was an uncle of the Prophet who opposed him strongly. His wife is also mentioned in the surah (Q.111).",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Deduce lessons from prescribed suwar",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Study of the Arabic text of the following (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-5-0001",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-5",
+   "topic": "Study of prescribed verses with Arabic text",
+   "subtopic": "Study of prescribed verses with Arabic text",
+   "question": "According to Surat al-Qadr, the Night of Power is better than",
+   "options": {
+    "A": "a hundred years",
+    "B": "seventy nights",
+    "C": "twelve months",
+    "D": "a thousand months"
+   },
+   "correct_answer": "D",
+   "explanation": "Q.97:3 states this. The surah says that the Qur'an was revealed on that night and that angels descend in it.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Deduce lessons from prescribed verses",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Study of the Arabic text of the following (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-5-0002",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-5",
+   "topic": "Study of prescribed verses with Arabic text",
+   "subtopic": "Study of prescribed verses with Arabic text",
+   "question": "Surat az-Zalzalah teaches that on the Last Day people will see",
+   "options": {
+    "A": "even the smallest good or evil they did",
+    "B": "only the good deeds they did in public",
+    "C": "only the sins of their own parents",
+    "D": "the wealth they left for their children"
+   },
+   "correct_answer": "A",
+   "explanation": "Q.99:7-8 speaks of deeds of an atom's weight. No action is too small to count.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Deduce lessons from prescribed verses",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Study of the Arabic text of the following (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-5-0003",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-5",
+   "topic": "Study of prescribed verses with Arabic text",
+   "subtopic": "Study of prescribed verses with Arabic text",
+   "question": "Surat ad-Duha tells the Prophet (SAW) not to be harsh to the",
+   "options": {
+    "A": "traveller",
+    "B": "orphan",
+    "C": "trader",
+    "D": "soldier"
+   },
+   "correct_answer": "B",
+   "explanation": "Q.93:9-10 also tells him not to drive away the one who asks. The Prophet himself had grown up as an orphan.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Deduce lessons from prescribed verses",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Study of the Arabic text of the following (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-5-0004",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-5",
+   "topic": "Study of prescribed verses with Arabic text",
+   "subtopic": "Study of prescribed verses with Arabic text",
+   "question": "Ayatul-Kursiyy is found in which surah?",
+   "options": {
+    "A": "Al-Imran",
+    "B": "An-Nisa",
+    "C": "Al-Baqarah",
+    "D": "Yasin"
+   },
+   "correct_answer": "C",
+   "explanation": "It is verse 255 of the second surah and describes the greatness, knowledge and power of Allah.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Deduce lessons from prescribed verses",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Study of the Arabic text of the following (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-6-0001",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-6",
+   "topic": "Hadith",
+   "subtopic": "Hadith",
+   "question": "The chain of people who passed on a Hadith is called its",
+   "options": {
+    "A": "Matn",
+    "B": "Sunnah",
+    "C": "Tafsir",
+    "D": "Isnad"
+   },
+   "correct_answer": "D",
+   "explanation": "Scholars examine the honesty and memory of each reporter in the chain. The Matn is the text of the Hadith.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain the history, classification and texts of Hadith",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Study of (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-6-0002",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-6",
+   "topic": "Hadith",
+   "subtopic": "Hadith",
+   "question": "Al-Muwatta was compiled by",
+   "options": {
+    "A": "Imam Bukhari",
+    "B": "Imam Muslim",
+    "C": "Imam Abu Dawud",
+    "D": "Imam Malik"
+   },
+   "correct_answer": "D",
+   "explanation": "Malik bn Anas lived in Madinah. His book is one of the earliest collections of Hadith and legal opinions.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the history, classification and texts of Hadith",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Study of (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-6-0003",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-6",
+   "topic": "Hadith",
+   "subtopic": "Hadith",
+   "question": "A Hadith whose chain is broken or contains an unreliable reporter is classed as",
+   "options": {
+    "A": "Da'if",
+    "B": "Sahih",
+    "C": "Hasan",
+    "D": "Qudsi"
+   },
+   "correct_answer": "A",
+   "explanation": "Da'if means weak. A Sahih Hadith has a complete chain of trustworthy reporters with good memory.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain the history, classification and texts of Hadith",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Study of (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-6-0004",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-6",
+   "topic": "Hadith",
+   "subtopic": "Hadith",
+   "question": "The first Hadith in an-Nawawi's collection teaches that actions are judged by",
+   "options": {
+    "A": "appearance",
+    "B": "intentions",
+    "C": "results",
+    "D": "age"
+   },
+   "correct_answer": "B",
+   "explanation": "Each person receives what he intended. An act of worship done to please people therefore has no reward from Allah.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Explain the history, classification and texts of Hadith",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Study of (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-6-0005",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-6",
+   "topic": "Hadith",
+   "subtopic": "Hadith",
+   "question": "Which collection is by Imam Muhammad bn Isma'il, who is regarded as the most careful of the six collectors?",
+   "options": {
+    "A": "Sahih Muslim",
+    "B": "Sahih al-Bukhari",
+    "C": "Sunan Ibn Majah",
+    "D": "Sunan an-Nasa'i"
+   },
+   "correct_answer": "B",
+   "explanation": "He selected his Hadith from a very large number after strict examination of the reporters.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the history, classification and texts of Hadith",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Study of (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-7-0001",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-7",
+   "topic": "Moral lessons in the Qur'an and Hadith",
+   "subtopic": "Moral lessons in the Qur'an and Hadith",
+   "question": "In Surat Luqman, what did Luqman first warn his son against?",
+   "options": {
+    "A": "Associating partners with Allah",
+    "B": "Eating too much food",
+    "C": "Travelling alone at night",
+    "D": "Spending money on clothes"
+   },
+   "correct_answer": "A",
+   "explanation": "Q.31:13 calls it a great wrong. He later advised him on prayer, patience and humility.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Apply moral teachings to life",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Moral lessons in the Glorious (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-7-0002",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-7",
+   "topic": "Moral lessons in the Qur'an and Hadith",
+   "subtopic": "Moral lessons in the Qur'an and Hadith",
+   "question": "A trader gives an official money so that he may win a contract unfairly. The act is condemned in Islam as",
+   "options": {
+    "A": "charity",
+    "B": "bribery",
+    "C": "a loan",
+    "D": "a dowry"
+   },
+   "correct_answer": "B",
+   "explanation": "Q.2:188 forbids people to consume one another's wealth unjustly and to offer it to judges in order to take what belongs to others.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Apply moral teachings to life",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Moral lessons in the Glorious (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-7-0003",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-7",
+   "topic": "Moral lessons in the Qur'an and Hadith",
+   "subtopic": "Moral lessons in the Qur'an and Hadith",
+   "question": "The Hadith that everyone is a shepherd and will be asked about his flock teaches",
+   "options": {
+    "A": "farming",
+    "B": "poverty",
+    "C": "responsibility",
+    "D": "silence"
+   },
+   "correct_answer": "C",
+   "explanation": "Rulers, parents and servants will each answer for those in their care.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Apply moral teachings to life",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Moral lessons in the Glorious (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-7-0004",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-7",
+   "topic": "Moral lessons in the Qur'an and Hadith",
+   "subtopic": "Moral lessons in the Qur'an and Hadith",
+   "question": "According to Q.49:13, the most honoured person in the sight of Allah is the one who is",
+   "options": {
+    "A": "richest",
+    "B": "strongest",
+    "C": "most pious",
+    "D": "oldest"
+   },
+   "correct_answer": "C",
+   "explanation": "People were made into nations and tribes to know one another. Race and wealth do not make anyone better.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Apply moral teachings to life",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Moral lessons in the Glorious (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-8-0001",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-8",
+   "topic": "Tawhid",
+   "subtopic": "Tawhid",
+   "question": "Tawhid means belief in",
+   "options": {
+    "A": "the oneness of Allah",
+    "B": "the Day of Judgement",
+    "C": "the books of Allah",
+    "D": "the angels of Allah"
+   },
+   "correct_answer": "A",
+   "explanation": "It is the foundation of Islam and is stated in the first part of Kalimatush-Shahadah.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain the oneness of Allah and what opposes it",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: FIQH (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-8-0002",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-8",
+   "topic": "Tawhid",
+   "subtopic": "Tawhid",
+   "question": "A man who believes that a charm, and not Allah, protects him from harm is guilty of",
+   "options": {
+    "A": "sawm",
+    "B": "shurah",
+    "C": "sadaqah",
+    "D": "shirk"
+   },
+   "correct_answer": "D",
+   "explanation": "Shirk is giving to others what belongs to Allah alone. Q.4:48 describes it as a sin that is not forgiven if a person dies without repenting.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain the oneness of Allah and what opposes it",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: FIQH (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-8-0003",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-8",
+   "topic": "Tawhid",
+   "subtopic": "Tawhid",
+   "question": "Q.33:40 describes Muhammad (SAW) as the Seal of the Prophets. This means that",
+   "options": {
+    "A": "he was the first of the prophets",
+    "B": "he was sent to the Arabs alone",
+    "C": "no prophet will come after him",
+    "D": "he signed letters to other rulers"
+   },
+   "correct_answer": "C",
+   "explanation": "The verse teaches the finality of his Prophethood. His message is for all people, as Q.34:28 shows.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Explain the oneness of Allah and what opposes it",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: FIQH (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-9-0001",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-9",
+   "topic": "Articles of faith",
+   "subtopic": "Articles of faith",
+   "question": "Which angel brought revelation to the prophets?",
+   "options": {
+    "A": "Mika'il",
+    "B": "Israfil",
+    "C": "Malik",
+    "D": "Jibril"
+   },
+   "correct_answer": "D",
+   "explanation": "Jibril is also called Ruhul-Amin, the trustworthy spirit. Israfil is to blow the trumpet on the Last Day.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the articles of faith",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Articles of faith (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-9-0002",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-9",
+   "topic": "Articles of faith",
+   "subtopic": "Articles of faith",
+   "question": "The scripture given to Prophet Dawud (AS) was the",
+   "options": {
+    "A": "Tawrah",
+    "B": "Injil",
+    "C": "Suhuf",
+    "D": "Zabur"
+   },
+   "correct_answer": "D",
+   "explanation": "The Tawrah was given to Musa and the Injil to Isa. The Suhuf, or scrolls, are linked with Ibrahim.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the articles of faith",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Articles of faith (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-9-0003",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-9",
+   "topic": "Articles of faith",
+   "subtopic": "Articles of faith",
+   "question": "Which of these prophets is NOT counted among the Ulul-Azmi?",
+   "options": {
+    "A": "Nuh",
+    "B": "Sulayman",
+    "C": "Ibrahim",
+    "D": "Isa"
+   },
+   "correct_answer": "B",
+   "explanation": "The Ulul-Azmi, the prophets of firm resolve, are commonly given as Nuh, Ibrahim, Musa, Isa and Muhammad.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Explain the articles of faith",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Articles of faith (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-10-0001",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-10",
+   "topic": "Ibadat and their types",
+   "subtopic": "Ibadat and their types",
+   "question": "How many times a day is a Muslim required to observe the obligatory Salah?",
+   "options": {
+    "A": "Five",
+    "B": "Three",
+    "C": "Seven",
+    "D": "Two"
+   },
+   "correct_answer": "A",
+   "explanation": "The five prayers are Subh, Zuhr, Asr, Maghrib and Isha, each with its own fixed time.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain acts of worship and their rules",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: and their types (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-10-0002",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-10",
+   "topic": "Ibadat and their types",
+   "subtopic": "Ibadat and their types",
+   "question": "What is the total number of rak'ah in the five daily obligatory prayers?",
+   "options": {
+    "A": "15",
+    "B": "20",
+    "C": "17",
+    "D": "13"
+   },
+   "correct_answer": "C",
+   "explanation": "The numbers are 2 for Subh, 4 for Zuhr, 4 for Asr, 3 for Maghrib and 4 for Isha, which add up to 17.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Explain acts of worship and their rules",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: and their types (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2+4+4+3+4"
+   }
+  },
+  {
+   "id": "IRS-10-0003",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-10",
+   "topic": "Ibadat and their types",
+   "subtopic": "Ibadat and their types",
+   "question": "A Muslim who cannot find water before Salah should perform",
+   "options": {
+    "A": "ghusl",
+    "B": "istinja",
+    "C": "tayammum",
+    "D": "wudu"
+   },
+   "correct_answer": "C",
+   "explanation": "Tayammum uses clean earth in place of water and is allowed in Q.5:6. It ends when water becomes available.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain acts of worship and their rules",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: and their types (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-10-0004",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-10",
+   "topic": "Ibadat and their types",
+   "subtopic": "Ibadat and their types",
+   "question": "Zakatul-fitr is given at the end of",
+   "options": {
+    "A": "the Hajj",
+    "B": "every Friday prayer",
+    "C": "the harvest",
+    "D": "the fast of Ramadan"
+   },
+   "correct_answer": "D",
+   "explanation": "It should be given before the Id prayer so that the poor can share in the joy of the day.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain acts of worship and their rules",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: and their types (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-10-0005",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-10",
+   "topic": "Ibadat and their types",
+   "subtopic": "Ibadat and their types",
+   "question": "How many groups of people are entitled to receive Zakah according to Q.9:60?",
+   "options": {
+    "A": "Five",
+    "B": "Seven",
+    "C": "Ten",
+    "D": "Eight"
+   },
+   "correct_answer": "D",
+   "explanation": "They include the poor, the needy, those who collect it, those in debt and the stranded traveller.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain acts of worship and their rules",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: and their types (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-10-0006",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-10",
+   "topic": "Ibadat and their types",
+   "subtopic": "Ibadat and their types",
+   "question": "A pilgrim performs Umrah in the months of Hajj, comes out of Ihram and later enters Ihram again for Hajj in the same year. This type of Hajj is",
+   "options": {
+    "A": "Ifrad",
+    "B": "Tamattu'",
+    "C": "Qiran",
+    "D": "Wada'"
+   },
+   "correct_answer": "B",
+   "explanation": "In Qiran, one Ihram serves for Umrah and Hajj together. Ifrad is Hajj performed alone.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain acts of worship and their rules",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: and their types (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-10-0007",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-10",
+   "topic": "Ibadat and their types",
+   "subtopic": "Ibadat and their types",
+   "question": "Standing at which place on the ninth day of Dhul-Hijjah is an essential part of Hajj?",
+   "options": {
+    "A": "Mina",
+    "B": "Muzdalifah",
+    "C": "Arafah",
+    "D": "Quba"
+   },
+   "correct_answer": "C",
+   "explanation": "Anyone who misses the standing at Arafah has missed the Hajj of that year.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain acts of worship and their rules",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: and their types (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-11-0001",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-11",
+   "topic": "Family matters",
+   "subtopic": "Family matters",
+   "question": "The gift which a husband must give to his wife as a condition of marriage is",
+   "options": {
+    "A": "zakah",
+    "B": "jizyah",
+    "C": "sadaq",
+    "D": "fidyah"
+   },
+   "correct_answer": "C",
+   "explanation": "Sadaq, also called mahr, belongs to the wife herself. Q.4:4 commands that it be given.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain marriage, divorce and inheritance",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Family Matters (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-11-0002",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-11",
+   "topic": "Family matters",
+   "subtopic": "Family matters",
+   "question": "A form of divorce in which the wife asks for release and returns the dower or pays compensation is",
+   "options": {
+    "A": "Talaq",
+    "B": "Li'an",
+    "C": "Khul'",
+    "D": "Ila"
+   },
+   "correct_answer": "C",
+   "explanation": "Talaq is pronounced by the husband. Li'an follows an accusation of adultery made without witnesses.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain marriage, divorce and inheritance",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Family Matters (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-11-0003",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-11",
+   "topic": "Family matters",
+   "subtopic": "Family matters",
+   "question": "What is the length of the Iddah of a widow who is not pregnant?",
+   "options": {
+    "A": "Four months and ten days",
+    "B": "Three months",
+    "C": "Forty days",
+    "D": "One full year from his death"
+   },
+   "correct_answer": "A",
+   "explanation": "Q.2:234 states the period. A pregnant woman's Iddah ends when she gives birth.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain marriage, divorce and inheritance",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Family Matters (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-11-0004",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-11",
+   "topic": "Family matters",
+   "subtopic": "Family matters",
+   "question": "A man dies and leaves a wife and children. What fraction of the estate does the wife receive?",
+   "options": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{1}{2}$",
+    "C": "$\\frac{1}{8}$",
+    "D": "$\\frac{1}{6}$"
+   },
+   "correct_answer": "C",
+   "explanation": "By Q.4:12 the wife takes one-eighth when the man leaves children and one-fourth when he leaves none, after debts and bequests are settled.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Explain marriage, divorce and inheritance",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Family Matters (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-12-0001",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-12",
+   "topic": "Sources and schools of law",
+   "subtopic": "Sources and schools of law",
+   "question": "The founder of the school of law most widely followed in Nigeria is",
+   "options": {
+    "A": "Imam Abu Hanifah",
+    "B": "Imam ash-Shafi'i",
+    "C": "Imam Ahmad bn Hanbal",
+    "D": "Imam Malik"
+   },
+   "correct_answer": "D",
+   "explanation": "The Maliki school spread to West Africa through North African scholars and traders.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify sources and schools of Islamic law",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Sources and Schools of Law (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-12-0002",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-12",
+   "topic": "Sources and schools of law",
+   "subtopic": "Sources and schools of law",
+   "question": "The agreement of qualified Muslim scholars on a point of law is known as",
+   "options": {
+    "A": "Qiyas",
+    "B": "Ijma'",
+    "C": "Sunnah",
+    "D": "Fatwa"
+   },
+   "correct_answer": "B",
+   "explanation": "Qiyas is reasoning by analogy from a known ruling. The Qur'an and Sunnah are the two primary sources.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify sources and schools of Islamic law",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Sources and Schools of Law (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-13-0001",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-13",
+   "topic": "Islamic economic system",
+   "subtopic": "Islamic economic system",
+   "question": "A man lends ₦10,000 on condition that ₦12,000 will be paid back. The extra ₦2,000 is",
+   "options": {
+    "A": "riba",
+    "B": "zakah",
+    "C": "sadaqah",
+    "D": "ghanimah"
+   },
+   "correct_answer": "A",
+   "explanation": "Any increase fixed as a condition of a loan is riba, which is forbidden in Q.2:275-280.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain Islamic economic principles",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Islamic Economic System (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-13-0002",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-13",
+   "topic": "Islamic economic system",
+   "subtopic": "Islamic economic system",
+   "question": "A seller who gives short measure to customers is guilty of what the Qur'an calls",
+   "options": {
+    "A": "tatfif",
+    "B": "ihtikar",
+    "C": "shurah",
+    "D": "tawbah"
+   },
+   "correct_answer": "A",
+   "explanation": "Q.83:1-3 warns those who take full measure for themselves but give less to others. Ihtikar is hoarding.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain Islamic economic principles",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Islamic Economic System (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-14-0001",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-14",
+   "topic": "Islamic political system",
+   "subtopic": "Islamic political system",
+   "question": "The principle of Shurah requires a leader to",
+   "options": {
+    "A": "consult others before taking decisions",
+    "B": "rule without asking for any advice",
+    "C": "pass his office to his eldest son",
+    "D": "collect equal tax from every person"
+   },
+   "correct_answer": "A",
+   "explanation": "Q.3:159 and Q.42:38 encourage mutual consultation in the affairs of the community.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain principles of Islamic government",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Islamic Political System (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-15-0001",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-15",
+   "topic": "Pre-Islamic Arabia",
+   "subtopic": "Pre-Islamic Arabia",
+   "question": "A cruel practice of some Arabs in the Jahiliyyah period that Islam abolished was",
+   "options": {
+    "A": "burying baby girls alive",
+    "B": "entertaining guests",
+    "C": "trading with Syria",
+    "D": "composing poems"
+   },
+   "correct_answer": "A",
+   "explanation": "The practice is condemned in Q.81:8-9. Hospitality was a good custom that Islam approved.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe Jahiliyyah practices and Islamic reforms",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Pre-Islamic Arabia (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-16-0001",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-16",
+   "topic": "The life of Prophet Muhammad (SAW)",
+   "subtopic": "The life of Prophet Muhammad (SAW)",
+   "question": "The first wife of Prophet Muhammad (SAW) was",
+   "options": {
+    "A": "A'ishah",
+    "B": "Hafsah",
+    "C": "Khadijah",
+    "D": "Zaynab"
+   },
+   "correct_answer": "C",
+   "explanation": "She was a trader in Makkah and the first person to accept Islam. She supported him after the first revelation.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Narrate and interpret events in the Prophet's life",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: The Life of Prophet Muhammad (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-16-0002",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-16",
+   "topic": "The life of Prophet Muhammad (SAW)",
+   "subtopic": "The life of Prophet Muhammad (SAW)",
+   "question": "The Muslims suffered a setback at the battle of Uhud mainly because",
+   "options": {
+    "A": "they had no swords or shields",
+    "B": "the battle took place at night",
+    "C": "the Prophet was not with them",
+    "D": "the archers left their position"
+   },
+   "correct_answer": "D",
+   "explanation": "The archers left the hill to gather booty, and the Quraysh cavalry attacked from behind.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Narrate and interpret events in the Prophet's life",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: The Life of Prophet Muhammad (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-16-0003",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-16",
+   "topic": "The life of Prophet Muhammad (SAW)",
+   "subtopic": "The life of Prophet Muhammad (SAW)",
+   "question": "Whose suggestion was it to dig a trench round Madinah in the battle of Khandaq?",
+   "options": {
+    "A": "Umar bn al-Khattab",
+    "B": "Hamzah bn Abdul-Muttalib",
+    "C": "Uthman bn Affan",
+    "D": "Salman al-Farisi"
+   },
+   "correct_answer": "D",
+   "explanation": "The method was known in his native Persia. The trench stopped the cavalry of the allied tribes.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Narrate and interpret events in the Prophet's life",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: The Life of Prophet Muhammad (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-16-0004",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-16",
+   "topic": "The life of Prophet Muhammad (SAW)",
+   "subtopic": "The life of Prophet Muhammad (SAW)",
+   "question": "The Treaty of al-Hudaybiyyah is regarded as a victory for the Muslims because it",
+   "options": {
+    "A": "allowed them to enter Makkah that same day",
+    "B": "gave them peace in which Islam could spread",
+    "C": "made the Quraysh pay them a yearly tax",
+    "D": "ended the need for prayer during journeys"
+   },
+   "correct_answer": "B",
+   "explanation": "Although some of its terms seemed unfair, many people accepted Islam in the peaceful period that followed.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Narrate and interpret events in the Prophet's life",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: The Life of Prophet Muhammad (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-17-0001",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-17",
+   "topic": "The Rightly Guided Caliphs",
+   "subtopic": "The Rightly Guided Caliphs",
+   "question": "Under which Caliph was a standard copy of the Qur'an sent to the main cities of the Muslim state?",
+   "options": {
+    "A": "Abu Bakr as-Siddiq",
+    "B": "Umar bn al-Khattab",
+    "C": "Uthman bn Affan",
+    "D": "Ali bn Abi Talib"
+   },
+   "correct_answer": "C",
+   "explanation": "Differences in recitation had appeared in distant provinces. The first collection into one volume had been made under Abu Bakr.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Assess the work of the Caliphs",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: The Rightly Guided Caliphs (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-17-0002",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-17",
+   "topic": "The Rightly Guided Caliphs",
+   "subtopic": "The Rightly Guided Caliphs",
+   "question": "Which Caliph introduced the Hijrah calendar?",
+   "options": {
+    "A": "Abu Bakr as-Siddiq",
+    "B": "Uthman bn Affan",
+    "C": "Ali bn Abi Talib",
+    "D": "Umar bn al-Khattab"
+   },
+   "correct_answer": "D",
+   "explanation": "The Muslim era was counted from the year of the Hijrah. He also set up registers for paying soldiers.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Assess the work of the Caliphs",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: The Rightly Guided Caliphs (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-18-0001",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-18",
+   "topic": "Early contact of Islam with Africa",
+   "subtopic": "Early contact of Islam with Africa",
+   "question": "The king who gave protection to the Muslims who fled to Abyssinia was called the",
+   "options": {
+    "A": "Khedive",
+    "B": "Mansa",
+    "C": "Caesar",
+    "D": "Negus"
+   },
+   "correct_answer": "D",
+   "explanation": "The Christian ruler, an-Najashi in Arabic, refused to hand them over to the messengers of the Quraysh.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Trace the spread of Islam to Africa",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Early contact of Islam with Africa (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-18-0002",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-18",
+   "topic": "Early contact of Islam with Africa",
+   "subtopic": "Early contact of Islam with Africa",
+   "question": "The commander who led the Muslim army into Egypt in the time of Caliph Umar was",
+   "options": {
+    "A": "Khalid bn al-Walid",
+    "B": "Amr bn al-As",
+    "C": "Uqbah bn Nafi'",
+    "D": "Tariq bn Ziyad"
+   },
+   "correct_answer": "B",
+   "explanation": "He entered Egypt about 640 CE and founded Fustat. Tariq led the army that crossed into Spain.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Trace the spread of Islam to Africa",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Early contact of Islam with Africa (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-19-0001",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-19",
+   "topic": "The impact of Islam in West Africa",
+   "subtopic": "The impact of Islam in West Africa",
+   "question": "Which ruler of Mali became famous for his pilgrimage to Makkah in 1324?",
+   "options": {
+    "A": "Mansa Musa",
+    "B": "Sundiata Keita",
+    "C": "Askia Muhammad",
+    "D": "Sunni Ali"
+   },
+   "correct_answer": "A",
+   "explanation": "He travelled with much gold and returned with scholars and an architect. Askia Muhammad ruled Songhai.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Assess the influence of Islam in West Africa",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: The Impact of Islam in West Africa (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-20-0001",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-20",
+   "topic": "Contributions of Islam to education",
+   "subtopic": "Contributions of Islam to education",
+   "question": "Sankore, a famous centre of Islamic learning in West Africa, was in",
+   "options": {
+    "A": "Timbuktu",
+    "B": "Kano",
+    "C": "Gao",
+    "D": "Sokoto"
+   },
+   "correct_answer": "A",
+   "explanation": "Students and scholars came to it from many places. Ahmad Baba was one of its best-known scholars.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Assess Muslim contributions to learning",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Contributions of Islam to Education (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "IRS-20-0002",
+   "subject": "Islamic Studies",
+   "topic_code": "IRS-20",
+   "topic": "Contributions of Islam to education",
+   "subtopic": "Contributions of Islam to education",
+   "question": "Al-Qanun fit-Tibb, a famous book on medicine, was written by",
+   "options": {
+    "A": "Ibn Sina",
+    "B": "Al-Ghazali",
+    "C": "Ibn Khaldun",
+    "D": "Ibn Rushd"
+   },
+   "correct_answer": "A",
+   "explanation": "The book was used in the medical schools of Europe for centuries. Ibn Khaldun wrote on history and society.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Assess Muslim contributions to learning",
+   "syllabus_reference": "JAMB 2027 Islamic Studies syllabus: Contributions of Islam to Education (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

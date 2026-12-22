@@ -3,6 +3,12 @@
 Date: 20–21 Dec 2026. Branch: `feat/neon-production-hardening`. Production database: **migrations 004–009 applied on
 21 Dec 2026 ~04:15 UTC with the owner's approval** (see "Production rollout" below).
 
+## Update, 22 Dec 2026: still **NO-GO**
+
+The app role now has its own login and Phases 7 and 8 are merged. What still blocks launch: 6-hour backups with no snapshots,
+no branch protection, and the live role and Vercel settings not reconfirmed. See `NEON_PRODUCTION_READINESS_AUDIT.md`.
+The sections below are the record of 20–21 December.
+
 ## Recommendation: **NO-GO** for switching school features on in production (migrations now applied)
 
 The code, migrations and security boundary are ready and verified on a copy of production. Production now has

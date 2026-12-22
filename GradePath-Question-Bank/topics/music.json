@@ -1,0 +1,148 @@
+{
+  "subject": "Music",
+  "code": "MUS",
+  "slug": "music",
+  "target": 800,
+  "topics": [
+    {
+      "code": "MUS-A1",
+      "title": "The staff, clefs, notes and rests",
+      "target": 50,
+      "syllabus_heading": "The staff",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "MUS-A2",
+      "title": "Time signature",
+      "target": 33,
+      "syllabus_heading": "Time-signature",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "MUS-A3",
+      "title": "Key signatures and scales",
+      "target": 50,
+      "syllabus_heading": "Key-signatures and scales",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "MUS-A4",
+      "title": "Keyboard setting and enharmonic equivalents",
+      "target": 25,
+      "syllabus_heading": "enharmonic",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "MUS-A5",
+      "title": "Intervals",
+      "target": 42,
+      "syllabus_heading": "Intervals",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "MUS-A6",
+      "title": "Musical terms, signs and abbreviations",
+      "target": 33,
+      "syllabus_heading": "Definition of simple musical terms",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "MUS-A7",
+      "title": "Transcription",
+      "target": 25,
+      "syllabus_heading": "Transcription of music from staff",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "MUS-B1",
+      "title": "Triads and chord progressions",
+      "target": 50,
+      "syllabus_heading": "Triads and their inversions",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "MUS-B2",
+      "title": "Kinds of motion",
+      "target": 17,
+      "syllabus_heading": "Kinds of motion",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "MUS-B3",
+      "title": "Cadences",
+      "target": 33,
+      "syllabus_heading": "Cadences in major keys",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "MUS-B4",
+      "title": "Non-harmonic tones",
+      "target": 17,
+      "syllabus_heading": "Non-harmonic tones",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "MUS-B5",
+      "title": "Modulation and elementary composition",
+      "target": 33,
+      "syllabus_heading": "Modulation",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "MUS-C1",
+      "title": "Nigerian folksongs and traditional music",
+      "target": 50,
+      "syllabus_heading": "Nigerian folksongs",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "MUS-C2",
+      "title": "African instruments and classification",
+      "target": 50,
+      "syllabus_heading": "INSTRUMENTS",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "MUS-C3",
+      "title": "Nigerian and African traditional and popular musicians",
+      "target": 50,
+      "syllabus_heading": "Evolution and Development of African Popular",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "MUS-C4",
+      "title": "Nigerian and African art musicians",
+      "target": 42,
+      "syllabus_heading": "Knowledge of the lives and music",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "MUS-D1",
+      "title": "Historical development of Western music and composers",
+      "target": 75,
+      "syllabus_heading": "Historical development of Western music",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "MUS-D2",
+      "title": "Music forms and media",
+      "target": 50,
+      "syllabus_heading": "MUSIC FORMS AND MEDIA",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "MUS-E1",
+      "title": "Black musicians and African-American forms",
+      "target": 50,
+      "syllabus_heading": "An overview of the following black musicians",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "MUS-E2",
+      "title": "Nationalism in Nigerian music",
+      "target": 25,
+      "syllabus_heading": "nationalism in Nigerian music",
+      "syllabus_pdf_page": 7
+    }
+  ]
+}
