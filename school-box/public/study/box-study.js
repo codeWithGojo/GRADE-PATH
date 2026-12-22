@@ -22,7 +22,6 @@
     localStorage.setItem(OWNER, box.id);
   } else if (local !== box.base) { clear(); fill(box.work); localStorage.removeItem(DIRTY); } // newer work came from another device
   localStorage.setItem(BASE, String(box.base));
-  if (!localStorage.getItem("gradepath-v2") && !box.work) document.documentElement.dataset.boxNew = "1";
   delete box.work;
 
   let timer = 0, saving = false, stopped = false, note = null;
@@ -76,6 +75,8 @@
     });
     bar.append(who, note, leave);
     document.body.prepend(bar);
+    const foot = document.querySelector(".workspace-footer span:last-child");
+    if (foot) foot.textContent = "Your work is saved on your school's exam server.";
     if (localStorage.getItem(DIRTY)) save();
   });
 })();

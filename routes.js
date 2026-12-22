@@ -19,7 +19,7 @@
     { page: "history", path: "/nigerian-history", title: "Nigerian History: kingdoms, peoples and events", description: "Source-cited Nigerian history with study notes, maps, timelines and exam-style questions, from Nok to the Fourth Republic." },
     { page: "formulas", path: "/formulas", title: "Formula library with step-by-step calculators", description: "Physics, chemistry, maths and engineering formulas with symbols, units, worked examples and calculators." },
     { page: "schools", path: "/for-schools", title: "GradePath for schools: offline CBT mock days", description: "Run JAMB-style CBT mocks on your school's own network, no internet needed." },
-    { page: "download", path: "/download", title: "Download School Box for Windows", description: "Free Windows app that runs CBT exams and a study room on your school's own network, with no internet needed." },
+    { page: "download", path: "/download", title: "Download School Box for Windows", description: "Free Windows app that runs CBT exams on your school's own network, with no internet needed." },
     { page: "parents", path: "/parents", title: "Parents: your children's school progress", description: "See the results, report cards and notices your child's school shares with you on GradePath." },
     { page: "myschool", path: "/my-school", title: "My school: timetable, assignments and results", description: "See your class timetable, hand in assignments and view the results your school has published." },
     { page: "apply", path: "/apply", title: "Apply to a school", description: "Apply for a school place online, send documents and check the decision with your application code." },

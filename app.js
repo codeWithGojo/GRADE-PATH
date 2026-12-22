@@ -3,7 +3,7 @@
   "use strict";
   const C = window.GradePathCore;
   const catalog = window.GradePathCatalog;
-  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  if (!window.GradePathBox && "serviceWorker" in navigator && location.protocol !== "file:") {
     window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
   }
   const byId = id => document.getElementById(id);

@@ -321,7 +321,7 @@
     const closed = live.exam.status === "closed";
     $("live-where").textContent = closed ? "Stopped at" : "Now on";
     if (closed) clearInterval(liveTimer);
-    status("live-summary", closed ? "This exam is closed. " + done + " of " + list.length + " papers submitted and marked." : list.length + " started · " + online + " online · " + done + " submitted" + (live.exam.paused ? " · EXAM PAUSED" : ""));
+    status("live-summary", closed ? "This exam is closed. " + done + " submitted and marked." : list.length + " started · " + online + " online · " + done + " submitted" + (live.exam.paused ? " · EXAM PAUSED" : ""));
     const keyed = (key, node) => { node.dataset.key = key; return node; };
     const actions = [];
     if (live.exam.status === "draft") actions.push(keyed("open", button("Open exam", () => act("/open"), "primary")));
@@ -601,6 +601,7 @@
     offline: "No AI is connected, so the assistant searches GradePath's library. Connect an AI in the School Box window, under Study room."
   };
   function drawStudy(study) {
+    $("study-card").hidden = !can("admin");
     $("st-room").checked = study.room; $("st-assistant").checked = study.assistant; $("st-limit").value = study.perDay;
     $("st-route").textContent = ROUTES[study.route] + (study.lastError ? " " + study.lastError : "");
     const [text, tone] = { open: ["Open", "on"], exam: ["Closed for an exam", "warn"], off: ["Off", ""], unavailable: ["Not available", "off"] }[study.state];
@@ -611,7 +612,7 @@
     return "Saved.";
   }, "Saving…");
   function loadSettings() {
-    $("study-card").hidden = !can("admin");
+    $("study-card").hidden = true; // shown once filled in, so Save can't switch everything off
     if (can("admin")) api("/study").then(drawStudy).catch(failed);
     $("p-user").value = me.loginId || ""; status("pin-status", "");
     facts($("account-facts"), [["Name", me.name], ["Staff ID", me.loginId || "–"], ["Role", me.role]]);

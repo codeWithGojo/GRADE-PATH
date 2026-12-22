@@ -44,8 +44,8 @@ export function createStudy({ service, assistant, clock = () => Date.now(), site
     response.set({ "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Cache-Control": "no-store", "Content-Security-Policy": POLICY });
     next();
   });
-  app.get("/box-study.css", (request, response) => response.sendFile(own("box-study.css")));
-  app.get("/box-locked.js", (request, response) => response.sendFile(own("box-locked.js")));
+  app.get("/box-study.css", (request, response) => response.sendFile("box-study.css", { root: own("") }));
+  app.get("/box-locked.js", (request, response) => response.sendFile("box-locked.js", { root: own("") }));
 
   const page = (response, status, message) => response.status(status).type("html").send(readFileSync(own("locked.html"), "utf8").replace("{{message}}", message).replace("{{exam}}", examPort));
   app.get("/enter", (request, response) => {
