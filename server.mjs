@@ -29,6 +29,7 @@ import { createIntelligence } from "./server/intelligence.mjs";
 import { createPlatform } from "./server/platform.mjs";
 import { createGuardians } from "./server/guardians.mjs";
 import { createChannels } from "./server/digest.mjs";
+import { createSchoolFeatures } from "./server/school-routes.mjs";
 export const staticFiles = new Map([
   ...Routes.routes.map(route => [route.path, "index.html"]),
   ["/", "index.html"], ["/index.html", "index.html"], ["/sw.js","sw.js"], ["/surfaces.js","surfaces.js"], ["/pal-mascot.js","pal-mascot.js"], ["/robots.txt", "robots.txt"], ["/sitemap.xml", "sitemap.xml"],
@@ -146,6 +147,7 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
   const mailer = createMailer(config.mail ?? {}, fetcher);
   /* Phase 6: guardians need a verified email wherever email is set up; notices go by email first (WhatsApp/SMS stubs). */
   const guardians = tenancy ? createGuardians(tenancy, academics, { channels: createChannels({ mailer }), publicOrigin: config.publicOrigin, requireVerifiedEmail: mailer.enabled }) : null;
+  const features = tenancy ? createSchoolFeatures(tenancy, { guardians, academics }) : null;
   const clientIp = request => (config.trustProxy && String(request.headers["x-gradepath-client-ip"] || "").slice(0, 64))
     || request.socket.remoteAddress || "unknown";
 
@@ -238,6 +240,14 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       if (report) logEvent("error", "client_error", report);
       response.writeHead(204, { "Cache-Control": "no-store" });
       response.end();
+      return;
+    }
+    /* Applying to a school needs no account (server/school-routes.mjs). */
+    if (pathname.startsWith("/api/admissions/") || pathname.startsWith("/api/applications/")) {
+      needSchools();
+      const result = await features.publicRoute({ pathname, method, ip: clientIp(request), body: size => jsonBody(request, size), limit });
+      if (!result) throw new AppError(404, "Page not found.");
+      json(response, ...result);
       return;
     }
     const user = await userFromSession(db, request);
@@ -478,6 +488,13 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       json(response, 200, await schoolCore.acceptInvite(user, await jsonBody(request, 500)));
       return;
     }
+    if (/^\/api\/(student($|\/)|guardian\/children\/[\w-]+\/(record|messages|files))/.test(pathname)) {
+      needSchools();
+      const result = await features.personalRoute({ pathname, method, user, body: size => jsonBody(request, size), limit });
+      if (!result) throw new AppError(404, "Page not found.");
+      json(response, 200, result);
+      return;
+    }
     /* Phase 6, guardian side: only the signed-in user's own consented links reach any student (server/guardians.mjs). */
     const guardianRoute = /^\/api\/guardian\/(preview|accept|preferences|children)(?:\/([\w-]{1,64})(?:\/(respond|withdraw|report-cards)(?:\/([\w-]{1,64}))?)?)?$/.exec(pathname);
     if (guardianRoute || pathname === "/api/notifications" || pathname === "/api/notifications/read") {
@@ -506,6 +523,7 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       const body = size => jsonBody(request, size);
       const query = new URL(request.url, "http://localhost").searchParams;
       const routes = {
+        ...features.schoolRoutes({ user, schoolId, itemId, query, body, limit }),
         "GET devices": async () => ({ devices: await devices.list(user, schoolId) }),
         "POST devices": async () => { await limit("device-issue-" + user.id, 20, 3_600_000); return [201, await devices.issue(user, schoolId, await body(1000))]; },
         "POST devices/:id/revoke": async () => ({ device: await devices.revoke(user, schoolId, itemId) }),

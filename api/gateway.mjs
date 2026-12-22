@@ -4,7 +4,7 @@ const paths = new Set([
   "tutor", "client-error", "billing/start", "billing/verify", "billing/manage", "webhooks/paystack"
 ]);
 /* School and School Box routes carry ids, so they are matched by shape rather than listed. */
-const schoolPaths = /^(schools(\/[\w-]{1,64}\/[a-z-]{3,20}(\/[\w-]{1,64}(\/[a-z-]{3,20})?)?)?|platform\/schools(\/[\w-]{1,64}\/status)?|device\/(register|status|sync|roster)|invites\/accept|guardian\/(preview|accept|preferences|children(\/[\w-]{1,64}(\/(respond|withdraw|report-cards(\/[\w-]{1,64})?))?)?)|notifications(\/read)?)$/;
+const schoolPaths = /^(schools(\/[\w-]{1,64}\/[a-z-]{3,20}(\/[\w-]{1,64}(\/[a-z-]{3,20})?)?)?|platform\/schools(\/[\w-]{1,64}\/status)?|device\/(register|status|sync|roster)|invites\/accept|guardian\/(preview|accept|preferences|children(\/[\w-]{1,64}(\/(respond|withdraw|report-cards(\/[\w-]{1,64})?))?)?)|guardian\/children\/[\w-]{1,64}\/(record|messages|files\/[\w-]{1,64})|student(\/[\w-]{1,64}(\/(assignments|files|report-cards)\/[\w-]{1,64})?)?|admissions\/[a-z0-9-]{3,40}|applications\/(status|documents)|notifications(\/read)?)$/;
 const known = path => paths.has(path) || schoolPaths.test(path);
 const unavailable = { online: false, aiConfigured: false, billingMode: "", account: null };
 

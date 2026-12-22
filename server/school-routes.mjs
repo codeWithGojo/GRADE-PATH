@@ -1,0 +1,130 @@
+// HTTP routes for the school features added in migration 010. server.mjs has already checked same-origin for writes and
+// found the signed-in user (null on public routes). Membership, role and duty are checked in each service and in Postgres.
+import { createKit } from "./school-kit.mjs";
+import { createAdmissions } from "./admissions.mjs";
+import { createAttendance } from "./attendance.mjs";
+import { createTimetable } from "./timetable.mjs";
+import { createCoursework } from "./coursework.mjs";
+import { createSchoolFinance } from "./school-finance.mjs";
+import { createPortal } from "./school-portal.mjs";
+
+const HOUR = 3_600_000;
+const UPLOAD = 2_900_000; // a 2 MB file as base64, plus its details
+const created = data => [201, data];
+
+export function createSchoolFeatures(tenancy, { guardians, academics, limits = null, now, newId } = {}) {
+  const kit = createKit(tenancy, { now, newId });
+  kit.limits = limits;
+  const admissions = createAdmissions(kit, guardians);
+  const attendance = createAttendance(kit, guardians);
+  const timetable = createTimetable(kit, guardians);
+  const coursework = createCoursework(kit, guardians);
+  const finance = createSchoolFinance(kit, guardians);
+  const portal = createPortal(kit, { guardians, academics, attendance, timetable, coursework, finance });
+
+  /* /api/admissions/:slug and /api/applications/(status|documents). No account needed, so limits are per IP address. */
+  async function publicRoute({ pathname, method, ip, body, limit }) {
+    const form = /^\/api\/admissions\/([a-z0-9-]{3,40})$/.exec(pathname);
+    if (form && method === "GET") { await limit("admission-form-" + ip, 120, HOUR); return [200, await admissions.publicForm(form[1])]; }
+    if (form && method === "POST") { await limit("admission-apply-" + ip, 10, HOUR); return [201, await admissions.apply(form[1], await body(5000))]; }
+    if (pathname === "/api/applications/status" && method === "POST") { await limit("application-code-" + ip, 30, HOUR); return [200, await admissions.status(await body(500))]; }
+    if (pathname === "/api/applications/documents" && method === "POST") { await limit("application-upload-" + ip, 20, HOUR); return [201, await admissions.upload(await body(UPLOAD))]; }
+    return null;
+  }
+
+  /* The signed-in student's own record, and the extra pages a linked guardian can open for a child. */
+  async function personalRoute({ pathname, method, user, body, limit }) {
+    const student = /^\/api\/student(?:\/([\w-]{1,64})(?:\/(assignments|files|report-cards)\/([\w-]{1,64}))?)?$/.exec(pathname);
+    if (student) {
+      const [, id, area, item] = student;
+      if (!id && method === "GET") return portal.mine(user);
+      if (id === "link" && !area && method === "POST") { await limit("student-code-" + user.id, 10, HOUR); return portal.linkStudent(user, await body(500)); }
+      if (id && !area && method === "GET") return portal.self(user, id);
+      if (area === "report-cards" && method === "GET") return portal.selfCard(user, id, item);
+      if (area === "files" && method === "GET") return portal.selfFile(user, id, item);
+      if (area === "assignments" && method === "POST") { await limit("submit-" + user.id, 60, HOUR); return portal.submit(user, id, item, await body(UPLOAD)); }
+    }
+    const child = /^\/api\/guardian\/children\/([\w-]{1,64})\/(record|messages|files)(?:\/([\w-]{1,64}))?$/.exec(pathname);
+    if (child) {
+      const [, id, area, item] = child;
+      if (area === "record" && !item && method === "GET") return portal.childRecord(user, id);
+      if (area === "files" && item && method === "GET") return portal.childFile(user, id, item);
+      if (area === "messages" && !item && method === "GET") return portal.childMessages(user, id);
+      if (area === "messages" && !item && method === "POST") { await limit("message-" + user.id, 30, HOUR); return portal.childSend(user, id, await body(5000)); }
+    }
+    return null;
+  }
+
+  /* Entries for the /api/schools/:schoolId/:area[/:id[/:action]] table in server.mjs. */
+  function schoolRoutes({ user, schoolId, itemId, query, body, limit }) {
+    const q = Object.fromEntries(query);
+    const write = async (work, size = 5000) => { await limit("school-write-" + user.id, 900, HOUR); return work(await body(size)); };
+    return {
+      "GET dashboard": () => portal.dashboard(user, schoolId),
+      // Admissions and students
+      "GET admissions": () => admissions.getForm(user, schoolId),
+      "POST admissions": () => write(input => admissions.saveForm(user, schoolId, input)),
+      "GET applications": () => admissions.list(user, schoolId, q),
+      "POST applications/:id": () => write(input => admissions.decide(user, schoolId, itemId, input)),
+      "POST applications/:id/register": async () => created(await write(input => admissions.register(user, schoolId, itemId, input))),
+      "GET documents/:id": () => admissions.document(user, schoolId, itemId),
+      "POST documents/:id": () => write(input => admissions.verifyDocument(user, schoolId, itemId, input)),
+      "GET profiles/:id": () => admissions.profile(user, schoolId, itemId),
+      "POST promotions": () => write(input => admissions.promote(user, schoolId, input), 60_000),
+      "POST students/:id/move": () => write(input => admissions.move(user, schoolId, itemId, input)),
+      "POST students/:id/code": async () => { await limit("student-code-issue-" + user.id, 500, HOUR); return created(await portal.issueCode(user, schoolId, itemId)); },
+      "POST students/:id/unlink": () => portal.unlink(user, schoolId, itemId),
+      // Attendance
+      "GET attendance": () => attendance.register(user, schoolId, q),
+      "POST attendance": () => write(input => attendance.save(user, schoolId, input), 120_000),
+      "GET attendance-report": () => attendance.report(user, schoolId, q),
+      "GET attendance-day": () => attendance.summary(user, schoolId, q),
+      "GET staff-attendance": () => attendance.staffRegister(user, schoolId, q),
+      "POST staff-attendance": () => write(input => attendance.saveStaff(user, schoolId, input), 120_000),
+      "GET staff-report": () => attendance.staffReport(user, schoolId, q),
+      // Timetable and calendar
+      "GET timetable": () => timetable.view(user, schoolId, q),
+      "POST timetable": () => write(input => timetable.publish(user, schoolId, input)),
+      "POST rooms": async () => created(await write(input => timetable.addRoom(user, schoolId, input))),
+      "POST periods": () => write(input => timetable.savePeriods(user, schoolId, input)),
+      "POST lessons": async () => created(await write(input => timetable.addLesson(user, schoolId, input))),
+      "POST lessons/:id/remove": () => timetable.removeLesson(user, schoolId, itemId),
+      "GET calendar": () => timetable.calendar(user, schoolId, q),
+      "POST calendar": async () => created(await write(input => timetable.saveEvent(user, schoolId, "", input))),
+      "POST calendar/:id": () => write(input => timetable.saveEvent(user, schoolId, itemId, input)),
+      "POST calendar/:id/remove": () => timetable.removeEvent(user, schoolId, itemId),
+      // Assignments and resources
+      "GET assignments": () => coursework.list(user, schoolId, q),
+      "POST assignments": async () => created(await write(input => coursework.create(user, schoolId, input), 20_000)),
+      "POST assignments/:id": () => write(input => coursework.update(user, schoolId, itemId, input), 20_000),
+      "POST assignments/:id/attach": async () => created(await write(input => coursework.attach(user, schoolId, itemId, input), UPLOAD)),
+      "GET submissions/:id": () => coursework.submissions(user, schoolId, itemId),
+      "POST submissions/:id": () => write(input => coursework.grade(user, schoolId, itemId, input), 10_000),
+      "GET resources": () => coursework.resources(user, schoolId, q),
+      "POST resources": async () => created(await write(input => coursework.addResource(user, schoolId, input), UPLOAD)),
+      "POST resources/:id/archive": () => coursework.archiveResource(user, schoolId, itemId),
+      "GET files/:id": () => coursework.file(user, schoolId, itemId),
+      // School fees
+      "GET fees": () => finance.items(user, schoolId, q),
+      "POST fees": async () => created(await write(input => finance.addItem(user, schoolId, input))),
+      "POST fees/:id/archive": () => finance.archiveItem(user, schoolId, itemId),
+      "GET invoices": () => finance.invoices(user, schoolId, q),
+      "POST invoices": async () => created(await write(input => finance.issue(user, schoolId, input), 40_000)),
+      "GET invoices/:id": () => finance.getInvoice(user, schoolId, itemId),
+      "POST invoices/:id/void": () => write(input => finance.voidInvoice(user, schoolId, itemId, input)),
+      "POST invoices/:id/pay": async () => created(await write(input => finance.pay(user, schoolId, itemId, input))),
+      "GET payments": () => finance.payments(user, schoolId, q),
+      "POST payments/:id/reverse": () => write(input => finance.reverse(user, schoolId, itemId, input)),
+      "POST reconcile": () => write(input => finance.reconcile(user, schoolId, input), 200_000),
+      "GET fee-report": () => finance.report(user, schoolId, q),
+      // Staff and messages
+      "GET directory": () => portal.directory(user, schoolId),
+      "POST directory/:id": () => write(input => portal.saveStaff(user, schoolId, itemId, input)),
+      "GET messages": () => portal.inbox(user, schoolId),
+      "GET messages/:id": () => portal.thread(user, schoolId, itemId, q.guardianId || ""),
+      "POST messages/:id": () => write(input => portal.reply(user, schoolId, itemId, input))
+    };
+  }
+
+  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, portal } };
+}
