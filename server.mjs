@@ -398,6 +398,8 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       if ((await billing.summary(user.id)).hasSubscription) {
         throw new AppError(409, "Cancel your GradePath Plus subscription from Manage subscription first, then delete your account.");
       }
+      const owned = tenancy ? await tenancy.onlyOwnerOf(user.id) : [];
+      if (owned.length) throw new AppError(409, "You're the only owner of " + owned.slice(0, 3).join(", ") + ". Ask GradePath to pass it to someone else, then delete your account.");
       await deleteAccount(db, user.id);
       response.setHeader("Set-Cookie", await clearSession(db, request, origin.startsWith("https:")));
       json(response, 200, await serviceStatus(null));

@@ -56,6 +56,10 @@ test("an application is sent without an account, reviewed and registered, and th
   assert.equal((await call("/api/plan/school/" + schoolId, { cookie: owner })).data.state, "free");
   assert.equal((await call("/api/plan/school/" + schoolId + "/checkout", { method: "POST", cookie: owner, body: { plan: "school-monthly" } })).status, 503, "payments are off without a key");
   assert.equal((await call("/api/platform/revenue", { cookie: owner })).status, 403);
+  const remove = cookie => call("/api/account", { method: "DELETE", cookie, body: { confirm: true, password: "correct horse battery" } });
+  const kept = await remove(owner);
+  assert.equal(kept.status, 409); assert.match(kept.data.error, /only owner of Api School/);
+  assert.equal((await remove(stranger)).status, 200, "everyone else can still leave");
 });
 
 test("a CBT centre goes from registration to a marked exam over HTTP", async () => {
