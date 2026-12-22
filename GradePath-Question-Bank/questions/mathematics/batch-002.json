@@ -1,0 +1,2268 @@
+{
+ "subject": "Mathematics",
+ "batch": 2,
+ "passages": {},
+ "questions": [
+  {
+   "id": "MTH-1.1-0004",
+   "subject": "Mathematics",
+   "topic_code": "MTH-1.1",
+   "topic": "Number bases and modular arithmetic",
+   "subtopic": "Number bases and modular arithmetic",
+   "question": "In which number base is the addition 25 + 34 = 61 correct?",
+   "options": {
+    "A": "Eight",
+    "B": "Seven",
+    "C": "Nine",
+    "D": "Six"
+   },
+   "correct_answer": "A",
+   "explanation": "In the units column 5 + 4 is nine, but 1 is written and 1 is carried, so the base is 9 - 1 = 8. The next column gives 2 + 3 + 1 = 6, as required.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Convert between bases and operate in them",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Number bases (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-1.1-0005",
+   "subject": "Mathematics",
+   "topic_code": "MTH-1.1",
+   "topic": "Number bases and modular arithmetic",
+   "subtopic": "Number bases and modular arithmetic",
+   "question": "Find the sum of $1011_{2}$ and $111_{2}$, giving the answer in base two.",
+   "options": {
+    "A": "$10100_{2}$",
+    "B": "$1122_{2}$",
+    "C": "$10010_{2}$",
+    "D": "$11010_{2}$"
+   },
+   "correct_answer": "C",
+   "explanation": "The numbers are 11 and 7 in base ten, and their sum is 18. Since 18 = 16 + 2, the answer in base two is 10010.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Convert between bases and operate in them",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Number bases (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-1.1-0006",
+   "subject": "Mathematics",
+   "topic_code": "MTH-1.1",
+   "topic": "Number bases and modular arithmetic",
+   "subtopic": "Number bases and modular arithmetic",
+   "question": "Convert $75_{10}$ to a number in base eight.",
+   "options": {
+    "A": "$93_{8}$",
+    "B": "$103_{8}$",
+    "C": "$113_{8}$",
+    "D": "$131_{8}$"
+   },
+   "correct_answer": "C",
+   "explanation": "Dividing by 8 repeatedly gives remainders 3, 1 and 1. Reading them from last to first gives 113 in base eight.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Convert between bases and operate in them",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Number bases (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-1.1-0007",
+   "subject": "Mathematics",
+   "topic_code": "MTH-1.1",
+   "topic": "Number bases and modular arithmetic",
+   "subtopic": "Number bases and modular arithmetic",
+   "question": "What is the product of $12_{3}$ and $21_{3}$ in base ten?",
+   "options": {
+    "A": "30",
+    "B": "40",
+    "C": "45",
+    "D": "35"
+   },
+   "correct_answer": "D",
+   "explanation": "In base ten the numbers are 1 × 3 + 2 = 5 and 2 × 3 + 1 = 7. Their product is 35.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Convert between bases and operate in them",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Number bases (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "base(12,3)*base(21,3)"
+   }
+  },
+  {
+   "id": "MTH-1.1-0008",
+   "subject": "Mathematics",
+   "topic_code": "MTH-1.1",
+   "topic": "Number bases and modular arithmetic",
+   "subtopic": "Number bases and modular arithmetic",
+   "question": "A market is held every 8 days. If it is held on a Monday, on which day will the third market after it be held?",
+   "options": {
+    "A": "Wednesday",
+    "B": "Friday",
+    "C": "Thursday",
+    "D": "Tuesday"
+   },
+   "correct_answer": "C",
+   "explanation": "Three markets later is 24 days later. In modulo 7, 24 leaves a remainder of 3, and three days after Monday is Thursday.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Convert between bases and operate in them",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Number bases (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-1.2-0004",
+   "subject": "Mathematics",
+   "topic_code": "MTH-1.2",
+   "topic": "Fractions, decimals, approximations and percentages",
+   "subtopic": "Fractions, decimals, approximations and percentages",
+   "question": "Express 0.0040576 correct to three significant figures.",
+   "options": {
+    "A": "0.00406",
+    "B": "0.004",
+    "C": "0.00405",
+    "D": "0.00410"
+   },
+   "correct_answer": "A",
+   "explanation": "Leading zeros are not significant, so the first three significant figures are 4, 0 and 5. The next digit is 7, so the 5 is rounded up to 6.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Solve problems on fractions, percentages and commercial arithmetic",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Fractions, Decimals (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-1.2-0005",
+   "subject": "Mathematics",
+   "topic_code": "MTH-1.2",
+   "topic": "Fractions, decimals, approximations and percentages",
+   "subtopic": "Fractions, decimals, approximations and percentages",
+   "question": "A shirt marked ₦8,000 is sold at a discount of 15%. How much does the buyer pay?",
+   "options": {
+    "A": "₦1,200",
+    "B": "₦7,850",
+    "C": "₦9,200",
+    "D": "₦6,800"
+   },
+   "correct_answer": "D",
+   "explanation": "The discount is 15% of ₦8,000, which is ₦1,200. The buyer pays ₦8,000 - ₦1,200 = ₦6,800.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Solve problems on fractions, percentages and commercial arithmetic",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Fractions, Decimals (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "8000*0.85"
+   }
+  },
+  {
+   "id": "MTH-1.2-0006",
+   "subject": "Mathematics",
+   "topic_code": "MTH-1.2",
+   "topic": "Fractions, decimals, approximations and percentages",
+   "subtopic": "Fractions, decimals, approximations and percentages",
+   "question": "Find the compound interest on ₦50,000 for 2 years at 10% per annum.",
+   "options": {
+    "A": "₦10,500",
+    "B": "₦10,000",
+    "C": "₦60,500",
+    "D": "₦5,500"
+   },
+   "correct_answer": "A",
+   "explanation": "The amount is ₦50,000 × 1.1 × 1.1 = ₦60,500. Taking away the principal leaves an interest of ₦10,500.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve problems on fractions, percentages and commercial arithmetic",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Fractions, Decimals (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "50000*1.1**2-50000"
+   }
+  },
+  {
+   "id": "MTH-1.2-0007",
+   "subject": "Mathematics",
+   "topic_code": "MTH-1.2",
+   "topic": "Fractions, decimals, approximations and percentages",
+   "subtopic": "Fractions, decimals, approximations and percentages",
+   "question": "Three partners share a profit of ₦360,000 in the ratio 2 : 3 : 4. What is the largest share?",
+   "options": {
+    "A": "₦80,000",
+    "B": "₦120,000",
+    "C": "₦180,000",
+    "D": "₦160,000"
+   },
+   "correct_answer": "D",
+   "explanation": "There are 9 parts altogether, each worth ₦40,000. The largest share is 4 parts, which is ₦160,000.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve problems on fractions, percentages and commercial arithmetic",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Fractions, Decimals (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "360000*4/9"
+   }
+  },
+  {
+   "id": "MTH-1.2-0008",
+   "subject": "Mathematics",
+   "topic_code": "MTH-1.2",
+   "topic": "Fractions, decimals, approximations and percentages",
+   "subtopic": "Fractions, decimals, approximations and percentages",
+   "question": "A trader bought a radio for ₦12,000 and sold it for ₦10,200. What was the percentage loss?",
+   "options": {
+    "A": "18%",
+    "B": "17.6%",
+    "C": "12%",
+    "D": "15%"
+   },
+   "correct_answer": "D",
+   "explanation": "The loss is ₦1,800. As a percentage of the cost price, this is 1,800 ÷ 12,000 × 100 = 15%.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve problems on fractions, percentages and commercial arithmetic",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Fractions, Decimals (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(12000-10200)/12000*100"
+   }
+  },
+  {
+   "id": "MTH-1.2-0009",
+   "subject": "Mathematics",
+   "topic_code": "MTH-1.2",
+   "topic": "Fractions, decimals, approximations and percentages",
+   "subtopic": "Fractions, decimals, approximations and percentages",
+   "question": "Simplify $\\frac{3}{4} + \\frac{1}{2} \\times \\frac{2}{3}$.",
+   "options": {
+    "A": "$\\frac{5}{6}$",
+    "B": "$\\frac{5}{12}$",
+    "C": "$\\frac{13}{12}$",
+    "D": "$\\frac{11}{12}$"
+   },
+   "correct_answer": "C",
+   "explanation": "Multiplication comes first and gives 1/3. Then 3/4 + 1/3 = 9/12 + 4/12 = 13/12.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve problems on fractions, percentages and commercial arithmetic",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Fractions, Decimals (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-1.3-0005",
+   "subject": "Mathematics",
+   "topic_code": "MTH-1.3",
+   "topic": "Indices, logarithms and surds",
+   "subtopic": "Indices, logarithms and surds",
+   "question": "Simplify $\\frac{a^{5} \\times a^{-2}}{a^{4}}$.",
+   "options": {
+    "A": "$a^{-1}$",
+    "B": "$a$",
+    "C": "$a^{7}$",
+    "D": "$a^{-11}$"
+   },
+   "correct_answer": "A",
+   "explanation": "Add the powers in the numerator to get a³. Dividing by a⁴ means subtracting the powers, 3 - 4 = -1.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply the laws of indices, logarithms and surds",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Indices, Logarithms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-1.3-0006",
+   "subject": "Mathematics",
+   "topic_code": "MTH-1.3",
+   "topic": "Indices, logarithms and surds",
+   "subtopic": "Indices, logarithms and surds",
+   "question": "Solve for x: $2^{x+1} = 32$.",
+   "options": {
+    "A": "5",
+    "B": "6",
+    "C": "4",
+    "D": "16"
+   },
+   "correct_answer": "C",
+   "explanation": "Since 32 is 2 to the power 5, the powers must be equal: x + 1 = 5, and so x = 4.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply the laws of indices, logarithms and surds",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Indices, Logarithms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "log10(32)/log10(2)-1"
+   }
+  },
+  {
+   "id": "MTH-1.3-0007",
+   "subject": "Mathematics",
+   "topic_code": "MTH-1.3",
+   "topic": "Indices, logarithms and surds",
+   "subtopic": "Indices, logarithms and surds",
+   "question": "If log 2 = 0.3010 and log 3 = 0.4771, find log 12, all logarithms being in base ten.",
+   "options": {
+    "A": "1.0791",
+    "B": "0.7781",
+    "C": "1.2552",
+    "D": "0.1436"
+   },
+   "correct_answer": "A",
+   "explanation": "Since 12 = 2 × 2 × 3, log 12 = 2 log 2 + log 3 = 0.6020 + 0.4771 = 1.0791.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply the laws of indices, logarithms and surds",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Indices, Logarithms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2*0.3010+0.4771"
+   }
+  },
+  {
+   "id": "MTH-1.3-0008",
+   "subject": "Mathematics",
+   "topic_code": "MTH-1.3",
+   "topic": "Indices, logarithms and surds",
+   "subtopic": "Indices, logarithms and surds",
+   "question": "Rationalize $\\frac{6}{\\sqrt{3}}$.",
+   "options": {
+    "A": "$3\\sqrt{2}$",
+    "B": "$6\\sqrt{3}$",
+    "C": "$2\\sqrt{3}$",
+    "D": "$\\sqrt{3}$"
+   },
+   "correct_answer": "C",
+   "explanation": "Multiply the numerator and denominator by √3 to get 6√3 ÷ 3, which is 2√3.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply the laws of indices, logarithms and surds",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Indices, Logarithms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-1.3-0009",
+   "subject": "Mathematics",
+   "topic_code": "MTH-1.3",
+   "topic": "Indices, logarithms and surds",
+   "subtopic": "Indices, logarithms and surds",
+   "question": "If $\\log_{3} x = 2 + \\log_{3} 5$, find x.",
+   "options": {
+    "A": "30",
+    "B": "11",
+    "C": "14",
+    "D": "45"
+   },
+   "correct_answer": "D",
+   "explanation": "Write 2 as the logarithm of 9 in base 3. The right side becomes the logarithm of 9 × 5, so x = 45.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Apply the laws of indices, logarithms and surds",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Indices, Logarithms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "3**2*5"
+   }
+  },
+  {
+   "id": "MTH-1.3-0010",
+   "subject": "Mathematics",
+   "topic_code": "MTH-1.3",
+   "topic": "Indices, logarithms and surds",
+   "subtopic": "Indices, logarithms and surds",
+   "question": "Expand and simplify $(3 + \\sqrt{2})(3 - \\sqrt{2})$.",
+   "options": {
+    "A": "7",
+    "B": "11",
+    "C": "5",
+    "D": "$9 - 2\\sqrt{2}$"
+   },
+   "correct_answer": "A",
+   "explanation": "This is a difference of two squares: 9 - 2 = 7. The surd terms cancel out.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Apply the laws of indices, logarithms and surds",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Indices, Logarithms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(3+sqrt(2))*(3-sqrt(2))"
+   }
+  },
+  {
+   "id": "MTH-1.4-0003",
+   "subject": "Mathematics",
+   "topic_code": "MTH-1.4",
+   "topic": "Sets",
+   "subtopic": "Sets",
+   "question": "How many subsets has a set of 4 elements?",
+   "options": {
+    "A": "8",
+    "B": "4",
+    "C": "16",
+    "D": "12"
+   },
+   "correct_answer": "C",
+   "explanation": "A set of n elements has 2 to the power n subsets, including the empty set and the set itself. For n = 4 this is 16.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Solve problems using set notation and Venn diagrams",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Sets (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2**4"
+   }
+  },
+  {
+   "id": "MTH-1.4-0004",
+   "subject": "Mathematics",
+   "topic_code": "MTH-1.4",
+   "topic": "Sets",
+   "subtopic": "Sets",
+   "question": "In a group of 60 people, 35 speak Hausa, 30 speak Igbo and 8 speak neither. How many speak both languages?",
+   "options": {
+    "A": "5",
+    "B": "17",
+    "C": "13",
+    "D": "21"
+   },
+   "correct_answer": "C",
+   "explanation": "Those who speak at least one language number 60 - 8 = 52. Then the number speaking both is 35 + 30 - 52 = 13.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Solve problems using set notation and Venn diagrams",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Sets (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "35+30-(60-8)"
+   }
+  },
+  {
+   "id": "MTH-1.4-0005",
+   "subject": "Mathematics",
+   "topic_code": "MTH-1.4",
+   "topic": "Sets",
+   "subtopic": "Sets",
+   "question": "The universal set is the set of whole numbers from 1 to 10 and A is the set of prime numbers in it. How many elements are in the complement of A?",
+   "options": {
+    "A": "4",
+    "B": "5",
+    "C": "7",
+    "D": "6"
+   },
+   "correct_answer": "D",
+   "explanation": "The primes are 2, 3, 5 and 7, so A has 4 elements. The complement has 10 - 4 = 6 elements, and it includes 1.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve problems using set notation and Venn diagrams",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Sets (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "10-4"
+   }
+  },
+  {
+   "id": "MTH-2.1-0005",
+   "subject": "Mathematics",
+   "topic_code": "MTH-2.1",
+   "topic": "Polynomials",
+   "subtopic": "Polynomials",
+   "question": "If x - 3 is a factor of $x^{2} + kx - 12$, find k.",
+   "options": {
+    "A": "-1",
+    "B": "7",
+    "C": "1",
+    "D": "-7"
+   },
+   "correct_answer": "C",
+   "explanation": "By the factor theorem, putting x = 3 gives zero: 9 + 3k - 12 = 0, so 3k = 3 and k = 1.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Factorize, solve and change the subject",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Polynomials (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(12-9)/3"
+   }
+  },
+  {
+   "id": "MTH-2.1-0006",
+   "subject": "Mathematics",
+   "topic_code": "MTH-2.1",
+   "topic": "Polynomials",
+   "subtopic": "Polynomials",
+   "question": "Find the quadratic equation whose roots are 4 and -3.",
+   "options": {
+    "A": "$x^{2} + x - 12 = 0$",
+    "B": "$x^{2} - 7x + 12 = 0$",
+    "C": "$x^{2} - x + 12 = 0$",
+    "D": "$x^{2} - x - 12 = 0$"
+   },
+   "correct_answer": "D",
+   "explanation": "The sum of the roots is 1 and the product is -12. The equation is x² - (sum)x + product = 0.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Factorize, solve and change the subject",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Polynomials (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-2.1-0007",
+   "subject": "Mathematics",
+   "topic_code": "MTH-2.1",
+   "topic": "Polynomials",
+   "subtopic": "Polynomials",
+   "question": "Solve the simultaneous equations 2x + y = 7 and x - y = 2. What is the value of x?",
+   "options": {
+    "A": "1",
+    "B": "3",
+    "C": "5",
+    "D": "2"
+   },
+   "correct_answer": "B",
+   "explanation": "Adding the two equations removes y and gives 3x = 9, so x = 3. Then y = 1, which satisfies both equations.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Factorize, solve and change the subject",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Polynomials (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(7+2)/3"
+   }
+  },
+  {
+   "id": "MTH-2.1-0008",
+   "subject": "Mathematics",
+   "topic_code": "MTH-2.1",
+   "topic": "Polynomials",
+   "subtopic": "Polynomials",
+   "question": "Factorize completely $3x^{2} - 27$.",
+   "options": {
+    "A": "3(x - 9)(x + 9)",
+    "B": "(3x - 9)(x - 3)",
+    "C": "3(x - 3)(x - 3)",
+    "D": "3(x - 3)(x + 3)"
+   },
+   "correct_answer": "D",
+   "explanation": "Take out the common factor 3 to leave x² - 9, which is a difference of two squares.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Factorize, solve and change the subject",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Polynomials (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-2.1-0009",
+   "subject": "Mathematics",
+   "topic_code": "MTH-2.1",
+   "topic": "Polynomials",
+   "subtopic": "Polynomials",
+   "question": "For what values of k does $x^{2} + kx + 16 = 0$ have equal roots?",
+   "options": {
+    "A": "8 or -8",
+    "B": "4 or -4",
+    "C": "16 or -16",
+    "D": "64 or -64"
+   },
+   "correct_answer": "A",
+   "explanation": "Equal roots require k² - 4 × 1 × 16 = 0. So k² = 64 and k is 8 or -8.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Factorize, solve and change the subject",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Polynomials (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-2.2-0003",
+   "subject": "Mathematics",
+   "topic_code": "MTH-2.2",
+   "topic": "Variation",
+   "subtopic": "Variation",
+   "question": "z varies jointly as x and y. If z = 24 when x = 2 and y = 3, find z when x = 5 and y = 4.",
+   "options": {
+    "A": "40",
+    "B": "60",
+    "C": "80",
+    "D": "120"
+   },
+   "correct_answer": "C",
+   "explanation": "Write z = kxy. Then 24 = 6k gives k = 4, and z = 4 × 5 × 4 = 80.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve problems on direct, inverse and joint variation",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Variation (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "24/(2*3)*5*4"
+   }
+  },
+  {
+   "id": "MTH-2.2-0004",
+   "subject": "Mathematics",
+   "topic_code": "MTH-2.2",
+   "topic": "Variation",
+   "subtopic": "Variation",
+   "question": "Six men can weed a farm in 10 days. Working at the same rate, how many days will 4 men take?",
+   "options": {
+    "A": "12",
+    "B": "8",
+    "C": "20",
+    "D": "15"
+   },
+   "correct_answer": "D",
+   "explanation": "The time varies inversely as the number of men. The work is 60 man-days, so 4 men need 60 ÷ 4 = 15 days.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Solve problems on direct, inverse and joint variation",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Variation (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "6*10/4"
+   }
+  },
+  {
+   "id": "MTH-2.3-0003",
+   "subject": "Mathematics",
+   "topic_code": "MTH-2.3",
+   "topic": "Inequalities",
+   "subtopic": "Inequalities",
+   "question": "Which integer is the least that satisfies 3x - 4 > 8?",
+   "options": {
+    "A": "4",
+    "B": "5",
+    "C": "3",
+    "D": "6"
+   },
+   "correct_answer": "B",
+   "explanation": "Adding 4 and dividing by 3 gives x > 4. Since 4 itself is not included, the least integer is 5.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Solve linear and quadratic inequalities",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Inequalities (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-2.3-0004",
+   "subject": "Mathematics",
+   "topic_code": "MTH-2.3",
+   "topic": "Inequalities",
+   "subtopic": "Inequalities",
+   "question": "Solve the inequality $\\frac{x}{3} - \\frac{x}{2} \\leq 1$.",
+   "options": {
+    "A": "x ≥ -6",
+    "B": "x ≤ -6",
+    "C": "x ≤ 6",
+    "D": "x ≥ 6"
+   },
+   "correct_answer": "A",
+   "explanation": "Multiplying by 6 gives 2x - 3x ≤ 6, that is, -x ≤ 6. Multiplying by -1 reverses the sign, so x ≥ -6.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve linear and quadratic inequalities",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Inequalities (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-2.4-0003",
+   "subject": "Mathematics",
+   "topic_code": "MTH-2.4",
+   "topic": "Progression",
+   "subtopic": "Progression",
+   "question": "A hall has 15 seats in the first row, and each row after it has 2 more seats than the one in front. How many seats are in the 12th row?",
+   "options": {
+    "A": "37",
+    "B": "39",
+    "C": "35",
+    "D": "24"
+   },
+   "correct_answer": "A",
+   "explanation": "The rows form an arithmetic progression with first term 15 and common difference 2. The 12th term is 15 + 11 × 2 = 37.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Find terms and sums of progressions",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Progression (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "15+11*2"
+   }
+  },
+  {
+   "id": "MTH-2.4-0004",
+   "subject": "Mathematics",
+   "topic_code": "MTH-2.4",
+   "topic": "Progression",
+   "subtopic": "Progression",
+   "question": "Find the sum of the first 20 even natural numbers, beginning with 2.",
+   "options": {
+    "A": "420",
+    "B": "400",
+    "C": "210",
+    "D": "440"
+   },
+   "correct_answer": "A",
+   "explanation": "The numbers form an arithmetic progression with first term 2 and last term 40. The sum is 20 × (2 + 40) ÷ 2 = 420.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Find terms and sums of progressions",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Progression (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "20*(2+40)/2"
+   }
+  },
+  {
+   "id": "MTH-2.4-0005",
+   "subject": "Mathematics",
+   "topic_code": "MTH-2.4",
+   "topic": "Progression",
+   "subtopic": "Progression",
+   "question": "The 2nd and 4th terms of a geometric progression of positive numbers are 6 and 54. Find the first term.",
+   "options": {
+    "A": "3",
+    "B": "1",
+    "C": "2",
+    "D": "4"
+   },
+   "correct_answer": "C",
+   "explanation": "The ratio of the 4th term to the 2nd is r² = 9, so r = 3. The first term is 6 ÷ 3 = 2.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Find terms and sums of progressions",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Progression (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "6/sqrt(54/6)"
+   }
+  },
+  {
+   "id": "MTH-2.4-0006",
+   "subject": "Mathematics",
+   "topic_code": "MTH-2.4",
+   "topic": "Progression",
+   "subtopic": "Progression",
+   "question": "Find the sum of the first 6 terms of the geometric progression 1, 2, 4, …",
+   "options": {
+    "A": "64",
+    "B": "31",
+    "C": "32",
+    "D": "63"
+   },
+   "correct_answer": "D",
+   "explanation": "With first term 1 and ratio 2, the sum is 2 to the power 6, less 1. This is 63.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Find terms and sums of progressions",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Progression (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2**6-1"
+   }
+  },
+  {
+   "id": "MTH-2.5-0002",
+   "subject": "Mathematics",
+   "topic_code": "MTH-2.5",
+   "topic": "Binary operations",
+   "subtopic": "Binary operations",
+   "question": "An operation is defined on real numbers by $p * q = p^{2} - 2q$. Evaluate 3 * (2 * 1).",
+   "options": {
+    "A": "5",
+    "B": "9",
+    "C": "13",
+    "D": "3"
+   },
+   "correct_answer": "A",
+   "explanation": "Work out the bracket first: 2 * 1 = 4 - 2 = 2. Then 3 * 2 = 9 - 4 = 5.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Evaluate and analyse binary operations",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Binary Operations (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "3**2-2*(2**2-2*1)"
+   }
+  },
+  {
+   "id": "MTH-2.5-0003",
+   "subject": "Mathematics",
+   "topic_code": "MTH-2.5",
+   "topic": "Binary operations",
+   "subtopic": "Binary operations",
+   "question": "The operation * on real numbers is defined by a * b = a + b + 2. Find the inverse of 3.",
+   "options": {
+    "A": "-3",
+    "B": "-7",
+    "C": "-5",
+    "D": "-2"
+   },
+   "correct_answer": "B",
+   "explanation": "The identity e satisfies a + e + 2 = a, so e = -2. The inverse x satisfies 3 + x + 2 = -2, so x = -7.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Evaluate and analyse binary operations",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Binary Operations (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "-2-2-3"
+   }
+  },
+  {
+   "id": "MTH-2.6-0002",
+   "subject": "Mathematics",
+   "topic_code": "MTH-2.6",
+   "topic": "Matrices and determinants",
+   "subtopic": "Matrices and determinants",
+   "question": "Matrix M has rows (3, 1) and (2, 5), and N has rows (1, 4) and (0, 2). What is the entry in the first row and second column of MN?",
+   "options": {
+    "A": "13",
+    "B": "6",
+    "C": "14",
+    "D": "18"
+   },
+   "correct_answer": "C",
+   "explanation": "Multiply the first row of M by the second column of N: 3 × 4 + 1 × 2 = 14.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Operate on matrices and find determinants",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Matrices and Determinants (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "3*4+1*2"
+   }
+  },
+  {
+   "id": "MTH-2.6-0003",
+   "subject": "Mathematics",
+   "topic_code": "MTH-2.6",
+   "topic": "Matrices and determinants",
+   "subtopic": "Matrices and determinants",
+   "question": "The determinant of the matrix with rows (x, 3) and (4, 2) is 6. Find x.",
+   "options": {
+    "A": "9",
+    "B": "3",
+    "C": "6",
+    "D": "18"
+   },
+   "correct_answer": "A",
+   "explanation": "The determinant is 2x - 12. Setting this equal to 6 gives 2x = 18, and so x = 9.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Operate on matrices and find determinants",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Matrices and Determinants (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(6+12)/2"
+   }
+  },
+  {
+   "id": "MTH-2.6-0004",
+   "subject": "Mathematics",
+   "topic_code": "MTH-2.6",
+   "topic": "Matrices and determinants",
+   "subtopic": "Matrices and determinants",
+   "question": "A matrix that is equal to its own transpose is said to be",
+   "options": {
+    "A": "singular",
+    "B": "identity",
+    "C": "symmetric",
+    "D": "inverse"
+   },
+   "correct_answer": "C",
+   "explanation": "The transpose is found by changing rows into columns. If this leaves the matrix unchanged, it is symmetric. A singular matrix has a zero determinant.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Operate on matrices and find determinants",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Matrices and Determinants (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-3.1-0004",
+   "subject": "Mathematics",
+   "topic_code": "MTH-3.1",
+   "topic": "Euclidean geometry",
+   "subtopic": "Euclidean geometry",
+   "question": "Find the sum of the interior angles of a hexagon.",
+   "options": {
+    "A": "540°",
+    "B": "720°",
+    "C": "900°",
+    "D": "1080°"
+   },
+   "correct_answer": "B",
+   "explanation": "The sum for a polygon of n sides is (n - 2) × 180°. For six sides this is 4 × 180° = 720°.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Apply properties of angles, polygons and circles",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Euclidean Geometry (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(6-2)*180"
+   }
+  },
+  {
+   "id": "MTH-3.1-0005",
+   "subject": "Mathematics",
+   "topic_code": "MTH-3.1",
+   "topic": "Euclidean geometry",
+   "subtopic": "Euclidean geometry",
+   "question": "A chord 16 cm long is drawn in a circle of radius 10 cm. How far is the chord from the centre?",
+   "options": {
+    "A": "8 cm",
+    "B": "4 cm",
+    "C": "6 cm",
+    "D": "12 cm"
+   },
+   "correct_answer": "C",
+   "explanation": "The perpendicular from the centre bisects the chord into 8 cm halves. By Pythagoras, the distance is √(100 - 64) = 6 cm.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply properties of angles, polygons and circles",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Euclidean Geometry (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "sqrt(10**2-8**2)"
+   }
+  },
+  {
+   "id": "MTH-3.1-0006",
+   "subject": "Mathematics",
+   "topic_code": "MTH-3.1",
+   "topic": "Euclidean geometry",
+   "subtopic": "Euclidean geometry",
+   "question": "The angles of a triangle are in the ratio 2 : 3 : 4. What is the size of the largest angle?",
+   "options": {
+    "A": "60°",
+    "B": "80°",
+    "C": "40°",
+    "D": "90°"
+   },
+   "correct_answer": "B",
+   "explanation": "The angles add up to 180° and there are 9 parts of 20° each. The largest angle is 4 × 20° = 80°.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply properties of angles, polygons and circles",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Euclidean Geometry (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "180*4/9"
+   }
+  },
+  {
+   "id": "MTH-3.1-0007",
+   "subject": "Mathematics",
+   "topic_code": "MTH-3.1",
+   "topic": "Euclidean geometry",
+   "subtopic": "Euclidean geometry",
+   "question": "The angle between a tangent to a circle and the radius at the point of contact is",
+   "options": {
+    "A": "45°",
+    "B": "60°",
+    "C": "180°",
+    "D": "90°"
+   },
+   "correct_answer": "D",
+   "explanation": "A tangent is always perpendicular to the radius drawn to the point where it touches the circle.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Apply properties of angles, polygons and circles",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Euclidean Geometry (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-3.2-0004",
+   "subject": "Mathematics",
+   "topic_code": "MTH-3.2",
+   "topic": "Mensuration",
+   "subtopic": "Mensuration",
+   "question": "Find the volume of a cone of base radius 7 cm and height 12 cm. [Take π = 22/7]",
+   "options": {
+    "A": "1848 cm³",
+    "B": "308 cm³",
+    "C": "616 cm³",
+    "D": "264 cm³"
+   },
+   "correct_answer": "C",
+   "explanation": "The volume is one third of πr²h: (22/7) × 49 × 12 ÷ 3 = 616 cubic centimetres.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Find lengths, areas and volumes",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Mensuration (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "22/7*49*12/3"
+   }
+  },
+  {
+   "id": "MTH-3.2-0005",
+   "subject": "Mathematics",
+   "topic_code": "MTH-3.2",
+   "topic": "Mensuration",
+   "subtopic": "Mensuration",
+   "question": "The parallel sides of a trapezium are 8 cm and 14 cm, and they are 5 cm apart. Find its area.",
+   "options": {
+    "A": "110 cm²",
+    "B": "70 cm²",
+    "C": "27.5 cm²",
+    "D": "55 cm²"
+   },
+   "correct_answer": "D",
+   "explanation": "The area is half the sum of the parallel sides multiplied by the distance between them: ½ × 22 × 5 = 55.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Find lengths, areas and volumes",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Mensuration (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.5*(8+14)*5"
+   }
+  },
+  {
+   "id": "MTH-3.2-0006",
+   "subject": "Mathematics",
+   "topic_code": "MTH-3.2",
+   "topic": "Mensuration",
+   "subtopic": "Mensuration",
+   "question": "Find the length of an arc that subtends an angle of 60° at the centre of a circle of radius 21 cm. [Take π = 22/7]",
+   "options": {
+    "A": "44 cm",
+    "B": "66 cm",
+    "C": "22 cm",
+    "D": "231 cm"
+   },
+   "correct_answer": "C",
+   "explanation": "The arc is 60/360 of the circumference. This is 1/6 × 2 × 22/7 × 21 = 22 cm.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Find lengths, areas and volumes",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Mensuration (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "60/360*2*22/7*21"
+   }
+  },
+  {
+   "id": "MTH-3.2-0007",
+   "subject": "Mathematics",
+   "topic_code": "MTH-3.2",
+   "topic": "Mensuration",
+   "subtopic": "Mensuration",
+   "question": "The diagonal of a square is 10 cm long. What is the area of the square?",
+   "options": {
+    "A": "50 cm²",
+    "B": "100 cm²",
+    "C": "25 cm²",
+    "D": "40 cm²"
+   },
+   "correct_answer": "A",
+   "explanation": "If the side is s, then s² + s² = 100, so s² = 50. The area is therefore 50 square centimetres.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Find lengths, areas and volumes",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Mensuration (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "10**2/2"
+   }
+  },
+  {
+   "id": "MTH-3.3-0002",
+   "subject": "Mathematics",
+   "topic_code": "MTH-3.3",
+   "topic": "Loci",
+   "subtopic": "Loci",
+   "question": "The locus of a point that moves so that it is always 5 cm from a fixed point is",
+   "options": {
+    "A": "a circle",
+    "B": "a straight line",
+    "C": "a parabola",
+    "D": "a semicircle"
+   },
+   "correct_answer": "A",
+   "explanation": "All points at an equal distance from a fixed point lie on a circle. The fixed point is the centre and 5 cm is the radius.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Identify loci in a plane",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Loci (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-3.3-0003",
+   "subject": "Mathematics",
+   "topic_code": "MTH-3.3",
+   "topic": "Loci",
+   "subtopic": "Loci",
+   "question": "The locus of points that are equidistant from two intersecting straight lines consists of the",
+   "options": {
+    "A": "perpendicular bisectors of the lines",
+    "B": "circle through their meeting point",
+    "C": "lines parallel to the given lines",
+    "D": "bisectors of the angles between them"
+   },
+   "correct_answer": "D",
+   "explanation": "A point on an angle bisector is at the same perpendicular distance from both arms of the angle.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify loci in a plane",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Loci (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-3.4-0003",
+   "subject": "Mathematics",
+   "topic_code": "MTH-3.4",
+   "topic": "Coordinate geometry",
+   "subtopic": "Coordinate geometry",
+   "question": "Find the coordinates of the midpoint of the line joining (3, -4) and (7, 10).",
+   "options": {
+    "A": "(2, 7)",
+    "B": "(10, 6)",
+    "C": "(5, 7)",
+    "D": "(5, 3)"
+   },
+   "correct_answer": "D",
+   "explanation": "The midpoint has the average of the x values and the average of the y values: 10 ÷ 2 = 5 and 6 ÷ 2 = 3.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Find gradients, midpoints and equations of lines",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Coordinate Geometry (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-3.4-0004",
+   "subject": "Mathematics",
+   "topic_code": "MTH-3.4",
+   "topic": "Coordinate geometry",
+   "subtopic": "Coordinate geometry",
+   "question": "What is the gradient of the line 3x + 4y = 12?",
+   "options": {
+    "A": "$-\\frac{3}{4}$",
+    "B": "$\\frac{3}{4}$",
+    "C": "$\\frac{4}{3}$",
+    "D": "$-\\frac{4}{3}$"
+   },
+   "correct_answer": "A",
+   "explanation": "Making y the subject gives y = -3x/4 + 3. The coefficient of x is the gradient.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Find gradients, midpoints and equations of lines",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Coordinate Geometry (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-3.4-0005",
+   "subject": "Mathematics",
+   "topic_code": "MTH-3.4",
+   "topic": "Coordinate geometry",
+   "subtopic": "Coordinate geometry",
+   "question": "Find the equation of the line that passes through (2, 5) and has gradient 3.",
+   "options": {
+    "A": "y = 3x + 1",
+    "B": "y = 3x + 5",
+    "C": "y = 3x - 1",
+    "D": "y = 3x - 13"
+   },
+   "correct_answer": "C",
+   "explanation": "Using y - 5 = 3(x - 2) gives y = 3x - 1. The point (2, 5) satisfies this equation.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Find gradients, midpoints and equations of lines",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Coordinate Geometry (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-3.4-0006",
+   "subject": "Mathematics",
+   "topic_code": "MTH-3.4",
+   "topic": "Coordinate geometry",
+   "subtopic": "Coordinate geometry",
+   "question": "The line through (1, 2) and (4, k) has gradient 2. Find k.",
+   "options": {
+    "A": "6",
+    "B": "8",
+    "C": "10",
+    "D": "5"
+   },
+   "correct_answer": "B",
+   "explanation": "The gradient is (k - 2) ÷ (4 - 1) = 2, so k - 2 = 6 and k = 8.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Find gradients, midpoints and equations of lines",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Coordinate Geometry (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2*3+2"
+   }
+  },
+  {
+   "id": "MTH-3.5-0004",
+   "subject": "Mathematics",
+   "topic_code": "MTH-3.5",
+   "topic": "Trigonometry",
+   "subtopic": "Trigonometry",
+   "question": "A ladder 10 m long leans against a vertical wall and makes an angle of 60° with the ground. How far is its foot from the wall?",
+   "options": {
+    "A": "8.66 m",
+    "B": "10 m",
+    "C": "2.5 m",
+    "D": "5 m"
+   },
+   "correct_answer": "D",
+   "explanation": "The distance from the wall is adjacent to the 60° angle, so it is 10 cos 60° = 5 m. The height reached is 8.66 m.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply trigonometric ratios and rules",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Trigonometry (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "10*cos(60)"
+   }
+  },
+  {
+   "id": "MTH-3.5-0005",
+   "subject": "Mathematics",
+   "topic_code": "MTH-3.5",
+   "topic": "Trigonometry",
+   "subtopic": "Trigonometry",
+   "question": "From a point 40 m from the foot of a tower on level ground, the angle of elevation of its top is 45°. Find the height of the tower.",
+   "options": {
+    "A": "20 m",
+    "B": "40 m",
+    "C": "56.6 m",
+    "D": "80 m"
+   },
+   "correct_answer": "B",
+   "explanation": "The height is 40 tan 45°. Since tan 45° = 1, the height equals the distance, 40 m.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply trigonometric ratios and rules",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Trigonometry (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "40*tan(45)"
+   }
+  },
+  {
+   "id": "MTH-3.5-0006",
+   "subject": "Mathematics",
+   "topic_code": "MTH-3.5",
+   "topic": "Trigonometry",
+   "subtopic": "Trigonometry",
+   "question": "Evaluate $\\sin^{2} 60° + \\cos^{2} 60°$.",
+   "options": {
+    "A": "0",
+    "B": "$\\frac{1}{2}$",
+    "C": "$\\frac{3}{4}$",
+    "D": "1"
+   },
+   "correct_answer": "D",
+   "explanation": "For any angle, the squares of the sine and cosine add up to 1. Here 3/4 + 1/4 = 1.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply trigonometric ratios and rules",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Trigonometry (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "sin(60)**2+cos(60)**2"
+   }
+  },
+  {
+   "id": "MTH-3.5-0007",
+   "subject": "Mathematics",
+   "topic_code": "MTH-3.5",
+   "topic": "Trigonometry",
+   "subtopic": "Trigonometry",
+   "question": "In triangle PQR, PQ = 8 cm, PR = 6 cm and angle QPR = 30°. Find the area of the triangle.",
+   "options": {
+    "A": "24 cm²",
+    "B": "48 cm²",
+    "C": "20.8 cm²",
+    "D": "12 cm²"
+   },
+   "correct_answer": "D",
+   "explanation": "The area is half the product of two sides and the sine of the included angle: ½ × 8 × 6 × ½ = 12.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Apply trigonometric ratios and rules",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Trigonometry (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.5*8*6*sin(30)"
+   }
+  },
+  {
+   "id": "MTH-3.5-0008",
+   "subject": "Mathematics",
+   "topic_code": "MTH-3.5",
+   "topic": "Trigonometry",
+   "subtopic": "Trigonometry",
+   "question": "If tan θ = 1 and θ lies between 180° and 270°, find θ.",
+   "options": {
+    "A": "210°",
+    "B": "240°",
+    "C": "225°",
+    "D": "135°"
+   },
+   "correct_answer": "C",
+   "explanation": "The acute angle whose tangent is 1 is 45°. In the third quadrant the angle is 180° + 45° = 225°.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply trigonometric ratios and rules",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Trigonometry (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "180+atan(1)"
+   }
+  },
+  {
+   "id": "MTH-4.1-0003",
+   "subject": "Mathematics",
+   "topic_code": "MTH-4.1",
+   "topic": "Differentiation",
+   "subtopic": "Differentiation",
+   "question": "Differentiate $5x^{4}$ with respect to x.",
+   "options": {
+    "A": "$5x^{3}$",
+    "B": "$20x^{3}$",
+    "C": "$20x^{4}$",
+    "D": "$9x^{3}$"
+   },
+   "correct_answer": "B",
+   "explanation": "Multiply by the power and reduce the power by one: 5 × 4 = 20, and the new power is 3.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Differentiate algebraic and trigonometric functions",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Differentiation (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-4.1-0004",
+   "subject": "Mathematics",
+   "topic_code": "MTH-4.1",
+   "topic": "Differentiation",
+   "subtopic": "Differentiation",
+   "question": "If y = (2x + 1)(x - 3), find $\\frac{dy}{dx}$.",
+   "options": {
+    "A": "4x + 5",
+    "B": "4x - 5",
+    "C": "2x - 5",
+    "D": "4x - 3"
+   },
+   "correct_answer": "B",
+   "explanation": "Expanding gives y = 2x² - 5x - 3. Differentiating term by term gives 4x - 5.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Differentiate algebraic and trigonometric functions",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Differentiation (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-4.1-0005",
+   "subject": "Mathematics",
+   "topic_code": "MTH-4.1",
+   "topic": "Differentiation",
+   "subtopic": "Differentiation",
+   "question": "The derivative of sin x with respect to x is",
+   "options": {
+    "A": "cos x",
+    "B": "-cos x",
+    "C": "-sin x",
+    "D": "tan x"
+   },
+   "correct_answer": "A",
+   "explanation": "The derivative of sin x is cos x. The negative sign appears when cos x is differentiated, which gives -sin x.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Differentiate algebraic and trigonometric functions",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Differentiation (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-4.1-0006",
+   "subject": "Mathematics",
+   "topic_code": "MTH-4.1",
+   "topic": "Differentiation",
+   "subtopic": "Differentiation",
+   "question": "Differentiate $(3x + 2)^{4}$ with respect to x.",
+   "options": {
+    "A": "$4(3x + 2)^{3}$",
+    "B": "$12(3x + 2)^{3}$",
+    "C": "$3(3x + 2)^{3}$",
+    "D": "$12(3x + 2)^{4}$"
+   },
+   "correct_answer": "B",
+   "explanation": "By the chain rule, multiply 4(3x + 2)³ by 3, the derivative of the bracket. This gives 12(3x + 2)³.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Differentiate algebraic and trigonometric functions",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Differentiation (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-4.2-0002",
+   "subject": "Mathematics",
+   "topic_code": "MTH-4.2",
+   "topic": "Application of differentiation",
+   "subtopic": "Application of differentiation",
+   "question": "Find the minimum value of $y = x^{2} - 6x + 11$.",
+   "options": {
+    "A": "3",
+    "B": "2",
+    "C": "11",
+    "D": "-2"
+   },
+   "correct_answer": "B",
+   "explanation": "The derivative 2x - 6 is zero at x = 3. There y = 9 - 18 + 11 = 2, and the coefficient of x² is positive, so it is a minimum.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply differentiation to rates, maxima and minima",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Application of differentiation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "3**2-6*3+11"
+   }
+  },
+  {
+   "id": "MTH-4.2-0003",
+   "subject": "Mathematics",
+   "topic_code": "MTH-4.2",
+   "topic": "Application of differentiation",
+   "subtopic": "Application of differentiation",
+   "question": "A particle moves so that its distance after t seconds is $s = 2t^{3} - 3t$ metres. Find its velocity when t = 2.",
+   "options": {
+    "A": "10 m/s",
+    "B": "21 m/s",
+    "C": "24 m/s",
+    "D": "13 m/s"
+   },
+   "correct_answer": "B",
+   "explanation": "Velocity is the derivative of distance: v = 6t² - 3. At t = 2 it is 24 - 3 = 21 m/s.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Apply differentiation to rates, maxima and minima",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Application of differentiation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "6*2**2-3"
+   }
+  },
+  {
+   "id": "MTH-4.2-0004",
+   "subject": "Mathematics",
+   "topic_code": "MTH-4.2",
+   "topic": "Application of differentiation",
+   "subtopic": "Application of differentiation",
+   "question": "The radius of a circle increases at 0.5 cm/s. At what rate is the area increasing when the radius is 4 cm? Give the answer in terms of π.",
+   "options": {
+    "A": "8π cm²/s",
+    "B": "2π cm²/s",
+    "C": "16π cm²/s",
+    "D": "4π cm²/s"
+   },
+   "correct_answer": "D",
+   "explanation": "The rate is 2πr multiplied by the rate of change of r: 2π × 4 × 0.5 = 4π.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply differentiation to rates, maxima and minima",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Application of differentiation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-4.3-0003",
+   "subject": "Mathematics",
+   "topic_code": "MTH-4.3",
+   "topic": "Integration",
+   "subtopic": "Integration",
+   "question": "Find the integral of 6x² with respect to x.",
+   "options": {
+    "A": "$2x^{3} + c$",
+    "B": "$6x^{3} + c$",
+    "C": "$3x^{3} + c$",
+    "D": "$12x + c$"
+   },
+   "correct_answer": "A",
+   "explanation": "Raise the power by one and divide by the new power: 6x³ ÷ 3 = 2x³. The constant c is added to an indefinite integral.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Integrate simple functions and find areas",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Integration (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-4.3-0004",
+   "subject": "Mathematics",
+   "topic_code": "MTH-4.3",
+   "topic": "Integration",
+   "subtopic": "Integration",
+   "question": "Evaluate the integral of 2x + 3 with respect to x from x = 0 to x = 4.",
+   "options": {
+    "A": "11",
+    "B": "28",
+    "C": "22",
+    "D": "16"
+   },
+   "correct_answer": "B",
+   "explanation": "The integral is x² + 3x. At x = 4 this is 16 + 12 = 28, and at x = 0 it is 0.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Integrate simple functions and find areas",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Integration (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "4**2+3*4"
+   }
+  },
+  {
+   "id": "MTH-4.3-0005",
+   "subject": "Mathematics",
+   "topic_code": "MTH-4.3",
+   "topic": "Integration",
+   "subtopic": "Integration",
+   "question": "Find the area under the line y = 3x between x = 0 and x = 4.",
+   "options": {
+    "A": "12 square units",
+    "B": "24 square units",
+    "C": "48 square units",
+    "D": "36 square units"
+   },
+   "correct_answer": "B",
+   "explanation": "The integral of 3x is 3x²/2. At x = 4 this is 24. The region is also a triangle of base 4 and height 12.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Integrate simple functions and find areas",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Integration (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "3*4**2/2"
+   }
+  },
+  {
+   "id": "MTH-5.1-0003",
+   "subject": "Mathematics",
+   "topic_code": "MTH-5.1",
+   "topic": "Representation of data",
+   "subtopic": "Representation of data",
+   "question": "In a survey of 72 students, 18 chose football as their favourite sport. What angle represents football in a pie chart?",
+   "options": {
+    "A": "18°",
+    "B": "72°",
+    "C": "45°",
+    "D": "90°"
+   },
+   "correct_answer": "D",
+   "explanation": "The fraction of students is 18/72 = 1/4, and a quarter of 360° is 90°.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Read frequency tables and charts",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Representation of data (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "18/72*360"
+   }
+  },
+  {
+   "id": "MTH-5.1-0004",
+   "subject": "Mathematics",
+   "topic_code": "MTH-5.1",
+   "topic": "Representation of data",
+   "subtopic": "Representation of data",
+   "question": "In a histogram with equal class intervals, the height of each bar represents the",
+   "options": {
+    "A": "mean of the class",
+    "B": "frequency of the class",
+    "C": "width of the class",
+    "D": "cumulative total"
+   },
+   "correct_answer": "B",
+   "explanation": "With equal widths, height is proportional to frequency. Bars in a histogram touch each other because the data are continuous.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Read frequency tables and charts",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Representation of data (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-5.2-0003",
+   "subject": "Mathematics",
+   "topic_code": "MTH-5.2",
+   "topic": "Measures of location",
+   "subtopic": "Measures of location",
+   "question": "Find the mode of 4, 7, 5, 7, 9, 5, 7 and 3.",
+   "options": {
+    "A": "7",
+    "B": "5",
+    "C": "6",
+    "D": "9"
+   },
+   "correct_answer": "A",
+   "explanation": "The mode is the value that occurs most often. The number 7 appears three times, while 5 appears twice.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Find mean, median and mode",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Measures of Location (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-5.2-0004",
+   "subject": "Mathematics",
+   "topic_code": "MTH-5.2",
+   "topic": "Measures of location",
+   "subtopic": "Measures of location",
+   "question": "The mean of x, 8, 11 and 15 is 10. Find x.",
+   "options": {
+    "A": "10",
+    "B": "4",
+    "C": "6",
+    "D": "8"
+   },
+   "correct_answer": "C",
+   "explanation": "The total must be 4 × 10 = 40. The known numbers add up to 34, so x = 6.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Find mean, median and mode",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Measures of Location (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "40-8-11-15"
+   }
+  },
+  {
+   "id": "MTH-5.2-0005",
+   "subject": "Mathematics",
+   "topic_code": "MTH-5.2",
+   "topic": "Measures of location",
+   "subtopic": "Measures of location",
+   "question": "The scores 1, 2 and 3 occur 4, 5 and 1 times respectively. Find the mean score.",
+   "options": {
+    "A": "2",
+    "B": "1.7",
+    "C": "1.5",
+    "D": "3.3"
+   },
+   "correct_answer": "B",
+   "explanation": "The total is 1 × 4 + 2 × 5 + 3 × 1 = 17 and there are 10 scores. The mean is 1.7.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Find mean, median and mode",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Measures of Location (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(4+10+3)/10"
+   }
+  },
+  {
+   "id": "MTH-5.3-0002",
+   "subject": "Mathematics",
+   "topic_code": "MTH-5.3",
+   "topic": "Measures of dispersion",
+   "subtopic": "Measures of dispersion",
+   "question": "Find the range of 14, 9, 22, 17, 6 and 11.",
+   "options": {
+    "A": "14",
+    "B": "16",
+    "C": "8",
+    "D": "13"
+   },
+   "correct_answer": "B",
+   "explanation": "The range is the largest value less the smallest: 22 - 6 = 16.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Find range, variance and standard deviation",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Measures of Dispersion (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "22-6"
+   }
+  },
+  {
+   "id": "MTH-5.3-0003",
+   "subject": "Mathematics",
+   "topic_code": "MTH-5.3",
+   "topic": "Measures of dispersion",
+   "subtopic": "Measures of dispersion",
+   "question": "Find the variance of 1, 3, 5 and 7.",
+   "options": {
+    "A": "5",
+    "B": "4",
+    "C": "20",
+    "D": "2.24"
+   },
+   "correct_answer": "A",
+   "explanation": "The mean is 4, and the squared deviations are 9, 1, 1 and 9. Their mean is 20 ÷ 4 = 5.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Find range, variance and standard deviation",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Measures of Dispersion (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(9+1+1+9)/4"
+   }
+  },
+  {
+   "id": "MTH-5.4-0003",
+   "subject": "Mathematics",
+   "topic_code": "MTH-5.4",
+   "topic": "Permutation and combination",
+   "subtopic": "Permutation and combination",
+   "question": "Evaluate $^{7}C_{2}$.",
+   "options": {
+    "A": "42",
+    "B": "21",
+    "C": "14",
+    "D": "49"
+   },
+   "correct_answer": "B",
+   "explanation": "The number of ways to choose 2 from 7 is 7 × 6 ÷ 2 = 21. The value 42 is the number of ordered arrangements.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Count arrangements and selections",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Permutation and Combination (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "ncr(7,2)"
+   }
+  },
+  {
+   "id": "MTH-5.4-0004",
+   "subject": "Mathematics",
+   "topic_code": "MTH-5.4",
+   "topic": "Permutation and combination",
+   "subtopic": "Permutation and combination",
+   "question": "In how many ways can 5 people sit in a row if two particular people must sit together?",
+   "options": {
+    "A": "48",
+    "B": "24",
+    "C": "120",
+    "D": "60"
+   },
+   "correct_answer": "A",
+   "explanation": "Treat the two people as one unit, giving 4 units arranged in 24 ways. The pair can change places, so the total is 24 × 2 = 48.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Count arrangements and selections",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Permutation and Combination (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "fact(4)*2"
+   }
+  },
+  {
+   "id": "MTH-5.5-0003",
+   "subject": "Mathematics",
+   "topic_code": "MTH-5.5",
+   "topic": "Probability",
+   "subtopic": "Probability",
+   "question": "A number is picked at random from 1 to 20. What is the probability that it is a multiple of 5?",
+   "options": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{1}{5}$",
+    "C": "$\\frac{3}{20}$",
+    "D": "$\\frac{1}{20}$"
+   },
+   "correct_answer": "B",
+   "explanation": "The multiples are 5, 10, 15 and 20, so there are 4 favourable numbers out of 20. This is 1/5.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Find probabilities of simple and combined events",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Probability (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MTH-5.5-0004",
+   "subject": "Mathematics",
+   "topic_code": "MTH-5.5",
+   "topic": "Probability",
+   "subtopic": "Probability",
+   "question": "The probability that Ada passes a test is 0.7 and that Bayo passes is 0.6. If the events are independent, find the probability that only one of them passes.",
+   "options": {
+    "A": "0.42",
+    "B": "0.46",
+    "C": "0.88",
+    "D": "0.12"
+   },
+   "correct_answer": "B",
+   "explanation": "Either Ada passes and Bayo fails, 0.7 × 0.4 = 0.28, or Ada fails and Bayo passes, 0.3 × 0.6 = 0.18. The sum is 0.46.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Find probabilities of simple and combined events",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Probability (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.7*0.4+0.3*0.6"
+   }
+  },
+  {
+   "id": "MTH-5.5-0005",
+   "subject": "Mathematics",
+   "topic_code": "MTH-5.5",
+   "topic": "Probability",
+   "subtopic": "Probability",
+   "question": "A fair coin is tossed three times. What is the probability of getting at least one head?",
+   "options": {
+    "A": "$\\frac{3}{8}$",
+    "B": "$\\frac{1}{8}$",
+    "C": "$\\frac{7}{8}$",
+    "D": "$\\frac{1}{2}$"
+   },
+   "correct_answer": "C",
+   "explanation": "The only way to get no head is three tails, with probability 1/8. So the required probability is 1 - 1/8 = 7/8.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Find probabilities of simple and combined events",
+   "syllabus_reference": "JAMB 2027 Mathematics syllabus: Probability (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

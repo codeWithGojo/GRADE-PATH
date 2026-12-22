@@ -4,8 +4,8 @@
 
 | Subject | Target | Written | Approved | Still to write | Status |
 |---|---|---|---|---|---|
-| Use of English | 800 | 222 | 0 | 578 | In progress |
-| Mathematics | 800 | 50 | 0 | 750 | In progress |
+| Use of English | 800 | 298 | 0 | 502 | In progress |
+| Mathematics | 800 | 129 | 0 | 671 | In progress |
 | Physics | 800 | 49 | 0 | 751 | In progress |
 | Chemistry | 800 | 49 | 0 | 751 | In progress |
 | Biology | 800 | 51 | 0 | 749 | In progress |
@@ -29,4 +29,4 @@
 | Hausa | 800 | 0 | 0 | 800 | Not started |
 | Igbo | 800 | 0 | 0 | 800 | Not started |
 | Yoruba | 800 | 0 | 0 | 800 | Not started |
-| **Total** | **20000** | **664** | **0** | **19336** | |
+| **Total** | **20000** | **819** | **0** | **19181** | |
