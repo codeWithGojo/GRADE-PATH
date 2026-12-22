@@ -2,7 +2,17 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: the question bank in School Box (22 Dec 2026)
+## Latest checkpoint: answer-faster guide, Government and CRS (22 Dec 2026)
+- **Branch:** `feat/exam-speed-guide`, cut from `main` @ `a39681b`, pushed. Not merged.
+- **Released:** School Box 0.2.1 is published on GitHub Releases with the 1,910 questions.
+- **Done:** `school-box/public/guide.html` teaches the exam keys and a time plan; linked from sign-in and "Your exams"; key reminder under the exam buttons on computers.
+  The guide shows `public/media/exam-keys.mp4` when that file exists and leaves the lesson out when it doesn't.
+  Government batches 2-3 (208 in all) and CRS batches 2-3 (200 in all). Bank total 2,188 written, **0 approved, 0 published**.
+- **Video:** made in a cloud session, not on the owner's PC (low memory, crashes). No screen recording, by the owner's instruction: still pictures plus voice.
+- **Checked:** lint 0 failed, site tests 232/232, School Box non-browser tests 57/57, build OK. School Box browser tests not run (memory); CI skips them too.
+- **Exact next step:** bring in the video from the cloud session's branch, then Government batch 4 and CRS batch 4 (592 and 600 left to reach 800).
+
+## Earlier checkpoint: the question bank in School Box (22 Dec 2026)
 - **Branch:** `feat/school-box-question-bank`, cut from `main` @ `f523035`, pushed. Not merged.
 - **Done:** School Box now carries all 1,910 syllabus questions (2,062 with the built-in ones, 20 subjects), at the owner's request.
   They keep the "draft" label; the staff page shows how many are not yet reviewed. The website still gets published questions only (0).
