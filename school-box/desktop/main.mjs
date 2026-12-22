@@ -8,7 +8,7 @@ import { createController } from "../src/controller.js";
 import { createUpdates } from "../src/updates.js";
 import updaterPackage from "electron-updater";
 
-let controller, panel;
+let controller, panel, splash;
 
 async function withQr(state) {
   return { ...state, qr: state.studentUrl ? await QRCode.toDataURL(state.studentUrl, { margin: 1, width: 280 }) : null };
@@ -19,12 +19,24 @@ const BACKGROUND = { light: "#f5f5f6", dark: "#151619" };
 const savedTheme = () => { const theme = controller?.service.setting("theme"); return ["light", "dark"].includes(theme) ? theme : "system"; };
 const background = () => { const theme = savedTheme(); return BACKGROUND[theme === "system" ? (nativeTheme.shouldUseDarkColors ? "dark" : "light") : theme]; };
 
+/* Shown from launch until the control panel has something to draw. */
+function createSplash() {
+  splash = new BrowserWindow({ width: 440, height: 280, frame: false, resizable: false, center: true, title: "GradePath School Box", backgroundColor: "#14243a",
+    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true } });
+  splash.on("closed", () => { splash = null; });
+  splash.loadFile(fileURLToPath(new URL("./splash.html", import.meta.url)));
+}
+
 function createPanel() {
   panel = new BrowserWindow({
-    width: 980, height: 760, minWidth: 720, minHeight: 560, title: "GradePath School Box", backgroundColor: background(),
+    width: 980, height: 760, minWidth: 720, minHeight: 560, title: "GradePath School Box", backgroundColor: background(), show: false,
     webPreferences: { preload: fileURLToPath(new URL("./preload.cjs", import.meta.url)), contextIsolation: true, nodeIntegration: false, sandbox: true }
   });
   panel.removeMenu();
+  /* The timer is a safety net: the panel must appear even if it never reports itself ready. */
+  const reveal = () => { clearTimeout(late); if (panel && !panel.isDestroyed() && !panel.isVisible()) panel.show(); splash?.close(); };
+  const late = setTimeout(reveal, 5000);
+  panel.once("ready-to-show", reveal);
   panel.loadFile(fileURLToPath(new URL("./panel.html", import.meta.url)));
   // Links open in the system browser, never inside the control panel.
   panel.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:\/\//.test(url)) shell.openExternal(url); return { action: "deny" }; });
@@ -53,6 +65,7 @@ app.whenReady().then(async () => {
     }
     return;
   }
+  createSplash();
   /* The GradePath device secret is encrypted with the Windows user's key (DPAPI via safeStorage) before it is saved. */
   const canEncrypt = safeStorage.isEncryptionAvailable();
   controller = createController({
@@ -117,6 +130,12 @@ app.whenReady().then(async () => {
   createPanel();
   updates.start();
   if (process.env.SCHOOL_BOX_AUTOSTART !== "0") await controller.start();
+}).catch(error => {
+  console.error(error);
+  if (panel) return; // the control panel shows its own errors
+  splash?.close();
+  dialog.showErrorBox("GradePath School Box couldn't start", String(error?.message || error));
+  app.exit(1);
 });
 
 app.on("window-all-closed", async () => { await controller?.close(); app.quit(); });

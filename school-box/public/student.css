@@ -1,7 +1,7 @@
 /* Student page. Large tap targets, one column, works from 320px wide. Tokens come from theme.css. */
 body { font-size: 1rem; min-height: 100dvh; }
 .bar { position: sticky; top: 0; z-index: var(--z-bar); display: flex; gap: var(--space-3); align-items: center; min-height: 56px; padding: 8px max(14px, env(safe-area-inset-left)); background: var(--surface); border-bottom: 1px solid var(--line); }
-.brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; } .brand::before { content: ""; width: 10px; height: 18px; border-radius: 2px; background: var(--brand); }
+.brand .gp-logo { height: 26px; } .credit { margin-top: var(--space-3); color: var(--muted); font-size: var(--text-sm); }
 #who { flex: 1; min-width: 0; overflow: hidden; color: var(--muted); font-size: var(--text-sm); text-overflow: ellipsis; white-space: nowrap; }
 .timer { padding: 7px 12px; border-radius: var(--radius); background: var(--surface-2); font: 700 1.15rem/1 var(--mono); font-variant-numeric: tabular-nums; } .timer.low { background: var(--bad-soft); color: var(--bad); }
 body.writing .theme-switch { display: none; }

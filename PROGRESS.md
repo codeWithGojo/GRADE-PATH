@@ -386,3 +386,9 @@ Order chosen by Claude (owner said "your choice"):
 - First published release. The upgrade branch is merged (PR 23) and live; school features stay off.
 - Update message no longer blames the internet when there is no release. Releases use the tag `school-box-vX.Y.Z`.
 - To release again: raise `version` in `school-box/package.json` and the lock file, merge, then push the matching tag.
+
+## 2026-12-22: New logo (branch feat/brand-logo, not pushed)
+- School Box 0.2.0 is published as a GitHub release.
+- Done: new logo in the web app, School Box, browser tab, phone icons, program icon and startup screen. Guide: `docs/BRAND.md`.
+- Checked: lint, 231 tests, School Box 68, build, 21-page smoke, browser test, a local Windows package.
+- Next: owner approves the logo; then merge, and release School Box 0.2.1 so installed copies get it.

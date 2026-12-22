@@ -3,7 +3,7 @@ const cacheName = "gradepath-shell-__BUILD__";
 const assets = ["/","/index.html","/tokens.css","/styles.css","/surfaces.css","/learn.css","/landing.css",
   "/errors.js","/routes.js","/core.js","/retention.js","/quota.js","/catalog.js","/bank.js","/bank-jamb.js","/bank-content.js","/qbank.js","/frequency.js","/cbt.js","/cbt-ui.js","/library-ui.js","/schools.js","/schools-ui.js","/school-admin-ui.js","/academics-ui.js","/insights-ui.js","/platform-ui.js","/parents-ui.js","/workspace-kit.js","/school-ops-ui.js","/plans-ui.js","/student-ui.js","/centre-ui.js","/cbt.css","/learn-core.js","/learn-content.js","/history-study.js","/history-extra.js","/history-peoples.js","/history-diagrams.js","/formulas-more.js","/languages-content.js","/learn.js","/landing.js","/app.js","/grades.js",
   "/school.js","/study.js","/exams.js","/online.js","/ai-lab.js","/ai-lab-ui.js","/project-ideas.js","/projects.js","/experience.js",
-  "/surfaces.js","/pal-mascot.js","/appearance.js","/account-lifecycle-ui.js","/favicon.svg",
+  "/surfaces.js","/pal-mascot.js","/appearance.js","/account-lifecycle-ui.js","/favicon.svg","/favicon.ico","/site.webmanifest","/brand/icon-192.png","/brand/apple-touch-icon.png",
   "/vendor/fonts/fraunces.woff2","/vendor/fonts/fraunces-italic.woff2","/vendor/fonts/inter.woff","/vendor/pdf.min.mjs","/vendor/pdf.worker.min.mjs"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(assets)));

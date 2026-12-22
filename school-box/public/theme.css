@@ -10,7 +10,7 @@
   --bg: #f5f5f6; --surface: #ffffff; --surface-2: #f0f0f2; --surface-3: #e6e6ea;
   --line: #e2e2e6; --line-strong: #8b8b96;
   --ink: #1b1b1f; --ink-2: #3c3c44; --muted: #5f5f6a;
-  --brand: #c8102e; --brand-ink: #b00d27;
+  --brand: #c8102e; --brand-ink: #b00d27; --logo: #14243a;
   --solid: #1f1f24; --solid-hover: #35353c; --on-solid: #ffffff;
   --focus: #1f66c9; --chart: #2a78d6;
   --good: #146c43; --good-soft: #e3f4ea; --warn: #7a4d00; --warn-soft: #fdf0d5; --bad: #b00d27; --bad-soft: #fdeaed; --info: #1a5cb0; --info-soft: #e7f0fc;
@@ -24,7 +24,7 @@
   --bg: #151619; --surface: #1d1e22; --surface-2: #26282d; --surface-3: #31333a;
   --line: #303239; --line-strong: #7b7e89;
   --ink: #ededf0; --ink-2: #cfd0d6; --muted: #a5a7b1;
-  --brand: #e5405a; --brand-ink: #ff8c9b;
+  --brand: #e5405a; --brand-ink: #ff8c9b; --logo: #f8f7f3;
   --solid: #ededf0; --solid-hover: #ffffff; --on-solid: #1b1b1f;
   --focus: #7fb2f5; --chart: #5b9bea;
   --good: #7fd6a4; --good-soft: #17352a; --warn: #f0c36a; --warn-soft: #3a2f17; --bad: #ff93a1; --bad-soft: #3f1f26; --info: #92bff8; --info-soft: #1b2d45;
@@ -32,6 +32,9 @@
   --backdrop: rgb(6 7 9 / .6);
 }
 *, *::before, *::after { box-sizing: border-box; }
+/* The logo is drawn inline by scripts/brand.mjs and takes this colour; its lights stay amber. */
+.gp-logo, .gp-mark { display: block; flex: none; width: auto; height: 28px; color: var(--logo); }
+.about { display: grid; justify-items: start; gap: var(--space-2); } .about .gp-logo { height: 36px; margin-bottom: var(--space-1); }
 [hidden] { display: none !important; }
 html { background: var(--bg); }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--text-md)/1.5 var(--font); -webkit-text-size-adjust: 100%; }
