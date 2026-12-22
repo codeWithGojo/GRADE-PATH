@@ -6,9 +6,9 @@
 |---|---|---|---|---|---|
 | Use of English | 800 | 298 | 0 | 502 | In progress |
 | Mathematics | 800 | 129 | 0 | 671 | In progress |
-| Physics | 800 | 49 | 0 | 751 | In progress |
-| Chemistry | 800 | 49 | 0 | 751 | In progress |
-| Biology | 800 | 51 | 0 | 749 | In progress |
+| Physics | 800 | 139 | 0 | 661 | In progress |
+| Chemistry | 800 | 122 | 0 | 678 | In progress |
+| Biology | 800 | 123 | 0 | 677 | In progress |
 | Agricultural Science | 800 | 0 | 0 | 800 | Not started |
 | Economics | 800 | 0 | 0 | 800 | Not started |
 | Government | 800 | 0 | 0 | 800 | Not started |
@@ -29,4 +29,4 @@
 | Hausa | 800 | 0 | 0 | 800 | Not started |
 | Igbo | 800 | 0 | 0 | 800 | Not started |
 | Yoruba | 800 | 0 | 0 | 800 | Not started |
-| **Total** | **20000** | **819** | **0** | **19181** | |
+| **Total** | **20000** | **1054** | **0** | **18946** | |

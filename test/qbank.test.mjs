@@ -127,3 +127,11 @@ test("a batch where the longest option is usually right is refused", () => {
   assert.equal(flagged("a much longer option"), true);
   assert.equal(flagged("six"), false);
 });
+
+test("an explanation that points to an option by position is refused", () => {
+  const sheet = explanation => ({ passages: {}, rows: [{ code: "GRAM", subtopic: "s", objective: "o", difficulty: "easy", skill: "knowledge",
+    question: "Which word is a noun?", correct: "table", wrong: ["run", "blue", "slowly"], explanation }] });
+  const flagged = text => build("use-of-english", sheet(text), []).problems.some(p => /position of an option/.test(p));
+  assert.equal(flagged("A table is a thing, so the word is a noun. The second option is an adjective, not a noun."), true);
+  assert.equal(flagged("A table is a thing, so the word is a noun. The first syllable of the word is stressed."), false);
+});
