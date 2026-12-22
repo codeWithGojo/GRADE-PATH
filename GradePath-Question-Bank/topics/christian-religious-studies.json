@@ -1,0 +1,372 @@
+{
+  "subject": "Christian Religious Studies",
+  "code": "CRS",
+  "slug": "christian-religious-studies",
+  "target": 800,
+  "topics": [
+    {
+      "code": "CRS-A1",
+      "title": "The sovereignty of God",
+      "target": 17,
+      "syllabus_heading": "The Sovereignty of God",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "CRS-A2",
+      "title": "The covenant",
+      "target": 25,
+      "syllabus_heading": "The Covenant",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "CRS-A3",
+      "title": "Leadership qualities",
+      "target": 34,
+      "syllabus_heading": "Leadership Qualities",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "CRS-A4",
+      "title": "Divine providence, guidance and protection",
+      "target": 17,
+      "syllabus_heading": "Divine Providence, Guidance and Protection",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "CRS-A5",
+      "title": "Parental responsibility",
+      "target": 17,
+      "syllabus_heading": "Parental Responsibility",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "CRS-A6",
+      "title": "Obedience and disobedience",
+      "target": 25,
+      "syllabus_heading": "Obedience and Disobedience",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "CRS-A7",
+      "title": "A man after God's own heart",
+      "target": 17,
+      "syllabus_heading": "A man after God",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "CRS-A8",
+      "title": "Decision-making",
+      "target": 25,
+      "syllabus_heading": "Decision",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "CRS-B1",
+      "title": "Greed and its effects",
+      "target": 17,
+      "syllabus_heading": "Greed and its effects",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "CRS-B2",
+      "title": "The supremacy of God",
+      "target": 17,
+      "syllabus_heading": "The Supremacy of God",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "CRS-B3",
+      "title": "Religious reforms in Judah",
+      "target": 17,
+      "syllabus_heading": "Religious reforms in Judah",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "CRS-B4",
+      "title": "Concern for Judah",
+      "target": 17,
+      "syllabus_heading": "Concern for Judah",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "CRS-B5",
+      "title": "Faith, courage and protection",
+      "target": 17,
+      "syllabus_heading": "Faith, Courage and Protection",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "CRS-B6",
+      "title": "God's message to Nineveh",
+      "target": 17,
+      "syllabus_heading": "message to Nineveh",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "CRS-B7",
+      "title": "Social justice, true religion and divine love",
+      "target": 17,
+      "syllabus_heading": "Social justice, True religion",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "CRS-B8",
+      "title": "Holiness and divine call",
+      "target": 17,
+      "syllabus_heading": "Holiness and Divine call",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "CRS-B9",
+      "title": "Punishment and hope",
+      "target": 17,
+      "syllabus_heading": "Punishment and Hope",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "CRS-C1",
+      "title": "The birth and early life of Jesus",
+      "target": 17,
+      "syllabus_heading": "The birth and early life of Jesus",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "CRS-C2",
+      "title": "The baptism and temptation of Jesus",
+      "target": 17,
+      "syllabus_heading": "The baptism and temptation of Jesus",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "CRS-C3",
+      "title": "Discipleship",
+      "target": 17,
+      "syllabus_heading": "Discipleship",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "CRS-C4",
+      "title": "Miracles",
+      "target": 34,
+      "syllabus_heading": "Miracles",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "CRS-C5",
+      "title": "The parables",
+      "target": 25,
+      "syllabus_heading": "The Parables",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "CRS-C6",
+      "title": "Sermon on the Mount",
+      "target": 17,
+      "syllabus_heading": "Sermon on the Mount",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "CRS-C7",
+      "title": "Mission of the disciples",
+      "target": 17,
+      "syllabus_heading": "Mission of the disciples",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "CRS-C8",
+      "title": "The great confession",
+      "target": 9,
+      "syllabus_heading": "The Great Confession",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "CRS-C9",
+      "title": "The transfiguration",
+      "target": 9,
+      "syllabus_heading": "The Transfiguration",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "CRS-C10",
+      "title": "The triumphal entry and the cleansing of the temple",
+      "target": 17,
+      "syllabus_heading": "The Triumphal Entry",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "CRS-C11",
+      "title": "The last supper",
+      "target": 9,
+      "syllabus_heading": "The Last Supper",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "CRS-C12",
+      "title": "The trials and death of Jesus",
+      "target": 17,
+      "syllabus_heading": "The trials and the death of Jesus",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "CRS-C13",
+      "title": "Resurrection, appearances and ascension",
+      "target": 17,
+      "syllabus_heading": "Resurrection, appearances",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "CRS-C14",
+      "title": "Jesus' teachings about himself",
+      "target": 17,
+      "syllabus_heading": "teachings about",
+      "syllabus_pdf_page": 8
+    },
+    {
+      "code": "CRS-C15",
+      "title": "Love",
+      "target": 8,
+      "syllabus_heading": "Love",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "CRS-C16",
+      "title": "Fellowship in the early church",
+      "target": 17,
+      "syllabus_heading": "Fellowship in the Early Church",
+      "syllabus_pdf_page": 8
+    },
+    {
+      "code": "CRS-C17",
+      "title": "The Holy Spirit and the mission of the church",
+      "target": 17,
+      "syllabus_heading": "The Holy Spirit and the mission",
+      "syllabus_pdf_page": 8
+    },
+    {
+      "code": "CRS-C18",
+      "title": "Opposition to the gospel message",
+      "target": 17,
+      "syllabus_heading": "Opposition to the Gospel message",
+      "syllabus_pdf_page": 8
+    },
+    {
+      "code": "CRS-C19",
+      "title": "Mission to the Gentiles",
+      "target": 17,
+      "syllabus_heading": "Mission to the Gentiles",
+      "syllabus_pdf_page": 9
+    },
+    {
+      "code": "CRS-D1",
+      "title": "Justification by faith",
+      "target": 17,
+      "syllabus_heading": "Justification by Faith",
+      "syllabus_pdf_page": 9
+    },
+    {
+      "code": "CRS-D2",
+      "title": "The law and grace",
+      "target": 8,
+      "syllabus_heading": "The Law and Grace",
+      "syllabus_pdf_page": 9
+    },
+    {
+      "code": "CRS-D3",
+      "title": "New life in Christ",
+      "target": 17,
+      "syllabus_heading": "New life in Christ",
+      "syllabus_pdf_page": 9
+    },
+    {
+      "code": "CRS-D4",
+      "title": "Christians as joint heirs with Christ",
+      "target": 8,
+      "syllabus_heading": "Christians as joint heirs",
+      "syllabus_pdf_page": 9
+    },
+    {
+      "code": "CRS-D5",
+      "title": "Humility",
+      "target": 8,
+      "syllabus_heading": "Humility",
+      "syllabus_pdf_page": 9
+    },
+    {
+      "code": "CRS-D6",
+      "title": "Forgiveness",
+      "target": 8,
+      "syllabus_heading": "Forgiveness",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "CRS-D7",
+      "title": "Spiritual gifts",
+      "target": 17,
+      "syllabus_heading": "Spiritual gifts",
+      "syllabus_pdf_page": 10
+    },
+    {
+      "code": "CRS-D8",
+      "title": "Christian giving",
+      "target": 8,
+      "syllabus_heading": "Christian Giving",
+      "syllabus_pdf_page": 10
+    },
+    {
+      "code": "CRS-D9",
+      "title": "Civic responsibility",
+      "target": 8,
+      "syllabus_heading": "Civic responsibility",
+      "syllabus_pdf_page": 10
+    },
+    {
+      "code": "CRS-D10",
+      "title": "Dignity of labour",
+      "target": 8,
+      "syllabus_heading": "Dignity of labour",
+      "syllabus_pdf_page": 10
+    },
+    {
+      "code": "CRS-D11",
+      "title": "The second coming of Christ",
+      "target": 8,
+      "syllabus_heading": "The second coming of Christ",
+      "syllabus_pdf_page": 10
+    },
+    {
+      "code": "CRS-D12",
+      "title": "Impartiality",
+      "target": 8,
+      "syllabus_heading": "Impartiality",
+      "syllabus_pdf_page": 10
+    },
+    {
+      "code": "CRS-D13",
+      "title": "Effective prayer",
+      "target": 8,
+      "syllabus_heading": "Effective prayer",
+      "syllabus_pdf_page": 10
+    },
+    {
+      "code": "CRS-D14",
+      "title": "Christian living in the community",
+      "target": 8,
+      "syllabus_heading": "Christian living in the community",
+      "syllabus_pdf_page": 11
+    },
+    {
+      "code": "CRS-D15",
+      "title": "Corruption",
+      "target": 8,
+      "syllabus_heading": "Corruption",
+      "syllabus_pdf_page": 11
+    },
+    {
+      "code": "CRS-D16",
+      "title": "Sexual immorality",
+      "target": 8,
+      "syllabus_heading": "Sexual Immorality",
+      "syllabus_pdf_page": 11
+    }
+  ]
+}

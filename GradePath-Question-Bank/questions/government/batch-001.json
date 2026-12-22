@@ -1,0 +1,1799 @@
+{
+ "subject": "Government",
+ "batch": 1,
+ "passages": {},
+ "questions": [
+  {
+   "id": "GOV-1.1-0001",
+   "subject": "Government",
+   "topic_code": "GOV-1.1",
+   "topic": "Basic concepts in government",
+   "subtopic": "Basic concepts in government",
+   "question": "Power that is recognized as rightful by the people over whom it is used is",
+   "options": {
+    "A": "influence",
+    "B": "force",
+    "C": "coercion",
+    "D": "authority"
+   },
+   "correct_answer": "D",
+   "explanation": "Authority is legitimate power. Force and coercion can make people obey without their accepting that the user has a right to command.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain power, authority, legitimacy and sovereignty",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Basic Concepts in Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.1-0002",
+   "subject": "Government",
+   "topic_code": "GOV-1.1",
+   "topic": "Basic concepts in government",
+   "subtopic": "Basic concepts in government",
+   "question": "The supreme power of a state to make and enforce laws without outside control is",
+   "options": {
+    "A": "sovereignty",
+    "B": "legitimacy",
+    "C": "nationalism",
+    "D": "federalism"
+   },
+   "correct_answer": "A",
+   "explanation": "A sovereign state is not subject to any other state. Legitimacy is the acceptance of a government by the people as rightful.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain power, authority, legitimacy and sovereignty",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Basic Concepts in Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.1-0003",
+   "subject": "Government",
+   "topic_code": "GOV-1.1",
+   "topic": "Basic concepts in government",
+   "subtopic": "Basic concepts in government",
+   "question": "Which of these is an essential feature of a state?",
+   "options": {
+    "A": "A single language",
+    "B": "A common religion",
+    "C": "A defined territory",
+    "D": "A written constitution"
+   },
+   "correct_answer": "C",
+   "explanation": "A state needs population, territory, government and sovereignty. Many states have several languages and religions.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain power, authority, legitimacy and sovereignty",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Basic Concepts in Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.2-0001",
+   "subject": "Government",
+   "topic_code": "GOV-1.2",
+   "topic": "Forms of government",
+   "subtopic": "Forms of government",
+   "question": "A government by a small privileged group in its own interest is",
+   "options": {
+    "A": "a democracy",
+    "B": "an oligarchy",
+    "C": "a monarchy",
+    "D": "a republic"
+   },
+   "correct_answer": "B",
+   "explanation": "Oligarchy means rule by a few. A monarchy is headed by a king or queen, and a democracy rests on the will of the people.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Distinguish forms of government",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Forms of Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.2-0002",
+   "subject": "Government",
+   "topic_code": "GOV-1.2",
+   "topic": "Forms of government",
+   "subtopic": "Forms of government",
+   "question": "Rule by religious leaders according to religious laws is known as",
+   "options": {
+    "A": "autocracy",
+    "B": "aristocracy",
+    "C": "theocracy",
+    "D": "plutocracy"
+   },
+   "correct_answer": "C",
+   "explanation": "In a theocracy, leaders claim to govern in the name of God. Plutocracy is government by the wealthy.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Distinguish forms of government",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Forms of Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.3-0001",
+   "subject": "Government",
+   "topic_code": "GOV-1.3",
+   "topic": "Arms of government",
+   "subtopic": "Arms of government",
+   "question": "The main function of the legislature is to",
+   "options": {
+    "A": "interpret laws",
+    "B": "make laws",
+    "C": "carry out laws",
+    "D": "punish offenders"
+   },
+   "correct_answer": "B",
+   "explanation": "The executive carries out the laws and the judiciary interprets them. This division is the basis of the separation of powers.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "State the functions of the arms of government",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Arms of Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.3-0002",
+   "subject": "Government",
+   "topic_code": "GOV-1.3",
+   "topic": "Arms of government",
+   "subtopic": "Arms of government",
+   "question": "The power of a court to declare an act of government unconstitutional is called",
+   "options": {
+    "A": "judicial review",
+    "B": "judicial immunity",
+    "C": "prerogative of mercy",
+    "D": "delegated legislation"
+   },
+   "correct_answer": "A",
+   "explanation": "Through judicial review the courts keep the other arms within the limits of the constitution.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "State the functions of the arms of government",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Arms of Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.3-0003",
+   "subject": "Government",
+   "topic_code": "GOV-1.3",
+   "topic": "Arms of government",
+   "subtopic": "Arms of government",
+   "question": "A legislature with two chambers is described as",
+   "options": {
+    "A": "unicameral",
+    "B": "bicameral",
+    "C": "bipartisan",
+    "D": "bilateral"
+   },
+   "correct_answer": "B",
+   "explanation": "Nigeria's National Assembly is an example, with a Senate and a House of Representatives. A state House of Assembly is unicameral.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "State the functions of the arms of government",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Arms of Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.4-0001",
+   "subject": "Government",
+   "topic_code": "GOV-1.4",
+   "topic": "Structures of governance",
+   "subtopic": "Structures of governance",
+   "question": "In a unitary system of government, the powers of local units",
+   "options": {
+    "A": "are guaranteed equally by the constitution",
+    "B": "are greater than those of the centre",
+    "C": "cannot be changed at any time",
+    "D": "are given to them by the central government"
+   },
+   "correct_answer": "D",
+   "explanation": "All power belongs to the centre, which may hand some of it to local units and take it back.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare unitary, federal and confederal systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Structures of Governance (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.4-0002",
+   "subject": "Government",
+   "topic_code": "GOV-1.4",
+   "topic": "Structures of governance",
+   "subtopic": "Structures of governance",
+   "question": "In a confederation, the member states",
+   "options": {
+    "A": "keep their sovereignty and may withdraw",
+    "B": "give up all their powers to the centre",
+    "C": "are ruled by one military commander",
+    "D": "have no government of their own"
+   },
+   "correct_answer": "A",
+   "explanation": "A confederation is a loose union in which the centre is weak and depends on the members.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare unitary, federal and confederal systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Structures of Governance (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.5-0001",
+   "subject": "Government",
+   "topic_code": "GOV-1.5",
+   "topic": "Systems of governance",
+   "subtopic": "Systems of governance",
+   "question": "In a parliamentary system, the head of government is the",
+   "options": {
+    "A": "chief justice",
+    "B": "speaker",
+    "C": "prime minister",
+    "D": "monarch"
+   },
+   "correct_answer": "C",
+   "explanation": "The prime minister leads the government, while a monarch or a ceremonial president is only head of state.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare presidential and parliamentary systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Systems of Governance (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.5-0002",
+   "subject": "Government",
+   "topic_code": "GOV-1.5",
+   "topic": "Systems of governance",
+   "subtopic": "Systems of governance",
+   "question": "Collective responsibility in a cabinet system means that ministers",
+   "options": {
+    "A": "jointly defend decisions of the government",
+    "B": "each run a ministry without supervision",
+    "C": "must all come from different parties",
+    "D": "share their salaries with one another"
+   },
+   "correct_answer": "A",
+   "explanation": "A minister who cannot support a cabinet decision in public is expected to resign. The whole cabinet falls if it loses a vote of confidence.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare presidential and parliamentary systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Systems of Governance (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.6-0001",
+   "subject": "Government",
+   "topic_code": "GOV-1.6",
+   "topic": "Political ideologies",
+   "subtopic": "Political ideologies",
+   "question": "An ideology that supports private ownership of the means of production and free competition is",
+   "options": {
+    "A": "communism",
+    "B": "socialism",
+    "C": "feudalism",
+    "D": "capitalism"
+   },
+   "correct_answer": "D",
+   "explanation": "Capitalism allows individuals to own businesses for profit. Under socialism, the major means of production are owned by the community.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Distinguish political ideologies",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Political Ideologies (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.6-0002",
+   "subject": "Government",
+   "topic_code": "GOV-1.6",
+   "topic": "Political ideologies",
+   "subtopic": "Political ideologies",
+   "question": "Under feudalism, a person's position in society depended mainly on",
+   "options": {
+    "A": "success in elections",
+    "B": "membership of a union",
+    "C": "level of education",
+    "D": "the holding of land"
+   },
+   "correct_answer": "D",
+   "explanation": "Lords granted land to vassals in return for service and loyalty. Land was therefore the source of power.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Distinguish political ideologies",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Political Ideologies (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.7-0001",
+   "subject": "Government",
+   "topic_code": "GOV-1.7",
+   "topic": "Constitution",
+   "subtopic": "Constitution",
+   "question": "A constitution that can be amended only by a special and difficult procedure is",
+   "options": {
+    "A": "rigid",
+    "B": "flexible",
+    "C": "unwritten",
+    "D": "unitary"
+   },
+   "correct_answer": "A",
+   "explanation": "A rigid constitution cannot be changed by the ordinary process of law-making. A flexible one can.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Classify constitutions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Constitution (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.7-0002",
+   "subject": "Government",
+   "topic_code": "GOV-1.7",
+   "topic": "Constitution",
+   "subtopic": "Constitution",
+   "question": "Which country is usually given as an example of one with an unwritten constitution?",
+   "options": {
+    "A": "Nigeria",
+    "B": "United States of America",
+    "C": "Britain",
+    "D": "India"
+   },
+   "correct_answer": "C",
+   "explanation": "The British constitution is drawn from statutes, conventions and court decisions, and not from a single document.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Classify constitutions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Constitution (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.8-0001",
+   "subject": "Government",
+   "topic_code": "GOV-1.8",
+   "topic": "Principles of democratic government",
+   "subtopic": "Principles of democratic government",
+   "question": "The principle of the rule of law was popularized by",
+   "options": {
+    "A": "Karl Marx",
+    "B": "Baron de Montesquieu",
+    "C": "A. V. Dicey",
+    "D": "Adam Smith"
+   },
+   "correct_answer": "C",
+   "explanation": "Dicey stressed the supremacy of law, equality before the law and the rights of individuals. Montesquieu is linked with separation of powers.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain rule of law and separation of powers",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Principles of Democratic Government (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.8-0002",
+   "subject": "Government",
+   "topic_code": "GOV-1.8",
+   "topic": "Principles of democratic government",
+   "subtopic": "Principles of democratic government",
+   "question": "The president appoints ministers but the Senate must confirm them. This illustrates",
+   "options": {
+    "A": "collective responsibility",
+    "B": "checks and balances",
+    "C": "delegated legislation",
+    "D": "judicial independence"
+   },
+   "correct_answer": "B",
+   "explanation": "One arm of government limits the action of another so that no arm becomes too powerful.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain rule of law and separation of powers",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Principles of Democratic Government (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.9-0001",
+   "subject": "Government",
+   "topic_code": "GOV-1.9",
+   "topic": "Processes of legislation",
+   "subtopic": "Processes of legislation",
+   "question": "Laws made by bodies other than the legislature under powers granted by it are",
+   "options": {
+    "A": "private bills",
+    "B": "delegated legislation",
+    "C": "judicial precedents",
+    "D": "customary laws"
+   },
+   "correct_answer": "B",
+   "explanation": "By-laws of local governments and ministerial orders are examples. They save time and allow experts to deal with details.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Describe how laws are made",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Processes of Legislation (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.9-0002",
+   "subject": "Government",
+   "topic_code": "GOV-1.9",
+   "topic": "Processes of legislation",
+   "subtopic": "Processes of legislation",
+   "question": "A bill becomes a law after it has been passed by the legislature and received the",
+   "options": {
+    "A": "signature of the chief justice",
+    "B": "approval of the political parties",
+    "C": "support of the armed forces",
+    "D": "assent of the head of state or executive"
+   },
+   "correct_answer": "D",
+   "explanation": "Assent is the formal approval of the executive. In Nigeria, a two-thirds vote of the legislature can override a refusal.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe how laws are made",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Processes of Legislation (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.10-0001",
+   "subject": "Government",
+   "topic_code": "GOV-1.10",
+   "topic": "Citizenship",
+   "subtopic": "Citizenship",
+   "question": "A foreigner who has lived in a country for a long time and fulfils the legal conditions may become a citizen by",
+   "options": {
+    "A": "birth",
+    "B": "conquest",
+    "C": "deportation",
+    "D": "naturalization"
+   },
+   "correct_answer": "D",
+   "explanation": "Naturalization is open to foreigners who meet conditions such as length of stay and good character.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain how citizenship is acquired",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Citizenship (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.10-0002",
+   "subject": "Government",
+   "topic_code": "GOV-1.10",
+   "topic": "Citizenship",
+   "subtopic": "Citizenship",
+   "question": "Which of these is a duty of a citizen?",
+   "options": {
+    "A": "Freedom of movement",
+    "B": "Freedom of worship",
+    "C": "Right to personal liberty",
+    "D": "Payment of taxes"
+   },
+   "correct_answer": "D",
+   "explanation": "Taxes pay for public services. The other three are rights that the state should protect.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain how citizenship is acquired",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Citizenship (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.11-0001",
+   "subject": "Government",
+   "topic_code": "GOV-1.11",
+   "topic": "The electoral process",
+   "subtopic": "The electoral process",
+   "question": "The right to vote in public elections is known as",
+   "options": {
+    "A": "plebiscite",
+    "B": "manifesto",
+    "C": "constituency",
+    "D": "franchise"
+   },
+   "correct_answer": "D",
+   "explanation": "Franchise is also called suffrage. A manifesto is the published programme of a party.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain elections and electoral systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Electoral Process (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.11-0002",
+   "subject": "Government",
+   "topic_code": "GOV-1.11",
+   "topic": "The electoral process",
+   "subtopic": "The electoral process",
+   "question": "Under the simple majority system, the winner of an election is the candidate who",
+   "options": {
+    "A": "must have more than half of all votes",
+    "B": "has more votes than any other candidate",
+    "C": "is chosen by the electoral commission",
+    "D": "belongs to the largest party in parliament"
+   },
+   "correct_answer": "B",
+   "explanation": "It is also called first past the post. The winner may have less than half of the total votes.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain elections and electoral systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Electoral Process (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.11-0003",
+   "subject": "Government",
+   "topic_code": "GOV-1.11",
+   "topic": "The electoral process",
+   "subtopic": "The electoral process",
+   "question": "An election held to fill a seat that has become vacant is a",
+   "options": {
+    "A": "by-election",
+    "B": "general election",
+    "C": "primary election",
+    "D": "run-off election"
+   },
+   "correct_answer": "A",
+   "explanation": "A seat may become vacant through death or resignation. A primary election chooses a party's candidate.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain elections and electoral systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Electoral Process (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.12-0001",
+   "subject": "Government",
+   "topic_code": "GOV-1.12",
+   "topic": "Political parties and party systems",
+   "subtopic": "Political parties and party systems",
+   "question": "The main difference between a political party and a pressure group is that a party",
+   "options": {
+    "A": "has members and leaders",
+    "B": "seeks to control the government",
+    "C": "raises money from members",
+    "D": "tries to influence policy"
+   },
+   "correct_answer": "B",
+   "explanation": "A pressure group wants to influence those in power but does not present candidates in order to govern.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare party systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Political Parties and Party Systems (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.12-0002",
+   "subject": "Government",
+   "topic_code": "GOV-1.12",
+   "topic": "Political parties and party systems",
+   "subtopic": "Political parties and party systems",
+   "question": "A country in which the law allows only one political party has a",
+   "options": {
+    "A": "one-party system",
+    "B": "two-party system",
+    "C": "multi-party system",
+    "D": "zero-party system"
+   },
+   "correct_answer": "A",
+   "explanation": "All political activity takes place within the single recognized party, and organized opposition is not allowed.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare party systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Political Parties and Party Systems (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.13-0001",
+   "subject": "Government",
+   "topic_code": "GOV-1.13",
+   "topic": "Pressure groups",
+   "subtopic": "Pressure groups",
+   "question": "The Nigerian Medical Association is an example of",
+   "options": {
+    "A": "a professional pressure group",
+    "B": "a religious pressure group",
+    "C": "a political party",
+    "D": "an ethnic association"
+   },
+   "correct_answer": "A",
+   "explanation": "It protects the interests of doctors. Its membership is based on a profession, not on religion or place of origin.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify types and methods of pressure groups",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Pressure Groups (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.13-0002",
+   "subject": "Government",
+   "topic_code": "GOV-1.13",
+   "topic": "Pressure groups",
+   "subtopic": "Pressure groups",
+   "question": "Which of these is a peaceful method used by pressure groups?",
+   "options": {
+    "A": "Kidnapping of officials",
+    "B": "Destruction of property",
+    "C": "Seizure of power",
+    "D": "Lobbying of legislators"
+   },
+   "correct_answer": "D",
+   "explanation": "Lobbying means meeting lawmakers to persuade them. The other actions are unlawful.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify types and methods of pressure groups",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Pressure Groups (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.14-0001",
+   "subject": "Government",
+   "topic_code": "GOV-1.14",
+   "topic": "Public opinion",
+   "subtopic": "Public opinion",
+   "question": "One way in which a government can measure public opinion on an issue is by",
+   "options": {
+    "A": "arresting its critics",
+    "B": "banning newspapers",
+    "C": "raising import duties",
+    "D": "conducting an opinion poll"
+   },
+   "correct_answer": "D",
+   "explanation": "A poll asks a sample of people for their views. Banning newspapers would hide opinion and not measure it.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain the formation and measurement of public opinion",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Public Opinion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.15-0001",
+   "subject": "Government",
+   "topic_code": "GOV-1.15",
+   "topic": "The civil service",
+   "subtopic": "The civil service",
+   "question": "The principle that civil servants should serve any government in power without open party support is",
+   "options": {
+    "A": "anonymity",
+    "B": "permanence",
+    "C": "expertise",
+    "D": "neutrality"
+   },
+   "correct_answer": "D",
+   "explanation": "Neutrality allows the same officers to work under different parties. Anonymity means they are not named publicly for policies.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain features of the civil service",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Civil Service (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.1-0001",
+   "subject": "Government",
+   "topic_code": "GOV-2.1",
+   "topic": "Pre-colonial polities",
+   "subtopic": "Pre-colonial polities",
+   "question": "In the old Oyo Empire, the council that could compel an Alaafin to give up the throne was the",
+   "options": {
+    "A": "Ogboni",
+    "B": "Oyo Mesi",
+    "C": "Ilari",
+    "D": "Eso"
+   },
+   "correct_answer": "B",
+   "explanation": "The Oyo Mesi, led by the Bashorun, were the kingmakers and checked the power of the Alaafin. The Eso were war leaders.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe pre-colonial political systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: colonial Polities (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.1-0002",
+   "subject": "Government",
+   "topic_code": "GOV-2.1",
+   "topic": "Pre-colonial polities",
+   "subtopic": "Pre-colonial polities",
+   "question": "The pre-colonial political system of the Igbo is often described as",
+   "options": {
+    "A": "acephalous",
+    "B": "centralized",
+    "C": "feudal",
+    "D": "theocratic"
+   },
+   "correct_answer": "A",
+   "explanation": "Most Igbo communities had no single powerful ruler. Decisions were taken by elders, age grades, title holders and village assemblies.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Describe pre-colonial political systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: colonial Polities (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.1-0003",
+   "subject": "Government",
+   "topic_code": "GOV-2.1",
+   "topic": "Pre-colonial polities",
+   "subtopic": "Pre-colonial polities",
+   "question": "In the Sokoto Caliphate, the head of an emirate was the",
+   "options": {
+    "A": "Oba",
+    "B": "Emir",
+    "C": "Waziri",
+    "D": "Galadima"
+   },
+   "correct_answer": "B",
+   "explanation": "Each emirate was governed by an emir who owed loyalty to the Caliph. The Waziri was a chief adviser.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe pre-colonial political systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: colonial Polities (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.2-0001",
+   "subject": "Government",
+   "topic_code": "GOV-2.2",
+   "topic": "Imperialist penetration",
+   "subtopic": "Imperialist penetration",
+   "question": "Lagos became a British colony in the year",
+   "options": {
+    "A": "1884",
+    "B": "1861",
+    "C": "1900",
+    "D": "1914"
+   },
+   "correct_answer": "B",
+   "explanation": "King Dosunmu ceded Lagos to the British in August 1861. The year 1914 was that of the amalgamation.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Trace the coming of British rule",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Imperialist Penetration (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.2-0002",
+   "subject": "Government",
+   "topic_code": "GOV-2.2",
+   "topic": "Imperialist penetration",
+   "subtopic": "Imperialist penetration",
+   "question": "Indirect rule was more successful in Northern Nigeria than in the East mainly because the North had",
+   "options": {
+    "A": "a larger number of schools",
+    "B": "no form of taxation before the British",
+    "C": "many elected town councils",
+    "D": "a centralized system of traditional rule"
+   },
+   "correct_answer": "D",
+   "explanation": "The British worked through the emirs, who already had officials, courts and taxes. In the East they had to create warrant chiefs.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Trace the coming of British rule",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Imperialist Penetration (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.3-0001",
+   "subject": "Government",
+   "topic_code": "GOV-2.3",
+   "topic": "Process of decolonization",
+   "subtopic": "Process of decolonization",
+   "question": "The founder of the Nigerian National Democratic Party in 1923 was",
+   "options": {
+    "A": "Nnamdi Azikiwe",
+    "B": "Herbert Macaulay",
+    "C": "Obafemi Awolowo",
+    "D": "Anthony Enahoro"
+   },
+   "correct_answer": "B",
+   "explanation": "Macaulay formed the party to contest the Lagos elections allowed by the Clifford Constitution. He is often called the father of Nigerian nationalism.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Trace the nationalist movement",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Process of Decolonization (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.3-0002",
+   "subject": "Government",
+   "topic_code": "GOV-2.3",
+   "topic": "Process of decolonization",
+   "subtopic": "Process of decolonization",
+   "question": "The motion for self-government in 1956 was moved in the House of Representatives in 1953 by",
+   "options": {
+    "A": "Ahmadu Bello",
+    "B": "Anthony Enahoro",
+    "C": "Tafawa Balewa",
+    "D": "Samuel Akintola"
+   },
+   "correct_answer": "B",
+   "explanation": "Northern members did not support the date, and the disagreement was followed by a crisis that led to the Kano riots.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Trace the nationalist movement",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Process of Decolonization (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.4-0001",
+   "subject": "Government",
+   "topic_code": "GOV-2.4",
+   "topic": "Constitutional development in Nigeria",
+   "subtopic": "Constitutional development in Nigeria",
+   "question": "The elective principle was introduced into Nigeria by the",
+   "options": {
+    "A": "Clifford Constitution of 1922",
+    "B": "Richards Constitution of 1946",
+    "C": "Macpherson Constitution of 1951",
+    "D": "Lyttleton Constitution of 1954"
+   },
+   "correct_answer": "A",
+   "explanation": "It allowed Lagos to elect three members and Calabar one member to the Legislative Council.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Compare colonial constitutions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Constitutional Development in Nigeria (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.4-0002",
+   "subject": "Government",
+   "topic_code": "GOV-2.4",
+   "topic": "Constitutional development in Nigeria",
+   "subtopic": "Constitutional development in Nigeria",
+   "question": "Which constitution first divided Nigeria into three regions, each with its own regional council?",
+   "options": {
+    "A": "Clifford Constitution",
+    "B": "Independence Constitution",
+    "C": "Richards Constitution",
+    "D": "Republican Constitution"
+   },
+   "correct_answer": "C",
+   "explanation": "The Richards Constitution of 1946 set up regional councils in the North, West and East and brought the North into the central legislature.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Compare colonial constitutions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Constitutional Development in Nigeria (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.4-0003",
+   "subject": "Government",
+   "topic_code": "GOV-2.4",
+   "topic": "Constitutional development in Nigeria",
+   "subtopic": "Constitutional development in Nigeria",
+   "question": "The Lyttleton Constitution of 1954 is important because it",
+   "options": {
+    "A": "made Nigeria a republic",
+    "B": "introduced the presidential system",
+    "C": "made Nigeria a true federation",
+    "D": "abolished all the regions"
+   },
+   "correct_answer": "C",
+   "explanation": "Powers were shared between the centre and the regions, with exclusive and concurrent lists.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Compare colonial constitutions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Constitutional Development in Nigeria (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.5-0001",
+   "subject": "Government",
+   "topic_code": "GOV-2.5",
+   "topic": "Post-independence constitutions",
+   "subtopic": "Post-independence constitutions",
+   "question": "Under the 1963 Constitution, the Queen of England was replaced as Nigeria's head of state by",
+   "options": {
+    "A": "a prime minister",
+    "B": "a president",
+    "C": "a governor-general",
+    "D": "a military ruler"
+   },
+   "correct_answer": "B",
+   "explanation": "Nigeria became a republic on 1 October 1963, with Nnamdi Azikiwe as a ceremonial president.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Compare constitutions since 1960",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Independence Constitutions (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.5-0002",
+   "subject": "Government",
+   "topic_code": "GOV-2.5",
+   "topic": "Post-independence constitutions",
+   "subtopic": "Post-independence constitutions",
+   "question": "The presidential system of government was first introduced in Nigeria by the constitution of",
+   "options": {
+    "A": "1960",
+    "B": "1963",
+    "C": "1989",
+    "D": "1979"
+   },
+   "correct_answer": "D",
+   "explanation": "The Second Republic began in 1979 with an elected executive president. The First Republic used the parliamentary system.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Compare constitutions since 1960",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Independence Constitutions (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.6-0001",
+   "subject": "Government",
+   "topic_code": "GOV-2.6",
+   "topic": "Institutions of government after independence",
+   "subtopic": "Institutions of government after independence",
+   "question": "The upper chamber of Nigeria's National Assembly is the",
+   "options": {
+    "A": "Senate",
+    "B": "House of Representatives",
+    "C": "House of Chiefs",
+    "D": "Council of State"
+   },
+   "correct_answer": "A",
+   "explanation": "The Senate is made up of three members from each state and one from the Federal Capital Territory.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Describe national institutions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Institutions of Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.7-0001",
+   "subject": "Government",
+   "topic_code": "GOV-2.7",
+   "topic": "Public commissions",
+   "subtopic": "Public commissions",
+   "question": "Which body is responsible for conducting presidential elections in Nigeria?",
+   "options": {
+    "A": "National Population Commission",
+    "B": "Federal Civil Service Commission",
+    "C": "Code of Conduct Bureau",
+    "D": "Independent National Electoral Commission"
+   },
+   "correct_answer": "D",
+   "explanation": "The commission registers voters and parties and organizes federal elections. The population commission conducts the census.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "State the functions of commissions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Public Commissions (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.7-0002",
+   "subject": "Government",
+   "topic_code": "GOV-2.7",
+   "topic": "Public commissions",
+   "subtopic": "Public commissions",
+   "question": "The Public Complaints Commission in Nigeria is an example of",
+   "options": {
+    "A": "a trade union",
+    "B": "a law court",
+    "C": "a political party",
+    "D": "an ombudsman"
+   },
+   "correct_answer": "D",
+   "explanation": "It investigates citizens' complaints against government officials and private organizations. It is not a court and cannot try cases.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "State the functions of commissions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Public Commissions (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.8-0001",
+   "subject": "Government",
+   "topic_code": "GOV-2.8",
+   "topic": "Political parties and party politics",
+   "subtopic": "Political parties and party politics",
+   "question": "In the First Republic, the leader of the Northern People's Congress was",
+   "options": {
+    "A": "Aminu Kano",
+    "B": "Obafemi Awolowo",
+    "C": "Ahmadu Bello",
+    "D": "Joseph Tarka"
+   },
+   "correct_answer": "C",
+   "explanation": "Ahmadu Bello, the Sardauna of Sokoto, led the party. Aminu Kano led the Northern Elements Progressive Union.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify parties of the republics",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Political Parties and Party Politics (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.8-0002",
+   "subject": "Government",
+   "topic_code": "GOV-2.8",
+   "topic": "Political parties and party politics",
+   "subtopic": "Political parties and party politics",
+   "question": "Which party won the presidential election of 1979 in Nigeria?",
+   "options": {
+    "A": "Unity Party of Nigeria",
+    "B": "National Party of Nigeria",
+    "C": "Nigerian People's Party",
+    "D": "People's Redemption Party"
+   },
+   "correct_answer": "B",
+   "explanation": "Its candidate, Shehu Shagari, became the first executive president. The Unity Party of Nigeria was led by Awolowo.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify parties of the republics",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Political Parties and Party Politics (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.9-0001",
+   "subject": "Government",
+   "topic_code": "GOV-2.9",
+   "topic": "Structure and workings of Nigerian federalism",
+   "subtopic": "Structure and workings of Nigerian federalism",
+   "question": "Matters on which only the federal government can make laws are found in the",
+   "options": {
+    "A": "exclusive list",
+    "B": "concurrent list",
+    "C": "residual list",
+    "D": "legislative calendar"
+   },
+   "correct_answer": "A",
+   "explanation": "Defence and currency are examples. Both the federal and state governments may act on matters in the concurrent list.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain division of powers and state creation",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Structure and Workings (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.9-0002",
+   "subject": "Government",
+   "topic_code": "GOV-2.9",
+   "topic": "Structure and workings of Nigerian federalism",
+   "subtopic": "Structure and workings of Nigerian federalism",
+   "question": "How many states were created in Nigeria by General Yakubu Gowon in 1967?",
+   "options": {
+    "A": "4",
+    "B": "19",
+    "C": "12",
+    "D": "36"
+   },
+   "correct_answer": "C",
+   "explanation": "The four regions were replaced with twelve states in May 1967. The number rose to 19 in 1976 and to 36 in 1996.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain division of powers and state creation",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Structure and Workings (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.10-0001",
+   "subject": "Government",
+   "topic_code": "GOV-2.10",
+   "topic": "Public corporations and parastatals",
+   "subtopic": "Public corporations and parastatals",
+   "question": "One reason for setting up public corporations is to",
+   "options": {
+    "A": "give jobs only to party members",
+    "B": "make the largest possible profit",
+    "C": "provide essential services at fair prices",
+    "D": "compete with foreign governments"
+   },
+   "correct_answer": "C",
+   "explanation": "Services such as electricity and water need heavy capital and affect everyone, so the state may provide them even at little profit.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain public corporations",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Public Corporations (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.11-0001",
+   "subject": "Government",
+   "topic_code": "GOV-2.11",
+   "topic": "Local government",
+   "subtopic": "Local government",
+   "question": "The local government reform that created a uniform system throughout Nigeria took place in",
+   "options": {
+    "A": "1976",
+    "B": "1960",
+    "C": "1966",
+    "D": "1999"
+   },
+   "correct_answer": "A",
+   "explanation": "The reform under the military government recognized local government as a third tier with its own functions and funds.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain local government and its reform",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Local Government (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.11-0002",
+   "subject": "Government",
+   "topic_code": "GOV-2.11",
+   "topic": "Local government",
+   "subtopic": "Local government",
+   "question": "Which of these is a function of local government?",
+   "options": {
+    "A": "Defence of the country",
+    "B": "Printing of currency",
+    "C": "Maintenance of markets and motor parks",
+    "D": "Conduct of foreign affairs"
+   },
+   "correct_answer": "C",
+   "explanation": "Local councils deal with matters close to the people. The other three belong to the federal government.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain local government and its reform",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Local Government (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.12-0001",
+   "subject": "Government",
+   "topic_code": "GOV-2.12",
+   "topic": "The military in Nigerian politics",
+   "subtopic": "The military in Nigerian politics",
+   "question": "Nigeria's first military head of state was",
+   "options": {
+    "A": "Yakubu Gowon",
+    "B": "Aguiyi Ironsi",
+    "C": "Murtala Mohammed",
+    "D": "Olusegun Obasanjo"
+   },
+   "correct_answer": "B",
+   "explanation": "Major-General Aguiyi Ironsi took power after the coup of January 1966. Gowon followed in July of the same year.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Trace military rule",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Military in Nigerian Politics (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.12-0002",
+   "subject": "Government",
+   "topic_code": "GOV-2.12",
+   "topic": "The military in Nigerian politics",
+   "subtopic": "The military in Nigerian politics",
+   "question": "The Unification Decree No. 34 of 1966 was intended to",
+   "options": {
+    "A": "create twelve new states out of the regions",
+    "B": "replace the federation with a unitary system",
+    "C": "return the country to civilian rule",
+    "D": "divide the army into regional forces"
+   },
+   "correct_answer": "B",
+   "explanation": "The decree of the Ironsi government was strongly opposed in the North, and the federal system was restored under Gowon.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Trace military rule",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Military in Nigerian Politics (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-3.1-0001",
+   "subject": "Government",
+   "topic_code": "GOV-3.1",
+   "topic": "Foreign policy",
+   "subtopic": "Foreign policy",
+   "question": "The foreign policy of a country is mainly designed to",
+   "options": {
+    "A": "please its neighbours",
+    "B": "spread its languages",
+    "C": "protect its national interest",
+    "D": "reduce its population"
+   },
+   "correct_answer": "C",
+   "explanation": "National interest includes security, economic welfare and prestige. A country relates with others in order to promote these.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain foreign policy and its determinants",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Foreign Policy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-3.2-0001",
+   "subject": "Government",
+   "topic_code": "GOV-3.2",
+   "topic": "Nigeria's foreign policy",
+   "subtopic": "Nigeria's foreign policy",
+   "question": "Nigeria's policy of not joining either the Western or the Eastern bloc during the Cold War was known as",
+   "options": {
+    "A": "isolationism",
+    "B": "imperialism",
+    "C": "non-alignment",
+    "D": "apartheid"
+   },
+   "correct_answer": "C",
+   "explanation": "Non-aligned countries judged each issue on its merits. Isolation would mean keeping out of world affairs altogether.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain principles of Nigeria's foreign policy",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Foreign Policy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-3.2-0002",
+   "subject": "Government",
+   "topic_code": "GOV-3.2",
+   "topic": "Nigeria's foreign policy",
+   "subtopic": "Nigeria's foreign policy",
+   "question": "The statement that Africa is the centrepiece of Nigeria's foreign policy means that Nigeria",
+   "options": {
+    "A": "trades with African countries only",
+    "B": "wants to rule other African states",
+    "C": "gives first attention to African affairs",
+    "D": "refuses aid from outside Africa"
+   },
+   "correct_answer": "C",
+   "explanation": "The policy was shown in support for liberation movements and in peacekeeping. It does not rule out relations with other continents.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain principles of Nigeria's foreign policy",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Foreign Policy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-3.3-0001",
+   "subject": "Government",
+   "topic_code": "GOV-3.3",
+   "topic": "Nigeria's relations with African countries",
+   "subtopic": "Nigeria's relations with African countries",
+   "question": "Nigeria nationalized the assets of British Petroleum in 1979 in order to protest against British policy on",
+   "options": {
+    "A": "southern Africa",
+    "B": "the Commonwealth",
+    "C": "the price of cocoa",
+    "D": "Nigerian students"
+   },
+   "correct_answer": "A",
+   "explanation": "Nigeria opposed the sale of oil to apartheid South Africa and wanted firm action on the independence of Zimbabwe.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Assess Nigeria's role in Africa",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Relations with African (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-3.3-0002",
+   "subject": "Government",
+   "topic_code": "GOV-3.3",
+   "topic": "Nigeria's relations with African countries",
+   "subtopic": "Nigeria's relations with African countries",
+   "question": "The West African peacekeeping force in which Nigeria played a leading part in Liberia was",
+   "options": {
+    "A": "ECOMOG",
+    "B": "UNICEF",
+    "C": "NATO",
+    "D": "OPEC"
+   },
+   "correct_answer": "A",
+   "explanation": "ECOMOG was set up by ECOWAS in 1990 during the Liberian civil war. Nigeria gave most of its troops and money.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Assess Nigeria's role in Africa",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Relations with African (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-3.4-0001",
+   "subject": "Government",
+   "topic_code": "GOV-3.4",
+   "topic": "Nigeria in international organizations",
+   "subtopic": "Nigeria in international organizations",
+   "question": "Nigeria became a member of the United Nations in",
+   "options": {
+    "A": "1945",
+    "B": "1963",
+    "C": "1960",
+    "D": "1971"
+   },
+   "correct_answer": "C",
+   "explanation": "Nigeria was admitted in October 1960, a few days after independence. In 1971 it joined OPEC.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe Nigeria's membership of organizations",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Nigeria in International Organizations (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-3.4-0002",
+   "subject": "Government",
+   "topic_code": "GOV-3.4",
+   "topic": "Nigeria in international organizations",
+   "subtopic": "Nigeria in international organizations",
+   "question": "From which organization was Nigeria suspended in 1995 after the execution of Ken Saro-Wiwa and others?",
+   "options": {
+    "A": "African Union",
+    "B": "ECOWAS",
+    "C": "OPEC",
+    "D": "Commonwealth"
+   },
+   "correct_answer": "D",
+   "explanation": "The Commonwealth acted at its meeting in Auckland. The suspension ended in 1999 when civilian rule returned.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe Nigeria's membership of organizations",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Nigeria in International Organizations (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-4.1-0001",
+   "subject": "Government",
+   "topic_code": "GOV-4.1",
+   "topic": "International organizations",
+   "subtopic": "International organizations",
+   "question": "How many permanent members has the United Nations Security Council?",
+   "options": {
+    "A": "Five",
+    "B": "Ten",
+    "C": "Fifteen",
+    "D": "Seven"
+   },
+   "correct_answer": "A",
+   "explanation": "They are Britain, China, France, Russia and the United States, each with a veto. Ten other members serve for two years.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "State the structure and aims of organizations",
+   "syllabus_reference": "JAMB 2027 Government syllabus: International Organizations (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-4.1-0002",
+   "subject": "Government",
+   "topic_code": "GOV-4.1",
+   "topic": "International organizations",
+   "subtopic": "International organizations",
+   "question": "The headquarters of the African Union is in",
+   "options": {
+    "A": "Abuja",
+    "B": "Cairo",
+    "C": "Addis Ababa",
+    "D": "Accra"
+   },
+   "correct_answer": "C",
+   "explanation": "The Organization of African Unity, which the Union replaced in 2002, also had its headquarters in the Ethiopian capital.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "State the structure and aims of organizations",
+   "syllabus_reference": "JAMB 2027 Government syllabus: International Organizations (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

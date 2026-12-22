@@ -1,0 +1,1410 @@
+{
+ "subject": "Physics",
+ "batch": 1,
+ "passages": {},
+ "questions": [
+  {
+   "id": "PHY-1-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-1",
+   "topic": "Measurements and units",
+   "subtopic": "Dimensions",
+   "question": "Which quantity has the dimensions $ML^{2}T^{-2}$?",
+   "options": {
+    "A": "Force",
+    "B": "Work",
+    "C": "Momentum",
+    "D": "Power"
+   },
+   "correct_answer": "B",
+   "explanation": "Work = force × distance. Force has dimensions MLT⁻², so work has MLT⁻² × L = ML²T⁻². Force is MLT⁻², momentum is MLT⁻¹ and power, which is work ÷ time, is ML²T⁻³.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Determine the dimensions of physical quantities",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: MEASUREMENTS AND UNITS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-1-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-1",
+   "topic": "Measurements and units",
+   "subtopic": "Measuring instruments",
+   "question": "Which instrument is most suitable for measuring the diameter of a thin copper wire of about 0.5 mm?",
+   "options": {
+    "A": "Metre rule",
+    "B": "Measuring tape",
+    "C": "Measuring cylinder",
+    "D": "Micrometer screw gauge"
+   },
+   "correct_answer": "D",
+   "explanation": "A micrometer screw gauge reads to 0.01 mm, so it can measure a wire 0.5 mm thick with small error. A metre rule reads only to 1 mm, which is larger than the wire itself, and a measuring cylinder measures volume.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Use different measuring instruments",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: MEASUREMENTS AND UNITS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-2-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-2",
+   "topic": "Scalars and vectors",
+   "subtopic": "Resultant of vectors",
+   "question": "Two forces of 6 N and 8 N act at right angles on a body. Find the magnitude of their resultant.",
+   "options": {
+    "A": "2 N",
+    "B": "7 N",
+    "C": "14 N",
+    "D": "10 N"
+   },
+   "correct_answer": "D",
+   "explanation": "For perpendicular forces use Pythagoras: R = √(6² + 8²) = √100 = 10 N. Adding gives 14 N only when the forces act in the same direction, and subtracting gives 2 N only when they are opposite.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Find the resultant of vectors",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Scalars and Vectors (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "sqrt(36+64)"
+   }
+  },
+  {
+   "id": "PHY-2-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-2",
+   "topic": "Scalars and vectors",
+   "subtopic": "Scalars and vectors",
+   "question": "Which of the following is a vector quantity?",
+   "options": {
+    "A": "Displacement",
+    "B": "Distance",
+    "C": "Speed",
+    "D": "Energy"
+   },
+   "correct_answer": "A",
+   "explanation": "A vector has both magnitude and direction. Displacement is distance measured in a stated direction. Distance, speed and energy have magnitude only, so they are scalars.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Distinguish between scalar and vector quantities",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Scalars and Vectors (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-3-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Equations of motion",
+   "question": "A car starts from rest and accelerates uniformly at 3 m s⁻² for 8 s. What distance does it cover?",
+   "options": {
+    "A": "12 m",
+    "B": "24 m",
+    "C": "192 m",
+    "D": "96 m"
+   },
+   "correct_answer": "D",
+   "explanation": "Use s = ut + ½at². The car starts from rest, so u = 0 and s = ½ × 3 × 8² = 96 m. 24 is the final speed in m s⁻¹ (v = at), and 192 m comes from leaving out the ½.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Solve problems on uniformly accelerated motion",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.5*3*64"
+   }
+  },
+  {
+   "id": "PHY-3-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Projectiles",
+   "question": "A ball is thrown horizontally at 15 m s⁻¹ from the top of a cliff 80 m high. How far from the foot of the cliff does it land? [g = 10 m s⁻²]",
+   "options": {
+    "A": "30 m",
+    "B": "80 m",
+    "C": "120 m",
+    "D": "60 m"
+   },
+   "correct_answer": "D",
+   "explanation": "Find the time of fall from the vertical motion: 80 = ½ × 10 × t², so t² = 16 and t = 4 s. The horizontal speed stays constant, so the distance is 15 × 4 = 60 m.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Solve problems involving projectile motion",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "15*sqrt(2*80/10)"
+   }
+  },
+  {
+   "id": "PHY-3-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Momentum and collisions",
+   "question": "A 2 kg trolley moving at 6 m s⁻¹ collides with a stationary 4 kg trolley and they stick together. What is their common velocity?",
+   "options": {
+    "A": "1.5 m s⁻¹",
+    "B": "2 m s⁻¹",
+    "C": "3 m s⁻¹",
+    "D": "12 m s⁻¹"
+   },
+   "correct_answer": "B",
+   "explanation": "Momentum before = 2 × 6 + 4 × 0 = 12 kg m s⁻¹. After the collision, 6 kg moves with velocity v, so 6v = 12 and v = 2 m s⁻¹. 12 is the momentum, not the velocity.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply the principle of conservation of linear momentum",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2*6/(2+4)"
+   }
+  },
+  {
+   "id": "PHY-3-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Circular and simple harmonic motion",
+   "question": "A simple pendulum makes 20 complete oscillations in 25 s. What is its frequency?",
+   "options": {
+    "A": "1.25 Hz",
+    "B": "5 Hz",
+    "C": "0.8 Hz",
+    "D": "500 Hz"
+   },
+   "correct_answer": "C",
+   "explanation": "Frequency is the number of oscillations per second: f = 20 ÷ 25 = 0.8 Hz. The value 1.25 is the period in seconds, the time for one oscillation, which is 1/f.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve problems on simple harmonic motion",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "20/25"
+   }
+  },
+  {
+   "id": "PHY-4-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-4",
+   "topic": "Gravitational field",
+   "subtopic": "Acceleration due to gravity",
+   "question": "Why does a body weigh slightly more at the poles than at the equator?",
+   "options": {
+    "A": "The mass of the body increases at the poles",
+    "B": "The air pressure is lower at the poles",
+    "C": "The earth's magnetic field is stronger at the poles",
+    "D": "The poles are nearer to the centre of the earth and are not affected by its rotation"
+   },
+   "correct_answer": "D",
+   "explanation": "Weight = mg. The earth is slightly flattened, so the poles are closer to its centre and g is larger there. Rotation also reduces the effective g at the equator but not at the poles. The mass of the body does not change.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain the variation of g on the earth's surface",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Gravitational field (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-4-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-4",
+   "topic": "Gravitational field",
+   "subtopic": "Universal law of gravitation",
+   "question": "If the distance between two point masses is doubled, the gravitational force between them becomes",
+   "options": {
+    "A": "half of its former value",
+    "B": "one-quarter of its former value",
+    "C": "twice its former value",
+    "D": "four times its former value"
+   },
+   "correct_answer": "B",
+   "explanation": "Newton's law gives F = Gm₁m₂/r², so force varies inversely as the square of the distance. Doubling r multiplies r² by 4, so the force is divided by 4. Choosing half ignores the square.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Apply Newton's law of universal gravitation",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Gravitational field (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-5-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-5",
+   "topic": "Equilibrium of forces",
+   "subtopic": "Principle of moments",
+   "question": "A uniform metre rule is pivoted at its 50 cm mark. A 60 g mass hangs at the 20 cm mark. At what mark must a 90 g mass hang to balance the rule?",
+   "options": {
+    "A": "70 cm",
+    "B": "30 cm",
+    "C": "65 cm",
+    "D": "95 cm"
+   },
+   "correct_answer": "A",
+   "explanation": "The 60 g mass is 30 cm from the pivot. For balance, 60 × 30 = 90 × d, so d = 20 cm on the other side. The mark is 50 + 20 = 70 cm. Hanging it at 30 cm would put both masses on the same side.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve problems using the principle of moments",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Equilibrium of Forces (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "50+60*30/90"
+   }
+  },
+  {
+   "id": "PHY-5-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-5",
+   "topic": "Equilibrium of forces",
+   "subtopic": "Stability",
+   "question": "A racing car is built wide and low in order to",
+   "options": {
+    "A": "increase its stability",
+    "B": "reduce its mass",
+    "C": "increase its centre of gravity's height",
+    "D": "raise its potential energy"
+   },
+   "correct_answer": "A",
+   "explanation": "A body is more stable when its centre of gravity is low and its base is wide, because it must tilt further before the vertical line through the centre of gravity falls outside the base. This keeps the car from overturning at bends.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Differentiate between the types of equilibrium",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Equilibrium of Forces (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-6-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-6",
+   "topic": "Work, energy and power",
+   "subtopic": "Kinetic and potential energy",
+   "question": "A stone of mass 0.5 kg falls freely from rest through 20 m. What is its kinetic energy just before it hits the ground? [g = 10 m s⁻²]",
+   "options": {
+    "A": "100 J",
+    "B": "10 J",
+    "C": "50 J",
+    "D": "200 J"
+   },
+   "correct_answer": "A",
+   "explanation": "With no air resistance, all the potential energy lost becomes kinetic energy: mgh = 0.5 × 10 × 20 = 100 J. You can check with v² = 2gh = 400 and ½mv² = ½ × 0.5 × 400 = 100 J.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Compute kinetic and potential energy",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Work, Energy and Power (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.5*10*20"
+   }
+  },
+  {
+   "id": "PHY-6-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-6",
+   "topic": "Work, energy and power",
+   "subtopic": "Power",
+   "question": "A pump raises 300 kg of water through 8 m in one minute. What is its useful power output? [g = 10 m s⁻²]",
+   "options": {
+    "A": "400 W",
+    "B": "40 W",
+    "C": "2,400 W",
+    "D": "24,000 W"
+   },
+   "correct_answer": "A",
+   "explanation": "Work done = mgh = 300 × 10 × 8 = 24,000 J. Power = work ÷ time = 24,000 ÷ 60 = 400 W. The time must be in seconds; dividing by 1 minute gives the wrong figure 24,000.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve problems involving power",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Work, Energy and Power (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "300*10*8/60"
+   }
+  },
+  {
+   "id": "PHY-7-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-7",
+   "topic": "Friction",
+   "subtopic": "Coefficient of friction",
+   "question": "A horizontal force of 12 N just moves a block of weight 40 N along a rough horizontal surface. Find the coefficient of static friction.",
+   "options": {
+    "A": "0.03",
+    "B": "0.48",
+    "C": "3.33",
+    "D": "0.30"
+   },
+   "correct_answer": "D",
+   "explanation": "At the point of sliding, friction equals the applied force, 12 N, and the normal reaction equals the weight, 40 N. So μ = F/R = 12 ÷ 40 = 0.30. It has no unit because it is a ratio of two forces.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Determine the coefficient of friction",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Friction (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "12/40"
+   }
+  },
+  {
+   "id": "PHY-8-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-8",
+   "topic": "Simple machines",
+   "subtopic": "Velocity ratio and efficiency",
+   "question": "A machine of velocity ratio 5 lifts a load of 600 N with an effort of 150 N. What is its efficiency?",
+   "options": {
+    "A": "80%",
+    "B": "20%",
+    "C": "75%",
+    "D": "125%"
+   },
+   "correct_answer": "A",
+   "explanation": "Mechanical advantage = load ÷ effort = 600 ÷ 150 = 4. Efficiency = MA ÷ VR × 100 = 4 ÷ 5 × 100 = 80%. An answer above 100% is impossible, because no machine gives out more work than is put in.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve problems on the efficiency of machines",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Simple Machines (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "600/150/5*100"
+   }
+  },
+  {
+   "id": "PHY-8-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-8",
+   "topic": "Simple machines",
+   "subtopic": "Inclined plane",
+   "question": "An inclined plane is 6 m long and rises through a height of 1.5 m. What is its velocity ratio?",
+   "options": {
+    "A": "4",
+    "B": "0.25",
+    "C": "4.5",
+    "D": "9"
+   },
+   "correct_answer": "A",
+   "explanation": "For an inclined plane, velocity ratio = length of the slope ÷ height = 6 ÷ 1.5 = 4. The effort moves 6 m along the slope while the load rises only 1.5 m.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Find the velocity ratio of simple machines",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Simple Machines (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "6/1.5"
+   }
+  },
+  {
+   "id": "PHY-9-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-9",
+   "topic": "Elasticity",
+   "subtopic": "Hooke's law",
+   "question": "A spring extends by 4 cm when a load of 10 N hangs on it. What load will extend it by 6 cm, if the elastic limit is not exceeded?",
+   "options": {
+    "A": "6.7 N",
+    "B": "12 N",
+    "C": "15 N",
+    "D": "24 N"
+   },
+   "correct_answer": "C",
+   "explanation": "Hooke's law says extension is proportional to load. The force constant is 10 ÷ 4 = 2.5 N per cm, so the load for 6 cm is 2.5 × 6 = 15 N.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Apply Hooke's law",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Elasticity (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "10/4*6"
+   }
+  },
+  {
+   "id": "PHY-10-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-10",
+   "topic": "Pressure",
+   "subtopic": "Pressure in liquids",
+   "question": "Calculate the pressure due to water at a depth of 15 m in a dam. [Density of water = 1000 kg m⁻³, g = 10 m s⁻²]",
+   "options": {
+    "A": "$1.5 × 10^{3}$ N m⁻²",
+    "B": "$1.5 × 10^{5}$ N m⁻²",
+    "C": "$1.5 × 10^{4}$ N m⁻²",
+    "D": "$6.7 × 10^{2}$ N m⁻²"
+   },
+   "correct_answer": "B",
+   "explanation": "Pressure due to a liquid = hρg = 15 × 1000 × 10 = 150,000 N m⁻² = 1.5 × 10⁵ N m⁻². The pressure depends on depth and density, not on the width of the dam.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Compute pressure in liquids",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Pressure (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "15*1000*10"
+   }
+  },
+  {
+   "id": "PHY-10-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-10",
+   "topic": "Pressure",
+   "subtopic": "Hydraulic press",
+   "question": "In a hydraulic press, a force of 50 N acts on a piston of area 0.02 m². What force acts on the larger piston of area 0.6 m²?",
+   "options": {
+    "A": "30 N",
+    "B": "600 N",
+    "C": "2,500 N",
+    "D": "1,500 N"
+   },
+   "correct_answer": "D",
+   "explanation": "Pressure is passed on equally through the liquid: F₁/A₁ = F₂/A₂. So F₂ = 50 × 0.6 ÷ 0.02 = 1,500 N. The 2,500 is the pressure in N m⁻², not the force.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply Pascal's principle",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Pressure (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "50*0.6/0.02"
+   }
+  },
+  {
+   "id": "PHY-11-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-11",
+   "topic": "Liquids at rest",
+   "subtopic": "Archimedes' principle",
+   "question": "A solid weighs 30 N in air and 20 N when completely immersed in water. What is the relative density of the solid?",
+   "options": {
+    "A": "0.67",
+    "B": "3.0",
+    "C": "1.5",
+    "D": "2.0"
+   },
+   "correct_answer": "B",
+   "explanation": "Upthrust = 30 - 20 = 10 N, which is the weight of water displaced. Relative density = weight in air ÷ upthrust in water = 30 ÷ 10 = 3.0. Dividing by the weight in water, 20 N, gives the wrong value 1.5.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply Archimedes' principle",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Liquids At Rest (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "30/(30-20)"
+   }
+  },
+  {
+   "id": "PHY-11-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-11",
+   "topic": "Liquids at rest",
+   "subtopic": "Law of flotation",
+   "question": "An iron nail sinks in water, but a large iron ship floats because the ship",
+   "options": {
+    "A": "is made of a different kind of iron",
+    "B": "has a greater density than water",
+    "C": "displaces its own weight of water",
+    "D": "experiences no upthrust"
+   },
+   "correct_answer": "C",
+   "explanation": "A floating body displaces its own weight of the liquid. The hollow shape of the ship pushes aside a large volume of water, enough for the upthrust to equal its weight. The average density of the ship, including the air inside, is less than that of water.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Apply the law of flotation",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Liquids At Rest (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-12-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-12",
+   "topic": "Temperature and its measurement",
+   "subtopic": "Temperature scales",
+   "question": "The resistance of a platinum wire is 5.0 Ω at the ice point and 9.0 Ω at the steam point. What temperature corresponds to a resistance of 6.2 Ω?",
+   "options": {
+    "A": "13 °C",
+    "B": "62 °C",
+    "C": "30 °C",
+    "D": "69 °C"
+   },
+   "correct_answer": "C",
+   "explanation": "θ = (Rθ - R₀)/(R₁₀₀ - R₀) × 100 = (6.2 - 5.0) ÷ (9.0 - 5.0) × 100 = 1.2 ÷ 4.0 × 100 = 30 °C. Remember to subtract the ice-point value first; 6.2 ÷ 9.0 × 100 gives the wrong answer 69 °C.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Convert between temperature scales",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Temperature and Its Measurement (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(6.2-5)/(9-5)*100"
+   }
+  },
+  {
+   "id": "PHY-13-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-13",
+   "topic": "Thermal expansion",
+   "subtopic": "Linear expansion",
+   "question": "A steel rail is 20 m long at 25 °C. By how much does it expand when heated to 45 °C? [Linear expansivity of steel = $1.2 × 10^{-5}$ K⁻¹]",
+   "options": {
+    "A": "0.48 mm",
+    "B": "6.0 mm",
+    "C": "4.8 mm",
+    "D": "10.8 mm"
+   },
+   "correct_answer": "C",
+   "explanation": "Expansion = αLΔθ = 1.2 × 10⁻⁵ × 20 × (45 - 25) = 4.8 × 10⁻³ m = 4.8 mm. Using 45 °C instead of the temperature change of 20 °C gives 10.8 mm. This is why gaps are left between rails.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve problems on linear expansion",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Thermal Expansion (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1.2e-5*20*20*1000"
+   }
+  },
+  {
+   "id": "PHY-13-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-13",
+   "topic": "Thermal expansion",
+   "subtopic": "Anomalous expansion of water",
+   "question": "At what temperature is the density of water greatest?",
+   "options": {
+    "A": "4 °C",
+    "B": "0 °C",
+    "C": "25 °C",
+    "D": "100 °C"
+   },
+   "correct_answer": "A",
+   "explanation": "Water contracts when heated from 0 °C to 4 °C and expands above 4 °C, so its volume is least and its density greatest at 4 °C. This is why ponds freeze from the top while water at 4 °C stays at the bottom, allowing fish to survive.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain the anomalous expansion of water",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Thermal Expansion (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-14-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-14",
+   "topic": "Gas laws",
+   "subtopic": "General gas law",
+   "question": "A gas occupies 300 cm³ at 27 °C. What volume will it occupy at 127 °C if the pressure stays constant?",
+   "options": {
+    "A": "400 cm³",
+    "B": "225 cm³",
+    "C": "700 cm³",
+    "D": "1,411 cm³"
+   },
+   "correct_answer": "A",
+   "explanation": "Charles's law needs kelvin temperatures: 27 °C = 300 K and 127 °C = 400 K. V₂ = V₁ × T₂/T₁ = 300 × 400 ÷ 300 = 400 cm³. Using Celsius values gives the wrong answer, 1,411 cm³.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve problems using the gas laws",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Gas Laws (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "300*400/300"
+   }
+  },
+  {
+   "id": "PHY-15-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-15",
+   "topic": "Quantity of heat",
+   "subtopic": "Specific heat capacity",
+   "question": "How much heat is needed to raise the temperature of 0.5 kg of water from 30 °C to 80 °C? [Specific heat capacity of water = 4200 J kg⁻¹ K⁻¹]",
+   "options": {
+    "A": "$6.3 × 10^{4}$ J",
+    "B": "$1.68 × 10^{5}$ J",
+    "C": "$1.05 × 10^{5}$ J",
+    "D": "$4.2 × 10^{5}$ J"
+   },
+   "correct_answer": "C",
+   "explanation": "Q = mcΔθ = 0.5 × 4200 × (80 - 30) = 0.5 × 4200 × 50 = 105,000 J = 1.05 × 10⁵ J. Using 80 °C instead of the rise of 50 °C gives 1.68 × 10⁵ J.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve problems on heat capacity",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Quantity of Heat (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.5*4200*50"
+   }
+  },
+  {
+   "id": "PHY-16-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-16",
+   "topic": "Change of state",
+   "subtopic": "Latent heat",
+   "question": "How much heat is needed to change 20 g of ice at 0 °C to water at 0 °C? [Specific latent heat of fusion of ice = $3.36 × 10^{5}$ J kg⁻¹]",
+   "options": {
+    "A": "6,720 J",
+    "B": "672 J",
+    "C": "16,800 J",
+    "D": "6,720,000 J"
+   },
+   "correct_answer": "A",
+   "explanation": "The temperature does not change, so only latent heat is needed: Q = mL. Change the mass to kilograms: 20 g = 0.02 kg. Q = 0.02 × 3.36 × 10⁵ = 6,720 J. Leaving the mass in grams gives 6,720,000 J.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve problems involving latent heat",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Change of State (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.02*3.36e5"
+   }
+  },
+  {
+   "id": "PHY-16-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-16",
+   "topic": "Change of state",
+   "subtopic": "Effect of pressure and impurities",
+   "question": "Food cooks faster in a pressure cooker because the",
+   "options": {
+    "A": "increased pressure lowers the boiling point of water",
+    "B": "specific heat capacity of water is reduced",
+    "C": "water inside does not evaporate",
+    "D": "increased pressure raises the boiling point of water"
+   },
+   "correct_answer": "D",
+   "explanation": "Steam trapped in the cooker raises the pressure, and water boils at a higher temperature when the pressure is higher. The food is therefore surrounded by water well above 100 °C and cooks faster. Low pressure, as on a mountain, has the opposite effect.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain the effects of pressure and impurities on melting and boiling points",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Change of State (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-17-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-17",
+   "topic": "Vapours",
+   "subtopic": "Relative humidity",
+   "question": "The mass of water vapour in a certain volume of air is 9 g. The mass needed to saturate the same volume at the same temperature is 12 g. Find the relative humidity.",
+   "options": {
+    "A": "25%",
+    "B": "75%",
+    "C": "43%",
+    "D": "133%"
+   },
+   "correct_answer": "B",
+   "explanation": "Relative humidity = mass of vapour present ÷ mass needed for saturation × 100 = 9 ÷ 12 × 100 = 75%. It cannot normally exceed 100%, because at 100% the air is already saturated.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve problems on relative humidity",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Vapours (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "9/12*100"
+   }
+  },
+  {
+   "id": "PHY-18-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-18",
+   "topic": "Structure of matter and kinetic theory",
+   "subtopic": "Kinetic theory",
+   "question": "The pressure a gas exerts on the walls of its container is caused by the",
+   "options": {
+    "A": "attraction between the molecules",
+    "B": "weight of the container",
+    "C": "expansion of the molecules when heated",
+    "D": "collisions of the molecules with the walls"
+   },
+   "correct_answer": "D",
+   "explanation": "Gas molecules move at random and strike the walls all the time. Each collision changes the molecule's momentum, so a force acts on the wall; force per unit area is pressure. The molecules themselves do not grow larger when heated.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Use the kinetic theory to explain physical phenomena",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Structure of Matter and Kinetic Theory (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-19-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-19",
+   "topic": "Heat transfer",
+   "subtopic": "Conduction, convection and radiation",
+   "question": "By which process does heat from the sun reach the earth?",
+   "options": {
+    "A": "Conduction",
+    "B": "Convection",
+    "C": "Radiation",
+    "D": "Evaporation"
+   },
+   "correct_answer": "C",
+   "explanation": "Most of the space between the sun and the earth is a vacuum. Conduction and convection need a material medium, but radiation travels as electromagnetic waves and needs none. Evaporation is a change of state, not a way of crossing space.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Differentiate between modes of heat transfer",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Heat Transfer (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-20-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-20",
+   "topic": "Waves",
+   "subtopic": "Wave equation",
+   "question": "A radio station broadcasts at a frequency of 100 MHz. What is the wavelength of the waves? [Speed of electromagnetic waves = $3 × 10^{8}$ m s⁻¹]",
+   "options": {
+    "A": "0.33 m",
+    "B": "3 m",
+    "C": "30 m",
+    "D": "300 m"
+   },
+   "correct_answer": "B",
+   "explanation": "λ = v/f. Change the frequency to hertz: 100 MHz = 1 × 10⁸ Hz. λ = 3 × 10⁸ ÷ 1 × 10⁸ = 3 m. Dividing the frequency by the speed gives 0.33, which is upside down.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Solve problems using the wave equation",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Waves (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "3e8/100e6"
+   }
+  },
+  {
+   "id": "PHY-20-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-20",
+   "topic": "Waves",
+   "subtopic": "Types of waves",
+   "question": "Which property of light shows that it is a transverse wave?",
+   "options": {
+    "A": "Reflection",
+    "B": "Refraction",
+    "C": "Polarization",
+    "D": "Diffraction"
+   },
+   "correct_answer": "C",
+   "explanation": "Only transverse waves can be polarized, because their vibrations are at right angles to the direction of travel and can be limited to one plane. Reflection, refraction and diffraction happen to longitudinal waves such as sound as well, so they do not settle the question.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Distinguish between transverse and longitudinal waves",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Waves (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-21-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-21",
+   "topic": "Propagation of sound waves",
+   "subtopic": "Echoes",
+   "question": "A girl claps in front of a cliff and hears the echo 1.2 s later. How far away is the cliff? [Speed of sound = 340 m s⁻¹]",
+   "options": {
+    "A": "204 m",
+    "B": "283 m",
+    "C": "408 m",
+    "D": "816 m"
+   },
+   "correct_answer": "A",
+   "explanation": "The sound travels to the cliff and back, so 2d = vt = 340 × 1.2 = 408 m and d = 204 m. Forgetting to halve the distance gives 408 m.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve problems on echoes",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Propagation of Sound Waves (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "340*1.2/2"
+   }
+  },
+  {
+   "id": "PHY-22-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-22",
+   "topic": "Characteristics of sound waves",
+   "subtopic": "Pitch, loudness and quality",
+   "question": "Two notes of the same pitch and loudness, one from a flute and one from a violin, sound different because they differ in",
+   "options": {
+    "A": "frequency",
+    "B": "quality",
+    "C": "amplitude",
+    "D": "speed"
+   },
+   "correct_answer": "B",
+   "explanation": "Quality (timbre) depends on the overtones that go with the fundamental note, and each instrument produces a different set. The same pitch means the same fundamental frequency, and the same loudness means a similar amplitude.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Identify the characteristics of sound",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Characteristics of Sound Waves (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-22-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-22",
+   "topic": "Characteristics of sound waves",
+   "subtopic": "Vibration in pipes",
+   "question": "A pipe closed at one end is 0.25 m long. What is the frequency of its fundamental note? [Speed of sound = 340 m s⁻¹; ignore end correction]",
+   "options": {
+    "A": "85 Hz",
+    "B": "340 Hz",
+    "C": "680 Hz",
+    "D": "1,360 Hz"
+   },
+   "correct_answer": "B",
+   "explanation": "In a closed pipe, the fundamental has a node at the closed end and an antinode at the open end, so L = λ/4 and λ = 4 × 0.25 = 1 m. f = v/λ = 340 ÷ 1 = 340 Hz. An open pipe of the same length has L = λ/2 and gives 680 Hz.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Solve problems on vibrating air columns",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Characteristics of Sound Waves (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "340/(4*0.25)"
+   }
+  },
+  {
+   "id": "PHY-23-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-23",
+   "topic": "Light energy",
+   "subtopic": "Shadows and eclipses",
+   "question": "During an eclipse of the moon,",
+   "options": {
+    "A": "the moon is between the sun and the earth",
+    "B": "the sun is between the earth and the moon",
+    "C": "the moon stops reflecting light of its own",
+    "D": "the earth is between the sun and the moon"
+   },
+   "correct_answer": "D",
+   "explanation": "In a lunar eclipse the earth blocks sunlight and its shadow falls on the moon. When the moon lies between the sun and the earth, its shadow falls on the earth and the eclipse is a solar one. The moon has no light of its own.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Explain the formation of shadows and eclipses",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Light Energy (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-24-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-24",
+   "topic": "Reflection of light at plane and curved surfaces",
+   "subtopic": "Curved mirrors",
+   "question": "An object is placed 30 cm in front of a concave mirror of focal length 10 cm. How far from the mirror is the image formed?",
+   "options": {
+    "A": "7.5 cm",
+    "B": "15 cm",
+    "C": "20 cm",
+    "D": "40 cm"
+   },
+   "correct_answer": "B",
+   "explanation": "Use 1/f = 1/u + 1/v. Then 1/v = 1/10 - 1/30 = 2/30, so v = 15 cm. The positive value shows a real image in front of the mirror. Adding the fractions instead of subtracting gives 7.5 cm.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply the mirror formula",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Reflection of Light at Plane and Curved (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1/(1/10-1/30)"
+   }
+  },
+  {
+   "id": "PHY-25-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-25",
+   "topic": "Refraction of light",
+   "subtopic": "Refractive index",
+   "question": "A pool of water is 2.0 m deep. What is its apparent depth when viewed from directly above? [Refractive index of water = 4/3]",
+   "options": {
+    "A": "1.5 m",
+    "B": "0.67 m",
+    "C": "2.0 m",
+    "D": "2.7 m"
+   },
+   "correct_answer": "A",
+   "explanation": "Refractive index = real depth ÷ apparent depth, so apparent depth = 2.0 ÷ (4/3) = 1.5 m. Light bends away from the normal as it leaves the water, so the pool looks shallower than it is. An answer larger than 2.0 m cannot be right.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve problems on refractive index",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Refraction of Light Through (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2/(4/3)"
+   }
+  },
+  {
+   "id": "PHY-25-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-25",
+   "topic": "Refraction of light",
+   "subtopic": "Critical angle",
+   "question": "Total internal reflection can take place only when light travels from",
+   "options": {
+    "A": "a less dense medium to a denser one at an angle greater than the critical angle",
+    "B": "a denser medium to a less dense one at an angle smaller than the critical angle",
+    "C": "a denser medium to a less dense one at an angle greater than the critical angle",
+    "D": "air into glass along the normal"
+   },
+   "correct_answer": "C",
+   "explanation": "Two conditions are needed: the light must be in the optically denser medium, and the angle of incidence must exceed the critical angle. Below the critical angle some light is refracted out. Optical fibres use this effect.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain total internal reflection",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Refraction of Light Through (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-26-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-26",
+   "topic": "Optical instruments",
+   "subtopic": "Defects of vision",
+   "question": "A man can see near objects clearly but distant objects look blurred. Which lens should correct his sight?",
+   "options": {
+    "A": "Converging (convex) lens",
+    "B": "Diverging (concave) lens",
+    "C": "Cylindrical lens",
+    "D": "Plane glass"
+   },
+   "correct_answer": "B",
+   "explanation": "He is short-sighted (myopic): light from distant objects is focused in front of the retina. A diverging lens spreads the rays slightly so that they meet on the retina. A converging lens corrects long sight, and a cylindrical lens corrects astigmatism.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain the correction of eye defects",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Optical Instruments (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-28-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-28",
+   "topic": "Electrostatics",
+   "subtopic": "Coulomb's law",
+   "question": "Two like charges repel each other with a force F. If each charge is doubled and the distance between them stays the same, the force becomes",
+   "options": {
+    "A": "2F",
+    "B": "4F",
+    "C": "F",
+    "D": "F/4"
+   },
+   "correct_answer": "B",
+   "explanation": "Coulomb's law gives F = kq₁q₂/r². Doubling both charges makes the product (2q₁)(2q₂) = 4q₁q₂, so the force becomes 4F. Doubling only one of the charges would give 2F.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Apply Coulomb's law",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electrostatics (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-29-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-29",
+   "topic": "Capacitors",
+   "subtopic": "Capacitors in series and parallel",
+   "question": "Capacitors of 3 μF and 6 μF are connected in series. What is their combined capacitance?",
+   "options": {
+    "A": "0.5 μF",
+    "B": "4.5 μF",
+    "C": "9 μF",
+    "D": "2 μF"
+   },
+   "correct_answer": "D",
+   "explanation": "For capacitors in series, 1/C = 1/3 + 1/6 = 3/6, so C = 2 μF. The series value is always less than the smallest capacitor. Adding them, 9 μF, is right for a parallel connection.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Calculate equivalent capacitance",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Capacitors (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1/(1/3+1/6)"
+   }
+  },
+  {
+   "id": "PHY-31-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-31",
+   "topic": "Current electricity",
+   "subtopic": "Ohm's law",
+   "question": "A 12 V battery of negligible internal resistance is connected to a 4 Ω resistor in series with a parallel pair of 3 Ω and 6 Ω resistors. What current flows from the battery?",
+   "options": {
+    "A": "0.92 A",
+    "B": "3 A",
+    "C": "2 A",
+    "D": "6 A"
+   },
+   "correct_answer": "C",
+   "explanation": "Parallel pair: 1/R = 1/3 + 1/6, so R = 2 Ω. Total resistance = 4 + 2 = 6 Ω. Current = 12 ÷ 6 = 2 A. Adding all three resistors as if they were in series gives 13 Ω and 0.92 A.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve problems on resistance in series and parallel",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Current Electricity (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "12/(4+1/(1/3+1/6))"
+   }
+  },
+  {
+   "id": "PHY-32-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-32",
+   "topic": "Electrical energy and power",
+   "subtopic": "Cost of electrical energy",
+   "question": "A 1.5 kW heater is used for 4 hours a day for 30 days. Find the cost at ₦70 per kWh.",
+   "options": {
+    "A": "₦420",
+    "B": "₦3,150",
+    "C": "₦8,400",
+    "D": "₦12,600"
+   },
+   "correct_answer": "D",
+   "explanation": "Energy used = power in kW × time in hours = 1.5 × 4 × 30 = 180 kWh. Cost = 180 × ₦70 = ₦12,600. ₦420 is the cost for one day only.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Calculate the cost of electrical energy",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electrical Energy and Power (PDF page 15)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1.5*4*30*70"
+   }
+  },
+  {
+   "id": "PHY-35-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-35",
+   "topic": "Electromagnetic induction",
+   "subtopic": "Transformers",
+   "question": "A step-down transformer changes 240 V to 12 V. If the primary coil has 1,000 turns, how many turns has the secondary coil?",
+   "options": {
+    "A": "50",
+    "B": "20",
+    "C": "200",
+    "D": "20,000"
+   },
+   "correct_answer": "A",
+   "explanation": "For an ideal transformer, Ns/Np = Vs/Vp. So Ns = 1,000 × 12 ÷ 240 = 50 turns. A step-down transformer always has fewer turns on the secondary coil, so 20,000 cannot be right.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve problems on transformers",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electromagnetic Induction (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1000*12/240"
+   }
+  },
+  {
+   "id": "PHY-38-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-38",
+   "topic": "Elementary modern physics",
+   "subtopic": "Radioactivity and half-life",
+   "question": "A radioactive substance has a half-life of 5 days. What fraction of the original sample remains after 20 days?",
+   "options": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{1}{8}$",
+    "C": "$\\frac{1}{16}$",
+    "D": "$\\frac{15}{16}$"
+   },
+   "correct_answer": "C",
+   "explanation": "The number of half-lives is 20 ÷ 5 = 4. The fraction left is (½)⁴ = 1/16. The other 15/16 is the part that has decayed, so read the question carefully to see which is wanted.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve problems on half-life",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Elementary Modern Physics (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1/16"
+   }
+  },
+  {
+   "id": "PHY-39-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-39",
+   "topic": "Introductory electronics",
+   "subtopic": "Semiconductors",
+   "question": "An n-type semiconductor is made by doping pure silicon with atoms that have",
+   "options": {
+    "A": "two outer electrons",
+    "B": "three outer electrons",
+    "C": "five outer electrons",
+    "D": "four outer electrons"
+   },
+   "correct_answer": "C",
+   "explanation": "Silicon has four outer electrons. A doping atom with five, such as phosphorus, uses four in bonding and gives one free electron, so the charge carriers are negative (n-type). Atoms with three outer electrons, such as boron, leave holes and make p-type material.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Differentiate between p-type and n-type semiconductors",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Introductory Electronics (PDF page 18)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

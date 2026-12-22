@@ -47,6 +47,7 @@ test("staff page: create a JAMB mock, open it, watch a student, pause, extend, c
     await phone.fill("#login-pin", "4821");
     await phone.click("#login-form button[type=submit]");
     await phone.click("#exam-list button");
+    // Every subject starts ticked for a JAMB mock, so the student picks three to go with Use of English.
     for (const subject of ["Mathematics", "Physics", "Biology"]) await phone.check(`#choose-list input[value="${subject}"]`);
     await phone.click("#choose-start");
     await phone.waitForSelector(".option");

@@ -30,7 +30,8 @@ jobs:
           if ("${{ github.ref_name }}" -ne "school-box-v$version") { throw "Tag ${{ github.ref_name }} does not match package.json version $version." }
       - name: Install web app packages (School Box's cloud sync test runs the real GradePath server)
         working-directory: .
-        run: npm ci --ignore-scripts      - run: npm ci
+        run: npm ci --ignore-scripts
+      - run: npm ci
       - run: npm test
       - name: Build and publish the installer
         run: npm run release:win

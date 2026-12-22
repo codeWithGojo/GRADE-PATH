@@ -30,6 +30,7 @@
   <script src="bank-jamb.js" defer></script>
   <script src="bank-content.js" defer></script>
   <script src="frequency.js" defer></script>
+  <script src="qbank.js" defer></script>
   <script src="cbt.js" defer></script>
   <script src="learn-core.js" defer></script>
   <script src="learn-content.js" defer></script>
@@ -759,7 +760,8 @@
                 <label class="field">Time <select id="cbt-minutes"><option value="120">2 hours (JAMB)</option><option value="60">1 hour</option><option value="30">30 minutes</option><option value="10">10 minutes (try it out)</option></select></label>
               </div>
               <button class="primary" type="submit">Start mock</button>
-              <p class="help">Questions are GradePath originals and sample papers, not official JAMB questions. The score is a practice estimate.</p>
+              <p class="help" id="cbt-pool" role="status"></p>
+              <p class="help">Check the subjects your course needs on <a href="https://ibass.jamb.gov.ng/" target="_blank" rel="noopener">JAMB IBASS</a> before you choose. Questions are GradePath originals and sample papers, not official JAMB questions. The score is a practice estimate.</p>
               <p id="cbt-setup-status" class="status" role="status"></p>
             </form>
             <div id="cbt-resume" class="cbt-resume" hidden><p><strong>You have a mock in progress.</strong> <span id="cbt-resume-detail"></span></p><div class="actions"><button class="primary" type="button" id="cbt-resume-go">Resume</button><button type="button" id="cbt-resume-discard">Discard it</button></div></div>
@@ -794,6 +796,7 @@
             <p class="big-number" id="cbt-total"></p>
             <p class="help" id="cbt-result-note"></p>
             <div id="cbt-breakdown" class="list"></div>
+            <details class="cbt-review"><summary>Review answers and explanations</summary><div id="cbt-review" class="list lib-questions"></div></details>
             <h3>Topics to revise first</h3>
             <div id="cbt-weak" class="list"></div>
             <p id="cbt-plan-status" class="status" role="status"></p>

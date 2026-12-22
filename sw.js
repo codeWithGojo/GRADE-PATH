@@ -1,7 +1,7 @@
 /* Cache only public study tools. Account and provider responses always use the network. */
 const cacheName = "gradepath-shell-__BUILD__";
 const assets = ["/","/index.html","/tokens.css","/styles.css","/surfaces.css","/learn.css","/landing.css",
-  "/errors.js","/routes.js","/core.js","/retention.js","/quota.js","/catalog.js","/bank.js","/bank-jamb.js","/bank-content.js","/frequency.js","/cbt.js","/cbt-ui.js","/library-ui.js","/schools.js","/schools-ui.js","/school-admin-ui.js","/academics-ui.js","/insights-ui.js","/platform-ui.js","/parents-ui.js","/workspace-kit.js","/school-ops-ui.js","/plans-ui.js","/student-ui.js","/centre-ui.js","/cbt.css","/learn-core.js","/learn-content.js","/history-study.js","/history-extra.js","/history-peoples.js","/history-diagrams.js","/formulas-more.js","/languages-content.js","/learn.js","/landing.js","/app.js","/grades.js",
+  "/errors.js","/routes.js","/core.js","/retention.js","/quota.js","/catalog.js","/bank.js","/bank-jamb.js","/bank-content.js","/qbank.js","/frequency.js","/cbt.js","/cbt-ui.js","/library-ui.js","/schools.js","/schools-ui.js","/school-admin-ui.js","/academics-ui.js","/insights-ui.js","/platform-ui.js","/parents-ui.js","/workspace-kit.js","/school-ops-ui.js","/plans-ui.js","/student-ui.js","/centre-ui.js","/cbt.css","/learn-core.js","/learn-content.js","/history-study.js","/history-extra.js","/history-peoples.js","/history-diagrams.js","/formulas-more.js","/languages-content.js","/learn.js","/landing.js","/app.js","/grades.js",
   "/school.js","/study.js","/exams.js","/online.js","/ai-lab.js","/ai-lab-ui.js","/project-ideas.js","/projects.js","/experience.js",
   "/surfaces.js","/pal-mascot.js","/appearance.js","/account-lifecycle-ui.js","/favicon.svg",
   "/vendor/fonts/fraunces.woff2","/vendor/fonts/fraunces-italic.woff2","/vendor/fonts/inter.woff","/vendor/pdf.min.mjs","/vendor/pdf.worker.min.mjs"];
@@ -22,6 +22,18 @@ self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (event.request.mode === "navigate" && url.origin === self.location.origin && pagePaths.includes(url.pathname.replace(/\/$/, ""))) {
     event.respondWith(fetch(event.request).catch(async () => (await (await caches.open(cacheName)).match("/index.html")) || Response.error()));
+    return;
+  }
+  /* Subject question packs: newest copy when online, the last downloaded copy when offline. */
+  if (event.request.method === "GET" && url.origin === self.location.origin && /^\/qbank\/[a-z0-9-]+\.json$/.test(url.pathname)) {
+    event.respondWith((async () => {
+      const cache = await caches.open("gradepath-qbank");
+      try {
+        const fresh = await fetch(event.request);
+        if (fresh.ok) await cache.put(url.pathname, fresh.clone());
+        return fresh;
+      } catch { return (await cache.match(url.pathname)) || Response.error(); }
+    })());
     return;
   }
   if (event.request.method !== "GET" || url.origin !== self.location.origin || !assets.includes(url.pathname)) return;

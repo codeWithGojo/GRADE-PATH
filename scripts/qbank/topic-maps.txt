@@ -1,0 +1,577 @@
+# subject | code | syllabus PDF slug
+# topic code | title | weight | heading text to find in the syllabus PDF (checked by syllabus.mjs)
+== Use of English | ENG | english-language
+COMP | Comprehension passages | 14 | Comprehension of the whole or part
+CLOZE | Cloze passages | 14 | cloze test
+READ | Prescribed reading text | 13 | Approved Reading Text
+INTERP | Sentence interpretation | 7 | Sentence interpretation
+ANT | Antonyms | 7 | antonyms
+SYN | Synonyms | 7 | synonyms
+GRAM | Basic grammar | 14 | Basic Grammar
+IDIOM | Idiomatic and figurative usage | 6 | idiomatic usage
+MECH | Mechanics and spelling | 4 | mechanics
+VOWEL | Vowels | 4 | Vowels
+CONS | Consonants | 4 | Consonants
+RHYME | Rhymes and homophones | 3 | Rhymes
+STRESS | Word stress | 4 | Word stress
+EMPH | Emphatic stress | 4 | Emphatic stress
+== Mathematics | MTH | mathematics
+1.1 | Number bases and modular arithmetic | 5 | Number bases
+1.2 | Fractions, decimals, approximations and percentages | 6 | Fractions, Decimals
+1.3 | Indices, logarithms and surds | 6 | Indices, Logarithms
+1.4 | Sets | 4 | Sets
+2.1 | Polynomials | 6 | Polynomials
+2.2 | Variation | 3 | Variation
+2.3 | Inequalities | 3 | Inequalities
+2.4 | Progression | 4 | Progression
+2.5 | Binary operations | 3 | Binary Operations
+2.6 | Matrices and determinants | 4 | Matrices and Determinants
+3.1 | Euclidean geometry | 5 | Euclidean Geometry
+3.2 | Mensuration | 6 | Mensuration
+3.3 | Loci | 2 | Loci
+3.4 | Coordinate geometry | 4 | Coordinate Geometry
+3.5 | Trigonometry | 6 | Trigonometry
+4.1 | Differentiation | 4 | Differentiation
+4.2 | Application of differentiation | 3 | Application of differentiation
+4.3 | Integration | 4 | Integration
+5.1 | Representation of data | 3 | Representation of data
+5.2 | Measures of location | 4 | Measures of Location
+5.3 | Measures of dispersion | 3 | Measures of Dispersion
+5.4 | Permutation and combination | 3 | Permutation and Combination
+5.5 | Probability | 4 | Probability
+== Physics | PHY | physics
+1 | Measurements and units | 4 | MEASUREMENTS AND UNITS
+2 | Scalars and vectors | 3 | Scalars and Vectors
+3 | Motion | 6 | Motion
+4 | Gravitational field | 3 | Gravitational field
+5 | Equilibrium of forces | 3 | Equilibrium of Forces
+6 | Work, energy and power | 4 | Work, Energy and Power
+7 | Friction | 2 | Friction
+8 | Simple machines | 3 | Simple Machines
+9 | Elasticity | 2 | Elasticity
+10 | Pressure | 3 | Pressure
+11 | Liquids at rest | 3 | Liquids At Rest
+12 | Temperature and its measurement | 2 | Temperature and Its Measurement
+13 | Thermal expansion | 3 | Thermal Expansion
+14 | Gas laws | 3 | Gas Laws
+15 | Quantity of heat | 3 | Quantity of Heat
+16 | Change of state | 3 | Change of State
+17 | Vapours | 2 | Vapours
+18 | Structure of matter and kinetic theory | 2 | Structure of Matter and Kinetic Theory
+19 | Heat transfer | 2 | Heat Transfer
+20 | Waves | 4 | Waves
+21 | Propagation of sound waves | 2 | Propagation of Sound Waves
+22 | Characteristics of sound waves | 3 | Characteristics of Sound Waves
+23 | Light energy | 2 | Light Energy
+24 | Reflection of light at plane and curved surfaces | 3 | Reflection of Light at Plane and Curved
+25 | Refraction of light | 4 | Refraction of Light Through
+26 | Optical instruments | 2 | Optical Instruments
+27 | Dispersion of light and electromagnetic spectrum | 2 | Dispersion of light and colours
+28 | Electrostatics | 3 | Electrostatics
+29 | Capacitors | 2 | Capacitors
+30 | Electric cells | 2 | Electric Cells
+31 | Current electricity | 5 | Current Electricity
+32 | Electrical energy and power | 3 | Electrical Energy and Power
+33 | Magnets and magnetic fields | 2 | Magnets and Magnetic Fields
+34 | Force on a current-carrying conductor | 2 | Force on a Current-Carrying Conductor
+35 | Electromagnetic induction | 3 | Electromagnetic Induction
+36 | Simple a.c. circuits | 3 | Simple A. C. Circuits
+37 | Conduction of electricity through liquids and gases | 2 | Conduction of Electricity Through
+38 | Elementary modern physics | 4 | Elementary Modern Physics
+39 | Introductory electronics | 2 | Introductory Electronics
+== Chemistry | CHM | chemistry
+1 | Separation of mixtures and purification | 4 | Separation of Mixtures
+2 | Chemical combination | 7 | Chemical Combination
+3 | Kinetic theory of matter and gas laws | 6 | Kinetic Theory of Matter and Gas Laws
+4 | Atomic structure and bonding | 8 | Atomic Structure and Bonding
+5 | Air | 2 | Air
+6 | Water | 3 | Water
+7 | Solubility | 4 | Solubility
+8 | Environmental pollution | 3 | Environmental Pollution
+9 | Acids, bases and salts | 6 | Acids, Bases and Salts
+10 | Oxidation and reduction | 4 | Oxidation and Reduction
+11 | Electrolysis | 5 | Electrolysis
+12 | Energy changes | 4 | Energy Changes
+13 | Rates of chemical reaction | 4 | Rates of Chemical Reaction
+14 | Chemical equilibria | 3 | Chemical Equilibra
+15 | Non-metals and their compounds | 7 | Non-metals and Their Compounds
+16 | Metals and their compounds | 6 | Metals and their compounds
+17 | Organic compounds | 12 | Organic Compounds
+== Biology | BIO | biology
+A1 | Living organisms | 5 | Living organisms
+A2 | Evolution among plants and animals | 5 | Evolution among the following
+A3 | Structural, functional and behavioural adaptations | 4 | behavioural
+B1 | Internal structure of a flowering plant and mammal | 4 | Internal structure of a flowering plant
+B2 | Nutrition | 7 | Nutrition
+B3 | Transport | 5 | Transport
+B4 | Respiration | 4 | Respiration
+B5 | Excretion | 4 | Excretion
+B6 | Support and movement | 4 | Support and movement
+B7 | Reproduction | 6 | Reproduction
+B8 | Growth | 2 | Growth
+B9 | Co-ordination and control | 6 | Co-ordination and control
+C1 | Factors affecting distribution of organisms | 3 | Factors affecting the distribution
+C2 | Symbiotic interactions | 4 | Symbiotic interactions
+C3 | Natural habitats | 2 | Natural Habitats
+C4 | Local (Nigerian) biomes | 2 | Local (Nigerian) Biomes
+C5 | Ecology of populations | 4 | The Ecology of Populations
+C6 | Soil | 3 | SOIL
+C7 | Humans and environment | 5 | Humans and Environment
+D1 | Variation in population | 3 | Variation
+D2 | Heredity | 6 | Heredity
+D3 | Biotechnology | 2 | Biotechnology
+E1 | Theories of evolution | 2 | Theories of evolution
+E2 | Evidence of evolution | 2 | Evidence of evolution
+== Agricultural Science | AGR | agricultural-science
+A1 | Meaning and scope of agriculture | 2 | Meaning and Scope of Agriculture
+A2 | Importance of agriculture | 2 | Importance of Agriculture
+A3 | Agricultural ecology | 3 | Agricultural Ecology
+A4 | Agricultural genetics | 3 | Agricultural Genetics
+A5 | Farm inputs | 2 | Farm Inputs
+A6 | History of agricultural development in West Africa | 2 | History of Agricultural Development
+A7 | Roles of government and NGOs in agriculture | 2 | Roles of Government and NGOs
+B1 | Rocks and soil formation | 3 | Rocks and Soil formation
+B2 | Soil water and soil conservation | 3 | Soil Water and Soil Conservation
+B3 | Soil fertility | 3 | Soil Fertility
+B4 | Land preparation and soil tillage | 2 | Land Preparation and Soil Tillage
+B5 | Plant forms and functions | 2 | Plant Forms and Functions
+B6 | Growth, development and reproduction | 2 | Development
+B7 | Plant propagation methods | 3 | Plant Propagation Methods
+B8 | Cropping systems and planting patterns | 2 | Cropping Systems
+B9 | Crop husbandry | 5 | Crop Husbandry
+B10 | Pasture and forage crops | 2 | Pasture and Forage Crops
+B11 | Floriculture | 2 | Floriculture
+B12 | Weeds | 2 | Weeds
+B13 | Crop diseases | 3 | Crop Diseases
+B14 | Crop pests | 3 | Crop Pests
+B15 | Forest management | 3 | Forest Management
+C1 | Forms and classification of farm animals | 2 | Forms and classification of major farm
+C2 | General terminologies in animal husbandry | 2 | General terminologies in animal
+C3 | Anatomy and physiology of farm animals | 4 | Anatomy and physiology of farm
+C4 | Reproduction in farm animals | 3 | Reproduction in farm animals
+C5 | Animal nutrition | 3 | Animal nutrition
+C6 | Livestock management | 4 | Livestock management
+C7 | Animal health | 4 | Animal Health
+C8 | Fisheries and wildlife | 3 | Fisheries and Wildlife
+C9 | Bee-keeping | 2 | Bee-keeping
+D1 | Factors of agricultural production | 2 | Factors of agricultural production
+D2 | Basic economic principles | 3 | Basic Economic Principles
+D3 | Farm management, marketing and extension | 6 | Extension
+E1 | Farm surveying and farmstead planning | 2 | Farm surveying
+E2 | Simple farm tools | 2 | Simple farm tools
+E3 | Farm machinery and implements | 3 | Farm machinery and implements
+E4 | Mechanization and sources of farm power | 2 | Mechanization
+E5 | Processing and storage | 2 | Processing and storage
+E6 | Introduction to biotechnology | 2 | Introduction to biotechnology
+E7 | Application of ICT in agriculture | 1 | Application of ICT in agriculture
+E8 | Introduction to agricultural research | 1 | Introduction to agricultural research
+== Economics | ECO | economics
+1 | Economics as a science | 4 | Economics as a science
+2 | Economic systems | 3 | Economic Systems
+3 | Methods and tools of economic analysis | 4 | Methods and Tools of Economic Analysis
+4 | Theory of demand | 6 | The Theory of Demand
+5 | Theory of consumer behaviour | 4 | The Theory of Consumer Behaviour
+6 | Theory of supply | 4 | The Theory of Supply
+7 | Theory of price determination | 4 | The Theory of Price Determination
+8 | Theory of production | 5 | The Theory of Production
+9 | Theory of costs and revenue | 5 | Theory of Costs and Revenue
+10 | Market structures | 5 | Market Structures
+11 | National income | 5 | National Income
+12 | Money and inflation | 5 | Money and Inflation
+13 | Financial institutions | 5 | Financial Institutions
+14 | Public finance | 5 | Public Finance
+15 | Economic growth and development | 4 | Economic Growth and Development
+16 | Agriculture in Nigeria | 3 | Agriculture in Nigeria
+17 | Industry and industrialization | 3 | Industry and Industrialization
+18 | Natural resources and the Nigerian economy | 3 | Natural Resources
+19 | Business organizations | 5 | Business Organizations
+20 | Population | 4 | Population
+21 | International trade | 5 | International Trade
+22 | International economic organizations | 3 | International Economic Organizations
+23 | Factors of production and their theories | 4 | Factors of Production
+== Government | GOV | government
+1.1 | Basic concepts in government | 4 | Basic Concepts in Government
+1.2 | Forms of government | 3 | Forms of Government
+1.3 | Arms of government | 4 | Arms of Government
+1.4 | Structures of governance | 3 | Structures of Governance
+1.5 | Systems of governance | 3 | Systems of Governance
+1.6 | Political ideologies | 3 | Political Ideologies
+1.7 | Constitution | 3 | Constitution
+1.8 | Principles of democratic government | 4 | Principles of Democratic Government
+1.9 | Processes of legislation | 2 | Processes of Legislation
+1.10 | Citizenship | 2 | Citizenship
+1.11 | The electoral process | 4 | The Electoral Process
+1.12 | Political parties and party systems | 3 | Political Parties and Party Systems
+1.13 | Pressure groups | 2 | Pressure Groups
+1.14 | Public opinion | 2 | Public Opinion
+1.15 | The civil service | 2 | The Civil Service
+2.1 | Pre-colonial polities | 4 | colonial Polities
+2.2 | Imperialist penetration | 3 | Imperialist Penetration
+2.3 | Process of decolonization | 3 | Process of Decolonization
+2.4 | Constitutional development in Nigeria | 4 | Constitutional Development in Nigeria
+2.5 | Post-independence constitutions | 3 | Independence Constitutions
+2.6 | Institutions of government after independence | 2 | Institutions of Government
+2.7 | Public commissions | 3 | Public Commissions
+2.8 | Political parties and party politics | 3 | Political Parties and Party Politics
+2.9 | Structure and workings of Nigerian federalism | 4 | The Structure and Workings
+2.10 | Public corporations and parastatals | 2 | Public Corporations
+2.11 | Local government | 3 | Local Government
+2.12 | The military in Nigerian politics | 3 | The Military in Nigerian Politics
+3.1 | Foreign policy | 2 | Foreign Policy
+3.2 | Nigeria's foreign policy | 3 | Foreign Policy
+3.3 | Nigeria's relations with African countries | 3 | Relations with African
+3.4 | Nigeria in international organizations | 3 | Nigeria in International Organizations
+4.1 | International organizations | 5 | International Organizations
+== Literature in English | LIT | literature-in-english
+1A | Drama: types | 6 | Tragicomedy
+1B | Drama: dramatic techniques | 7 | Dramatic Techniques
+1C | Drama: The Marriage of Anansewa | 9 | Marriage of Anansewa
+1D | Drama: Antony and Cleopatra | 9 | Antony and Cleopatra
+2A | Prose: types | 5 | Prose fiction
+2B | Prose: narrative techniques | 7 | Narrative Techniques
+2C | Prose: So the Path Does Not Die | 6 | So the Path Does
+2D | Prose: Redemption Road | 6 | Redemption Road
+2E | Prose: Path of Lucas | 6 | Path of Lucas
+3A | Poetry: types | 6 | Panegyric
+3B | Poetry: poetic devices | 7 | Poetic devices
+3C | Poetry: prescribed African poems | 9 | Once Upon a Time
+3D | Poetry: prescribed non-African poems | 7 | She Walks in Beauty
+4 | General literary terms and principles | 9 | GENERAL LITERARY TERMS
+5 | Literary appreciation of unseen passages | 9 | LITERARY APPRECIATION
+== Commerce | COM | commerce
+1 | Commerce | 4 | Commerce
+2 | Occupation | 3 | Occupation
+3 | Production | 4 | Production
+4 | Trade | 8 | Trade
+5 | Purchase and sale of goods | 6 | Purchase and Sale of Goods
+6 | Aids to trade | 9 | Aids-to-trade
+7 | Business units | 8 | Business Units
+8 | Financing business | 6 | Financing Business
+9 | Trade associations | 3 | Trade Associations
+10 | Money | 4 | Money
+11 | Stock exchange | 4 | Stock Exchange
+12 | Elements of business management | 6 | Elements of Business Management
+13 | Elements of marketing | 5 | Elements of Marketing
+14 | Legal aspects of business | 6 | Legal Aspects of Business
+15 | Information and communication technology | 4 | Information and Communication
+16 | Business environment and social responsibility | 4 | Business Environment and Social
+== Principles of Accounts | ACC | principles-of-accounts
+1 | Nature and significance of bookkeeping and accounting | 4 | Nature and Significance of Book keeping
+2 | Principles of double entry | 7 | Principles of Double Entry
+3 | Ethics, professional and regulatory bodies | 3 | Ethics, Professional and Regulatory Bodies
+4 | Cash book | 5 | Cash Book
+5 | Bank transactions and reconciliation statements | 5 | Bank Transactions and Reconciliation
+6 | Final accounts of a sole trader | 8 | Final Accounts of a Sole
+7 | Stock valuation | 4 | Stock Valuation
+8 | Control accounts and self-balancing ledgers | 4 | Control Accounts
+9 | Incomplete records and single entry | 4 | Incomplete Records and Single Entry
+10 | Manufacturing accounts | 5 | Manufacturing Accounts
+11 | Accounts of not-for-profit organisations | 5 | Accounts of Not-For-Profit
+12 | Departmental accounts | 3 | Departmental Accounts
+13 | Branch accounts | 3 | Branch Accounts
+14 | Joint venture accounts | 3 | Joint Venture Accounts
+15 | Partnership accounts | 6 | Partnership Accounts
+16 | Introduction to company accounts | 7 | Introduction to Company Accounts
+17 | Public sector accounting | 4 | Public Sector Accounting
+18 | Information technology in accounting | 2 | Information Technology in Accounting
+== Geography | GEO | geography
+1A | Maps | 3 | Maps
+1B | Scale and measurement | 4 | Scale and measurement of distances
+1C | Map reading and interpretation | 5 | Map reading and interpretation
+1D | Interpretation of statistical data and diagrams | 4 | Interpretation of statistical data
+1E | Elementary surveying | 3 | Elementary Surveying
+1F | Geographic Information System | 3 | Geographic Information System
+2A | The earth as a planet | 5 | planet
+2B | The earth's crust | 5 | crust
+2C | Volcanism and earthquakes | 4 | Volcanism and Earthquakes
+2D | Denudation processes in the tropics | 5 | Denudation processes in the tropics
+2E | Water bodies | 4 | Water Bodies
+2F | Weather and climate | 6 | Weather and Climate
+2G | Vegetation | 3 | Vegetation
+2H | Soils | 3 | Soils
+2I | Environmental resources, interaction, hazards and conservation | 6 | Environmental
+3A | Population | 5 | Population
+3B | Economic and human geography | 9 | Economic and Human Geography
+4A | Nigeria: physical, population and economic geography | 12 | Nigeria
+4C | ECOWAS | 3 | ECOWAS
+== History | HIS | history
+A1 | Land and peoples of the Nigeria area | 3 | Land and Peoples of the Nigeria Area
+A2 | Early centres of civilization | 3 | Early Centres of Civilization
+A3 | Origin and formation of states | 4 | Origin and formation of States
+A4 | Economic activities and growth of states | 3 | Economic Activities and Growth of States
+A5 | External influences | 3 | External Influences
+B1 | The Sokoto Caliphate | 4 | The Sokoto Caliphate
+B2 | Kanem-Borno | 2 | Kanem-Borno
+B3 | Yorubaland | 3 | Yorubaland
+B4 | Benin | 2 | Benin
+B5 | Nupe | 1 | Nupe
+B6 | Igbo | 2 | Igbo
+B7 | Efik | 2 | Efik
+B8 | European penetration and impact | 3 | European Penetration and Impact
+B9 | British conquest of the Nigeria area | 3 | British Conquest of the Nigeria Area
+C1 | Establishment of colonial rule up to 1914 | 3 | The Establishment of Colonial Rule
+C2 | The Amalgamation of 1914 | 2 | The Amalgamation of 1914
+C3 | Colonial administration after the Amalgamation | 3 | Colonial Administration After the
+C4 | The colonial economy | 3 | The Colonial Economy
+C5 | Social development under colonial rule | 2 | Social Development under Colonial Rule
+C6 | Nationalism, constitutional developments and independence | 4 | Nationalism, Constitutional Developments
+D1 | Politics of the First Republic and military intervention | 3 | The politics of the First Republic
+D2 | The Civil War | 2 | The Civil War
+D3 | The Gowon regime | 2 | The Gowon Regime
+D4 | Murtala/Obasanjo regime | 2 | Murtala/Obasanjo Regime
+D5 | The Second Republic | 2 | The Second Republic
+D6 | The Buhari regime | 1 | The Buhari Regime
+D7 | The Babangida regime | 2 | The Babangida Regime
+D8 | Interim National Government and the Abacha regime | 2 | The Abacha Regime
+D10 | Nigeria in international organizations | 2 | Nigeria in International Organizations
+2A1 | Islamic reform movements and state building | 2 | Islamic Reform Movements
+2A2 | Sierra Leone, Liberia and Christian missionary activities | 2 | Sierra Leone, Liberia
+2A3 | Egypt under Mohammed Ali and Khedive Ismail | 2 | Egypt under Mohammed Ali
+2A4 | The Mahdi and Mahdiyya movement | 1 | Mahdiyya Movement
+2B1 | The Omani Empire | 1 | The Omani Empire
+2B2 | Ethiopia in the 19th century | 2 | Ethiopia in the 19th century
+2B3 | The Mfecane | 2 | The Mfecane
+2B4 | The Great Trek | 1 | The Great Trek
+2C1 | The new imperialism and European occupation | 3 | The New Imperialism
+2C2 | Patterns of colonial rule in Africa | 2 | Patterns of Colonial Rule in Africa
+2C3 | The politics of decolonization | 2 | The Politics of Decolonization
+2C4 | Apartheid in South Africa | 2 | Apartheid in South Africa
+2C5 | Problems of nation-building in Africa | 2 | Problems of Nation-building in Africa
+== Christian Religious Studies | CRS | christian-religious-studies
+A1 | The sovereignty of God | 2 | The Sovereignty of God
+A2 | The covenant | 3 | The Covenant
+A3 | Leadership qualities | 4 | Leadership Qualities
+A4 | Divine providence, guidance and protection | 2 | Divine Providence, Guidance and Protection
+A5 | Parental responsibility | 2 | Parental Responsibility
+A6 | Obedience and disobedience | 3 | Obedience and Disobedience
+A7 | A man after God's own heart | 2 | A man after God
+A8 | Decision-making | 3 | Decision
+B1 | Greed and its effects | 2 | Greed and its effects
+B2 | The supremacy of God | 2 | The Supremacy of God
+B3 | Religious reforms in Judah | 2 | Religious reforms in Judah
+B4 | Concern for Judah | 2 | Concern for Judah
+B5 | Faith, courage and protection | 2 | Faith, Courage and Protection
+B6 | God's message to Nineveh | 2 | message to Nineveh
+B7 | Social justice, true religion and divine love | 2 | Social justice, True religion
+B8 | Holiness and divine call | 2 | Holiness and Divine call
+B9 | Punishment and hope | 2 | Punishment and Hope
+C1 | The birth and early life of Jesus | 2 | The birth and early life of Jesus
+C2 | The baptism and temptation of Jesus | 2 | The baptism and temptation of Jesus
+C3 | Discipleship | 2 | Discipleship
+C4 | Miracles | 4 | Miracles
+C5 | The parables | 3 | The Parables
+C6 | Sermon on the Mount | 2 | Sermon on the Mount
+C7 | Mission of the disciples | 2 | Mission of the disciples
+C8 | The great confession | 1 | The Great Confession
+C9 | The transfiguration | 1 | The Transfiguration
+C10 | The triumphal entry and the cleansing of the temple | 2 | The Triumphal Entry
+C11 | The last supper | 1 | The Last Supper
+C12 | The trials and death of Jesus | 2 | The trials and the death of Jesus
+C13 | Resurrection, appearances and ascension | 2 | Resurrection, appearances
+C14 | Jesus' teachings about himself | 2 | teachings about
+C15 | Love | 1 | Love
+C16 | Fellowship in the early church | 2 | Fellowship in the Early Church
+C17 | The Holy Spirit and the mission of the church | 2 | The Holy Spirit and the mission
+C18 | Opposition to the gospel message | 2 | Opposition to the Gospel message
+C19 | Mission to the Gentiles | 2 | Mission to the Gentiles
+D1 | Justification by faith | 2 | Justification by Faith
+D2 | The law and grace | 1 | The Law and Grace
+D3 | New life in Christ | 2 | New life in Christ
+D4 | Christians as joint heirs with Christ | 1 | Christians as joint heirs
+D5 | Humility | 1 | Humility
+D6 | Forgiveness | 1 | Forgiveness
+D7 | Spiritual gifts | 2 | Spiritual gifts
+D8 | Christian giving | 1 | Christian Giving
+D9 | Civic responsibility | 1 | Civic responsibility
+D10 | Dignity of labour | 1 | Dignity of labour
+D11 | The second coming of Christ | 1 | The second coming of Christ
+D12 | Impartiality | 1 | Impartiality
+D13 | Effective prayer | 1 | Effective prayer
+D14 | Christian living in the community | 1 | Christian living in the community
+D15 | Corruption | 1 | Corruption
+D16 | Sexual immorality | 1 | Sexual Immorality
+== Islamic Studies | IRS | islamic-studies
+1 | Revelation of the Glorious Qur'an | 4 | Revelation of the Glorious
+2 | Tafsir | 3 | Tafsir
+3 | Introduction to Tajwid | 3 | Introduction to Tajwid
+4 | Study of prescribed chapters with Arabic text | 6 | Study of the Arabic text of the following
+5 | Study of prescribed verses with Arabic text | 5 | Study of the Arabic text of the following
+6 | Hadith | 6 | Study of
+7 | Moral lessons in the Qur'an and Hadith | 6 | Moral lessons in the Glorious
+8 | Tawhid | 4 | FIQH
+9 | Articles of faith | 5 | Articles of faith
+10 | Ibadat and their types | 7 | and their types
+11 | Family matters | 6 | Family Matters
+12 | Sources and schools of law | 4 | Sources and Schools of Law
+13 | Islamic economic system | 5 | Islamic Economic System
+14 | Islamic political system | 4 | Islamic Political System
+15 | Pre-Islamic Arabia | 3 | Pre-Islamic Arabia
+16 | The life of Prophet Muhammad (SAW) | 6 | The Life of Prophet Muhammad
+17 | The Rightly Guided Caliphs | 5 | The Rightly Guided Caliphs
+18 | Early contact of Islam with Africa | 3 | Early contact of Islam with Africa
+19 | The impact of Islam in West Africa | 4 | The Impact of Islam in West Africa
+20 | Contributions of Islam to education | 4 | Contributions of Islam to Education
+== Computer Studies | CMP | computer-studies
+A1 | History of computing | 4 | History of computing
+A2 | Classification of computing devices | 3 | Classification of computing devices
+B1 | Overview of computing systems | 6 | Overview of Computing Systems
+B2 | Data and information | 3 | Data and Information
+C1 | Word processing package | 4 | Word Processing package
+C2 | Spreadsheet package | 5 | Spreadsheet package
+C3 | Database package | 4 | Database package
+C4 | Graphics package | 2 | Graphics Package
+C5 | Presentation package | 3 | Presentation Package
+C6 | Web design package | 3 | Web Design Package
+D1 | Concept of computer files | 4 | Concept of Computer Files
+D2 | Handling computer files | 3 | Handling Computer Files
+E1 | Booting and shutting down | 2 | Booting and shutting down process
+E2 | Computer maintenance | 3 | Computer Maintenance
+E3 | Computer room management | 2 | Computer Room Management
+F1 | Communication systems and applications of ICT | 5 | Communication Systems
+F2 | Networking | 5 | Networking
+F3 | World Wide Web, internet and e-mail | 5 | World Wide Web
+F4 | Cables and connectors | 2 | Cables and Connectors
+G1 | Programming languages | 4 | Programming Language
+G2 | High level languages and BASIC | 5 | High Level Languages
+G3 | Algorithms, flowcharts and program development | 6 | Program Development
+H1 | Artificial intelligence | 4 | Definition of AI
+H2 | Fundamentals of robotics | 2 | Fundamentals of Robotics
+I1 | Ethical issues | 3 | Ethical issues
+I2 | Computer security and cyber risks | 5 | Computer Security
+I3 | Careers in computing | 2 | Potentials for Higher Studies
+== Home Economics | HEC | home-economics
+A1 | Home economics: meaning and importance | 3 | Home Economics
+A2 | Areas and careers in home economics | 2 | Careers in Home Economics
+A3 | Interrelationship with other subjects | 1 | Interrelationship of Home Economics
+B1 | Principles of home management | 3 | Principles of Home Management
+B2 | Resources | 3 | Resources
+B3 | Family living | 4 | Family Living
+B4 | Marriage and reproductive health | 3 | Marriage and Reproductive Health
+B5 | Pregnancy and childbirth | 4 | Pregnancy and childbirth
+B6 | Housing the family | 3 | Housing the family
+B7 | Home surfaces | 2 | Home surfaces
+B8 | Sanitation in the home | 4 | Sanitation in the Home
+B9 | Consumer education | 4 | Consumer Education
+C1 | Foods and nutrition | 7 | Foods and Nutrition
+C2 | Meal planning | 4 | Meal planning
+C3 | Cookers and cooking | 3 | Cookers and cooking
+C4 | Flours and uses | 2 | Flours and uses
+C5 | Basic mixtures | 2 | Basic mixtures
+C6 | Scientific methods in foods and nutrition | 3 | Scientific methods in Foods
+C7 | The kitchen | 2 | The Kitchen
+C8 | Kitchen safety and hygiene | 3 | Kitchen safety and hygiene
+C9 | Food storage and preservation | 4 | Food Storage and Preservation
+C10 | Home gardening | 2 | Home Gardening
+D1 | Fibre and fabrics | 5 | Fibre and Fabrics
+D2 | Sewing equipment and garment construction | 5 | Sewing equipment and garment
+D3 | Laundry and care of clothes | 4 | Laundry and care of clothes
+== Physical and Health Education | PHE | physical-and-health-education
+A1 | Principles, scope and philosophy of physical education | 3 | Principles, meaning, scope and philosophy
+A2 | Philosophy and settings of health education | 2 | Philosophy, objectives and settings of Health
+B1 | Cells, tissues and systems | 3 | Cells, Tissues and Systems
+B2 | Skeletal system | 3 | Skeletal system
+B3 | Muscular system | 3 | Muscular System
+B4 | Nervous system and sense organs | 3 | Nervous System and Sense organs
+B5 | Circulatory system | 3 | Circulatory System
+B6 | Respiratory system | 2 | Respiratory System
+B7 | Excretory system | 2 | Excretory System
+B8 | Somatotypes and posture | 2 | Somatotypes and Posture
+C1 | Track and field athletics | 5 | athletics
+C2 | Ball games | 5 | Ball Games
+C3 | Racket games | 3 | Racket Games
+D1 | Food and nutrition | 5 | Nutrition
+D3 | Drugs | 3 | Drugs
+E1 | Physical fitness | 4 | Physical fitness
+F1 | Recreation and leisure | 2 | Recreation and leisure
+F2 | Dance | 2 | Dance
+G1 | First aid | 4 | First Aid
+G2 | Safety education | 3 | Safety Education
+H1 | National and institutional sports competitions | 3 | Sports competitions at national level
+H3 | International competitions and governing bodies | 3 | International sports competitions
+I1 | Disability and adapted physical activities | 4 | Meaning and types of disability
+J1 | Personal and community health | 5 | Personal Health
+K1 | Communicable and non-communicable diseases | 6 | Communicable diseases
+L1 | Family life, sexuality education and family planning | 4 | Human sexuality education
+== Art | ART | art
+A1 | Classification of art | 5 | CLASSIFICATION OF ART
+A2 | Elements and principles of art | 9 | ELEMENTS AND PRINCIPLES OF
+A3 | Art terms | 6 | ART TERMS
+B1 | Historical dimensions of art | 9 | HISTORICAL DIMENSIONS OF ART
+B2 | Traditional African art | 7 | TRADITIONAL AFRICAN ART
+B3 | Traditional Nigerian art | 9 | TRADITIONAL NIGERIAN ART
+B4 | Nigerian crafts | 6 | NIGERIAN CRAFTS
+B5 | Contemporary Nigerian arts and artists | 9 | DEVELOPMENT IN CONTEMPORARY
+C1 | Artistic skills, techniques and processes | 10 | ARTISTIC SKILLS, TECHNIQUES
+C2 | Tools, materials and equipment | 6 | TOOLS, MATERIALS AND
+D1 | Art appreciation | 5 | ART APPRECIATION
+D2 | Meaning and functions of art in society | 5 | MEANING AND FUNCTIONS OF ART
+D3 | Art entrepreneurship | 4 | ART ENTREPRENEURSHIP
+== Music | MUS | music
+A1 | The staff, clefs, notes and rests | 6 | The staff
+A2 | Time signature | 4 | Time-signature
+A3 | Key signatures and scales | 6 | Key-signatures and scales
+A4 | Keyboard setting and enharmonic equivalents | 3 | enharmonic
+A5 | Intervals | 5 | Intervals
+A6 | Musical terms, signs and abbreviations | 4 | Definition of simple musical terms
+A7 | Transcription | 3 | Transcription of music from staff
+B1 | Triads and chord progressions | 6 | Triads and their inversions
+B2 | Kinds of motion | 2 | Kinds of motion
+B3 | Cadences | 4 | Cadences in major keys
+B4 | Non-harmonic tones | 2 | Non-harmonic tones
+B5 | Modulation and elementary composition | 4 | Modulation
+C1 | Nigerian folksongs and traditional music | 6 | Nigerian folksongs
+C2 | African instruments and classification | 6 | INSTRUMENTS
+C3 | Nigerian and African traditional and popular musicians | 6 | Evolution and Development of African Popular
+C4 | Nigerian and African art musicians | 5 | Knowledge of the lives and music
+D1 | Historical development of Western music and composers | 9 | Historical development of Western music
+D2 | Music forms and media | 6 | MUSIC FORMS AND MEDIA
+E1 | Black musicians and African-American forms | 6 | An overview of the following black musicians
+E2 | Nationalism in Nigerian music | 3 | nationalism in Nigerian music
+== French | FRE | french
+1 | Written comprehension | 10 | Written Comprehension in French
+2 | Structure and use of written French | 16 | Principles Governing the Structure
+3 | Workings of French sounds | 6 | Workings of French sounds
+4 | Culture and civilization | 8 | Culture and Civilization
+== Arabic | ARB | arabic
+A | Comprehension | 7 | COMPREHENSION
+B | Translation | 6 | TRANSLATION
+C1 | Grammar: nouns, pronouns, gender, number and constructs | 8 | Demonstrative, relative pronouns
+C2 | Grammar: verbs and their moods | 7 | The imperfect verb
+C3 | Grammar: modifiers, derived nouns and sentence roles | 7 | modifiers
+C4 | Grammar: numerals and conditional sentences | 3 | Numeral
+D | Composition | 5 | COMPOSITION
+E | Arabic literature | 8 | ARABIC LITERATURE
+== Hausa | HAU | hausa
+1A | Orthography (Ka'idojin rubutu) | 4 | Orthography
+1B | Comprehension (Auna fahimta) | 5 | Auna Fahimta
+1C | Composition (Rubutun insha'i) | 3 | Tsarin Rubutun
+1D | Translation (Fassara) | 4 | Fassara
+1E | Phonology (Tsarin sauti) | 5 | Tsarin Sauti
+1F | Morphology (Kirar kalma) | 4 | Morphology
+1G | Syntax (Ginin jumla) | 5 | Ginin Jumla
+1H | Semantics (Ma'ana) | 3 | Semantics
+2 | Culture (Al'adu) | 11 | Culture
+3 | Literature (Adabi) | 12 | Literature
+== Igbo | IGB | igbo
+A1 | Essay | 3 | Essay
+A2 | Comprehension | 6 | Comprehension
+A3 | Sounds and sound patterns | 6 | Sounds and Sound Patterns
+A4 | Spelling and orthography | 4 | Igbo Orthography
+A6 | Dialect and standard Igbo | 2 | Dialect and Standard Igbo
+A7 | Word derivation | 3 | Igbo Word Derivation
+A8 | Grammar | 7 | Grammar
+A9 | Translation | 4 | Translation
+B1 | Literary devices | 4 | Literary devices
+B2 | Oral literature | 6 | Oral Literature
+B3 | Written literature | 9 | Written Literature
+C | Customs and institutions | 8 | CUSTOMS
+== Yoruba | YOR | yoruba
+1A | Comprehension | 8 | Comprehension
+1B | Essay writing | 5 | Essay Writing
+1C | Sound system | 4 | Sound System
+1D | Grammar | 5 | Grammar
+1E | Current orthography | 2 | Current Orthography
+1F | Translation | 2 | Translation
+2A | Oral literature | 5 | Oral Literature
+2B | Written literature | 6 | Written Literature
+3 | Culture | 11 | CULTURE

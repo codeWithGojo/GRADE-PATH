@@ -1,0 +1,127 @@
+{
+  "subject": "Chemistry",
+  "code": "CHM",
+  "slug": "chemistry",
+  "target": 800,
+  "topics": [
+    {
+      "code": "CHM-1",
+      "title": "Separation of mixtures and purification",
+      "target": 36,
+      "syllabus_heading": "Separation of Mixtures",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "CHM-2",
+      "title": "Chemical combination",
+      "target": 64,
+      "syllabus_heading": "Chemical Combination",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "CHM-3",
+      "title": "Kinetic theory of matter and gas laws",
+      "target": 55,
+      "syllabus_heading": "Kinetic Theory of Matter and Gas Laws",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "CHM-4",
+      "title": "Atomic structure and bonding",
+      "target": 73,
+      "syllabus_heading": "Atomic Structure and Bonding",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "CHM-5",
+      "title": "Air",
+      "target": 18,
+      "syllabus_heading": "Air",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "CHM-6",
+      "title": "Water",
+      "target": 27,
+      "syllabus_heading": "Water",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "CHM-7",
+      "title": "Solubility",
+      "target": 36,
+      "syllabus_heading": "Solubility",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "CHM-8",
+      "title": "Environmental pollution",
+      "target": 27,
+      "syllabus_heading": "Environmental Pollution",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "CHM-9",
+      "title": "Acids, bases and salts",
+      "target": 55,
+      "syllabus_heading": "Acids, Bases and Salts",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "CHM-10",
+      "title": "Oxidation and reduction",
+      "target": 36,
+      "syllabus_heading": "Oxidation and Reduction",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "CHM-11",
+      "title": "Electrolysis",
+      "target": 46,
+      "syllabus_heading": "Electrolysis",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "CHM-12",
+      "title": "Energy changes",
+      "target": 36,
+      "syllabus_heading": "Energy Changes",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "CHM-13",
+      "title": "Rates of chemical reaction",
+      "target": 36,
+      "syllabus_heading": "Rates of Chemical Reaction",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "CHM-14",
+      "title": "Chemical equilibria",
+      "target": 27,
+      "syllabus_heading": "Chemical Equilibra",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "CHM-15",
+      "title": "Non-metals and their compounds",
+      "target": 64,
+      "syllabus_heading": "Non-metals and Their Compounds",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "CHM-16",
+      "title": "Metals and their compounds",
+      "target": 55,
+      "syllabus_heading": "Metals and their compounds",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "CHM-17",
+      "title": "Organic compounds",
+      "target": 109,
+      "syllabus_heading": "Organic Compounds",
+      "syllabus_pdf_page": 10
+    }
+  ]
+}

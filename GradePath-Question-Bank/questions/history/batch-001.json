@@ -1,0 +1,1883 @@
+{
+ "subject": "History",
+ "batch": 1,
+ "passages": {},
+ "questions": [
+  {
+   "id": "HIS-A1-0001",
+   "subject": "History",
+   "topic_code": "HIS-A1",
+   "topic": "Land and peoples of the Nigeria area",
+   "subtopic": "Land and peoples of the Nigeria area",
+   "question": "The open grassland of the savanna helped the growth of large states in the north mainly because it",
+   "options": {
+    "A": "made movement and the use of horses easy",
+    "B": "was full of dense forest for hiding in",
+    "C": "had many natural harbours for sea trade",
+    "D": "was too dry for any kind of farming"
+   },
+   "correct_answer": "A",
+   "explanation": "Cavalry and traders could cover long distances. In the thick forest, movement was harder and tsetse flies killed horses.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Relate the peoples to their environment",
+   "syllabus_reference": "JAMB 2027 History syllabus: Land and Peoples of the Nigeria Area (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-A1-0002",
+   "subject": "History",
+   "topic_code": "HIS-A1",
+   "topic": "Land and peoples of the Nigeria area",
+   "subtopic": "Land and peoples of the Nigeria area",
+   "question": "Which people of the Nigeria area are best known for living and fishing in the creeks of the Niger Delta?",
+   "options": {
+    "A": "Kanuri",
+    "B": "Ijo",
+    "C": "Tiv",
+    "D": "Nupe"
+   },
+   "correct_answer": "B",
+   "explanation": "The Ijo settled in the creeks and swamps, where fishing, salt-making and trade by canoe were more suitable than farming.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Relate the peoples to their environment",
+   "syllabus_reference": "JAMB 2027 History syllabus: Land and Peoples of the Nigeria Area (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-A2-0001",
+   "subject": "History",
+   "topic_code": "HIS-A2",
+   "topic": "Early centres of civilization",
+   "subtopic": "Early centres of civilization",
+   "question": "The Nok culture is best known for its",
+   "options": {
+    "A": "stone pyramids",
+    "B": "terracotta figures",
+    "C": "glass palaces",
+    "D": "written laws"
+   },
+   "correct_answer": "B",
+   "explanation": "Baked clay heads and figures were found around Nok in present-day Kaduna State. The people also smelted iron.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Identify early centres and their significance",
+   "syllabus_reference": "JAMB 2027 History syllabus: Early Centres of Civilization (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-A2-0002",
+   "subject": "History",
+   "topic_code": "HIS-A2",
+   "topic": "Early centres of civilization",
+   "subtopic": "Early centres of civilization",
+   "question": "Bronze objects found at a burial site show that a rich culture existed before 1000 AD at",
+   "options": {
+    "A": "Badagry",
+    "B": "Lokoja",
+    "C": "Igbo Ukwu",
+    "D": "Calabar"
+   },
+   "correct_answer": "C",
+   "explanation": "The finds in present-day Anambra State include vessels and ornaments of great skill, dated to about the ninth century.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify early centres and their significance",
+   "syllabus_reference": "JAMB 2027 History syllabus: Early Centres of Civilization (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-A2-0003",
+   "subject": "History",
+   "topic_code": "HIS-A2",
+   "topic": "Early centres of civilization",
+   "subtopic": "Early centres of civilization",
+   "question": "The oldest human skeleton yet found in the Nigeria area came from the rock shelter of",
+   "options": {
+    "A": "Iwo Eleru",
+    "B": "Daima",
+    "C": "Durbi-ta-Kusheyi",
+    "D": "Kuyambana"
+   },
+   "correct_answer": "A",
+   "explanation": "The skeleton, from a site near Akure, is more than ten thousand years old. Durbi-ta-Kusheyi is known for the graves of early Katsina rulers.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Identify early centres and their significance",
+   "syllabus_reference": "JAMB 2027 History syllabus: Early Centres of Civilization (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-A3-0001",
+   "subject": "History",
+   "topic_code": "HIS-A3",
+   "topic": "Origin and formation of states",
+   "subtopic": "Origin and formation of states",
+   "question": "In the tradition of the Hausa states, the ancestor who killed the snake at Daura was",
+   "options": {
+    "A": "Bayajidda",
+    "B": "Oduduwa",
+    "C": "Tsoede",
+    "D": "Oranmiyan"
+   },
+   "correct_answer": "A",
+   "explanation": "His descendants are said to have founded the seven Hausa states. Tsoede is linked with the Nupe and Oduduwa with the Yoruba.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain traditions of origin and organization",
+   "syllabus_reference": "JAMB 2027 History syllabus: Origin and formation of States (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-A3-0002",
+   "subject": "History",
+   "topic_code": "HIS-A3",
+   "topic": "Origin and formation of states",
+   "subtopic": "Origin and formation of states",
+   "question": "According to tradition, the present dynasty of Benin was founded by the son of",
+   "options": {
+    "A": "Bayajidda",
+    "B": "Oranmiyan",
+    "C": "Tsoede",
+    "D": "Sango"
+   },
+   "correct_answer": "B",
+   "explanation": "Oranmiyan came from Ife and had a son, Eweka, who became the first Oba of the dynasty.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain traditions of origin and organization",
+   "syllabus_reference": "JAMB 2027 History syllabus: Origin and formation of States (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-A3-0003",
+   "subject": "History",
+   "topic_code": "HIS-A3",
+   "topic": "Origin and formation of states",
+   "subtopic": "Origin and formation of states",
+   "question": "The Tiv political system before colonial rule is described as segmentary because",
+   "options": {
+    "A": "authority was shared among family groups",
+    "B": "a single king ruled through governors",
+    "C": "priests alone made all the laws",
+    "D": "soldiers elected the head of state"
+   },
+   "correct_answer": "A",
+   "explanation": "There was no central ruler. Lineages acted together when there was need, and elders settled disputes.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain traditions of origin and organization",
+   "syllabus_reference": "JAMB 2027 History syllabus: Origin and formation of States (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-A4-0001",
+   "subject": "History",
+   "topic_code": "HIS-A4",
+   "topic": "Economic activities and growth of states",
+   "subtopic": "Economic activities and growth of states",
+   "question": "Which town was the best known centre of cloth dyeing in Hausaland?",
+   "options": {
+    "A": "Bida",
+    "B": "Kano",
+    "C": "Awka",
+    "D": "Ilorin"
+   },
+   "correct_answer": "B",
+   "explanation": "Kano's dye pits produced indigo cloth that was sold across the Sahara. Bida was known for brass and glass, and Awka for blacksmithing.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Relate trade and industry to state growth",
+   "syllabus_reference": "JAMB 2027 History syllabus: Economic Activities and Growth of States (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-A4-0002",
+   "subject": "History",
+   "topic_code": "HIS-A4",
+   "topic": "Economic activities and growth of states",
+   "subtopic": "Economic activities and growth of states",
+   "question": "The main commodities that traders from North Africa brought south across the Sahara included",
+   "options": {
+    "A": "cocoa and rubber",
+    "B": "palm oil and kola nuts",
+    "C": "salt and horses",
+    "D": "petroleum and tin"
+   },
+   "correct_answer": "C",
+   "explanation": "Salt, horses, cloth and weapons came south, while gold, slaves, leather and kola nuts went north.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Relate trade and industry to state growth",
+   "syllabus_reference": "JAMB 2027 History syllabus: Economic Activities and Growth of States (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-A5-0001",
+   "subject": "History",
+   "topic_code": "HIS-A5",
+   "topic": "External influences",
+   "subtopic": "External influences",
+   "question": "The first Europeans to visit the Benin kingdom in the fifteenth century were the",
+   "options": {
+    "A": "British",
+    "B": "French",
+    "C": "Germans",
+    "D": "Portuguese"
+   },
+   "correct_answer": "D",
+   "explanation": "They traded in pepper, ivory, cloth and slaves. The British became important much later.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Assess Arab and European influence",
+   "syllabus_reference": "JAMB 2027 History syllabus: External Influences (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-A5-0002",
+   "subject": "History",
+   "topic_code": "HIS-A5",
+   "topic": "External influences",
+   "subtopic": "External influences",
+   "question": "One effect of the trans-Atlantic slave trade on the Nigeria area was",
+   "options": {
+    "A": "a rapid growth in population",
+    "B": "an end to inter-group wars",
+    "C": "the building of railways",
+    "D": "loss of able-bodied people"
+   },
+   "correct_answer": "D",
+   "explanation": "Young and strong people were taken away, and wars and raids to obtain captives became more common.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Assess Arab and European influence",
+   "syllabus_reference": "JAMB 2027 History syllabus: External Influences (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-B1-0001",
+   "subject": "History",
+   "topic_code": "HIS-B1",
+   "topic": "The Sokoto Caliphate",
+   "subtopic": "The Sokoto Caliphate",
+   "question": "The leader of the Sokoto Jihad of 1804 was",
+   "options": {
+    "A": "Usman dan Fodio",
+    "B": "Muhammad Bello",
+    "C": "Muhammad al-Kanemi",
+    "D": "Rabeh"
+   },
+   "correct_answer": "A",
+   "explanation": "He was a scholar from Gobir who called for the purification of Islam. Muhammad Bello was his son and successor.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain the jihad, administration and collapse of the caliphate",
+   "syllabus_reference": "JAMB 2027 History syllabus: The Sokoto Caliphate (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-B1-0002",
+   "subject": "History",
+   "topic_code": "HIS-B1",
+   "topic": "The Sokoto Caliphate",
+   "subtopic": "The Sokoto Caliphate",
+   "question": "After the jihad, the western part of the Caliphate was administered from Gwandu by",
+   "options": {
+    "A": "Muhammad Bello",
+    "B": "Abdullahi dan Fodio",
+    "C": "Umar Tall",
+    "D": "Attahiru Ahmadu"
+   },
+   "correct_answer": "B",
+   "explanation": "The Caliphate was divided between the brother and the son of Usman dan Fodio. Bello ruled the eastern part from Sokoto.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the jihad, administration and collapse of the caliphate",
+   "syllabus_reference": "JAMB 2027 History syllabus: The Sokoto Caliphate (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-B1-0003",
+   "subject": "History",
+   "topic_code": "HIS-B1",
+   "topic": "The Sokoto Caliphate",
+   "subtopic": "The Sokoto Caliphate",
+   "question": "Sokoto fell to British forces led by Lugard's officers in the year",
+   "options": {
+    "A": "1804",
+    "B": "1861",
+    "C": "1914",
+    "D": "1903"
+   },
+   "correct_answer": "D",
+   "explanation": "Kano was taken early in the same year and Sokoto followed in March. Caliph Attahiru was later killed at Burmi.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the jihad, administration and collapse of the caliphate",
+   "syllabus_reference": "JAMB 2027 History syllabus: The Sokoto Caliphate (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-B2-0001",
+   "subject": "History",
+   "topic_code": "HIS-B2",
+   "topic": "Kanem-Borno",
+   "subtopic": "Kanem-Borno",
+   "question": "Who defended Borno against the Sokoto jihadists and became the real ruler of the state?",
+   "options": {
+    "A": "Rabeh Fadlallah",
+    "B": "Mai Idris Alooma",
+    "C": "Yakubu of Bauchi",
+    "D": "Muhammad al-Kanemi"
+   },
+   "correct_answer": "D",
+   "explanation": "Al-Kanemi, a scholar, drove back the attackers. His family, the Shehus, later replaced the Saifawa dynasty.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain changes in Borno in the 19th century",
+   "syllabus_reference": "JAMB 2027 History syllabus: Kanem-Borno (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-B2-0002",
+   "subject": "History",
+   "topic_code": "HIS-B2",
+   "topic": "Kanem-Borno",
+   "subtopic": "Kanem-Borno",
+   "question": "Rabeh, who conquered Borno in 1893, was finally defeated and killed in 1900 by the",
+   "options": {
+    "A": "British",
+    "B": "French",
+    "C": "Germans",
+    "D": "Turks"
+   },
+   "correct_answer": "B",
+   "explanation": "He died at the battle of Kousseri. The area was afterwards divided among the French, the British and the Germans.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Explain changes in Borno in the 19th century",
+   "syllabus_reference": "JAMB 2027 History syllabus: Kanem-Borno (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-B3-0001",
+   "subject": "History",
+   "topic_code": "HIS-B3",
+   "topic": "Yorubaland",
+   "subtopic": "Yorubaland",
+   "question": "Which war ended with the peace treaty of 1886?",
+   "options": {
+    "A": "Owu war",
+    "B": "Osogbo war",
+    "C": "Ekitiparapo war",
+    "D": "Jalumi war"
+   },
+   "correct_answer": "C",
+   "explanation": "It is also called the Kiriji war and was fought mainly between Ibadan and the Ekiti and Ijesa alliance.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the fall of Oyo and the Yoruba wars",
+   "syllabus_reference": "JAMB 2027 History syllabus: Yorubaland (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-B3-0002",
+   "subject": "History",
+   "topic_code": "HIS-B3",
+   "topic": "Yorubaland",
+   "subtopic": "Yorubaland",
+   "question": "One internal cause of the fall of the Old Oyo Empire was",
+   "options": {
+    "A": "the discovery of petroleum in the empire",
+    "B": "conflict between the Alaafin and his chiefs",
+    "C": "the arrival of French colonial officers",
+    "D": "the building of a railway through Oyo"
+   },
+   "correct_answer": "B",
+   "explanation": "Struggles such as that between Bashorun Gaha and the Alaafin weakened the centre. The revolt of Afonja at Ilorin made matters worse.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain the fall of Oyo and the Yoruba wars",
+   "syllabus_reference": "JAMB 2027 History syllabus: Yorubaland (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-B4-0001",
+   "subject": "History",
+   "topic_code": "HIS-B4",
+   "topic": "Benin",
+   "subtopic": "Benin",
+   "question": "The Oba of Benin who was sent into exile in Calabar after the British expedition of 1897 was",
+   "options": {
+    "A": "Ovonramwen",
+    "B": "Ewuare",
+    "C": "Esigie",
+    "D": "Eweka II"
+   },
+   "correct_answer": "A",
+   "explanation": "The British attacked after a party led by Phillips was killed. The palace was looted and many bronzes were taken away.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe Benin's internal development and relations",
+   "syllabus_reference": "JAMB 2027 History syllabus: Benin (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-B5-0001",
+   "subject": "History",
+   "topic_code": "HIS-B5",
+   "topic": "Nupe",
+   "subtopic": "Nupe",
+   "question": "The leader who established Fulani rule in Nupe in the nineteenth century was",
+   "options": {
+    "A": "Afonja",
+    "B": "Muhammad al-Kanemi",
+    "C": "Mallam Dendo",
+    "D": "Tsoede"
+   },
+   "correct_answer": "C",
+   "explanation": "He used quarrels among rival Nupe princes to gain influence. His descendants became emirs at Bida.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain political development in Nupe",
+   "syllabus_reference": "JAMB 2027 History syllabus: Nupe (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-B6-0001",
+   "subject": "History",
+   "topic_code": "HIS-B6",
+   "topic": "Igbo",
+   "subtopic": "Igbo",
+   "question": "Which Igbo group used its famous oracle to gain influence and trade over a wide area?",
+   "options": {
+    "A": "Aro",
+    "B": "Nri",
+    "C": "Awka",
+    "D": "Ngwa"
+   },
+   "correct_answer": "A",
+   "explanation": "The Long Juju of Arochukwu was respected as a final court of appeal. The Aro set up trading settlements in many places.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe Igbo institutions and relations",
+   "syllabus_reference": "JAMB 2027 History syllabus: Igbo (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-B7-0001",
+   "subject": "History",
+   "topic_code": "HIS-B7",
+   "topic": "Efik",
+   "subtopic": "Efik",
+   "question": "The society that made laws and collected debts among the Efik of Old Calabar was",
+   "options": {
+    "A": "Ogboni",
+    "B": "Poro",
+    "C": "Oro",
+    "D": "Ekpe"
+   },
+   "correct_answer": "D",
+   "explanation": "The Ekpe, or leopard society, had members from the leading families and enforced its decisions. Ogboni belongs to the Yoruba.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe Efik society and trade",
+   "syllabus_reference": "JAMB 2027 History syllabus: Efik (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-B8-0001",
+   "subject": "History",
+   "topic_code": "HIS-B8",
+   "topic": "European penetration and impact",
+   "subtopic": "European penetration and impact",
+   "question": "The course of the River Niger to the sea was traced in 1830 by",
+   "options": {
+    "A": "Mungo Park",
+    "B": "Hugh Clapperton",
+    "C": "the Lander brothers",
+    "D": "Heinrich Barth"
+   },
+   "correct_answer": "C",
+   "explanation": "Richard and John Lander travelled from Bussa to the coast. Mungo Park had died at Bussa in 1806.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain exploration, missions and trade",
+   "syllabus_reference": "JAMB 2027 History syllabus: European Penetration and Impact (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-B8-0002",
+   "subject": "History",
+   "topic_code": "HIS-B8",
+   "topic": "European penetration and impact",
+   "subtopic": "European penetration and impact",
+   "question": "The first African bishop of the Anglican Church in West Africa was",
+   "options": {
+    "A": "Samuel Ajayi Crowther",
+    "B": "Herbert Macaulay",
+    "C": "James Johnson",
+    "D": "Henry Townsend"
+   },
+   "correct_answer": "A",
+   "explanation": "Crowther, a freed slave, was consecrated in 1864 and led the Niger Mission. He also helped to translate the Bible into Yoruba.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain exploration, missions and trade",
+   "syllabus_reference": "JAMB 2027 History syllabus: European Penetration and Impact (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-B8-0003",
+   "subject": "History",
+   "topic_code": "HIS-B8",
+   "topic": "European penetration and impact",
+   "subtopic": "European penetration and impact",
+   "question": "Britain stopped the slave trade in the nineteenth century partly because its industries needed",
+   "options": {
+    "A": "palm oil and other raw materials",
+    "B": "more slaves to work in factories",
+    "C": "gold coins from the Sahara",
+    "D": "soldiers for wars in Asia"
+   },
+   "correct_answer": "A",
+   "explanation": "Factories needed oil for soap and for machines. Humanitarian campaigners such as Wilberforce also played a part.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain exploration, missions and trade",
+   "syllabus_reference": "JAMB 2027 History syllabus: European Penetration and Impact (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-B9-0001",
+   "subject": "History",
+   "topic_code": "HIS-B9",
+   "topic": "British conquest of the Nigeria area",
+   "subtopic": "British conquest of the Nigeria area",
+   "question": "The ruler of Opobo who was deported by the British in 1887 because of his control of the palm oil trade was",
+   "options": {
+    "A": "Nana Olomu",
+    "B": "Jaja",
+    "C": "Koko",
+    "D": "Pepple"
+   },
+   "correct_answer": "B",
+   "explanation": "Jaja stopped British traders from going into the interior. He was tricked into boarding a ship and sent to the West Indies.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain motives, methods and resistance",
+   "syllabus_reference": "JAMB 2027 History syllabus: British Conquest of the Nigeria Area (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-B9-0002",
+   "subject": "History",
+   "topic_code": "HIS-B9",
+   "topic": "British conquest of the Nigeria area",
+   "subtopic": "British conquest of the Nigeria area",
+   "question": "A main reason why the peoples of the Nigeria area failed to stop British conquest was",
+   "options": {
+    "A": "their lack of any will to fight",
+    "B": "the absence of any armies",
+    "C": "the help they received from France",
+    "D": "the superior weapons of the British"
+   },
+   "correct_answer": "D",
+   "explanation": "Maxim guns and artillery defeated larger forces. The lack of unity among the states also helped the British.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain motives, methods and resistance",
+   "syllabus_reference": "JAMB 2027 History syllabus: British Conquest of the Nigeria Area (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-C1-0001",
+   "subject": "History",
+   "topic_code": "HIS-C1",
+   "topic": "Establishment of colonial rule up to 1914",
+   "subtopic": "Establishment of colonial rule up to 1914",
+   "question": "The charter of the Royal Niger Company was withdrawn, and the British government took over its territory, at the start of",
+   "options": {
+    "A": "1886",
+    "B": "1900",
+    "C": "1906",
+    "D": "1914"
+   },
+   "correct_answer": "B",
+   "explanation": "The Protectorate of Northern Nigeria was then declared with Lugard as High Commissioner. The charter had been given in 1886.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe administration of the protectorates",
+   "syllabus_reference": "JAMB 2027 History syllabus: The Establishment of Colonial Rule (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-C1-0002",
+   "subject": "History",
+   "topic_code": "HIS-C1",
+   "topic": "Establishment of colonial rule up to 1914",
+   "subtopic": "Establishment of colonial rule up to 1914",
+   "question": "In 1906, the Colony of Lagos was joined to the",
+   "options": {
+    "A": "Protectorate of Northern Nigeria",
+    "B": "Gold Coast Colony",
+    "C": "Protectorate of Southern Nigeria",
+    "D": "Oil Rivers Protectorate"
+   },
+   "correct_answer": "C",
+   "explanation": "The result was the Colony and Protectorate of Southern Nigeria. The north and south were joined eight years later.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe administration of the protectorates",
+   "syllabus_reference": "JAMB 2027 History syllabus: The Establishment of Colonial Rule (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-C2-0001",
+   "subject": "History",
+   "topic_code": "HIS-C2",
+   "topic": "The Amalgamation of 1914",
+   "subtopic": "The Amalgamation of 1914",
+   "question": "A major economic reason for the Amalgamation of 1914 was to",
+   "options": {
+    "A": "give independence to both protectorates",
+    "B": "stop all trade with other countries",
+    "C": "replace taxation in the south with gifts",
+    "D": "use southern revenue to support the north"
+   },
+   "correct_answer": "D",
+   "explanation": "The north had a budget deficit, while the south had income from customs duties. A single railway policy was also wanted.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain the reasons for the Amalgamation",
+   "syllabus_reference": "JAMB 2027 History syllabus: The Amalgamation of 1914 (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-C3-0001",
+   "subject": "History",
+   "topic_code": "HIS-C3",
+   "topic": "Colonial administration after the Amalgamation",
+   "subtopic": "Colonial administration after the Amalgamation",
+   "question": "The Aba Women's protest of 1929 was caused mainly by",
+   "options": {
+    "A": "a ban on the sale of palm wine",
+    "B": "fear that women would be taxed",
+    "C": "the closing of all mission schools",
+    "D": "a demand for immediate independence"
+   },
+   "correct_answer": "B",
+   "explanation": "The counting of women and property led to rumours of a tax. The women also opposed the warrant chiefs.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain indirect rule and resistance to it",
+   "syllabus_reference": "JAMB 2027 History syllabus: Colonial Administration After the (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-C3-0002",
+   "subject": "History",
+   "topic_code": "HIS-C3",
+   "topic": "Colonial administration after the Amalgamation",
+   "subtopic": "Colonial administration after the Amalgamation",
+   "question": "The Ekumeku Movement resisted British rule in the hinterland of",
+   "options": {
+    "A": "Abeokuta",
+    "B": "Sokoto",
+    "C": "Asaba",
+    "D": "Calabar"
+   },
+   "correct_answer": "C",
+   "explanation": "It used secret organization and surprise attacks in the western Igbo area between 1898 and about 1911.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain indirect rule and resistance to it",
+   "syllabus_reference": "JAMB 2027 History syllabus: Colonial Administration After the (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-C3-0003",
+   "subject": "History",
+   "topic_code": "HIS-C3",
+   "topic": "Colonial administration after the Amalgamation",
+   "subtopic": "Colonial administration after the Amalgamation",
+   "question": "The uprising of 1906 near Sokoto that was put down with great loss of life took place at",
+   "options": {
+    "A": "Burmi",
+    "B": "Egbaland",
+    "C": "Kontagora",
+    "D": "Satiru"
+   },
+   "correct_answer": "D",
+   "explanation": "The people of the village defeated a British force at first. The British, supported by the Sultan, then destroyed it.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Explain indirect rule and resistance to it",
+   "syllabus_reference": "JAMB 2027 History syllabus: Colonial Administration After the (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-C4-0001",
+   "subject": "History",
+   "topic_code": "HIS-C4",
+   "topic": "The colonial economy",
+   "subtopic": "The colonial economy",
+   "question": "The colonial railways in Nigeria were built mainly to",
+   "options": {
+    "A": "link every village with its market",
+    "B": "encourage visits by tourists",
+    "C": "transport food to the poor",
+    "D": "carry export goods to the ports"
+   },
+   "correct_answer": "D",
+   "explanation": "Lines ran from areas of groundnut, cotton, tin and coal to Lagos and Port Harcourt. They also helped to move troops.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Assess colonial economic policy",
+   "syllabus_reference": "JAMB 2027 History syllabus: The Colonial Economy (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-C4-0002",
+   "subject": "History",
+   "topic_code": "HIS-C4",
+   "topic": "The colonial economy",
+   "subtopic": "The colonial economy",
+   "question": "Coal was discovered in 1909 at",
+   "options": {
+    "A": "Jos",
+    "B": "Enugu",
+    "C": "Oloibiri",
+    "D": "Kano"
+   },
+   "correct_answer": "B",
+   "explanation": "Mining began a few years later and the town grew around it. Oil was found at Oloibiri in 1956.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Assess colonial economic policy",
+   "syllabus_reference": "JAMB 2027 History syllabus: The Colonial Economy (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-C5-0001",
+   "subject": "History",
+   "topic_code": "HIS-C5",
+   "topic": "Social development under colonial rule",
+   "subtopic": "Social development under colonial rule",
+   "question": "The town or improvement unions formed in the colonial period mainly",
+   "options": {
+    "A": "collected taxes for the British officers",
+    "B": "recruited soldiers for European wars",
+    "C": "opposed every kind of Western education",
+    "D": "helped members and developed home towns"
+   },
+   "correct_answer": "D",
+   "explanation": "They gave welfare support in the cities, awarded scholarships and built schools in their home areas.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain education and urbanization",
+   "syllabus_reference": "JAMB 2027 History syllabus: Social Development under Colonial Rule (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-C6-0001",
+   "subject": "History",
+   "topic_code": "HIS-C6",
+   "topic": "Nationalism, constitutional developments and independence",
+   "subtopic": "Nationalism, constitutional developments and independence",
+   "question": "Nigeria became independent on 1 October",
+   "options": {
+    "A": "1960",
+    "B": "1957",
+    "C": "1959",
+    "D": "1963"
+   },
+   "correct_answer": "A",
+   "explanation": "The date followed the general elections of December 1959. In 1963 the country became a republic.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Trace the road to independence",
+   "syllabus_reference": "JAMB 2027 History syllabus: Nationalism, Constitutional Developments (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-C6-0002",
+   "subject": "History",
+   "topic_code": "HIS-C6",
+   "topic": "Nationalism, constitutional developments and independence",
+   "subtopic": "Nationalism, constitutional developments and independence",
+   "question": "The Second World War encouraged nationalism in Nigeria because returning soldiers",
+   "options": {
+    "A": "were given control of the government",
+    "B": "wanted Britain to rule for a longer time",
+    "C": "refused to take part in public life",
+    "D": "had seen that Europeans could be defeated"
+   },
+   "correct_answer": "D",
+   "explanation": "They had fought for freedom abroad and returned to unemployment and unequal treatment at home.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Trace the road to independence",
+   "syllabus_reference": "JAMB 2027 History syllabus: Nationalism, Constitutional Developments (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-C6-0003",
+   "subject": "History",
+   "topic_code": "HIS-C6",
+   "topic": "Nationalism, constitutional developments and independence",
+   "subtopic": "Nationalism, constitutional developments and independence",
+   "question": "The commission set up in 1957 to look into the fears of minority groups was headed by",
+   "options": {
+    "A": "John Macpherson",
+    "B": "Henry Willink",
+    "C": "Arthur Richards",
+    "D": "Hugh Clifford"
+   },
+   "correct_answer": "B",
+   "explanation": "The Willink Commission advised that a bill of rights be put in the constitution but did not support new states.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Trace the road to independence",
+   "syllabus_reference": "JAMB 2027 History syllabus: Nationalism, Constitutional Developments (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-D1-0001",
+   "subject": "History",
+   "topic_code": "HIS-D1",
+   "topic": "Politics of the First Republic and military intervention",
+   "subtopic": "Politics of the First Republic and military intervention",
+   "question": "The 1962 and 1963 census results caused a dispute mainly because population figures affected",
+   "options": {
+    "A": "the choice of a national language",
+    "B": "the number of foreign embassies",
+    "C": "the price of crops on the world market",
+    "D": "seats in parliament and revenue shares"
+   },
+   "correct_answer": "D",
+   "explanation": "Each region wanted a larger figure, since political power and money depended on it.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain crises of the First Republic",
+   "syllabus_reference": "JAMB 2027 History syllabus: The politics of the First Republic (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-D1-0002",
+   "subject": "History",
+   "topic_code": "HIS-D1",
+   "topic": "Politics of the First Republic and military intervention",
+   "subtopic": "Politics of the First Republic and military intervention",
+   "question": "The crisis of 1962 in the Western Region grew out of a quarrel between Obafemi Awolowo and",
+   "options": {
+    "A": "Nnamdi Azikiwe",
+    "B": "Samuel Akintola",
+    "C": "Ahmadu Bello",
+    "D": "Michael Okpara"
+   },
+   "correct_answer": "B",
+   "explanation": "The two leaders of the Action Group disagreed on policy and leadership. A state of emergency was declared in the region.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain crises of the First Republic",
+   "syllabus_reference": "JAMB 2027 History syllabus: The politics of the First Republic (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-D2-0001",
+   "subject": "History",
+   "topic_code": "HIS-D2",
+   "topic": "The Civil War",
+   "subtopic": "The Civil War",
+   "question": "The Nigerian Civil War was fought between 1967 and",
+   "options": {
+    "A": "1970",
+    "B": "1968",
+    "C": "1973",
+    "D": "1975"
+   },
+   "correct_answer": "A",
+   "explanation": "It began in July 1967, after the Eastern Region declared itself Biafra, and ended in January 1970.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain the causes and course of the war",
+   "syllabus_reference": "JAMB 2027 History syllabus: The Civil War (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-D2-0002",
+   "subject": "History",
+   "topic_code": "HIS-D2",
+   "topic": "The Civil War",
+   "subtopic": "The Civil War",
+   "question": "The Aburi meeting of January 1967 failed to prevent war mainly because",
+   "options": {
+    "A": "the two leaders refused to attend the talks",
+    "B": "the government of Ghana joined the fighting",
+    "C": "it was held after the war had already begun",
+    "D": "its agreements were understood differently"
+   },
+   "correct_answer": "D",
+   "explanation": "Ojukwu saw the agreement as giving wide powers to the regions, while the federal government did not accept that view.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Explain the causes and course of the war",
+   "syllabus_reference": "JAMB 2027 History syllabus: The Civil War (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-D3-0001",
+   "subject": "History",
+   "topic_code": "HIS-D3",
+   "topic": "The Gowon regime",
+   "subtopic": "The Gowon regime",
+   "question": "Which programme was started by the Gowon regime in 1973 to promote national unity among young graduates?",
+   "options": {
+    "A": "Operation Feed the Nation",
+    "B": "War Against Indiscipline",
+    "C": "National Youth Service Corps",
+    "D": "Green Revolution"
+   },
+   "correct_answer": "C",
+   "explanation": "Graduates serve for a year outside their home areas. Operation Feed the Nation came later, under Obasanjo.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Assess the Gowon regime",
+   "syllabus_reference": "JAMB 2027 History syllabus: The Gowon Regime (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-D4-0001",
+   "subject": "History",
+   "topic_code": "HIS-D4",
+   "topic": "Murtala/Obasanjo regime",
+   "subtopic": "Murtala/Obasanjo regime",
+   "question": "Murtala Mohammed's government increased the number of states in 1976 from 12 to",
+   "options": {
+    "A": "21",
+    "B": "19",
+    "C": "30",
+    "D": "36"
+   },
+   "correct_answer": "B",
+   "explanation": "It also set up the panel that led to the choice of Abuja as the new capital.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Assess the regime",
+   "syllabus_reference": "JAMB 2027 History syllabus: Murtala/Obasanjo Regime (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-D5-0001",
+   "subject": "History",
+   "topic_code": "HIS-D5",
+   "topic": "The Second Republic",
+   "subtopic": "The Second Republic",
+   "question": "The agricultural programme of the Shagari administration was called the",
+   "options": {
+    "A": "Green Revolution",
+    "B": "Operation Feed the Nation",
+    "C": "Better Life Programme",
+    "D": "Structural Adjustment Programme"
+   },
+   "correct_answer": "A",
+   "explanation": "It aimed to make Nigeria produce enough food. The administration was overthrown at the end of 1983.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Assess the Second Republic",
+   "syllabus_reference": "JAMB 2027 History syllabus: The Second Republic (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-D6-0001",
+   "subject": "History",
+   "topic_code": "HIS-D6",
+   "topic": "The Buhari regime",
+   "subtopic": "The Buhari regime",
+   "question": "The campaign to improve public order and discipline under the Buhari military regime was the",
+   "options": {
+    "A": "Mass Mobilization for Self Reliance",
+    "B": "National Youth Service Corps",
+    "C": "War Against Indiscipline",
+    "D": "Universal Primary Education"
+   },
+   "correct_answer": "C",
+   "explanation": "It was launched in 1984 and called for queuing, punctuality and environmental sanitation.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Assess the regime of 1983 to 1985",
+   "syllabus_reference": "JAMB 2027 History syllabus: The Buhari Regime (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-D7-0001",
+   "subject": "History",
+   "topic_code": "HIS-D7",
+   "topic": "The Babangida regime",
+   "subtopic": "The Babangida regime",
+   "question": "The presidential election of 12 June 1993 was annulled by the government of",
+   "options": {
+    "A": "Ibrahim Babangida",
+    "B": "Sani Abacha",
+    "C": "Ernest Shonekan",
+    "D": "Muhammadu Buhari"
+   },
+   "correct_answer": "A",
+   "explanation": "The election, widely believed to have been won by Moshood Abiola, was regarded as largely free and fair.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Assess the Babangida regime",
+   "syllabus_reference": "JAMB 2027 History syllabus: The Babangida Regime (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-D8-0001",
+   "subject": "History",
+   "topic_code": "HIS-D8",
+   "topic": "Interim National Government and the Abacha regime",
+   "subtopic": "Interim National Government and the Abacha regime",
+   "question": "The head of the Interim National Government of 1993 was",
+   "options": {
+    "A": "Moshood Abiola",
+    "B": "Ernest Shonekan",
+    "C": "Abdulsalami Abubakar",
+    "D": "Alex Ekwueme"
+   },
+   "correct_answer": "B",
+   "explanation": "The Interim Government lasted less than three months before Abacha took over in November 1993.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Assess the period 1993 to 1998",
+   "syllabus_reference": "JAMB 2027 History syllabus: The Abacha Regime (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-D10-0001",
+   "subject": "History",
+   "topic_code": "HIS-D10",
+   "topic": "Nigeria in international organizations",
+   "subtopic": "Nigeria in international organizations",
+   "question": "In the early 1960s, Nigerian troops served under the United Nations to help restore peace in",
+   "options": {
+    "A": "Liberia",
+    "B": "Sierra Leone",
+    "C": "the Congo",
+    "D": "Sudan"
+   },
+   "correct_answer": "C",
+   "explanation": "Nigeria sent soldiers and police soon after independence. The missions in Liberia and Sierra Leone came in the 1990s.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Assess Nigeria's role abroad",
+   "syllabus_reference": "JAMB 2027 History syllabus: Nigeria in International Organizations (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-2A1-0001",
+   "subject": "History",
+   "topic_code": "HIS-2A1",
+   "topic": "Islamic reform movements and state building",
+   "subtopic": "Islamic reform movements and state building",
+   "question": "The Islamic state of Masina, with its capital at Hamdallahi, was founded by",
+   "options": {
+    "A": "Al-Hajj Umar",
+    "B": "Samori Toure",
+    "C": "Seku Ahmadu",
+    "D": "Usman dan Fodio"
+   },
+   "correct_answer": "C",
+   "explanation": "His jihad of about 1818 was influenced by that of Sokoto. Al-Hajj Umar conquered Masina in 1862.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Compare West African jihads",
+   "syllabus_reference": "JAMB 2027 History syllabus: Islamic Reform Movements (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-2A1-0002",
+   "subject": "History",
+   "topic_code": "HIS-2A1",
+   "topic": "Islamic reform movements and state building",
+   "subtopic": "Islamic reform movements and state building",
+   "question": "Samori Toure was able to resist the French for many years partly because he",
+   "options": {
+    "A": "had the support of the British army",
+    "B": "made and repaired his own guns",
+    "C": "ruled an empire with no enemies",
+    "D": "signed a lasting peace with France"
+   },
+   "correct_answer": "B",
+   "explanation": "His blacksmiths copied modern rifles. He also moved his empire eastwards before his capture in 1898.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Compare West African jihads",
+   "syllabus_reference": "JAMB 2027 History syllabus: Islamic Reform Movements (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-2A2-0001",
+   "subject": "History",
+   "topic_code": "HIS-2A2",
+   "topic": "Sierra Leone, Liberia and Christian missionary activities",
+   "subtopic": "Sierra Leone, Liberia and Christian missionary activities",
+   "question": "Freetown in Sierra Leone was founded as a home for",
+   "options": {
+    "A": "freed slaves",
+    "B": "gold miners",
+    "C": "French traders",
+    "D": "exiled kings"
+   },
+   "correct_answer": "A",
+   "explanation": "British humanitarians started the settlement in 1787. Liberia was founded later by the American Colonization Society.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain the founding of the settlements",
+   "syllabus_reference": "JAMB 2027 History syllabus: Sierra Leone, Liberia (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-2A3-0001",
+   "subject": "History",
+   "topic_code": "HIS-2A3",
+   "topic": "Egypt under Mohammed Ali and Khedive Ismail",
+   "subtopic": "Egypt under Mohammed Ali and Khedive Ismail",
+   "question": "Khedive Ismail's heavy borrowing led to",
+   "options": {
+    "A": "the closing of the Suez Canal",
+    "B": "the independence of the Sudan",
+    "C": "foreign control of Egypt's finances",
+    "D": "the end of cotton growing"
+   },
+   "correct_answer": "C",
+   "explanation": "He sold Egypt's shares in the canal in 1875, and Britain and France took charge of the finances. Britain occupied Egypt in 1882.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Assess reforms in Egypt",
+   "syllabus_reference": "JAMB 2027 History syllabus: Egypt under Mohammed Ali (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-2A4-0001",
+   "subject": "History",
+   "topic_code": "HIS-2A4",
+   "topic": "The Mahdi and Mahdiyya movement",
+   "subtopic": "The Mahdi and Mahdiyya movement",
+   "question": "Mahdist forces captured Khartoum in 1885 and killed the British governor-general,",
+   "options": {
+    "A": "Herbert Kitchener",
+    "B": "Evelyn Baring",
+    "C": "Charles Gordon",
+    "D": "Samuel Baker"
+   },
+   "correct_answer": "C",
+   "explanation": "Muhammad Ahmad, the Mahdi, died later that year. Kitchener defeated the Mahdists at Omdurman in 1898.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the Mahdist movement",
+   "syllabus_reference": "JAMB 2027 History syllabus: Mahdiyya Movement (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-2B1-0001",
+   "subject": "History",
+   "topic_code": "HIS-2B1",
+   "topic": "The Omani Empire",
+   "subtopic": "The Omani Empire",
+   "question": "Sultan Seyyid Said moved his capital from Muscat to Zanzibar and encouraged the growing of",
+   "options": {
+    "A": "cloves",
+    "B": "cocoa",
+    "C": "tea",
+    "D": "rubber"
+   },
+   "correct_answer": "A",
+   "explanation": "Plantations worked by slaves made Zanzibar rich. The island was also a centre of the ivory and slave trades.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain Omani rule in East Africa",
+   "syllabus_reference": "JAMB 2027 History syllabus: The Omani Empire (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-2B2-0001",
+   "subject": "History",
+   "topic_code": "HIS-2B2",
+   "topic": "Ethiopia in the 19th century",
+   "subtopic": "Ethiopia in the 19th century",
+   "question": "In 1896, Emperor Menelik II defeated the Italians at the battle of",
+   "options": {
+    "A": "Magdala",
+    "B": "Omdurman",
+    "C": "Adowa",
+    "D": "Isandlwana"
+   },
+   "correct_answer": "C",
+   "explanation": "The victory kept Ethiopia independent during the scramble for Africa. Tewodros died at Magdala in 1868.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain Ethiopian unity and independence",
+   "syllabus_reference": "JAMB 2027 History syllabus: Ethiopia in the 19th century (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-2B3-0001",
+   "subject": "History",
+   "topic_code": "HIS-2B3",
+   "topic": "The Mfecane",
+   "subtopic": "The Mfecane",
+   "question": "The Mfecane is most closely linked with the rise of the Zulu kingdom under",
+   "options": {
+    "A": "Moshoeshoe",
+    "B": "Mzilikazi",
+    "C": "Shaka",
+    "D": "Cetshwayo"
+   },
+   "correct_answer": "C",
+   "explanation": "His military reforms and wars forced many groups to move. Moshoeshoe built the Basuto nation from some of the refugees.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the causes and effects of the Mfecane",
+   "syllabus_reference": "JAMB 2027 History syllabus: The Mfecane (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-2B4-0001",
+   "subject": "History",
+   "topic_code": "HIS-2B4",
+   "topic": "The Great Trek",
+   "subtopic": "The Great Trek",
+   "question": "The Boers left the Cape Colony in the Great Trek mainly because they",
+   "options": {
+    "A": "wanted to end slavery quickly",
+    "B": "disliked British rule and laws",
+    "C": "were invited by the Zulu king",
+    "D": "had been defeated by the French"
+   },
+   "correct_answer": "B",
+   "explanation": "The abolition of slavery and changes in the law angered them. They founded the Transvaal and the Orange Free State.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain the Great Trek",
+   "syllabus_reference": "JAMB 2027 History syllabus: The Great Trek (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-2C1-0001",
+   "subject": "History",
+   "topic_code": "HIS-2C1",
+   "topic": "The new imperialism and European occupation",
+   "subtopic": "The new imperialism and European occupation",
+   "question": "The conference of 1884 to 1885 that set rules for the European occupation of Africa was held in",
+   "options": {
+    "A": "London",
+    "B": "Paris",
+    "C": "Berlin",
+    "D": "Brussels"
+   },
+   "correct_answer": "C",
+   "explanation": "It was called by Bismarck. A power had to show effective occupation before its claim to coastal land was accepted.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain the scramble for Africa",
+   "syllabus_reference": "JAMB 2027 History syllabus: The New Imperialism (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-2C1-0002",
+   "subject": "History",
+   "topic_code": "HIS-2C1",
+   "topic": "The new imperialism and European occupation",
+   "subtopic": "The new imperialism and European occupation",
+   "question": "The principle of \"effective occupation\" required a European power to",
+   "options": {
+    "A": "obtain the approval of all African rulers",
+    "B": "pay money to the other European powers",
+    "C": "give its African subjects the right to vote",
+    "D": "show real control of the land it claimed"
+   },
+   "correct_answer": "D",
+   "explanation": "Treaties or flags alone were not enough. This speeded up the race to occupy territory.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain the scramble for Africa",
+   "syllabus_reference": "JAMB 2027 History syllabus: The New Imperialism (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-2C2-0001",
+   "subject": "History",
+   "topic_code": "HIS-2C2",
+   "topic": "Patterns of colonial rule in Africa",
+   "subtopic": "Patterns of colonial rule in Africa",
+   "question": "The French policy that aimed to turn Africans into French citizens in culture was",
+   "options": {
+    "A": "indirect rule",
+    "B": "apartheid",
+    "C": "paternalism",
+    "D": "assimilation"
+   },
+   "correct_answer": "D",
+   "explanation": "It was practised most in the four communes of Senegal. Association later replaced it in most places.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare colonial policies",
+   "syllabus_reference": "JAMB 2027 History syllabus: Patterns of Colonial Rule in Africa (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-2C3-0001",
+   "subject": "History",
+   "topic_code": "HIS-2C3",
+   "topic": "The politics of decolonization",
+   "subtopic": "The politics of decolonization",
+   "question": "The first country south of the Sahara to gain independence from Britain after the Second World War, apart from Sudan, was",
+   "options": {
+    "A": "Ghana",
+    "B": "Kenya",
+    "C": "Nigeria",
+    "D": "Uganda"
+   },
+   "correct_answer": "A",
+   "explanation": "The Gold Coast became independent as Ghana in March 1957 under Kwame Nkrumah.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Trace independence movements",
+   "syllabus_reference": "JAMB 2027 History syllabus: The Politics of Decolonization (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-2C3-0002",
+   "subject": "History",
+   "topic_code": "HIS-2C3",
+   "topic": "The politics of decolonization",
+   "subtopic": "The politics of decolonization",
+   "question": "The Mau Mau uprising against colonial rule took place in",
+   "options": {
+    "A": "Algeria",
+    "B": "Angola",
+    "C": "Tanganyika",
+    "D": "Kenya"
+   },
+   "correct_answer": "D",
+   "explanation": "It arose mainly from the loss of Kikuyu land to white settlers in the 1950s. Algeria fought the French.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Trace independence movements",
+   "syllabus_reference": "JAMB 2027 History syllabus: The Politics of Decolonization (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-2C4-0001",
+   "subject": "History",
+   "topic_code": "HIS-2C4",
+   "topic": "Apartheid in South Africa",
+   "subtopic": "Apartheid in South Africa",
+   "question": "In 1960, police killed 69 people who were protesting against the pass laws at",
+   "options": {
+    "A": "Sharpeville",
+    "B": "Soweto",
+    "C": "Robben Island",
+    "D": "Pretoria"
+   },
+   "correct_answer": "A",
+   "explanation": "The shooting drew world attention to apartheid. The Soweto uprising of students took place in 1976.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain apartheid and resistance to it",
+   "syllabus_reference": "JAMB 2027 History syllabus: Apartheid in South Africa (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HIS-2C5-0001",
+   "subject": "History",
+   "topic_code": "HIS-2C5",
+   "topic": "Problems of nation-building in Africa",
+   "subtopic": "Problems of nation-building in Africa",
+   "question": "Many African states have faced ethnic conflict since independence partly because colonial boundaries",
+   "options": {
+    "A": "were drawn by African rulers at public meetings",
+    "B": "followed the exact limits of each ethnic group",
+    "C": "put different peoples together without their consent",
+    "D": "were removed as soon as independence came"
+   },
+   "correct_answer": "C",
+   "explanation": "Borders were drawn to suit European powers. Rival groups had to compete within one state, and some peoples were divided.",
+   "difficulty": "medium",
+   "skill": "reasoning",
+   "learning_objective": "Explain post-independence problems",
+   "syllabus_reference": "JAMB 2027 History syllabus: Problems of Nation-building in Africa (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

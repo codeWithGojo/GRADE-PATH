@@ -2,7 +2,36 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: Neon production hardening, DONE on branch (21 Dec 2026)
+## Latest checkpoint: question bank, set books and second English round (22 Dec 2026)
+- **Branch:** `feat/jamb-question-bank`, pushed to GitHub; pull request 22 is open.
+- **CI fix:** `school-box-windows.yml` and `school-box-release.yml` had two steps joined on one line (invalid YAML), so GitHub reported a failed run on every push. Split again; two outdated `admin-ui` tests fixed too.
+- **Done:** 1,657 more questions, 1,910 in all, **0 approved, 0 published**. Use of English 298 (99 on *Wounds to Wings*, the full share; batch 4 is cloze and oral forms), Mathematics 129, Physics 139, Chemistry 122, Biology 123, Economics 60, Government 64, Commerce 60, Principles of Accounts 55, CRS 66, Geography 56, Agricultural Science 70, History 67, Islamic Studies 57, Computer Studies 58, Home Economics 62, Physical and Health Education 64, Art 53, Music 64,
+  Literature in English 243 (*The Marriage of Anansewa* 67, *Antony and Cleopatra* 67, poems 49, literary terms and an unseen poem 60).
+  The compiler now refuses a batch where the correct option is the longest one more than 40% of the time.
+- **Sources:** *Wounds to Wings* read from the owner's scan (its copyright page names JAMB). Anansewa read from a 2013 stage script edited by
+  D. Glikpoe, so a teacher should check it against the published play. Poems (batch 3) were written without the texts to hand: check them against the anthology.
+- **Owner decision:** the set books and the reading text must appear in the bank.
+- **Blocked until the texts are supplied:** *So the Path Does Not Die*, *Redemption Road*, *Path of Lucas*; the poems *New Tongue*,
+  *Hearty Garlands*, *The Breast of the Sea*, *The Stone*; the Hausa, Igbo and Yoruba set texts.
+- **Last checks:** lint 152 files, `npm test` 188/188, build 65 files and 17 pages.
+- **Exact next step:** 20 of 25 subjects have a first batch. French, Arabic, Hausa, Igbo and Yoruba are still at 0 (they need fluent reviewers; the last three also need the set texts). Deepen Economics, Government, Commerce and Accounts, which are almost all medium difficulty.
+
+## Checkpoint: JAMB 2027 question bank, foundation and first batches (22 Dec 2026)
+- **Branch:** `feat/jamb-question-bank`, cut from `feat/upgrade-1-school-box` @ `1c83a54` (contains `main`). Not pushed.
+- **Done:** `GradePath-Question-Bank/` (25-subject catalogue, syllabus records, 550 topics mapped to 800 per subject, reports),
+  `scripts/qbank/` (syllabus, compile, report, review, pack), `qbank.js`. 253 questions written and passing the automatic checks:
+  Use of English 54, Mathematics 50, Physics 49, Chemistry 49, Biology 51. **0 approved, 0 published.**
+- **App:** published questions load per subject in the CBT and library, are cached offline and ship with School Box; combination
+  check; 60/40/40/40 selection; notice when a subject is short; answer review with explanations after a mock.
+- **Last checks:** lint 152 files, `npm test` 185/185, build 65 files and 17 pages. School Box 55 pass, 2 fail, 1 skipped: both failures are in
+  `test/admin-ui.test.js`. The JAMB mock one also fails with the original `shared.js`; the Excel one is a Windows path bug in the test (`C:\\C:\\`).
+- **Browser check:** 180-question mock, resume after refresh, review and library with questions temporarily published (undone); offline resume in Chromium.
+- **Exact next step:** Use of English batch 2, following `reports/coverage-use-of-english.md`; then the reading text *Wounds to Wings*
+  (scanned PDF, must be read as images). A teacher should review batch 1 early, before many more are written in the same style.
+- **Not built:** admin dashboard and database storage (needs a production schema change, owner approval), course-specific
+  combinations (needs JAMB brochure data), bookmarks, time per question, shuffling options per attempt.
+
+## Checkpoint: Neon production hardening, DONE on branch (21 Dec 2026)
 - **Branch:** `feat/neon-production-hardening` (pushed), with `main` merged in (Phase 4 PR #16 and Phase 6 PR #17).
 - **Done:** migration 009 (gradepath_app role, least-privilege grants, restrictive role-aware RLS, indexes); stricter role
   check; transaction-local timeouts; TLS guard; Argon2id with scrypt upgrade; tests rls-security (11) + credentials (4);
@@ -349,3 +378,6 @@ Order chosen by Claude (owner said "your choice"):
   3) close the NO-GO items; 4) try billing with Paystack test keys; 5) theory marking.
 - Questions for the owner: school, organisation and centre prices and limits; daily snapshots (may cost money); how long to keep
   applicant and candidate details; who sets up the daily reminder job.
+
+- 22 Dec, later: merged `main` (JAMB question bank) into this branch and pushed it for review. Lint, 229 tests, School Box 68, build,
+  smoke and browser test pass on the combined code. Next: owner reviews the pull request.

@@ -1,0 +1,169 @@
+{
+  "subject": "Mathematics",
+  "code": "MTH",
+  "slug": "mathematics",
+  "target": 800,
+  "topics": [
+    {
+      "code": "MTH-1.1",
+      "title": "Number bases and modular arithmetic",
+      "target": 42,
+      "syllabus_heading": "Number bases",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "MTH-1.2",
+      "title": "Fractions, decimals, approximations and percentages",
+      "target": 51,
+      "syllabus_heading": "Fractions, Decimals",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "MTH-1.3",
+      "title": "Indices, logarithms and surds",
+      "target": 51,
+      "syllabus_heading": "Indices, Logarithms",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "MTH-1.4",
+      "title": "Sets",
+      "target": 34,
+      "syllabus_heading": "Sets",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "MTH-2.1",
+      "title": "Polynomials",
+      "target": 50,
+      "syllabus_heading": "Polynomials",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "MTH-2.2",
+      "title": "Variation",
+      "target": 25,
+      "syllabus_heading": "Variation",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "MTH-2.3",
+      "title": "Inequalities",
+      "target": 25,
+      "syllabus_heading": "Inequalities",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "MTH-2.4",
+      "title": "Progression",
+      "target": 34,
+      "syllabus_heading": "Progression",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "MTH-2.5",
+      "title": "Binary operations",
+      "target": 25,
+      "syllabus_heading": "Binary Operations",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "MTH-2.6",
+      "title": "Matrices and determinants",
+      "target": 34,
+      "syllabus_heading": "Matrices and Determinants",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "MTH-3.1",
+      "title": "Euclidean geometry",
+      "target": 42,
+      "syllabus_heading": "Euclidean Geometry",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "MTH-3.2",
+      "title": "Mensuration",
+      "target": 50,
+      "syllabus_heading": "Mensuration",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "MTH-3.3",
+      "title": "Loci",
+      "target": 17,
+      "syllabus_heading": "Loci",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "MTH-3.4",
+      "title": "Coordinate geometry",
+      "target": 34,
+      "syllabus_heading": "Coordinate Geometry",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "MTH-3.5",
+      "title": "Trigonometry",
+      "target": 50,
+      "syllabus_heading": "Trigonometry",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "MTH-4.1",
+      "title": "Differentiation",
+      "target": 34,
+      "syllabus_heading": "Differentiation",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "MTH-4.2",
+      "title": "Application of differentiation",
+      "target": 25,
+      "syllabus_heading": "Application of differentiation",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "MTH-4.3",
+      "title": "Integration",
+      "target": 34,
+      "syllabus_heading": "Integration",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "MTH-5.1",
+      "title": "Representation of data",
+      "target": 25,
+      "syllabus_heading": "Representation of data",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "MTH-5.2",
+      "title": "Measures of location",
+      "target": 34,
+      "syllabus_heading": "Measures of Location",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "MTH-5.3",
+      "title": "Measures of dispersion",
+      "target": 25,
+      "syllabus_heading": "Measures of Dispersion",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "MTH-5.4",
+      "title": "Permutation and combination",
+      "target": 25,
+      "syllabus_heading": "Permutation and Combination",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "MTH-5.5",
+      "title": "Probability",
+      "target": 34,
+      "syllabus_heading": "Probability",
+      "syllabus_pdf_page": 5
+    }
+  ]
+}
