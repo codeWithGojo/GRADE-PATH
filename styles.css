@@ -493,7 +493,7 @@ meter::-moz-meter-bar { background: var(--accent); }
 #school-admin .list ul li { border: 0; padding: 2px 0; list-style: disc; }
 #school-admin .sa-pick-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; font-weight: 400; }
 #school-admin textarea { width: 100%; font: inherit; }
-#school-admin .table-wrap { overflow-x: auto; }
+#school-admin .table-wrap, #platform-admin .table-wrap { overflow-x: auto; }
 #school-admin table { width: 100%; border-collapse: collapse; }
 #school-admin th, #school-admin td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line, rgba(127,127,127,.18)); }
 /* Phase 4: assessment, score entry, broadsheet and report cards (academics-ui.js) */

@@ -100,8 +100,8 @@ features stay off until the owner extends backups and sets `GRADEPATH_SCHOOLS=on
 | 6. Parent and guardian portal (consented links, published report cards, notifications, access log) | Done (merged) | `migrations/postgres/008_guardians.*`, `server/guardians.mjs`, `parents-ui.js` (Parents page and For schools sections). `docs/PHASE_6_PARENT_PORTAL.md` |
 | Neon production hardening (least-privilege role, role-aware RLS, Argon2id, TLS, timeouts, backups, performance) | Done on branch; verified on Neon `staging`; **migrations 004–009 applied to production 21 Dec 2026**; site uses `gradepath_app` since 21 Dec; **NO-GO for `GRADEPATH_SCHOOLS=on`** until backups are extended | `migrations/postgres/009_*`, `docs/NEON_PRODUCTION_SETUP.md`, `docs/PRODUCTION_DATABASE_SECURITY.md`, `docs/PRODUCTION_VERIFICATION_REPORT.md`, `docs/DATABASE_BACKUP_AND_RECOVERY.md`, `docs/DATABASE_PERFORMANCE.md` |
 | 4. Academic management (assessments, grades, scores, School Box marks into CA, broadsheet, positions, locks, report cards) | Done (merged) | `migrations/postgres/007_academics.*`, `server/results-calc.mjs`, `server/academics.mjs`, `academics-ui.js`. `docs/PHASE_4_ACADEMICS.md` |
-| 7. Academic intelligence | Not started | |
-| 8. Platform super-admin | Not started | |
+| 7. Academic intelligence | Done on `feat/phase-7-academic-intelligence`, not deployed: weak topics (School Box answers), at-risk students, class trend. Thresholds are defaults awaiting the owner | `server/intelligence*.mjs`, `insights-ui.js`, `test/intelligence.test.mjs` |
+| 8. Platform super-admin | Done on `feat/phase-8-platform-admin` (stacked on Phase 7), not deployed: school list with counts, suspend and reactivate. No billing or revenue (prices undecided) | `server/platform.mjs`, `platform-ui.js`, `test/platform.test.mjs` |
 | School billing (monthly tiers; ₦1,000/week for students outside a school) | Not started | Pricing copy unchanged; monthly student plan still to confirm |
 ## Content rules check
 

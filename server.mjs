@@ -25,6 +25,8 @@ import { createTenancyFromPool } from "./server/tenancy-pg.mjs";
 import { createDevices } from "./server/devices.mjs";
 import { createSchoolCore } from "./server/school-core.mjs";
 import { createAcademics } from "./server/academics.mjs";
+import { createIntelligence } from "./server/intelligence.mjs";
+import { createPlatform } from "./server/platform.mjs";
 import { createGuardians } from "./server/guardians.mjs";
 import { createChannels } from "./server/digest.mjs";
 export const staticFiles = new Map([
@@ -32,7 +34,7 @@ export const staticFiles = new Map([
   ["/", "index.html"], ["/index.html", "index.html"], ["/sw.js","sw.js"], ["/surfaces.js","surfaces.js"], ["/pal-mascot.js","pal-mascot.js"], ["/robots.txt", "robots.txt"], ["/sitemap.xml", "sitemap.xml"],
   ...["tokens", "styles", "surfaces", "learn", "landing", "cbt"].map(name => ["/" + name + ".css", name + ".css"]),
   ...["routes", "core", "catalog", "learn-core", "learn-content", "history-study", "history-extra", "history-peoples", "history-diagrams", "formulas-more", "languages-content", "learn", "landing", "account-lifecycle-ui", "app", "grades", "study", "exams", "ai-lab", "ai-lab-ui", "online", "school", "project-ideas", "projects", "experience", "appearance",
-    "errors", "bank", "bank-jamb", "bank-content", "frequency", "cbt", "cbt-ui", "library-ui", "retention", "quota", "schools", "schools-ui", "school-admin-ui", "academics-ui", "parents-ui"].map(name => ["/" + name + ".js", name + ".js"]),
+    "errors", "bank", "bank-jamb", "bank-content", "frequency", "cbt", "cbt-ui", "library-ui", "retention", "quota", "schools", "schools-ui", "school-admin-ui", "academics-ui", "insights-ui", "platform-ui", "parents-ui"].map(name => ["/" + name + ".js", name + ".js"]),
   ...["fraunces.woff2", "fraunces-italic.woff2", "inter.woff"].map(name => ["/vendor/fonts/" + name, "vendor/fonts/" + name]), ["/favicon.svg", "favicon.svg"], ["/vendor/pdf.min.mjs", "vendor/pdf.min.mjs"],
   ["/vendor/pdf.worker.min.mjs", "vendor/pdf.worker.min.mjs"]
 ]);
@@ -126,6 +128,8 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
   const devices = tenancy ? createDevices(tenancy, options.deviceOptions) : null;
   const schoolCore = tenancy ? createSchoolCore(tenancy) : null;
   const academics = tenancy ? createAcademics(tenancy) : null;
+  const intelligence = tenancy ? createIntelligence(tenancy) : null;
+  const platform = tenancy ? createPlatform(tenancy) : null;
   const needSchools = () => { if (!tenancy) throw new AppError(503, "School accounts aren't switched on for this GradePath server yet."); };
   const billing = createBillingPlans(db, config.payment, fetcher);
   const tutor = createTutor(db, config.ai, billing, fetcher);
@@ -455,6 +459,19 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
         return;
       }
     }
+    /* Phase 8: GradePath admins only (checked in the database by asPlatform). */
+    if (pathname === "/api/platform/schools" && method === "GET") {
+      needSchools();
+      json(response, 200, { schools: await platform.listSchools(user) });
+      return;
+    }
+    const platformRoute = /^\/api\/platform\/schools\/([\w-]{1,64})\/status$/.exec(pathname);
+    if (platformRoute && method === "POST") {
+      needSchools();
+      await limit("platform-status-" + user.id, 60, 3_600_000);
+      json(response, 200, await platform.setStatus(user, platformRoute[1], await jsonBody(request, 1000)));
+      return;
+    }
     if (pathname === "/api/invites/accept" && method === "POST") {
       needSchools();
       await limit("invite-accept-" + user.id, 10, 600_000);
@@ -526,6 +543,8 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
         },
         "GET report-cards/:id": () => academics.reportCard(user, schoolId, { studentId: itemId, termId: query.get("termId") || "" }),
         "POST report-cards/:id": async () => ({ comments: await academics.saveComments(user, schoolId, { ...(await body(3000)), studentId: itemId }) }),
+        // Phase 7: weak topics, at-risk students and class trends (server/intelligence.mjs).
+        "GET insights": () => intelligence.classInsights(user, schoolId, { classId: query.get("classId") || "", termId: query.get("termId") || "" }),
         // Phase 6: guardians, announcements and notices (server/guardians.mjs).
         "GET guardians": async () => ({ guardians: await guardians.listGuardians(user, schoolId) }),
         "POST guardians": async () => { await limit("guardian-add-" + user.id, 200, 3_600_000); return [201, await guardians.addGuardian(user, schoolId, await body(5000))]; },
