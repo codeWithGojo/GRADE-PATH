@@ -381,3 +381,8 @@ Order chosen by Claude (owner said "your choice"):
 
 - 22 Dec, later: merged `main` (JAMB question bank) into this branch and pushed it for review. Lint, 229 tests, School Box 68, build,
   smoke and browser test pass on the combined code. Next: owner reviews the pull request.
+
+## 2026-12-22: School Box 0.2.0 (branch feat/school-box-0.2.0)
+- First published release. The upgrade branch is merged (PR 23) and live; school features stay off.
+- Update message no longer blames the internet when there is no release. Releases use the tag `school-box-vX.Y.Z`.
+- To release again: raise `version` in `school-box/package.json` and the lock file, merge, then push the matching tag.
