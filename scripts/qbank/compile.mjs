@@ -87,6 +87,9 @@ export function build(id, sheet, existing = batches(id)) {
   const problems = questions.flatMap(q => checkItem(q, map.topics, passages).map(p => q.id + ": " + p + "  «" + q.question.slice(0, 60) + "»"));
   const fresh = new Set(questions.map(q => q.id));
   problems.push(...duplicates([...legacy(map.subject), ...old, ...questions]).filter(d => fresh.has(d.b)).map(d => `${d.b}: ${d.kind} duplicate of ${d.a}`));
+  /* If the right answer is usually the longest option, a student can score without knowing anything (chance is about 25%). */
+  const longest = sheet.rows.filter(r => r.wrong.every(w => w.length < r.correct.length)).length;
+  if (questions.length >= 20 && longest / questions.length > 0.4) problems.push(`${longest} of ${questions.length} correct options are the longest one; the limit is 40%`);
   return { data: { subject: map.subject, batch, passages, questions }, problems };
 }
 

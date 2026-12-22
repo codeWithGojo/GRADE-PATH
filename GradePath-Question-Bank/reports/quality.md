@@ -4,7 +4,7 @@ Automatic checks only: format, syllabus topic, four different options, answer ke
 
 | Subject | Questions | Failing | Answers recalculated | Answer letters | Difficulty | Skills | Correct option is the longest |
 |---|---|---|---|---|---|---|---|
-| Use of English | 54 | 0 | 0 | A 14, B 14, C 13, D 13 | easy 11, hard 8, medium 35 | application 17, concept 9, interpretation 15, knowledge 13 | 26% |
+| Use of English | 153 | 0 | 1 | A 39, B 39, C 38, D 37 | easy 29, hard 16, medium 108 | application 17, calculation 1, concept 9, interpretation 45, knowledge 73, reasoning 8 | 22% |
 | Mathematics | 50 | 0 | 40 | A 13, B 13, C 12, D 12 | easy 15, hard 6, medium 29 | application 11, calculation 35, concept 1, interpretation 1, reasoning 2 | 4% |
 | Physics | 49 | 0 | 31 | A 13, B 12, C 12, D 12 | easy 13, hard 2, medium 34 | application 5, calculation 31, concept 11, knowledge 2 | 14% |
 | Chemistry | 49 | 0 | 12 | A 13, B 12, C 12, D 12 | easy 13, hard 6, medium 30 | application 8, calculation 13, concept 18, interpretation 1, knowledge 9 | 27% |
