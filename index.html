@@ -62,6 +62,7 @@
   <script src="school-admin-ui.js" defer></script>
   <script src="academics-ui.js" defer></script>
   <script src="insights-ui.js" defer></script>
+  <script src="platform-ui.js" defer></script>
   <script src="parents-ui.js" defer></script>
   <script src="landing.js" defer></script>
 </head>
@@ -1067,6 +1068,14 @@
               </section>
             </div>
           </div>
+          <!-- Phase 8. Shown by platform-ui.js to GradePath admins only; the server enforces it. -->
+          <section class="card" id="platform-admin" aria-labelledby="platform-title" hidden>
+            <div class="section-head"><h2 id="platform-title">GradePath admin: schools</h2><button type="button" id="pf-refresh">Refresh</button></div>
+            <p id="pf-summary" class="help"></p>
+            <label class="field">Search <input id="pf-search" type="search" maxlength="60" placeholder="School name or owner email"></label>
+            <div class="table-wrap"><table id="pf-table"><thead><tr><th>School</th><th>Owner</th><th>Students</th><th>Staff</th><th>Boxes</th><th>Last sync</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div>
+            <p id="pf-status" class="status" role="status" aria-live="polite"></p>
+          </section>
           <!-- School accounts (Phase 1/3). Filled by school-admin-ui.js; needs a GradePath account and the hosted database. -->
           <section class="card" id="school-admin" aria-labelledby="school-admin-title">
             <div class="section-head"><h2 id="school-admin-title">Your school on GradePath</h2><span class="tag" id="sa-role" hidden></span></div>

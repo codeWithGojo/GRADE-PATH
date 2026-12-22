@@ -174,3 +174,16 @@ test("Phase 4 over HTTP: scheme, score entry, broadsheet, lock, report card, and
   assert.deepEqual([card.data.overall.positionText, card.data.subjects[0].grade, card.data.comments.principalComment], ["1st", "A1", "Excellent."]);
   assert.equal((await call(at("report-cards/" + amaka.id), { cookie: stranger })).status, 403);
 });
+
+test("platform routes: signed-in GradePath admins only", async () => {
+  const user = await person("someone@school.example");
+  assert.equal((await call("/api/platform/schools")).status, 401);
+  assert.equal((await call("/api/platform/schools", { cookie: user })).status, 403);
+  assert.equal((await call("/api/platform/schools/x/status", { method: "POST", cookie: user, body: { status: "active" } })).status, 403);
+  await pg.exec("RESET ROLE");
+  await pg.query("UPDATE gradepath.users SET role = 'admin' WHERE email = $1", ["someone@school.example"]);
+  await pg.exec("SET ROLE gradepath_app");
+  const listed = await call("/api/platform/schools", { cookie: user });
+  assert.equal(listed.status, 200);
+  assert.ok(listed.data.schools.length >= 1);
+});
