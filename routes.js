@@ -27,7 +27,12 @@
     { page: "exam", path: "/exam-hall", title: "Exam hall", description: "Book a seat at a CBT centre and sit your exam with your exam code." },
     { page: "account", path: "/account", title: "Your GradePath account", description: "Sign in to sync your study data across devices." }
   ];
-  const api = { routes, pathFor: page => routes.find(r => r.page === page)?.path || "/", pageFor: path => routes.find(r => r.path === String(path).replace(/\/+$/, ""))?.page || null };
+  /* Public demo dashboards: their own page (demo.html) with sample data, outside the app's menu. */
+  const demos = [
+    { path: "/demo/student", title: "Student dashboard demo", description: "See a GradePath student dashboard filled in with sample CGPA, JAMB mocks, revision tasks and exam dates. No sign-in needed." },
+    { path: "/demo/parent", title: "Parent dashboard demo", description: "See what a parent sees on GradePath: report cards, attendance, notices, targets and what the school shares. Sample data, no sign-in needed." }
+  ];
+  const api = { routes, demos, pathFor: page => routes.find(r => r.page === page)?.path || "/", pageFor: path => routes.find(r => r.path === String(path).replace(/\/+$/, ""))?.page || null };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.GradePathRoutes = api;
 })(globalThis);

@@ -183,7 +183,7 @@
     catch (error) {
       $("pp-main").hidden = true;
       $("pp-signin").hidden = error.status !== 401;
-      $("pp-intro").textContent = error.status === 401 ? "Sign in with the email your child's school has for you." : error.status === 503 ? "School accounts aren't switched on for this GradePath server yet." : error.message;
+      $("pp-intro").textContent = error.status === 401 ? "Sign in with the email your child's school has for you." : error.status === 503 ? "School accounts aren't available on this site, so there are no live records to show. You can open the example to see how it works." : error.message;
       return;
     }
     loaded = true;

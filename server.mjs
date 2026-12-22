@@ -36,6 +36,7 @@ import { createInstitutions, PUBLIC_INSTITUTION, SIGNED_INSTITUTION } from "./se
 import { createInstitutionBilling } from "./server/institution-billing.mjs";
 export const staticFiles = new Map([
   ...Routes.routes.map(route => [route.path, "index.html"]),
+  ...Routes.demos.map(route => [route.path, "demo.html"]), ["/demo.css", "demo.css"], ["/demo-data.js", "demo-data.js"], ["/demo.js", "demo.js"],
   ["/", "index.html"], ["/index.html", "index.html"], ["/sw.js","sw.js"], ["/surfaces.js","surfaces.js"], ["/pal-mascot.js","pal-mascot.js"], ["/robots.txt", "robots.txt"], ["/sitemap.xml", "sitemap.xml"],
   ...["tokens", "styles", "surfaces", "learn", "landing", "cbt"].map(name => ["/" + name + ".css", name + ".css"]),
   ...["routes", "core", "catalog", "learn-core", "learn-content", "history-study", "history-extra", "history-peoples", "history-diagrams", "formulas-more", "languages-content", "learn", "landing", "account-lifecycle-ui", "app", "grades", "study", "exams", "ai-lab", "ai-lab-ui", "online", "school", "project-ideas", "projects", "experience", "appearance",

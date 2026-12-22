@@ -2,14 +2,24 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: answer-faster guide, Government and CRS (22 Dec 2026)
-- **Branch:** `feat/exam-speed-guide`, with School Box 0.3.0 merged in. Owner said "Merge and publish" on 22 Dec 2026: goes to `main` and out as School Box 0.3.1 (tag `school-box-v0.3.1`; 0.2.3 was never released because 0.3.0 went out first).
-- **Released:** School Box 0.2.1 is published on GitHub Releases with the 1,910 questions.
+## Latest checkpoint: public demo dashboards (22 Dec 2026)
+- **Branch:** `feat/demo-dashboards`, cut from `feat/exam-speed-guide` @ `9aaff2e`. Not pushed, not merged.
+- **Done:** `/demo/student` (University and Secondary) and `/demo/parent` (two children) open without signing in. One page, `demo.html`, with
+  `demo.css`, `demo.js` and `demo-data.js`; dates move with today, and totals and CGPA use the real workspace functions. Not in School Box, not indexed by search engines.
+  Home page links to both; menu has a "Schools and centres" group and icons for every page; clearer wording where accounts or AI are unavailable.
+- **Demo only:** the live Parents page has no targets yet, and the live student overview has no "Do this next" panel.
+- **Checked:** lint, site tests, build, page smoke test, screenshots at 360, 375 and 1280 px, light and dark.
+- **Exact next step:** owner reviews the demos, then says whether to push. After that, bring the demo layout to the live Parents page.
+- **Open:** whether to hide the GradePath Plus price card while subscriptions are closed (pricing copy, so owner decides).
+
+## Earlier checkpoint: answer-faster guide, Government and CRS (22 Dec 2026)
+- **Branch:** `feat/exam-speed-guide`, merged into `main` (`c23a98c`) at the owner's request on 22 Dec 2026, on top of 0.3.0. To undo: revert that merge commit.
+- **Released:** School Box 0.3.1 (tag `school-box-v0.3.1`) is the latest on GitHub Releases: 0.3.0 plus the guide, the video and 2,528 bank questions. 0.2.3 was never released.
 - **Done:** `school-box/public/guide.html` teaches the exam keys and a time plan; linked from sign-in and "Your exams"; key reminder under the exam buttons on computers.
   The guide shows `public/media/exam-keys.mp4` when that file exists and leaves the lesson out when it doesn't.
   Government batches 2-6 (380 in all) and CRS batches 2-6 (368 in all). Bank total 2,528 written, **0 approved, 0 published**.
 - **Video:** in `school-box/public/media` (2:47, 3.5 MB, captions at the top); made in a cloud session (branch `feat/exam-keys-video`, merged here), not on the owner's PC (low memory, crashes). No screen recording, by the owner's instruction: still pictures plus voice.
-- **Checked:** lint 0 failed, site tests 232/232, School Box non-browser tests 57/57, build OK. School Box browser tests not run (memory); CI skips them too.
+- **Checked:** lint 0 failed, site tests 235/235, School Box non-browser tests 66/66, GitHub Windows installer build and release passed, build OK. School Box browser tests not run (memory); CI skips them too.
 - **Exact next step:** Government batch 7 and CRS batch 7 (420 and 432 left to reach 800). Start them on a new branch from `main`.
 
 ## Earlier checkpoint: School Box 0.3.0 release (22 Dec 2026)

@@ -161,7 +161,7 @@
   }
   /* What to show when the server says no: sign in, not switched on, or the message. */
   const gate = (error, signIn) => error.status === 401 ? [h("p", { className: "help" }, signIn), h("a", { className: "button primary", href: "#account" }, "Sign in")]
-    : [h("p", { className: "notice" }, error.status === 503 ? "This part of GradePath isn't switched on yet." : error.message)];
+    : [h("p", { className: "notice" }, error.status === 503 ? "This needs a school or centre account, which isn't available on this site. Your study tools work without one." : error.message)];
 
   window.GradePathKit = { h, api, money, when, date, today, percent, words, tag, button, status, act, form, table, stats, more, heading, tabs, secret, onPage, gate, openFile, fileButtons };
 })();

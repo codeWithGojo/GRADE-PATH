@@ -13,6 +13,7 @@ Copy stays in the HTML (not a JavaScript data file) so search engines and link p
 |---|----|---------|------------|----------|
 | 1 | `lp-hero` | Promise ("Pass your exam or hit your CGPA target."), CTA, live mini GPA calculator, illustration, fact chips. Text is never animated; only the illustration is. | Black | `#lp-mini-gpa` (uses `GradePathCore.miniGpa`), `#study-art` canvas (1x on phones), `[data-magnetic]` |
 | 2 | `lp-paths` | University vs Secondary orientation; buttons set the mode | Paper | `[data-enter]` |
+| 2b | `lp-demos` | Links to the public example dashboards, `/demo/student` and `/demo/parent` | Paper | none |
 | 3 | `lp-grades` | GPA/CGPA, preview, targets; preview reproduces the built-in sample (4.33) | Black | `[data-enter]` |
 | 4 | `lp-practice` | JAMB CBT mock pitch and a static preview of the exam screen | Black | links to `#cbt`, `#library` |
 | 5 | `lp-study` | Study Room → suggestions → weekly plan → calendar | Paper | none |

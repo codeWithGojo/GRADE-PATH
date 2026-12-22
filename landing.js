@@ -207,7 +207,7 @@
       .then(data => {
         const on = Boolean(data.online && data.aiConfigured);
         palStatus.dataset.state = on ? "on" : "off";
-        palText.textContent = on ? "Study Pal is switched on for this site. Sign in to use it." : "Study Pal isn't switched on for this site yet. The rest of GradePath works without it.";
+        palText.textContent = on ? "Study Pal is switched on for this site. Sign in to use it." : "Not available on this site. Everything else works without it.";
       })
       .catch(() => { palStatus.dataset.state = "off"; palText.textContent = "Couldn't check Study Pal right now. The rest of GradePath works without it."; });
   }
