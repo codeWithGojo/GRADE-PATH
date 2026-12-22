@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createRequire } from "node:module";
 import { Bank, Q, TARGET, batches, calculate, catalogue, checkItem, displays, duplicates, optionNumber, topicMap } from "../scripts/qbank/lib.mjs";
 import { build, parseCsv, parseSheet } from "../scripts/qbank/compile.mjs";
 import { decide } from "../scripts/qbank/review.mjs";
@@ -93,6 +94,20 @@ test("only a named reviewer can approve, and only approved questions can be publ
   assert.deepEqual(decide([q], "publish", "A Teacher", "2026-12-22"), []);
   assert.equal(Bank.reviewLabel(Q.toQuestion(q).review), "Teacher reviewed");
   assert.ok(checkItem({ ...q, verification: { status: "approved" } }, topicMap("mathematics").topics, {}).includes("approved questions need a named reviewer"));
+});
+
+test("School Box also gets unreviewed questions, still labelled as drafts, and no id clashes with a built-in question", () => {
+  const builtIn = new Set(createRequire(import.meta.url)("../bank-content.js").questions.map(q => q.id));
+  for (const s of subjects) {
+    const written = batches(s.slug).flatMap(b => b.data.questions), pack = buildPack(s.slug, { drafts: true });
+    assert.equal(pack.questions.length, written.filter(q => !["rejected", "archived"].includes(q.verification.status)).length);
+    const reviewed = written.filter(q => ["approved", "published"].includes(q.verification.status)).length;
+    assert.equal(pack.questions.filter(q => q.review.status === "reviewed").length, reviewed, s.slug + " must not call a draft reviewed");
+    for (const q of pack.questions) {
+      assert.ok(!builtIn.has(q.id), q.id + " would replace a built-in question");
+      if (q.passageId) assert.ok(pack.passages[q.passageId], q.id + " lost its passage");
+    }
+  }
 });
 
 test("students receive published questions only", () => {

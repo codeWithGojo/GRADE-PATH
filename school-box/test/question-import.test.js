@@ -39,7 +39,7 @@ test("teachers import questions over the API, labelled as the school's, and can 
     const ok = await call("/api/staff/questions/import", { format: "csv", text: CSV + "Mathematics,Indices,What is 5^0?,0,1,5,10,B,,\n" }, teacher);
     assert.equal(ok.code, 201);
     assert.equal(ok.data.count, 2);
-    assert.deepEqual(ok.data.subjects, [{ subject: "Mathematics", count: 2 }]);
+    assert.deepEqual(ok.data.subjects, [{ subject: "Mathematics", count: 2, unreviewed: 0 }]);
     const exam = box.service.createExamFromBank({ title: "Maths test", template: "weekly", subjectNames: ["Mathematics"] });
     box.service.setExamStatus(exam, "open");
     const student = box.service.addStudent({ loginId: "SS3-001", pin: "1234", name: "Ada" });

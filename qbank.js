@@ -14,11 +14,12 @@
   const ENGLISH = "Use of English";
   const MOCK = { english: 60, other: 40, subjects: 4, minutes: 120 };
 
-  /* A bank record -> the shape bank.js, cbt.js and the library already use. */
+  /* A bank record -> the shape bank.js, cbt.js and the library already use. The "QB-" prefix keeps its id apart from the
+     older built-in questions (bank-content.js), some of which are numbered the same way. */
   function toQuestion(item) {
     const reviewed = item.verification?.status === "approved" || item.verification?.status === "published";
     return {
-      id: item.id, exam: "JAMB", subject: item.subject, topic: item.topic, objective: item.learning_objective,
+      id: "QB-" + item.id, exam: "JAMB", subject: item.subject, topic: item.topic, objective: item.learning_objective,
       difficulty: LEVEL[item.difficulty], type: "objective", stem: item.question,
       options: LETTERS.map(letter => item.options[letter]), answer: LETTERS.indexOf(item.correct_answer),
       explanation: item.explanation, ...(item.passage_id ? { passageId: item.passage_id } : {}),

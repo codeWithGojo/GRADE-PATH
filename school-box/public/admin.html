@@ -75,6 +75,7 @@
                 <label>Minutes <input id="c-minutes" type="number" min="5" max="300" required></label>
               </div>
               <fieldset><legend id="c-subjects-legend">Subjects</legend><div id="c-subjects" class="checks"></div></fieldset>
+              <p class="hint" id="c-unreviewed" hidden></p>
               <p class="status" id="create-status" role="status"></p>
               <div class="actions"><button class="primary" type="submit">Create exam</button><a class="button" href="#/exams">Cancel</a></div>
             </form>
@@ -125,7 +126,7 @@
             </form>
           </div>
           <div class="card flush"><div class="card-head"><h2>Questions on this server</h2><small id="question-total"></small></div>
-            <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Subject</th><th scope="col">Questions</th></tr></thead><tbody id="question-rows"></tbody></table></div><div class="empty" id="questions-empty" hidden></div></div>
+            <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Subject</th><th scope="col">Questions</th><th scope="col">Not yet reviewed</th></tr></thead><tbody id="question-rows"></tbody></table></div><div class="empty" id="questions-empty" hidden></div></div>
         </section>
 
         <section class="view" data-view="staff" hidden>
