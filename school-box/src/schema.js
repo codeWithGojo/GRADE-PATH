@@ -22,6 +22,7 @@ function define({ table, text, int, ms, index, uniqueIndex, primaryKey }) {
     loginId: text("login_id").notNull(),
     pinHash: text("pin_hash").notNull(),
     role: text("role", { enum: ["admin", "teacher", "invigilator"] }).notNull(),
+    disabledAt: ms("disabled_at"), // set when an admin switches the account off; the history keeps its name
     ...synced()
   }, t => [uniqueIndex("staff_login").on(t.schoolId, t.loginId)]);
 

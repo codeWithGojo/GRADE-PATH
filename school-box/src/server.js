@@ -5,6 +5,7 @@ import { randomBytes } from "node:crypto";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { openDatabase } from "./db.js";
+import { normalLoginId } from "./credentials.js";
 import { sharedPath, questionPack } from "./shared.js";
 import { createExamService, ExamError, TEMPLATES } from "./exam-service.js";
 import { studentsFromCsv, studentsFromXlsx, questionsFromCsv, questionsFromXlsx } from "./import.js";
@@ -44,7 +45,7 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
 
   app.post("/api/login", (request, response) => {
     const { loginId = "", pin = "", device = "" } = request.body || {};
-    const key = String(loginId).toUpperCase();
+    const key = normalLoginId(loginId);
     const now = clock();
     const recent = (failures.get(key) || []).filter(at => now - at < FAILED_LOGIN_WINDOW_MS);
     if (recent.length >= FAILED_LOGIN_LIMIT) return response.status(429).json({ error: "Too many wrong PINs. Ask the invigilator for help." });
@@ -81,7 +82,7 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
 
   app.post("/api/staff/login", (request, response) => {
     const { loginId = "", pin = "" } = request.body || {};
-    const attempt = guard("STAFF:" + String(loginId).toUpperCase());
+    const attempt = guard("STAFF:" + normalLoginId(loginId));
     let who;
     try { who = service.staffLogin(loginId, pin); } catch (error) { attempt.fail(); throw error; }
     attempt.ok();
@@ -143,6 +144,39 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
   app.post("/api/staff/students/:studentId/reset-pin", staffAuth("invigilate"), (request, response) => {
     response.json(service.resetPin(String(request.params.studentId), request.staff.staffId));
   });
+  app.post("/api/staff/students", staffAuth("teach"), (request, response) => {
+    const { name, className, loginId } = request.body || {};
+    response.status(201).json({ cards: service.importStudents([{ name, className, loginId }], request.staff.staffId) });
+  });
+  app.get("/api/staff/students/:studentId", staffAuth("teach"), (request, response) => response.json(service.studentProfile(String(request.params.studentId))));
+
+  /* Overview for every role. systemStatus (backup, GradePath link) is supplied by the desktop app; null with `npm start`. */
+  app.get("/api/staff/overview", staffAuth("invigilate"), (request, response) => response.json({ ...service.overview(), system: api.systemStatus?.() ?? null }));
+
+  /* The signed-in person's own PIN. The wrong-PIN limit applies, and their other sign-ins end. */
+  app.post("/api/staff/me/pin", staffAuth("invigilate"), (request, response) => {
+    const attempt = guard("PIN:" + request.staff.staffId);
+    try { service.changeOwnPin(request.staff.staffId, request.body?.currentPin, request.body?.newPin); }
+    catch (error) { if (error.status === 401) { attempt.fail(); throw new ExamError(400, error.message); } throw error; }
+    attempt.ok();
+    for (const [token, who] of staffTokens) if (who.staffId === request.staff.staffId && who !== request.staff) staffTokens.delete(token);
+    response.json({ ok: true });
+  });
+
+  /* Staff accounts: admins only. PINs are returned once and never stored in readable form. */
+  app.get("/api/staff/team", staffAuth("admin"), (request, response) => response.json(service.listStaff()));
+  app.post("/api/staff/team", staffAuth("admin"), (request, response) => {
+    const { loginId, name, role } = request.body || {};
+    response.status(201).json(service.createStaff({ loginId, name, role }, request.staff.staffId));
+  });
+  app.post("/api/staff/team/:staffId/:action", staffAuth("admin"), (request, response, next) => {
+    const id = String(request.params.staffId), by = request.staff.staffId;
+    if (request.params.action === "reset-pin") { const result = service.resetStaffPin(id, by); signOutStaff(id); return response.json(result); }
+    if (!["disable", "enable"].includes(request.params.action)) return next();
+    service.setStaffDisabled(id, request.params.action === "disable", by);
+    signOutStaff(id);
+    response.json(service.listStaff());
+  });
   app.get("/api/staff/changes", staffAuth("admin"), (request, response) => response.json(service.changes()));
 
   app.get("/api/exams", auth, (request, response) => response.json(service.examsFor(request.student.studentId)));
@@ -183,8 +217,8 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
     for (const [token, who] of staffTokens) if (who.staffId === staffId) staffTokens.delete(token);
   }
 
-  return {
-    app, service, box, signOutStaff,
+  const api = {
+    app, service, box, signOutStaff, systemStatus: null,
     listen(port = 3000, host = "0.0.0.0") {
       beat = setInterval(() => service.heartbeat(), service.HEARTBEAT_MS);
       beat.unref?.();
@@ -204,6 +238,7 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
       box.close();
     }
   };
+  return api;
 }
 
 // Run directly (`npm start` / `node src/server.js`). Compare file paths, not a hand-built URL:

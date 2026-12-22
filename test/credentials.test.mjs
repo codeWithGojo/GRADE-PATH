@@ -54,3 +54,16 @@ test("remote databases must be reached over verified TLS", () => {
   assert.throws(() => assertSafeConnection("postgresql://u:p@ep-x.neon.tech/db?sslmode=require&uselibpqcompat=true"), /verify-full/);
   assert.throws(() => assertSafeConnection("not a url"), /valid/);
 });
+
+test("passwords are kept exactly as entered: spaces, special and Unicode characters are never changed", async () => {
+  const db = createDatabase(":memory:");
+  const samples = [" leading and trailing ", "two  inner  spaces", "s¥mb0ls <>&\"'\\%_;--", "ọ̀rọ̀ ìpamọ́ kan", "🔐🔐🔐 emoji pass", "tab\tinside pass"];
+  for (const [i, password] of samples.entries()) {
+    const email = `u${i}@example.com`;
+    await createUser(db, email, password);
+    await verifyUser(db, email, password);
+    await assert.rejects(verifyUser(db, email, password + " "), { status: 401 }, "an extra space is a different password");
+    if (password.trim() !== password) await assert.rejects(verifyUser(db, email, password.trim()), { status: 401 }, "an intended space still counts");
+    await assert.rejects(verifyUser(db, email, password.toUpperCase() + "x"), { status: 401 });
+  }
+});

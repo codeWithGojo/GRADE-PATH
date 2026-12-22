@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
@@ -14,7 +14,7 @@ try { ({ _electron: electronLauncher } = require("playwright")); } catch { /* no
 const run = process.env.SCHOOL_BOX_E2E === "1" && electronLauncher;
 
 test("desktop app: first admin, server with address and QR, backup, stop", { skip: !run && "set SCHOOL_BOX_E2E=1 (needs a display)" }, async () => {
-  const root = fileURLToPath(new URL("..", import.meta.url));
+  const root = resolve(fileURLToPath(new URL("..", import.meta.url))); // no trailing slash: it breaks quoting on Windows
   const userData = mkdtempSync(join(tmpdir(), "box-ud-")), usb = mkdtempSync(join(tmpdir(), "box-usb-"));
   const app = await electronLauncher.launch({ executablePath: require("electron"), args: ["--no-sandbox", "--user-data-dir=" + userData, root], env: { ...process.env, PORT: "3917" } });
   try {
