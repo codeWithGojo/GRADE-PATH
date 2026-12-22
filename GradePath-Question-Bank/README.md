@@ -34,6 +34,6 @@ close rewording) against this bank and GradePath's older questions. They cannot 
 
 ## Known gaps
 - Topic shares of the 800 are GradePath's own weighting. JAMB publishes a question breakdown only for some subjects (for example Use of English and Yoruba).
-- The Use of English syllabus sets 10 questions on a reading text but does not name it. The press reports *Wounds to Wings* (Samuel Adekoya) for 2027. No questions on it are written yet.
+- The Use of English syllabus sets 10 questions on a reading text but does not name it. The press reports *Wounds to Wings* (Samuel Adekoya) for 2027. 99 questions on it are written (Use of English batch 2), from a copy whose copyright page names JAMB.
 - Set books in Literature, Hausa, Igbo and Yoruba need the texts themselves. Hausa, Igbo, Yoruba, Arabic and French need a fluent reviewer.
 - Course-by-course subject requirements are not included; the app checks only the general rule and links to JAMB IBASS.

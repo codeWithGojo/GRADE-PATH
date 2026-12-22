@@ -5,10 +5,10 @@
  "subjects": [
   {
    "slug": "use-of-english",
-   "written": 153,
+   "written": 222,
    "approved": 0,
    "status": {
-    "pending_review": 153
+    "pending_review": 222
    }
   },
   {
@@ -63,9 +63,11 @@
   },
   {
    "slug": "literature-in-english",
-   "written": 0,
+   "written": 243,
    "approved": 0,
-   "status": {}
+   "status": {
+    "pending_review": 243
+   }
   },
   {
    "slug": "commerce",

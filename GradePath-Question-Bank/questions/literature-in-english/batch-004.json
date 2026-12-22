@@ -1,0 +1,1699 @@
+{
+ "subject": "Literature in English",
+ "batch": 4,
+ "passages": {
+  "LIT-B4-harmattan": {
+   "title": "An original poem",
+   "text": "The harmattan came like a creditor,\nKnocking at noon on every door.\nIt counted the leaves from the mango tree\nAnd cracked the lips of the village poor.\nBut the old well laughed in its throat of stone\nAnd lent us its last cool silver store."
+  }
+ },
+ "questions": [
+  {
+   "id": "LIT-1A-0001",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1A",
+   "topic": "Drama: types",
+   "subtopic": "Types of drama",
+   "question": "A play in which serious events that threaten disaster end happily is a",
+   "options": {
+    "A": "tragicomedy",
+    "B": "melodrama",
+    "C": "tragedy",
+    "D": "farce"
+   },
+   "correct_answer": "A",
+   "explanation": "A tragicomedy mixes the serious matter of tragedy with a happy or partly happy ending. A tragedy ends in disaster, usually with the death of the hero.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Distinguish the types of drama",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Tragicomedy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1A-0002",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1A",
+   "topic": "Drama: types",
+   "subtopic": "Types of drama",
+   "question": "A farce aims mainly to",
+   "options": {
+    "A": "arouse pity and fear in the audience",
+    "B": "teach the history of a nation or people",
+    "C": "present the lives of saints and martyrs",
+    "D": "provoke laughter through absurd situations"
+   },
+   "correct_answer": "D",
+   "explanation": "Farce depends on exaggeration, mistaken identity and physical humour. Pity and fear are the effects that Aristotle linked with tragedy.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Distinguish the types of drama",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Tragicomedy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1A-0003",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1A",
+   "topic": "Drama: types",
+   "subtopic": "Types of drama",
+   "question": "A play marked by exaggerated emotion, clear-cut heroes and villains and sensational events is a",
+   "options": {
+    "A": "mime",
+    "B": "opera",
+    "C": "monodrama",
+    "D": "melodrama"
+   },
+   "correct_answer": "D",
+   "explanation": "Melodrama appeals strongly to the feelings and keeps good and evil sharply apart. A mime uses action without words.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Distinguish the types of drama",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Tragicomedy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1A-0004",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1A",
+   "topic": "Drama: types",
+   "subtopic": "Types of drama",
+   "question": "A play performed without spoken words is a",
+   "options": {
+    "A": "comedy",
+    "B": "mime",
+    "C": "dialogue",
+    "D": "satire"
+   },
+   "correct_answer": "B",
+   "explanation": "In a mime, actors tell the story through gesture, movement and facial expression alone.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Distinguish the types of drama",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Tragicomedy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1A-0005",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1A",
+   "topic": "Drama: types",
+   "subtopic": "Types of drama",
+   "question": "The central character of a tragedy is usually called the",
+   "options": {
+    "A": "comic foil",
+    "B": "chorus leader",
+    "C": "tragic hero",
+    "D": "stock character"
+   },
+   "correct_answer": "C",
+   "explanation": "The tragic hero is a person of some importance who falls from good fortune to disaster, often because of a flaw or an error of judgement.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Distinguish the types of drama",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Tragicomedy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1B-0001",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1B",
+   "topic": "Drama: dramatic techniques",
+   "subtopic": "Dramatic techniques",
+   "question": "A speech in which a character alone on stage speaks his or her thoughts aloud is",
+   "options": {
+    "A": "a dialogue",
+    "B": "an epilogue",
+    "C": "a duologue",
+    "D": "a soliloquy"
+   },
+   "correct_answer": "D",
+   "explanation": "In a soliloquy the character is alone, or believes so, and lets the audience know private thoughts. A dialogue needs at least two speakers.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Identify dramatic techniques and their effects",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Dramatic Techniques (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1B-0002",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1B",
+   "topic": "Drama: dramatic techniques",
+   "subtopic": "Dramatic techniques",
+   "question": "Words spoken by a character for the audience to hear, but supposedly not heard by others on stage, are called",
+   "options": {
+    "A": "a chorus",
+    "B": "a prologue",
+    "C": "an aside",
+    "D": "a climax"
+   },
+   "correct_answer": "C",
+   "explanation": "An aside is a short remark that shares a secret thought with the audience while other characters are present.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Identify dramatic techniques and their effects",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Dramatic Techniques (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1B-0003",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1B",
+   "topic": "Drama: dramatic techniques",
+   "subtopic": "Dramatic techniques",
+   "question": "When the audience knows an important fact that a character does not know, the playwright is using",
+   "options": {
+    "A": "dramatic irony",
+    "B": "poetic justice",
+    "C": "comic relief",
+    "D": "stage direction"
+   },
+   "correct_answer": "A",
+   "explanation": "The gap between the audience's knowledge and the character's ignorance creates tension or humour. Poetic justice means that good is rewarded and evil punished.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify dramatic techniques and their effects",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Dramatic Techniques (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1B-0004",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1B",
+   "topic": "Drama: dramatic techniques",
+   "subtopic": "Dramatic techniques",
+   "question": "The instructions in a script that tell actors how to move or speak are",
+   "options": {
+    "A": "character sketches",
+    "B": "stage directions",
+    "C": "rhetorical questions",
+    "D": "dramatic monologues"
+   },
+   "correct_answer": "B",
+   "explanation": "Stage directions are usually printed in italics or brackets. They guide performance and are not spoken aloud.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Identify dramatic techniques and their effects",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Dramatic Techniques (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1B-0005",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1B",
+   "topic": "Drama: dramatic techniques",
+   "subtopic": "Dramatic techniques",
+   "question": "The point of greatest tension in the plot of a play is the",
+   "options": {
+    "A": "exposition",
+    "B": "denouement",
+    "C": "climax",
+    "D": "prologue"
+   },
+   "correct_answer": "C",
+   "explanation": "The climax is the turning point towards which the action rises. The exposition introduces the situation, and the denouement settles the remaining matters.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify dramatic techniques and their effects",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Dramatic Techniques (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1B-0006",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1B",
+   "topic": "Drama: dramatic techniques",
+   "subtopic": "Dramatic techniques",
+   "question": "The part of a play in which the complications of the plot are finally resolved is the",
+   "options": {
+    "A": "denouement",
+    "B": "exposition",
+    "C": "rising action",
+    "D": "conflict"
+   },
+   "correct_answer": "A",
+   "explanation": "Denouement comes from a French word for untying. It follows the climax and gathers the loose ends of the story.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify dramatic techniques and their effects",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Dramatic Techniques (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1B-0007",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1B",
+   "topic": "Drama: dramatic techniques",
+   "subtopic": "Dramatic techniques",
+   "question": "Tragic flaw is another term for",
+   "options": {
+    "A": "hamartia",
+    "B": "hubris",
+    "C": "catharsis",
+    "D": "anagnorisis"
+   },
+   "correct_answer": "A",
+   "explanation": "Hamartia is the error or weakness that brings a tragic hero down. Hubris, or excessive pride, is only one example of such a flaw.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify dramatic techniques and their effects",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Dramatic Techniques (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1B-0008",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1B",
+   "topic": "Drama: dramatic techniques",
+   "subtopic": "Dramatic techniques",
+   "question": "The release of pity and fear felt by an audience at the end of a tragedy is",
+   "options": {
+    "A": "suspense",
+    "B": "hubris",
+    "C": "parody",
+    "D": "catharsis"
+   },
+   "correct_answer": "D",
+   "explanation": "Aristotle used the word catharsis for this cleansing of the emotions. Suspense is anxious uncertainty about what will happen next.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify dramatic techniques and their effects",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Dramatic Techniques (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1B-0009",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1B",
+   "topic": "Drama: dramatic techniques",
+   "subtopic": "Dramatic techniques",
+   "question": "A group of performers who comment on the action of a play is called the",
+   "options": {
+    "A": "chorus",
+    "B": "cast",
+    "C": "crew",
+    "D": "audience"
+   },
+   "correct_answer": "A",
+   "explanation": "The chorus is well known from Greek drama, and African playwrights also use it. The cast means all the actors in a play.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify dramatic techniques and their effects",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Dramatic Techniques (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2A-0001",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2A",
+   "topic": "Prose: types",
+   "subtopic": "Types of prose",
+   "question": "A person's written account of his or her own life is",
+   "options": {
+    "A": "a biography",
+    "B": "a novella",
+    "C": "an autobiography",
+    "D": "an allegory"
+   },
+   "correct_answer": "C",
+   "explanation": "Auto means self. A biography is the story of someone's life written by another person.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Distinguish the types of prose",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Prose fiction (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2A-0002",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2A",
+   "topic": "Prose: types",
+   "subtopic": "Types of prose",
+   "question": "A novel that follows the growth of its main character from youth to maturity is",
+   "options": {
+    "A": "an epistolary novel",
+    "B": "a Bildungsroman",
+    "C": "a picaresque novel",
+    "D": "a Gothic novel"
+   },
+   "correct_answer": "B",
+   "explanation": "Bildungsroman is a German term for a novel of formation or education. An epistolary novel is told through letters.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Distinguish the types of prose",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Prose fiction (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2A-0003",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2A",
+   "topic": "Prose: types",
+   "subtopic": "Types of prose",
+   "question": "A novel told mainly through letters is described as",
+   "options": {
+    "A": "historical",
+    "B": "picaresque",
+    "C": "satirical",
+    "D": "epistolary"
+   },
+   "correct_answer": "D",
+   "explanation": "The word comes from epistle, meaning letter. A picaresque novel follows the adventures of a roguish hero.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Distinguish the types of prose",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Prose fiction (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2A-0004",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2A",
+   "topic": "Prose: types",
+   "subtopic": "Types of prose",
+   "question": "A prose narrative that is longer than a short story but shorter than a novel is",
+   "options": {
+    "A": "a fable",
+    "B": "a novella",
+    "C": "an essay",
+    "D": "a memoir"
+   },
+   "correct_answer": "B",
+   "explanation": "A novella has more room for development than a short story but keeps a narrower focus than a full novel.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Distinguish the types of prose",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Prose fiction (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2A-0005",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2A",
+   "topic": "Prose: types",
+   "subtopic": "Types of prose",
+   "question": "Which of the following is non-fiction?",
+   "options": {
+    "A": "A biography",
+    "B": "A fable",
+    "C": "A novella",
+    "D": "A folktale"
+   },
+   "correct_answer": "A",
+   "explanation": "A biography deals with the life of a real person. The other three are imagined narratives.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Distinguish the types of prose",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Prose fiction (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2B-0001",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2B",
+   "topic": "Prose: narrative techniques",
+   "subtopic": "Narrative techniques",
+   "question": "A story told by a character who uses \"I\" is written from the",
+   "options": {
+    "A": "omniscient point of view",
+    "B": "objective point of view",
+    "C": "second-person point of view",
+    "D": "first-person point of view"
+   },
+   "correct_answer": "D",
+   "explanation": "The first-person narrator takes part in the story or observes it from inside. The reader learns only what that narrator knows.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Identify narrative techniques in prose",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Narrative Techniques (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2B-0002",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2B",
+   "topic": "Prose: narrative techniques",
+   "subtopic": "Narrative techniques",
+   "question": "A narrator who knows the thoughts and feelings of all the characters is",
+   "options": {
+    "A": "unreliable",
+    "B": "limited",
+    "C": "anonymous",
+    "D": "omniscient"
+   },
+   "correct_answer": "D",
+   "explanation": "Omniscient means all-knowing. A limited narrator follows the mind of only one character.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify narrative techniques in prose",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Narrative Techniques (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2B-0003",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2B",
+   "topic": "Prose: narrative techniques",
+   "subtopic": "Narrative techniques",
+   "question": "An interruption of a story to present an earlier event is a",
+   "options": {
+    "A": "flashback",
+    "B": "foreshadowing",
+    "C": "cliffhanger",
+    "D": "subplot"
+   },
+   "correct_answer": "A",
+   "explanation": "A flashback takes the reader back in time. Foreshadowing does the opposite by hinting at what is still to come.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Identify narrative techniques in prose",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Narrative Techniques (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2B-0004",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2B",
+   "topic": "Prose: narrative techniques",
+   "subtopic": "Narrative techniques",
+   "question": "Hints given early in a story about events that will happen later are examples of",
+   "options": {
+    "A": "flashback",
+    "B": "foreshadowing",
+    "C": "digression",
+    "D": "exposition"
+   },
+   "correct_answer": "B",
+   "explanation": "Foreshadowing prepares the reader and builds expectation. Exposition gives background information at the start.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify narrative techniques in prose",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Narrative Techniques (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2B-0005",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2B",
+   "topic": "Prose: narrative techniques",
+   "subtopic": "Narrative techniques",
+   "question": "The technique that presents a character's flow of thoughts as they occur is",
+   "options": {
+    "A": "omniscient narration",
+    "B": "reported dialogue",
+    "C": "authorial intrusion",
+    "D": "stream of consciousness"
+   },
+   "correct_answer": "D",
+   "explanation": "The writer follows the mind's movement, often without normal punctuation or logical order. Authorial intrusion happens when the writer comments directly to the reader.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify narrative techniques in prose",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Narrative Techniques (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2B-0006",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2B",
+   "topic": "Prose: narrative techniques",
+   "subtopic": "Narrative techniques",
+   "question": "The time and place in which a story happens make up its",
+   "options": {
+    "A": "theme",
+    "B": "plot",
+    "C": "setting",
+    "D": "tone"
+   },
+   "correct_answer": "C",
+   "explanation": "Setting includes the physical place, the period and the social background. The plot is the arrangement of events.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify narrative techniques in prose",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Narrative Techniques (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2B-0007",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2B",
+   "topic": "Prose: narrative techniques",
+   "subtopic": "Narrative techniques",
+   "question": "Which statement best defines the plot of a novel?",
+   "options": {
+    "A": "The moral lesson that it teaches",
+    "B": "The place in which it is set",
+    "C": "The ordered sequence of its events",
+    "D": "The words spoken by its hero"
+   },
+   "correct_answer": "C",
+   "explanation": "Plot is concerned with how events are arranged and linked by cause and effect. The lesson belongs to theme.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify narrative techniques in prose",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Narrative Techniques (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2B-0008",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2B",
+   "topic": "Prose: narrative techniques",
+   "subtopic": "Narrative techniques",
+   "question": "A character who changes in the course of a story is described as",
+   "options": {
+    "A": "dynamic",
+    "B": "flat",
+    "C": "static",
+    "D": "stock"
+   },
+   "correct_answer": "A",
+   "explanation": "A dynamic character grows or is altered by experience. A static character remains the same, and a flat one shows only a single trait.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify narrative techniques in prose",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Narrative Techniques (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3A-0001",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3A",
+   "topic": "Poetry: types",
+   "subtopic": "Types of poetry",
+   "question": "A poem of fourteen lines is",
+   "options": {
+    "A": "an ode",
+    "B": "a sonnet",
+    "C": "a ballad",
+    "D": "an epic"
+   },
+   "correct_answer": "B",
+   "explanation": "The sonnet has fourteen lines, usually in iambic pentameter. An epic is a very long narrative poem about heroic deeds.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Distinguish the types of poetry",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Panegyric (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3A-0002",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3A",
+   "topic": "Poetry: types",
+   "subtopic": "Types of poetry",
+   "question": "A poem that mourns the dead is",
+   "options": {
+    "A": "a lyric",
+    "B": "an elegy",
+    "C": "a panegyric",
+    "D": "a limerick"
+   },
+   "correct_answer": "B",
+   "explanation": "An elegy expresses sorrow for a death or a loss. A panegyric praises someone.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Distinguish the types of poetry",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Panegyric (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3A-0003",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3A",
+   "topic": "Poetry: types",
+   "subtopic": "Types of poetry",
+   "question": "A poem written to praise a person is",
+   "options": {
+    "A": "a dirge",
+    "B": "a lampoon",
+    "C": "an elegy",
+    "D": "a panegyric"
+   },
+   "correct_answer": "D",
+   "explanation": "Panegyric poetry, like the African praise poem, celebrates a person's qualities or deeds. A lampoon attacks its subject with ridicule.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Distinguish the types of poetry",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Panegyric (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3A-0004",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3A",
+   "topic": "Poetry: types",
+   "subtopic": "Types of poetry",
+   "question": "A long narrative poem that celebrates the deeds of a hero is",
+   "options": {
+    "A": "an epic",
+    "B": "a sonnet",
+    "C": "a lullaby",
+    "D": "an epigram"
+   },
+   "correct_answer": "A",
+   "explanation": "Epics such as Sundiata and the Odyssey tell of great heroes in an elevated style. An epigram is very short and witty.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Distinguish the types of poetry",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Panegyric (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3A-0005",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3A",
+   "topic": "Poetry: types",
+   "subtopic": "Types of poetry",
+   "question": "A narrative poem with short stanzas and a refrain, traditionally sung, is",
+   "options": {
+    "A": "an ode",
+    "B": "a sonnet",
+    "C": "a ballad",
+    "D": "an epitaph"
+   },
+   "correct_answer": "C",
+   "explanation": "Ballads tell a story in simple language and often repeat lines. An epitaph is a short text for a tomb.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Distinguish the types of poetry",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Panegyric (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3A-0006",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3A",
+   "topic": "Poetry: types",
+   "subtopic": "Types of poetry",
+   "question": "Poetry that has no regular rhyme or metre is known as",
+   "options": {
+    "A": "blank verse",
+    "B": "heroic couplet",
+    "C": "terza rima",
+    "D": "free verse"
+   },
+   "correct_answer": "D",
+   "explanation": "Free verse follows the natural rhythm of speech. Blank verse has a regular metre although it does not rhyme.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Distinguish the types of poetry",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Panegyric (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3B-0001",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3B",
+   "topic": "Poetry: poetic devices",
+   "subtopic": "Poetic devices",
+   "question": "Two successive lines of verse that rhyme are called a",
+   "options": {
+    "A": "quatrain",
+    "B": "sestet",
+    "C": "couplet",
+    "D": "tercet"
+   },
+   "correct_answer": "C",
+   "explanation": "A couplet is a pair of rhyming lines. A quatrain has four lines, a tercet three and a sestet six.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Identify poetic devices and their effects",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Poetic devices (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3B-0002",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3B",
+   "topic": "Poetry: poetic devices",
+   "subtopic": "Poetic devices",
+   "question": "The continuation of a sentence from one line of a poem to the next without a pause is",
+   "options": {
+    "A": "caesura",
+    "B": "refrain",
+    "C": "enjambment",
+    "D": "assonance"
+   },
+   "correct_answer": "C",
+   "explanation": "Enjambment is also called a run-on line. A caesura is a pause within a line.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify poetic devices and their effects",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Poetic devices (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3B-0003",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3B",
+   "topic": "Poetry: poetic devices",
+   "subtopic": "Poetic devices",
+   "question": "A pause within a line of poetry is a",
+   "options": {
+    "A": "couplet",
+    "B": "stanza",
+    "C": "caesura",
+    "D": "refrain"
+   },
+   "correct_answer": "C",
+   "explanation": "The caesura is often marked by punctuation in the middle of a line. A refrain is a repeated line or group of lines.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify poetic devices and their effects",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Poetic devices (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3B-0004",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3B",
+   "topic": "Poetry: poetic devices",
+   "subtopic": "Poetic devices",
+   "question": "In the phrase \"the deep green sea beneath the trees\", the repeated vowel sound is an example of",
+   "options": {
+    "A": "pun",
+    "B": "irony",
+    "C": "consonance",
+    "D": "assonance"
+   },
+   "correct_answer": "D",
+   "explanation": "The long vowel in deep, green, sea, beneath and trees is repeated. Consonance would be the repetition of consonant sounds.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify poetic devices and their effects",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Poetic devices (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3B-0005",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3B",
+   "topic": "Poetry: poetic devices",
+   "subtopic": "Poetic devices",
+   "question": "\"The bees buzzed and the leaves rustled.\" The words \"buzzed\" and \"rustled\" are examples of",
+   "options": {
+    "A": "metaphor",
+    "B": "oxymoron",
+    "C": "onomatopoeia",
+    "D": "allusion"
+   },
+   "correct_answer": "C",
+   "explanation": "Onomatopoeia is the use of words that imitate the sounds they name.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Identify poetic devices and their effects",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Poetic devices (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3B-0006",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3B",
+   "topic": "Poetry: poetic devices",
+   "subtopic": "Poetic devices",
+   "question": "A regular pattern of stressed and unstressed syllables in poetry is called",
+   "options": {
+    "A": "rhyme",
+    "B": "diction",
+    "C": "metre",
+    "D": "imagery"
+   },
+   "correct_answer": "C",
+   "explanation": "Metre is measured in feet, such as the iamb. Rhyme concerns similar sounds, usually at the ends of lines.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify poetic devices and their effects",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Poetic devices (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3B-0007",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3B",
+   "topic": "Poetry: poetic devices",
+   "subtopic": "Poetic devices",
+   "question": "One unstressed syllable followed by one stressed syllable forms",
+   "options": {
+    "A": "a trochee",
+    "B": "an iamb",
+    "C": "a dactyl",
+    "D": "a spondee"
+   },
+   "correct_answer": "B",
+   "explanation": "The word belong has this pattern. A trochee is the reverse, with the stressed syllable first.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify poetic devices and their effects",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Poetic devices (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-4-0001",
+   "subject": "Literature in English",
+   "topic_code": "LIT-4",
+   "topic": "General literary terms and principles",
+   "subtopic": "Literary terms",
+   "question": "\"The classroom was a furnace that afternoon.\" The figure of speech is",
+   "options": {
+    "A": "metaphor",
+    "B": "simile",
+    "C": "irony",
+    "D": "euphemism"
+   },
+   "correct_answer": "A",
+   "explanation": "The classroom is directly said to be a furnace, without like or as. The comparison suggests very great heat.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Identify and explain general literary terms",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: GENERAL LITERARY TERMS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-4-0002",
+   "subject": "Literature in English",
+   "topic_code": "LIT-4",
+   "topic": "General literary terms and principles",
+   "subtopic": "Literary terms",
+   "question": "\"He is an honest thief.\" The expression \"honest thief\" is an example of",
+   "options": {
+    "A": "litotes",
+    "B": "oxymoron",
+    "C": "synecdoche",
+    "D": "hyperbole"
+   },
+   "correct_answer": "B",
+   "explanation": "An oxymoron places two contradictory words side by side. The contrast draws attention to a mixed character.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify and explain general literary terms",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: GENERAL LITERARY TERMS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-4-0003",
+   "subject": "Literature in English",
+   "topic_code": "LIT-4",
+   "topic": "General literary terms and principles",
+   "subtopic": "Literary terms",
+   "question": "\"Many hands are needed on the farm.\" The word \"hands\" stands for workers. This is an example of",
+   "options": {
+    "A": "simile",
+    "B": "paradox",
+    "C": "synecdoche",
+    "D": "alliteration"
+   },
+   "correct_answer": "C",
+   "explanation": "In synecdoche a part stands for the whole, or the whole for a part. Here a part of the body represents the whole person.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify and explain general literary terms",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: GENERAL LITERARY TERMS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-4-0004",
+   "subject": "Literature in English",
+   "topic_code": "LIT-4",
+   "topic": "General literary terms and principles",
+   "subtopic": "Literary terms",
+   "question": "\"She is not a bad singer at all,\" meaning that she sings very well, is an example of",
+   "options": {
+    "A": "hyperbole",
+    "B": "metonymy",
+    "C": "apostrophe",
+    "D": "litotes"
+   },
+   "correct_answer": "D",
+   "explanation": "Litotes affirms something by denying its opposite. It is a kind of understatement.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify and explain general literary terms",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: GENERAL LITERARY TERMS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-4-0005",
+   "subject": "Literature in English",
+   "topic_code": "LIT-4",
+   "topic": "General literary terms and principles",
+   "subtopic": "Literary terms",
+   "question": "\"The old man passed away last night.\" The expression \"passed away\" is",
+   "options": {
+    "A": "a euphemism",
+    "B": "a paradox",
+    "C": "a pun",
+    "D": "a simile"
+   },
+   "correct_answer": "A",
+   "explanation": "A euphemism is a mild phrase used in place of one that seems harsh. Passed away softens the word died.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify and explain general literary terms",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: GENERAL LITERARY TERMS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-4-0006",
+   "subject": "Literature in English",
+   "topic_code": "LIT-4",
+   "topic": "General literary terms and principles",
+   "subtopic": "Literary terms",
+   "question": "\"The child is father of the man.\" This statement seems impossible but expresses a truth. It is",
+   "options": {
+    "A": "a paradox",
+    "B": "a simile",
+    "C": "a litotes",
+    "D": "an anticlimax"
+   },
+   "correct_answer": "A",
+   "explanation": "A paradox appears to contradict itself but makes sense on reflection. Our childhood shapes the adults we become.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify and explain general literary terms",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: GENERAL LITERARY TERMS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-4-0007",
+   "subject": "Literature in English",
+   "topic_code": "LIT-4",
+   "topic": "General literary terms and principles",
+   "subtopic": "Literary terms",
+   "question": "A brief reference in a work to a well-known person, place, event or text is",
+   "options": {
+    "A": "an illusion",
+    "B": "an allegory",
+    "C": "an allusion",
+    "D": "an aside"
+   },
+   "correct_answer": "C",
+   "explanation": "Calling a wise judge a Solomon is an allusion to the Bible. An illusion is a false appearance, and an allegory is a whole story with a hidden meaning.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Identify and explain general literary terms",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: GENERAL LITERARY TERMS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-4-0008",
+   "subject": "Literature in English",
+   "topic_code": "LIT-4",
+   "topic": "General literary terms and principles",
+   "subtopic": "Literary terms",
+   "question": "The main character in a work of literature is the",
+   "options": {
+    "A": "antagonist",
+    "B": "protagonist",
+    "C": "narrator",
+    "D": "foil"
+   },
+   "correct_answer": "B",
+   "explanation": "The antagonist opposes the protagonist. A foil is a character whose qualities contrast with those of another.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify and explain general literary terms",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: GENERAL LITERARY TERMS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-4-0009",
+   "subject": "Literature in English",
+   "topic_code": "LIT-4",
+   "topic": "General literary terms and principles",
+   "subtopic": "Literary terms",
+   "question": "A character whose qualities contrast with and highlight those of another character is",
+   "options": {
+    "A": "a chorus",
+    "B": "a persona",
+    "C": "a villain",
+    "D": "a foil"
+   },
+   "correct_answer": "D",
+   "explanation": "The contrast makes the other character's traits clearer. The foil need not be wicked, so villain is wrong.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify and explain general literary terms",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: GENERAL LITERARY TERMS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-4-0010",
+   "subject": "Literature in English",
+   "topic_code": "LIT-4",
+   "topic": "General literary terms and principles",
+   "subtopic": "Literary terms",
+   "question": "The use of ridicule or humour to expose human folly and vice is",
+   "options": {
+    "A": "elegy",
+    "B": "satire",
+    "C": "romance",
+    "D": "eulogy"
+   },
+   "correct_answer": "B",
+   "explanation": "Satire aims at correction through laughter or scorn. A eulogy is a speech or poem of praise, often for the dead.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify and explain general literary terms",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: GENERAL LITERARY TERMS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-4-0011",
+   "subject": "Literature in English",
+   "topic_code": "LIT-4",
+   "topic": "General literary terms and principles",
+   "subtopic": "Literary terms",
+   "question": "\"I came, I saw, I conquered.\" The arrangement of ideas in rising order of importance is",
+   "options": {
+    "A": "bathos",
+    "B": "irony",
+    "C": "euphemism",
+    "D": "climax"
+   },
+   "correct_answer": "D",
+   "explanation": "In rhetoric, climax means arranging ideas so that each is stronger than the last. Bathos is a sudden drop from the serious to the trivial.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify and explain general literary terms",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: GENERAL LITERARY TERMS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-4-0012",
+   "subject": "Literature in English",
+   "topic_code": "LIT-4",
+   "topic": "General literary terms and principles",
+   "subtopic": "Literary terms",
+   "question": "The central idea explored in a literary work is its",
+   "options": {
+    "A": "setting",
+    "B": "theme",
+    "C": "plot",
+    "D": "diction"
+   },
+   "correct_answer": "B",
+   "explanation": "A theme, such as ambition or justice, is what the work says about life. Diction is the writer's choice of words.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify and explain general literary terms",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: GENERAL LITERARY TERMS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-4-0013",
+   "subject": "Literature in English",
+   "topic_code": "LIT-4",
+   "topic": "General literary terms and principles",
+   "subtopic": "Literary terms",
+   "question": "The person who speaks in a poem, who may not be the poet, is the",
+   "options": {
+    "A": "protagonist",
+    "B": "persona",
+    "C": "playwright",
+    "D": "patron"
+   },
+   "correct_answer": "B",
+   "explanation": "The persona is the voice created by the poet. We should not assume that every experience in a poem belongs to the poet.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify and explain general literary terms",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: GENERAL LITERARY TERMS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0001",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen poetry",
+   "question": "In the first line, the harmattan is compared with a creditor to suggest that it",
+   "options": {
+    "A": "brings money to the village",
+    "B": "is always welcomed as a friend",
+    "C": "arrives only at night",
+    "D": "comes to take things away"
+   },
+   "correct_answer": "D",
+   "explanation": "A creditor comes to collect what is owed. The harmattan takes the leaves and dries the lips of the people, so the simile stresses loss.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Identify devices and interpret an unseen extract",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B4-harmattan",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0002",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen poetry",
+   "question": "The figure of speech in \"came like a creditor\" is",
+   "options": {
+    "A": "simile",
+    "B": "metaphor",
+    "C": "irony",
+    "D": "litotes"
+   },
+   "correct_answer": "A",
+   "explanation": "The comparison is made with the word like. A metaphor would say directly that the harmattan was a creditor.",
+   "difficulty": "easy",
+   "skill": "interpretation",
+   "learning_objective": "Identify devices and interpret an unseen extract",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B4-harmattan",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0003",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen poetry",
+   "question": "\"It counted the leaves from the mango tree\" means that the harmattan",
+   "options": {
+    "A": "made the tree grow new leaves",
+    "B": "helped the farmer with his harvest",
+    "C": "made the leaves fall",
+    "D": "hid behind the tree"
+   },
+   "correct_answer": "C",
+   "explanation": "The picture of a creditor counting continues here. The dry wind takes the leaves off one after another.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Identify devices and interpret an unseen extract",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B4-harmattan",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0004",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen poetry",
+   "question": "\"But the old well laughed in its throat of stone\" contains",
+   "options": {
+    "A": "euphemism",
+    "B": "personification",
+    "C": "paradox",
+    "D": "allusion"
+   },
+   "correct_answer": "B",
+   "explanation": "The well is given the human ability to laugh and a human throat. The sound of water in the stone shaft suggests the laughter.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Identify devices and interpret an unseen extract",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B4-harmattan",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0005",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen poetry",
+   "question": "The \"last cool silver store\" refers to",
+   "options": {
+    "A": "water",
+    "B": "coins",
+    "C": "moonlight",
+    "D": "grain"
+   },
+   "correct_answer": "A",
+   "explanation": "The well lends it to the people, and it is cool and silver in appearance. The word store also suits the money images in the poem.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Identify devices and interpret an unseen extract",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B4-harmattan",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0006",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen poetry",
+   "question": "The word \"But\" at the beginning of the fifth line marks a change from",
+   "options": {
+    "A": "hardship to relief",
+    "B": "night to morning",
+    "C": "laughter to tears",
+    "D": "wealth to poverty"
+   },
+   "correct_answer": "A",
+   "explanation": "The first four lines describe the harsh wind. The last two show the well giving comfort, so the mood becomes hopeful.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Identify devices and interpret an unseen extract",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B4-harmattan",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0007",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen poetry",
+   "question": "The images of a creditor, counting, lending and a store are all drawn from",
+   "options": {
+    "A": "medicine",
+    "B": "finance",
+    "C": "warfare",
+    "D": "marriage"
+   },
+   "correct_answer": "B",
+   "explanation": "These words belong to the world of money. By using them together, the poet sets the greedy wind against the generous well.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Identify devices and interpret an unseen extract",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B4-harmattan",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

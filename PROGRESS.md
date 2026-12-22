@@ -2,7 +2,20 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: JAMB 2027 question bank, foundation and first batches (22 Dec 2026)
+## Latest checkpoint: question bank, set books and second English round (22 Dec 2026)
+- **Branch:** `feat/jamb-question-bank`, pushed to GitHub. No pull request opened.
+- **Done:** 411 more questions, 664 in all, **0 approved, 0 published**. Use of English 222 (99 on *Wounds to Wings*, the full share),
+  Literature in English 243 (*The Marriage of Anansewa* 67, *Antony and Cleopatra* 67, poems 49, literary terms and an unseen poem 60).
+  The compiler now refuses a batch where the correct option is the longest one more than 40% of the time.
+- **Sources:** *Wounds to Wings* read from the owner's scan (its copyright page names JAMB). Anansewa read from a 2013 stage script edited by
+  D. Glikpoe, so a teacher should check it against the published play. Poems (batch 3) were written without the texts to hand: check them against the anthology.
+- **Owner decision:** the set books and the reading text must appear in the bank.
+- **Blocked until the texts are supplied:** *So the Path Does Not Die*, *Redemption Road*, *Path of Lucas*; the poems *New Tongue*,
+  *Hearty Garlands*, *The Breast of the Sea*, *The Stone*; the Hausa, Igbo and Yoruba set texts.
+- **Last checks:** lint 152 files, `npm test` 186/186, build 65 files and 17 pages.
+- **Exact next step:** Use of English batch 4 (oral forms and cloze are the emptiest, see `reports/coverage-use-of-english.md`), then Mathematics batch 2.
+
+## Checkpoint: JAMB 2027 question bank, foundation and first batches (22 Dec 2026)
 - **Branch:** `feat/jamb-question-bank`, cut from `feat/upgrade-1-school-box` @ `1c83a54` (contains `main`). Not pushed.
 - **Done:** `GradePath-Question-Bank/` (25-subject catalogue, syllabus records, 550 topics mapped to 800 per subject, reports),
   `scripts/qbank/` (syllabus, compile, report, review, pack), `qbank.js`. 253 questions written and passing the automatic checks:

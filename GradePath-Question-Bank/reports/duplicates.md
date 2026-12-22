@@ -7,3 +7,4 @@ Compares every question with the rest of its subject and with GradePath's older 
 - Physics: none
 - Chemistry: none
 - Biology: none
+- Literature in English: none

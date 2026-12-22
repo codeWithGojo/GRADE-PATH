@@ -4,7 +4,7 @@
 
 | Subject | Target | Written | Approved | Still to write | Status |
 |---|---|---|---|---|---|
-| Use of English | 800 | 153 | 0 | 647 | In progress |
+| Use of English | 800 | 222 | 0 | 578 | In progress |
 | Mathematics | 800 | 50 | 0 | 750 | In progress |
 | Physics | 800 | 49 | 0 | 751 | In progress |
 | Chemistry | 800 | 49 | 0 | 751 | In progress |
@@ -12,7 +12,7 @@
 | Agricultural Science | 800 | 0 | 0 | 800 | Not started |
 | Economics | 800 | 0 | 0 | 800 | Not started |
 | Government | 800 | 0 | 0 | 800 | Not started |
-| Literature in English | 800 | 0 | 0 | 800 | Not started |
+| Literature in English | 800 | 243 | 0 | 557 | In progress |
 | Commerce | 800 | 0 | 0 | 800 | Not started |
 | Principles of Accounts | 800 | 0 | 0 | 800 | Not started |
 | Geography | 800 | 0 | 0 | 800 | Not started |
@@ -29,4 +29,4 @@
 | Hausa | 800 | 0 | 0 | 800 | Not started |
 | Igbo | 800 | 0 | 0 | 800 | Not started |
 | Yoruba | 800 | 0 | 0 | 800 | Not started |
-| **Total** | **20000** | **352** | **0** | **19648** | |
+| **Total** | **20000** | **664** | **0** | **19336** | |

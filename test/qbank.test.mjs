@@ -119,3 +119,11 @@ test("combinations: Use of English plus three different UTME subjects", () => {
   assert.match(Q.checkCombination(["Use of English", "Physics"], names), /three other/);
   assert.equal(60 + 3 * 40, ["Use of English", "a", "b", "c"].reduce((n, s) => n + Q.questionsFor(s), 0));
 });
+
+test("a batch where the longest option is usually right is refused", () => {
+  const sheet = right => ({ passages: {}, rows: Array.from({ length: 20 }, (_, i) => ({ code: "GRAM", subtopic: "s", objective: "o", difficulty: "easy", skill: "knowledge",
+    question: `Question ${i}`, correct: right, wrong: ["one", "two", "three"], explanation: "x".repeat(70) })) });
+  const flagged = right => build("use-of-english", sheet(right), []).problems.some(p => /the limit is 40%/.test(p));
+  assert.equal(flagged("a much longer option"), true);
+  assert.equal(flagged("six"), false);
+});
