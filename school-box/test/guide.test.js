@@ -26,3 +26,15 @@ test("students can find the guide before an exam, and see the keys during one", 
   assert.equal(html.split('href="/guide.html"').length - 1, 2);
   assert.match(html, /class="key-help"/);
 });
+
+test("the lesson video, its picture and its captions ship with the app", async () => {
+  const box = createServer(), http = await box.listen(0, "127.0.0.1"), base = "http://127.0.0.1:" + http.address().port + "/";
+  try {
+    const html = page("guide.html");
+    for (const [file, type] of [["media/exam-keys.mp4", "video/mp4"], ["media/exam-keys.png", "image/png"], ["media/exam-keys.vtt", "text/vtt"]]) {
+      assert.ok(html.includes('"' + file + '"'));
+      const response = await fetch(base + file, { method: "HEAD" });
+      assert.equal(response.status, 200); assert.ok(response.headers.get("content-type").startsWith(type));
+    }
+  } finally { await box.close(); }
+});

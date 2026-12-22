@@ -183,7 +183,7 @@ function captions(plan) {
       else cues.push(open = { from: s.cues[i], to, text, start: s.start });
     });
   }
-  writeFileSync(join(media, "exam-keys.vtt"), "WEBVTT\n\n" + cues.map(c => stamp(c.start + c.from) + " --> " + stamp(c.start + c.to) + "\n" + c.text).join("\n\n") + "\n");
+  writeFileSync(join(media, "exam-keys.vtt"), "WEBVTT\n\n" + cues.map(c => stamp(c.start + c.from) + " --> " + stamp(c.start + c.to) + " line:0\n" + c.text).join("\n\n") + "\n");
 }
 
 const spoken = voice(), screens = await capture(), plan = timeline(spoken), frames = await draw(screens, plan);

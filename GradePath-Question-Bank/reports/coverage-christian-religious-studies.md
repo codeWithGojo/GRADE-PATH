@@ -40,20 +40,20 @@ Each topic heading was found in JAMB's 2027 syllabus PDF at the page shown.
 | CRS-C17 | The Holy Spirit and the mission of the church | 8 | 17 | 5 |
 | CRS-C18 | Opposition to the gospel message | 8 | 17 | 7 |
 | CRS-C19 | Mission to the Gentiles | 9 | 17 | 8 |
-| CRS-D1 | Justification by faith | 9 | 17 | 3 |
-| CRS-D2 | The law and grace | 9 | 8 | 3 |
-| CRS-D3 | New life in Christ | 9 | 17 | 3 |
-| CRS-D4 | Christians as joint heirs with Christ | 9 | 8 | 2 |
-| CRS-D5 | Humility | 9 | 8 | 2 |
-| CRS-D6 | Forgiveness | 3 | 8 | 3 |
-| CRS-D7 | Spiritual gifts | 10 | 17 | 3 |
-| CRS-D8 | Christian giving | 10 | 8 | 3 |
-| CRS-D9 | Civic responsibility | 10 | 8 | 2 |
-| CRS-D10 | Dignity of labour | 10 | 8 | 2 |
-| CRS-D11 | The second coming of Christ | 10 | 8 | 3 |
-| CRS-D12 | Impartiality | 10 | 8 | 2 |
-| CRS-D13 | Effective prayer | 10 | 8 | 3 |
-| CRS-D14 | Christian living in the community | 11 | 8 | 2 |
-| CRS-D15 | Corruption | 11 | 8 | 2 |
-| CRS-D16 | Sexual immorality | 11 | 8 | 2 |
-| | **Total** | | **800** | **317** |
+| CRS-D1 | Justification by faith | 9 | 17 | 7 |
+| CRS-D2 | The law and grace | 9 | 8 | 6 |
+| CRS-D3 | New life in Christ | 9 | 17 | 7 |
+| CRS-D4 | Christians as joint heirs with Christ | 9 | 8 | 5 |
+| CRS-D5 | Humility | 9 | 8 | 5 |
+| CRS-D6 | Forgiveness | 3 | 8 | 6 |
+| CRS-D7 | Spiritual gifts | 10 | 17 | 6 |
+| CRS-D8 | Christian giving | 10 | 8 | 6 |
+| CRS-D9 | Civic responsibility | 10 | 8 | 5 |
+| CRS-D10 | Dignity of labour | 10 | 8 | 4 |
+| CRS-D11 | The second coming of Christ | 10 | 8 | 6 |
+| CRS-D12 | Impartiality | 10 | 8 | 5 |
+| CRS-D13 | Effective prayer | 10 | 8 | 7 |
+| CRS-D14 | Christian living in the community | 11 | 8 | 6 |
+| CRS-D15 | Corruption | 11 | 8 | 5 |
+| CRS-D16 | Sexual immorality | 11 | 8 | 5 |
+| | **Total** | | **800** | **368** |

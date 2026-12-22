@@ -1,0 +1,1351 @@
+{
+ "subject": "Government",
+ "batch": 6,
+ "passages": {},
+ "questions": [
+  {
+   "id": "GOV-1.1-0015",
+   "subject": "Government",
+   "topic_code": "GOV-1.1",
+   "topic": "Basic concepts in government",
+   "subtopic": "Basic concepts in government",
+   "question": "Government as an academic field of study is mainly concerned with",
+   "options": {
+    "A": "how goods are produced",
+    "B": "how the earth was formed",
+    "C": "how languages develop",
+    "D": "how societies are ruled"
+   },
+   "correct_answer": "D",
+   "explanation": "As a subject, Government studies political institutions, how power is gained and used, and the relationship between rulers and citizens.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain power, authority, legitimacy, sovereignty, society, state and nation",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Basic Concepts in Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.1-0016",
+   "subject": "Government",
+   "topic_code": "GOV-1.1",
+   "topic": "Basic concepts in government",
+   "subtopic": "Basic concepts in government",
+   "question": "Which of these is a reason why every society needs government?",
+   "options": {
+    "A": "To make all citizens rich",
+    "B": "To choose careers for people",
+    "C": "To maintain law and order",
+    "D": "To end all disagreements"
+   },
+   "correct_answer": "C",
+   "explanation": "Government protects life and property and settles disputes. It cannot promise equal riches or an end to all disagreement.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Explain power, authority, legitimacy, sovereignty, society, state and nation",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Basic Concepts in Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.1-0017",
+   "subject": "Government",
+   "topic_code": "GOV-1.1",
+   "topic": "Basic concepts in government",
+   "subtopic": "Basic concepts in government",
+   "question": "A village head persuades people to repair a road by appeal to their pride, without giving any order. He is using",
+   "options": {
+    "A": "coercion",
+    "B": "sovereignty",
+    "C": "delegation",
+    "D": "influence"
+   },
+   "correct_answer": "D",
+   "explanation": "Influence changes behaviour through persuasion or example. Coercion depends on force or the threat of punishment.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain power, authority, legitimacy, sovereignty, society, state and nation",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Basic Concepts in Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.1-0018",
+   "subject": "Government",
+   "topic_code": "GOV-1.1",
+   "topic": "Basic concepts in government",
+   "subtopic": "Basic concepts in government",
+   "question": "Coercive power depends mainly on",
+   "options": {
+    "A": "the trust earned over a long time",
+    "B": "the use or threat of punishment",
+    "C": "knowledge of a special subject",
+    "D": "the love that followers have for a leader"
+   },
+   "correct_answer": "B",
+   "explanation": "People obey coercive power because they fear a penalty such as arrest, a fine or physical force.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain power, authority, legitimacy, sovereignty, society, state and nation",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Basic Concepts in Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.2-0012",
+   "subject": "Government",
+   "topic_code": "GOV-1.2",
+   "topic": "Forms of government",
+   "subtopic": "Forms of government",
+   "question": "Aristocracy originally meant rule by",
+   "options": {
+    "A": "the best or noblest citizens",
+    "B": "the poorest members of society",
+    "C": "soldiers who seized power",
+    "D": "priests of the state religion"
+   },
+   "correct_answer": "A",
+   "explanation": "The Greek word meant government by the best people. In practice it came to mean rule by a hereditary noble class.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Distinguish forms of government",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Forms of Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.2-0013",
+   "subject": "Government",
+   "topic_code": "GOV-1.2",
+   "topic": "Forms of government",
+   "subtopic": "Forms of government",
+   "question": "Aristotle saw oligarchy as a bad form of aristocracy because the rulers",
+   "options": {
+    "A": "were elected too often",
+    "B": "had no wealth at all",
+    "C": "obeyed foreign kings",
+    "D": "served their own interest"
+   },
+   "correct_answer": "D",
+   "explanation": "For Aristotle a good government serves the common good. When the few rule for themselves, aristocracy has turned into oligarchy.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish forms of government",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Forms of Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.2-0014",
+   "subject": "Government",
+   "topic_code": "GOV-1.2",
+   "topic": "Forms of government",
+   "subtopic": "Forms of government",
+   "question": "Which of these is an essential condition for representative democracy?",
+   "options": {
+    "A": "A single party that is supported by law",
+    "B": "Free and fair elections held regularly",
+    "C": "A ruler who holds office for life",
+    "D": "A legislature appointed by the army"
+   },
+   "correct_answer": "B",
+   "explanation": "Representatives must be chosen, and be removable, by the people. Regular free elections make this possible.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Distinguish forms of government",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Forms of Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.3-0015",
+   "subject": "Government",
+   "topic_code": "GOV-1.3",
+   "topic": "Arms of government",
+   "subtopic": "Arms of government",
+   "question": "When a court explains the meaning of a section of the constitution, it is performing the function of",
+   "options": {
+    "A": "legislation",
+    "B": "interpretation",
+    "C": "administration",
+    "D": "representation"
+   },
+   "correct_answer": "B",
+   "explanation": "Courts decide what the words of laws mean when there is a dispute. Legislation is the making of laws.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "State the functions of the arms of government",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Arms of Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.3-0016",
+   "subject": "Government",
+   "topic_code": "GOV-1.3",
+   "topic": "Arms of government",
+   "subtopic": "Arms of government",
+   "question": "The process by which a legislator speaks for a very long time to delay a vote is",
+   "options": {
+    "A": "gerrymandering",
+    "B": "filibustering",
+    "C": "canvassing",
+    "D": "rigging"
+   },
+   "correct_answer": "B",
+   "explanation": "A filibuster uses long speeches to prevent or delay a decision. Gerrymandering concerns the drawing of electoral boundaries.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "State the functions of the arms of government",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Arms of Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.3-0017",
+   "subject": "Government",
+   "topic_code": "GOV-1.3",
+   "topic": "Arms of government",
+   "subtopic": "Arms of government",
+   "question": "The president signs a trade agreement with another country. This is part of the executive's function of",
+   "options": {
+    "A": "settling disputes in court",
+    "B": "making laws for the states",
+    "C": "conducting external relations",
+    "D": "registering political parties"
+   },
+   "correct_answer": "C",
+   "explanation": "The executive represents the country abroad, appoints ambassadors and negotiates treaties with other states.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "State the functions of the arms of government",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Arms of Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.3-0018",
+   "subject": "Government",
+   "topic_code": "GOV-1.3",
+   "topic": "Arms of government",
+   "subtopic": "Arms of government",
+   "question": "Paying judges from a fund that the executive cannot reduce is important because it",
+   "options": {
+    "A": "makes the work of the courts much cheaper",
+    "B": "allows judges to take part in party politics",
+    "C": "removes a means of putting pressure on them",
+    "D": "gives the judges power to make new taxes"
+   },
+   "correct_answer": "C",
+   "explanation": "A government that controls judges' salaries could punish decisions it dislikes. Protected pay supports judicial independence.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "State the functions of the arms of government",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Arms of Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.4-0011",
+   "subject": "Government",
+   "topic_code": "GOV-1.4",
+   "topic": "Structures of governance",
+   "subtopic": "Structures of governance",
+   "question": "In a unitary state, local authorities can be created or abolished by",
+   "options": {
+    "A": "the supreme court",
+    "B": "the electoral body",
+    "C": "the central government",
+    "D": "the trade unions"
+   },
+   "correct_answer": "C",
+   "explanation": "Local authorities have no independent constitutional powers in a unitary system, so the centre can change or remove them.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare unitary, federal and confederal systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Structures of Governance (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.4-0012",
+   "subject": "Government",
+   "topic_code": "GOV-1.4",
+   "topic": "Structures of governance",
+   "subtopic": "Structures of governance",
+   "question": "The first thirteen American states were governed from 1781 to 1789 under a",
+   "options": {
+    "A": "monarchy",
+    "B": "unitary system",
+    "C": "confederation",
+    "D": "military government"
+   },
+   "correct_answer": "C",
+   "explanation": "The Articles of Confederation gave the centre little power. The federal constitution of the United States replaced them in 1789.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Compare unitary, federal and confederal systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Structures of Governance (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.4-0013",
+   "subject": "Government",
+   "topic_code": "GOV-1.4",
+   "topic": "Structures of governance",
+   "subtopic": "Structures of governance",
+   "question": "Residual powers in a federation are powers that",
+   "options": {
+    "A": "belong to the army in time of war",
+    "B": "are not listed for either level in the constitution",
+    "C": "have been declared illegal by the courts",
+    "D": "are shared equally among political parties"
+   },
+   "correct_answer": "B",
+   "explanation": "Matters that the constitution does not list are residual. In Nigeria they belong to the states.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare unitary, federal and confederal systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Structures of Governance (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.5-0012",
+   "subject": "Government",
+   "topic_code": "GOV-1.5",
+   "topic": "Systems of governance",
+   "subtopic": "Systems of governance",
+   "question": "In a parliamentary system, the head of state usually performs duties that are",
+   "options": {
+    "A": "judicial",
+    "B": "commercial",
+    "C": "ceremonial",
+    "D": "legislative"
+   },
+   "correct_answer": "C",
+   "explanation": "The monarch or ceremonial president opens parliament, receives ambassadors and signs bills on the advice of the government.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare presidential and parliamentary systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Systems of Governance (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.5-0013",
+   "subject": "Government",
+   "topic_code": "GOV-1.5",
+   "topic": "Systems of governance",
+   "subtopic": "Systems of governance",
+   "question": "Which of these countries practises a presidential system of government?",
+   "options": {
+    "A": "United Kingdom",
+    "B": "United States of America",
+    "C": "Canada",
+    "D": "India"
+   },
+   "correct_answer": "B",
+   "explanation": "The American president is both head of state and head of government. The other three follow the parliamentary model.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Compare presidential and parliamentary systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Systems of Governance (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.5-0014",
+   "subject": "Government",
+   "topic_code": "GOV-1.5",
+   "topic": "Systems of governance",
+   "subtopic": "Systems of governance",
+   "question": "A cabinet minister who strongly disagrees with a decision of the cabinet is expected by tradition to",
+   "options": {
+    "A": "sue the prime minister",
+    "B": "resign",
+    "C": "call an election",
+    "D": "join the high court"
+   },
+   "correct_answer": "B",
+   "explanation": "Under collective responsibility ministers must defend cabinet decisions in public or leave the government.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Compare presidential and parliamentary systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Systems of Governance (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.6-0011",
+   "subject": "Government",
+   "topic_code": "GOV-1.6",
+   "topic": "Political ideologies",
+   "subtopic": "Political ideologies",
+   "question": "In a feudal society, a person who received land from a lord in return for service was",
+   "options": {
+    "A": "a vassal",
+    "B": "a bourgeois",
+    "C": "a monarch",
+    "D": "a senator"
+   },
+   "correct_answer": "A",
+   "explanation": "The vassal promised loyalty and military service to his lord in exchange for the use of land, called a fief.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Distinguish political ideologies",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Political Ideologies (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.6-0012",
+   "subject": "Government",
+   "topic_code": "GOV-1.6",
+   "topic": "Political ideologies",
+   "subtopic": "Political ideologies",
+   "question": "The Russian Revolution of October 1917, which brought communists to power, was led by",
+   "options": {
+    "A": "Joseph Stalin",
+    "B": "Karl Marx",
+    "C": "Vladimir Lenin",
+    "D": "Mikhail Gorbachev"
+   },
+   "correct_answer": "C",
+   "explanation": "Lenin led the Bolsheviks to power in 1917. Stalin ruled later, and Marx had died in 1883.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Distinguish political ideologies",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Political Ideologies (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.6-0013",
+   "subject": "Government",
+   "topic_code": "GOV-1.6",
+   "topic": "Political ideologies",
+   "subtopic": "Political ideologies",
+   "question": "Under capitalism, prices are determined mainly by",
+   "options": {
+    "A": "orders of the state",
+    "B": "the ruling party",
+    "C": "traditional chiefs",
+    "D": "demand and supply"
+   },
+   "correct_answer": "D",
+   "explanation": "In a free market, buyers and sellers decide prices by competition. In a command economy the state fixes them.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish political ideologies",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Political Ideologies (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.6-0014",
+   "subject": "Government",
+   "topic_code": "GOV-1.6",
+   "topic": "Political ideologies",
+   "subtopic": "Political ideologies",
+   "question": "The belief that society can do without any government is",
+   "options": {
+    "A": "anarchism",
+    "B": "fascism",
+    "C": "socialism",
+    "D": "capitalism"
+   },
+   "correct_answer": "A",
+   "explanation": "Anarchists hold that government is unnecessary and harmful, and that people can organize themselves by free agreement.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Distinguish political ideologies",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Political Ideologies (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.7-0012",
+   "subject": "Government",
+   "topic_code": "GOV-1.7",
+   "topic": "Constitution",
+   "subtopic": "Constitution",
+   "question": "A country's basic laws are found in several statutes, customs and court decisions, not in one document. Its constitution is",
+   "options": {
+    "A": "unwritten",
+    "B": "rigid",
+    "C": "federal",
+    "D": "presidential"
+   },
+   "correct_answer": "A",
+   "explanation": "An unwritten constitution is not collected in a single document. Britain's constitution is the usual example.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Classify constitutions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Constitution (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.7-0013",
+   "subject": "Government",
+   "topic_code": "GOV-1.7",
+   "topic": "Constitution",
+   "subtopic": "Constitution",
+   "question": "Constitutionalism means that government is",
+   "options": {
+    "A": "controlled by the army",
+    "B": "free from every legal limit",
+    "C": "run by constitutional lawyers",
+    "D": "limited by the constitution"
+   },
+   "correct_answer": "D",
+   "explanation": "A country may have a constitution without constitutionalism. The idea requires rulers actually to respect legal limits.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Classify constitutions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Constitution (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.7-0014",
+   "subject": "Government",
+   "topic_code": "GOV-1.7",
+   "topic": "Constitution",
+   "subtopic": "Constitution",
+   "question": "The document of 1215 that limited the power of the English king is the",
+   "options": {
+    "A": "Magna Carta",
+    "B": "Bill of Rights",
+    "C": "Atlantic Charter",
+    "D": "Act of Union"
+   },
+   "correct_answer": "A",
+   "explanation": "King John accepted the Magna Carta under pressure from his barons. The English Bill of Rights came in 1689.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Classify constitutions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Constitution (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.8-0013",
+   "subject": "Government",
+   "topic_code": "GOV-1.8",
+   "topic": "Principles of democratic government",
+   "subtopic": "Principles of democratic government",
+   "question": "Separation of powers is meant mainly to prevent",
+   "options": {
+    "A": "abuse of power",
+    "B": "free elections",
+    "C": "public debate",
+    "D": "economic growth"
+   },
+   "correct_answer": "A",
+   "explanation": "When law making, execution and judgment are in different hands, no person or group can easily become a tyrant.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain rule of law, separation of powers and rights",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Principles of Democratic Government (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.8-0014",
+   "subject": "Government",
+   "topic_code": "GOV-1.8",
+   "topic": "Principles of democratic government",
+   "subtopic": "Principles of democratic government",
+   "question": "A newspaper is closed because it criticized the government. The right that has been violated is freedom of",
+   "options": {
+    "A": "expression",
+    "B": "movement",
+    "C": "worship",
+    "D": "association"
+   },
+   "correct_answer": "A",
+   "explanation": "Press freedom is part of freedom of expression, which includes the right to hold and share opinions.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain rule of law, separation of powers and rights",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Principles of Democratic Government (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.8-0015",
+   "subject": "Government",
+   "topic_code": "GOV-1.8",
+   "topic": "Principles of democratic government",
+   "subtopic": "Principles of democratic government",
+   "question": "The delegation of powers differs from their devolution because delegated powers",
+   "options": {
+    "A": "are always written into the national constitution",
+    "B": "can be taken back by the authority that gave them",
+    "C": "belong permanently to the local body that uses them",
+    "D": "may be used only by the judges of superior courts"
+   },
+   "correct_answer": "B",
+   "explanation": "Delegation leaves final responsibility with the higher authority. Devolution transfers powers by law to another body.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain rule of law, separation of powers and rights",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Principles of Democratic Government (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.8-0016",
+   "subject": "Government",
+   "topic_code": "GOV-1.8",
+   "topic": "Principles of democratic government",
+   "subtopic": "Principles of democratic government",
+   "question": "Centralization of administration has the advantage of",
+   "options": {
+    "A": "greater freedom for local councils",
+    "B": "quick attention to local differences",
+    "C": "training of leaders in every village",
+    "D": "uniform policies across the country"
+   },
+   "correct_answer": "D",
+   "explanation": "When decisions are taken at one centre, policy and standards are the same everywhere. Local participation is the usual cost.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain rule of law, separation of powers and rights",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Principles of Democratic Government (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.9-0011",
+   "subject": "Government",
+   "topic_code": "GOV-1.9",
+   "topic": "Processes of legislation",
+   "subtopic": "Processes of legislation",
+   "question": "A bill passed in different versions by two legislative chambers is normally sent to",
+   "options": {
+    "A": "the national electoral commission",
+    "B": "the code of conduct tribunal",
+    "C": "a joint conference committee",
+    "D": "a panel of traditional rulers"
+   },
+   "correct_answer": "C",
+   "explanation": "Members of the two houses meet to agree on one version, which each house then approves before assent.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Describe how laws are made",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Processes of Legislation (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.9-0012",
+   "subject": "Government",
+   "topic_code": "GOV-1.9",
+   "topic": "Processes of legislation",
+   "subtopic": "Processes of legislation",
+   "question": "Laws made by military governors of the states in Nigeria were called",
+   "options": {
+    "A": "decrees",
+    "B": "bye-laws",
+    "C": "writs",
+    "D": "edicts"
+   },
+   "correct_answer": "D",
+   "explanation": "State military governors issued edicts, while the federal military government ruled by decrees, which were superior.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Describe how laws are made",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Processes of Legislation (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.9-0013",
+   "subject": "Government",
+   "topic_code": "GOV-1.9",
+   "topic": "Processes of legislation",
+   "subtopic": "Processes of legislation",
+   "question": "A minister makes regulations under an Act but goes beyond the powers it gives him. A court would declare the regulations",
+   "options": {
+    "A": "sub judice",
+    "B": "habeas corpus",
+    "C": "de facto",
+    "D": "ultra vires"
+   },
+   "correct_answer": "D",
+   "explanation": "Ultra vires means beyond the powers. Judicial review is one way of controlling delegated legislation.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Describe how laws are made",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Processes of Legislation (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.10-0010",
+   "subject": "Government",
+   "topic_code": "GOV-1.10",
+   "topic": "Citizenship",
+   "subtopic": "Citizenship",
+   "question": "The process by which a citizen gives up his citizenship of his own free will is",
+   "options": {
+    "A": "deportation",
+    "B": "renunciation",
+    "C": "deprivation",
+    "D": "repatriation"
+   },
+   "correct_answer": "B",
+   "explanation": "Renunciation is voluntary. Deprivation is the removal of citizenship by the state, usually for a serious offence.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain how citizenship is acquired and lost",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Citizenship (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.10-0011",
+   "subject": "Government",
+   "topic_code": "GOV-1.10",
+   "topic": "Citizenship",
+   "subtopic": "Citizenship",
+   "question": "Which action best shows patriotism in a citizen?",
+   "options": {
+    "A": "Reporting vandals of public property",
+    "B": "Refusing to vote in national elections",
+    "C": "Avoiding the payment of income tax",
+    "D": "Selling a voter's card to a politician"
+   },
+   "correct_answer": "A",
+   "explanation": "Protecting public property serves the whole nation. The other actions harm the country or its democracy.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain how citizenship is acquired and lost",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Citizenship (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.10-0012",
+   "subject": "Government",
+   "topic_code": "GOV-1.10",
+   "topic": "Citizenship",
+   "subtopic": "Citizenship",
+   "question": "Statelessness describes the condition of a person who",
+   "options": {
+    "A": "has moved from one state to another",
+    "B": "holds two passports at one time",
+    "C": "is not a citizen of any country",
+    "D": "has lost an election in his state"
+   },
+   "correct_answer": "C",
+   "explanation": "A stateless person has no country that recognizes him as its national, so he lacks the protection of a government.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain how citizenship is acquired and lost",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Citizenship (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.11-0014",
+   "subject": "Government",
+   "topic_code": "GOV-1.11",
+   "topic": "The electoral process",
+   "subtopic": "The electoral process",
+   "question": "A list of all persons qualified to vote in an area is the",
+   "options": {
+    "A": "party manifesto",
+    "B": "voters' register",
+    "C": "ballot paper",
+    "D": "census report"
+   },
+   "correct_answer": "B",
+   "explanation": "The register is prepared before an election and is used to check that only qualified persons vote.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Explain elections and electoral systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Electoral Process (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.11-0015",
+   "subject": "Government",
+   "topic_code": "GOV-1.11",
+   "topic": "The electoral process",
+   "subtopic": "The electoral process",
+   "question": "The person in charge of an election in a constituency who declares the result is the",
+   "options": {
+    "A": "polling agent",
+    "B": "party chairman",
+    "C": "returning officer",
+    "D": "presiding judge"
+   },
+   "correct_answer": "C",
+   "explanation": "The returning officer collates the votes and announces the winner. Polling agents only watch on behalf of their parties.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain elections and electoral systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Electoral Process (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.11-0016",
+   "subject": "Government",
+   "topic_code": "GOV-1.11",
+   "topic": "The electoral process",
+   "subtopic": "The electoral process",
+   "question": "One disadvantage of the simple majority system is that",
+   "options": {
+    "A": "voters must return to vote for a second time",
+    "B": "small parties always win too many seats",
+    "C": "a candidate may win with less than half of the votes",
+    "D": "the counting of votes takes several weeks"
+   },
+   "correct_answer": "C",
+   "explanation": "When there are many candidates, the leader may have only a minority of the votes, so most voters did not choose the winner.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain elections and electoral systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Electoral Process (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.11-0017",
+   "subject": "Government",
+   "topic_code": "GOV-1.11",
+   "topic": "The electoral process",
+   "subtopic": "The electoral process",
+   "question": "A party pays people for their votes on election day. This electoral offence is",
+   "options": {
+    "A": "canvassing",
+    "B": "accreditation",
+    "C": "lobbying",
+    "D": "vote buying"
+   },
+   "correct_answer": "D",
+   "explanation": "Vote buying corrupts the free choice of voters and is an offence. Canvassing, which is asking for support, is lawful.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain elections and electoral systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Electoral Process (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.12-0011",
+   "subject": "Government",
+   "topic_code": "GOV-1.12",
+   "topic": "Political parties and party systems",
+   "subtopic": "Political parties and party systems",
+   "question": "Which of these is a function of a political party?",
+   "options": {
+    "A": "Recruiting and presenting candidates",
+    "B": "Trying electoral offenders in court",
+    "C": "Printing ballot papers for elections",
+    "D": "Paying the salaries of civil servants"
+   },
+   "correct_answer": "A",
+   "explanation": "Parties find, train and present candidates to voters. Courts, the electoral body and government do the other tasks.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare party systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Political Parties and Party Systems (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.12-0012",
+   "subject": "Government",
+   "topic_code": "GOV-1.12",
+   "topic": "Political parties and party systems",
+   "subtopic": "Political parties and party systems",
+   "question": "A strong argument in favour of a one-party system is that it may",
+   "options": {
+    "A": "give voters a wide choice of policies",
+    "B": "promote unity in a divided country",
+    "C": "keep the government under criticism",
+    "D": "encourage a change of government"
+   },
+   "correct_answer": "B",
+   "explanation": "Supporters say one party reduces ethnic rivalry. Critics reply that it removes choice and can lead to dictatorship.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare party systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Political Parties and Party Systems (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.12-0013",
+   "subject": "Government",
+   "topic_code": "GOV-1.12",
+   "topic": "Political parties and party systems",
+   "subtopic": "Political parties and party systems",
+   "question": "Money given to a party by its registered members at fixed times is known as",
+   "options": {
+    "A": "grants",
+    "B": "dues",
+    "C": "fines",
+    "D": "royalties"
+   },
+   "correct_answer": "B",
+   "explanation": "Membership dues are a regular source of party funds. Others are donations, levies and the sale of nomination forms.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare party systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Political Parties and Party Systems (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.13-0009",
+   "subject": "Government",
+   "topic_code": "GOV-1.13",
+   "topic": "Pressure groups",
+   "subtopic": "Pressure groups",
+   "question": "The Nigerian Bar Association belongs to the class of",
+   "options": {
+    "A": "religious groups",
+    "B": "anomic groups",
+    "C": "ethnic groups",
+    "D": "professional groups"
+   },
+   "correct_answer": "D",
+   "explanation": "The NBA is the association of lawyers. It protects the profession and also speaks on the rule of law.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify types and methods of pressure groups",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Pressure Groups (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.13-0010",
+   "subject": "Government",
+   "topic_code": "GOV-1.13",
+   "topic": "Pressure groups",
+   "subtopic": "Pressure groups",
+   "question": "Pressure groups are useful to government because they",
+   "options": {
+    "A": "supply expert information on issues",
+    "B": "replace the elected legislature",
+    "C": "command the police in emergencies",
+    "D": "choose the members of the cabinet"
+   },
+   "correct_answer": "A",
+   "explanation": "Groups such as doctors and engineers know their fields well, so their advice can improve laws and policies.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify types and methods of pressure groups",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Pressure Groups (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.14-0006",
+   "subject": "Government",
+   "topic_code": "GOV-1.14",
+   "topic": "Public opinion",
+   "subtopic": "Public opinion",
+   "question": "Which of these is an important agent in forming public opinion?",
+   "options": {
+    "A": "The electoral register",
+    "B": "The national anthem",
+    "C": "The land registry",
+    "D": "The mass media"
+   },
+   "correct_answer": "D",
+   "explanation": "Newspapers, radio, television and online media report events and comments that shape what people think.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain the formation and measurement of public opinion",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Public Opinion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.14-0007",
+   "subject": "Government",
+   "topic_code": "GOV-1.14",
+   "topic": "Public opinion",
+   "subtopic": "Public opinion",
+   "question": "Public opinion is important in a democracy because it",
+   "options": {
+    "A": "guides government on what people want",
+    "B": "has the same force as a law of parliament",
+    "C": "makes the holding of elections unnecessary",
+    "D": "is always correct on technical matters"
+   },
+   "correct_answer": "A",
+   "explanation": "Leaders who depend on votes pay attention to public opinion, though it may at times be mistaken or change quickly.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain the formation and measurement of public opinion",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Public Opinion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.15-0009",
+   "subject": "Government",
+   "topic_code": "GOV-1.15",
+   "topic": "The civil service",
+   "subtopic": "The civil service",
+   "question": "The use of written rules and a chain of command in the civil service are features of",
+   "options": {
+    "A": "bureaucracy",
+    "B": "democracy",
+    "C": "aristocracy",
+    "D": "federalism"
+   },
+   "correct_answer": "A",
+   "explanation": "Max Weber described bureaucracy as organization by hierarchy, written rules, specialization and impersonal conduct.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain features of the civil service",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Civil Service (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.15-0010",
+   "subject": "Government",
+   "topic_code": "GOV-1.15",
+   "topic": "The civil service",
+   "subtopic": "The civil service",
+   "question": "The body that investigated and recommended higher pay for Nigerian public workers in 1974 was the",
+   "options": {
+    "A": "Willink Commission",
+    "B": "Phillipson Commission",
+    "C": "Udoji Commission",
+    "D": "Dasuki Committee"
+   },
+   "correct_answer": "C",
+   "explanation": "The Udoji Commission of 1972 to 1974 reviewed the public service. Its salary awards led to rapid price increases.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain features of the civil service",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Civil Service (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.15-0011",
+   "subject": "Government",
+   "topic_code": "GOV-1.15",
+   "topic": "The civil service",
+   "subtopic": "The civil service",
+   "question": "Which step would most directly reduce delay in a government office?",
+   "options": {
+    "A": "Sending every small matter to the minister",
+    "B": "Increasing the number of forms to be filled",
+    "C": "Moving experienced officers every few weeks",
+    "D": "Allowing junior officers to settle routine cases"
+   },
+   "correct_answer": "D",
+   "explanation": "When simple cases need not climb to the top, decisions come faster. The other steps add to the delay.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Explain features of the civil service",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Civil Service (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

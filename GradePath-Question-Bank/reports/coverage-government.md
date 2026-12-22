@@ -4,21 +4,21 @@ Each topic heading was found in JAMB's 2027 syllabus PDF at the page shown.
 
 | Code | Topic | PDF page | Target | Written |
 |---|---|---|---|---|
-| GOV-1.1 | Basic concepts in government | 1 | 33 | 14 |
-| GOV-1.2 | Forms of government | 1 | 25 | 11 |
-| GOV-1.3 | Arms of government | 1 | 33 | 14 |
-| GOV-1.4 | Structures of governance | 2 | 25 | 10 |
-| GOV-1.5 | Systems of governance | 2 | 25 | 11 |
-| GOV-1.6 | Political ideologies | 2 | 25 | 10 |
-| GOV-1.7 | Constitution | 2 | 25 | 11 |
-| GOV-1.8 | Principles of democratic government | 2 | 33 | 12 |
-| GOV-1.9 | Processes of legislation | 2 | 16 | 10 |
-| GOV-1.10 | Citizenship | 1 | 16 | 9 |
-| GOV-1.11 | The electoral process | 2 | 33 | 13 |
-| GOV-1.12 | Political parties and party systems | 3 | 25 | 10 |
-| GOV-1.13 | Pressure groups | 3 | 16 | 8 |
-| GOV-1.14 | Public opinion | 3 | 16 | 5 |
-| GOV-1.15 | The civil service | 3 | 16 | 8 |
+| GOV-1.1 | Basic concepts in government | 1 | 33 | 18 |
+| GOV-1.2 | Forms of government | 1 | 25 | 14 |
+| GOV-1.3 | Arms of government | 1 | 33 | 18 |
+| GOV-1.4 | Structures of governance | 2 | 25 | 13 |
+| GOV-1.5 | Systems of governance | 2 | 25 | 14 |
+| GOV-1.6 | Political ideologies | 2 | 25 | 14 |
+| GOV-1.7 | Constitution | 2 | 25 | 14 |
+| GOV-1.8 | Principles of democratic government | 2 | 33 | 16 |
+| GOV-1.9 | Processes of legislation | 2 | 16 | 13 |
+| GOV-1.10 | Citizenship | 1 | 16 | 12 |
+| GOV-1.11 | The electoral process | 2 | 33 | 17 |
+| GOV-1.12 | Political parties and party systems | 3 | 25 | 13 |
+| GOV-1.13 | Pressure groups | 3 | 16 | 10 |
+| GOV-1.14 | Public opinion | 3 | 16 | 7 |
+| GOV-1.15 | The civil service | 3 | 16 | 11 |
 | GOV-2.1 | Pre-colonial polities | 3 | 33 | 13 |
 | GOV-2.2 | Imperialist penetration | 3 | 25 | 11 |
 | GOV-2.3 | Process of decolonization | 4 | 25 | 10 |
@@ -36,4 +36,4 @@ Each topic heading was found in JAMB's 2027 syllabus PDF at the page shown.
 | GOV-3.3 | Nigeria's relations with African countries | 6 | 25 | 7 |
 | GOV-3.4 | Nigeria in international organizations | 6 | 25 | 7 |
 | GOV-4.1 | International organizations | 1 | 41 | 16 |
-| | **Total** | | **800** | **332** |
+| | **Total** | | **800** | **380** |
