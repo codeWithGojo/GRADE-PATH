@@ -1,0 +1,2164 @@
+{
+ "subject": "Use of English",
+ "batch": 4,
+ "passages": {
+  "ENG-B4-lorry": {
+   "title": "The Lorry in the Mud",
+   "text": "Every rainy season the road to our village turns into a river of mud. Last July a lorry loaded with yams got ....1.... in the middle of it. The driver pressed the accelerator again and again, but the wheels only ....2.... deeper. Soon a crowd had gathered, and everybody had some ....3.... to offer. One man said the driver should wait for the sun; another ....4.... that he should throw away half of the yams.\nAt last an old farmer pushed his way ....5.... the crowd. He asked the boys to cut some branches and lay them in ....6.... of the wheels. Then he told the passengers to get ....7.... so that the lorry would be lighter. When the engine roared once more, the tyres gripped the branches and the lorry moved ....8.... onto firm ground. The driver was so ....9.... that he gave the old man six tubers of yam. The farmer laughed and said that common sense, ....10.... yams, should be shared."
+  },
+  "ENG-B4-clinic": {
+   "title": "At the Clinic",
+   "text": "Amaka had been feeling weak for three days before her mother took her to the clinic. A nurse checked her ....1.... with a thermometer and wrote it on a card. Then the doctor asked about her ....2...., and Amaka described the headache, the shivering and the loss of appetite. He sent her to the ....3...., where a small sample of her blood was taken and ....4.... for malaria parasites.\nWhen the result came out, the doctor wrote a ....5.... for some tablets and explained the correct ....6...., which was two in the morning and two at night. He warned her not to stop halfway even if she felt better, because the disease might ....7..... He also advised the family to sleep under treated nets, since malaria is ....8.... by mosquitoes and it is better to ....9.... it than to treat it. Within a week Amaka had fully ....10.... and was back at school."
+  }
+ },
+ "questions": [
+  {
+   "id": "ENG-CLOZE-0011",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Cloze passage: narrative",
+   "question": "Choose the most suitable option to fill gap 1.",
+   "options": {
+    "A": "struck",
+    "B": "stuck",
+    "C": "stopped",
+    "D": "sticky"
+   },
+   "correct_answer": "B",
+   "explanation": "Got stuck means became unable to move. Struck means hit, and sticky describes a surface that holds things.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Choose the word that best fits each gap in a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B4-lorry",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0012",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Cloze passage: narrative",
+   "question": "Choose the most suitable option to fill gap 2.",
+   "options": {
+    "A": "sank",
+    "B": "drowned",
+    "C": "fell",
+    "D": "dived"
+   },
+   "correct_answer": "A",
+   "explanation": "Wheels sink into mud. Drowned is used of living things that die in water, and dived suggests a deliberate jump.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Choose the word that best fits each gap in a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B4-lorry",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0013",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Cloze passage: narrative",
+   "question": "Choose the most suitable option to fill gap 3.",
+   "options": {
+    "A": "advise",
+    "B": "advices",
+    "C": "advice",
+    "D": "adviser"
+   },
+   "correct_answer": "C",
+   "explanation": "A noun is needed after some, and advice is uncountable, so it has no plural. Advise is the verb.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Choose the word that best fits each gap in a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B4-lorry",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0014",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Cloze passage: narrative",
+   "question": "Choose the most suitable option to fill gap 4.",
+   "options": {
+    "A": "told",
+    "B": "asked",
+    "C": "talked",
+    "D": "suggested"
+   },
+   "correct_answer": "D",
+   "explanation": "Suggested can be followed directly by that and a proposal. Told would need an object, as in told him that.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Choose the word that best fits each gap in a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B4-lorry",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0015",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Cloze passage: narrative",
+   "question": "Choose the most suitable option to fill gap 5.",
+   "options": {
+    "A": "through",
+    "B": "across",
+    "C": "over",
+    "D": "between"
+   },
+   "correct_answer": "A",
+   "explanation": "A person moves through a crowd that surrounds him. Between is used with two or more separate things.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Choose the word that best fits each gap in a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B4-lorry",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0016",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Cloze passage: narrative",
+   "question": "Choose the most suitable option to fill gap 6.",
+   "options": {
+    "A": "place",
+    "B": "front",
+    "C": "spite",
+    "D": "charge"
+   },
+   "correct_answer": "B",
+   "explanation": "The branches had to lie where the wheels would roll onto them, that is, in front of the wheels. In place of would mean instead of them.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Choose the word that best fits each gap in a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B4-lorry",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0017",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Cloze passage: narrative",
+   "question": "Choose the most suitable option to fill gap 7.",
+   "options": {
+    "A": "over",
+    "B": "along",
+    "C": "by",
+    "D": "down"
+   },
+   "correct_answer": "D",
+   "explanation": "To get down is to leave a high vehicle such as a lorry. To get by means to manage, and to get over means to recover from.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Choose the word that best fits each gap in a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B4-lorry",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0018",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Cloze passage: narrative",
+   "question": "Choose the most suitable option to fill gap 8.",
+   "options": {
+    "A": "slowly",
+    "B": "slow",
+    "C": "slower",
+    "D": "slowness"
+   },
+   "correct_answer": "A",
+   "explanation": "An adverb is needed to describe how the lorry moved. Slow is mainly an adjective, and slowness is a noun.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Choose the word that best fits each gap in a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B4-lorry",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0019",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Cloze passage: narrative",
+   "question": "Choose the most suitable option to fill gap 9.",
+   "options": {
+    "A": "greatful",
+    "B": "gratitude",
+    "C": "grateful",
+    "D": "gratefully"
+   },
+   "correct_answer": "C",
+   "explanation": "An adjective is needed after was so. Greatful is a wrong spelling, and gratitude is the noun.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Choose the word that best fits each gap in a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B4-lorry",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0020",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Cloze passage: narrative",
+   "question": "Choose the most suitable option to fill gap 10.",
+   "options": {
+    "A": "as",
+    "B": "unlike",
+    "C": "than",
+    "D": "like"
+   },
+   "correct_answer": "D",
+   "explanation": "The farmer says that both yams and common sense should be shared, so like, meaning similar to, is correct. Unlike would reverse the meaning.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose the word that best fits each gap in a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B4-lorry",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0021",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Cloze passage: register of health",
+   "question": "Choose the most suitable option to fill gap 1.",
+   "options": {
+    "A": "pressure",
+    "B": "weight",
+    "C": "temperature",
+    "D": "pulse"
+   },
+   "correct_answer": "C",
+   "explanation": "A thermometer measures temperature. The other three are measured in different ways.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Choose words that suit the subject of a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B4-clinic",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0022",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Cloze passage: register of health",
+   "question": "Choose the most suitable option to fill gap 2.",
+   "options": {
+    "A": "symptoms",
+    "B": "treatments",
+    "C": "patients",
+    "D": "injuries"
+   },
+   "correct_answer": "A",
+   "explanation": "Symptoms are the signs of illness that a patient feels, such as headache and shivering.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Choose words that suit the subject of a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B4-clinic",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0023",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Cloze passage: register of health",
+   "question": "Choose the most suitable option to fill gap 3.",
+   "options": {
+    "A": "mortuary",
+    "B": "laboratory",
+    "C": "theatre",
+    "D": "pharmacy"
+   },
+   "correct_answer": "B",
+   "explanation": "Blood samples are examined in a laboratory. Operations are done in a theatre, and drugs are given out in a pharmacy.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Choose words that suit the subject of a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B4-clinic",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0024",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Cloze passage: register of health",
+   "question": "Choose the most suitable option to fill gap 4.",
+   "options": {
+    "A": "tasted",
+    "B": "tried",
+    "C": "tested",
+    "D": "marked"
+   },
+   "correct_answer": "C",
+   "explanation": "A sample is tested for the presence of a disease. Tasted differs by one letter but refers to the sense of taste.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Choose words that suit the subject of a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B4-clinic",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0025",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Cloze passage: register of health",
+   "question": "Choose the most suitable option to fill gap 5.",
+   "options": {
+    "A": "description",
+    "B": "subscription",
+    "C": "prescription",
+    "D": "receipt"
+   },
+   "correct_answer": "C",
+   "explanation": "A prescription is a doctor's written order for medicine. A receipt shows that money has been paid.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Choose words that suit the subject of a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B4-clinic",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0026",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Cloze passage: register of health",
+   "question": "Choose the most suitable option to fill gap 6.",
+   "options": {
+    "A": "ration",
+    "B": "dosage",
+    "C": "portion",
+    "D": "volume"
+   },
+   "correct_answer": "B",
+   "explanation": "Dosage is the amount of medicine to be taken and how often. A ration is a fixed share of food or fuel.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Choose words that suit the subject of a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B4-clinic",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0027",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Cloze passage: register of health",
+   "question": "Choose the most suitable option to fill gap 7.",
+   "options": {
+    "A": "occur",
+    "B": "concur",
+    "C": "recur",
+    "D": "incur"
+   },
+   "correct_answer": "C",
+   "explanation": "To recur is to happen again, which is what an illness may do if treatment is not completed. To concur is to agree.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose words that suit the subject of a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B4-clinic",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0028",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Cloze passage: register of health",
+   "question": "Choose the most suitable option to fill gap 8.",
+   "options": {
+    "A": "transported",
+    "B": "translated",
+    "C": "transmitted",
+    "D": "transferred"
+   },
+   "correct_answer": "C",
+   "explanation": "Transmitted is the usual word for passing a disease from one person to another. Goods are transported.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Choose words that suit the subject of a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B4-clinic",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0029",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Cloze passage: register of health",
+   "question": "Choose the most suitable option to fill gap 9.",
+   "options": {
+    "A": "avoid",
+    "B": "prevent",
+    "C": "forbid",
+    "D": "protect"
+   },
+   "correct_answer": "B",
+   "explanation": "We prevent a disease, that is, stop it from happening. We protect a person against it, and forbid means to order somebody not to do something.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Choose words that suit the subject of a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B4-clinic",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0030",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Cloze passage: register of health",
+   "question": "Choose the most suitable option to fill gap 10.",
+   "options": {
+    "A": "discovered",
+    "B": "uncovered",
+    "C": "covered",
+    "D": "recovered"
+   },
+   "correct_answer": "D",
+   "explanation": "To recover is to become well again after an illness. The other words share the same root but have other meanings.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Choose words that suit the subject of a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B4-clinic",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-VOWEL-0003",
+   "subject": "Use of English",
+   "topic_code": "ENG-VOWEL",
+   "topic": "Vowels",
+   "subtopic": "Vowels: monophthongs and diphthongs",
+   "question": "Choose the word that has the same vowel sound as the underlined letters: s<u>ea</u>t",
+   "options": {
+    "A": "key",
+    "B": "sit",
+    "C": "great",
+    "D": "head"
+   },
+   "correct_answer": "A",
+   "explanation": "Seat has the long vowel /iː/, as in key. Sit has the short /ɪ/, great has /eɪ/ and head has /e/.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English vowel sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Vowels (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-VOWEL-0004",
+   "subject": "Use of English",
+   "topic_code": "ENG-VOWEL",
+   "topic": "Vowels",
+   "subtopic": "Vowels: monophthongs and diphthongs",
+   "question": "Choose the word that has the same vowel sound as the underlined letter: b<u>i</u>t",
+   "options": {
+    "A": "women",
+    "B": "bite",
+    "C": "beat",
+    "D": "bird"
+   },
+   "correct_answer": "A",
+   "explanation": "The first syllable of women is pronounced /wɪm/, with the short /ɪ/ of bit. Beat has the long /iː/.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English vowel sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Vowels (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-VOWEL-0005",
+   "subject": "Use of English",
+   "topic_code": "ENG-VOWEL",
+   "topic": "Vowels",
+   "subtopic": "Vowels: monophthongs and diphthongs",
+   "question": "Choose the word that has the same vowel sound as the underlined letter: p<u>u</u>t",
+   "options": {
+    "A": "wood",
+    "B": "cut",
+    "C": "pool",
+    "D": "pure"
+   },
+   "correct_answer": "A",
+   "explanation": "Put has the short vowel /ʊ/, as in wood. Cut has /ʌ/ and pool has the long /uː/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English vowel sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Vowels (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-VOWEL-0006",
+   "subject": "Use of English",
+   "topic_code": "ENG-VOWEL",
+   "topic": "Vowels",
+   "subtopic": "Vowels: monophthongs and diphthongs",
+   "question": "Choose the word that has the same vowel sound as the underlined letters: h<u>ear</u>t",
+   "options": {
+    "A": "heard",
+    "B": "calm",
+    "C": "hear",
+    "D": "pearl"
+   },
+   "correct_answer": "B",
+   "explanation": "Heart is pronounced with /ɑː/, as in calm. Heard and pearl have /ɜː/, while hear has /ɪə/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English vowel sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Vowels (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-VOWEL-0007",
+   "subject": "Use of English",
+   "topic_code": "ENG-VOWEL",
+   "topic": "Vowels",
+   "subtopic": "Vowels: monophthongs and diphthongs",
+   "question": "Choose the word that has the same vowel sound as the underlined letter: w<u>o</u>rd",
+   "options": {
+    "A": "lord",
+    "B": "nurse",
+    "C": "wore",
+    "D": "ward"
+   },
+   "correct_answer": "B",
+   "explanation": "Word has the vowel /ɜː/, as in nurse. Lord, wore and ward all have /ɔː/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English vowel sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Vowels (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-VOWEL-0008",
+   "subject": "Use of English",
+   "topic_code": "ENG-VOWEL",
+   "topic": "Vowels",
+   "subtopic": "Vowels: monophthongs and diphthongs",
+   "question": "Choose the word that has the same vowel sound as the underlined letter: w<u>a</u>nt",
+   "options": {
+    "A": "pot",
+    "B": "pat",
+    "C": "part",
+    "D": "wait"
+   },
+   "correct_answer": "A",
+   "explanation": "After w, the letter a in want is pronounced /ɒ/, as in pot. Pat has /æ/ and part has /ɑː/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English vowel sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Vowels (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-VOWEL-0009",
+   "subject": "Use of English",
+   "topic_code": "ENG-VOWEL",
+   "topic": "Vowels",
+   "subtopic": "Vowels: monophthongs and diphthongs",
+   "question": "Choose the word that has the same vowel sound as the underlined letters: c<u>au</u>ght",
+   "options": {
+    "A": "coat",
+    "B": "sport",
+    "C": "laugh",
+    "D": "shout"
+   },
+   "correct_answer": "B",
+   "explanation": "Caught has the long vowel /ɔː/, as in sport. Coat has /əʊ/ and shout has /aʊ/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English vowel sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Vowels (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-VOWEL-0010",
+   "subject": "Use of English",
+   "topic_code": "ENG-VOWEL",
+   "topic": "Vowels",
+   "subtopic": "Vowels: monophthongs and diphthongs",
+   "question": "Choose the word that has the same vowel sound as the underlined letter: m<u>a</u>ny",
+   "options": {
+    "A": "man",
+    "B": "main",
+    "C": "mark",
+    "D": "bread"
+   },
+   "correct_answer": "D",
+   "explanation": "The first vowel of many is /e/, as in bread. Man has /æ/, although the spelling looks similar.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English vowel sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Vowels (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-VOWEL-0011",
+   "subject": "Use of English",
+   "topic_code": "ENG-VOWEL",
+   "topic": "Vowels",
+   "subtopic": "Vowels: monophthongs and diphthongs",
+   "question": "Choose the word that has the same vowel sound as the underlined letters: s<u>ew</u>",
+   "options": {
+    "A": "toe",
+    "B": "few",
+    "C": "saw",
+    "D": "blue"
+   },
+   "correct_answer": "A",
+   "explanation": "Sew is pronounced exactly like so, with the diphthong /əʊ/, as in toe. Few has /juː/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English vowel sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Vowels (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-VOWEL-0012",
+   "subject": "Use of English",
+   "topic_code": "ENG-VOWEL",
+   "topic": "Vowels",
+   "subtopic": "Vowels: monophthongs and diphthongs",
+   "question": "Which of these words contains the diphthong /aɪ/?",
+   "options": {
+    "A": "Weight",
+    "B": "Receive",
+    "C": "Height",
+    "D": "Field"
+   },
+   "correct_answer": "C",
+   "explanation": "Height is pronounced /haɪt/. Weight has /eɪ/, and both receive and field have /iː/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English vowel sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Vowels (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-VOWEL-0013",
+   "subject": "Use of English",
+   "topic_code": "ENG-VOWEL",
+   "topic": "Vowels",
+   "subtopic": "Vowels: monophthongs and diphthongs",
+   "question": "Which of these words contains the diphthong /ɔɪ/?",
+   "options": {
+    "A": "Shadow",
+    "B": "Employ",
+    "C": "Allow",
+    "D": "Obey"
+   },
+   "correct_answer": "B",
+   "explanation": "The second syllable of employ has /ɔɪ/, as in boy. Allow ends in /aʊ/ and obey in /eɪ/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English vowel sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Vowels (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-VOWEL-0014",
+   "subject": "Use of English",
+   "topic_code": "ENG-VOWEL",
+   "topic": "Vowels",
+   "subtopic": "Vowels: monophthongs and diphthongs",
+   "question": "Choose the word that has a different vowel sound from the others.",
+   "options": {
+    "A": "Soul",
+    "B": "Coal",
+    "C": "Bowl",
+    "D": "Foul"
+   },
+   "correct_answer": "D",
+   "explanation": "Foul has /aʊ/, as in now. Soul, coal and bowl all have /əʊ/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English vowel sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Vowels (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-VOWEL-0015",
+   "subject": "Use of English",
+   "topic_code": "ENG-VOWEL",
+   "topic": "Vowels",
+   "subtopic": "Vowels: monophthongs and diphthongs",
+   "question": "Choose the word that has a different vowel sound from the others.",
+   "options": {
+    "A": "Love",
+    "B": "Dove",
+    "C": "Move",
+    "D": "Glove"
+   },
+   "correct_answer": "C",
+   "explanation": "Move is pronounced with the long /uː/. The other three have /ʌ/, although all four end in -ove.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English vowel sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Vowels (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-VOWEL-0016",
+   "subject": "Use of English",
+   "topic_code": "ENG-VOWEL",
+   "topic": "Vowels",
+   "subtopic": "Vowels: monophthongs and diphthongs",
+   "question": "Choose the word that has a different vowel sound from the others.",
+   "options": {
+    "A": "Paid",
+    "B": "Laid",
+    "C": "Maid",
+    "D": "Said"
+   },
+   "correct_answer": "D",
+   "explanation": "Said is pronounced /sed/ with a short vowel. Paid, laid and maid all have /eɪ/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English vowel sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Vowels (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CONS-0003",
+   "subject": "Use of English",
+   "topic_code": "ENG-CONS",
+   "topic": "Consonants",
+   "subtopic": "Consonants and clusters",
+   "question": "Choose the word that has the same consonant sound as the underlined letters: <u>ph</u>one",
+   "options": {
+    "A": "pine",
+    "B": "laugh",
+    "C": "plough",
+    "D": "hope"
+   },
+   "correct_answer": "B",
+   "explanation": "The letters ph in phone are pronounced /f/, which is also the final sound of laugh. The gh in plough is silent.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English consonant sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Consonants (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CONS-0004",
+   "subject": "Use of English",
+   "topic_code": "ENG-CONS",
+   "topic": "Consonants",
+   "subtopic": "Consonants and clusters",
+   "question": "Choose the word that has the same consonant sound as the underlined letters: <u>th</u>in",
+   "options": {
+    "A": "path",
+    "B": "then",
+    "C": "father",
+    "D": "Thomas"
+   },
+   "correct_answer": "A",
+   "explanation": "Thin begins with the voiceless /θ/, the last sound in path. Then and father have the voiced /ð/, and Thomas begins with /t/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English consonant sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Consonants (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CONS-0005",
+   "subject": "Use of English",
+   "topic_code": "ENG-CONS",
+   "topic": "Consonants",
+   "subtopic": "Consonants and clusters",
+   "question": "Choose the word that has the same consonant sound as the underlined letters: <u>th</u>ey",
+   "options": {
+    "A": "breath",
+    "B": "thumb",
+    "C": "cloth",
+    "D": "breathe"
+   },
+   "correct_answer": "D",
+   "explanation": "They begins with the voiced /ð/, which ends the verb breathe. The noun breath ends in the voiceless /θ/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English consonant sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Consonants (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CONS-0006",
+   "subject": "Use of English",
+   "topic_code": "ENG-CONS",
+   "topic": "Consonants",
+   "subtopic": "Consonants and clusters",
+   "question": "Choose the word that has the same consonant sound as the underlined letter: vi<u>s</u>ion",
+   "options": {
+    "A": "measure",
+    "B": "mission",
+    "C": "vice",
+    "D": "visit"
+   },
+   "correct_answer": "A",
+   "explanation": "The s in vision is pronounced /ʒ/, as in measure. Mission has /ʃ/ and visit has /z/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English consonant sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Consonants (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CONS-0007",
+   "subject": "Use of English",
+   "topic_code": "ENG-CONS",
+   "topic": "Consonants",
+   "subtopic": "Consonants and clusters",
+   "question": "Choose the word that has the same consonant sound as the underlined letters: ma<u>ch</u>ine",
+   "options": {
+    "A": "match",
+    "B": "choir",
+    "C": "sugar",
+    "D": "much"
+   },
+   "correct_answer": "C",
+   "explanation": "The ch in machine is pronounced /ʃ/, like the s in sugar. Match and much have /tʃ/, and choir begins with /k/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English consonant sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Consonants (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CONS-0008",
+   "subject": "Use of English",
+   "topic_code": "ENG-CONS",
+   "topic": "Consonants",
+   "subtopic": "Consonants and clusters",
+   "question": "Choose the word that has the same consonant sound as the underlined letter: <u>g</u>iant",
+   "options": {
+    "A": "gift",
+    "B": "guest",
+    "C": "target",
+    "D": "jealous"
+   },
+   "correct_answer": "D",
+   "explanation": "The g in giant is pronounced /dʒ/, as in jealous. Gift, guest and target have /g/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English consonant sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Consonants (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CONS-0009",
+   "subject": "Use of English",
+   "topic_code": "ENG-CONS",
+   "topic": "Consonants",
+   "subtopic": "Consonants and clusters",
+   "question": "In which of these words is the letter s pronounced /z/?",
+   "options": {
+    "A": "Easy",
+    "B": "Base",
+    "C": "Loose",
+    "D": "Cease"
+   },
+   "correct_answer": "A",
+   "explanation": "Easy is pronounced with /z/. Base, loose and cease all end in /s/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English consonant sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Consonants (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CONS-0010",
+   "subject": "Use of English",
+   "topic_code": "ENG-CONS",
+   "topic": "Consonants",
+   "subtopic": "Consonants and clusters",
+   "question": "In which of these words is the final -ed pronounced /t/?",
+   "options": {
+    "A": "Wanted",
+    "B": "Begged",
+    "C": "Played",
+    "D": "Washed"
+   },
+   "correct_answer": "D",
+   "explanation": "After the voiceless sound /ʃ/, the ending is /t/. Wanted has /ɪd/, while begged and played have /d/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English consonant sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Consonants (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CONS-0011",
+   "subject": "Use of English",
+   "topic_code": "ENG-CONS",
+   "topic": "Consonants",
+   "subtopic": "Consonants and clusters",
+   "question": "In which of these words is the final -ed pronounced as a separate syllable?",
+   "options": {
+    "A": "Needed",
+    "B": "Jumped",
+    "C": "Loved",
+    "D": "Called"
+   },
+   "correct_answer": "A",
+   "explanation": "After /t/ or /d/, the ending is pronounced /ɪd/, so need-ed has two syllables. The others have one syllable each.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English consonant sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Consonants (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CONS-0012",
+   "subject": "Use of English",
+   "topic_code": "ENG-CONS",
+   "topic": "Consonants",
+   "subtopic": "Consonants and clusters",
+   "question": "Which of these words begins with a silent letter?",
+   "options": {
+    "A": "Kite",
+    "B": "Gold",
+    "C": "Water",
+    "D": "Knee"
+   },
+   "correct_answer": "D",
+   "explanation": "The k in knee is not pronounced. The word begins with the sound /n/.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English consonant sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Consonants (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CONS-0013",
+   "subject": "Use of English",
+   "topic_code": "ENG-CONS",
+   "topic": "Consonants",
+   "subtopic": "Consonants and clusters",
+   "question": "In which of these words is the letter t silent?",
+   "options": {
+    "A": "Contest",
+    "B": "Mental",
+    "C": "Faster",
+    "D": "Listen"
+   },
+   "correct_answer": "D",
+   "explanation": "Listen is pronounced without /t/, like fasten and castle. The t is heard in the other three words.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English consonant sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Consonants (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CONS-0014",
+   "subject": "Use of English",
+   "topic_code": "ENG-CONS",
+   "topic": "Consonants",
+   "subtopic": "Consonants and clusters",
+   "question": "In which of these words is the letter p silent?",
+   "options": {
+    "A": "Accept",
+    "B": "Receipt",
+    "C": "Adopt",
+    "D": "Except"
+   },
+   "correct_answer": "B",
+   "explanation": "Receipt is pronounced as if it were spelt receet. The p is heard in accept, adopt and except.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English consonant sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Consonants (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CONS-0015",
+   "subject": "Use of English",
+   "topic_code": "ENG-CONS",
+   "topic": "Consonants",
+   "subtopic": "Consonants and clusters",
+   "question": "Which of these words ends in the sound /ŋ/?",
+   "options": {
+    "A": "Tongue",
+    "B": "Hinge",
+    "C": "Strange",
+    "D": "Sudden"
+   },
+   "correct_answer": "A",
+   "explanation": "Tongue is pronounced /tʌŋ/. Hinge and strange end in /dʒ/, and sudden ends in /n/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify and distinguish English consonant sounds",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Consonants (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-RHYME-0003",
+   "subject": "Use of English",
+   "topic_code": "ENG-RHYME",
+   "topic": "Rhymes and homophones",
+   "subtopic": "Rhymes and homophones",
+   "question": "Choose the word that rhymes with \"chair\".",
+   "options": {
+    "A": "beer",
+    "B": "cheer",
+    "C": "fear",
+    "D": "bear"
+   },
+   "correct_answer": "D",
+   "explanation": "Chair and bear both end in /eə/. Beer, cheer and fear end in /ɪə/.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Identify words that rhyme or sound alike",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Rhymes (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-RHYME-0004",
+   "subject": "Use of English",
+   "topic_code": "ENG-RHYME",
+   "topic": "Rhymes and homophones",
+   "subtopic": "Rhymes and homophones",
+   "question": "Choose the word that rhymes with \"rough\".",
+   "options": {
+    "A": "though",
+    "B": "stuff",
+    "C": "dough",
+    "D": "cough"
+   },
+   "correct_answer": "B",
+   "explanation": "Rough ends in /ʌf/, as in stuff. Cough ends in /ɒf/, while though and dough end in /əʊ/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify words that rhyme or sound alike",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Rhymes (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-RHYME-0005",
+   "subject": "Use of English",
+   "topic_code": "ENG-RHYME",
+   "topic": "Rhymes and homophones",
+   "subtopic": "Rhymes and homophones",
+   "question": "Choose the word that rhymes with \"height\".",
+   "options": {
+    "A": "bite",
+    "B": "weight",
+    "C": "eight",
+    "D": "hate"
+   },
+   "correct_answer": "A",
+   "explanation": "Height is pronounced /haɪt/ and rhymes with bite. Weight, eight and hate all have /eɪt/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify words that rhyme or sound alike",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Rhymes (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-RHYME-0006",
+   "subject": "Use of English",
+   "topic_code": "ENG-RHYME",
+   "topic": "Rhymes and homophones",
+   "subtopic": "Rhymes and homophones",
+   "question": "Choose the word that rhymes with \"suite\".",
+   "options": {
+    "A": "suit",
+    "B": "quite",
+    "C": "white",
+    "D": "sweet"
+   },
+   "correct_answer": "D",
+   "explanation": "Suite is pronounced exactly like sweet, so it rhymes with words in /iːt/. Suit has /uːt/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify words that rhyme or sound alike",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Rhymes (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-RHYME-0007",
+   "subject": "Use of English",
+   "topic_code": "ENG-RHYME",
+   "topic": "Rhymes and homophones",
+   "subtopic": "Rhymes and homophones",
+   "question": "Choose the word that rhymes with \"tomb\".",
+   "options": {
+    "A": "bomb",
+    "B": "room",
+    "C": "comb",
+    "D": "come"
+   },
+   "correct_answer": "B",
+   "explanation": "Tomb is pronounced /tuːm/, with a silent b, and rhymes with room. Bomb has /ɒm/ and comb has /əʊm/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify words that rhyme or sound alike",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Rhymes (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-RHYME-0008",
+   "subject": "Use of English",
+   "topic_code": "ENG-RHYME",
+   "topic": "Rhymes and homophones",
+   "subtopic": "Rhymes and homophones",
+   "question": "Choose the word that rhymes with \"prey\".",
+   "options": {
+    "A": "key",
+    "B": "sleigh",
+    "C": "pie",
+    "D": "three"
+   },
+   "correct_answer": "B",
+   "explanation": "Prey and sleigh both end in /eɪ/. Key and three end in /iː/.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify words that rhyme or sound alike",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Rhymes (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-RHYME-0009",
+   "subject": "Use of English",
+   "topic_code": "ENG-RHYME",
+   "topic": "Rhymes and homophones",
+   "subtopic": "Rhymes and homophones",
+   "question": "Choose the word that is pronounced in the same way as \"sight\".",
+   "options": {
+    "A": "sit",
+    "B": "site",
+    "C": "seat",
+    "D": "side"
+   },
+   "correct_answer": "B",
+   "explanation": "Sight and site are homophones, both pronounced /saɪt/. Cite is a third word with the same sound.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Identify words that rhyme or sound alike",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Rhymes (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-RHYME-0010",
+   "subject": "Use of English",
+   "topic_code": "ENG-RHYME",
+   "topic": "Rhymes and homophones",
+   "subtopic": "Rhymes and homophones",
+   "question": "Choose the word that is pronounced in the same way as \"colonel\".",
+   "options": {
+    "A": "colony",
+    "B": "column",
+    "C": "canal",
+    "D": "kernel"
+   },
+   "correct_answer": "D",
+   "explanation": "Colonel is pronounced /ˈkɜːnəl/, exactly like kernel. Its spelling gives little help with its sound.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify words that rhyme or sound alike",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Rhymes (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-RHYME-0011",
+   "subject": "Use of English",
+   "topic_code": "ENG-RHYME",
+   "topic": "Rhymes and homophones",
+   "subtopic": "Rhymes and homophones",
+   "question": "Choose the word that is pronounced in the same way as \"aisle\".",
+   "options": {
+    "A": "isle",
+    "B": "ale",
+    "C": "oil",
+    "D": "easel"
+   },
+   "correct_answer": "A",
+   "explanation": "Aisle and isle are both pronounced /aɪl/, with a silent s. The first is a passage between seats and the second is an island.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify words that rhyme or sound alike",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Rhymes (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-RHYME-0012",
+   "subject": "Use of English",
+   "topic_code": "ENG-RHYME",
+   "topic": "Rhymes and homophones",
+   "subtopic": "Rhymes and homophones",
+   "question": "Which pair of words are homophones?",
+   "options": {
+    "A": "Desert and dessert",
+    "B": "Loose and lose",
+    "C": "Key and quay",
+    "D": "Quiet and quite"
+   },
+   "correct_answer": "C",
+   "explanation": "Key and quay are both pronounced /kiː/. The words in the other pairs look alike but are pronounced differently.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify words that rhyme or sound alike",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Rhymes (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-STRESS-0003",
+   "subject": "Use of English",
+   "topic_code": "ENG-STRESS",
+   "topic": "Word stress",
+   "subtopic": "Word stress",
+   "question": "Which of these words is stressed on the second syllable?",
+   "options": {
+    "A": "Window",
+    "B": "Teacher",
+    "C": "Begin",
+    "D": "Table"
+   },
+   "correct_answer": "C",
+   "explanation": "Begin is stressed as be-GIN. Window, teacher and table are stressed on the first syllable.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Identify the stressed syllable in words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Word stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-STRESS-0004",
+   "subject": "Use of English",
+   "topic_code": "ENG-STRESS",
+   "topic": "Word stress",
+   "subtopic": "Word stress",
+   "question": "A word of four syllables that ends in -tion, such as \"education\", takes its main stress on the",
+   "options": {
+    "A": "first syllable",
+    "B": "second syllable",
+    "C": "third syllable",
+    "D": "fourth syllable"
+   },
+   "correct_answer": "C",
+   "explanation": "Words that end in -tion are stressed on the syllable just before the ending: e-du-CA-tion.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify the stressed syllable in words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Word stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-STRESS-0005",
+   "subject": "Use of English",
+   "topic_code": "ENG-STRESS",
+   "topic": "Word stress",
+   "subtopic": "Word stress",
+   "question": "Which of these words is stressed on its third syllable?",
+   "options": {
+    "A": "Economy",
+    "B": "Economist",
+    "C": "Economics",
+    "D": "Democracy"
+   },
+   "correct_answer": "C",
+   "explanation": "We say e-co-NOM-ics, with the stress just before -ics. Economy, economist and democracy are all stressed on the second syllable.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify the stressed syllable in words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Word stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-STRESS-0006",
+   "subject": "Use of English",
+   "topic_code": "ENG-STRESS",
+   "topic": "Word stress",
+   "subtopic": "Word stress",
+   "question": "Which syllable is stressed in the word \"electricity\"?",
+   "options": {
+    "A": "The first",
+    "B": "The second",
+    "C": "The third",
+    "D": "The fifth"
+   },
+   "correct_answer": "C",
+   "explanation": "Words ending in -ity are stressed on the syllable before the ending: e-lec-TRI-ci-ty.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify the stressed syllable in words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Word stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-STRESS-0007",
+   "subject": "Use of English",
+   "topic_code": "ENG-STRESS",
+   "topic": "Word stress",
+   "subtopic": "Word stress",
+   "question": "Which of these words is stressed on a different syllable from \"necessity\"?",
+   "options": {
+    "A": "Ability",
+    "B": "Society",
+    "C": "Majority",
+    "D": "Necessary"
+   },
+   "correct_answer": "D",
+   "explanation": "Necessary is stressed on the first syllable. Necessity, ability, society and majority are all stressed on the second.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify the stressed syllable in words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Word stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-STRESS-0008",
+   "subject": "Use of English",
+   "topic_code": "ENG-STRESS",
+   "topic": "Word stress",
+   "subtopic": "Word stress",
+   "question": "Which of these words is a verb when it is stressed on the second syllable and a noun when it is stressed on the first?",
+   "options": {
+    "A": "Reply",
+    "B": "Answer",
+    "C": "Record",
+    "D": "Promise"
+   },
+   "correct_answer": "C",
+   "explanation": "We say a REcord but to reCORD. Reply, answer and promise keep the same stress in both uses.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify the stressed syllable in words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Word stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-STRESS-0009",
+   "subject": "Use of English",
+   "topic_code": "ENG-STRESS",
+   "topic": "Word stress",
+   "subtopic": "Word stress",
+   "question": "In which sentence is the word \"present\" stressed on the second syllable?",
+   "options": {
+    "A": "She bought him a birthday present.",
+    "B": "All the members are present today.",
+    "C": "The present rules are not clear.",
+    "D": "She will present the prize tomorrow."
+   },
+   "correct_answer": "D",
+   "explanation": "The verb is stressed as pre-SENT. The noun and the adjective are both stressed as PRE-sent.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify the stressed syllable in words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Word stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-STRESS-0010",
+   "subject": "Use of English",
+   "topic_code": "ENG-STRESS",
+   "topic": "Word stress",
+   "subtopic": "Word stress",
+   "question": "Which of these words is stressed on the last syllable?",
+   "options": {
+    "A": "Carpenter",
+    "B": "Engineer",
+    "C": "Lawyer",
+    "D": "Editor"
+   },
+   "correct_answer": "B",
+   "explanation": "Words ending in -eer usually take the stress on that ending: en-gi-NEER. The other words are stressed on the first syllable.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify the stressed syllable in words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Word stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-STRESS-0011",
+   "subject": "Use of English",
+   "topic_code": "ENG-STRESS",
+   "topic": "Word stress",
+   "subtopic": "Word stress",
+   "question": "Which of these words has a different stress pattern from the others?",
+   "options": {
+    "A": "Village",
+    "B": "Orange",
+    "C": "Police",
+    "D": "Carrot"
+   },
+   "correct_answer": "C",
+   "explanation": "Police is stressed on the second syllable. Village, orange and carrot are stressed on the first.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Identify the stressed syllable in words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Word stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-STRESS-0012",
+   "subject": "Use of English",
+   "topic_code": "ENG-STRESS",
+   "topic": "Word stress",
+   "subtopic": "Word stress",
+   "question": "Which of these words has the same stress pattern as \"develop\"?",
+   "options": {
+    "A": "Remember",
+    "B": "Beautiful",
+    "C": "Understand",
+    "D": "Newspaper"
+   },
+   "correct_answer": "A",
+   "explanation": "Develop and remember are stressed on the second of three syllables. Beautiful and newspaper take the stress on the first, and understand on the last.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify the stressed syllable in words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Word stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-STRESS-0013",
+   "subject": "Use of English",
+   "topic_code": "ENG-STRESS",
+   "topic": "Word stress",
+   "subtopic": "Word stress",
+   "question": "Which of these words is stressed on the first syllable?",
+   "options": {
+    "A": "Important",
+    "B": "Introduce",
+    "C": "Interesting",
+    "D": "Indeed"
+   },
+   "correct_answer": "C",
+   "explanation": "Interesting is pronounced IN-te-res-ting. Important and indeed are stressed on the second syllable, and introduce on the third.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify the stressed syllable in words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Word stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-EMPH-0003",
+   "subject": "Use of English",
+   "topic_code": "ENG-EMPH",
+   "topic": "Emphatic stress",
+   "subtopic": "Emphatic stress",
+   "question": "The word in capital letters has the emphatic stress. Choose the question to which the sentence is the answer: Musa sold THREE goats yesterday.",
+   "options": {
+    "A": "Did Musa buy three goats yesterday?",
+    "B": "Did Musa sell three sheep yesterday?",
+    "C": "Did Musa sell five goats yesterday?",
+    "D": "Did Musa sell three goats last week?"
+   },
+   "correct_answer": "C",
+   "explanation": "The stress falls on the number, so the question must contain a wrong number. All its other details agree with the answer.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Match an emphatic sentence with the question it answers",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Emphatic stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-EMPH-0004",
+   "subject": "Use of English",
+   "topic_code": "ENG-EMPH",
+   "topic": "Emphatic stress",
+   "subtopic": "Emphatic stress",
+   "question": "The word in capital letters has the emphatic stress. Choose the question to which the sentence is the answer: The carpenter repaired the DOOR this morning.",
+   "options": {
+    "A": "Did the plumber repair the door this morning?",
+    "B": "Did the carpenter paint the door this morning?",
+    "C": "Did the carpenter repair the door last night?",
+    "D": "Did the carpenter repair the window this morning?"
+   },
+   "correct_answer": "D",
+   "explanation": "The stress on door corrects a wrong object. Only the question about the window differs in that part.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Match an emphatic sentence with the question it answers",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Emphatic stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-EMPH-0005",
+   "subject": "Use of English",
+   "topic_code": "ENG-EMPH",
+   "topic": "Emphatic stress",
+   "subtopic": "Emphatic stress",
+   "question": "The word in capital letters has the emphatic stress. Choose the question to which the sentence is the answer: My sister travelled to Jos on FRIDAY.",
+   "options": {
+    "A": "Did your sister travel to Jos on Sunday?",
+    "B": "Did your brother travel to Jos on Friday?",
+    "C": "Did your sister travel to Yola on Friday?",
+    "D": "Did your sister write to Jos on Friday?"
+   },
+   "correct_answer": "A",
+   "explanation": "The stressed word gives the correct day, so the question must have mentioned another day.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Match an emphatic sentence with the question it answers",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Emphatic stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-EMPH-0006",
+   "subject": "Use of English",
+   "topic_code": "ENG-EMPH",
+   "topic": "Emphatic stress",
+   "subtopic": "Emphatic stress",
+   "question": "The word in capital letters has the emphatic stress. Choose the question to which the sentence is the answer: Uche's MOTHER cooked the soup.",
+   "options": {
+    "A": "Did Uche's aunt cook the soup?",
+    "B": "Did Uche's mother cook the rice?",
+    "C": "Did Uche's mother taste the soup?",
+    "D": "Did Ada's mother cook the soup?"
+   },
+   "correct_answer": "A",
+   "explanation": "The stress is on mother and corrects the person named. If the question were about Ada, the stress would fall on Uche's.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Match an emphatic sentence with the question it answers",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Emphatic stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-EMPH-0007",
+   "subject": "Use of English",
+   "topic_code": "ENG-EMPH",
+   "topic": "Emphatic stress",
+   "subtopic": "Emphatic stress",
+   "question": "The word in capital letters has the emphatic stress. Choose the question to which the sentence is the answer: The girl wore a BLUE dress to the wedding.",
+   "options": {
+    "A": "Did the boy wear a blue dress to the wedding?",
+    "B": "Did the girl wear a blue scarf to the wedding?",
+    "C": "Did the girl wear a blue dress to the burial?",
+    "D": "Did the girl wear a green dress to the wedding?"
+   },
+   "correct_answer": "D",
+   "explanation": "The stressed adjective corrects the colour. The question must therefore contain a different colour.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Match an emphatic sentence with the question it answers",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Emphatic stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-EMPH-0008",
+   "subject": "Use of English",
+   "topic_code": "ENG-EMPH",
+   "topic": "Emphatic stress",
+   "subtopic": "Emphatic stress",
+   "question": "The word in capital letters has the emphatic stress. Choose the question to which the sentence is the answer: The thief ESCAPED from the station.",
+   "options": {
+    "A": "Did the prisoner escape from the station?",
+    "B": "Was the thief released from the station?",
+    "C": "Did the thief escape from the market?",
+    "D": "Did two thieves escape from the station?"
+   },
+   "correct_answer": "B",
+   "explanation": "The stress on the verb corrects the action. The thief was not released but got away.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Match an emphatic sentence with the question it answers",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Emphatic stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-EMPH-0009",
+   "subject": "Use of English",
+   "topic_code": "ENG-EMPH",
+   "topic": "Emphatic stress",
+   "subtopic": "Emphatic stress",
+   "question": "The word in capital letters has the emphatic stress. Choose the question to which the sentence is the answer: The principal spoke to HER parents.",
+   "options": {
+    "A": "Did the principal speak to her teachers?",
+    "B": "Did the principal speak to his parents?",
+    "C": "Did the principal write to her parents?",
+    "D": "Did the bursar speak to her parents?"
+   },
+   "correct_answer": "B",
+   "explanation": "The stressed word shows whose parents they were. The question must therefore contain a different possessive word.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Match an emphatic sentence with the question it answers",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Emphatic stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-EMPH-0010",
+   "subject": "Use of English",
+   "topic_code": "ENG-EMPH",
+   "topic": "Emphatic stress",
+   "subtopic": "Emphatic stress",
+   "question": "The word in capital letters has the emphatic stress. Choose the question to which the sentence is the answer: The keys are UNDER the table.",
+   "options": {
+    "A": "Are the coins under the table?",
+    "B": "Are the keys on the table?",
+    "C": "Are the keys under the chair?",
+    "D": "Were the keys under the table?"
+   },
+   "correct_answer": "B",
+   "explanation": "The stressed preposition corrects the position. Only the first question gives a different position with every other detail the same.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Match an emphatic sentence with the question it answers",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Emphatic stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}
