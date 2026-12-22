@@ -4,7 +4,7 @@ const paths = new Set([
   "tutor", "client-error", "billing/start", "billing/verify", "billing/manage", "webhooks/paystack"
 ]);
 /* School and School Box routes carry ids, so they are matched by shape rather than listed. */
-const schoolPaths = /^(schools(\/[\w-]{1,64}\/[a-z-]{3,20}(\/[\w-]{1,64}(\/[a-z-]{3,20})?)?)?|platform\/schools(\/[\w-]{1,64}\/status)?|device\/(register|status|sync|roster)|invites\/accept|guardian\/(preview|accept|preferences|children(\/[\w-]{1,64}(\/(respond|withdraw|report-cards(\/[\w-]{1,64})?))?)?)|guardian\/children\/[\w-]{1,64}\/(record|messages|files\/[\w-]{1,64})|student(\/[\w-]{1,64}(\/(assignments|files|report-cards)\/[\w-]{1,64})?)?|admissions\/[a-z0-9-]{3,40}|applications\/(status|documents)|notifications(\/read)?)$/;
+const schoolPaths = /^(schools(\/[\w-]{1,64}\/[a-z-]{3,20}(\/[\w-]{1,64}(\/[a-z-]{3,20})?)?)?|platform\/schools(\/[\w-]{1,64}\/status)?|device\/(register|status|sync|roster)|invites\/accept|guardian\/(preview|accept|preferences|children(\/[\w-]{1,64}(\/(respond|withdraw|report-cards(\/[\w-]{1,64})?))?)?)|guardian\/children\/[\w-]{1,64}\/(record|messages|files\/[\w-]{1,64})|student(\/[\w-]{1,64}(\/(assignments|files|report-cards)\/[\w-]{1,64})?)?|admissions\/[a-z0-9-]{3,40}|applications\/(status|documents)|centre-page\/[a-z0-9-]{3,40}|exam\/(view|start|save)|centres(\/[\w-]{1,64}(\/[a-z-]{3,20}(\/[\w-]{1,64}(\/[a-z-]{3,20})?)?)?)?|(centre|organisation)-invites\/accept|organisations(\/[\w-]{1,64}\/[a-z-]{3,20}(\/[\w-]{1,64}\/remove)?)?|school-organisation\/[\w-]{1,64}(\/(join|leave))?|plan\/(school|organisation|centre)\/[\w-]{1,64}(\/(trial|checkout|verify|change|invoices)(\/[\w-]{1,64})?)?|platform\/(centres|plans|customers|revenue|reminders)(\/[\w-]{1,64})?|notifications(\/read)?)$/;
 const known = path => paths.has(path) || schoolPaths.test(path);
 const unavailable = { online: false, aiConfigured: false, billingMode: "", account: null };
 
@@ -18,7 +18,7 @@ export async function forward(request, environment = process.env, send = fetch) 
   if (!known(path)) return json({ error: "Page not found." }, 404);
   const configured = environment.GRADEPATH_BACKEND_ORIGIN;
   const billing = environment.GRADEPATH_ENABLE_HOSTED_CHECKOUT === "true";
-  if (!configured || (!billing && (path.startsWith("billing/") || path.startsWith("webhooks/")))) {
+  if (!configured || (!billing && (path.startsWith("billing/") || path.startsWith("webhooks/") || /^plan\/.+\/(checkout|verify)$/.test(path)))) {
     return path === "status" ? json(unavailable) : json({ error: "This service is not available yet." }, 503);
   }
   try {
@@ -63,6 +63,8 @@ export default async function gateway(req, res) {
       const config = settings(process.env);
       config.trustProxy = true;
       config.payment.enabled &&= config.payment.mode === "test" && process.env.GRADEPATH_ENABLE_HOSTED_CHECKOUT === "true";
+      /* Schools and centres pay through the same switch: hosted payments stay off until the owner turns them on. */
+      config.payment.institutions &&= config.payment.mode === "test" && process.env.GRADEPATH_ENABLE_HOSTED_CHECKOUT === "true";
       application = createApp(config);
     }
     req.url = "/api/" + path;

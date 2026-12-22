@@ -30,6 +30,8 @@ import { createPlatform } from "./server/platform.mjs";
 import { createGuardians } from "./server/guardians.mjs";
 import { createChannels } from "./server/digest.mjs";
 import { createSchoolFeatures } from "./server/school-routes.mjs";
+import { createInstitutions, PUBLIC_INSTITUTION, SIGNED_INSTITUTION } from "./server/institution-routes.mjs";
+import { createInstitutionBilling } from "./server/institution-billing.mjs";
 export const staticFiles = new Map([
   ...Routes.routes.map(route => [route.path, "index.html"]),
   ["/", "index.html"], ["/index.html", "index.html"], ["/sw.js","sw.js"], ["/surfaces.js","surfaces.js"], ["/pal-mascot.js","pal-mascot.js"], ["/robots.txt", "robots.txt"], ["/sitemap.xml", "sitemap.xml"],
@@ -126,8 +128,6 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
   const db = config.databaseUrl ? postgres(config.databaseUrl) : createDatabase(config.database);
   /* School features (Phase 1+) need Postgres row-level security; tests inject a PGlite-backed tenancy. */
   const tenancy = options.tenancy ?? (config.databaseUrl && config.schools ? createTenancyFromPool(db.pool) : null);
-  const devices = tenancy ? createDevices(tenancy, options.deviceOptions) : null;
-  const schoolCore = tenancy ? createSchoolCore(tenancy) : null;
   const academics = tenancy ? createAcademics(tenancy) : null;
   const intelligence = tenancy ? createIntelligence(tenancy) : null;
   const platform = tenancy ? createPlatform(tenancy) : null;
@@ -147,7 +147,13 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
   const mailer = createMailer(config.mail ?? {}, fetcher);
   /* Phase 6: guardians need a verified email wherever email is set up; notices go by email first (WhatsApp/SMS stubs). */
   const guardians = tenancy ? createGuardians(tenancy, academics, { channels: createChannels({ mailer }), publicOrigin: config.publicOrigin, requireVerifiedEmail: mailer.enabled }) : null;
-  const features = tenancy ? createSchoolFeatures(tenancy, { guardians, academics }) : null;
+  /* Institutional plans decide what a school or centre may add (students, staff, storage, labs…). */
+  const plans = tenancy ? createInstitutionBilling(tenancy, config.payment, fetcher, { mailer }) : null;
+  const limits = plans?.limits ?? null;
+  const devices = tenancy ? createDevices(tenancy, { ...options.deviceOptions, limits }) : null;
+  const schoolCore = tenancy ? createSchoolCore(tenancy, { limits }) : null;
+  const features = tenancy ? createSchoolFeatures(tenancy, { guardians, academics, limits }) : null;
+  const institutions = tenancy ? createInstitutions(features.kit, plans) : null;
   const clientIp = request => (config.trustProxy && String(request.headers["x-gradepath-client-ip"] || "").slice(0, 64))
     || request.socket.remoteAddress || "unknown";
 
@@ -199,7 +205,8 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
     if (!pathname.startsWith("/api/")) throw new AppError(404, "Page not found.");
 
     if (pathname === "/api/webhooks/paystack" && method === "POST") {
-      await billing.webhook(await body(request, 250_000), request.headers["x-paystack-signature"]);
+      const raw = await body(request, 250_000), signature = request.headers["x-paystack-signature"];
+      if (!await plans?.webhook(raw, signature)) await billing.webhook(raw, signature);
       json(response, 200, { received: true });
       return;
     }
@@ -243,9 +250,10 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       return;
     }
     /* Applying to a school needs no account (server/school-routes.mjs). */
-    if (pathname.startsWith("/api/admissions/") || pathname.startsWith("/api/applications/")) {
+    /* So does booking a CBT seat and sitting the exam (server/institution-routes.mjs). */
+    if (pathname.startsWith("/api/admissions/") || pathname.startsWith("/api/applications/") || PUBLIC_INSTITUTION.test(pathname)) {
       needSchools();
-      const result = await features.publicRoute({ pathname, method, ip: clientIp(request), body: size => jsonBody(request, size), limit });
+      const result = await (PUBLIC_INSTITUTION.test(pathname) ? institutions : features).publicRoute({ pathname, method, ip: clientIp(request), body: size => jsonBody(request, size), limit });
       if (!result) throw new AppError(404, "Page not found.");
       json(response, ...result);
       return;
@@ -468,6 +476,13 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
         json(response, 201, { school: await tenancy.createSchool(user, await jsonBody(request, 1000)) });
         return;
       }
+    }
+    if (SIGNED_INSTITUTION.test(pathname)) {
+      needSchools();
+      const result = await institutions.signedRoute({ pathname, method, user, query: new URL(request.url, "http://localhost").searchParams, body: size => jsonBody(request, size), limit, origin: config.publicOrigin || origin });
+      if (!result) throw new AppError(404, "Page not found.");
+      json(response, 200, result);
+      return;
     }
     /* Phase 8: GradePath admins only (checked in the database by asPlatform). */
     if (pathname === "/api/platform/schools" && method === "GET") {

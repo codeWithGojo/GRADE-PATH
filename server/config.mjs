@@ -53,6 +53,8 @@ export function settings(env = process.env) {
         { key: "weekly", plan: weeklyPlan, amount: 50_000, interval: "weekly" },
         { key: "monthly", plan: paymentPlan, amount: 100_000, interval: "monthly" }
       ].filter(item => item.plan),
+      /* Schools, organisations and CBT centres pay one invoice at a time, so they need a key but no Paystack plan code. */
+      institutions: Boolean(paymentKey && (paymentMode === "test" || env.GRADEPATH_ENABLE_LIVE_PAYMENTS === "true")),
       enabled: Boolean(paymentKey && (paymentPlan || weeklyPlan) && (paymentMode === "test" || env.GRADEPATH_ENABLE_LIVE_PAYMENTS === "true")) }
   };
 }

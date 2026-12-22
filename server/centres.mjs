@@ -258,6 +258,7 @@ export function createCentres(kit, { limits = null } = {}) {
       const available = Object.fromEntries((await subjectCounts(tx, id))[source].map(s => [s.subject, s.count]));
       const short = subjects.find(s => (available[s.name] || 0) < s.count);
       if (short) throw new AppError(400, short.name + " has " + (available[short.name] || 0) + " questions here, not " + short.count + ".");
+      await limits?.checkCentre(tx, id, "exams", 1);
       const examId = newId();
       await tx.execute(sql`INSERT INTO gradepath.centre_exams(id, centre_id, title, instructions, source, subjects, minutes, fee_kobo, show_score, created_by, created_at, updated_at)
         VALUES (${examId}, ${id}, ${title}, ${clean(input.instructions, 2000)}, ${source}, ${JSON.stringify(subjects)}::jsonb, ${minutes}, ${fee}, ${input.showScore === true}, ${user.id}, ${now()}, ${now()})`);
