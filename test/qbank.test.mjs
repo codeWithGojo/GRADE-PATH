@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { Bank, Q, TARGET, batches, calculate, catalogue, checkItem, duplicates, optionNumber, topicMap } from "../scripts/qbank/lib.mjs";
+import { Bank, Q, TARGET, batches, calculate, catalogue, checkItem, displays, duplicates, optionNumber, topicMap } from "../scripts/qbank/lib.mjs";
 import { build, parseCsv, parseSheet } from "../scripts/qbank/compile.mjs";
 import { decide } from "../scripts/qbank/review.mjs";
 import { audit } from "../scripts/qbank/report.mjs";
@@ -126,6 +126,11 @@ test("a batch where the longest option is usually right is refused", () => {
   const flagged = right => build("use-of-english", sheet(right), []).problems.some(p => /the limit is 40%/.test(p));
   assert.equal(flagged("a much longer option"), true);
   assert.equal(flagged("six"), false);
+});
+
+test("text the app would show wrongly is refused", () => {
+  for (const good of ["$\\frac{x}{3} \\le 1$", "$\\log_{2} 8 = 3$", "₦500 and <a>", "$\\sqrt{2} \\times \\pi$"]) assert.equal(displays(good), true, good);
+  for (const bad of ["$x \\leq 1$", "=A2+$B$1", "costs $5", "x \\times 2"]) assert.equal(displays(bad), false, bad);
 });
 
 test("an explanation that points to an option by position is refused", () => {

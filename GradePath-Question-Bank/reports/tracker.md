@@ -16,10 +16,10 @@
 | Commerce | 800 | 60 | 0 | 740 | In progress |
 | Principles of Accounts | 800 | 55 | 0 | 745 | In progress |
 | Geography | 800 | 56 | 0 | 744 | In progress |
-| History | 800 | 0 | 0 | 800 | Not started |
+| History | 800 | 67 | 0 | 733 | In progress |
 | Christian Religious Studies | 800 | 66 | 0 | 734 | In progress |
-| Islamic Studies | 800 | 0 | 0 | 800 | Not started |
-| Computer Studies | 800 | 0 | 0 | 800 | Not started |
+| Islamic Studies | 800 | 57 | 0 | 743 | In progress |
+| Computer Studies | 800 | 58 | 0 | 742 | In progress |
 | Home Economics | 800 | 0 | 0 | 800 | Not started |
 | Physical and Health Education | 800 | 0 | 0 | 800 | Not started |
 | Art | 800 | 0 | 0 | 800 | Not started |
@@ -29,4 +29,4 @@
 | Hausa | 800 | 0 | 0 | 800 | Not started |
 | Igbo | 800 | 0 | 0 | 800 | Not started |
 | Yoruba | 800 | 0 | 0 | 800 | Not started |
-| **Total** | **20000** | **1485** | **0** | **18515** | |
+| **Total** | **20000** | **1667** | **0** | **18333** | |

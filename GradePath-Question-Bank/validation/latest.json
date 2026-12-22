@@ -101,9 +101,11 @@
   },
   {
    "slug": "history",
-   "written": 0,
+   "written": 67,
    "approved": 0,
-   "status": {}
+   "status": {
+    "pending_review": 67
+   }
   },
   {
    "slug": "christian-religious-studies",
@@ -115,15 +117,19 @@
   },
   {
    "slug": "islamic-studies",
-   "written": 0,
+   "written": 57,
    "approved": 0,
-   "status": {}
+   "status": {
+    "pending_review": 57
+   }
   },
   {
    "slug": "computer-studies",
-   "written": 0,
+   "written": 58,
    "approved": 0,
-   "status": {}
+   "status": {
+    "pending_review": 58
+   }
   },
   {
    "slug": "home-economics",

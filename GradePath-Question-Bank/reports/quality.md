@@ -16,4 +16,7 @@ Automatic checks only: format, syllabus topic, four different options, answer ke
 | Commerce | 60 | 0 | 4 | A 15, B 15, C 15, D 15 | easy 1, medium 59 | application 22, calculation 5, concept 33 | 27% |
 | Principles of Accounts | 55 | 0 | 24 | A 14, B 14, C 14, D 13 | medium 55 | application 13, calculation 24, concept 16, knowledge 2 | 16% |
 | Geography | 56 | 0 | 7 | A 14, B 14, C 14, D 14 | easy 13, hard 6, medium 37 | application 11, calculation 11, concept 1, interpretation 3, knowledge 30 | 20% |
+| History | 67 | 0 | 0 | A 17, B 17, C 17, D 16 | easy 13, hard 4, medium 50 | application 13, concept 4, interpretation 1, knowledge 48, reasoning 1 | 30% |
 | Christian Religious Studies | 66 | 0 | 0 | A 17, B 17, C 16, D 16 | easy 17, hard 6, medium 43 | application 8, concept 1, interpretation 16, knowledge 39, reasoning 2 | 26% |
+| Islamic Studies | 57 | 0 | 1 | A 15, B 14, C 14, D 14 | easy 10, hard 5, medium 42 | application 7, calculation 2, concept 7, interpretation 9, knowledge 32 | 33% |
+| Computer Studies | 58 | 0 | 7 | A 15, B 15, C 14, D 14 | easy 10, hard 5, medium 43 | application 13, calculation 3, concept 17, interpretation 8, knowledge 17 | 21% |

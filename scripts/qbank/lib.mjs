@@ -37,6 +37,16 @@ export function calculate(expression) {
   return Function(...Object.keys(NAMES), "return (" + expression + ")")(...Object.values(NAMES));
 }
 
+/* False when the app would show the text wrongly: it prints the bare name of a LaTeX command it does not know,
+   and reads whatever stands between two dollar signs as maths (so a spreadsheet reference such as $B$1 loses them). */
+const WORD_COMMANDS = ["\\log", "\\sin", "\\cos", "\\tan"];
+export function displays(text) {
+  const plain = String(text).replace(/\$[^$]+\$/g, "");
+  if (/[$\\]/.test(plain) || /\$[A-Z]\$\d/.test(text)) return false;
+  const commands = String(text).match(/\\[a-zA-Z]+/g) || [];
+  return commands.every(c => WORD_COMMANDS.includes(c) || !Bank.richHtml("$" + c + "{1}{2}$").replace(/<[^>]*>/g, "").includes(c.slice(1)));
+}
+
 /* The number a numeric option states: "2.5 × 10^{-3} m", "$\frac{3}{4}$", "−4", "1,200 J", "₦450". */
 export function optionNumber(option) {
   let s = option.replace(/\$/g, "").replace(/−/g, "-").replace(/(\d),(?=\d{3})/g, "$1").replace(/\\times/g, "×").trim();
@@ -71,7 +81,7 @@ export function checkItem(q, topics, passages) {
   const answer = q.options?.[q.correct_answer] || "";
   if (String(q.explanation).length < 60 || words(q.explanation) === words(answer)) out.push("explanation is too thin");
   if (q.passage_id && !passages[q.passage_id]) out.push("passage is missing");
-  for (const text of [q.question, q.explanation, ...options]) if (/\\[a-zA-Z]/.test(Bank.richHtml(text))) out.push("maths the app cannot display");
+  for (const text of [q.question, q.explanation, ...options]) if (!displays(text)) out.push("maths the app cannot display");
   if (q.verification?.calculation) {
     try {
       const value = calculate(q.verification.calculation), near = o => { const n = optionNumber(o); return Number.isFinite(n) && Math.abs(n - value) <= Math.max(Math.abs(value) * 0.006, 1e-12); };
