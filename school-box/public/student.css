@@ -38,3 +38,11 @@ input { min-height: 48px; font-size: 1rem; } button { min-height: 48px; font-siz
 body.paused .options { opacity: .5; pointer-events: none; }
 dialog .actions button { flex: 1; }
 @media (max-width: 400px) { .bar { gap: var(--space-2); } .card { padding: var(--space-4); } }
+/* Key caps, the key reminder under an exam and the "answer faster" guide. Phones have no keys, so no reminder there. */
+kbd { display: inline-block; min-width: 1.9em; padding: 2px 7px; border: 1px solid var(--line-strong); border-bottom-width: 3px; border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font: 700 .9em/1.4 var(--font); text-align: center; }
+.key-help { color: var(--muted); font-size: var(--text-sm); } @media (hover: none) { .key-help { display: none; } }
+.guide { display: grid; gap: var(--space-4); } .guide h1 { font-size: 1.75rem; } .guide h2 { margin-bottom: var(--space-3); } .guide .card > p { margin-top: var(--space-3); } .guide h2 + p { margin-top: 0; }
+.guide ol, .guide ul { display: grid; gap: var(--space-2); margin: 0; padding-left: 1.4em; } .guide h2 ~ p + ol { margin-top: var(--space-3); }
+.guide video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius); background: #000; }
+.keys { width: 100%; border-collapse: collapse; } .keys th { text-align: left; color: var(--muted); font-size: var(--text-sm); } .keys th, .keys td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; } .keys td:first-child { width: 11rem; line-height: 2; }
+@media (max-width: 480px) { .keys td:first-child { width: 7.5rem; } }
