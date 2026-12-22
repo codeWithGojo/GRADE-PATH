@@ -5,6 +5,8 @@ The "GradePath product roadmap" Claude Doc is the source of truth for what to bu
 
 ## 1. Where things stand
 
+**22 Dec:** a large upgrade waits on branch `feat/upgrade-1-school-box`. Start with `docs/CLAUDE_EXECUTION_TRACKER.md`.
+
 - **Live site:** Vercel project `gradepath` (Hobby). Production deploys from `main`.
 - **Database:** Neon project `gradepath` (Postgres 18, eu-central-1), database `gradepath`, schema `gradepath`.
   - Branches: `production` (live, migrations 1–9), `staging` (migrations 1–9 plus `stg-*` test schools),

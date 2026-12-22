@@ -49,3 +49,15 @@ screen. Results are in `docs/screenshots/school-box/`. A screen-reader session w
 
 The baseline interface rules from `ibelick/skills` and the motion guidance on `transitions.dev` were read and adapted. Nothing
 was installed. The other inspiration sites were not studied in detail.
+
+## Web app: school, student, centre and plan screens
+
+They keep the site's red, black and warm white tokens and share one toolkit, `workspace-kit.js`, styled by the `ws-` classes in
+`styles.css`.
+
+- **One card, tabs by task.** Tabs follow the person's role and duties. They wrap on desktop and scroll on phones; arrow keys work.
+- **Reading first.** Numbers and lists come first. Forms sit closed under the list they change.
+- **Actions report back** beside the button, and a button can't be pressed twice while it works.
+- **One-time codes** appear once, in large mono type, with Copy.
+- **During an exam** the menu, tutor and page heading are hidden. Only the question, clock, save state and question grid remain.
+- `node scripts/e2e-institutions.mjs <folder>` runs every screen and takes the pictures.

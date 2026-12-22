@@ -339,3 +339,13 @@ Order chosen by Claude (owner said "your choice"):
   card on the For schools page. Suspending needs a reason, is written to the audit log and deletes nothing. No schema change.
 - Admins are still made in the database (`users.role = 'admin'`); there is no screen for it.
 - Next: merge after the Phase 7 pull request; try both on a test database.
+
+## 2026-12-22: Complete upgrade (branch feat/upgrade-1-school-box)
+- Done: Neon audit (NO-GO), School Box redesign, themes and copied-PIN fix, school management, CBT centres, plans for schools,
+  organisations and centres, student and parent portals. Migrations 010-012 added, **not applied to any Neon branch**.
+- Checked: lint, 216 tests, School Box 68, build, 21-page smoke, browser test of every role. Details: `docs/CLAUDE_EXECUTION_TRACKER.md`.
+- Not pushed, merged or deployed. No production setting or data was changed.
+- Next: 1) owner reviews the branch; 2) rehearse migrations on `upgrade-verify-20261222` (`docs/MIGRATIONS_010_012.md`);
+  3) close the NO-GO items; 4) try billing with Paystack test keys; 5) theory marking.
+- Questions for the owner: school, organisation and centre prices and limits; daily snapshots (may cost money); how long to keep
+  applicant and candidate details; who sets up the daily reminder job.
