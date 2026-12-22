@@ -3,14 +3,14 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: answer-faster guide, Government and CRS (22 Dec 2026)
-- **Branch:** `feat/exam-speed-guide`, cut from `main` @ `a39681b`, pushed. Not merged.
+- **Branch:** `feat/exam-speed-guide`, with `main` (0.2.2) merged in. Owner said "Merge and publish" on 22 Dec 2026: goes to `main` and out as School Box 0.2.3 (tag `school-box-v0.2.3`).
 - **Released:** School Box 0.2.1 is published on GitHub Releases with the 1,910 questions.
 - **Done:** `school-box/public/guide.html` teaches the exam keys and a time plan; linked from sign-in and "Your exams"; key reminder under the exam buttons on computers.
   The guide shows `public/media/exam-keys.mp4` when that file exists and leaves the lesson out when it doesn't.
   Government batches 2-6 (380 in all) and CRS batches 2-6 (368 in all). Bank total 2,528 written, **0 approved, 0 published**.
 - **Video:** in `school-box/public/media` (2:47, 3.5 MB, captions at the top); made in a cloud session (branch `feat/exam-keys-video`, merged here), not on the owner's PC (low memory, crashes). No screen recording, by the owner's instruction: still pictures plus voice.
 - **Checked:** lint 0 failed, site tests 232/232, School Box non-browser tests 57/57, build OK. School Box browser tests not run (memory); CI skips them too.
-- **Exact next step:** Government batch 7 and CRS batch 7 (420 and 432 left to reach 800). To reach schools this branch needs merging and a School Box release after 0.2.2 (pull request 26).
+- **Exact next step:** Government batch 7 and CRS batch 7 (420 and 432 left to reach 800). Start them on a new branch from `main`.
 
 ## Earlier checkpoint: the question bank in School Box (22 Dec 2026)
 - **Branch:** `feat/school-box-question-bank`, cut from `main` @ `f523035`, pushed. Not merged.
