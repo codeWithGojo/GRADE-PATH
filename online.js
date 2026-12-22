@@ -132,7 +132,7 @@
     byId("account-description").textContent = account
       ? "Signed in as " + account.email + ". Your study data stays in this browser."
       : session.online ? "Create a free account or sign in to use the tutor and benchmarks."
-        : "Accounts are coming soon on this site. All core study tools work without signing in; your work is saved in this browser.";
+        : "Accounts can't be reached right now. Your study tools still work, and your work is saved in this browser.";
     signIn.hidden = !session.online || Boolean(account);
     byId("sign-out").hidden = !account;
     byId("cloud-backup").hidden = !account || !session.workspaceBackup;

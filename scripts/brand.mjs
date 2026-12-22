@@ -48,7 +48,7 @@ export const FILES = {
 
 /* Pages carry the logo inline, so it takes the text colour of the theme it sits in. */
 const inline = { "gp-logo": [logoBox, logo("currentColor", amber)], "gp-mark": [symbolBox, mark("currentColor", amber)] };
-const PAGES = ["index.html", "school-box/public/index.html", "school-box/public/admin.html", "school-box/desktop/panel.html", "school-box/desktop/splash.html"];
+const PAGES = ["index.html", "demo.html", "school-box/public/index.html", "school-box/public/admin.html", "school-box/desktop/panel.html", "school-box/desktop/splash.html"];
 export const place = html => html.replace(/<svg class="(gp-logo|gp-mark)"[^>]*>[\s\S]*?<\/svg>/g, (_, name) => `<svg class="${name}" viewBox="${inline[name][0]}" aria-hidden="true">${inline[name][1]}</svg>`);
 
 /* An .ico is a short directory followed by whole PNG files. */

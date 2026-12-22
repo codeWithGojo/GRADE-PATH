@@ -10,7 +10,7 @@ test("logo files and the logos inside pages match the one drawing in scripts/bra
     assert.equal(await read(path), text, path + " is out of date: run node scripts/brand.mjs");
     assert.doesNotMatch(text, /<image|<text|base64|gradient|filter/i, path + " must be plain vector shapes");
   }
-  for (const page of ["index.html", "school-box/public/index.html", "school-box/public/admin.html", "school-box/desktop/panel.html", "school-box/desktop/splash.html"]) {
+  for (const page of ["index.html", "demo.html", "school-box/public/index.html", "school-box/public/admin.html", "school-box/desktop/panel.html", "school-box/desktop/splash.html"]) {
     const html = await read(page);
     assert.ok(html.includes(MARK.body), page + " shows the logo");
     assert.equal(place(html), html, page + " is out of date: run node scripts/brand.mjs");

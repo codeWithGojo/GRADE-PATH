@@ -2,7 +2,17 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: answer-faster guide, Government and CRS (22 Dec 2026)
+## Latest checkpoint: public demo dashboards (22 Dec 2026)
+- **Branch:** `feat/demo-dashboards`, cut from `feat/exam-speed-guide` @ `9aaff2e`. Not pushed, not merged.
+- **Done:** `/demo/student` (University and Secondary) and `/demo/parent` (two children) open without signing in. One page, `demo.html`, with
+  `demo.css`, `demo.js` and `demo-data.js`; dates move with today, and totals and CGPA use the real workspace functions. Not in School Box, not indexed by search engines.
+  Home page links to both; menu has a "Schools and centres" group and icons for every page; clearer wording where accounts or AI are unavailable.
+- **Demo only:** the live Parents page has no targets yet, and the live student overview has no "Do this next" panel.
+- **Checked:** lint, site tests, build, page smoke test, screenshots at 360, 375 and 1280 px, light and dark.
+- **Exact next step:** owner reviews the demos, then says whether to push. After that, bring the demo layout to the live Parents page.
+- **Open:** whether to hide the GradePath Plus price card while subscriptions are closed (pricing copy, so owner decides).
+
+## Earlier checkpoint: answer-faster guide, Government and CRS (22 Dec 2026)
 - **Branch:** `feat/exam-speed-guide`, merged into `main` (`c23a98c`) at the owner's request on 22 Dec 2026, on top of 0.3.0. To undo: revert that merge commit.
 - **Released:** School Box 0.3.1 (tag `school-box-v0.3.1`) is the latest on GitHub Releases: 0.3.0 plus the guide, the video and 2,528 bank questions. 0.2.3 was never released.
 - **Done:** `school-box/public/guide.html` teaches the exam keys and a time plan; linked from sign-in and "Your exams"; key reminder under the exam buttons on computers.

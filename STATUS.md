@@ -3,6 +3,13 @@
 Source of truth: "GradePath product roadmap" (Claude Doc). Audited 15 Dec 2026 against `main` @ `3c69a01`; Phase 1 rows updated for branch `feat/phase-1-exam-core`.
 Status words: **Done** (built and tested), **Partial** (some of it exists), **Not started**.
 
+## Public demo dashboards (branch `feat/demo-dashboards`, not merged)
+
+| Item | Status | Where |
+|---|---|---|
+| Student and parent demos with sample data | Done | `/demo/student`, `/demo/parent`, `demo.js`, `demo-data.js` |
+| Live Parents page in the same layout, with targets | Not started | `parents-ui.js` |
+
 ## School Box study tools (merged, pull request 28)
 
 | Item | Status | Where |
