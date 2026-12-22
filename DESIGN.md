@@ -61,3 +61,7 @@ They keep the site's red, black and warm white tokens and share one toolkit, `wo
 - **One-time codes** appear once, in large mono type, with Copy.
 - **During an exam** the menu, tutor and page heading are hidden. Only the question, clock, save state and question grid remain.
 - `node scripts/e2e-institutions.mjs <folder>` runs every screen and takes the pictures.
+
+## Logo
+
+See `docs/BRAND.md`. The logo has its own navy and amber; the interface colours above are unchanged.

@@ -1,14 +1,13 @@
 /* Staff page layout. Tokens and shared parts come from theme.css. */
 .skip { position: fixed; left: 12px; top: -60px; z-index: var(--z-toast); padding: 10px 14px; border-radius: var(--radius); background: var(--solid); color: var(--on-solid); } .skip:focus { top: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; } .brand .muted { font-weight: 500; }
-.brand-mark { flex: none; width: 10px; height: 20px; border-radius: 3px; background: var(--brand); }
 .sign-in { display: grid; place-content: center; justify-items: center; gap: var(--space-5); min-height: 100dvh; padding: var(--space-4); }
 .sign-in .card { display: grid; gap: var(--space-5); width: min(400px, calc(100vw - 32px)); padding: var(--space-6); }
 .small-print { font-size: var(--text-sm); }
 
 .shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100dvh; }
 .sidebar { position: sticky; top: 0; display: flex; flex-direction: column; gap: var(--space-5); height: 100dvh; padding: var(--space-4) var(--space-3); border-right: 1px solid var(--line); background: var(--surface); overflow-y: auto; }
-.sidebar .brand { padding: 6px 10px; }
+.sidebar .brand { padding: 6px 10px; } .brand.stacked { display: grid; justify-items: start; gap: 6px; }
 #nav { display: grid; gap: 2px; } #nav h2 { margin: var(--space-4) 10px 4px; color: var(--muted); font-size: var(--text-xs); font-weight: 600; }
 #nav a { display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 10px; border-radius: var(--radius); color: var(--ink-2); font-weight: 500; text-decoration: none; }
 #nav a svg { color: var(--muted); }

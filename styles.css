@@ -13,7 +13,7 @@ a:hover { text-decoration-thickness: 2px; }
 button, input, select, textarea { font: inherit; color: inherit; }
 img, svg, canvas { max-width: 100%; }
 h1, h2, h3, p, ul, ol, dl, figure { margin: 0; }
-h1, h2, .wordmark, .big-number, .price { font-family: var(--font-display); font-optical-sizing: auto; }
+h1, h2, .big-number, .price { font-family: var(--font-display); font-optical-sizing: auto; }
 h1 { font-size: var(--text-3xl); font-weight: 560; line-height: 1.05; letter-spacing: var(--tracking-display); text-wrap: balance; }
 h2 { font-size: var(--text-xl); font-weight: 600; line-height: var(--leading-snug); letter-spacing: -.02em; text-wrap: balance; }
 h3 { font-size: 1.02rem; font-weight: 650; line-height: 1.35; }
@@ -116,11 +116,11 @@ legend { font-weight: 650; font-size: var(--text-sm); padding: 0 4px; }
 /* ---------- App shell ---------- */
 .shell { min-height: 100vh; }
 .sidebar { color: var(--chrome-ink); background: var(--chrome); }
-.wordmark { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; text-decoration: none; font-size: 1.36rem; font-weight: 600; letter-spacing: -.03em; }
+/* The logo is drawn inline by scripts/brand.mjs. It takes the text colour, so it suits the surface it sits on. */
+.wordmark { display: inline-flex; align-items: center; min-height: 44px; color: #f8f7f3; text-decoration: none; }
+.gp-logo { display: block; width: auto; height: 32px; }
+.brand-credit { margin: 14px 0 0; color: var(--muted); font-size: var(--text-xs); }
 .wordmark:hover { text-decoration: none; }
-.mark { position: relative; width: 30px; height: 30px; border-radius: 8px; background: var(--accent); display: inline-flex; justify-content: center; align-items: end; padding: 7px; gap: 2px; flex: none; }
-.mark i { width: 4px; border-radius: 1px 1px 0 0; background: #fff; }
-.mark i:nth-child(1) { height: 5px; } .mark i:nth-child(2) { height: 10px; } .mark i:nth-child(3) { height: 16px; }
 .sidebar-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
 .mode-control { margin-top: var(--space-5); }
@@ -195,8 +195,7 @@ legend { font-weight: 650; font-size: var(--text-sm); padding: 0 4px; }
 @media (max-width: 899px) {
   :root { --dock-height: 64px; scroll-padding: 128px 0 calc(var(--dock-height) + env(safe-area-inset-bottom) + 14px); }
   .sidebar { position: sticky; top: 0; z-index: 35; padding: calc(8px + env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right)) 10px max(var(--gutter), env(safe-area-inset-left)); border-bottom: 1px solid var(--chrome-line); }
-  .wordmark { font-size: 1.2rem; }
-  .mark { width: 28px; height: 28px; }
+  .gp-logo { height: 28px; }
   .menu-button { display: inline-flex; gap: 8px; min-height: 40px; padding: 6px 12px; color: var(--chrome-ink); background: transparent; border-color: var(--chrome-line); border-radius: var(--radius-pill); }
   .menu-button:hover { background: var(--chrome-2); border-color: var(--chrome-muted); }
   .mode-control { margin-top: 8px; }

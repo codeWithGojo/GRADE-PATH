@@ -18,7 +18,8 @@ test("desktop app: first admin, server with address and QR, backup, stop", { ski
   const userData = mkdtempSync(join(tmpdir(), "box-ud-")), usb = mkdtempSync(join(tmpdir(), "box-usb-"));
   const app = await electronLauncher.launch({ executablePath: require("electron"), args: ["--no-sandbox", "--user-data-dir=" + userData, root], env: { ...process.env, PORT: "3917" } });
   try {
-    const win = await app.firstWindow();
+    const isPanel = page => page.url().endsWith("/panel.html");
+    const win = app.windows().find(isPanel) || await app.waitForEvent("window", { predicate: async page => { await page.waitForLoadState(); return isPanel(page); } });
     await win.waitForSelector("#admin-setup:not([hidden])");
     await win.fill("#a-id", "ADMIN-1"); await win.fill("#a-name", "Mrs Okafor"); await win.fill("#a-pin", "482916");
     await win.click("#admin-form button[type=submit]");

@@ -1,0 +1,8 @@
+/* Shown while School Box opens. Always navy, so it looks the same in either theme. */
+* { box-sizing: border-box; margin: 0; }
+body { display: grid; grid-template-rows: 1fr auto; height: 100vh; padding: 28px; background: #14243a; color: #f8f7f3; font: 14px/1.5 "Segoe UI", system-ui, sans-serif; text-align: center; user-select: none; cursor: default; }
+main { display: grid; align-content: center; justify-items: center; gap: 14px; }
+.gp-logo { height: 58px; }
+h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+p { color: #c3cad5; }
+footer { color: #a3adbc; font-size: 12px; }
