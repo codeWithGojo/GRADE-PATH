@@ -38,6 +38,7 @@
     return unknown ? unknown + " is not a UTME subject." : "";
   }
 
+  const slugOf = name => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const questionsFor = name => name === ENGLISH ? MOCK.english : MOCK.other;
 
   /* Subject packs are large, so each is fetched only when a student chooses that subject. */
@@ -52,7 +53,7 @@
     return cache.get(slug);
   }
 
-  const qbank = { STATUSES, ORIGINS, LETTERS, ENGLISH, MOCK, toQuestion, checkCombination, questionsFor, loadPack };
+  const qbank = { STATUSES, ORIGINS, LETTERS, ENGLISH, MOCK, toQuestion, checkCombination, slugOf, questionsFor, loadPack };
   if (typeof module !== "undefined" && module.exports) module.exports = qbank;
   else root.GradePathQBank = qbank;
 })(globalThis);

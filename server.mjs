@@ -34,7 +34,7 @@ export const staticFiles = new Map([
   ["/", "index.html"], ["/index.html", "index.html"], ["/sw.js","sw.js"], ["/surfaces.js","surfaces.js"], ["/pal-mascot.js","pal-mascot.js"], ["/robots.txt", "robots.txt"], ["/sitemap.xml", "sitemap.xml"],
   ...["tokens", "styles", "surfaces", "learn", "landing", "cbt"].map(name => ["/" + name + ".css", name + ".css"]),
   ...["routes", "core", "catalog", "learn-core", "learn-content", "history-study", "history-extra", "history-peoples", "history-diagrams", "formulas-more", "languages-content", "learn", "landing", "account-lifecycle-ui", "app", "grades", "study", "exams", "ai-lab", "ai-lab-ui", "online", "school", "project-ideas", "projects", "experience", "appearance",
-    "errors", "bank", "bank-jamb", "bank-content", "frequency", "cbt", "cbt-ui", "library-ui", "retention", "quota", "schools", "schools-ui", "school-admin-ui", "academics-ui", "insights-ui", "platform-ui", "parents-ui"].map(name => ["/" + name + ".js", name + ".js"]),
+    "errors", "bank", "bank-jamb", "bank-content", "qbank", "frequency", "cbt", "cbt-ui", "library-ui", "retention", "quota", "schools", "schools-ui", "school-admin-ui", "academics-ui", "insights-ui", "platform-ui", "parents-ui"].map(name => ["/" + name + ".js", name + ".js"]),
   ...["fraunces.woff2", "fraunces-italic.woff2", "inter.woff"].map(name => ["/vendor/fonts/" + name, "vendor/fonts/" + name]), ["/favicon.svg", "favicon.svg"], ["/vendor/pdf.min.mjs", "vendor/pdf.min.mjs"],
   ["/vendor/pdf.worker.min.mjs", "vendor/pdf.worker.min.mjs"]
 ]);
@@ -192,6 +192,13 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
         "Cache-Control": "no-cache", "Content-Length": data.length
       });
       response.end(method === "HEAD" ? undefined : data);
+      return;
+    }
+    const pack = /^\/qbank\/([a-z0-9-]+)\.json$/.exec(pathname);
+    if (pack && method === "GET") {
+      const found = (await import("./scripts/qbank/pack.mjs")).packFile(pack[1]);
+      if (!found) throw new AppError(404, "Page not found.");
+      json(response, 200, found);
       return;
     }
     if (!pathname.startsWith("/api/")) throw new AppError(404, "Page not found.");

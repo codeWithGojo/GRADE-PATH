@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   const { byId, onPage, notify } = GP;
-  const B = window.GradePathBank, CBT = window.GradePathCBT, F = window.GradePathFrequency;
+  const B = window.GradePathBank, QB = window.GradePathQBank, CBT = window.GradePathCBT, F = window.GradePathFrequency;
   const content = window.GradePathBankContent;
   const questions = content.questions.map(B.normalizeQuestion).filter(q => !B.validateQuestion(q).length);
   const byId_ = Object.fromEntries(questions.map(q => [q.id, q]));
@@ -15,12 +15,47 @@
   let timer = 0;
   let lastResult = null;
 
-  const objective = questions.filter(q => q.type === "objective");
-  const subjects = [...new Set(objective.map(q => q.subject))].sort();
-  for (const [index, select] of ["cbt-s1", "cbt-s2", "cbt-s3"].map((id, i) => [i, byId(id)])) {
-    select.replaceChildren(...subjects.filter(name => name !== "Use of English").map(name => new Option(name, name)));
-    select.selectedIndex = Math.min(index, select.options.length - 1);
+  const pool = name => questions.filter(q => q.type === "objective" && q.subject === name);
+  const selects = ["cbt-s1", "cbt-s2", "cbt-s3"].map(byId);
+  const chosenNames = () => [QB.ENGLISH, ...selects.map(select => select.value)];
+
+  /* Published syllabus questions: the index says how many each subject has; a subject's file loads only when it is needed. */
+  let packs = [], loaded = new Set(), index = null;
+  const packIndex = () => index ??= QB.loadPack("index").then(data => { packs = data.subjects.filter(s => s.count); }).catch(() => { index = null; });
+  async function loadSubjects(names) {
+    await packIndex();
+    for (const pack of packs.filter(p => names.includes(p.name) && !loaded.has(p.slug))) {
+      const data = await QB.loadPack(pack.slug);
+      if (loaded.has(pack.slug)) continue;
+      loaded.add(pack.slug);
+      Object.assign(content.passages, data.passages);
+      for (const q of data.questions.map(B.normalizeQuestion)) if (!byId_[q.id] && !B.validateQuestion(q).length) { questions.push(q); byId_[q.id] = q; }
+    }
   }
+  const subjectNames = () => [...new Set([...questions.filter(q => q.type === "objective").map(q => q.subject), ...packs.map(p => p.name)])].sort();
+  const available = name => pool(name).length + (packs.find(p => p.name === name && !loaded.has(p.slug))?.count || 0);
+
+  function fillSubjects() {
+    const before = selects.map(select => select.value), names = subjectNames().filter(name => name !== QB.ENGLISH);
+    selects.forEach((select, i) => {
+      select.replaceChildren(...names.map(name => new Option(name, name)));
+      if (names.includes(before[i])) select.value = before[i];
+      else select.selectedIndex = Math.min(i, names.length - 1);
+    });
+    describePool();
+  }
+
+  /* Says plainly when a subject does not have enough questions yet for a full-length mock. */
+  function describePool() {
+    const problem = QB.checkCombination(chosenNames(), subjectNames());
+    const short = chosenNames().filter(name => available(name) < QB.questionsFor(name));
+    const total = chosenNames().reduce((sum, name) => sum + Math.min(available(name), QB.questionsFor(name)), 0);
+    byId("cbt-pool").textContent = problem || (short.length
+      ? "This mock will have " + total + " questions instead of 180, because we are still writing questions for " + short.join(", ") + "."
+      : "Full mock: 60 Use of English questions and 40 in each of your other subjects, 180 in all.");
+  }
+  selects.forEach(select => select.addEventListener("change", describePool));
+  fillSubjects();
 
   function history() {
     try { return JSON.parse(store.getItem(HISTORY_KEY) || "[]").slice(-20); } catch { return []; }
@@ -28,9 +63,15 @@
 
   /* Seeded per attempt so a refresh rebuilds the same order from the saved ids. */
   function subjectQuestions(name, seed) {
-    const pool = objective.filter(q => q.subject === name);
-    const limit = name === "Use of English" ? 60 : 40;
-    return B.shuffle(pool, seed).slice(0, limit).map(q => q.id);
+    const picked = B.shuffle(pool(name), seed).slice(0, QB.questionsFor(name));
+    /* Questions on the same passage stay together, in the order they were written. */
+    const order = new Map(questions.map((q, i) => [q.id, i])), done = new Set(), out = [];
+    for (const q of picked) {
+      if (done.has(q.id)) continue;
+      const group = q.passageId ? picked.filter(p => p.passageId === q.passageId).sort((a, b) => order.get(a.id) - order.get(b.id)) : [q];
+      for (const item of group) { done.add(item.id); out.push(item.id); }
+    }
+    return out;
   }
 
   function show(view) {
@@ -137,12 +178,26 @@
     byId("cbt-result-note").textContent = (session.autoSubmitted ? "Time ran out, so your answers were submitted automatically. " : "") +
       result.answered + " of " + result.questions + " questions answered. Each subject is scaled to 100. This is a practice estimate, not a JAMB result.";
     byId("cbt-breakdown").replaceChildren(...result.subjects.map(subject => GP.row(subject.name, subject.correct + " of " + subject.total + " correct", Object.assign(document.createElement("strong"), { textContent: subject.score + " / 100" }))));
+    drawReview(session);
     const weakness = F.weaknessFromAttempts(attempts);
     const ranked = F.priorityList(questions, weakness, { limit: 5 }).filter(item => item.weakness > 0.4);
     GP.renderList("cbt-weak", ranked.map(item => GP.row(item.topic, item.subject + (item.hot ? " · Hot topic" : "") + " · " + Math.round((1 - item.weakness) * 100) + "% estimated mastery")), "No weak topics stood out in this mock.");
     planRevision(weakness);
     byId("cbt-result-title").focus();
     session = null;
+  }
+
+  /* Every question with the student's answer, the right answer and the explanation. */
+  function drawReview(done) {
+    byId("cbt-review").replaceChildren(...done.subjects.flatMap(subject => subject.questionIds.map((id, i) => {
+      const q = byId_[id], given = done.answers[id], right = given === q.answer, item = document.createElement("details");
+      item.className = "lib-question";
+      item.innerHTML = '<summary><span class="lib-stem">' + B.escapeHtml(subject.name) + " " + (i + 1) + ". " + B.richHtml(q.stem) + '</span><span class="lib-tags"><span class="tag">' +
+        (right ? "Correct" : given === undefined ? "Not answered" : "Wrong") + '</span><span class="review-label">' + B.escapeHtml(B.reviewLabel(q.review)) + "</span></span></summary>" +
+        '<ol type="A">' + q.options.map((option, n) => "<li" + (n === q.answer ? ' class="is-answer"' : "") + ">" + B.richHtml(option) + (n === given && !right ? " (your answer)" : "") + "</li>").join("") +
+        "</ol><p><strong>Why:</strong> " + B.richHtml(q.explanation) + "</p>";
+      return item;
+    })));
   }
 
   /* Weakness engine: weak topics from this set go into next week's Study Room plan, hot topics first. */
@@ -203,6 +258,15 @@
     }, "image/png");
   });
 
+  /* A saved mock may use subject packs, which must be loaded again before it can be drawn. */
+  async function restore(saved) {
+    try { await loadSubjects(saved.subjects.map(subject => subject.name)); }
+    catch (error) { GP.status("cbt-setup-status", error.message, "error"); return false; }
+    if (saved.subjects.every(subject => subject.questionIds.every(id => byId_[id]))) return true;
+    byId("cbt-resume-detail").textContent = "Some of its questions could not be loaded. Connect to the internet and try again, or discard it.";
+    return false;
+  }
+
   function offerResume() {
     const saved = CBT.load(store);
     byId("cbt-resume").hidden = !saved;
@@ -210,14 +274,21 @@
     if (saved) {
       const answered = Object.keys(saved.answers).length;
       byId("cbt-resume-detail").textContent = answered + " answered · " + CBT.formatTime(saved.remainingMs) + " left" + (saved.label ? " · " + saved.label : "");
-      if (saved.submitted) { session = saved; finish(); }
+      if (saved.submitted) restore(saved).then(ok => { if (ok) { session = saved; finish(); } });
     }
     return saved;
   }
 
-  byId("cbt-form").addEventListener("submit", event => {
+  byId("cbt-form").addEventListener("submit", async event => {
     event.preventDefault();
-    const names = ["Use of English", byId("cbt-s1").value, byId("cbt-s2").value, byId("cbt-s3").value];
+    const names = chosenNames();
+    const problem = QB.checkCombination(names, subjectNames());
+    if (problem) return GP.status("cbt-setup-status", problem, "error");
+    const button = event.target.querySelector('[type="submit"]');
+    button.disabled = true;
+    try { await loadSubjects(names); }
+    catch (error) { return GP.status("cbt-setup-status", error.message, "error"); }
+    finally { button.disabled = false; }
     const seed = Date.now() % 2147483647;
     let next;
     try {
@@ -232,7 +303,7 @@
     GP.status("cbt-setup-status", "");
     begin(next);
   });
-  byId("cbt-resume-go").addEventListener("click", () => { const saved = CBT.load(store); if (saved) begin(saved); });
+  byId("cbt-resume-go").addEventListener("click", async () => { const saved = CBT.load(store); if (saved && await restore(saved)) begin(CBT.load(store) || saved); });
   byId("cbt-resume-discard").addEventListener("click", () => {
     if (!window.confirm("Discard the mock in progress? Your answers will be lost.")) return;
     CBT.clear(store);
@@ -296,10 +367,12 @@
     return true;
   };
   window.GradePathMockHistory = history;
+  window.GradePathBankStore = { questions, loadSubjects, packIndex, packNames: () => packs.map(p => p.name) };
 
   onPage(current => {
     if (current !== "cbt") { document.body.classList.remove("cbt-active"); return; }
     if (session && !session.submitted) { show("exam"); draw(); loop(); return; }
+    packIndex().then(fillSubjects);
     if (byId("cbt-result").hidden) { show("setup"); if (offerResume()) notify?.("Your mock in progress is saved. Resume when ready."); }
   });
 })();
