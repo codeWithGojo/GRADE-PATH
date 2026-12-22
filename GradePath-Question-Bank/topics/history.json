@@ -1,0 +1,302 @@
+{
+  "subject": "History",
+  "code": "HIS",
+  "slug": "history",
+  "target": 800,
+  "topics": [
+    {
+      "code": "HIS-A1",
+      "title": "Land and peoples of the Nigeria area",
+      "target": 25,
+      "syllabus_heading": "Land and Peoples of the Nigeria Area",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "HIS-A2",
+      "title": "Early centres of civilization",
+      "target": 25,
+      "syllabus_heading": "Early Centres of Civilization",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "HIS-A3",
+      "title": "Origin and formation of states",
+      "target": 33,
+      "syllabus_heading": "Origin and formation of States",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "HIS-A4",
+      "title": "Economic activities and growth of states",
+      "target": 25,
+      "syllabus_heading": "Economic Activities and Growth of States",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "HIS-A5",
+      "title": "External influences",
+      "target": 25,
+      "syllabus_heading": "External Influences",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "HIS-B1",
+      "title": "The Sokoto Caliphate",
+      "target": 33,
+      "syllabus_heading": "The Sokoto Caliphate",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "HIS-B2",
+      "title": "Kanem-Borno",
+      "target": 17,
+      "syllabus_heading": "Kanem-Borno",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "HIS-B3",
+      "title": "Yorubaland",
+      "target": 25,
+      "syllabus_heading": "Yorubaland",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "HIS-B4",
+      "title": "Benin",
+      "target": 17,
+      "syllabus_heading": "Benin",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "HIS-B5",
+      "title": "Nupe",
+      "target": 8,
+      "syllabus_heading": "Nupe",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "HIS-B6",
+      "title": "Igbo",
+      "target": 17,
+      "syllabus_heading": "Igbo",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "HIS-B7",
+      "title": "Efik",
+      "target": 17,
+      "syllabus_heading": "Efik",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "HIS-B8",
+      "title": "European penetration and impact",
+      "target": 25,
+      "syllabus_heading": "European Penetration and Impact",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "HIS-B9",
+      "title": "British conquest of the Nigeria area",
+      "target": 25,
+      "syllabus_heading": "British Conquest of the Nigeria Area",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "HIS-C1",
+      "title": "Establishment of colonial rule up to 1914",
+      "target": 25,
+      "syllabus_heading": "The Establishment of Colonial Rule",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "HIS-C2",
+      "title": "The Amalgamation of 1914",
+      "target": 17,
+      "syllabus_heading": "The Amalgamation of 1914",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "HIS-C3",
+      "title": "Colonial administration after the Amalgamation",
+      "target": 25,
+      "syllabus_heading": "Colonial Administration After the",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "HIS-C4",
+      "title": "The colonial economy",
+      "target": 25,
+      "syllabus_heading": "The Colonial Economy",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "HIS-C5",
+      "title": "Social development under colonial rule",
+      "target": 17,
+      "syllabus_heading": "Social Development under Colonial Rule",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "HIS-C6",
+      "title": "Nationalism, constitutional developments and independence",
+      "target": 33,
+      "syllabus_heading": "Nationalism, Constitutional Developments",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "HIS-D1",
+      "title": "Politics of the First Republic and military intervention",
+      "target": 25,
+      "syllabus_heading": "The politics of the First Republic",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "HIS-D2",
+      "title": "The Civil War",
+      "target": 17,
+      "syllabus_heading": "The Civil War",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "HIS-D3",
+      "title": "The Gowon regime",
+      "target": 17,
+      "syllabus_heading": "The Gowon Regime",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "HIS-D4",
+      "title": "Murtala/Obasanjo regime",
+      "target": 17,
+      "syllabus_heading": "Murtala/Obasanjo Regime",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "HIS-D5",
+      "title": "The Second Republic",
+      "target": 16,
+      "syllabus_heading": "The Second Republic",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "HIS-D6",
+      "title": "The Buhari regime",
+      "target": 8,
+      "syllabus_heading": "The Buhari Regime",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "HIS-D7",
+      "title": "The Babangida regime",
+      "target": 16,
+      "syllabus_heading": "The Babangida Regime",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "HIS-D8",
+      "title": "Interim National Government and the Abacha regime",
+      "target": 16,
+      "syllabus_heading": "The Abacha Regime",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "HIS-D10",
+      "title": "Nigeria in international organizations",
+      "target": 16,
+      "syllabus_heading": "Nigeria in International Organizations",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "HIS-2A1",
+      "title": "Islamic reform movements and state building",
+      "target": 16,
+      "syllabus_heading": "Islamic Reform Movements",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "HIS-2A2",
+      "title": "Sierra Leone, Liberia and Christian missionary activities",
+      "target": 16,
+      "syllabus_heading": "Sierra Leone, Liberia",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "HIS-2A3",
+      "title": "Egypt under Mohammed Ali and Khedive Ismail",
+      "target": 16,
+      "syllabus_heading": "Egypt under Mohammed Ali",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "HIS-2A4",
+      "title": "The Mahdi and Mahdiyya movement",
+      "target": 8,
+      "syllabus_heading": "Mahdiyya Movement",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "HIS-2B1",
+      "title": "The Omani Empire",
+      "target": 8,
+      "syllabus_heading": "The Omani Empire",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "HIS-2B2",
+      "title": "Ethiopia in the 19th century",
+      "target": 16,
+      "syllabus_heading": "Ethiopia in the 19th century",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "HIS-2B3",
+      "title": "The Mfecane",
+      "target": 16,
+      "syllabus_heading": "The Mfecane",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "HIS-2B4",
+      "title": "The Great Trek",
+      "target": 8,
+      "syllabus_heading": "The Great Trek",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "HIS-2C1",
+      "title": "The new imperialism and European occupation",
+      "target": 25,
+      "syllabus_heading": "The New Imperialism",
+      "syllabus_pdf_page": 8
+    },
+    {
+      "code": "HIS-2C2",
+      "title": "Patterns of colonial rule in Africa",
+      "target": 16,
+      "syllabus_heading": "Patterns of Colonial Rule in Africa",
+      "syllabus_pdf_page": 8
+    },
+    {
+      "code": "HIS-2C3",
+      "title": "The politics of decolonization",
+      "target": 16,
+      "syllabus_heading": "The Politics of Decolonization",
+      "syllabus_pdf_page": 8
+    },
+    {
+      "code": "HIS-2C4",
+      "title": "Apartheid in South Africa",
+      "target": 16,
+      "syllabus_heading": "Apartheid in South Africa",
+      "syllabus_pdf_page": 8
+    },
+    {
+      "code": "HIS-2C5",
+      "title": "Problems of nation-building in Africa",
+      "target": 16,
+      "syllabus_heading": "Problems of Nation-building in Africa",
+      "syllabus_pdf_page": 8
+    }
+  ]
+}

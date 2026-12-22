@@ -1,0 +1,36 @@
+{
+  "subject": "French",
+  "code": "FRE",
+  "slug": "french",
+  "target": 800,
+  "topics": [
+    {
+      "code": "FRE-1",
+      "title": "Written comprehension",
+      "target": 200,
+      "syllabus_heading": "Written Comprehension in French",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "FRE-2",
+      "title": "Structure and use of written French",
+      "target": 320,
+      "syllabus_heading": "Principles Governing the Structure",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "FRE-3",
+      "title": "Workings of French sounds",
+      "target": 120,
+      "syllabus_heading": "Workings of French sounds",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "FRE-4",
+      "title": "Culture and civilization",
+      "target": 160,
+      "syllabus_heading": "Culture and Civilization",
+      "syllabus_pdf_page": 4
+    }
+  ]
+}

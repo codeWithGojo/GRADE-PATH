@@ -1,0 +1,92 @@
+{
+  "subject": "Igbo",
+  "code": "IGB",
+  "slug": "igbo",
+  "target": 800,
+  "topics": [
+    {
+      "code": "IGB-A1",
+      "title": "Essay",
+      "target": 39,
+      "syllabus_heading": "Essay",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "IGB-A2",
+      "title": "Comprehension",
+      "target": 77,
+      "syllabus_heading": "Comprehension",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "IGB-A3",
+      "title": "Sounds and sound patterns",
+      "target": 77,
+      "syllabus_heading": "Sounds and Sound Patterns",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "IGB-A4",
+      "title": "Spelling and orthography",
+      "target": 52,
+      "syllabus_heading": "Igbo Orthography",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "IGB-A6",
+      "title": "Dialect and standard Igbo",
+      "target": 26,
+      "syllabus_heading": "Dialect and Standard Igbo",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "IGB-A7",
+      "title": "Word derivation",
+      "target": 39,
+      "syllabus_heading": "Igbo Word Derivation",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "IGB-A8",
+      "title": "Grammar",
+      "target": 90,
+      "syllabus_heading": "Grammar",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "IGB-A9",
+      "title": "Translation",
+      "target": 52,
+      "syllabus_heading": "Translation",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "IGB-B1",
+      "title": "Literary devices",
+      "target": 52,
+      "syllabus_heading": "Literary devices",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "IGB-B2",
+      "title": "Oral literature",
+      "target": 77,
+      "syllabus_heading": "Oral Literature",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "IGB-B3",
+      "title": "Written literature",
+      "target": 116,
+      "syllabus_heading": "Written Literature",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "IGB-C",
+      "title": "Customs and institutions",
+      "target": 103,
+      "syllabus_heading": "CUSTOMS",
+      "syllabus_pdf_page": 5
+    }
+  ]
+}

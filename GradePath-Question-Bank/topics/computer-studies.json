@@ -1,0 +1,197 @@
+{
+  "subject": "Computer Studies",
+  "code": "CMP",
+  "slug": "computer-studies",
+  "target": 800,
+  "topics": [
+    {
+      "code": "CMP-A1",
+      "title": "History of computing",
+      "target": 32,
+      "syllabus_heading": "History of computing",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "CMP-A2",
+      "title": "Classification of computing devices",
+      "target": 24,
+      "syllabus_heading": "Classification of computing devices",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "CMP-B1",
+      "title": "Overview of computing systems",
+      "target": 49,
+      "syllabus_heading": "Overview of Computing Systems",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "CMP-B2",
+      "title": "Data and information",
+      "target": 24,
+      "syllabus_heading": "Data and Information",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "CMP-C1",
+      "title": "Word processing package",
+      "target": 32,
+      "syllabus_heading": "Word Processing package",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "CMP-C2",
+      "title": "Spreadsheet package",
+      "target": 41,
+      "syllabus_heading": "Spreadsheet package",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "CMP-C3",
+      "title": "Database package",
+      "target": 32,
+      "syllabus_heading": "Database package",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "CMP-C4",
+      "title": "Graphics package",
+      "target": 16,
+      "syllabus_heading": "Graphics Package",
+      "syllabus_pdf_page": 8
+    },
+    {
+      "code": "CMP-C5",
+      "title": "Presentation package",
+      "target": 24,
+      "syllabus_heading": "Presentation Package",
+      "syllabus_pdf_page": 8
+    },
+    {
+      "code": "CMP-C6",
+      "title": "Web design package",
+      "target": 24,
+      "syllabus_heading": "Web Design Package",
+      "syllabus_pdf_page": 9
+    },
+    {
+      "code": "CMP-D1",
+      "title": "Concept of computer files",
+      "target": 32,
+      "syllabus_heading": "Concept of Computer Files",
+      "syllabus_pdf_page": 10
+    },
+    {
+      "code": "CMP-D2",
+      "title": "Handling computer files",
+      "target": 24,
+      "syllabus_heading": "Handling Computer Files",
+      "syllabus_pdf_page": 10
+    },
+    {
+      "code": "CMP-E1",
+      "title": "Booting and shutting down",
+      "target": 16,
+      "syllabus_heading": "Booting and shutting down process",
+      "syllabus_pdf_page": 11
+    },
+    {
+      "code": "CMP-E2",
+      "title": "Computer maintenance",
+      "target": 24,
+      "syllabus_heading": "Computer Maintenance",
+      "syllabus_pdf_page": 11
+    },
+    {
+      "code": "CMP-E3",
+      "title": "Computer room management",
+      "target": 16,
+      "syllabus_heading": "Computer Room Management",
+      "syllabus_pdf_page": 11
+    },
+    {
+      "code": "CMP-F1",
+      "title": "Communication systems and applications of ICT",
+      "target": 41,
+      "syllabus_heading": "Communication Systems",
+      "syllabus_pdf_page": 12
+    },
+    {
+      "code": "CMP-F2",
+      "title": "Networking",
+      "target": 41,
+      "syllabus_heading": "Networking",
+      "syllabus_pdf_page": 14
+    },
+    {
+      "code": "CMP-F3",
+      "title": "World Wide Web, internet and e-mail",
+      "target": 41,
+      "syllabus_heading": "World Wide Web",
+      "syllabus_pdf_page": 14
+    },
+    {
+      "code": "CMP-F4",
+      "title": "Cables and connectors",
+      "target": 16,
+      "syllabus_heading": "Cables and Connectors",
+      "syllabus_pdf_page": 16
+    },
+    {
+      "code": "CMP-G1",
+      "title": "Programming languages",
+      "target": 32,
+      "syllabus_heading": "Programming Language",
+      "syllabus_pdf_page": 16
+    },
+    {
+      "code": "CMP-G2",
+      "title": "High level languages and BASIC",
+      "target": 41,
+      "syllabus_heading": "High Level Languages",
+      "syllabus_pdf_page": 16
+    },
+    {
+      "code": "CMP-G3",
+      "title": "Algorithms, flowcharts and program development",
+      "target": 49,
+      "syllabus_heading": "Program Development",
+      "syllabus_pdf_page": 18
+    },
+    {
+      "code": "CMP-H1",
+      "title": "Artificial intelligence",
+      "target": 32,
+      "syllabus_heading": "Definition of AI",
+      "syllabus_pdf_page": 19
+    },
+    {
+      "code": "CMP-H2",
+      "title": "Fundamentals of robotics",
+      "target": 16,
+      "syllabus_heading": "Fundamentals of Robotics",
+      "syllabus_pdf_page": 19
+    },
+    {
+      "code": "CMP-I1",
+      "title": "Ethical issues",
+      "target": 24,
+      "syllabus_heading": "Ethical issues",
+      "syllabus_pdf_page": 20
+    },
+    {
+      "code": "CMP-I2",
+      "title": "Computer security and cyber risks",
+      "target": 41,
+      "syllabus_heading": "Computer Security",
+      "syllabus_pdf_page": 20
+    },
+    {
+      "code": "CMP-I3",
+      "title": "Careers in computing",
+      "target": 16,
+      "syllabus_heading": "Potentials for Higher Studies",
+      "syllabus_pdf_page": 1
+    }
+  ]
+}

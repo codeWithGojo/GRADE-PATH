@@ -1,0 +1,141 @@
+{
+  "subject": "Geography",
+  "code": "GEO",
+  "slug": "geography",
+  "target": 800,
+  "topics": [
+    {
+      "code": "GEO-1A",
+      "title": "Maps",
+      "target": 26,
+      "syllabus_heading": "Maps",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "GEO-1B",
+      "title": "Scale and measurement",
+      "target": 35,
+      "syllabus_heading": "Scale and measurement of distances",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "GEO-1C",
+      "title": "Map reading and interpretation",
+      "target": 44,
+      "syllabus_heading": "Map reading and interpretation",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "GEO-1D",
+      "title": "Interpretation of statistical data and diagrams",
+      "target": 35,
+      "syllabus_heading": "Interpretation of statistical data",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "GEO-1E",
+      "title": "Elementary surveying",
+      "target": 26,
+      "syllabus_heading": "Elementary Surveying",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "GEO-1F",
+      "title": "Geographic Information System",
+      "target": 26,
+      "syllabus_heading": "Geographic Information System",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "GEO-2A",
+      "title": "The earth as a planet",
+      "target": 44,
+      "syllabus_heading": "planet",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "GEO-2B",
+      "title": "The earth's crust",
+      "target": 44,
+      "syllabus_heading": "crust",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "GEO-2C",
+      "title": "Volcanism and earthquakes",
+      "target": 35,
+      "syllabus_heading": "Volcanism and Earthquakes",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "GEO-2D",
+      "title": "Denudation processes in the tropics",
+      "target": 43,
+      "syllabus_heading": "Denudation processes in the tropics",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "GEO-2E",
+      "title": "Water bodies",
+      "target": 35,
+      "syllabus_heading": "Water Bodies",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "GEO-2F",
+      "title": "Weather and climate",
+      "target": 52,
+      "syllabus_heading": "Weather and Climate",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "GEO-2G",
+      "title": "Vegetation",
+      "target": 26,
+      "syllabus_heading": "Vegetation",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "GEO-2H",
+      "title": "Soils",
+      "target": 26,
+      "syllabus_heading": "Soils",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "GEO-2I",
+      "title": "Environmental resources, interaction, hazards and conservation",
+      "target": 52,
+      "syllabus_heading": "Environmental",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "GEO-3A",
+      "title": "Population",
+      "target": 43,
+      "syllabus_heading": "Population",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "GEO-3B",
+      "title": "Economic and human geography",
+      "target": 78,
+      "syllabus_heading": "Economic and Human Geography",
+      "syllabus_pdf_page": 8
+    },
+    {
+      "code": "GEO-4A",
+      "title": "Nigeria: physical, population and economic geography",
+      "target": 104,
+      "syllabus_heading": "Nigeria",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "GEO-4C",
+      "title": "ECOWAS",
+      "target": 26,
+      "syllabus_heading": "ECOWAS",
+      "syllabus_pdf_page": 8
+    }
+  ]
+}
