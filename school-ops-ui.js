@@ -78,7 +78,7 @@
       h("h4", {}, "Classes"), table([["Session", c => c.session], ["Class", c => c.className]], p.classes, { empty: "Not in a class yet." }),
       h("h4", {}, "History"), table([["What", m => words(m.kind)], ["From", m => m.from || "–"], ["To", m => m.to || "–"], ["Note", m => m.note || ""], ["When", m => date(m.at)]], p.history, { empty: "Nothing recorded yet." }),
       more("Change class, transfer out or bring back", form({ submit: "Record", fields: [{ name: "kind", label: "What happened", type: "select", options: [["class_change", "Changed class"], ["transfer_out", "Transferred to another school"], ["returned", "Returned to this school"]] }, { name: "classId", label: "New class (for a class change)", type: "select", options: classOptions("–") }, { name: "note", label: "Note", max: 300 }], onsubmit: v => api("students/" + s.id + "/move", "POST", v).then(r => { reload(); return r; }) })),
-      s.hasAccount ? button("Unlink the student's login", e => window.confirm("Unlink this login? The student will need a new code.") && act(line, () => api("students/" + s.id + "/unlink", "POST"), "Unlinked.", e.currentTarget)) : null)];
+      s.hasAccount ? button("Unlink the student's login", e => window.confirm("Unlink this login? The student will need a new code.") && act(line, () => api("students/" + s.id + "/unlink", "POST"), "Unlinked.", e.currentTarget)) : null)].filter(Boolean);
   }
 
   /* ---------- attendance ---------- */

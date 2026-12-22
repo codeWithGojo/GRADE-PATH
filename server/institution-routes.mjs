@@ -18,7 +18,7 @@ export function createInstitutions(kit, billing) {
     const exam = /^\/api\/exam\/(view|start|save)$/.exec(pathname);
     if (exam && method === "POST") {
       const input = await body(40_000), code = String(input.code ?? "").slice(0, 60);
-      await limit("exam-ip-" + ip, 30_000, HOUR); // 200 candidates saving every 25 seconds
+      await limit("exam-ip-" + ip, 120_000, HOUR); // 300 candidates behind one address: a save every 25 seconds, plus one after each answer
       await limit("exam-code-" + code, 1500, HOUR);
       if (exam[1] === "view") { await limit("exam-view-" + ip, 2000, HOUR); return [200, await centres.candidateView(input)]; }
       return [200, await (exam[1] === "start" ? centres.begin : centres.save)(input)];

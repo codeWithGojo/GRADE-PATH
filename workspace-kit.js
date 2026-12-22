@@ -47,7 +47,7 @@
     if (trigger?.getAttribute("aria-busy") === "true") return undefined;
     trigger?.setAttribute("aria-busy", "true");
     line.say("Working…");
-    try { const result = await work(); line.say(typeof done === "function" ? done(result) : done || "", "success"); return result; }
+    try { const result = (await work()) ?? true; line.say(typeof done === "function" ? done(result) : done || "", "success"); return result; } // undefined means it failed
     catch (error) { line.say(error.message, "error"); return undefined; }
     finally { trigger?.removeAttribute("aria-busy"); }
   }
@@ -112,7 +112,7 @@
   }
   const stats = list => h("dl", { className: "ws-stats" }, list.filter(Boolean).map(([label, value, note]) => h("div", {}, h("dt", {}, label), h("dd", {}, String(value)), note ? h("dd", { className: "help" }, note) : null)));
   const more = (summary, ...body) => h("details", { className: "ws-more" }, h("summary", {}, summary), ...body);
-  const heading = (text, help) => [h("h3", {}, text), help ? h("p", { className: "help" }, help) : null];
+  const heading = (text, help) => [h("h3", {}, text), help ? h("p", { className: "help" }, help) : null].filter(Boolean);
 
   /* Tabs that load when opened. items: [{ id, label, render: async (panel, reload) => {} }]. Arrow keys move between tabs. */
   function tabs(host, items, name) {
@@ -126,6 +126,7 @@
       panel.setAttribute("aria-labelledby", prefix + id);
       panel.setAttribute("aria-busy", "true");
       const next = h("div", { className: "ws-stack" });
+      next.append = (...parts) => Element.prototype.append.apply(next, parts.flat().filter(Boolean)); // skip parts a role doesn't see
       try { await items.find(i => i.id === id).render(next, () => show(id)); }
       catch (error) { next.replaceChildren(h("p", { className: "status", role: "alert", "data-tone": "error" }, error.message), button("Try again", () => show(id))); }
       if (mine !== turn) return; // a later tab was opened while this one loaded
