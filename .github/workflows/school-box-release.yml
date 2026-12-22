@@ -33,7 +33,20 @@ jobs:
         run: npm ci --ignore-scripts
       - run: npm ci
       - run: npm test
-      - name: Build and publish the installer
+      # The installer and its blockmap upload at the same time. Without an existing release each creates its own.
+      # It stays a draft until every file is there, so installed copies never see a half-uploaded release.
+      - name: Create the draft release
+        run: gh release create "$env:GITHUB_REF_NAME" --draft --verify-tag --title "School Box $env:GITHUB_REF_NAME" --notes "Installed copies update from Settings, Check for updates. Back up first and stop the exam server."
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and upload the installer
         run: npm run release:win
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish the release
+        run: |
+          $names = (gh release view "$env:GITHUB_REF_NAME" --json assets | ConvertFrom-Json).assets.name
+          if (-not ($names -contains "latest.yml") -or -not ($names -like "*.exe")) { throw "The release is missing files: $names" }
+          gh release edit "$env:GITHUB_REF_NAME" --draft=false --latest
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
