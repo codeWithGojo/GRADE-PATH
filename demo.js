@@ -153,7 +153,7 @@
 
   function cgpaCard(s, points, overall) {
     let running = [];
-    const line = s.semesters.map(term => { running = running.concat(term.courses); return { label: term.name, short: term.name.replace("semester", "sem").replace(", ", " "), value: C.summarize(running, points).gpa }; });
+    const line = s.semesters.map(term => { running = running.concat(term.courses); return { label: term.name, short: term.name.replace(" semester", ""), value: C.summarize(running, points).gpa }; });
     const need = C.forecast(overall, s.remaining, s.target, s.target, s.scale).required;
     const out = h("output", { htmlFor: "dm-what-if" }), slider = h("input", { id: "dm-what-if", type: "range", min: 2, max: 5, step: .05, value: 4.6, oninput: () => say() });
     const say = () => { const gpa = Number(slider.value), result = C.forecast(overall, s.thisSemester, s.target, gpa, s.scale).projected; out.textContent = "A " + fmt(gpa, 2) + " GPA this semester (" + s.thisSemester + " units) makes your CGPA " + fmt(result, 2) + "."; slider.setAttribute("aria-valuetext", out.textContent); };
