@@ -2,7 +2,22 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: Neon production hardening, DONE on branch (21 Dec 2026)
+## Latest checkpoint: JAMB 2027 question bank, foundation and first batches (22 Dec 2026)
+- **Branch:** `feat/jamb-question-bank`, cut from `feat/upgrade-1-school-box` @ `1c83a54` (contains `main`). Not pushed.
+- **Done:** `GradePath-Question-Bank/` (25-subject catalogue, syllabus records, 550 topics mapped to 800 per subject, reports),
+  `scripts/qbank/` (syllabus, compile, report, review, pack), `qbank.js`. 253 questions written and passing the automatic checks:
+  Use of English 54, Mathematics 50, Physics 49, Chemistry 49, Biology 51. **0 approved, 0 published.**
+- **App:** published questions load per subject in the CBT and library, are cached offline and ship with School Box; combination
+  check; 60/40/40/40 selection; notice when a subject is short; answer review with explanations after a mock.
+- **Last checks:** lint 152 files, `npm test` 185/185, build 65 files and 17 pages. School Box 55 pass, 2 fail, 1 skipped: both failures are in
+  `test/admin-ui.test.js`. The JAMB mock one also fails with the original `shared.js`; the Excel one is a Windows path bug in the test (`C:\\C:\\`).
+- **Browser check:** 180-question mock, resume after refresh, review and library with questions temporarily published (undone); offline resume in Chromium.
+- **Exact next step:** Use of English batch 2, following `reports/coverage-use-of-english.md`; then the reading text *Wounds to Wings*
+  (scanned PDF, must be read as images). A teacher should review batch 1 early, before many more are written in the same style.
+- **Not built:** admin dashboard and database storage (needs a production schema change, owner approval), course-specific
+  combinations (needs JAMB brochure data), bookmarks, time per question, shuffling options per attempt.
+
+## Checkpoint: Neon production hardening, DONE on branch (21 Dec 2026)
 - **Branch:** `feat/neon-production-hardening` (pushed), with `main` merged in (Phase 4 PR #16 and Phase 6 PR #17).
 - **Done:** migration 009 (gradepath_app role, least-privilege grants, restrictive role-aware RLS, indexes); stricter role
   check; transaction-local timeouts; TLS guard; Argon2id with scrypt upgrade; tests rls-security (11) + credentials (4);
