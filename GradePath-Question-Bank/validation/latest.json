@@ -133,27 +133,35 @@
   },
   {
    "slug": "home-economics",
-   "written": 0,
+   "written": 62,
    "approved": 0,
-   "status": {}
+   "status": {
+    "pending_review": 62
+   }
   },
   {
    "slug": "physical-and-health-education",
-   "written": 0,
+   "written": 64,
    "approved": 0,
-   "status": {}
+   "status": {
+    "pending_review": 64
+   }
   },
   {
    "slug": "art",
-   "written": 0,
+   "written": 53,
    "approved": 0,
-   "status": {}
+   "status": {
+    "pending_review": 53
+   }
   },
   {
    "slug": "music",
-   "written": 0,
+   "written": 64,
    "approved": 0,
-   "status": {}
+   "status": {
+    "pending_review": 64
+   }
   },
   {
    "slug": "french",

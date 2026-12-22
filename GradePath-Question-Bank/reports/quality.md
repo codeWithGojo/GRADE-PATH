@@ -20,3 +20,7 @@ Automatic checks only: format, syllabus topic, four different options, answer ke
 | Christian Religious Studies | 66 | 0 | 0 | A 17, B 17, C 16, D 16 | easy 17, hard 6, medium 43 | application 8, concept 1, interpretation 16, knowledge 39, reasoning 2 | 26% |
 | Islamic Studies | 57 | 0 | 1 | A 15, B 14, C 14, D 14 | easy 10, hard 5, medium 42 | application 7, calculation 2, concept 7, interpretation 9, knowledge 32 | 33% |
 | Computer Studies | 58 | 0 | 7 | A 15, B 15, C 14, D 14 | easy 10, hard 5, medium 43 | application 13, calculation 3, concept 17, interpretation 8, knowledge 17 | 21% |
+| Home Economics | 62 | 0 | 4 | A 16, B 16, C 15, D 15 | easy 15, hard 13, medium 34 | application 19, calculation 4, concept 20, interpretation 1, knowledge 18 | 24% |
+| Physical and Health Education | 64 | 0 | 5 | A 16, B 16, C 16, D 16 | easy 17, hard 9, medium 38 | application 15, calculation 5, concept 18, interpretation 1, knowledge 25 | 23% |
+| Art | 53 | 0 | 0 | A 14, B 13, C 13, D 13 | easy 11, hard 9, medium 33 | application 9, concept 16, interpretation 3, knowledge 25 | 34% |
+| Music | 64 | 0 | 2 | A 16, B 16, C 16, D 16 | easy 15, hard 12, medium 37 | application 6, calculation 2, concept 12, interpretation 10, knowledge 34 | 16% |

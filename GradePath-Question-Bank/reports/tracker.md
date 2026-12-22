@@ -20,13 +20,13 @@
 | Christian Religious Studies | 800 | 66 | 0 | 734 | In progress |
 | Islamic Studies | 800 | 57 | 0 | 743 | In progress |
 | Computer Studies | 800 | 58 | 0 | 742 | In progress |
-| Home Economics | 800 | 0 | 0 | 800 | Not started |
-| Physical and Health Education | 800 | 0 | 0 | 800 | Not started |
-| Art | 800 | 0 | 0 | 800 | Not started |
-| Music | 800 | 0 | 0 | 800 | Not started |
+| Home Economics | 800 | 62 | 0 | 738 | In progress |
+| Physical and Health Education | 800 | 64 | 0 | 736 | In progress |
+| Art | 800 | 53 | 0 | 747 | In progress |
+| Music | 800 | 64 | 0 | 736 | In progress |
 | French | 800 | 0 | 0 | 800 | Not started |
 | Arabic | 800 | 0 | 0 | 800 | Not started |
 | Hausa | 800 | 0 | 0 | 800 | Not started |
 | Igbo | 800 | 0 | 0 | 800 | Not started |
 | Yoruba | 800 | 0 | 0 | 800 | Not started |
-| **Total** | **20000** | **1667** | **0** | **18333** | |
+| **Total** | **20000** | **1910** | **0** | **18090** | |

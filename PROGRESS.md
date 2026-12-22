@@ -4,7 +4,7 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 
 ## Latest checkpoint: question bank, set books and second English round (22 Dec 2026)
 - **Branch:** `feat/jamb-question-bank`, pushed to GitHub. No pull request opened.
-- **Done:** 1,414 more questions, 1,667 in all, **0 approved, 0 published**. Use of English 298 (99 on *Wounds to Wings*, the full share; batch 4 is cloze and oral forms), Mathematics 129, Physics 139, Chemistry 122, Biology 123, Economics 60, Government 64, Commerce 60, Principles of Accounts 55, CRS 66, Geography 56, Agricultural Science 70, History 67, Islamic Studies 57, Computer Studies 58,
+- **Done:** 1,657 more questions, 1,910 in all, **0 approved, 0 published**. Use of English 298 (99 on *Wounds to Wings*, the full share; batch 4 is cloze and oral forms), Mathematics 129, Physics 139, Chemistry 122, Biology 123, Economics 60, Government 64, Commerce 60, Principles of Accounts 55, CRS 66, Geography 56, Agricultural Science 70, History 67, Islamic Studies 57, Computer Studies 58, Home Economics 62, Physical and Health Education 64, Art 53, Music 64,
   Literature in English 243 (*The Marriage of Anansewa* 67, *Antony and Cleopatra* 67, poems 49, literary terms and an unseen poem 60).
   The compiler now refuses a batch where the correct option is the longest one more than 40% of the time.
 - **Sources:** *Wounds to Wings* read from the owner's scan (its copyright page names JAMB). Anansewa read from a 2013 stage script edited by
@@ -13,7 +13,7 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Blocked until the texts are supplied:** *So the Path Does Not Die*, *Redemption Road*, *Path of Lucas*; the poems *New Tongue*,
   *Hearty Garlands*, *The Breast of the Sea*, *The Stone*; the Hausa, Igbo and Yoruba set texts.
 - **Last checks:** lint 152 files, `npm test` 188/188, build 65 files and 17 pages.
-- **Exact next step:** first batches for the subjects still at 0: Home Economics, Physical and Health Education, Art, Music (languages need fluent reviewers and the set texts). Then deepen Economics, Government, Commerce and Accounts, which are almost all medium difficulty.
+- **Exact next step:** 20 of 25 subjects have a first batch. French, Arabic, Hausa, Igbo and Yoruba are still at 0 (they need fluent reviewers; the last three also need the set texts). Deepen Economics, Government, Commerce and Accounts, which are almost all medium difficulty.
 
 ## Checkpoint: JAMB 2027 question bank, foundation and first batches (22 Dec 2026)
 - **Branch:** `feat/jamb-question-bank`, cut from `feat/upgrade-1-school-box` @ `1c83a54` (contains `main`). Not pushed.

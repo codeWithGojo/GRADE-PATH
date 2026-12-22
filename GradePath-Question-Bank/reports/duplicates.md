@@ -18,3 +18,7 @@ Compares every question with the rest of its subject and with GradePath's older 
 - Christian Religious Studies: none
 - Islamic Studies: none
 - Computer Studies: none
+- Home Economics: none
+- Physical and Health Education: none
+- Art: none
+- Music: none
