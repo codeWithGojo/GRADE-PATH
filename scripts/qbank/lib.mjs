@@ -101,3 +101,8 @@ export function duplicates(items) {
   }
   return found;
 }
+
+/* GradePath's older questions of a subject (bank-content.js, bank-jamb.js), so new batches never repeat them. */
+export const legacy = subject => require("../../bank-content.js").questions.map(Bank.normalizeQuestion)
+  .filter(q => q.subject === subject && q.type === "objective" && q.options.length === 4)
+  .map(q => ({ id: "existing:" + q.id, subject, question: q.stem, options: Object.fromEntries(q.options.map((o, i) => [Q.LETTERS[i], o])) }));

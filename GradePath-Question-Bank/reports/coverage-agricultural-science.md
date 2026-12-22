@@ -1,4 +1,4 @@
-# undefined: syllabus coverage (2026-12-22)
+# Agricultural Science: syllabus coverage (2026-12-22)
 
 Each topic heading was found in JAMB's 2027 syllabus PDF at the page shown.
 

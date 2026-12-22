@@ -4,29 +4,29 @@
 
 | Subject | Target | Written | Approved | Still to write | Status |
 |---|---|---|---|---|---|
-| undefined | 800 | 0 | 0 | 800 | Not started |
-| undefined | 800 | 50 | 0 | 750 | In progress |
-| undefined | 800 | 49 | 0 | 751 | In progress |
-| undefined | 800 | 49 | 0 | 751 | In progress |
-| undefined | 800 | 51 | 0 | 749 | In progress |
-| undefined | 800 | 0 | 0 | 800 | Not started |
-| undefined | 800 | 0 | 0 | 800 | Not started |
-| undefined | 800 | 0 | 0 | 800 | Not started |
-| undefined | 800 | 0 | 0 | 800 | Not started |
-| undefined | 800 | 0 | 0 | 800 | Not started |
-| undefined | 800 | 0 | 0 | 800 | Not started |
-| undefined | 800 | 0 | 0 | 800 | Not started |
-| undefined | 800 | 0 | 0 | 800 | Not started |
-| undefined | 800 | 0 | 0 | 800 | Not started |
-| undefined | 800 | 0 | 0 | 800 | Not started |
-| undefined | 800 | 0 | 0 | 800 | Not started |
-| undefined | 800 | 0 | 0 | 800 | Not started |
-| undefined | 800 | 0 | 0 | 800 | Not started |
-| undefined | 800 | 0 | 0 | 800 | Not started |
-| undefined | 800 | 0 | 0 | 800 | Not started |
-| undefined | 800 | 0 | 0 | 800 | Not started |
-| undefined | 800 | 0 | 0 | 800 | Not started |
-| undefined | 800 | 0 | 0 | 800 | Not started |
-| undefined | 800 | 0 | 0 | 800 | Not started |
-| undefined | 800 | 0 | 0 | 800 | Not started |
-| **Total** | **20000** | **199** | **0** | **19801** | |
+| Use of English | 800 | 54 | 0 | 746 | In progress |
+| Mathematics | 800 | 50 | 0 | 750 | In progress |
+| Physics | 800 | 49 | 0 | 751 | In progress |
+| Chemistry | 800 | 49 | 0 | 751 | In progress |
+| Biology | 800 | 51 | 0 | 749 | In progress |
+| Agricultural Science | 800 | 0 | 0 | 800 | Not started |
+| Economics | 800 | 0 | 0 | 800 | Not started |
+| Government | 800 | 0 | 0 | 800 | Not started |
+| Literature in English | 800 | 0 | 0 | 800 | Not started |
+| Commerce | 800 | 0 | 0 | 800 | Not started |
+| Principles of Accounts | 800 | 0 | 0 | 800 | Not started |
+| Geography | 800 | 0 | 0 | 800 | Not started |
+| History | 800 | 0 | 0 | 800 | Not started |
+| Christian Religious Studies | 800 | 0 | 0 | 800 | Not started |
+| Islamic Studies | 800 | 0 | 0 | 800 | Not started |
+| Computer Studies | 800 | 0 | 0 | 800 | Not started |
+| Home Economics | 800 | 0 | 0 | 800 | Not started |
+| Physical and Health Education | 800 | 0 | 0 | 800 | Not started |
+| Art | 800 | 0 | 0 | 800 | Not started |
+| Music | 800 | 0 | 0 | 800 | Not started |
+| French | 800 | 0 | 0 | 800 | Not started |
+| Arabic | 800 | 0 | 0 | 800 | Not started |
+| Hausa | 800 | 0 | 0 | 800 | Not started |
+| Igbo | 800 | 0 | 0 | 800 | Not started |
+| Yoruba | 800 | 0 | 0 | 800 | Not started |
+| **Total** | **20000** | **253** | **0** | **19747** | |

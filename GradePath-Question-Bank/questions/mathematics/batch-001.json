@@ -183,16 +183,16 @@
    "topic_code": "MTH-1.3",
    "topic": "Indices, logarithms and surds",
    "subtopic": "Laws of indices",
-   "question": "Evaluate $16^{\\frac{3}{4}}$.",
+   "question": "Evaluate $8^{\\frac{2}{3}} \\times 4^{-\\frac{1}{2}}$.",
    "options": {
-    "A": "4",
-    "B": "8",
-    "C": "12",
-    "D": "64"
+    "A": "1",
+    "B": "2",
+    "C": "8",
+    "D": "-8"
    },
    "correct_answer": "B",
-   "explanation": "Take the fourth root first: the fourth root of 16 is 2. Then raise to the power 3: 2³ = 8. Multiplying 16 by 3/4 to get 12 is a common error; the power tells you to take a root and a power, not to multiply.",
-   "difficulty": "easy",
+   "explanation": "8^(2/3): the cube root of 8 is 2, and 2² = 4. 4^(-1/2) = 1 ÷ √4 = 1/2, because a negative power means the reciprocal, not a negative number. So the value is 4 × 1/2 = 2. Reading 4^(-1/2) as -2 gives the wrong answer -8.",
+   "difficulty": "medium",
    "skill": "calculation",
    "learning_objective": "Apply the laws of indices in calculation",
    "syllabus_reference": "JAMB 2027 Mathematics syllabus: Indices, Logarithms (PDF page 2)",
@@ -203,7 +203,7 @@
    },
    "verification": {
     "status": "pending_review",
-    "calculation": "16*16*16/512"
+    "calculation": "2*2/sqrt(4)"
    }
   },
   {
@@ -554,16 +554,16 @@
    "topic_code": "MTH-2.4",
    "topic": "Progression",
    "subtopic": "Arithmetic progression",
-   "question": "Find the 12th term of the arithmetic progression 5, 9, 13, …",
+   "question": "The 3rd term of an arithmetic progression is 11 and the 8th term is 31. Find the common difference.",
    "options": {
-    "A": "49",
-    "B": "44",
-    "C": "48",
-    "D": "53"
+    "A": "4",
+    "B": "2.5",
+    "C": "5",
+    "D": "20"
    },
    "correct_answer": "A",
-   "explanation": "The first term is a = 5 and the common difference is d = 4. The nth term is a + (n - 1)d = 5 + 11 × 4 = 49. Using n instead of n - 1 gives 53, the 13th term.",
-   "difficulty": "easy",
+   "explanation": "The nth term is a + (n - 1)d, so a + 2d = 11 and a + 7d = 31. Subtract the first equation from the second: 5d = 20, so d = 4. Between the 3rd and the 8th terms there are 5 steps, not 8.",
+   "difficulty": "medium",
    "skill": "calculation",
    "learning_objective": "Determine the nth term of a progression",
    "syllabus_reference": "JAMB 2027 Mathematics syllabus: Progression (PDF page 3)",
@@ -574,7 +574,7 @@
    },
    "verification": {
     "status": "pending_review",
-    "calculation": "5+11*4"
+    "calculation": "(31-11)/(8-3)"
    }
   },
   {

@@ -1,0 +1,1543 @@
+{
+ "subject": "Use of English",
+ "batch": 1,
+ "passages": {
+  "ENG-B1-borehole": {
+   "title": "Passage: The borehole at Umuoma",
+   "text": "For eleven years the people of Umuoma walked to the stream. Then a contractor arrived with a drilling rig, a signboard and a great deal of noise. Within a week there was a borehole, and within a month the signboard, which bore the smiling face of a politician, had been photographed more often than the tap had been turned on.\nThe water flowed for one dry season. When the pump failed, nobody knew whom to call. The contractor's telephone number was no longer in use, and the politician had moved on to other signboards. The women picked up their basins again and returned to the stream without a word.\nIt was Adaeze, a retired nurse, who refused to let the matter rest. She did not write to the government. Instead, she asked every household for two hundred naira a month and sent her nephew to the city to learn how to repair pumps. Some people laughed at her. \"Will you drink his certificate?\" one man asked.\nToday the borehole works. A small committee keeps the money, and a notebook hanging on a nail shows every naira spent. The signboard fell in a storm last year. No one has put it back."
+  },
+  "ENG-B1-tailor": {
+   "title": "Cloze passage: Learning a trade",
+   "text": "Musa had always admired his uncle's tailoring shop, so when he left school he asked to be taken on as an …1…. For the first month he was not …2… to touch a sewing machine. He swept the floor, ironed finished clothes and watched. \"You must learn to see before you learn to …3…,\" his uncle told him.\nAt first Musa found this rule …4…, but he soon began to notice small things. A good tailor measured a customer twice and cut the cloth only …5…. A careless one saved a minute and …6… a whole piece of expensive lace.\nBy the end of the year Musa could make a simple shirt without …7…. His uncle inspected the collar, turned the sleeves inside …8… and nodded. That nod meant more to Musa than any …9…. He knew then that patience was not a waste of time; it was part of the …10…."
+  }
+ },
+ "questions": [
+  {
+   "id": "ENG-COMP-0001",
+   "subject": "Use of English",
+   "topic_code": "ENG-COMP",
+   "topic": "Comprehension passages",
+   "subtopic": "Implied meaning",
+   "question": "The statement that the signboard \"had been photographed more often than the tap had been turned on\" suggests that the project",
+   "options": {
+    "A": "was popular with tourists who visited the village",
+    "B": "was used more for publicity than for service",
+    "C": "supplied more water than the people needed",
+    "D": "was finished before the photographs were taken"
+   },
+   "correct_answer": "B",
+   "explanation": "The writer compares photographs with use of the tap to show that attention went to the politician's image and not to the water. The passage says nothing about tourists, and it does not say that there was too much water.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Determine implied meanings in a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Comprehension of the whole or part (PDF page 1)",
+   "passage_id": "ENG-B1-borehole",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-COMP-0002",
+   "subject": "Use of English",
+   "topic_code": "ENG-COMP",
+   "topic": "Comprehension passages",
+   "subtopic": "Main points",
+   "question": "According to the passage, why did the borehole stay broken at first?",
+   "options": {
+    "A": "No one knew whom to contact for repairs",
+    "B": "The women preferred water from the stream",
+    "C": "The households refused to pay for it",
+    "D": "The contractor asked for more money"
+   },
+   "correct_answer": "A",
+   "explanation": "The second paragraph says that \"nobody knew whom to call\" when the pump failed, and the contractor's number was no longer in use. The women went back to the stream because the pump failed, not because they preferred it.",
+   "difficulty": "easy",
+   "skill": "interpretation",
+   "learning_objective": "Identify the main points of a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Comprehension of the whole or part (PDF page 1)",
+   "passage_id": "ENG-B1-borehole",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-COMP-0003",
+   "subject": "Use of English",
+   "topic_code": "ENG-COMP",
+   "topic": "Comprehension passages",
+   "subtopic": "Figurative expressions in context",
+   "question": "\"Will you drink his certificate?\" means that the speaker thought the nephew's training would",
+   "options": {
+    "A": "cost too much money",
+    "B": "make him leave the village",
+    "C": "not provide water",
+    "D": "be too difficult for him"
+   },
+   "correct_answer": "C",
+   "explanation": "The question is not meant literally. The man is mocking the plan: a certificate is only paper, and people need water. He gives no opinion about the cost or about the difficulty of the course.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Identify figurative expressions as used in a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Comprehension of the whole or part (PDF page 1)",
+   "passage_id": "ENG-B1-borehole",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-COMP-0004",
+   "subject": "Use of English",
+   "topic_code": "ENG-COMP",
+   "topic": "Comprehension passages",
+   "subtopic": "Writer's attitude",
+   "question": "The last two sentences of the passage suggest that the villagers",
+   "options": {
+    "A": "are too poor to buy a new signboard",
+    "B": "no longer regard the politician as important to their water supply",
+    "C": "are angry that the storm damaged the borehole",
+    "D": "plan to put up a signboard for Adaeze"
+   },
+   "correct_answer": "B",
+   "explanation": "The village now runs the borehole itself, so nobody feels a need to restore the politician's sign. The short final sentence makes this point quietly. The passage does not mention the cost of a signboard, and the borehole was not damaged.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Infer the writer's intentions, mood and attitude",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Comprehension of the whole or part (PDF page 1)",
+   "passage_id": "ENG-B1-borehole",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-COMP-0005",
+   "subject": "Use of English",
+   "topic_code": "ENG-COMP",
+   "topic": "Comprehension passages",
+   "subtopic": "Synthesis of ideas",
+   "question": "Which option best summarizes the lesson of the passage?",
+   "options": {
+    "A": "Government should build more boreholes in villages",
+    "B": "A project lasts when the community takes charge of maintaining it",
+    "C": "Nurses make better leaders than politicians",
+    "D": "Villages should not accept help from contractors"
+   },
+   "correct_answer": "B",
+   "explanation": "The passage contrasts a donated borehole that failed with one kept working by monthly contributions, a trained repairer and open records. The other options either are not discussed or go further than the evidence allows.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Combine separate ideas from a passage into a summary",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Comprehension of the whole or part (PDF page 1)",
+   "passage_id": "ENG-B1-borehole",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0001",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Vocabulary in context",
+   "question": "Choose the most suitable option to fill gap 1.",
+   "options": {
+    "A": "employer",
+    "B": "apprentice",
+    "C": "applicant",
+    "D": "amateur"
+   },
+   "correct_answer": "B",
+   "explanation": "An apprentice is a person who learns a trade by working for a skilled person, which is what Musa does. An applicant only asks for a position, an employer hires others, and an amateur does something for pleasure and not as a trade.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Choose words that suit the context of a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B1-tailor",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0002",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Verb patterns",
+   "question": "Choose the most suitable option to fill gap 2.",
+   "options": {
+    "A": "let",
+    "B": "allowed",
+    "C": "made",
+    "D": "prevented"
+   },
+   "correct_answer": "B",
+   "explanation": "The pattern \"be allowed to do something\" fits the sentence. \"Let\" is not used in the passive with \"to\", \"was not made to touch\" changes the meaning, and \"prevented\" is followed by \"from\".",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Choose grammatical forms that suit the context of a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B1-tailor",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0003",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Vocabulary in context",
+   "question": "Choose the most suitable option to fill gap 3.",
+   "options": {
+    "A": "sew",
+    "B": "sow",
+    "C": "saw",
+    "D": "sue"
+   },
+   "correct_answer": "A",
+   "explanation": "The trade is tailoring, so the verb is \"sew\", to join cloth with a needle and thread. \"Sow\" sounds the same but means to plant seeds. \"Saw\" means to cut wood, and \"sue\" means to take someone to court.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Choose words that suit the context of a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B1-tailor",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0004",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Coherence",
+   "question": "Choose the most suitable option to fill gap 4.",
+   "options": {
+    "A": "helpful",
+    "B": "exciting",
+    "C": "pointless",
+    "D": "generous"
+   },
+   "correct_answer": "C",
+   "explanation": "The word \"but\" shows a contrast: at first Musa did not see the value of the rule, and then he began to learn from it. A positive word such as \"helpful\" or \"exciting\" would leave no contrast.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Choose words that keep a passage logical",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B1-tailor",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0005",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Coherence",
+   "question": "Choose the most suitable option to fill gap 5.",
+   "options": {
+    "A": "twice",
+    "B": "once",
+    "C": "again",
+    "D": "seldom"
+   },
+   "correct_answer": "B",
+   "explanation": "The sentence contrasts careful measuring with a single cut: \"measured a customer twice and cut the cloth only once\". \"Only twice\" would remove the contrast, and \"only again\" is not correct English here.",
+   "difficulty": "easy",
+   "skill": "interpretation",
+   "learning_objective": "Choose words that keep a passage logical",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B1-tailor",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0006",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Vocabulary in context",
+   "question": "Choose the most suitable option to fill gap 6.",
+   "options": {
+    "A": "mended",
+    "B": "decorated",
+    "C": "purchased",
+    "D": "ruined"
+   },
+   "correct_answer": "D",
+   "explanation": "A careless tailor who rushes will cut wrongly and spoil the cloth. \"Ruined\" means spoiled completely. \"Mended\" and \"decorated\" are good results, so they do not suit the word \"careless\".",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Choose words that suit the context of a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B1-tailor",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0007",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Vocabulary in context",
+   "question": "Choose the most suitable option to fill gap 7.",
+   "options": {
+    "A": "supervision",
+    "B": "superstition",
+    "C": "suspicion",
+    "D": "provision"
+   },
+   "correct_answer": "A",
+   "explanation": "The sentence shows Musa's progress: he could now work without anyone watching and directing him, which is \"supervision\". The other words look or sound similar but mean belief in magic, doubt about someone, and supply.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Choose words that suit the context of a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B1-tailor",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0008",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Fixed expressions",
+   "question": "Choose the most suitable option to fill gap 8.",
+   "options": {
+    "A": "up",
+    "B": "over",
+    "C": "out",
+    "D": "down"
+   },
+   "correct_answer": "C",
+   "explanation": "The fixed expression is \"inside out\", meaning with the inner side turned to the outside. A tailor does this to inspect the seams. \"Upside down\" is a different expression, so \"down\" does not follow \"inside\".",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Complete fixed expressions in a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B1-tailor",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0009",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Coherence",
+   "question": "Choose the most suitable option to fill gap 9.",
+   "options": {
+    "A": "insult",
+    "B": "mistake",
+    "C": "question",
+    "D": "praise"
+   },
+   "correct_answer": "D",
+   "explanation": "A nod of approval from a strict teacher is being compared with something good but more common, so \"praise\" fits. \"Meant more than any insult\" or \"any mistake\" makes no sense when the nod shows approval.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Choose words that keep a passage logical",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B1-tailor",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CLOZE-0010",
+   "subject": "Use of English",
+   "topic_code": "ENG-CLOZE",
+   "topic": "Cloze passages",
+   "subtopic": "Vocabulary in context",
+   "question": "Choose the most suitable option to fill gap 10.",
+   "options": {
+    "A": "crate",
+    "B": "craft",
+    "C": "cloth",
+    "D": "crowd"
+   },
+   "correct_answer": "B",
+   "explanation": "\"Craft\" means a skilled trade done with the hands. The writer's point is that patience belongs to the skill itself. \"Cloth\" is only the material, and \"crate\" and \"crowd\" do not fit the meaning.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Choose words that suit the context of a passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: cloze test (PDF page 1)",
+   "passage_id": "ENG-B1-tailor",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-INTERP-0001",
+   "subject": "Use of English",
+   "topic_code": "ENG-INTERP",
+   "topic": "Sentence interpretation",
+   "subtopic": "Conditional sentences",
+   "question": "Choose the option that best explains the sentence: Had Bisi arrived earlier, she would have met the governor.",
+   "options": {
+    "A": "Bisi arrived early and met the governor.",
+    "B": "Bisi may still meet the governor if she arrives early.",
+    "C": "Bisi did not arrive early enough to meet the governor.",
+    "D": "Bisi arrived early but refused to meet the governor."
+   },
+   "correct_answer": "C",
+   "explanation": "\"Had Bisi arrived\" is another form of \"If Bisi had arrived\". This third conditional describes something that did not happen, so she was late and did not meet him. It refers to the past, so there is no chance left.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Interpret information conveyed in sentences",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Sentence interpretation (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-INTERP-0002",
+   "subject": "Use of English",
+   "topic_code": "ENG-INTERP",
+   "topic": "Sentence interpretation",
+   "subtopic": "Idiomatic sentences",
+   "question": "Choose the option that best explains the sentence: The principal turned a blind eye to the students' lateness.",
+   "options": {
+    "A": "He could not see the students clearly.",
+    "B": "He punished the students for coming late.",
+    "C": "He pretended not to notice their lateness.",
+    "D": "He was not told that the students were late."
+   },
+   "correct_answer": "C",
+   "explanation": "To \"turn a blind eye to\" something is to know about it and deliberately ignore it. It has nothing to do with poor sight, and it is different from not being informed.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Interpret idiomatic expressions in sentences",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Sentence interpretation (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-INTERP-0003",
+   "subject": "Use of English",
+   "topic_code": "ENG-INTERP",
+   "topic": "Sentence interpretation",
+   "subtopic": "Degree and comparison",
+   "question": "Choose the option that best explains the sentence: No other player in the team is as reliable as Musa.",
+   "options": {
+    "A": "Musa is the most reliable player in the team.",
+    "B": "Musa is as reliable as the other players.",
+    "C": "Musa is less reliable than some players.",
+    "D": "Every player in the team is reliable."
+   },
+   "correct_answer": "A",
+   "explanation": "If no other player reaches Musa's level of reliability, he must be above them all. The sentence does not say whether the others are reliable, so the last option goes too far.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret information conveyed in sentences",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Sentence interpretation (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-INTERP-0004",
+   "subject": "Use of English",
+   "topic_code": "ENG-INTERP",
+   "topic": "Sentence interpretation",
+   "subtopic": "Modal meaning",
+   "question": "Choose the option that best explains the sentence: You need not have cooked so much food.",
+   "options": {
+    "A": "You cooked a lot of food, but it was not necessary.",
+    "B": "You did not cook much food because it was not necessary.",
+    "C": "You must not cook so much food again.",
+    "D": "You should have cooked more food."
+   },
+   "correct_answer": "A",
+   "explanation": "\"Need not have\" with a past participle means that the action was done but was unnecessary. \"Did not need to cook\" would leave open whether the cooking happened. The sentence is not an order about the future.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret information conveyed in sentences",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Sentence interpretation (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-INTERP-0005",
+   "subject": "Use of English",
+   "topic_code": "ENG-INTERP",
+   "topic": "Sentence interpretation",
+   "subtopic": "Idiomatic sentences",
+   "question": "Choose the option that best explains the sentence: The minister's promise should be taken with a pinch of salt.",
+   "options": {
+    "A": "The promise should be accepted with thanks.",
+    "B": "The promise will make life better.",
+    "C": "The promise was made during a meal.",
+    "D": "The promise should not be believed completely."
+   },
+   "correct_answer": "D",
+   "explanation": "To take something \"with a pinch of salt\" is to doubt that it is entirely true. The expression is an idiom, so it is not about food, and it is a warning, not a compliment.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Interpret idiomatic expressions in sentences",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Sentence interpretation (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-ANT-0001",
+   "subject": "Use of English",
+   "topic_code": "ENG-ANT",
+   "topic": "Antonyms",
+   "subtopic": "Antonyms in context",
+   "question": "Choose the option opposite in meaning to the underlined word: The chief is known for his <u>frugal</u> way of life.",
+   "options": {
+    "A": "simple",
+    "B": "honest",
+    "C": "economical",
+    "D": "extravagant"
+   },
+   "correct_answer": "D",
+   "explanation": "\"Frugal\" means careful with money and using only what is needed. The opposite is \"extravagant\", spending more than is necessary. \"Economical\" and \"simple\" are close to it in meaning, so they are traps.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Determine the opposite meanings of words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: antonyms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-ANT-0002",
+   "subject": "Use of English",
+   "topic_code": "ENG-ANT",
+   "topic": "Antonyms",
+   "subtopic": "Antonyms in context",
+   "question": "Choose the option opposite in meaning to the underlined word: The witness gave a <u>coherent</u> account of the accident.",
+   "options": {
+    "A": "detailed",
+    "B": "confused",
+    "C": "truthful",
+    "D": "brief"
+   },
+   "correct_answer": "B",
+   "explanation": "A \"coherent\" account is clear and its parts fit together. The opposite is \"confused\". An account can be coherent and still be brief, detailed or untrue, so the other words are not opposites.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Determine the opposite meanings of words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: antonyms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-ANT-0003",
+   "subject": "Use of English",
+   "topic_code": "ENG-ANT",
+   "topic": "Antonyms",
+   "subtopic": "Antonyms in context",
+   "question": "Choose the option opposite in meaning to the underlined word: His remarks only served to <u>exacerbate</u> the quarrel.",
+   "options": {
+    "A": "calm",
+    "B": "worsen",
+    "C": "begin",
+    "D": "explain"
+   },
+   "correct_answer": "A",
+   "explanation": "To \"exacerbate\" is to make a bad situation worse, so the opposite is \"calm\". \"Worsen\" is a synonym and is placed there to catch anyone who forgets that the question asks for the opposite.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Determine the opposite meanings of words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: antonyms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-ANT-0004",
+   "subject": "Use of English",
+   "topic_code": "ENG-ANT",
+   "topic": "Antonyms",
+   "subtopic": "Antonyms in context",
+   "question": "Choose the option opposite in meaning to the underlined word: Attendance at the rehearsal is <u>compulsory</u>.",
+   "options": {
+    "A": "necessary",
+    "B": "free",
+    "C": "regular",
+    "D": "optional"
+   },
+   "correct_answer": "D",
+   "explanation": "\"Compulsory\" means that you must do it. \"Optional\" means that you can choose. \"Necessary\" is close to the original meaning, and \"free\" refers to cost.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Determine the opposite meanings of words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: antonyms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-ANT-0005",
+   "subject": "Use of English",
+   "topic_code": "ENG-ANT",
+   "topic": "Antonyms",
+   "subtopic": "Antonyms in context",
+   "question": "Choose the option opposite in meaning to the underlined word: The new manager is rather <u>reticent</u> at meetings.",
+   "options": {
+    "A": "talkative",
+    "B": "punctual",
+    "C": "shy",
+    "D": "polite"
+   },
+   "correct_answer": "A",
+   "explanation": "A \"reticent\" person does not say much or share thoughts easily. The opposite is \"talkative\". \"Shy\" is near in meaning, and \"punctual\" and \"polite\" describe different qualities.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Determine the opposite meanings of words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: antonyms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-SYN-0001",
+   "subject": "Use of English",
+   "topic_code": "ENG-SYN",
+   "topic": "Synonyms",
+   "subtopic": "Synonyms in context",
+   "question": "Choose the option nearest in meaning to the underlined word: The storm caused <u>extensive</u> damage to the farm.",
+   "options": {
+    "A": "expensive",
+    "B": "sudden",
+    "C": "widespread",
+    "D": "slight"
+   },
+   "correct_answer": "C",
+   "explanation": "\"Extensive\" means covering a large area or great in amount, so \"widespread\" is nearest. \"Expensive\" looks similar but refers to cost, and \"slight\" is almost the opposite.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Determine similar meanings of words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: synonyms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-SYN-0002",
+   "subject": "Use of English",
+   "topic_code": "ENG-SYN",
+   "topic": "Synonyms",
+   "subtopic": "Synonyms in context",
+   "question": "Choose the option nearest in meaning to the underlined word: The doctor asked her to <u>abstain</u> from alcohol.",
+   "options": {
+    "A": "refrain",
+    "B": "reduce",
+    "C": "recover",
+    "D": "suffer"
+   },
+   "correct_answer": "A",
+   "explanation": "To \"abstain\" from something is to choose not to do or take it at all, and \"refrain\" has the same meaning and also takes \"from\". \"Reduce\" would mean taking less, not stopping.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Determine similar meanings of words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: synonyms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-SYN-0003",
+   "subject": "Use of English",
+   "topic_code": "ENG-SYN",
+   "topic": "Synonyms",
+   "subtopic": "Synonyms in context",
+   "question": "Choose the option nearest in meaning to the underlined word: The two boxers had an <u>animosity</u> that lasted for years.",
+   "options": {
+    "A": "hostility",
+    "B": "friendship",
+    "C": "agreement",
+    "D": "competition"
+   },
+   "correct_answer": "A",
+   "explanation": "\"Animosity\" is strong dislike or ill feeling, so \"hostility\" is nearest. Boxers compete with each other, but competition does not always include hatred, and friendship is the opposite.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Determine similar meanings of words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: synonyms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-SYN-0004",
+   "subject": "Use of English",
+   "topic_code": "ENG-SYN",
+   "topic": "Synonyms",
+   "subtopic": "Synonyms in context",
+   "question": "Choose the option nearest in meaning to the underlined word: Her explanation was <u>lucid</u> enough for the whole class.",
+   "options": {
+    "A": "short",
+    "B": "lively",
+    "C": "clear",
+    "D": "loud"
+   },
+   "correct_answer": "C",
+   "explanation": "\"Lucid\" means easy to understand. A lucid explanation may be long or short, quiet or loud, so only \"clear\" gives the meaning. The word comes from a Latin root meaning light.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Determine similar meanings of words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: synonyms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-SYN-0005",
+   "subject": "Use of English",
+   "topic_code": "ENG-SYN",
+   "topic": "Synonyms",
+   "subtopic": "Synonyms in context",
+   "question": "Choose the option nearest in meaning to the underlined word: The committee gave only a <u>tentative</u> date for the election.",
+   "options": {
+    "A": "final",
+    "B": "distant",
+    "C": "convenient",
+    "D": "provisional"
+   },
+   "correct_answer": "D",
+   "explanation": "A \"tentative\" date is not yet certain and may be changed, which is what \"provisional\" means. \"Final\" is the opposite. Do not confuse \"tentative\" with \"attentive\".",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Determine similar meanings of words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: synonyms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-GRAM-0001",
+   "subject": "Use of English",
+   "topic_code": "ENG-GRAM",
+   "topic": "Basic grammar",
+   "subtopic": "Concord",
+   "question": "The minister, together with his aides, ___ expected at noon tomorrow.",
+   "options": {
+    "A": "are",
+    "B": "is",
+    "C": "were",
+    "D": "have been"
+   },
+   "correct_answer": "B",
+   "explanation": "A phrase that begins with \"together with\", \"as well as\" or \"in addition to\" does not change the number of the subject. The subject is \"the minister\", which is singular, so the verb is \"is\".",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Use correct agreement between subject and verb",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Basic Grammar (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-GRAM-0002",
+   "subject": "Use of English",
+   "topic_code": "ENG-GRAM",
+   "topic": "Basic grammar",
+   "subtopic": "Concord",
+   "question": "Ten kilometres ___ a long distance to walk every morning.",
+   "options": {
+    "A": "is",
+    "B": "are",
+    "C": "were",
+    "D": "have been"
+   },
+   "correct_answer": "A",
+   "explanation": "An amount of distance, money or time that is thought of as one unit takes a singular verb. We are speaking of one distance, not ten separate kilometres, so \"is\" is correct.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Use correct agreement between subject and verb",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Basic Grammar (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-GRAM-0003",
+   "subject": "Use of English",
+   "topic_code": "ENG-GRAM",
+   "topic": "Basic grammar",
+   "subtopic": "Tense",
+   "question": "By this time next year, Ngozi ___ her degree programme.",
+   "options": {
+    "A": "will complete",
+    "B": "has completed",
+    "C": "completes",
+    "D": "will have completed"
+   },
+   "correct_answer": "D",
+   "explanation": "\"By this time next year\" points to an action that will be finished before a future time, so the future perfect tense is needed: will have + past participle.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Use correct tense forms",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Basic Grammar (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-GRAM-0004",
+   "subject": "Use of English",
+   "topic_code": "ENG-GRAM",
+   "topic": "Basic grammar",
+   "subtopic": "Tense",
+   "question": "I ___ in this house since 2015.",
+   "options": {
+    "A": "have lived",
+    "B": "am living",
+    "C": "live",
+    "D": "lived"
+   },
+   "correct_answer": "A",
+   "explanation": "\"Since\" with a starting point calls for the present perfect when the situation continues up to now. \"I am living … since 2015\" is a very common error, and \"lived\" would mean that the stay has ended.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Use correct tense forms",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Basic Grammar (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-GRAM-0005",
+   "subject": "Use of English",
+   "topic_code": "ENG-GRAM",
+   "topic": "Basic grammar",
+   "subtopic": "Mood",
+   "question": "The board insisted that the cashier ___ dismissed at once.",
+   "options": {
+    "A": "is",
+    "B": "was",
+    "C": "being",
+    "D": "be"
+   },
+   "correct_answer": "D",
+   "explanation": "After verbs of demand or suggestion such as \"insist\", \"demand\" and \"recommend\", formal English uses the subjunctive, which is the base form for every person: that he be dismissed.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Use the subjunctive mood correctly",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Basic Grammar (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-GRAM-0006",
+   "subject": "Use of English",
+   "topic_code": "ENG-GRAM",
+   "topic": "Basic grammar",
+   "subtopic": "Question tags",
+   "question": "Let us go home now, ___?",
+   "options": {
+    "A": "will you",
+    "B": "don't we",
+    "C": "isn't it",
+    "D": "shall we"
+   },
+   "correct_answer": "D",
+   "explanation": "A suggestion that begins with \"Let us\" (Let's) takes the tag \"shall we?\". \"Will you?\" follows a command such as \"Open the door\", and \"isn't it?\" cannot be used as a tag for every sentence.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Use question tags correctly",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Basic Grammar (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-GRAM-0007",
+   "subject": "Use of English",
+   "topic_code": "ENG-GRAM",
+   "topic": "Basic grammar",
+   "subtopic": "Question tags",
+   "question": "He hardly ever visits his parents, ___?",
+   "options": {
+    "A": "doesn't he",
+    "B": "is he",
+    "C": "hasn't he",
+    "D": "does he"
+   },
+   "correct_answer": "D",
+   "explanation": "\"Hardly\" is negative in meaning, so the tag must be positive. The verb \"visits\" is in the simple present, so the tag uses \"does\": does he?",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Use question tags correctly",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Basic Grammar (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-GRAM-0008",
+   "subject": "Use of English",
+   "topic_code": "ENG-GRAM",
+   "topic": "Basic grammar",
+   "subtopic": "Prepositions",
+   "question": "The driver was accused ___ reckless driving.",
+   "options": {
+    "A": "of",
+    "B": "for",
+    "C": "with",
+    "D": "about"
+   },
+   "correct_answer": "A",
+   "explanation": "\"Accused\" takes \"of\", while \"charged\" takes \"with\": accused of theft, charged with theft. \"Blamed\" takes \"for\". These verbs are often mixed up because their meanings are close.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Use appropriate prepositions",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Basic Grammar (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-GRAM-0009",
+   "subject": "Use of English",
+   "topic_code": "ENG-GRAM",
+   "topic": "Basic grammar",
+   "subtopic": "Degree of comparison",
+   "question": "Of the two sisters, Halima is the ___.",
+   "options": {
+    "A": "taller",
+    "B": "tallest",
+    "C": "more taller",
+    "D": "most tall"
+   },
+   "correct_answer": "A",
+   "explanation": "The comparative form is used when only two persons or things are compared, and \"the\" is allowed with \"of the two\". \"Tallest\" needs three or more, and \"more taller\" is a double comparative.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Use comparative and superlative forms correctly",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Basic Grammar (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-GRAM-0010",
+   "subject": "Use of English",
+   "topic_code": "ENG-GRAM",
+   "topic": "Basic grammar",
+   "subtopic": "Clauses",
+   "question": "In the sentence \"What the lawyer said surprised everyone\", the clause \"What the lawyer said\" is",
+   "options": {
+    "A": "a noun clause, object of the verb \"surprised\"",
+    "B": "a noun clause, subject of the verb \"surprised\"",
+    "C": "an adjectival clause qualifying \"everyone\"",
+    "D": "an adverbial clause modifying \"surprised\""
+   },
+   "correct_answer": "B",
+   "explanation": "Ask \"What surprised everyone?\" The answer is the whole clause, so it does the work of a noun as the subject of the verb. The object of \"surprised\" is \"everyone\".",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Identify the grammatical functions of clauses",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Basic Grammar (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-IDIOM-0001",
+   "subject": "Use of English",
+   "topic_code": "ENG-IDIOM",
+   "topic": "Idiomatic and figurative usage",
+   "subtopic": "Idioms",
+   "question": "The expression \"to let the cat out of the bag\" means to",
+   "options": {
+    "A": "set someone free",
+    "B": "waste an opportunity",
+    "C": "reveal a secret",
+    "D": "cause confusion"
+   },
+   "correct_answer": "C",
+   "explanation": "This idiom is used when someone makes a secret known, often by mistake: \"We planned a surprise, but Tunde let the cat out of the bag.\" The meaning cannot be worked out from the separate words.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Identify the meanings of idiomatic expressions",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: idiomatic usage (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-IDIOM-0002",
+   "subject": "Use of English",
+   "topic_code": "ENG-IDIOM",
+   "topic": "Idiomatic and figurative usage",
+   "subtopic": "Idioms",
+   "question": "After months of losses, the company is finally in the ___; it made a profit in March.",
+   "options": {
+    "A": "red",
+    "B": "blue",
+    "C": "green",
+    "D": "black"
+   },
+   "correct_answer": "D",
+   "explanation": "To be \"in the black\" is to have money or make a profit. \"In the red\" means owing money, which contradicts the second part of the sentence. The words come from the ink colours once used in account books.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify the meanings of idiomatic expressions",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: idiomatic usage (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-MECH-0001",
+   "subject": "Use of English",
+   "topic_code": "ENG-MECH",
+   "topic": "Mechanics and spelling",
+   "subtopic": "Spelling",
+   "question": "Choose the correctly spelt word.",
+   "options": {
+    "A": "occurence",
+    "B": "ocurrence",
+    "C": "occurrence",
+    "D": "occurrance"
+   },
+   "correct_answer": "C",
+   "explanation": "\"Occurrence\" has double c, double r and the ending -ence. The r is doubled because the verb \"occur\" is stressed on its last syllable: occur, occurred, occurrence.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Differentiate between correct and incorrect spellings",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: mechanics (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-MECH-0002",
+   "subject": "Use of English",
+   "topic_code": "ENG-MECH",
+   "topic": "Mechanics and spelling",
+   "subtopic": "Punctuation",
+   "question": "Choose the correctly punctuated sentence.",
+   "options": {
+    "A": "The boy's shoes' are on the teacher's desk.",
+    "B": "The boys' shoes are on the teacher's desk.",
+    "C": "The boys shoes are on the teachers desk.",
+    "D": "The boys' shoes are on the teachers desk."
+   },
+   "correct_answer": "B",
+   "explanation": "The apostrophe comes after the s in \"boys'\" because the shoes belong to more than one boy, and before the s in \"teacher's\" because there is one teacher. \"Shoes\" is an ordinary plural and needs no apostrophe.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Use punctuation marks correctly",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: mechanics (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-VOWEL-0001",
+   "subject": "Use of English",
+   "topic_code": "ENG-VOWEL",
+   "topic": "Vowels",
+   "subtopic": "Monophthongs",
+   "question": "Choose the word that has the same vowel sound as the underlined letters: bl<u>oo</u>d",
+   "options": {
+    "A": "food",
+    "B": "cut",
+    "C": "foot",
+    "D": "boat"
+   },
+   "correct_answer": "B",
+   "explanation": "\"Blood\" is pronounced /blʌd/, with the vowel /ʌ/ found in \"cut\". \"Food\" has /uː/, \"foot\" has /ʊ/ and \"boat\" has /əʊ/. The same spelling, oo, can stand for several sounds.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Make distinctions among vowel types",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Vowels (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-VOWEL-0002",
+   "subject": "Use of English",
+   "topic_code": "ENG-VOWEL",
+   "topic": "Vowels",
+   "subtopic": "Diphthongs",
+   "question": "Choose the word that contains the diphthong /eɪ/.",
+   "options": {
+    "A": "height",
+    "B": "key",
+    "C": "weigh",
+    "D": "said"
+   },
+   "correct_answer": "C",
+   "explanation": "\"Weigh\" is /weɪ/. \"Height\" is /haɪt/, although it is spelt with eigh, \"key\" is /kiː/ and \"said\" is /sed/. Listen to the sound and do not rely on the letters.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Make distinctions among vowel types",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Vowels (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CONS-0001",
+   "subject": "Use of English",
+   "topic_code": "ENG-CONS",
+   "topic": "Consonants",
+   "subtopic": "Consonant sounds",
+   "question": "Choose the word that has the same consonant sound as the underlined letters: <u>ch</u>emist",
+   "options": {
+    "A": "church",
+    "B": "machine",
+    "C": "quay",
+    "D": "cease"
+   },
+   "correct_answer": "C",
+   "explanation": "The ch in \"chemist\" is pronounced /k/, and \"quay\" is /kiː/. \"Church\" has /tʃ/, \"machine\" has /ʃ/ and \"cease\" begins with /s/.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Differentiate among consonant types",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Consonants (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CONS-0002",
+   "subject": "Use of English",
+   "topic_code": "ENG-CONS",
+   "topic": "Consonants",
+   "subtopic": "Consonant sounds",
+   "question": "In which of these words is the letter b silent?",
+   "options": {
+    "A": "debt",
+    "B": "cable",
+    "C": "number",
+    "D": "absent"
+   },
+   "correct_answer": "A",
+   "explanation": "\"Debt\" is pronounced /det/, so the b is not heard. The b is sounded in \"cable\", \"number\" and \"absent\". Other words with a silent b include \"doubt\", \"comb\" and \"lamb\".",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Differentiate among consonant types",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Consonants (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-RHYME-0001",
+   "subject": "Use of English",
+   "topic_code": "ENG-RHYME",
+   "topic": "Rhymes and homophones",
+   "subtopic": "Rhymes and homophones",
+   "question": "Choose the word that rhymes with \"bough\".",
+   "options": {
+    "A": "cough",
+    "B": "cow",
+    "C": "though",
+    "D": "through"
+   },
+   "correct_answer": "B",
+   "explanation": "\"Bough\" is pronounced /baʊ/ and rhymes with \"cow\" /kaʊ/. \"Cough\" is /kɒf/, \"though\" is /ðəʊ/ and \"through\" is /θruː/. The letters ough have many sounds, so spelling is a poor guide.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify the correct pronunciation of words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Rhymes (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-RHYME-0002",
+   "subject": "Use of English",
+   "topic_code": "ENG-RHYME",
+   "topic": "Rhymes and homophones",
+   "subtopic": "Rhymes and homophones",
+   "question": "Choose the word that is pronounced in the same way as \"principle\".",
+   "options": {
+    "A": "participle",
+    "B": "principled",
+    "C": "municipal",
+    "D": "principal"
+   },
+   "correct_answer": "D",
+   "explanation": "\"Principle\" (a rule or belief) and \"principal\" (the head of a school; main) are homophones: both are /ˈprɪnsəpl/. They differ in spelling and meaning only.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify the correct pronunciation of words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Rhymes (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-STRESS-0001",
+   "subject": "Use of English",
+   "topic_code": "ENG-STRESS",
+   "topic": "Word stress",
+   "subtopic": "Word stress",
+   "question": "Which syllable is stressed in the word \"photography\"?",
+   "options": {
+    "A": "The first",
+    "B": "The third",
+    "C": "The fourth",
+    "D": "The second"
+   },
+   "correct_answer": "D",
+   "explanation": "Words that end in -graphy are stressed on the third syllable from the end: /fəˈtɒɡrəfi/. Compare \"PHOtograph\" and \"photoGRAphic\", where the stress falls in other places.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify the correct stress pattern of words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Word stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-STRESS-0002",
+   "subject": "Use of English",
+   "topic_code": "ENG-STRESS",
+   "topic": "Word stress",
+   "subtopic": "Word stress",
+   "question": "Which of these words is stressed on the first syllable?",
+   "options": {
+    "A": "example",
+    "B": "committee",
+    "C": "comfortable",
+    "D": "develop"
+   },
+   "correct_answer": "C",
+   "explanation": "\"Comfortable\" is stressed on COM. The others are stressed on the second syllable: exAMple, comMITtee and deVELop. \"Develop\" and \"committee\" are often stressed wrongly in Nigerian speech.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify the correct stress pattern of words",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Word stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-EMPH-0001",
+   "subject": "Use of English",
+   "topic_code": "ENG-EMPH",
+   "topic": "Emphatic stress",
+   "subtopic": "Emphatic stress",
+   "question": "The word in capital letters has the emphatic stress. Choose the question to which the sentence is the answer: AMINA bought the red car.",
+   "options": {
+    "A": "Did Amina sell the red car?",
+    "B": "Did Halima buy the red car?",
+    "C": "Did Amina buy the blue car?",
+    "D": "Did Amina buy the red bicycle?"
+   },
+   "correct_answer": "B",
+   "explanation": "The stress on AMINA corrects the person, so the question must have named someone else. The other questions would need the stress on \"bought\", \"red\" and \"car\" in that order.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Interpret emphatic stress in connected speech",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Emphatic stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-EMPH-0002",
+   "subject": "Use of English",
+   "topic_code": "ENG-EMPH",
+   "topic": "Emphatic stress",
+   "subtopic": "Emphatic stress",
+   "question": "The word in capital letters has the emphatic stress. Choose the question to which the sentence is the answer: The teacher WALKED to school on Monday.",
+   "options": {
+    "A": "Did the principal walk to school on Monday?",
+    "B": "Did the teacher walk to church on Monday?",
+    "C": "Did the teacher drive to school on Monday?",
+    "D": "Did the teacher walk to school on Friday?"
+   },
+   "correct_answer": "C",
+   "explanation": "The stressed word, WALKED, corrects the action in the question, so the question must contain a different action: \"drive\". The other questions would place the stress on \"teacher\", \"school\" and \"Monday\".",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Interpret emphatic stress in connected speech",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Emphatic stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

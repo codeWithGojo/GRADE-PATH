@@ -7,7 +7,7 @@
    CSV columns:  topic_code, subtopic, learning_objective, difficulty, skill, question, a, b, c, d, answer, explanation, calculation */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { Q, bankDir, batches, catalogue, checkItem, duplicates, topicMap } from "./lib.mjs";
+import { Q, bankDir, batches, catalogue, checkItem, duplicates, legacy, topicMap } from "./lib.mjs";
 
 const LEVELS = { E: "easy", M: "medium", H: "hard" };
 const SKILLS = { K: "knowledge", C: "concept", A: "application", N: "calculation", I: "interpretation", S: "reasoning" };
@@ -86,11 +86,11 @@ export function build(id, sheet, existing = batches(id)) {
   const passages = Object.fromEntries(Object.entries(sheet.passages).map(([k, v]) => [`${map.code}-B${batch}-${k}`, v]));
   const problems = questions.flatMap(q => checkItem(q, map.topics, passages).map(p => q.id + ": " + p + "  «" + q.question.slice(0, 60) + "»"));
   const fresh = new Set(questions.map(q => q.id));
-  problems.push(...duplicates([...old, ...questions]).filter(d => fresh.has(d.b)).map(d => `${d.b}: ${d.kind} duplicate of ${d.a}`));
+  problems.push(...duplicates([...legacy(map.subject), ...old, ...questions]).filter(d => fresh.has(d.b)).map(d => `${d.b}: ${d.kind} duplicate of ${d.a}`));
   return { data: { subject: map.subject, batch, passages, questions }, problems };
 }
 
-if (process.argv[1] && import.meta.url.endsWith("/compile.mjs") && /compile\.mjs$/.test(process.argv[1])) {
+if (process.argv[1] && /compile\.mjs$/.test(process.argv[1])) {
   const [id, file, flag] = process.argv.slice(2);
   if (!catalogue().subjects.some(s => s.slug === id) || !file) { console.error("Usage: compile.mjs <subject-slug> <file.txt|file.csv> [--dry]"); process.exit(1); }
   const text = readFileSync(file, "utf8");
