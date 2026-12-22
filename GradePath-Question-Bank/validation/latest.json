@@ -51,15 +51,19 @@
   },
   {
    "slug": "economics",
-   "written": 0,
+   "written": 60,
    "approved": 0,
-   "status": {}
+   "status": {
+    "pending_review": 60
+   }
   },
   {
    "slug": "government",
-   "written": 0,
+   "written": 64,
    "approved": 0,
-   "status": {}
+   "status": {
+    "pending_review": 64
+   }
   },
   {
    "slug": "literature-in-english",
@@ -71,15 +75,19 @@
   },
   {
    "slug": "commerce",
-   "written": 0,
+   "written": 60,
    "approved": 0,
-   "status": {}
+   "status": {
+    "pending_review": 60
+   }
   },
   {
    "slug": "principles-of-accounts",
-   "written": 0,
+   "written": 55,
    "approved": 0,
-   "status": {}
+   "status": {
+    "pending_review": 55
+   }
   },
   {
    "slug": "geography",
