@@ -1,0 +1,1491 @@
+{
+ "subject": "Art",
+ "batch": 1,
+ "passages": {},
+ "questions": [
+  {
+   "id": "ART-A1-0001",
+   "subject": "Art",
+   "topic_code": "ART-A1",
+   "topic": "Classification of art",
+   "subtopic": "Branches of art",
+   "question": "Which of these belongs to the performing arts?",
+   "options": {
+    "A": "Painting",
+    "B": "Poetry",
+    "C": "Ceramics",
+    "D": "Dance"
+   },
+   "correct_answer": "D",
+   "explanation": "The performing arts are music, dance and drama. Painting and ceramics are visual arts, and poetry is a literary art.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Distinguish visual, performing and literary arts",
+   "syllabus_reference": "JAMB 2027 Art syllabus: CLASSIFICATION OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A1-0002",
+   "subject": "Art",
+   "topic_code": "ART-A1",
+   "topic": "Classification of art",
+   "subtopic": "Branches of art",
+   "question": "Applied art differs from fine art mainly because applied art is",
+   "options": {
+    "A": "made only with oil colours",
+    "B": "never sold to the public",
+    "C": "made chiefly to be used",
+    "D": "always larger in size"
+   },
+   "correct_answer": "C",
+   "explanation": "Pottery, textiles and graphics serve practical needs, while fine art is made mainly for its beauty or message.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Distinguish visual, performing and literary arts",
+   "syllabus_reference": "JAMB 2027 Art syllabus: CLASSIFICATION OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A1-0003",
+   "subject": "Art",
+   "topic_code": "ART-A1",
+   "topic": "Classification of art",
+   "subtopic": "Branches of art",
+   "question": "A sculptor carves a figure, a poet recites a poem about it and a dancer interprets it on stage. The poet's work belongs to",
+   "options": {
+    "A": "applied arts",
+    "B": "fine arts",
+    "C": "literary arts",
+    "D": "industrial arts"
+   },
+   "correct_answer": "C",
+   "explanation": "Poetry, prose and recital use words as their medium. Carving is a visual art and dance is a performing art.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Distinguish visual, performing and literary arts",
+   "syllabus_reference": "JAMB 2027 Art syllabus: CLASSIFICATION OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A2-0001",
+   "subject": "Art",
+   "topic_code": "ART-A2",
+   "topic": "Elements and principles of art",
+   "subtopic": "Elements and principles of design",
+   "question": "Which of these is an element of design?",
+   "options": {
+    "A": "Texture",
+    "B": "Balance",
+    "C": "Rhythm",
+    "D": "Proportion"
+   },
+   "correct_answer": "A",
+   "explanation": "The elements are the basic parts, such as line, colour, shape and texture. The others are principles that guide their arrangement.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Identify and apply elements and principles of design",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ELEMENTS AND PRINCIPLES OF (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A2-0002",
+   "subject": "Art",
+   "topic_code": "ART-A2",
+   "topic": "Elements and principles of art",
+   "subtopic": "Elements and principles of design",
+   "question": "Mixing blue and yellow paint gives",
+   "options": {
+    "A": "orange",
+    "B": "green",
+    "C": "violet",
+    "D": "brown"
+   },
+   "correct_answer": "B",
+   "explanation": "Green is a secondary colour. Orange comes from red and yellow, and violet from red and blue.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Identify and apply elements and principles of design",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ELEMENTS AND PRINCIPLES OF (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A2-0003",
+   "subject": "Art",
+   "topic_code": "ART-A2",
+   "topic": "Elements and principles of art",
+   "subtopic": "Elements and principles of design",
+   "question": "Two colours that lie opposite each other on the colour wheel are described as",
+   "options": {
+    "A": "analogous",
+    "B": "monochrome",
+    "C": "neutral",
+    "D": "complementary"
+   },
+   "correct_answer": "D",
+   "explanation": "Red and green are an example. Analogous colours lie next to one another on the wheel.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify and apply elements and principles of design",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ELEMENTS AND PRINCIPLES OF (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A2-0004",
+   "subject": "Art",
+   "topic_code": "ART-A2",
+   "topic": "Elements and principles of art",
+   "subtopic": "Elements and principles of design",
+   "question": "The regular repetition of shapes that leads the eye across a design creates",
+   "options": {
+    "A": "contrast",
+    "B": "dominance",
+    "C": "rhythm",
+    "D": "proportion"
+   },
+   "correct_answer": "C",
+   "explanation": "Rhythm gives a feeling of movement, as in the repeated motifs on a printed fabric.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Identify and apply elements and principles of design",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ELEMENTS AND PRINCIPLES OF (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A2-0005",
+   "subject": "Art",
+   "topic_code": "ART-A2",
+   "topic": "Elements and principles of art",
+   "subtopic": "Elements and principles of design",
+   "question": "In a design, a large plain circle on the left is balanced by three small patterned circles on the right. The balance is",
+   "options": {
+    "A": "formal",
+    "B": "informal",
+    "C": "symmetrical",
+    "D": "radial"
+   },
+   "correct_answer": "B",
+   "explanation": "The two sides differ but have equal visual weight. In formal or symmetrical balance, both halves are alike.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Identify and apply elements and principles of design",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ELEMENTS AND PRINCIPLES OF (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A2-0006",
+   "subject": "Art",
+   "topic_code": "ART-A2",
+   "topic": "Elements and principles of art",
+   "subtopic": "Elements and principles of design",
+   "question": "Adding white to a colour produces",
+   "options": {
+    "A": "a tint",
+    "B": "a shade",
+    "C": "a hue",
+    "D": "an outline"
+   },
+   "correct_answer": "A",
+   "explanation": "A shade is made by adding black. Hue is simply the name of a colour, such as red or blue.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Identify and apply elements and principles of design",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ELEMENTS AND PRINCIPLES OF (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A3-0001",
+   "subject": "Art",
+   "topic_code": "ART-A3",
+   "topic": "Art terms",
+   "subtopic": "Art terms",
+   "question": "An armature is used in sculpture as",
+   "options": {
+    "A": "a tool for polishing hard stone",
+    "B": "an inner support for soft material",
+    "C": "a glaze for coating fired pots",
+    "D": "a mould for making many copies"
+   },
+   "correct_answer": "B",
+   "explanation": "It is a framework, often of wire or wood, that holds up clay, plaster or papier mâché while it is being modelled.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain art terms and relate them to areas of art",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART TERMS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A3-0002",
+   "subject": "Art",
+   "topic_code": "ART-A3",
+   "topic": "Art terms",
+   "subtopic": "Art terms",
+   "question": "Clay articles that are dry but have not been fired are called",
+   "options": {
+    "A": "greenware",
+    "B": "biscuit ware",
+    "C": "glazed ware",
+    "D": "stoneware"
+   },
+   "correct_answer": "A",
+   "explanation": "They are weak and dissolve in water. After the first firing they become biscuit or bisque ware.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain art terms and relate them to areas of art",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART TERMS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A3-0003",
+   "subject": "Art",
+   "topic_code": "ART-A3",
+   "topic": "Art terms",
+   "subtopic": "Art terms",
+   "question": "A picture that shows only the solid dark outline shape of a person against a light background is",
+   "options": {
+    "A": "a silhouette",
+    "B": "a collage",
+    "C": "a mosaic",
+    "D": "a mural"
+   },
+   "correct_answer": "A",
+   "explanation": "It gives no inner details. A collage is made by pasting materials on a surface.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain art terms and relate them to areas of art",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART TERMS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A3-0004",
+   "subject": "Art",
+   "topic_code": "ART-A3",
+   "topic": "Art terms",
+   "subtopic": "Art terms",
+   "question": "The use of strong contrast of light and dark to make figures look solid in a painting is",
+   "options": {
+    "A": "cire-perdue",
+    "B": "chiaroscuro",
+    "C": "calligraphy",
+    "D": "pointillism"
+   },
+   "correct_answer": "B",
+   "explanation": "The Italian term means light-dark. Cire-perdue is the lost-wax method of casting metal.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain art terms and relate them to areas of art",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART TERMS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B1-0001",
+   "subject": "Art",
+   "topic_code": "ART-B1",
+   "topic": "Historical dimensions of art",
+   "subtopic": "Prehistoric to modern Western art",
+   "question": "The Last Supper and the Mona Lisa were painted by",
+   "options": {
+    "A": "Michelangelo Buonarroti",
+    "B": "Leonardo da Vinci",
+    "C": "Raphael Santi",
+    "D": "Giotto di Bondone"
+   },
+   "correct_answer": "B",
+   "explanation": "Leonardo was a leading artist of the Renaissance. Michelangelo painted the ceiling of the Sistine Chapel.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Compare periods, artists and movements",
+   "syllabus_reference": "JAMB 2027 Art syllabus: HISTORICAL DIMENSIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B1-0002",
+   "subject": "Art",
+   "topic_code": "ART-B1",
+   "topic": "Historical dimensions of art",
+   "subtopic": "Prehistoric to modern Western art",
+   "question": "Paintings of animals on the walls of caves such as Lascaux belong to",
+   "options": {
+    "A": "medieval art",
+    "B": "Roman art",
+    "C": "prehistoric art",
+    "D": "Renaissance art"
+   },
+   "correct_answer": "C",
+   "explanation": "They were made by early hunters long before writing was invented and may have been linked with success in hunting.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Compare periods, artists and movements",
+   "syllabus_reference": "JAMB 2027 Art syllabus: HISTORICAL DIMENSIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B1-0003",
+   "subject": "Art",
+   "topic_code": "ART-B1",
+   "topic": "Historical dimensions of art",
+   "subtopic": "Prehistoric to modern Western art",
+   "question": "Which Greek order of column has a capital decorated with acanthus leaves?",
+   "options": {
+    "A": "Doric",
+    "B": "Ionic",
+    "C": "Corinthian",
+    "D": "Tuscan"
+   },
+   "correct_answer": "C",
+   "explanation": "The Doric capital is plain and the Ionic has scrolls called volutes. The Corinthian is the most ornate.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Compare periods, artists and movements",
+   "syllabus_reference": "JAMB 2027 Art syllabus: HISTORICAL DIMENSIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B1-0004",
+   "subject": "Art",
+   "topic_code": "ART-B1",
+   "topic": "Historical dimensions of art",
+   "subtopic": "Prehistoric to modern Western art",
+   "question": "The Impressionist painters were mainly interested in showing",
+   "options": {
+    "A": "the exact measurement of every building",
+    "B": "the machines and speed of modern cities",
+    "C": "the changing effect of light on a scene",
+    "D": "the lives of saints in gold and blue"
+   },
+   "correct_answer": "C",
+   "explanation": "Artists such as Monet often worked outdoors with quick strokes of bright colour.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare periods, artists and movements",
+   "syllabus_reference": "JAMB 2027 Art syllabus: HISTORICAL DIMENSIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B1-0005",
+   "subject": "Art",
+   "topic_code": "ART-B1",
+   "topic": "Historical dimensions of art",
+   "subtopic": "Prehistoric to modern Western art",
+   "question": "Which art movement, led by Picasso and Braque, broke objects into geometric shapes?",
+   "options": {
+    "A": "Fauvism",
+    "B": "Futurism",
+    "C": "Pop art",
+    "D": "Cubism"
+   },
+   "correct_answer": "D",
+   "explanation": "An object could be shown from several viewpoints at once. The movement was influenced by African sculpture.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Compare periods, artists and movements",
+   "syllabus_reference": "JAMB 2027 Art syllabus: HISTORICAL DIMENSIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B1-0006",
+   "subject": "Art",
+   "topic_code": "ART-B1",
+   "topic": "Historical dimensions of art",
+   "subtopic": "Prehistoric to modern Western art",
+   "question": "The Bauhaus, founded in 1919 by Walter Gropius to unite art, craft and industry, was a school in",
+   "options": {
+    "A": "France",
+    "B": "Italy",
+    "C": "Spain",
+    "D": "Germany"
+   },
+   "correct_answer": "D",
+   "explanation": "Its ideas shaped modern architecture, furniture and graphic design. It was closed in 1933.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Compare periods, artists and movements",
+   "syllabus_reference": "JAMB 2027 Art syllabus: HISTORICAL DIMENSIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B2-0001",
+   "subject": "Art",
+   "topic_code": "ART-B2",
+   "topic": "Traditional African art",
+   "subtopic": "Traditional African art",
+   "question": "Akua'ba, the doll with a large round flat head, is a work of the",
+   "options": {
+    "A": "Dogon",
+    "B": "Senufo",
+    "C": "Ashanti",
+    "D": "Mende"
+   },
+   "correct_answer": "C",
+   "explanation": "The Ashanti of Ghana associate the wooden figure with fertility and with the wish for beautiful children.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Categorize African works by style, material and location",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL AFRICAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B2-0002",
+   "subject": "Art",
+   "topic_code": "ART-B2",
+   "topic": "Traditional African art",
+   "subtopic": "Traditional African art",
+   "question": "The antelope headdress called Chi Wara is made by the",
+   "options": {
+    "A": "Fon",
+    "B": "Bambara",
+    "C": "Bamileke",
+    "D": "Kissi"
+   },
+   "correct_answer": "B",
+   "explanation": "The Bambara of Mali use it in dances that honour farming. The Bamileke live in Cameroon.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Categorize African works by style, material and location",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL AFRICAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B2-0003",
+   "subject": "Art",
+   "topic_code": "ART-B2",
+   "topic": "Traditional African art",
+   "subtopic": "Traditional African art",
+   "question": "In ancient Egyptian painting, a person was usually shown with the",
+   "options": {
+    "A": "whole body seen from behind the figure",
+    "B": "head in profile and the eye in front view",
+    "C": "face hidden by a large wooden mask",
+    "D": "limbs broken into many small cubes"
+   },
+   "correct_answer": "B",
+   "explanation": "The shoulders were also shown from the front. This fixed convention is part of the rule of frontality.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Categorize African works by style, material and location",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL AFRICAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B2-0004",
+   "subject": "Art",
+   "topic_code": "ART-B2",
+   "topic": "Traditional African art",
+   "subtopic": "Traditional African art",
+   "question": "The black helmet masks worn by women of the Sande society are found among the",
+   "options": {
+    "A": "Mossi",
+    "B": "Mende",
+    "C": "Ashanti",
+    "D": "Dogon"
+   },
+   "correct_answer": "B",
+   "explanation": "The masks, carved for the Mende of Sierra Leone, show high foreheads, neat hair and ringed necks as signs of beauty.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Categorize African works by style, material and location",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL AFRICAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B3-0001",
+   "subject": "Art",
+   "topic_code": "ART-B3",
+   "topic": "Traditional Nigerian art",
+   "subtopic": "Traditional Nigerian art",
+   "question": "Nok sculptures were made mainly of",
+   "options": {
+    "A": "terracotta",
+    "B": "bronze",
+    "C": "ivory",
+    "D": "soapstone"
+   },
+   "correct_answer": "A",
+   "explanation": "The figures were modelled in clay and fired. They often have pierced triangular eyes.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Analyse Nigerian works by function, characteristics and location",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL NIGERIAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B3-0002",
+   "subject": "Art",
+   "topic_code": "ART-B3",
+   "topic": "Traditional Nigerian art",
+   "subtopic": "Traditional Nigerian art",
+   "question": "The large collection of soapstone figures in Nigeria is found at",
+   "options": {
+    "A": "Ife",
+    "B": "Igbo-Ukwu",
+    "C": "Nok",
+    "D": "Esie"
+   },
+   "correct_answer": "D",
+   "explanation": "Esie, in Kwara State, has hundreds of stone figures of men and women, and a museum was built there to protect them.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Analyse Nigerian works by function, characteristics and location",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL NIGERIAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B3-0003",
+   "subject": "Art",
+   "topic_code": "ART-B3",
+   "topic": "Traditional Nigerian art",
+   "subtopic": "Traditional Nigerian art",
+   "question": "The bronze and terracotta heads of ancient Ife are admired mainly because they are",
+   "options": {
+    "A": "very naturalistic",
+    "B": "purely geometric",
+    "C": "larger than houses",
+    "D": "painted on canvas"
+   },
+   "correct_answer": "A",
+   "explanation": "The features are close to those of real people. Many of the faces also have fine vertical lines.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Analyse Nigerian works by function, characteristics and location",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL NIGERIAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B3-0004",
+   "subject": "Art",
+   "topic_code": "ART-B3",
+   "topic": "Traditional Nigerian art",
+   "subtopic": "Traditional Nigerian art",
+   "question": "The Akwanshi are carved stone monoliths found in the area of",
+   "options": {
+    "A": "Sokoto",
+    "B": "Lagos",
+    "C": "Cross River",
+    "D": "Borno"
+   },
+   "correct_answer": "C",
+   "explanation": "They stand in groups around Ikom and have human features and patterns cut into the stone.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Analyse Nigerian works by function, characteristics and location",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL NIGERIAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B3-0005",
+   "subject": "Art",
+   "topic_code": "ART-B3",
+   "topic": "Traditional Nigerian art",
+   "subtopic": "Traditional Nigerian art",
+   "question": "Mbari houses of the Owerri Igbo were built mainly",
+   "options": {
+    "A": "to honour a deity",
+    "B": "to store farm crops",
+    "C": "to house the king",
+    "D": "to train soldiers"
+   },
+   "correct_answer": "A",
+   "explanation": "The mud houses were filled with modelled and painted figures, dedicated chiefly to Ala, the earth goddess, and then left to decay.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Analyse Nigerian works by function, characteristics and location",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL NIGERIAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B3-0006",
+   "subject": "Art",
+   "topic_code": "ART-B3",
+   "topic": "Traditional Nigerian art",
+   "subtopic": "Traditional Nigerian art",
+   "question": "A museum label reads: \"Ivory mask of a queen mother, used as the symbol of FESTAC '77.\" The work came from",
+   "options": {
+    "A": "Ife",
+    "B": "Benin",
+    "C": "Nok",
+    "D": "Jukun"
+   },
+   "correct_answer": "B",
+   "explanation": "The mask is associated with Queen Idia, the mother of Oba Esigie. The original is kept in the British Museum.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Analyse Nigerian works by function, characteristics and location",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL NIGERIAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B4-0001",
+   "subject": "Art",
+   "topic_code": "ART-B4",
+   "topic": "Nigerian crafts",
+   "subtopic": "Nigerian crafts",
+   "question": "Which town is well known for brass work and glass beads?",
+   "options": {
+    "A": "Akwete",
+    "B": "Abeokuta",
+    "C": "Suleja",
+    "D": "Bida"
+   },
+   "correct_answer": "D",
+   "explanation": "Bida is in Niger State. Akwete is known for weaving, Abeokuta for adire and Suleja for pottery.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Trace the locations and styles of Nigerian crafts",
+   "syllabus_reference": "JAMB 2027 Art syllabus: NIGERIAN CRAFTS (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B4-0002",
+   "subject": "Art",
+   "topic_code": "ART-B4",
+   "topic": "Nigerian crafts",
+   "subtopic": "Nigerian crafts",
+   "question": "Adire is a type of Yoruba cloth produced by",
+   "options": {
+    "A": "resist dyeing",
+    "B": "machine weaving",
+    "C": "wax carving",
+    "D": "bead stringing"
+   },
+   "correct_answer": "A",
+   "explanation": "Parts of the cloth are tied, stitched or covered with starch so that the indigo dye does not reach them.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Trace the locations and styles of Nigerian crafts",
+   "syllabus_reference": "JAMB 2027 Art syllabus: NIGERIAN CRAFTS (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B4-0003",
+   "subject": "Art",
+   "topic_code": "ART-B4",
+   "topic": "Nigerian crafts",
+   "subtopic": "Nigerian crafts",
+   "question": "Which material is most commonly used for weaving mats in Nigeria?",
+   "options": {
+    "A": "Copper wire",
+    "B": "Cow hide",
+    "C": "Raffia palm",
+    "D": "Camwood"
+   },
+   "correct_answer": "C",
+   "explanation": "Raffia and other palm leaves are split, dried and sometimes dyed. Hide is used for leather work and camwood for body decoration.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Trace the locations and styles of Nigerian crafts",
+   "syllabus_reference": "JAMB 2027 Art syllabus: NIGERIAN CRAFTS (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B5-0001",
+   "subject": "Art",
+   "topic_code": "ART-B5",
+   "topic": "Contemporary Nigerian arts and artists",
+   "subtopic": "Contemporary art, artists, institutions and festivals",
+   "question": "The pioneer of modern Nigerian painting who worked for the teaching of art in schools was",
+   "options": {
+    "A": "Jimoh Akolo",
+    "B": "Solomon Wangboje",
+    "C": "Dele Jegede",
+    "D": "Aina Onabolu"
+   },
+   "correct_answer": "D",
+   "explanation": "He was known for realistic portraits. His efforts led to the coming of Kenneth Murray, who taught many Nigerian artists.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Assess artists, schools and festivals",
+   "syllabus_reference": "JAMB 2027 Art syllabus: DEVELOPMENT IN CONTEMPORARY (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B5-0002",
+   "subject": "Art",
+   "topic_code": "ART-B5",
+   "topic": "Contemporary Nigerian arts and artists",
+   "subtopic": "Contemporary art, artists, institutions and festivals",
+   "question": "The sculpture Anyanwu was made by",
+   "options": {
+    "A": "Aina Onabolu",
+    "B": "Bruce Onobrakpeya",
+    "C": "Uche Okeke",
+    "D": "Ben Enwonwu"
+   },
+   "correct_answer": "D",
+   "explanation": "The slim bronze female figure stands at the National Museum in Lagos. Enwonwu also made a statue of Queen Elizabeth II.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Assess artists, schools and festivals",
+   "syllabus_reference": "JAMB 2027 Art syllabus: DEVELOPMENT IN CONTEMPORARY (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B5-0003",
+   "subject": "Art",
+   "topic_code": "ART-B5",
+   "topic": "Contemporary Nigerian arts and artists",
+   "subtopic": "Contemporary art, artists, institutions and festivals",
+   "question": "The Zaria art students of the late 1950s promoted \"natural synthesis\", which means",
+   "options": {
+    "A": "copying European paintings as exactly as possible",
+    "B": "using only colours found in plants and in soil",
+    "C": "blending African traditions with useful Western ideas",
+    "D": "refusing to use any material that came from Africa"
+   },
+   "correct_answer": "C",
+   "explanation": "Uche Okeke, Demas Nwoko, Bruce Onobrakpeya and others were in the group, often called the Zaria Rebels.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Assess artists, schools and festivals",
+   "syllabus_reference": "JAMB 2027 Art syllabus: DEVELOPMENT IN CONTEMPORARY (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B5-0004",
+   "subject": "Art",
+   "topic_code": "ART-B5",
+   "topic": "Contemporary Nigerian arts and artists",
+   "subtopic": "Contemporary art, artists, institutions and festivals",
+   "question": "The use of uli body and wall designs in modern painting is most closely linked with the art school at",
+   "options": {
+    "A": "Osogbo",
+    "B": "Zaria",
+    "C": "Nsukka",
+    "D": "Lagos"
+   },
+   "correct_answer": "C",
+   "explanation": "Uche Okeke encouraged his students at the University of Nigeria to draw on the linear Igbo designs.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Assess artists, schools and festivals",
+   "syllabus_reference": "JAMB 2027 Art syllabus: DEVELOPMENT IN CONTEMPORARY (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B5-0005",
+   "subject": "Art",
+   "topic_code": "ART-B5",
+   "topic": "Contemporary Nigerian arts and artists",
+   "subtopic": "Contemporary art, artists, institutions and festivals",
+   "question": "The Argungu Fishing Festival is held in",
+   "options": {
+    "A": "Lagos State",
+    "B": "Kebbi State",
+    "C": "Edo State",
+    "D": "Kano State"
+   },
+   "correct_answer": "B",
+   "explanation": "Fishermen compete in the river with nets and calabashes. Lagos is known for Eyo and Benin City for Igue.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Assess artists, schools and festivals",
+   "syllabus_reference": "JAMB 2027 Art syllabus: DEVELOPMENT IN CONTEMPORARY (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B5-0006",
+   "subject": "Art",
+   "topic_code": "ART-B5",
+   "topic": "Contemporary Nigerian arts and artists",
+   "subtopic": "Contemporary art, artists, institutions and festivals",
+   "question": "The main duty of a museum is to",
+   "options": {
+    "A": "sell new paintings to visitors at a high profit",
+    "B": "collect, preserve and display objects of value",
+    "C": "train actors and dancers for the national stage",
+    "D": "produce textbooks for all secondary schools"
+   },
+   "correct_answer": "B",
+   "explanation": "Museums protect works of art and history and use them to educate the public. Selling is the work of a commercial gallery.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Assess artists, schools and festivals",
+   "syllabus_reference": "JAMB 2027 Art syllabus: DEVELOPMENT IN CONTEMPORARY (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C1-0001",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Skills, techniques, perspective and computer graphics",
+   "question": "In perspective drawing, the point on the eye level where parallel lines seem to meet is the",
+   "options": {
+    "A": "vanishing point",
+    "B": "station point",
+    "C": "focal length",
+    "D": "picture plane"
+   },
+   "correct_answer": "A",
+   "explanation": "Railway lines appear to meet there. The picture plane is the imaginary surface on which the scene is drawn.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Use techniques and rules of perspective",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C1-0002",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Skills, techniques, perspective and computer graphics",
+   "question": "In a landscape painting, distant hills are made paler and bluer than nearby trees. This is an example of",
+   "options": {
+    "A": "angular perspective",
+    "B": "aerial perspective",
+    "C": "linear perspective",
+    "D": "parallel perspective"
+   },
+   "correct_answer": "B",
+   "explanation": "The air between the viewer and distant objects makes them look lighter and less clear.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Use techniques and rules of perspective",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C1-0003",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Skills, techniques, perspective and computer graphics",
+   "question": "In relief printing with lino, the parts that print are those which are",
+   "options": {
+    "A": "cut away with the gouge",
+    "B": "covered with a stencil",
+    "C": "soaked in acid",
+    "D": "left raised after cutting"
+   },
+   "correct_answer": "D",
+   "explanation": "Ink from the roller touches only the raised surface, so the cut-away areas remain the colour of the paper.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Use techniques and rules of perspective",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C1-0004",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Skills, techniques, perspective and computer graphics",
+   "question": "Joining clay pieces by scratching the surfaces and applying liquid clay makes use of",
+   "options": {
+    "A": "slip",
+    "B": "glaze",
+    "C": "grog",
+    "D": "fixative"
+   },
+   "correct_answer": "A",
+   "explanation": "Slip is clay mixed with water to a creamy state. Glaze forms the glassy coat on fired ware.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Use techniques and rules of perspective",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C1-0005",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Skills, techniques, perspective and computer graphics",
+   "question": "Why must air bubbles be removed from clay by wedging before a pot is made?",
+   "options": {
+    "A": "Air changes the colour of the clay to white",
+    "B": "Bubbles prevent the glaze from being mixed",
+    "C": "Air makes the finished pot far too heavy",
+    "D": "Trapped air can make the pot burst in the kiln"
+   },
+   "correct_answer": "D",
+   "explanation": "Air expands when it is heated. Wedging also makes the clay even in texture and easier to shape.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Use techniques and rules of perspective",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C1-0006",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Skills, techniques, perspective and computer graphics",
+   "question": "CorelDRAW is mainly a vector program, so a logo made with it can be enlarged",
+   "options": {
+    "A": "without losing its sharpness",
+    "B": "only by using a scanner",
+    "C": "only in black and white",
+    "D": "with a loss of its colours"
+   },
+   "correct_answer": "A",
+   "explanation": "Vector images are built from mathematical lines and curves. Photographs are made of pixels and become rough when enlarged too much.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Use techniques and rules of perspective",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C2-0001",
+   "subject": "Art",
+   "topic_code": "ART-C2",
+   "topic": "Tools, materials and equipment",
+   "subtopic": "Tools, materials and equipment",
+   "question": "Which material is sprayed on a charcoal drawing to keep it from smudging?",
+   "options": {
+    "A": "Turpentine",
+    "B": "Glaze",
+    "C": "Slip",
+    "D": "Fixative"
+   },
+   "correct_answer": "D",
+   "explanation": "Charcoal and pastel are powdery and rub off easily. Turpentine is used to thin oil paint and clean brushes.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Use, maintain and improvise tools and materials",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TOOLS, MATERIALS AND (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C2-0002",
+   "subject": "Art",
+   "topic_code": "ART-C2",
+   "topic": "Tools, materials and equipment",
+   "subtopic": "Tools, materials and equipment",
+   "question": "After painting with oil colour, brushes should first be cleaned with",
+   "options": {
+    "A": "turpentine or kerosene",
+    "B": "cold water alone",
+    "C": "glue or starch",
+    "D": "liquid clay"
+   },
+   "correct_answer": "A",
+   "explanation": "Water does not dissolve oil paint. The brushes are then washed with soap and water and stored with the bristles upwards.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Use, maintain and improvise tools and materials",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TOOLS, MATERIALS AND (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C2-0003",
+   "subject": "Art",
+   "topic_code": "ART-C2",
+   "topic": "Tools, materials and equipment",
+   "subtopic": "Tools, materials and equipment",
+   "question": "Which local item can best be improvised as a painting brush?",
+   "options": {
+    "A": "A chewed end of a stick",
+    "B": "A piece of broken glass",
+    "C": "A smooth river stone",
+    "D": "A flat metal spoon"
+   },
+   "correct_answer": "A",
+   "explanation": "The soft fibres hold paint like bristles. Feathers and strands of raffia can also be used.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Use, maintain and improvise tools and materials",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TOOLS, MATERIALS AND (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-D1-0001",
+   "subject": "Art",
+   "topic_code": "ART-D1",
+   "topic": "Art appreciation",
+   "subtopic": "Appreciation of natural and man-made objects",
+   "question": "Which of these is a natural phenomenon admired for its beauty?",
+   "options": {
+    "A": "National Theatre",
+    "B": "Zuma Rock",
+    "C": "Benin moat",
+    "D": "Emir's palace"
+   },
+   "correct_answer": "B",
+   "explanation": "The rock, near Abuja, was formed by nature. The others were made by people.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Identify aesthetic qualities in the environment",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART APPRECIATION (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-D1-0002",
+   "subject": "Art",
+   "topic_code": "ART-D1",
+   "topic": "Art appreciation",
+   "subtopic": "Appreciation of natural and man-made objects",
+   "question": "To appreciate a work of art fully, a viewer should",
+   "options": {
+    "A": "check only the price on its label",
+    "B": "compare its weight with others",
+    "C": "look at the frame that holds it",
+    "D": "study its form, content and purpose"
+   },
+   "correct_answer": "D",
+   "explanation": "Appreciation involves describing, analysing and judging the work and understanding the setting in which it was made.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify aesthetic qualities in the environment",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART APPRECIATION (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-D2-0001",
+   "subject": "Art",
+   "topic_code": "ART-D2",
+   "topic": "Meaning and functions of art in society",
+   "subtopic": "Functions of art in society",
+   "question": "A hospital uses drawing and modelling to help patients recover from emotional stress. This shows the function of art as",
+   "options": {
+    "A": "political",
+    "B": "economic",
+    "C": "therapeutic",
+    "D": "religious"
+   },
+   "correct_answer": "C",
+   "explanation": "Making art helps people to express feelings and relax, so it is used in the treatment of some conditions.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Examine the functions of art",
+   "syllabus_reference": "JAMB 2027 Art syllabus: MEANING AND FUNCTIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-D2-0002",
+   "subject": "Art",
+   "topic_code": "ART-D2",
+   "topic": "Meaning and functions of art in society",
+   "subtopic": "Functions of art in society",
+   "question": "A newspaper cartoon that makes fun of corrupt leaders serves mainly",
+   "options": {
+    "A": "a political function",
+    "B": "a religious function",
+    "C": "a medical function",
+    "D": "a decorative function"
+   },
+   "correct_answer": "A",
+   "explanation": "It comments on public affairs and may influence opinion. The same drawing also entertains the reader.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Examine the functions of art",
+   "syllabus_reference": "JAMB 2027 Art syllabus: MEANING AND FUNCTIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-D3-0001",
+   "subject": "Art",
+   "topic_code": "ART-D3",
+   "topic": "Art entrepreneurship",
+   "subtopic": "Careers in the visual arts",
+   "question": "A person who takes care of the works in a museum is a",
+   "options": {
+    "A": "ceramist",
+    "B": "cartoonist",
+    "C": "sculptor",
+    "D": "curator"
+   },
+   "correct_answer": "D",
+   "explanation": "The curator selects, records, protects and arranges the works for exhibition. A ceramist makes objects from fired clay.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Identify job opportunities in the visual arts",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART ENTREPRENEURSHIP (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-D3-0002",
+   "subject": "Art",
+   "topic_code": "ART-D3",
+   "topic": "Art entrepreneurship",
+   "subtopic": "Careers in the visual arts",
+   "question": "A company needs someone to design the shape and look of a new electric kettle. It should employ",
+   "options": {
+    "A": "a portrait painter",
+    "B": "a fashion illustrator",
+    "C": "an industrial designer",
+    "D": "a textile printer"
+   },
+   "correct_answer": "C",
+   "explanation": "Industrial designers plan mass-produced goods so that they are useful, attractive and easy to make.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify job opportunities in the visual arts",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART ENTREPRENEURSHIP (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}
