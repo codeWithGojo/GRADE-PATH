@@ -1,0 +1,1603 @@
+{
+ "subject": "Christian Religious Studies",
+ "batch": 5,
+ "passages": {},
+ "questions": [
+  {
+   "id": "CRS-C1-0007",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C1",
+   "topic": "The birth and early life of Jesus",
+   "subtopic": "The birth and early life of Jesus",
+   "question": "The father of John the Baptist was",
+   "options": {
+    "A": "Simeon",
+    "B": "Joseph",
+    "C": "Zechariah",
+    "D": "Zebedee"
+   },
+   "correct_answer": "C",
+   "explanation": "Zechariah the priest was told by an angel in the temple that his wife Elizabeth would bear a son, as recorded in Luke 1.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Narrate the birth and childhood of Jesus",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The birth and early life of Jesus (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C1-0008",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C1",
+   "topic": "The birth and early life of Jesus",
+   "subtopic": "The birth and early life of Jesus",
+   "question": "The news of Jesus' birth was first given by an angel to",
+   "options": {
+    "A": "shepherds in the field",
+    "B": "priests in the temple",
+    "C": "the wise men in the East",
+    "D": "soldiers of King Herod"
+   },
+   "correct_answer": "A",
+   "explanation": "Luke 2 says that shepherds were watching their flock by night when an angel told them of the birth of a Saviour.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Narrate the birth and childhood of Jesus",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The birth and early life of Jesus (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C1-0009",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C1",
+   "topic": "The birth and early life of Jesus",
+   "subtopic": "The birth and early life of Jesus",
+   "question": "The name Emmanuel, used in Matthew 1, means",
+   "options": {
+    "A": "Prince of Peace",
+    "B": "Son of David",
+    "C": "Light of life",
+    "D": "God with us"
+   },
+   "correct_answer": "D",
+   "explanation": "Matthew 1:23 gives this meaning when quoting Isaiah's prophecy about a virgin who would bear a son.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Narrate the birth and childhood of Jesus",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The birth and early life of Jesus (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C2-0005",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C2",
+   "topic": "The baptism and temptation of Jesus",
+   "subtopic": "The baptism and temptation of Jesus",
+   "question": "John the Baptist preached a baptism of",
+   "options": {
+    "A": "fire",
+    "B": "repentance",
+    "C": "adoption",
+    "D": "victory"
+   },
+   "correct_answer": "B",
+   "explanation": "Mark 1:4 says that John preached a baptism of repentance for the forgiveness of sins in the wilderness.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the baptism and temptation of Jesus",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The baptism and temptation of Jesus (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C2-0006",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C2",
+   "topic": "The baptism and temptation of Jesus",
+   "subtopic": "The baptism and temptation of Jesus",
+   "question": "John said that he was not worthy to untie the thong of the coming one's",
+   "options": {
+    "A": "robe",
+    "B": "girdle",
+    "C": "cloak",
+    "D": "sandals"
+   },
+   "correct_answer": "D",
+   "explanation": "With this picture of a servant's task John showed that Jesus was far greater than he was.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the baptism and temptation of Jesus",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The baptism and temptation of Jesus (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C2-0007",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C2",
+   "topic": "The baptism and temptation of Jesus",
+   "subtopic": "The baptism and temptation of Jesus",
+   "question": "The devil asked Jesus to throw himself down from",
+   "options": {
+    "A": "the pinnacle of the temple",
+    "B": "the wall of Jericho",
+    "C": "the Mount of Olives",
+    "D": "a tower in Nazareth"
+   },
+   "correct_answer": "A",
+   "explanation": "The devil quoted Scripture about angels, but Jesus replied that one must not tempt the Lord God.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the baptism and temptation of Jesus",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The baptism and temptation of Jesus (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C2-0008",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C2",
+   "topic": "The baptism and temptation of Jesus",
+   "subtopic": "The baptism and temptation of Jesus",
+   "question": "In the temptation about the kingdoms of the world, Jesus was asked to",
+   "options": {
+    "A": "worship the devil",
+    "B": "fight the Romans",
+    "C": "give up preaching",
+    "D": "return to Nazareth"
+   },
+   "correct_answer": "A",
+   "explanation": "Jesus refused and said that one must worship the Lord God and serve him only.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Explain the baptism and temptation of Jesus",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The baptism and temptation of Jesus (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C3-0004",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C3",
+   "topic": "Discipleship",
+   "subtopic": "Discipleship",
+   "question": "Peter's brother, who was also a disciple of Jesus, was",
+   "options": {
+    "A": "James",
+    "B": "Philip",
+    "C": "Thaddaeus",
+    "D": "Andrew"
+   },
+   "correct_answer": "D",
+   "explanation": "Andrew and Peter were fishermen. Jesus told them that he would make them fishers of men.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain the call and demands of discipleship",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Discipleship (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C3-0005",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C3",
+   "topic": "Discipleship",
+   "subtopic": "Discipleship",
+   "question": "Jesus told a rich young man who wanted eternal life to",
+   "options": {
+    "A": "build a new synagogue for his town",
+    "B": "offer a lamb in the temple on every feast day",
+    "C": "leave his parents and become a priest",
+    "D": "sell what he had and give to the poor"
+   },
+   "correct_answer": "D",
+   "explanation": "The young man went away sorrowful because he had great possessions, as told in Matthew 19.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the call and demands of discipleship",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Discipleship (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C3-0006",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C3",
+   "topic": "Discipleship",
+   "subtopic": "Discipleship",
+   "question": "Jesus said a person building a tower should first count the cost. He was teaching that disciples must",
+   "options": {
+    "A": "save enough money before they join him",
+    "B": "become skilled builders in order to serve",
+    "C": "think seriously about what following him demands",
+    "D": "avoid projects that other people may laugh at"
+   },
+   "correct_answer": "C",
+   "explanation": "In Luke 14 the tower and the king going to war show that following Jesus needs full commitment to the end.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Explain the call and demands of discipleship",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Discipleship (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C4-0006",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C4",
+   "topic": "Miracles",
+   "subtopic": "Miracles",
+   "question": "The Roman officer who told Jesus, \"Only say the word, and my servant will be healed\", was a",
+   "options": {
+    "A": "centurion",
+    "B": "governor",
+    "C": "tribune",
+    "D": "jailer"
+   },
+   "correct_answer": "A",
+   "explanation": "Jesus marvelled at the centurion's faith and said he had not found such faith in Israel, as told in Matthew 8.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Classify the miracles of Jesus",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Miracles (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C4-0007",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C4",
+   "topic": "Miracles",
+   "subtopic": "Miracles",
+   "question": "Which blind man did Jesus heal near Jericho?",
+   "options": {
+    "A": "Nicodemus",
+    "B": "Zacchaeus",
+    "C": "Bartimaeus",
+    "D": "Malchus"
+   },
+   "correct_answer": "C",
+   "explanation": "Mark 10 says that Bartimaeus, the son of Timaeus, cried out to Jesus, the Son of David, and received his sight.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Classify the miracles of Jesus",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Miracles (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C4-0008",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C4",
+   "topic": "Miracles",
+   "subtopic": "Miracles",
+   "question": "Of the ten lepers healed by Jesus, the one who returned to give thanks was",
+   "options": {
+    "A": "a Pharisee",
+    "B": "a Roman",
+    "C": "a Samaritan",
+    "D": "a Galilean priest"
+   },
+   "correct_answer": "C",
+   "explanation": "Luke 17 stresses that only a foreigner came back to praise God. The story teaches gratitude.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Classify the miracles of Jesus",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Miracles (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C4-0009",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C4",
+   "topic": "Miracles",
+   "subtopic": "Miracles",
+   "question": "The demons driven out of the man at Gerasa entered a herd of",
+   "options": {
+    "A": "sheep",
+    "B": "pigs",
+    "C": "goats",
+    "D": "camels"
+   },
+   "correct_answer": "B",
+   "explanation": "In Mark 5 the pigs rushed down the steep bank into the sea and the healed man told people what Jesus had done.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Classify the miracles of Jesus",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Miracles (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C4-0010",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C4",
+   "topic": "Miracles",
+   "subtopic": "Miracles",
+   "question": "The woman who had bled for twelve years was healed when she",
+   "options": {
+    "A": "washed in the pool of Siloam",
+    "B": "ate the bread Jesus broke",
+    "C": "touched Jesus' garment",
+    "D": "showed herself to the priest"
+   },
+   "correct_answer": "C",
+   "explanation": "Jesus told her that her faith had made her well. The man told to wash in Siloam was the one born blind.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Classify the miracles of Jesus",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Miracles (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C5-0007",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C5",
+   "topic": "The parables",
+   "subtopic": "The parables",
+   "question": "In the parable of the lost sheep, the shepherd left behind",
+   "options": {
+    "A": "nine",
+    "B": "forty",
+    "C": "twelve",
+    "D": "ninety-nine"
+   },
+   "correct_answer": "D",
+   "explanation": "He left ninety-nine to look for one. It shows God's joy over a sinner who repents.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Interpret the parables of Jesus",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The Parables (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C5-0008",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C5",
+   "topic": "The parables",
+   "subtopic": "The parables",
+   "question": "In the parable of the weeds, the enemy who sowed the weeds stands for",
+   "options": {
+    "A": "the Pharisees",
+    "B": "the devil",
+    "C": "a bad farmer",
+    "D": "the Romans"
+   },
+   "correct_answer": "B",
+   "explanation": "In Matthew 13 Jesus explained that the good seed are the children of the kingdom and the enemy is the devil.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Interpret the parables of Jesus",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The Parables (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C5-0009",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C5",
+   "topic": "The parables",
+   "subtopic": "The parables",
+   "question": "The rich fool in Luke 12 was foolish because he",
+   "options": {
+    "A": "stored wealth but forgot God",
+    "B": "gave his barns to total strangers",
+    "C": "refused to pay his workers",
+    "D": "planted on rocky ground"
+   },
+   "correct_answer": "A",
+   "explanation": "He planned for many years of pleasure but died that night. Jesus warned against being rich for oneself and not towards God.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Interpret the parables of Jesus",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The Parables (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C5-0010",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C5",
+   "topic": "The parables",
+   "subtopic": "The parables",
+   "question": "The rich man and the poor man in Luke 16 are remembered because the poor man was named",
+   "options": {
+    "A": "Simeon",
+    "B": "Lazarus",
+    "C": "Matthias",
+    "D": "Cleopas"
+   },
+   "correct_answer": "B",
+   "explanation": "Lazarus lay at the rich man's gate. After death he was with Abraham while the rich man was in torment.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Interpret the parables of Jesus",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The Parables (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C5-0011",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C5",
+   "topic": "The parables",
+   "subtopic": "The parables",
+   "question": "The unforgiving servant was punished because he",
+   "options": {
+    "A": "stole money from the king he served",
+    "B": "refused to forgive a small debt",
+    "C": "ran away from his master",
+    "D": "failed to invest a talent"
+   },
+   "correct_answer": "B",
+   "explanation": "His own large debt had been cancelled, yet he jailed a fellow servant. Those whom God forgives must forgive.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Interpret the parables of Jesus",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The Parables (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C6-0006",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C6",
+   "topic": "Sermon on the Mount",
+   "subtopic": "Sermon on the Mount",
+   "question": "According to the Beatitudes, those who will be called sons of God are the",
+   "options": {
+    "A": "mourners",
+    "B": "peacemakers",
+    "C": "merciful",
+    "D": "meek"
+   },
+   "correct_answer": "B",
+   "explanation": "Matthew 5:9 blesses the peacemakers in this way. The merciful will obtain mercy and the meek will inherit the earth.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the teachings of the Sermon",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Sermon on the Mount (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C6-0007",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C6",
+   "topic": "Sermon on the Mount",
+   "subtopic": "Sermon on the Mount",
+   "question": "Jesus said that anger against a brother is like murder because sin",
+   "options": {
+    "A": "begins in the heart",
+    "B": "is always done in public",
+    "C": "can never be forgiven",
+    "D": "comes only from enemies"
+   },
+   "correct_answer": "A",
+   "explanation": "In Matthew 5 he goes behind the outward act to the wrong feeling that causes it.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Explain the teachings of the Sermon",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Sermon on the Mount (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C6-0008",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C6",
+   "topic": "Sermon on the Mount",
+   "subtopic": "Sermon on the Mount",
+   "question": "Jesus said that one cannot serve God and",
+   "options": {
+    "A": "Caesar",
+    "B": "Moses",
+    "C": "mammon",
+    "D": "parents"
+   },
+   "correct_answer": "C",
+   "explanation": "Matthew 6:24 teaches that no one can serve two masters. Mammon means wealth treated as a master.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the teachings of the Sermon",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Sermon on the Mount (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C6-0009",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C6",
+   "topic": "Sermon on the Mount",
+   "subtopic": "Sermon on the Mount",
+   "question": "\"Judge not, that you be not judged\" is a warning against",
+   "options": {
+    "A": "appointing wise people to settle court cases",
+    "B": "telling the difference between right and wrong",
+    "C": "giving advice to people younger than oneself",
+    "D": "condemning others while ignoring one's own faults"
+   },
+   "correct_answer": "D",
+   "explanation": "Jesus told his hearers to remove the log from their own eye before the speck in another's.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Explain the teachings of the Sermon",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Sermon on the Mount (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C7-0004",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C7",
+   "topic": "Mission of the disciples",
+   "subtopic": "Mission of the disciples",
+   "question": "Jesus sent his disciples out \"as sheep in the midst of wolves\", so they were to be as wise as",
+   "options": {
+    "A": "owls",
+    "B": "lions",
+    "C": "eagles",
+    "D": "serpents"
+   },
+   "correct_answer": "D",
+   "explanation": "Matthew 10:16 says that they should be wise as serpents and innocent as doves because they would face opposition.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Describe the sending out of the disciples",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Mission of the disciples (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C7-0005",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C7",
+   "topic": "Mission of the disciples",
+   "subtopic": "Mission of the disciples",
+   "question": "When the seventy returned, they were happy because",
+   "options": {
+    "A": "they had collected plenty of money",
+    "B": "Herod had welcomed them",
+    "C": "even the demons obeyed them",
+    "D": "they had built many churches"
+   },
+   "correct_answer": "C",
+   "explanation": "In Luke 10 Jesus told them to rejoice instead that their names were written in heaven.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe the sending out of the disciples",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Mission of the disciples (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C8-0004",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C8",
+   "topic": "The great confession",
+   "subtopic": "The great confession",
+   "question": "Before Peter's confession, some people thought that Jesus was John the Baptist, Elijah or",
+   "options": {
+    "A": "Moses",
+    "B": "David",
+    "C": "Jeremiah",
+    "D": "Daniel"
+   },
+   "correct_answer": "C",
+   "explanation": "Matthew 16:14 lists these opinions. Jesus then asked the disciples themselves, \"But who do you say that I am?\"",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain Peter's confession",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The Great Confession (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C8-0005",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C8",
+   "topic": "The great confession",
+   "subtopic": "The great confession",
+   "question": "Jesus told Peter that the truth about him had been revealed by",
+   "options": {
+    "A": "the Father in heaven",
+    "B": "the law of Moses",
+    "C": "John the Baptist",
+    "D": "the high priest"
+   },
+   "correct_answer": "A",
+   "explanation": "He said that flesh and blood had not revealed it, so knowing Christ is a gift from God.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Explain Peter's confession",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The Great Confession (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C9-0004",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C9",
+   "topic": "The transfiguration",
+   "subtopic": "The transfiguration",
+   "question": "Moses and Elijah at the transfiguration are usually taken to represent",
+   "options": {
+    "A": "the kings and the priests of Israel",
+    "B": "the judges and the exiles",
+    "C": "the Jews and the Gentiles",
+    "D": "the law and the prophets"
+   },
+   "correct_answer": "D",
+   "explanation": "Moses gave the law and Elijah was a great prophet. Their presence shows that Jesus fulfils the Old Testament.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Explain the transfiguration",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The Transfiguration (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C9-0005",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C9",
+   "topic": "The transfiguration",
+   "subtopic": "The transfiguration",
+   "question": "Jesus told the three disciples not to speak of what they had seen until",
+   "options": {
+    "A": "they had reached Jerusalem",
+    "B": "he had risen from the dead",
+    "C": "the feast had ended",
+    "D": "Elijah had come again"
+   },
+   "correct_answer": "B",
+   "explanation": "Matthew 17:9 records this command as they were coming down the mountain.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the transfiguration",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The Transfiguration (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C10-0004",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C10",
+   "topic": "The triumphal entry and the cleansing of the temple",
+   "subtopic": "The triumphal entry and the cleansing of the temple",
+   "question": "In the temple Jesus overturned the tables of",
+   "options": {
+    "A": "the tax collectors",
+    "B": "the priests on duty",
+    "C": "the teachers of law",
+    "D": "the money-changers"
+   },
+   "correct_answer": "D",
+   "explanation": "They changed foreign money for temple use. Jesus also overturned the seats of those who sold pigeons.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain events of the last week",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The Triumphal Entry (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C10-0005",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C10",
+   "topic": "The triumphal entry and the cleansing of the temple",
+   "subtopic": "The triumphal entry and the cleansing of the temple",
+   "question": "Jesus' choice of a donkey for his entry into Jerusalem showed that he was a king of",
+   "options": {
+    "A": "war",
+    "B": "peace",
+    "C": "wealth",
+    "D": "revenge"
+   },
+   "correct_answer": "B",
+   "explanation": "Kings rode horses to war. A donkey pointed to the humble king of Zechariah 9:9.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Explain events of the last week",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The Triumphal Entry (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C11-0005",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C11",
+   "topic": "The last supper",
+   "subtopic": "The last supper",
+   "question": "The disciple who at first refused to let Jesus wash his feet was",
+   "options": {
+    "A": "Peter",
+    "B": "John",
+    "C": "Judas",
+    "D": "Thomas"
+   },
+   "correct_answer": "A",
+   "explanation": "Jesus answered that if he did not wash him, he had no part in him. Peter then asked to be washed all over.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the meaning of the Last Supper",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The Last Supper (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C11-0006",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C11",
+   "topic": "The last supper",
+   "subtopic": "The last supper",
+   "question": "Paul warned the Corinthians that anyone who takes the Lord's Supper should first",
+   "options": {
+    "A": "pay a large offering",
+    "B": "examine himself",
+    "C": "fast for a week",
+    "D": "speak in tongues"
+   },
+   "correct_answer": "B",
+   "explanation": "1 Corinthians 11:28 says this because some ate and drank without respect while others went hungry.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain the meaning of the Last Supper",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The Last Supper (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C12-0007",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C12",
+   "topic": "The trials and death of Jesus",
+   "subtopic": "The trials and death of Jesus",
+   "question": "The high priest before whom Jesus was tried was",
+   "options": {
+    "A": "Caiaphas",
+    "B": "Gamaliel",
+    "C": "Zechariah",
+    "D": "Eli"
+   },
+   "correct_answer": "A",
+   "explanation": "Matthew 26 says that Jesus was led to Caiaphas, where the scribes and elders had gathered.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Narrate the trials and crucifixion",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The trials and the death of Jesus (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C12-0008",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C12",
+   "topic": "The trials and death of Jesus",
+   "subtopic": "The trials and death of Jesus",
+   "question": "Judas identified Jesus to the soldiers by",
+   "options": {
+    "A": "a shout",
+    "B": "a lamp",
+    "C": "a letter",
+    "D": "a kiss"
+   },
+   "correct_answer": "D",
+   "explanation": "He had told them, \"The one I shall kiss is the man; seize him.\"",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Narrate the trials and crucifixion",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The trials and the death of Jesus (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C12-0009",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C12",
+   "topic": "The trials and death of Jesus",
+   "subtopic": "The trials and death of Jesus",
+   "question": "How many times did Peter deny Jesus before the cock crowed?",
+   "options": {
+    "A": "Two",
+    "B": "Four",
+    "C": "Seven",
+    "D": "Three"
+   },
+   "correct_answer": "D",
+   "explanation": "Jesus had foretold it at the supper. When Peter remembered, he went out and wept bitterly.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Narrate the trials and crucifixion",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The trials and the death of Jesus (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C12-0010",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C12",
+   "topic": "The trials and death of Jesus",
+   "subtopic": "The trials and death of Jesus",
+   "question": "The tearing of the temple curtain at Jesus' death is understood to mean that",
+   "options": {
+    "A": "the temple would be rebuilt within three days",
+    "B": "the Romans had entered the city",
+    "C": "the Sabbath had come to an end",
+    "D": "people now have direct access to God"
+   },
+   "correct_answer": "D",
+   "explanation": "The curtain closed off the most holy place. Hebrews 10 says that believers may now enter through Jesus.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Narrate the trials and crucifixion",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The trials and the death of Jesus (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C12-0011",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C12",
+   "topic": "The trials and death of Jesus",
+   "subtopic": "The trials and death of Jesus",
+   "question": "The inscription on the cross described Jesus as",
+   "options": {
+    "A": "the Lamb of God",
+    "B": "the King of the Jews",
+    "C": "the Prophet of Nazareth",
+    "D": "the Son of Joseph"
+   },
+   "correct_answer": "B",
+   "explanation": "Pilate had it written in Hebrew, Latin and Greek and refused to change it when the chief priests complained.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Narrate the trials and crucifixion",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The trials and the death of Jesus (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C13-0005",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C13",
+   "topic": "Resurrection, appearances and ascension",
+   "subtopic": "Resurrection, appearances and ascension",
+   "question": "The guards at the tomb were paid to say that",
+   "options": {
+    "A": "the disciples had stolen the body",
+    "B": "they had seen an angel",
+    "C": "the tomb had never been used",
+    "D": "Pilate had moved the body"
+   },
+   "correct_answer": "A",
+   "explanation": "Matthew 28 says that the chief priests gave them money to spread this story while claiming that they had slept.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe the appearances of the risen Christ",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Resurrection, appearances (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C13-0006",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C13",
+   "topic": "Resurrection, appearances and ascension",
+   "subtopic": "Resurrection, appearances and ascension",
+   "question": "After his resurrection Jesus appeared to his disciples during a period of",
+   "options": {
+    "A": "three days",
+    "B": "forty days",
+    "C": "seven days",
+    "D": "fifty days"
+   },
+   "correct_answer": "B",
+   "explanation": "Acts 1:3 says so. The Holy Spirit came at Pentecost, fifty days after Passover.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe the appearances of the risen Christ",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Resurrection, appearances (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C13-0007",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C13",
+   "topic": "Resurrection, appearances and ascension",
+   "subtopic": "Resurrection, appearances and ascension",
+   "question": "According to Acts 1, Jesus ascended to heaven from",
+   "options": {
+    "A": "Mount Tabor",
+    "B": "Mount Hermon",
+    "C": "the Mount of Olives",
+    "D": "Mount Sinai"
+   },
+   "correct_answer": "C",
+   "explanation": "After he was taken up, the disciples returned to Jerusalem from the mount called Olivet.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe the appearances of the risen Christ",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Resurrection, appearances (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C14-0005",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C14",
+   "topic": "Jesus' teachings about himself",
+   "subtopic": "Jesus' teachings about himself",
+   "question": "By saying \"I am the door of the sheep\", Jesus meant that",
+   "options": {
+    "A": "he would build a new temple gate",
+    "B": "his followers should become shepherds",
+    "C": "people are saved by entering through him",
+    "D": "only a few people could hear his voice"
+   },
+   "correct_answer": "C",
+   "explanation": "John 10:9 says that anyone who enters by him will be saved and will find pasture.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Interpret the \"I am\" sayings",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: teachings about (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C14-0006",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C14",
+   "topic": "Jesus' teachings about himself",
+   "subtopic": "Jesus' teachings about himself",
+   "question": "\"I am the way, and the truth, and the life\" was Jesus' answer to a question from",
+   "options": {
+    "A": "Philip",
+    "B": "Peter",
+    "C": "Judas",
+    "D": "Thomas"
+   },
+   "correct_answer": "D",
+   "explanation": "Thomas had said that they did not know where Jesus was going and asked how they could know the way, in John 14.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Interpret the \"I am\" sayings",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: teachings about (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C14-0007",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C14",
+   "topic": "Jesus' teachings about himself",
+   "subtopic": "Jesus' teachings about himself",
+   "question": "Jesus called himself the light of the world and then gave sight to",
+   "options": {
+    "A": "a man born blind",
+    "B": "a boy with a fever",
+    "C": "a blind priest",
+    "D": "the servant of a centurion"
+   },
+   "correct_answer": "A",
+   "explanation": "John 8 and 9 join the saying to the healing. The miracle showed what the saying meant.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Interpret the \"I am\" sayings",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: teachings about (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C15-0004",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C15",
+   "topic": "Love",
+   "subtopic": "Love",
+   "question": "\"Greater love has no man than this\" refers to a person who",
+   "options": {
+    "A": "gives a tenth of all his income",
+    "B": "prays for others early every morning",
+    "C": "lays down his life for his friends",
+    "D": "visits his parents once a week"
+   },
+   "correct_answer": "C",
+   "explanation": "John 15:13 points to the death of Jesus himself and calls disciples to a love that gives everything.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Explain Jesus' teaching on love",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Love (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C15-0005",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C15",
+   "topic": "Love",
+   "subtopic": "Love",
+   "question": "Jesus told his followers to love their enemies and to",
+   "options": {
+    "A": "keep away from those who hate them",
+    "B": "report them to the authorities",
+    "C": "pray for those who persecute them",
+    "D": "argue with them in public"
+   },
+   "correct_answer": "C",
+   "explanation": "Matthew 5:44 says this so that they may be children of the Father, who sends rain on the just and the unjust.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain Jesus' teaching on love",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Love (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C16-0004",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C16",
+   "topic": "Fellowship in the early church",
+   "subtopic": "Fellowship in the early church",
+   "question": "According to Acts 2, the first believers shared their possessions by",
+   "options": {
+    "A": "lending money to members at a low rate of interest",
+    "B": "paying equal wages to every member",
+    "C": "selling goods and giving to any in need",
+    "D": "sending all their goods to the temple"
+   },
+   "correct_answer": "C",
+   "explanation": "Acts 2:44-45 says that they had all things in common and gave to each as any had need.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe the life of the early church",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Fellowship in the Early Church (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C16-0005",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C16",
+   "topic": "Fellowship in the early church",
+   "subtopic": "Fellowship in the early church",
+   "question": "The four practices of the early church in Acts 2:42 were teaching, fellowship, prayers and",
+   "options": {
+    "A": "breaking of bread",
+    "B": "circumcision",
+    "C": "washing of feet",
+    "D": "animal sacrifice"
+   },
+   "correct_answer": "A",
+   "explanation": "The believers devoted themselves to these practices, which joined them together in worship and care.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe the life of the early church",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Fellowship in the Early Church (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C17-0004",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C17",
+   "topic": "The Holy Spirit and the mission of the church",
+   "subtopic": "The Holy Spirit and the mission of the church",
+   "question": "Those who mocked the disciples at Pentecost said that they were",
+   "options": {
+    "A": "possessed by Beelzebul",
+    "B": "filled with new wine",
+    "C": "paid by the priests",
+    "D": "fleeing from the army"
+   },
+   "correct_answer": "B",
+   "explanation": "Peter replied that it was only the third hour of the day, and explained that Joel's prophecy was being fulfilled.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain Pentecost",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The Holy Spirit and the mission (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C17-0005",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C17",
+   "topic": "The Holy Spirit and the mission of the church",
+   "subtopic": "The Holy Spirit and the mission of the church",
+   "question": "At Pentecost Peter quoted the promise of the Spirit made through the prophet",
+   "options": {
+    "A": "Joel",
+    "B": "Amos",
+    "C": "Micah",
+    "D": "Haggai"
+   },
+   "correct_answer": "A",
+   "explanation": "Joel 2 says that God would pour out his Spirit on all flesh, and that sons and daughters would prophesy.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain Pentecost",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: The Holy Spirit and the mission (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C18-0005",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C18",
+   "topic": "Opposition to the gospel message",
+   "subtopic": "Opposition to the gospel message",
+   "question": "Peter and John were arrested after healing a lame man at the temple gate called",
+   "options": {
+    "A": "Beautiful",
+    "B": "Golden",
+    "C": "Sheep",
+    "D": "Water"
+   },
+   "correct_answer": "A",
+   "explanation": "Acts 3 and 4 tell how the man leapt and praised God, and how the leaders ordered the apostles not to teach in Jesus' name.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe the persecution of the church",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Opposition to the Gospel message (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C18-0006",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C18",
+   "topic": "Opposition to the gospel message",
+   "subtopic": "Opposition to the gospel message",
+   "question": "The jailer who asked, \"What must I do to be saved?\" was at",
+   "options": {
+    "A": "Corinth",
+    "B": "Philippi",
+    "C": "Ephesus",
+    "D": "Athens"
+   },
+   "correct_answer": "B",
+   "explanation": "In Acts 16 an earthquake opened the prison where Paul and Silas were singing. The jailer and his household were baptized.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe the persecution of the church",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Opposition to the Gospel message (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C18-0007",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C18",
+   "topic": "Opposition to the gospel message",
+   "subtopic": "Opposition to the gospel message",
+   "question": "Before his conversion, Saul watched over the garments of those who killed",
+   "options": {
+    "A": "James",
+    "B": "Peter",
+    "C": "Stephen",
+    "D": "Philip"
+   },
+   "correct_answer": "C",
+   "explanation": "Acts 7:58 says that the witnesses laid their garments at the feet of a young man named Saul.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe the persecution of the church",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Opposition to the Gospel message (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C19-0006",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C19",
+   "topic": "Mission to the Gentiles",
+   "subtopic": "Mission to the Gentiles",
+   "question": "The believer in Damascus who restored Saul's sight was",
+   "options": {
+    "A": "Barnabas",
+    "B": "Cornelius",
+    "C": "Simon",
+    "D": "Ananias"
+   },
+   "correct_answer": "D",
+   "explanation": "In Acts 9 the Lord sent Ananias to the street called Straight. He laid hands on Saul, who was then baptized.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the spread of the gospel to Gentiles",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Mission to the Gentiles (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C19-0007",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C19",
+   "topic": "Mission to the Gentiles",
+   "subtopic": "Mission to the Gentiles",
+   "question": "In a vision, Paul was asked to \"come over and help us\" by a man of",
+   "options": {
+    "A": "Asia",
+    "B": "Macedonia",
+    "C": "Cyprus",
+    "D": "Egypt"
+   },
+   "correct_answer": "B",
+   "explanation": "Acts 16 tells how Paul crossed over from Troas after this vision, taking the gospel to Philippi.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the spread of the gospel to Gentiles",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Mission to the Gentiles (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CRS-C19-0008",
+   "subject": "Christian Religious Studies",
+   "topic_code": "CRS-C19",
+   "topic": "Mission to the Gentiles",
+   "subtopic": "Mission to the Gentiles",
+   "question": "The dealer in purple goods who became a believer at Philippi was",
+   "options": {
+    "A": "Lydia",
+    "B": "Priscilla",
+    "C": "Dorcas",
+    "D": "Phoebe"
+   },
+   "correct_answer": "A",
+   "explanation": "Acts 16:14 says that the Lord opened her heart, and she invited Paul and his companions to stay in her house.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the spread of the gospel to Gentiles",
+   "syllabus_reference": "JAMB 2027 Christian Religious Studies syllabus: Mission to the Gentiles (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}
