@@ -9,8 +9,11 @@ Automatic checks only: format, syllabus topic, four different options, answer ke
 | Physics | 139 | 0 | 63 | A 36, B 35, C 34, D 34 | easy 21, hard 3, medium 115 | application 28, calculation 66, concept 12, interpretation 2, knowledge 31 | 14% |
 | Chemistry | 122 | 0 | 26 | A 32, B 30, C 30, D 30 | easy 22, hard 6, medium 94 | application 34, calculation 29, concept 27, interpretation 1, knowledge 31 | 16% |
 | Biology | 123 | 0 | 6 | A 31, B 31, C 31, D 30 | easy 13, hard 1, medium 109 | application 44, calculation 6, concept 14, interpretation 6, knowledge 53 | 26% |
+| Agricultural Science | 70 | 0 | 6 | A 18, B 18, C 17, D 17 | easy 12, hard 5, medium 53 | application 29, calculation 7, concept 5, knowledge 29 | 27% |
 | Economics | 60 | 0 | 12 | A 15, B 15, C 15, D 15 | easy 2, medium 58 | application 15, calculation 12, concept 30, knowledge 3 | 23% |
 | Government | 64 | 0 | 0 | A 16, B 16, C 16, D 16 | easy 3, medium 61 | application 7, concept 25, knowledge 32 | 36% |
 | Literature in English | 243 | 0 | 0 | A 62, B 61, C 61, D 59 | easy 38, hard 6, medium 199 | application 9, concept 61, interpretation 78, knowledge 85, reasoning 10 | 31% |
 | Commerce | 60 | 0 | 4 | A 15, B 15, C 15, D 15 | easy 1, medium 59 | application 22, calculation 5, concept 33 | 27% |
 | Principles of Accounts | 55 | 0 | 24 | A 14, B 14, C 14, D 13 | medium 55 | application 13, calculation 24, concept 16, knowledge 2 | 16% |
+| Geography | 56 | 0 | 7 | A 14, B 14, C 14, D 14 | easy 13, hard 6, medium 37 | application 11, calculation 11, concept 1, interpretation 3, knowledge 30 | 20% |
+| Christian Religious Studies | 66 | 0 | 0 | A 17, B 17, C 16, D 16 | easy 17, hard 6, medium 43 | application 8, concept 1, interpretation 16, knowledge 39, reasoning 2 | 26% |

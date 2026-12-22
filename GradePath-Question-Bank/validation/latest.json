@@ -45,9 +45,11 @@
   },
   {
    "slug": "agricultural-science",
-   "written": 0,
+   "written": 70,
    "approved": 0,
-   "status": {}
+   "status": {
+    "pending_review": 70
+   }
   },
   {
    "slug": "economics",
@@ -91,9 +93,11 @@
   },
   {
    "slug": "geography",
-   "written": 0,
+   "written": 56,
    "approved": 0,
-   "status": {}
+   "status": {
+    "pending_review": 56
+   }
   },
   {
    "slug": "history",
@@ -103,9 +107,11 @@
   },
   {
    "slug": "christian-religious-studies",
-   "written": 0,
+   "written": 66,
    "approved": 0,
-   "status": {}
+   "status": {
+    "pending_review": 66
+   }
   },
   {
    "slug": "islamic-studies",

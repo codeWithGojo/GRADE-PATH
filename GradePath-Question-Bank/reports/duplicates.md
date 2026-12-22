@@ -7,8 +7,11 @@ Compares every question with the rest of its subject and with GradePath's older 
 - Physics: none
 - Chemistry: none
 - Biology: none
+- Agricultural Science: none
 - Economics: none
 - Government: none
 - Literature in English: none
 - Commerce: none
 - Principles of Accounts: none
+- Geography: none
+- Christian Religious Studies: none
