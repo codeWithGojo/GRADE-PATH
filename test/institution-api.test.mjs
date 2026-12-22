@@ -49,7 +49,7 @@ test("an application is sent without an account, reviewed and registered, and th
   const student = (await call(at("applications/" + application.id + "/register"), { method: "POST", cookie: owner, body: {} })).data.student;
   const { code } = (await call(at("students/" + student.id + "/code"), { method: "POST", cookie: owner })).data;
   assert.equal((await call("/api/student/link", { method: "POST", cookie: pupil, body: { code } })).status, 200);
-  assert.equal((await call("/api/student", { cookie: pupil })).data.records.length, 1);
+  assert.equal((await call("/api/student", { cookie: pupil })).data.students.length, 1);
   assert.equal((await call("/api/student/" + student.id, { cookie: pupil })).status, 200);
   assert.equal((await call("/api/student/" + student.id, { cookie: stranger })).status, 404);
   assert.equal((await call(at("dashboard"), { cookie: owner })).status, 200);

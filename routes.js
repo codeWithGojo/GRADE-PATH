@@ -20,6 +20,10 @@
     { page: "formulas", path: "/formulas", title: "Formula library with step-by-step calculators", description: "Physics, chemistry, maths and engineering formulas with symbols, units, worked examples and calculators." },
     { page: "schools", path: "/for-schools", title: "GradePath for schools: offline CBT mock days", description: "Run JAMB-style CBT mocks on your school's own network, no internet needed." },
     { page: "parents", path: "/parents", title: "Parents: your children's school progress", description: "See the results, report cards and notices your child's school shares with you on GradePath." },
+    { page: "myschool", path: "/my-school", title: "My school: timetable, assignments and results", description: "See your class timetable, hand in assignments and view the results your school has published." },
+    { page: "apply", path: "/apply", title: "Apply to a school", description: "Apply for a school place online, send documents and check the decision with your application code." },
+    { page: "centres", path: "/cbt-centres", title: "CBT centres: bookings, labs and exam delivery", description: "Run a computer-based test centre: labs, sessions, candidate bookings, invigilators, live exams and results." },
+    { page: "exam", path: "/exam-hall", title: "Exam hall", description: "Book a seat at a CBT centre and sit your exam with your exam code." },
     { page: "account", path: "/account", title: "Your GradePath account", description: "Sign in to sync your study data across devices." }
   ];
   const api = { routes, pathFor: page => routes.find(r => r.page === page)?.path || "/", pageFor: path => routes.find(r => r.path === String(path).replace(/\/+$/, ""))?.page || null };

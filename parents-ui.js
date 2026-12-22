@@ -243,6 +243,7 @@
     if (!data.exams.length) $("pp-exams").replaceChildren(node("li", "None yet."));
     $("pp-news").replaceChildren(...data.announcements.map(a => { const item = node("li"); item.append(node("strong", a.title), " · " + a.audience + " · " + day(a.createdAt), node("p", a.body, { className: "help" })); return item; }));
     if (!data.announcements.length) $("pp-news").replaceChildren(node("li", "None yet."));
+    document.dispatchEvent(new CustomEvent("gradepath-child", { detail: studentId }));
     $("pp-child").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
