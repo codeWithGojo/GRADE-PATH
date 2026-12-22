@@ -2,7 +2,14 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: Study room, assistant and installer download (22 Dec 2026)
+## Latest checkpoint: School Box 0.3.0 release (22 Dec 2026)
+- **Branch:** `feat/school-box-0.3.0`, cut from `main` @ `f3491e7`. Only the version number and these notes. Tag: `school-box-v0.3.0`.
+- **Done:** pull request 28 (Study room, assistant, `/download`) merged into `main` at the owner's request and live on the site.
+- **Checked on 0.3.0:** lint 191 files, site 235, School Box 75 + startup 2 + desktop app 1, none skipped.
+- **Exact next step:** confirm the release workflow published the installer, then merge this branch so `main` also says 0.3.0.
+- **Open:** no OpenAI key on the site; school accounts are off in production, so the assistant can't use the GradePath link there yet.
+
+## Earlier checkpoint: Study room, assistant and installer download (22 Dec 2026)
 - **Branch:** `feat/school-box-complete` = `main` @ `a39681b` + `feat/school-box-results-corrections` + this work. Not pushed, not merged.
 - **Done:** School Box serves GradePath's study tools offline in a Study room (see `docs/SCHOOL_BOX_STUDY_ROOM.md`), with a study assistant
   (school's own OpenAI key, or the GradePath link through `POST /api/device/tutor`, or library answers offline). It closes while any exam is open.
