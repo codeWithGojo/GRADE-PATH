@@ -38,6 +38,10 @@ test("updates: offline errors are quiet, and the portable/dev app never updates"
   updater.checkForUpdates = async () => { throw new Error("net::ERR_INTERNET_DISCONNECTED"); };
   const online = createUpdates({ updater, enabled: true, isServerRunning: () => false, setTimer: () => null });
   assert.equal((await online.check()).status, "offline");
+  updater.checkForUpdates = async () => { throw Object.assign(new Error("Unable to find latest version on GitHub"), { code: "ERR_UPDATER_LATEST_VERSION_NOT_FOUND" }); };
+  assert.equal((await online.check()).status, "failed", "no release is not the same as no internet");
+  updater.emit("error", Object.assign(new Error("getaddrinfo"), { code: "ENOTFOUND" }));
+  assert.equal(online.state().status, "offline");
   const off = createUpdates({ updater: fakeUpdater(), enabled: false, isServerRunning: () => false });
   off.start();
   assert.equal(off.state().status, "unavailable");

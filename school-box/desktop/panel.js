@@ -117,6 +117,7 @@
     unavailable: "This copy does not update itself (portable or test build). Install School Box with the installer to get automatic updates.",
     idle: "Updates are checked automatically when this computer is online.",
     checking: "Checking for updates…", current: "School Box is up to date.",
+    failed: "Could not get an update right now. Try again later. School Box works normally without it.",
     offline: "Could not check for updates (no internet). School Box works normally offline.",
     ready: "is ready to install. Stop the exam server, then restart to install."
   };
