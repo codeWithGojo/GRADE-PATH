@@ -151,6 +151,16 @@
         <section class="view narrow" data-view="settings" hidden>
           <section class="card"><div class="card-head"><h2>Theme</h2></div><span data-theme-switch data-labels></span></section>
           <section class="card"><div class="card-head"><h2>Your account</h2></div><dl class="facts" id="account-facts"></dl></section>
+          <section class="card" id="study-card" aria-labelledby="study-title" hidden><div class="card-head"><h2 id="study-title">Study room</h2><span class="pill" id="study-state"></span></div>
+            <form id="study-form">
+              <p class="hint">Students open it from the exam page after they sign in. It closes by itself while any exam is open.</p>
+              <div class="checks"><label><input type="checkbox" id="st-room"> Study room</label><label><input type="checkbox" id="st-assistant"> Study assistant</label></div>
+              <label>AI questions for each student a day <input type="number" id="st-limit" min="1" max="200" required></label>
+              <p class="notice" id="st-route"></p>
+              <p class="status" id="study-status" role="status"></p>
+              <div class="actions"><button class="primary" type="submit">Save</button></div>
+            </form>
+          </section>
           <section class="card"><div class="card-head"><h2>Change your PIN</h2></div>
             <form id="pin-form">
               <input class="sr-only" id="p-user" autocomplete="username" tabindex="-1" aria-hidden="true" readonly>

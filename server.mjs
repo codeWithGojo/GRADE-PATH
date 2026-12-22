@@ -14,6 +14,8 @@ import {
   clearSession, saveBenchmark, getBenchmark, digest, setPassword, transaction
 } from "./server/store.mjs";
 import { createTutor } from "./server/ai.mjs";
+import { prepareQuestion, answerQuestion } from "./server/tutor-core.mjs";
+import { createDownloads } from "./server/downloads.mjs";
 import { createBillingPlans } from "./server/billing.mjs";
 import { createMailer } from "./server/mailer.mjs";
 import { issueToken, consumeToken, markVerified, exportAccount, deleteAccount } from "./server/account.mjs";
@@ -134,6 +136,7 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
   const needSchools = () => { if (!tenancy) throw new AppError(503, "School accounts aren't switched on for this GradePath server yet."); };
   const billing = createBillingPlans(db, config.payment, fetcher);
   const tutor = createTutor(db, config.ai, billing, fetcher);
+  const downloads = createDownloads(fetcher);
   const localBuild = Date.now().toString(36);
   const localLimit = limiter();
   async function limit(key, maximum, span) {
@@ -243,6 +246,20 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
         json(response, 200, await devices.sync(secret, await jsonBody(request, 2_500_000)));
         return;
       }
+      /* A linked box's study assistant. The box sends the question only, never who asked it. */
+      if (pathname === "/api/device/tutor" && method === "POST") {
+        const { device } = await devices.status(secret);
+        if (!config.ai.key || !config.ai.boxLimit || !config.ai.boxTotalLimit) throw new AppError(503, "The AI tutor is unavailable right now.");
+        const prepared = prepareQuestion(await jsonBody(request));
+        const day = new Date(Date.now() + 3_600_000).toISOString().slice(0, 10);
+        await limit("box-tutor-" + device.id + "-" + day, config.ai.boxLimit, 86_400_000);
+        await limit("box-tutor-all-" + day, config.ai.boxTotalLimit, 86_400_000);
+        let answer;
+        try { answer = await answerQuestion(prepared, config.ai, fetcher); }
+        catch { throw new AppError(502, "The tutor could not finish this request. Try again in a moment."); }
+        json(response, 200, { answer: answer.answer, sources: answer.sources, questions: answer.questions });
+        return;
+      }
       throw new AppError(404, "Page not found.");
     }
 
@@ -263,6 +280,10 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       const result = await (PUBLIC_INSTITUTION.test(pathname) ? institutions : features).publicRoute({ pathname, method, ip: clientIp(request), body: size => jsonBody(request, size), limit });
       if (!result) throw new AppError(404, "Page not found.");
       json(response, ...result);
+      return;
+    }
+    if (pathname === "/api/download/school-box" && method === "GET") {
+      json(response, 200, await downloads.schoolBox());
       return;
     }
     const user = await userFromSession(db, request);

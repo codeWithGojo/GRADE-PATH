@@ -577,6 +577,7 @@
 
   /* ---- Activity (admins) ---- */
   const ACTIONS = {
+    "study.settings": "Changed the Study room settings",
     "exam.create": "Created an exam", "exam.open": "Opened an exam", "exam.pause": "Paused an exam", "exam.resume": "Resumed an exam", "exam.extend": "Added time", "exam.close": "Closed an exam",
     "student.pause": "Paused a student", "student.resume": "Resumed a student", "student.reset-login": "Reset a student's device", "student.reset-pin": "Gave a student a new PIN",
     "students.import": "Added students", "students.roster": "Updated class lists from GradePath", "questions.import": "Imported questions",
@@ -594,7 +595,24 @@
   }
 
   /* ---- Settings ---- */
+  const ROUTES = {
+    own: "The assistant uses your school's own AI key. Students' questions are sent to OpenAI without their names.",
+    linked: "The assistant uses your school's GradePath link. Students' questions are sent to GradePath's AI provider without their names.",
+    offline: "No AI is connected, so the assistant searches GradePath's library. Connect an AI in the School Box window, under Study room."
+  };
+  function drawStudy(study) {
+    $("st-room").checked = study.room; $("st-assistant").checked = study.assistant; $("st-limit").value = study.perDay;
+    $("st-route").textContent = ROUTES[study.route] + (study.lastError ? " " + study.lastError : "");
+    const [text, tone] = { open: ["Open", "on"], exam: ["Closed for an exam", "warn"], off: ["Off", ""], unavailable: ["Not available", "off"] }[study.state];
+    $("study-state").textContent = text; $("study-state").className = "pill " + tone;
+  }
+  onSubmit("study-form", "study-status", async () => {
+    drawStudy(await api("/study", { room: $("st-room").checked, assistant: $("st-assistant").checked, perDay: Number($("st-limit").value) }));
+    return "Saved.";
+  }, "Saving…");
   function loadSettings() {
+    $("study-card").hidden = !can("admin");
+    if (can("admin")) api("/study").then(drawStudy).catch(failed);
     $("p-user").value = me.loginId || ""; status("pin-status", "");
     facts($("account-facts"), [["Name", me.name], ["Staff ID", me.loginId || "–"], ["Role", me.role]]);
   }

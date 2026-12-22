@@ -21,6 +21,16 @@ function syllabusPacks() {
   const { buildIndex, buildPack } = require(sharedPath("scripts/qbank/pack.mjs"));
   return buildIndex().subjects.map(subject => buildPack(subject.slug, { drafts: true }));
 }
+/* The study tutor used by the website (server/tutor-core.mjs). */
+export const tutorCore = await import(new URL("server/tutor-core.mjs", sharedDir));
+/* The built website for the Study room: shared/site/ in the packaged box, dist/ (npm run build) in the repo. */
+export const siteDir = () => { const folder = sharedPath(sharedDir === bundled ? "site" : "dist"); return existsSync(folder) ? folder : null; };
+/* What the offline helper searches: the questions and formulas the website already shows. */
+export function studyLibrary() {
+  const folder = sharedDir === bundled ? "site/" : "";
+  for (const name of ["learn-core.js", "learn-content.js", "formulas-more.js"]) require(sharedPath(folder + name));
+  return { questions: require(sharedPath("bank-content.js")).questions, formulas: globalThis.GradePathLearn.engineering.topics };
+}
 export function questionPack() {
   const base = require(sharedPath("bank-content.js")), packs = syllabusPacks();
   return { ...base, passages: Object.assign({}, base.passages, ...packs.map(pack => pack.passages)), questions: base.questions.concat(...packs.map(pack => pack.questions)) };

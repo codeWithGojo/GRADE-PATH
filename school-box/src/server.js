@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url";
 import { openDatabase } from "./db.js";
 import { normalLoginId } from "./credentials.js";
 import { sharedPath, questionPack } from "./shared.js";
+import { createAssistant } from "./assistant.js";
+import { createStudy } from "./study.js";
 import { createExamService, ExamError, TEMPLATES } from "./exam-service.js";
 import { studentsFromCsv, studentsFromXlsx, questionsFromCsv, questionsFromXlsx } from "./import.js";
 
@@ -15,10 +17,12 @@ const FAILED_LOGIN_WINDOW_MS = 10 * 60_000;
 const TOKEN_LIFETIME_MS = 12 * 60 * 60_000; // sign-ins expire after 12 hours (shared lab PCs)
 
 /* withQuestionPack: load GradePath's built-in questions (the real box and desktop app do; tests start empty). */
-export function createServer({ databasePath = ":memory:", schoolId = "school-1", clock = () => Date.now(), withQuestionPack = false } = {}) {
+export function createServer({ databasePath = ":memory:", schoolId = "school-1", clock = () => Date.now(), withQuestionPack = false, siteDir, fetch } = {}) {
   const box = openDatabase(databasePath);
   const service = createExamService({ ...box, schoolId, clock });
   if (withQuestionPack) service.loadQuestionPack(questionPack());
+  const assistant = createAssistant({ service, clock, fetch });
+  const study = createStudy({ service, assistant, clock, siteDir });
   const tokens = new Map();   // token -> { studentId, device }
   const staffTokens = new Map(); // token -> { staffId, role, name }
   const failures = new Map(); // LOGINID -> [timestamps]
@@ -54,7 +58,7 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
       const student = service.login(loginId, pin);
       failures.delete(key);
       const token = randomBytes(24).toString("hex");
-      tokens.set(token, { studentId: student.id, device, at: clock() });
+      tokens.set(token, { studentId: student.id, student: { id: student.id, name: student.name, loginId: student.loginId }, device, at: clock() });
       response.json({ token, student });
     } catch (error) {
       failures.set(key, [...recent, now]);
@@ -185,6 +189,15 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
   });
   app.get("/api/staff/changes", staffAuth("admin"), (request, response) => response.json(service.changes()));
 
+  /* Study room and assistant: switches for admins. The AI key is set only in the School Box window, never over the network. */
+  app.get("/api/staff/study", staffAuth("admin"), (request, response) => response.json({ ...assistant.status(), state: study.state() }));
+  app.post("/api/staff/study", staffAuth("admin"), (request, response) => {
+    assistant.saveSettings(request.body || {}, request.staff.staffId);
+    response.json({ ...assistant.status(), state: study.state() });
+  });
+  app.get("/api/study", auth, (request, response) => response.json({ state: study.state(), message: study.message(), assistant: assistant.settings().assistant }));
+  app.post("/api/study/enter", auth, (request, response) => response.json(study.ticket(request.student.student)));
+
   app.get("/api/exams", auth, (request, response) => response.json(service.examsFor(request.student.studentId)));
   app.get("/api/exams/:examId/corrections", auth,
     (request, response) => response.json(service.corrections(String(request.params.examId), request.student.studentId, { asStudent: true })));
@@ -226,7 +239,7 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
   }
 
   const api = {
-    app, service, box, signOutStaff, systemStatus: null,
+    app, service, box, assistant, study, signOutStaff, systemStatus: null,
     listen(port = 3000, host = "0.0.0.0") {
       beat = setInterval(() => service.heartbeat(), service.HEARTBEAT_MS);
       beat.unref?.();
@@ -241,6 +254,7 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
     },
     async close() {
       clearInterval(beat);
+      await study.close();
       if (this.http) await new Promise(resolve => this.http.close(resolve));
       service.heartbeat();
       box.close();
@@ -253,7 +267,9 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
 // on Windows import.meta.url is file:///C:/... while argv[1] is C:\..., so a string match never fires.
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const box = createServer({ databasePath: process.env.SCHOOL_BOX_DB || "school-box.sqlite", withQuestionPack: true });
-  await box.listen(Number(process.env.PORT) || 3000);
+  const port = Number(process.env.PORT) || 3000;
+  await box.listen(port);
+  await box.study.listen(port + 1, "0.0.0.0", port);
   console.log("GradePath School Box exam server on port " + (Number(process.env.PORT) || 3000));
   for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, async () => { await box.close(); process.exit(0); });
 }

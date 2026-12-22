@@ -263,6 +263,7 @@
           <a class="lp-more-card" href="#coding"><strong>AI Testing Lab</strong><span>Catch the bugs in software an AI wrote. No coding needed: just think like a tester.</span></a>
           <a class="lp-more-card" href="#calendar"><strong>Study calendar</strong><span>Assessments, exams and revision sessions in one month view.</span></a>
           <a class="lp-more-card" href="#practice"><strong>Mistake notebook</strong><span>Wrong answers come back for spaced review.</span></a>
+          <a class="lp-more-card" href="#download"><strong>School Box for Windows</strong><span>Run CBT exams and a study room on your school's own network, without internet.</span></a>
         </div>
       </section>
       <!-- ===== SECTION END: lp-more ===== -->
@@ -291,7 +292,7 @@
         <p class="lp-tagline">Smarter Academic Progress</p>
         <p>A study workspace for Nigerian students. Your study data stays in this browser unless you sign in and choose to sync it.</p>
       </div>
-      <nav aria-label="Product"><h2>Product</h2><a href="#overview">Workspace</a><a href="#schools">For schools</a><a href="#grades" data-enter="university">CGPA calculator</a><a href="#calendar">Study calendar</a><a href="#tutor">AI Study Pal</a></nav>
+      <nav aria-label="Product"><h2>Product</h2><a href="#overview">Workspace</a><a href="#schools">For schools</a><a href="#download">Download for Windows</a><a href="#grades" data-enter="university">CGPA calculator</a><a href="#calendar">Study calendar</a><a href="#tutor">AI Study Pal</a></nav>
       <nav aria-label="Learning"><h2>Learning</h2><a href="#history">Nigerian History</a><a href="#formulas">Formula library</a><a href="#practice">Practice</a><a href="#coding">AI Testing Lab</a></nav>
       <nav aria-label="Official exam resources"><h2>Official resources</h2><a href="https://waeconline.org.ng/e-learning/" target="_blank" rel="noopener noreferrer">WAEC e-Learning</a><a href="https://neco.gov.ng/exams/ssce-internal" target="_blank" rel="noopener noreferrer">NECO SSCE</a><a href="https://ibass.jamb.gov.ng/" target="_blank" rel="noopener noreferrer">JAMB IBASS</a></nav>
       <nav aria-label="Account"><h2>Account</h2><a href="#account">Sign in</a><a href="#account" data-create-account>Create an account</a><a href="#account">Export or delete your data</a></nav>
@@ -345,6 +346,7 @@
             <a href="#myschool">My school</a>
             <a href="#parents">Parents</a>
             <a href="#schools">For schools</a>
+            <a href="#download">Download School Box</a>
             <a href="#centres">CBT centres</a>
           </div>
         </nav>
@@ -1036,14 +1038,52 @@
         </section>
 
         <!-- Account -->
+        <section class="page" id="download" aria-labelledby="download-heading" hidden>
+          <div class="page-heading"><p class="eyebrow">GradePath School Box</p><h1 id="download-heading" tabindex="-1">Download School Box for Windows</h1><p>Turn one Windows computer into your school's exam server and study room. Students join from phones and lab computers on the same Wi-Fi or LAN.</p></div>
+          <div class="split wide-left">
+            <div class="stack">
+              <section class="card" aria-labelledby="dl-title">
+                <h2 id="dl-title">Get the installer</h2>
+                <p><a class="button primary" id="dl-link" href="https://github.com/codeWithGojo/GRADE-PATH/releases/latest" rel="noopener">Download for Windows</a></p>
+                <p class="help" id="dl-version" role="status">The newest version is on our releases page.</p>
+                <p class="notice"><strong>Windows may warn you first.</strong> The installer isn't signed with a paid certificate yet, so Windows can say "Windows protected your PC". Only continue if you downloaded it from this page: choose More info, then Run anyway.</p>
+              </section>
+              <section class="card">
+                <h2>Set it up</h2>
+                <ol class="schools-steps">
+                  <li><strong>Install and open School Box.</strong> Create the first admin with a staff ID and PIN.</li>
+                  <li><strong>Allow it on private networks.</strong> Windows Firewall asks the first time. Without this, students can't connect.</li>
+                  <li><strong>Add your students.</strong> Import a class list and print their login cards.</li>
+                  <li><strong>Share the address.</strong> Students scan the QR code or type the address shown in the window.</li>
+                </ol>
+              </section>
+            </div>
+            <div class="stack">
+              <section class="card">
+                <h2>What's inside</h2>
+                <ul class="schools-list">
+                  <li>JAMB mocks, WAEC objectives, term exams and weekly tests</li>
+                  <li>A live room, results by subject and corrections</li>
+                  <li>A Study room with practice, notes, formulas and history</li>
+                  <li>A study assistant: AI answers when connected, library answers offline</li>
+                </ul>
+                <p class="help">Practice questions are GradePath originals. Many are drafts no teacher has reviewed yet, and they are labelled.</p>
+              </section>
+              <section class="card">
+                <h2>What you need</h2>
+                <ul class="schools-list"><li>A 64-bit Windows 10 or 11 computer</li><li>About 1 GB of free space</li><li>A Wi-Fi router or LAN. Internet is only needed for updates, AI answers and copying results online.</li></ul>
+              </section>
+            </div>
+          </div>
+        </section>
         <section class="page" id="schools" aria-labelledby="schools-heading" hidden>
-          <div class="page-heading"><p class="eyebrow">GradePath School Box · in development</p><h1 id="schools-heading" tabindex="-1">For schools and tutorial centres</h1><p>Run JAMB-style CBT mocks on your own Wi-Fi or computer lab, with no internet needed during the exam, and get results the same day.</p></div>
+          <div class="page-heading"><p class="eyebrow">GradePath School Box</p><h1 id="schools-heading" tabindex="-1">For schools and tutorial centres</h1><p>Run JAMB-style CBT mocks on your own Wi-Fi or computer lab, with no internet needed during the exam, and get results the same day.</p></div>
           <!-- Daily school work. Filled by school-ops-ui.js for staff of the open school. -->
           <section class="card ws" id="school-ops" aria-labelledby="school-ops-title" hidden>
             <h2 id="school-ops-title">Run your school</h2>
             <div id="school-ops-body"></div>
           </section>
-          <p class="notice"><strong>School Box is still being built.</strong> While we finish it, we're offering free SS3 mock days to a small number of schools. Nothing below is for sale yet, and there is no charge for a mock day.</p>
+          <p class="notice"><strong>School Box is ready to try.</strong> <a href="#download">Download it for Windows</a>, or book a free SS3 mock day and we'll help you run it. Nothing below is for sale yet, and there is no charge for a mock day.</p>
           <div class="split wide-left">
             <div class="stack">
               <section class="card">
@@ -1057,12 +1097,13 @@
                 <p class="help">Mock questions are GradePath originals, not official JAMB papers, and scores are practice estimates.</p>
               </section>
               <section class="card">
-                <h2>What we're building</h2>
+                <h2>What it does</h2>
                 <ul class="schools-list">
                   <li>Exam templates: JAMB mock, WAEC objectives, term exams, weekly tests</li>
                   <li>Shuffled questions per student and one session per student</li>
                   <li>Bulk student import from Excel with printable login cards</li>
-                  <li>Item analysis, topic heatmaps per class and report cards</li>
+                  <li>Results by subject, with marked papers for corrections</li>
+                  <li>A Study room with practice, notes, formulas and an assistant</li>
                   <li>Backup to a flash drive, and sync to the cloud when you're online</li>
                 </ul>
               </section>

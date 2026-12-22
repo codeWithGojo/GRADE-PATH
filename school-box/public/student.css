@@ -44,3 +44,4 @@ dialog .actions button { flex: 1; }
 .marked-options { padding-left: 1.6em; list-style: upper-alpha; } .marked-options li { margin: 4px 0; }
 .marked-options li.key { color: var(--good); font-weight: 700; } .marked-options li.picked-wrong { color: var(--bad); text-decoration: line-through; }
 .marked .why { color: var(--ink-2); }
+.study-room { display: grid; justify-items: start; gap: var(--space-2); margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--line); }

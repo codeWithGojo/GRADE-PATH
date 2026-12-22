@@ -69,6 +69,7 @@
       const exams = await api("/exams");
       const active = exams.find(item => item.session === "active");
       if (active) return startExam(active.id);
+      showStudy();
       $("exam-list").replaceChildren(...exams.map(item => {
         const row = document.createElement("div");
         row.className = "exam-item";
@@ -87,6 +88,22 @@
     } catch (error) { if (error.message !== "signed out") status("exams-status", error.message, true); }
   }
   $("refresh-exams").addEventListener("click", listExams);
+
+  /* The Study room: GradePath's study tools on this exam server. Closed while any exam is open. */
+  async function showStudy() {
+    try {
+      const room = await api("/study");
+      $("study-room").hidden = ["off", "unavailable"].includes(room.state);
+      $("open-study").disabled = room.state !== "open";
+      $("study-text").textContent = room.state === "exam" ? "The Study room is closed while an exam is open."
+        : "Practice, notes, formulas, history" + (room.assistant ? ", a study assistant" : "") + " and your grades. Your work is saved on the school's computer.";
+    } catch { $("study-room").hidden = true; }
+  }
+  $("open-study").addEventListener("click", async () => {
+    status("study-status", "Opening…");
+    try { const { port, ticket } = await api("/study/enter", {}); location.href = location.protocol + "//" + location.hostname + ":" + port + "/enter?t=" + ticket; }
+    catch (error) { status("study-status", error.message, true); showStudy(); }
+  });
 
   /* JAMB-style exam: the student picks their own combination before the clock starts. */
   let choosing = null;

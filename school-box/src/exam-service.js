@@ -1,7 +1,7 @@
 // Exam logic for School Box on top of the shared schema. Timing and scoring reuse the web app's cbt.js engine,
 // so a mock scores the same way on a phone at home and in a school lab.
 import { randomBytes, randomInt, scryptSync, timingSafeEqual } from "node:crypto";
-import { and, asc, desc, eq, isNotNull, isNull, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNotNull, isNull, sql } from "drizzle-orm";
 import { ulid } from "ulid";
 
 import { CBT, Bank } from "./shared.js";
@@ -215,7 +215,7 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
   function login(loginId, pin) {
     const student = db.select().from(students).where(and(eq(students.schoolId, schoolId), eq(students.loginId, normalLoginId(loginId)))).get();
     if (!student || !pinMatches(pin, student.pinHash)) throw new ExamError(401, "Check your login ID and PIN. Staff sign in on the staff page (/admin.html).");
-    return { id: student.id, name: student.name, className: student.className };
+    return { id: student.id, loginId: student.loginId, name: student.name, className: student.className };
   }
 
   function createExam({ title, template = "jamb", minutes = CBT.JAMB_MINUTES, subjects, status = "draft" }) {
@@ -285,6 +285,9 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
     log(staffId, "exam.create", { examId: id, title, template });
     return id;
   }
+
+  /* While true, the Study room and its assistant stay closed for everyone. */
+  function examOpen() { return Boolean(db.select({ id: exams.id }).from(exams).where(and(eq(exams.schoolId, schoolId), inArray(exams.status, ["open", "paused"]))).get()); }
 
   function allExams() {
     return db.select().from(exams).where(eq(exams.schoolId, schoolId)).all().sort((a, b) => b.updatedAt - a.updatedAt)
@@ -859,7 +862,7 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
   }
 
   return {
-    applyRoster, cloudQueue, markCloud, noteCloudAttempt, cloudCounts, failedUploads, retryFailedUploads, setting: readMeta, saveSetting: writeMeta,
+    applyRoster, cloudQueue, markCloud, noteCloudAttempt, cloudCounts, failedUploads, retryFailedUploads, setting: readMeta, saveSetting: writeMeta, examOpen, log,
     heartbeat, HEARTBEAT_MS, addQuestions, loadQuestionPack, addStudent, login, examsFor, createExam, setExamStatus, startSession, answer, submit, resetLogin, results, corrections, view, publicQuestion,
     addStaff, listStaff, createStaff, resetStaffPin, setStaffDisabled, changeOwnPin, overview, studentProfile, staffLogin, staffCount, listAdmins, resetAdminPin, health, changes, allExams, openExam, subjectSummary, createExamFromBank, importQuestions, importStudents, resetPin, listStudents, pauseExam, resumeExam, pauseStudent, resumeStudent, extend, closeExam, reportActivity, liveView
   };

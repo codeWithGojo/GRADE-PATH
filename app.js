@@ -388,7 +388,7 @@
   function useQuota(kind) {
     let storage = null;
     try { storage = window.localStorage; } catch { /* private mode */ }
-    const plus = Boolean(window.GP?.online?.session?.()?.account?.billing?.active);
+    const plus = Boolean(window.GradePathBox || window.GP?.online?.session?.()?.account?.billing?.active);
     return window.GradePathQuota.tryUse(kind, { storage, plus });
   }
 

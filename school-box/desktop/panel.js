@@ -9,7 +9,7 @@
   const clean = error => String(error.message).replace(/^Error invoking remote method '[^']+': (Error: )?/, "");
 
   /* One screen at a time; the address keeps the place. */
-  const titles = { server: "Exam server", cloud: "GradePath online", backups: "Backups", access: "Admin access", settings: "Settings" };
+  const titles = { server: "Exam server", cloud: "GradePath online", study: "Study room", backups: "Backups", access: "Admin access", settings: "Settings" };
   function go() {
     const view = titles[location.hash.slice(1)] ? location.hash.slice(1) : "server";
     for (const panel of document.querySelectorAll("[data-panel]")) panel.hidden = panel.dataset.panel !== view;
@@ -61,6 +61,7 @@
     $("online").textContent = state.health.online;
     $("writing").textContent = state.health.writing;
     $("disk").textContent = gb(state.health.diskFreeBytes);
+    $("study-pill").textContent = ROOM[state.study][0]; $("study-pill").className = "pill " + ROOM[state.study][1];
     $("backup-folder").textContent = state.backup.folder ? "Backing up to: " + state.backup.folder : "No backup folder chosen yet.";
     $("backup-dot").hidden = Boolean(state.backup.folder);
     $("backup-dot").title = "No backup folder chosen";
@@ -198,6 +199,30 @@
   });
   cloud(() => window.box.cloudStatus());
   setInterval(() => window.box.cloudStatus().then(renderCloud).catch(() => {}), 5000);
+
+  /* Study room and assistant. The key goes straight to the app, which encrypts it; this page never gets it back. */
+  const AI = {
+    own: ["Using your key", "on", "Questions go to OpenAI with your school's key, without students' names."],
+    linked: ["Using GradePath", "on", "Questions go through your school's GradePath link, without students' names. Add your own key to use that instead."],
+    offline: ["Offline answers only", "warn", "No AI is connected. The assistant searches GradePath's own questions and formulas instead. For AI answers, add an OpenAI key here or link this computer under GradePath online."]
+  };
+  const ROOM = { open: ["Open", "on"], exam: ["Closed for an exam", "warn"], off: ["Off", ""], unavailable: ["Not running", "off"] };
+  function renderAi(ai) {
+    const [text, tone, about] = ai.assistant ? AI[ai.route] : ["Off", "", "The assistant is switched off on the staff page, under Settings."];
+    $("ai-pill").textContent = text; $("ai-pill").className = "pill " + tone;
+    $("ai-text").textContent = about + (ai.lastError ? " " + ai.lastError : "");
+    $("ai-remove").hidden = !ai.keySaved;
+  }
+  $("ai-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const key = $("ai-key").value; $("ai-key").value = "";
+    try { renderAi(await window.box.saveAiKey(key)); say("ai-status", "Key saved."); } catch (error) { say("ai-status", clean(error), true); }
+  });
+  $("ai-remove").addEventListener("click", async () => {
+    if (await ask({ title: "Remove the AI key?", text: "The assistant stops using it straight away.", action: "Remove key", danger: true })) { renderAi(await window.box.saveAiKey("")); say("ai-status", "Key removed."); }
+  });
+  const loadAi = () => window.box.aiStatus().then(renderAi).catch(() => {});
+  loadAi(); setInterval(loadAi, 5000);
 
   go();
   act(() => window.box.status());
