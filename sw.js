@@ -17,7 +17,7 @@ self.addEventListener("activate", event => {
   })());
 });
 /* Page addresses (/nigerian-history, /formulas …) are all the same app: offline, serve the cached shell. */
-const pagePaths = ["/workspace","/cgpa-calculator","/school-results","/exam-prep","/final-year-projects","/study-room","/study-calendar","/jamb-cbt","/question-library","/practice","/ai-testing-lab","/study-pal","/nigerian-history","/formulas","/for-schools","/parents","/my-school","/apply","/cbt-centres","/exam-hall","/account"];
+const pagePaths = ["/workspace","/cgpa-calculator","/school-results","/exam-prep","/final-year-projects","/study-room","/study-calendar","/jamb-cbt","/question-library","/practice","/ai-testing-lab","/study-pal","/nigerian-history","/formulas","/for-schools","/download","/parents","/my-school","/apply","/cbt-centres","/exam-hall","/account"];
 self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (event.request.mode === "navigate" && url.origin === self.location.origin && pagePaths.includes(url.pathname.replace(/\/$/, ""))) {

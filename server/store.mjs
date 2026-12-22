@@ -5,6 +5,9 @@ import { promisify } from "node:util";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { migrate } from "./migrations.mjs";
+import { AppError, clean } from "./app-error.mjs";
+
+export { AppError, clean };
 
 const scrypt = promisify(deriveKey);
 const sessionAge = 14 * 24 * 60 * 60;
@@ -58,14 +61,6 @@ export function needsRehash(stored) {
 // Compared against when the email has no account, so a missing account takes as long as a wrong password.
 let decoyHash = null;
 
-export class AppError extends Error {
-  constructor(status, message) {
-    super(message);
-    this.status = status;
-  }
-}
-
-export const clean = (value, max = 120) => typeof value === "string" ? value.trim().slice(0, max) : "";
 export const digest = value => createHash("sha256").update(value).digest("hex");
 
 export async function transaction(db, callback) {

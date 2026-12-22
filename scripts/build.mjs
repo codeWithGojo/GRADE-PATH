@@ -1,8 +1,11 @@
 // Explicit public-file allowlist keeps server code, tests, data and secrets off the site.
 import { mkdir, copyFile, rm, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from "node:crypto";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 const root = new URL('../', import.meta.url);
-const output = new URL('dist/', root);
+/* Another folder can be given: School Box packs its own copy of the site (school-box/scripts/copy-shared.js). */
+const output = process.argv[2] ? pathToFileURL(resolve(process.argv[2]) + '/') : new URL('dist/', root);
 // Windows can lock a file for a moment (antivirus, indexing), so try again before giving up.
 await rm(output, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
 await mkdir(new URL('vendor/fonts/', output), { recursive: true });
@@ -39,6 +42,8 @@ for (const route of routes) {
   await mkdir(new URL("." + route.path + "/", output), { recursive: true });
   await writeFile(new URL("." + route.path + "/index.html", output), html);
 }
+/* Page ids and addresses, for School Box's Study room. */
+await writeFile(new URL("pages.json", output), JSON.stringify(routes.map(({ page, path }) => ({ page, path }))) + "\n");
 const urls = ["/", ...routes.filter(route => !["account", "parents", "myschool", "exam"].includes(route.page)).map(route => route.path)];
 await writeFile(new URL("sitemap.xml", output), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + urls.map(path => "  <url><loc>" + site + path + "</loc><changefreq>weekly</changefreq></url>").join("\n") + "\n</urlset>\n");

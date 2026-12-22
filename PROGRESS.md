@@ -3,7 +3,7 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: answer-faster guide, Government and CRS (22 Dec 2026)
-- **Branch:** `feat/exam-speed-guide`, with `main` (0.2.2) merged in. Owner said "Merge and publish" on 22 Dec 2026: goes to `main` and out as School Box 0.2.3 (tag `school-box-v0.2.3`).
+- **Branch:** `feat/exam-speed-guide`, with School Box 0.3.0 merged in. Owner said "Merge and publish" on 22 Dec 2026: goes to `main` and out as School Box 0.3.1 (tag `school-box-v0.3.1`; 0.2.3 was never released because 0.3.0 went out first).
 - **Released:** School Box 0.2.1 is published on GitHub Releases with the 1,910 questions.
 - **Done:** `school-box/public/guide.html` teaches the exam keys and a time plan; linked from sign-in and "Your exams"; key reminder under the exam buttons on computers.
   The guide shows `public/media/exam-keys.mp4` when that file exists and leaves the lesson out when it doesn't.
@@ -11,6 +11,26 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Video:** in `school-box/public/media` (2:47, 3.5 MB, captions at the top); made in a cloud session (branch `feat/exam-keys-video`, merged here), not on the owner's PC (low memory, crashes). No screen recording, by the owner's instruction: still pictures plus voice.
 - **Checked:** lint 0 failed, site tests 232/232, School Box non-browser tests 57/57, build OK. School Box browser tests not run (memory); CI skips them too.
 - **Exact next step:** Government batch 7 and CRS batch 7 (420 and 432 left to reach 800). Start them on a new branch from `main`.
+
+## Earlier checkpoint: School Box 0.3.0 release (22 Dec 2026)
+- **Branch:** `feat/school-box-0.3.0`, cut from `main` @ `f3491e7`. Only the version number and these notes. Tag: `school-box-v0.3.0`.
+- **Done:** pull request 28 (Study room, assistant, `/download`) merged into `main` at the owner's request and live on the site.
+- **Checked on 0.3.0:** lint 191 files, site 235, School Box 75 + startup 2 + desktop app 1, none skipped.
+- **Exact next step:** confirm the release workflow published the installer, then merge this branch so `main` also says 0.3.0.
+- **Open:** no OpenAI key on the site; school accounts are off in production, so the assistant can't use the GradePath link there yet.
+
+## Earlier checkpoint: Study room, assistant and installer download (22 Dec 2026)
+- **Branch:** `feat/school-box-complete` = `main` @ `a39681b` + `feat/school-box-results-corrections` + this work. Not pushed, not merged.
+- **Done:** School Box serves GradePath's study tools offline in a Study room (see `docs/SCHOOL_BOX_STUDY_ROOM.md`), with a study assistant
+  (school's own OpenAI key, or the GradePath link through `POST /api/device/tutor`, or library answers offline). It closes while any exam is open.
+  The site has `/download`, linked to the newest GitHub release. Results by subject and corrections work in the redesigned staff page.
+  The owner's account was made site admin in the production database (role only; no schema change).
+- **Not in the box on purpose:** accounts, payments, parents, school, centre and exam-hall pages: they need the online service.
+- **Exact next step:** owner's OK to push and open a pull request; merge; then bump `school-box/package.json` to **0.3.0** and push tag `school-box-v0.3.0`.
+  The download page lists the new features only when the published version is 0.3.0 or later (`data-from` in `index.html`).
+- **Open:** live AI needs an OpenAI key in Vercel or in School Box (costs money); no real AI call has been tested. Likely merge conflicts with
+  `feat/exam-speed-guide` in `school-box/public/index.html` and `student.css`, and with `feat/school-box-0.2.2`.
+- **Browser tests** need Playwright on `NODE_PATH`; without it they skip.
 
 ## Earlier checkpoint: the question bank in School Box (22 Dec 2026)
 - **Branch:** `feat/school-box-question-bank`, cut from `main` @ `f523035`, pushed. Not merged.

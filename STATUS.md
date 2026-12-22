@@ -3,6 +3,16 @@
 Source of truth: "GradePath product roadmap" (Claude Doc). Audited 15 Dec 2026 against `main` @ `3c69a01`; Phase 1 rows updated for branch `feat/phase-1-exam-core`.
 Status words: **Done** (built and tested), **Partial** (some of it exists), **Not started**.
 
+## School Box study tools (merged, pull request 28)
+
+| Item | Status | Where |
+|---|---|---|
+| Study room (site tools offline, saved per student) | Done | `docs/SCHOOL_BOX_STUDY_ROOM.md` |
+| Study assistant | Done; needs an OpenAI key for live AI | `school-box/src/assistant.js`, `server/tutor-core.mjs` |
+| Results by subject and corrections | Done | `school-box/public/admin.js` |
+| Installer download page | Done | `/download`, `server/downloads.mjs` |
+| New installer with these features | Released with tag `school-box-v0.3.0` | version 0.3.0 |
+
 ## Upgrade of 22 Dec 2026 (branch `feat/upgrade-1-school-box`, not merged)
 
 | Item | Status | Where |

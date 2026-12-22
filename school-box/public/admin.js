@@ -318,7 +318,10 @@
   function drawLive(live) {
     const list = live.students, focused = document.activeElement?.dataset?.key; // redrawn every 5 s: keep the keyboard where it was
     const online = list.filter(x => x.online).length, done = list.filter(x => x.status === "submitted").length;
-    status("live-summary", list.length + " started · " + online + " online · " + done + " submitted" + (live.exam.paused ? " · EXAM PAUSED" : ""));
+    const closed = live.exam.status === "closed";
+    $("live-where").textContent = closed ? "Stopped at" : "Now on";
+    if (closed) clearInterval(liveTimer);
+    status("live-summary", closed ? "This exam is closed. " + done + " submitted and marked." : list.length + " started · " + online + " online · " + done + " submitted" + (live.exam.paused ? " · EXAM PAUSED" : ""));
     const keyed = (key, node) => { node.dataset.key = key; return node; };
     const actions = [];
     if (live.exam.status === "draft") actions.push(keyed("open", button("Open exam", () => act("/open"), "primary")));
@@ -380,16 +383,65 @@
       const label = i * 10 + "–" + (i === 9 ? 100 : i * 10 + 9);
       return el("div", { title: label + "%: " + plural(count, "paper") }, el("div", { className: "plot" }, ...(count ? [el("b", { textContent: count }), bar] : [])), el("small", { textContent: label }));
     }));
-    $("result-rows").replaceChildren(...rows.map((row, i) => el("tr", {}, el("td", { textContent: row.position }), el("td", {}, button(row.name, () => openProfile(row.studentId), "name")),
-      el("td", { textContent: row.loginId }), el("td", { textContent: row.score + " / " + row.maxScore }), el("td", { textContent: scores[i] + "%" }))));
+    /* JAMB students choose their own subjects, so the columns are every subject anyone took, Use of English first. */
+    const names = resultSubjects(rows);
+    const head = (text, className = "") => el("th", { scope: "col", textContent: text, className });
+    $("result-head").replaceChildren(head("Position"), head("Student"), head("Login ID"), ...names.map(name => head(name, "num")), head("Score", "num"), head("Percent", "num"), el("th", { scope: "col" }, el("span", { className: "sr-only", textContent: "Actions" })));
+    $("result-rows").replaceChildren(...rows.map((row, i) => {
+      const by = new Map(row.subjects.map(subject => [subject.name, subject]));
+      const open = button("Corrections", () => showCorrections(exam, row).catch(failed)); open.setAttribute("aria-label", "Corrections for " + row.name);
+      return el("tr", {}, el("td", { textContent: row.position }), el("td", {}, button(row.name, () => openProfile(row.studentId), "name")), el("td", { textContent: row.loginId }),
+        ...names.map(name => { const subject = by.get(name); return el("td", { className: "num", textContent: subject ? subject.score : "–", title: subject ? subject.correct + " of " + subject.total + " correct" : "" }); }),
+        el("td", { className: "num", textContent: row.score + " / " + row.maxScore }), el("td", { className: "num", textContent: scores[i] + "%" }), el("td", {}, open));
+    }));
+    $("corrections-card").hidden = true; marked = null;
     empty("results-empty", !rows.length, exam ? "No papers have been submitted for this exam yet." : "Results appear here after students submit an exam.", exam ? null : link("#/exams", "See exams"));
   }
+  const resultSubjects = rows => [...new Set(rows.flatMap(row => row.subjects.map(subject => subject.name)))]
+    .sort((a, b) => (b === "Use of English") - (a === "Use of English") || a.localeCompare(b));
   $("print-results").addEventListener("click", () => window.print());
+
+  /* One student's marked paper. Question text goes through bank.js richHtml, which escapes it before adding maths. */
+  const B = window.GradePathBank, LETTERS = "ABCDE";
+  const rich = (tag, value, className = "") => el(tag, { className, innerHTML: B.richHtml(value) });
+  let marked = null;
+  async function showCorrections(exam, row) {
+    marked = await api("/exams/" + exam.id + "/students/" + row.studentId + "/corrections");
+    $("corrections-card").hidden = false;
+    $("corrections-title").textContent = "Corrections: " + marked.student.name;
+    status("corrections-summary", marked.exam.title + " · " + marked.student.loginId + " · Total " + marked.score + " / " + marked.maxScore);
+    drawCorrections();
+    $("corrections-title").focus({ preventScroll: true }); $("corrections-card").scrollIntoView();
+  }
+  function drawCorrections() {
+    if (!marked) return;
+    const onlyWrong = $("corrections-wrong").checked;
+    $("corrections-body").replaceChildren(...marked.subjects.map(subject => {
+      const shown = subject.questions.filter(q => !onlyWrong || !q.correct);
+      return el("section", { className: "subject-block" },
+        el("h3", { textContent: subject.name + " · " + subject.score + " / 100 · " + subject.correct + " of " + subject.total + " correct, " + (subject.total - subject.answered) + " skipped" }),
+        ...(shown.length ? shown.map(q => {
+          if (q.missing) return el("div", { className: "marked" }, "Question " + q.number + " is no longer in the bank.");
+          const verdict = q.correct ? "Correct" : q.given === null ? "Not answered. Answer " + LETTERS[q.answer] : "Chose " + LETTERS[q.given] + ". Answer " + LETTERS[q.answer];
+          const card = el("div", { className: "marked" }, el("p", {}, el("strong", { textContent: "Question " + q.number + " " }), el("span", { className: "pill " + (q.correct ? "on" : q.given === null ? "warn" : "off"), textContent: verdict }), " ", el("small", { textContent: q.topic || "" })));
+          if (q.passage) card.append(rich("p", q.passage.text, "passage"));
+          card.append(rich("div", q.stem, "stem"));
+          if (q.image) card.append(el("img", { alt: q.image.alt, src: q.image.src }));
+          card.append(el("ol", {}, ...q.options.map((option, i) => { const line = rich("li", option, i === q.answer ? "key" : i === q.given ? "picked-wrong" : ""); if (i === q.answer) line.append(" ✓"); else if (i === q.given) line.append(" ✗"); return line; })));
+          if (q.explanation) card.append(rich("p", q.explanation, "why"));
+          return card;
+        }) : [el("p", { className: "hint", textContent: "All correct." })]));
+    }));
+  }
+  $("corrections-wrong").addEventListener("change", drawCorrections);
+  $("close-corrections").addEventListener("click", () => { $("corrections-card").hidden = true; marked = null; });
+  $("print-corrections").addEventListener("click", () => { document.body.classList.add("printing-corrections"); window.print(); document.body.classList.remove("printing-corrections"); });
   /* A cell that starts like a formula is quoted, so a student's name can't run in the teacher's spreadsheet. */
   const csvCell = value => { const text = String(value ?? ""); return '"' + (/^[=+\-@\t\r]/.test(text) ? "'" + text : text).replace(/"/g, '""') + '"'; };
   $("export-results").addEventListener("click", () => {
     const { exam, rows } = resultSet;
-    const table = [["Position", "Student", "Login ID", "Score", "Out of", "Percent"], ...rows.map(r => [r.position, r.name, r.loginId, r.score, r.maxScore, percent(r.score, r.maxScore)])];
+    const names = resultSubjects(rows);
+    const table = [["Position", "Student", "Login ID", ...names, "Score", "Out of", "Percent"], ...rows.map(r => [r.position, r.name, r.loginId, ...names.map(name => r.subjects.find(s => s.name === name)?.score ?? ""), r.score, r.maxScore, percent(r.score, r.maxScore)])];
     const url = URL.createObjectURL(new Blob(["﻿" + table.map(row => row.map(csvCell).join(",")).join("\r\n")], { type: "text/csv" }));
     el("a", { href: url, download: (exam.title.replace(/[^\w -]+/g, "").trim() || "Exam") + " results.csv" }).click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -525,6 +577,7 @@
 
   /* ---- Activity (admins) ---- */
   const ACTIONS = {
+    "study.settings": "Changed the Study room settings",
     "exam.create": "Created an exam", "exam.open": "Opened an exam", "exam.pause": "Paused an exam", "exam.resume": "Resumed an exam", "exam.extend": "Added time", "exam.close": "Closed an exam",
     "student.pause": "Paused a student", "student.resume": "Resumed a student", "student.reset-login": "Reset a student's device", "student.reset-pin": "Gave a student a new PIN",
     "students.import": "Added students", "students.roster": "Updated class lists from GradePath", "questions.import": "Imported questions",
@@ -542,7 +595,25 @@
   }
 
   /* ---- Settings ---- */
+  const ROUTES = {
+    own: "The assistant uses your school's own AI key. Students' questions are sent to OpenAI without their names.",
+    linked: "The assistant uses your school's GradePath link. Students' questions are sent to GradePath's AI provider without their names.",
+    offline: "No AI is connected, so the assistant searches GradePath's library. Connect an AI in the School Box window, under Study room."
+  };
+  function drawStudy(study) {
+    $("study-card").hidden = !can("admin");
+    $("st-room").checked = study.room; $("st-assistant").checked = study.assistant; $("st-limit").value = study.perDay;
+    $("st-route").textContent = ROUTES[study.route] + (study.lastError ? " " + study.lastError : "");
+    const [text, tone] = { open: ["Open", "on"], exam: ["Closed for an exam", "warn"], off: ["Off", ""], unavailable: ["Not available", "off"] }[study.state];
+    $("study-state").textContent = text; $("study-state").className = "pill " + tone;
+  }
+  onSubmit("study-form", "study-status", async () => {
+    drawStudy(await api("/study", { room: $("st-room").checked, assistant: $("st-assistant").checked, perDay: Number($("st-limit").value) }));
+    return "Saved.";
+  }, "Saving…");
   function loadSettings() {
+    $("study-card").hidden = true; // shown once filled in, so Save can't switch everything off
+    if (can("admin")) api("/study").then(drawStudy).catch(failed);
     $("p-user").value = me.loginId || ""; status("pin-status", "");
     facts($("account-facts"), [["Name", me.name], ["Staff ID", me.loginId || "–"], ["Role", me.role]]);
   }

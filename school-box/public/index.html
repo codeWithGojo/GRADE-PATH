@@ -34,6 +34,12 @@
       <p class="status" id="exams-status" role="status"></p>
       <button type="button" id="refresh-exams">Refresh</button>
       <p class="staff-link">New to CBT? <a href="/guide.html">Learn the keys and how to answer faster</a>.</p>
+      <div class="study-room" id="study-room" hidden>
+        <h2>Study room</h2>
+        <p id="study-text"></p>
+        <button type="button" id="open-study">Open the Study room</button>
+        <p class="status" id="study-status" role="status"></p>
+      </div>
     </section>
     <section id="choose" class="card" hidden>
       <h1 id="choose-title">Choose your subjects</h1>
@@ -61,8 +67,16 @@
     <section id="done" class="card" hidden>
       <h1>Exam submitted</h1>
       <p class="score" id="score"></p>
-      <p>Your answers are saved on the school's exam computer. Your teacher will share the full results.</p>
+      <p>Your answers are saved on the school's exam computer. Your teacher will share the full results. Once the exam is closed for everyone, press <strong>See corrections</strong> under your exams to go through each question.</p>
       <button type="button" id="back">Back to my exams</button>
+    </section>
+    <section id="review" class="card" hidden>
+      <h1 id="review-title">Corrections</h1>
+      <p class="score" id="review-score"></p>
+      <p id="review-subjects"></p>
+      <label class="review-filter"><input type="checkbox" id="review-wrong"> Show only the ones I got wrong or skipped</label>
+      <div id="review-body"></div>
+      <button type="button" id="review-back">Back to my exams</button>
     </section>
   </main>
   <dialog id="submit-dialog" aria-labelledby="submit-title">
