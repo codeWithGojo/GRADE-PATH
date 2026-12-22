@@ -9,6 +9,13 @@
 | Storage encryption at rest | Neon-managed (AWS) |
 | Restore drill | **Passed**: branch `restore-test-20261221` created from `production` at 2026-12-21T00:00Z; migrations 1–3, 2 users, 1 session — matches production. Production untouched. |
 
+## Drill of 22 Dec 2026: passed
+
+Branch `upgrade-verify-20261222` was created from `production` as of 10:30:00 UTC. Created 12:21:29, checked 12:22:14, about
+45 seconds. It held migration version 9, 2 users, 1 session, 0 payments, 0 schools and 85 policies, matching production.
+This measures the database restore only. It does not include repointing the site, which was not rehearsed.
+The branch is disposable and may be deleted. The 6-hour window and the absence of snapshots are unchanged.
+
 ## Objectives
 
 | | Target now | Recommended once schools are live |
