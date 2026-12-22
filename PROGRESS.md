@@ -411,3 +411,8 @@ Order chosen by Claude (owner said "your choice"):
 - Done: new logo in the web app, School Box, browser tab, phone icons, program icon and startup screen. Guide: `docs/BRAND.md`.
 - Checked: lint, 231 tests, School Box 68, build, 21-page smoke, browser test, a local Windows package.
 - Pull request 25. Owner approved merging it and publishing School Box 0.2.1 (tag `school-box-v0.2.1` on main after the merge).
+
+## 2026-12-22: School Box 0.2.2 (branch feat/school-box-0.2.2)
+- Pull request 25 (logo) is merged. School Box 0.2.1 was released from the question bank merge just before it, so it has no logo.
+- 0.2.2 is main plus the version number: question bank, logo and the draft-first release workflow.
+- Next: owner OK, merge, then push the tag `school-box-v0.2.2` on main.
