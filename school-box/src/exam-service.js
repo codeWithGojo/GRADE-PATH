@@ -1,7 +1,7 @@
 // Exam logic for School Box on top of the shared schema. Timing and scoring reuse the web app's cbt.js engine,
 // so a mock scores the same way on a phone at home and in a school lab.
 import { randomBytes, randomInt, scryptSync, timingSafeEqual } from "node:crypto";
-import { and, asc, desc, eq, isNotNull, isNull } from "drizzle-orm";
+import { and, asc, desc, eq, isNotNull, isNull, sql } from "drizzle-orm";
 import { ulid } from "ulid";
 
 import { CBT, Bank } from "./shared.js";
@@ -116,14 +116,21 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
       if (problems.length) throw new ExamError(400, "Question " + (q.id || "?") + ": " + problems.join(", "));
       const data = JSON.stringify(q.passageId ? { ...q, passage: { title: String(passages[q.passageId].title), text: String(passages[q.passageId].text) } } : q);
       db.insert(questions).values({ id: q.id, schoolId: pack ? null : schoolId, subject: q.subject, topic: q.topic, type: q.type, data, updatedAt: now })
-        .onConflictDoUpdate({ target: questions.id, set: { data, subject: q.subject, topic: q.topic, updatedAt: now } }).run();
+        .onConflictDoUpdate({ target: questions.id, set: { data, subject: q.subject, topic: q.topic, type: q.type, updatedAt: now } }).run();
     }
   }
 
   /* GradePath's built-in questions (schoolId null = "question pack"). Loaded every time the box starts, so a new
-     box can run a mock without importing anything, and app updates refresh the pack. School questions are untouched. */
+     box can run a mock without importing anything, and app updates refresh the pack. A question dropped from the pack (say, a teacher rejected it) is retired: no new exam uses it,
+     while exams already made with it still work. School questions are untouched. */
   function loadQuestionPack(content) {
-    db.transaction(() => addQuestions(content.questions, content.passages, { pack: true }));
+    const current = new Set(content.questions.map(q => q.id));
+    db.transaction(() => {
+      addQuestions(content.questions, content.passages, { pack: true });
+      for (const row of db.select({ id: questions.id }).from(questions).where(isNull(questions.schoolId)).all()) {
+        if (!current.has(row.id)) db.update(questions).set({ type: "retired", updatedAt: clock() }).where(eq(questions.id, row.id)).run();
+      }
+    });
     return content.questions.length;
   }
 
@@ -240,12 +247,18 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
     return { required: rules.firstSubject, pick: rules.subjects - 1, options: names.filter(name => name !== rules.firstSubject) };
   }
 
+  /* unreviewed: GradePath's own questions that no teacher has checked yet (a school's own questions are its business). */
   function subjectSummary() {
     const counts = new Map();
-    for (const row of db.select({ subject: questions.subject, type: questions.type }).from(questions).all()) {
-      if (row.type === "objective") counts.set(row.subject, (counts.get(row.subject) || 0) + 1);
+    const review = sql`json_extract(${questions.data}, '$.review.status')`;
+    for (const row of db.select({ subject: questions.subject, type: questions.type, schoolId: questions.schoolId, review }).from(questions).all()) {
+      if (row.type !== "objective") continue;
+      const entry = counts.get(row.subject) || { subject: row.subject, count: 0, unreviewed: 0 };
+      entry.count += 1;
+      if (row.schoolId === null && row.review !== "reviewed") entry.unreviewed += 1;
+      counts.set(row.subject, entry);
     }
-    return [...counts].map(([subject, count]) => ({ subject, count })).sort((a, b) => a.subject.localeCompare(b.subject));
+    return [...counts.values()].sort((a, b) => a.subject.localeCompare(b.subject));
   }
 
   /* Builds an exam from the question bank using a template's rules. */

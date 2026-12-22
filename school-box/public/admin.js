@@ -265,6 +265,9 @@
     $("c-template").replaceChildren(...Object.entries(bank.templates).map(([key, t]) => new Option(t.label, key)));
     $("c-subjects").replaceChildren(...bank.subjects.map(({ subject, count }) => el("label", {}, el("input", { type: "checkbox", value: subject }), subject, el("small", { textContent: count }))));
     if (!bank.subjects.length) $("c-subjects").append(el("p", { className: "hint" }, "There are no questions on this server yet. ", link("#/questions", "Import a question sheet", "")));
+    const unreviewed = bank.subjects.reduce((sum, row) => sum + row.unreviewed, 0);
+    $("c-unreviewed").hidden = !unreviewed;
+    $("c-unreviewed").replaceChildren(plural(unreviewed, "GradePath question") + " here " + (unreviewed === 1 ? "has" : "have") + " not been reviewed by a teacher yet. Use them for practice, and don't rely on them alone for marks that count. ", link("#/questions", "See each subject", ""));
     templateChanged();
   }
   /* JAMB mock: students pick their own combination, so every subject starts ticked and Use of English is always in. */
@@ -483,7 +486,7 @@
   async function loadQuestions(id, still = () => true) {
     await loadBank();
     if (!still()) return;
-    $("question-rows").replaceChildren(...bank.subjects.map(row => el("tr", {}, el("td", { textContent: row.subject }), el("td", { textContent: row.count.toLocaleString() }))));
+    $("question-rows").replaceChildren(...bank.subjects.map(row => el("tr", {}, el("td", { textContent: row.subject }), el("td", { textContent: row.count.toLocaleString() }), el("td", { textContent: row.unreviewed.toLocaleString() }))));
     $("question-total").textContent = plural(bank.subjects.reduce((sum, row) => sum + row.count, 0), "question") + " in " + plural(bank.subjects.length, "subject");
     empty("questions-empty", !bank.subjects.length, "No questions yet. Import a sheet above.");
   }

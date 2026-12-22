@@ -92,6 +92,33 @@ test("without the pack, a JAMB mock with nothing ticked explains what is missing
   } finally { db.close(); }
 });
 
+test("the real box carries the syllabus question bank and says how much of it no teacher has reviewed", () => {
+  const server = createServer({ withQuestionPack: true });
+  const summary = server.service.subjectSummary();
+  for (const subject of ["Government", "History", "Computer Studies", "Agricultural Science"]) {
+    const row = summary.find(s => s.subject === subject);
+    assert.ok(row?.count >= 40, subject + " can fill a JAMB paper");
+    assert.ok(row.unreviewed <= row.count);
+  }
+  assert.ok(summary.find(s => s.subject === "Use of English").count >= 60);
+});
+
+test("a question dropped from the pack leaves new exams but stays in exams already made", () => {
+  const { db, service, kid } = box();
+  try {
+    const all = service.subjectSummary().find(s => s.subject === "Physics");
+    assert.equal(all.unreviewed, objective.filter(q => q.subject === "Physics" && q.review?.status !== "reviewed").length);
+    const examId = service.createExamFromBank({ title: "Before", template: "weekly", subjectNames: ["Music"] });
+    service.openExam(examId);
+    const music = objective.filter(q => q.subject === "Music"), before = service.startSession(examId, kid, "dev-1").questions.length;
+    service.loadQuestionPack({ ...content, questions: content.questions.filter(q => q.id !== music[0].id) });
+    assert.equal(service.subjectSummary().find(s => s.subject === "Music").count, music.length - 1);
+    assert.equal(service.startSession(examId, kid, "dev-1").questions.length, before);
+    service.loadQuestionPack(content);
+    assert.equal(service.subjectSummary().find(s => s.subject === "Music").count, music.length, "it returns when the pack has it again");
+  } finally { db.close(); }
+});
+
 test("over the LAN: the real box loads the pack, the student sends their picks to /api/session/start", async () => {
   const server = createServer({ withQuestionPack: true });
   const http = await server.listen(0, "127.0.0.1");

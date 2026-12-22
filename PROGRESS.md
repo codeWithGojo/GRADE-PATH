@@ -2,7 +2,16 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: question bank, set books and second English round (22 Dec 2026)
+## Latest checkpoint: the question bank in School Box (22 Dec 2026)
+- **Branch:** `feat/school-box-question-bank`, cut from `main` @ `f523035`, pushed. Not merged.
+- **Done:** School Box now carries all 1,910 syllabus questions (2,062 with the built-in ones, 20 subjects), at the owner's request.
+  They keep the "draft" label; the staff page shows how many are not yet reviewed. The website still gets published questions only (0).
+  App ids now start with `QB-`, because 21 bank ids matched older built-in questions and would have replaced them.
+  A question dropped from the bank is retired on installed boxes: no new exam uses it, old exams keep it.
+- **Checked:** a 180-question JAMB mock (English, Government, History, Literature) in a real browser; site tests 230/230, School Box 69 passed, 1 skipped.
+- **Exact next step:** owner's OK to merge, then release School Box 0.2.1 (0.2.0 was released without these questions).
+
+## Earlier checkpoint: question bank, set books and second English round (22 Dec 2026)
 - **Branch:** `feat/jamb-question-bank`, pushed to GitHub. Pull request 22 was merged into `main` on 22 Dec 2026 (`6839cca`) at the owner's request, and Vercel deployed it. To undo: revert that merge commit. Start the next work on a new branch from `main`.
 - **CI fix:** `school-box-windows.yml` and `school-box-release.yml` had two steps joined on one line (invalid YAML), so GitHub reported a failed run on every push. Split again; two outdated `admin-ui` tests fixed too.
 - **Done:** 1,657 more questions, 1,910 in all, **0 approved, 0 published**. Use of English 298 (99 on *Wounds to Wings*, the full share; batch 4 is cloze and oral forms), Mathematics 129, Physics 139, Chemistry 122, Biology 123, Economics 60, Government 64, Commerce 60, Principles of Accounts 55, CRS 66, Geography 56, Agricultural Science 70, History 67, Islamic Studies 57, Computer Studies 58, Home Economics 62, Physical and Health Education 64, Art 53, Music 64,

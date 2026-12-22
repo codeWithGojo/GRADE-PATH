@@ -12,10 +12,16 @@ const require = createRequire(import.meta.url);
 export const CBT = require(sharedPath("cbt.js"));
 export const Bank = require(sharedPath("bank.js"));
 /* GradePath's own labelled questions (bank-content.js, which includes the JAMB-style set in bank-jamb.js). */
-/* The packaged box also carries the published syllabus questions (shared/qbank/, written by copy-shared.js). */
+/* Plus the syllabus question bank: shared/qbank/ in the packaged box (written by copy-shared.js), read straight from
+   GradePath-Question-Bank/ when the box runs from the repo. */
+function syllabusPacks() {
+  const folder = sharedPath("qbank");
+  if (existsSync(folder)) return readdirSync(folder).filter(name => name.endsWith(".json") && name !== "index.json").map(name => JSON.parse(readFileSync(folder + "/" + name, "utf8")));
+  if (sharedDir !== repo) return [];
+  const { buildIndex, buildPack } = require(sharedPath("scripts/qbank/pack.mjs"));
+  return buildIndex().subjects.map(subject => buildPack(subject.slug, { drafts: true }));
+}
 export function questionPack() {
-  const base = require(sharedPath("bank-content.js")), folder = sharedPath("qbank");
-  if (!existsSync(folder)) return base;
-  const packs = readdirSync(folder).filter(name => name.endsWith(".json") && name !== "index.json").map(name => JSON.parse(readFileSync(folder + "/" + name, "utf8")));
+  const base = require(sharedPath("bank-content.js")), packs = syllabusPacks();
   return { ...base, passages: Object.assign({}, base.passages, ...packs.map(pack => pack.passages)), questions: base.questions.concat(...packs.map(pack => pack.questions)) };
 }
