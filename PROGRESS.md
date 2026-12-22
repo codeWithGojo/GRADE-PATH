@@ -324,3 +324,11 @@ Order chosen by Claude (owner said "your choice"):
   .github/workflows/school-box-release.yml builds and publishes the installer.
 - Open: owner reports staff login refusing a correct PIN; not reproduced here (login works in a browser test).
   Most likely the 10-minute lockout after 8 wrong PINs. Waiting for the exact message.
+
+## 2026-12-22: Phase 7 academic intelligence (branch feat/phase-7-academic-intelligence)
+- Done: `GET /api/schools/:id/insights` (owner/admin or the class's form teacher) and a "Class insights" section on the
+  For schools page. No schema change. 172 tests, lint and build pass on Node 24. Screen checked with sample data only,
+  not against a real database.
+- Defaults to confirm with the owner (`RULES` in `server/intelligence-calc.mjs`): weak topic under 50% with 10+ answers;
+  at risk under a 40 average or down 10+ points since the last term.
+- Next: owner review, try it on a test database, then Phase 8 (platform admin).

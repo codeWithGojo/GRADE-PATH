@@ -61,6 +61,7 @@
   <script src="schools-ui.js" defer></script>
   <script src="school-admin-ui.js" defer></script>
   <script src="academics-ui.js" defer></script>
+  <script src="insights-ui.js" defer></script>
   <script src="parents-ui.js" defer></script>
   <script src="landing.js" defer></script>
 </head>
@@ -1199,6 +1200,23 @@
                     <button type="submit">Save comments</button>
                   </form>
                 </section>
+              </details>
+              <details class="sa-section" id="in-section">
+                <summary>Class insights</summary>
+                <label class="field">Class <select id="in-class"></select></label>
+                <p id="in-help" class="help"></p>
+                <div id="in-area" hidden>
+                  <p id="in-state" class="help"></p>
+                  <h4>Students who need attention</h4>
+                  <p id="in-risk-help" class="help"></p>
+                  <div class="table-wrap"><table id="in-risk"><thead><tr><th>Name</th><th>Average</th><th>Change</th><th>Why</th></tr></thead><tbody></tbody></table></div>
+                  <h4>Weak topics</h4>
+                  <p id="in-topic-help" class="help"></p>
+                  <div class="table-wrap"><table id="in-topics"><thead><tr><th>Subject</th><th>Topic</th><th>Correct</th><th>Students</th></tr></thead><tbody></tbody></table></div>
+                  <h4>Class trend</h4>
+                  <p class="help">How the students now in this class have averaged, term by term.</p>
+                  <div class="table-wrap"><table id="in-trend"><thead><tr><th>Term</th><th>Average</th><th>Change</th><th>Students</th></tr></thead><tbody></tbody></table></div>
+                </div>
               </details>
               <details class="sa-section sa-admin" id="pg-guardians-section">
                 <summary>Parents and guardians</summary>
