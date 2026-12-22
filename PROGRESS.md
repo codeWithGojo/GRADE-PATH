@@ -3,7 +3,8 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: question bank, set books and second English round (22 Dec 2026)
-- **Branch:** `feat/jamb-question-bank`, pushed to GitHub. No pull request opened.
+- **Branch:** `feat/jamb-question-bank`, pushed to GitHub; pull request 22 is open.
+- **CI fix:** `school-box-windows.yml` and `school-box-release.yml` had two steps joined on one line (invalid YAML), so GitHub reported a failed run on every push. Split again; two outdated `admin-ui` tests fixed too.
 - **Done:** 1,657 more questions, 1,910 in all, **0 approved, 0 published**. Use of English 298 (99 on *Wounds to Wings*, the full share; batch 4 is cloze and oral forms), Mathematics 129, Physics 139, Chemistry 122, Biology 123, Economics 60, Government 64, Commerce 60, Principles of Accounts 55, CRS 66, Geography 56, Agricultural Science 70, History 67, Islamic Studies 57, Computer Studies 58, Home Economics 62, Physical and Health Education 64, Art 53, Music 64,
   Literature in English 243 (*The Marriage of Anansewa* 67, *Antony and Cleopatra* 67, poems 49, literary terms and an unseen poem 60).
   The compiler now refuses a batch where the correct option is the longest one more than 40% of the time.

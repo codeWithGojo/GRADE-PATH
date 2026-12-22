@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 import { createServer } from "../src/server.js";
 
 const require = createRequire(import.meta.url);
@@ -42,6 +43,9 @@ test("staff page: create a JAMB mock, open it, watch a student, pause, extend, c
     await phone.fill("#login-pin", "4821");
     await phone.click("#login-form button");
     await phone.click("#exam-list button");
+    // Every subject starts ticked for a JAMB mock, so the student picks three to go with Use of English.
+    for (const subject of ["Mathematics", "Physics", "Biology"]) await phone.check(`#choose-list input[value="${subject}"]`);
+    await phone.click("#choose-start");
     await phone.waitForSelector(".option");
     await phone.keyboard.press("a");
 
@@ -81,7 +85,7 @@ test("staff page: import a class from Excel and print login cards", { skip: !chr
     await page.click("#login-form button");
     await page.waitForSelector("#import-file");
     // The fixture has a row with no name, so the first import is refused with a clear message.
-    await page.setInputFiles("#import-file", new URL("./fixtures/students.xlsx", import.meta.url).pathname);
+    await page.setInputFiles("#import-file", fileURLToPath(new URL("./fixtures/students.xlsx", import.meta.url)));
     await page.click("#import-form button");
     await page.waitForSelector("#import-status.error");
     assert.match(await page.textContent("#import-status"), /row 6: no name/);
