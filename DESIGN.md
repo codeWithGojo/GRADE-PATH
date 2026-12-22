@@ -1,0 +1,51 @@
+# GradePath design
+
+Two surfaces share the brand but not the density. The **web app** keeps its own tokens in `tokens.css`. **School Box** is a
+work tool used under exam pressure, and its system is described here. Source of truth: `school-box/public/theme.css`.
+
+## Direction
+
+Quiet neutral surfaces, one bold action per screen, and colour only where it means something. Red marks the brand, the current
+page and destructive actions, so primary buttons are ink instead of red. The supplied dashboard reference shaped the sidebar,
+the grouped summary and the calm spacing. Its layout, colours and content are not copied.
+
+## Tokens
+
+| Group | Values |
+|---|---|
+| Surfaces | `--bg`, `--surface`, `--surface-2`, `--surface-3`. Dark starts at `#151619`, not black. |
+| Text | `--ink`, `--ink-2`, `--muted` |
+| Lines | `--line` divides; `--line-strong` outlines controls (3:1 or better) |
+| Meaning | `--good`, `--warn`, `--bad`, `--info`, each with a `-soft` background. Always with a word, never colour alone. |
+| Type | System font. 12, 13, 15, 17, 22 and 28 px. Numbers use tabular figures; PINs and addresses use the mono font. |
+| Space | 4, 8, 12, 16, 24, 32, 48 px |
+| Radius | 6 small, 8 controls, 12 cards, full for pills |
+| Shadow | 1 for cards, 2 for dialogs, toast and the phone menu |
+| Motion | 120 ms for feedback, 180 ms for dialogs and the phone menu, ease-out. Closing is instant. |
+| Layers | bar 10, sidebar 20, toast 40; dialogs use the browser's top layer |
+| Widths | 560, 860 and 1100 px |
+
+## Rules
+
+- **Theme:** Light, Dark, or Same as this device. `theme.js` runs before the first paint, remembers the choice, and follows the
+  system live. The desktop app keeps the panel's choice, so its windows open in the right colour.
+- **Icons:** 24 px grid, 1.75 stroke, always beside a label or with an accessible name.
+- **Dialogs:** native `<dialog>`. Focus starts on Cancel when the action can't be undone.
+- **States:** every table has an empty state with one next step. Errors appear beside the action. A lost connection shows in the bar.
+- **Data:** every number comes from the exam database. No samples, trends or activity are invented. The spread chart needs at
+  least five papers.
+- **Charts:** one measure, one colour, values written out.
+- **Secrets:** a new PIN sits in its own element with a Copy button and leaves the page when closed.
+- **Motion:** only opacity and transform move. `prefers-reduced-motion` turns it off. Live rows never animate.
+- **Student page:** taps of at least 44 px, no theme switch while writing, a selected answer shown by shape as well as tone.
+- **CSP:** no inline scripts or styles. Text from files is set as text, never as HTML.
+
+## Checks
+
+`node scripts/check-contrast.mjs` tests 40 colour pairs for WCAG AA. `node school-box/scripts/screenshots.mjs` captures every
+screen. Results are in `docs/screenshots/school-box/`. A screen-reader session with a person has not been done.
+
+## Sources read
+
+The baseline interface rules from `ibelick/skills` and the motion guidance on `transitions.dev` were read and adapted. Nothing
+was installed. The other inspiration sites were not studied in detail.

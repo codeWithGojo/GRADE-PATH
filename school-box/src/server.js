@@ -2,7 +2,7 @@
 // No internet needed. Bind 0.0.0.0:3000 so other devices on the Wi-Fi/LAN can reach it.
 import express from "express";
 import { randomBytes } from "node:crypto";
-import { resolve } from "node:path";
+import { basename, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { openDatabase } from "./db.js";
 import { normalLoginId } from "./credentials.js";
@@ -151,7 +151,11 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
   app.get("/api/staff/students/:studentId", staffAuth("teach"), (request, response) => response.json(service.studentProfile(String(request.params.studentId))));
 
   /* Overview for every role. systemStatus (backup, GradePath link) is supplied by the desktop app; null with `npm start`. */
-  app.get("/api/staff/overview", staffAuth("invigilate"), (request, response) => response.json({ ...service.overview(), system: api.systemStatus?.() ?? null }));
+  app.get("/api/staff/overview", staffAuth("invigilate"), (request, response) => {
+    const overview = service.overview();
+    if (!ROLES.teach.includes(request.staff.role)) overview.performance = []; // scores are for teachers and admins
+    response.json({ ...overview, system: api.systemStatus?.() ?? null });
+  });
 
   /* The signed-in person's own PIN. The wrong-PIN limit applies, and their other sign-ins end. */
   app.post("/api/staff/me/pin", staffAuth("invigilate"), (request, response) => {
@@ -199,7 +203,7 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
   /* Student page and the two shared engines from the web app. Nothing is fetched from the internet. */
   const csp = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
   app.use((request, response, next) => { if (!request.path.startsWith("/api/")) response.set("Content-Security-Policy", csp); next(); });
-  for (const name of ["bank.js", "cbt.js"]) app.get("/lib/" + name, (request, response) => response.sendFile(sharedPath(name)));
+  for (const name of ["bank.js", "cbt.js"]) app.get("/lib/" + name, (request, response) => response.sendFile(basename(sharedPath(name)), { root: dirname(sharedPath(name)) })); // root: works in folders like .apps too
   app.use(express.static(fileURLToPath(new URL("../public/", import.meta.url)), { index: "index.html", maxAge: 0 }));
 
   app.use((request, response) => response.status(404).json({ error: "Not found." }));

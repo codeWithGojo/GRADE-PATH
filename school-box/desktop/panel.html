@@ -2,106 +2,131 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'">
   <title>GradePath School Box</title>
+  <script src="../public/theme.js"></script>
+  <link rel="stylesheet" href="../public/theme.css">
   <link rel="stylesheet" href="panel.css">
+  <script src="../public/pin-field.js" defer></script>
   <script src="panel.js" defer></script>
 </head>
 <body>
-  <header><strong>GradePath School Box</strong><span id="state" class="pill">Starting…</span></header>
+  <aside class="side">
+    <div class="brand"><span class="brand-mark"></span>School Box</div>
+    <nav id="nav" aria-label="Main">
+      <a href="#server" data-view="server"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="7" rx="2"/><rect x="3.5" y="13" width="17" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>Exam server</a>
+      <a href="#cloud" data-view="cloud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5 1.5A3.8 3.8 0 0 1 17.5 18.5z"/></svg>GradePath online<span class="dot" id="cloud-dot" hidden></span></a>
+      <a href="#backups" data-view="backups"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16v12H4zM3 4h18v3.5H3zM12 11v5M9.5 13.8 12 16.2l2.5-2.4"/></svg>Backups<span class="dot" id="backup-dot" hidden></span></a>
+      <a href="#access" data-view="access"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16 7l3 3"/></svg>Admin access</a>
+      <a href="#settings" data-view="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</a>
+    </nav>
+    <span data-theme-switch></span>
+  </aside>
+
   <main>
-    <section class="card" id="admin-setup" hidden>
-      <h2>Create the first admin</h2>
-      <p>This account manages staff, exams and results. Keep the PIN safe; it is 6–8 digits.</p>
-      <form id="admin-form">
-        <label>Staff ID <input id="a-id" required placeholder="ADMIN-1"></label>
-        <label>Your name <input id="a-name" required></label>
-        <label>PIN <input id="a-pin" type="password" inputmode="numeric" required></label>
-        <button class="primary" type="submit">Create admin</button>
-        <p class="status" id="admin-status" role="status"></p>
-      </form>
+    <header class="head"><h1 id="page-title">Exam server</h1><span id="state" class="pill" role="status">Starting…</span></header>
+
+    <section class="view" data-panel="server">
+      <section class="card" id="admin-setup" hidden>
+        <h2>Create the first admin</h2>
+        <p class="help">This person manages staff, exams and results.</p>
+        <form id="admin-form">
+          <div class="two"><label>Staff ID <input id="a-id" required placeholder="ADMIN-1" spellcheck="false" autocomplete="off"></label><label>Your name <input id="a-name" required autocomplete="off"></label></div>
+          <label>PIN, 6 to 8 digits <input id="a-pin" data-pin type="password" inputmode="numeric" autocomplete="new-password" required></label>
+          <p class="status" id="admin-status" role="status"></p>
+          <div class="actions"><button class="primary" type="submit">Create admin</button></div>
+        </form>
+      </section>
+
+      <section class="card hero">
+        <div>
+          <h2>Students join here</h2>
+          <p class="url" id="url">–</p>
+          <p class="help">Connect phones and lab computers to the same Wi-Fi or LAN as this computer. Then open this address or scan the code. You don't need internet.</p>
+          <p class="help" id="other-urls"></p>
+          <div class="actions"><button class="primary" id="staff">Open staff page</button><button id="copy-url">Copy address</button><button id="toggle">Start exam server</button></div>
+          <p class="status" id="server-status" role="status"></p>
+        </div>
+        <img id="qr" alt="QR code for the student address" hidden>
+      </section>
+
+      <div class="stats">
+        <div><span>Devices online</span><strong id="online">0</strong><small>Seen in the last 30 seconds</small></div>
+        <div><span>Papers being written</span><strong id="writing">0</strong><small>Not submitted yet</small></div>
+        <div><span>Free disk space</span><strong id="disk">–</strong><small>On this computer</small></div>
+      </div>
     </section>
 
-    <section class="card" id="admin-recovery" hidden>
-      <h2>Forgot an admin PIN?</h2>
-      <p>Only works here, on the exam server computer. Pick the admin and get a new 8-digit PIN. Their old PIN stops working and they are signed out.</p>
-      <form id="recovery-form">
-        <label>Admin <select id="r-admin" required></select></label>
-        <button type="submit">Give a new PIN</button>
+    <section class="view" data-panel="cloud" hidden>
+      <section class="card" id="cloud-card">
+        <div class="card-head"><h2>Copy results to GradePath</h2><span id="cloud-pill" class="pill">Not linked</span></div>
+        <p class="help">Optional. When this computer has internet, submitted results are copied to your school's GradePath account. Exams never wait for it. Results stay here until they are sent.</p>
+        <form id="cloud-form">
+          <p class="help">On GradePath, open your school and choose <em>School Boxes</em>, then <em>Add a School Box</em>. Enter the code here. It works once and expires after 24 hours.</p>
+          <label>Link code <input id="c-code" required autocomplete="off" spellcheck="false" placeholder="ABCDE-FGHJK-MNPQR-STVWX"></label>
+          <label>GradePath address <input id="c-url" required spellcheck="false"></label>
+          <div class="actions"><button class="primary" type="submit">Link this computer</button></div>
+        </form>
+        <div id="cloud-linked" hidden>
+          <dl class="facts">
+            <dt>School</dt><dd id="c-school">–</dd>
+            <dt>This computer</dt><dd id="c-device">–</dd>
+            <dt>Last successful sync</dt><dd id="c-last">Never</dd>
+            <dt>Waiting to upload</dt><dd id="c-pending">0</dd>
+            <dt>Uploaded</dt><dd id="c-sent">0</dd>
+            <dt>Refused by GradePath</dt><dd id="c-failed">0</dd>
+            <dt>Next try</dt><dd id="c-next">–</dd>
+            <dt>Class lists</dt><dd id="c-roster">Not downloaded yet</dd>
+          </dl>
+          <p class="notice warn" id="c-cards-note" hidden></p>
+          <ul id="c-failed-list"></ul>
+          <div class="actions">
+            <button class="primary" type="button" id="c-sync">Sync now</button>
+            <button type="button" id="c-retry" hidden>Retry refused results</button>
+            <button type="button" id="c-cards" hidden>Print login cards</button>
+            <button type="button" class="danger" id="c-unlink">Unlink</button>
+          </div>
+        </div>
+        <p class="status" id="cloud-status" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <section class="view" data-panel="backups" hidden>
+      <section class="card">
+        <h2>Copy the exam database</h2>
+        <p class="help">Use a USB drive or a second disk. While the server runs, a new copy is made every 10 minutes. This is safe during an exam.</p>
+        <p id="backup-folder"></p>
+        <div class="actions"><button class="primary" id="choose-backup">Choose folder and back up</button><button id="backup-now" disabled>Back up now</button></div>
+        <p class="status" id="backup-status" role="status"></p>
+        <ul id="backup-list"></ul>
+      </section>
+    </section>
+
+    <section class="view" data-panel="access" hidden>
+      <section class="card" id="admin-recovery" hidden>
+        <h2>Reset an admin PIN</h2>
+        <p class="help">This works only on this computer. The admin gets a new 8-digit PIN, the old one stops working and they are signed out.</p>
+        <form id="recovery-form">
+          <label>Admin <select id="r-admin" required></select></label>
+          <div class="actions"><button class="primary" type="submit">Give a new PIN</button></div>
+        </form>
         <p class="status" id="recovery-status" role="status" aria-live="polite"></p>
-      </form>
+        <div class="secret" id="recovery-secret" hidden><code id="recovery-pin"></code><button type="button" class="small" id="recovery-copy">Copy PIN</button><button type="button" class="small quiet" id="recovery-hide">Hide</button></div>
+      </section>
+      <p class="help">Admins add teachers and invigilators on the staff page, under Staff.</p>
     </section>
 
-    <section class="card" id="update-card">
-      <h2>Updates</h2>
-      <p id="update-text">Checking…</p>
-      <button type="button" id="update-install" class="primary" hidden>Restart and install update</button>
-      <button type="button" id="update-check">Check for updates</button>
-      <p class="status" id="update-status" role="status" aria-live="polite"></p>
-    </section>
-
-    <section class="card hero">
-      <div>
-        <h2>Students join here</h2>
-        <p class="url" id="url">–</p>
-        <p class="help">Students connect to the same Wi-Fi or LAN as this computer, then open this address or scan the code. No internet is needed.</p>
-        <p class="help" id="other-urls"></p>
-        <div class="actions">
-          <button class="primary" id="toggle">Start exam server</button>
-          <button id="staff">Open staff page</button>
-        </div>
-        <p class="status" id="server-status" role="status"></p>
-      </div>
-      <img id="qr" alt="QR code for the student address" hidden>
-    </section>
-
-    <section class="grid">
-      <div class="card"><h3>Devices online</h3><p class="big" id="online">0</p><p class="help">Seen in the last 30 seconds</p></div>
-      <div class="card"><h3>Papers being written</h3><p class="big" id="writing">0</p></div>
-      <div class="card"><h3>Free disk space</h3><p class="big" id="disk">–</p></div>
-    </section>
-
-    <section class="card" id="cloud-card">
-      <h2>GradePath cloud <span id="cloud-pill" class="pill off">Not linked</span></h2>
-      <p class="help">Optional. When this computer has internet, submitted results are copied to your school's GradePath account. Exams never wait for it, and nothing is lost offline.</p>
-      <form id="cloud-form">
-        <p class="help">On GradePath, open your school, choose <em>School Boxes</em> then <em>Add a School Box</em>, and type the code here. It works once and expires after 24 hours.</p>
-        <label>Link code <input id="c-code" required autocomplete="off" spellcheck="false" placeholder="ABCDE-FGHJK-MNPQR-STVWX"></label>
-        <label>GradePath address <input id="c-url" required spellcheck="false"></label>
-        <button class="primary" type="submit">Link this box</button>
-      </form>
-      <div id="cloud-linked" hidden>
-        <dl class="facts">
-          <dt>School</dt><dd id="c-school">–</dd>
-          <dt>This box</dt><dd id="c-device">–</dd>
-          <dt>Last successful sync</dt><dd id="c-last">Never</dd>
-          <dt>Waiting to upload</dt><dd id="c-pending">0</dd>
-          <dt>Uploaded</dt><dd id="c-sent">0</dd>
-          <dt>Refused by GradePath</dt><dd id="c-failed">0</dd>
-          <dt>Next try</dt><dd id="c-next">–</dd>
-          <dt>Class lists</dt><dd id="c-roster">Not downloaded yet</dd>
-        </dl>
-        <p class="notice-line" id="c-cards-note" hidden></p>
-        <div class="actions">
-          <button class="primary" type="button" id="c-sync">Sync now</button>
-          <button type="button" id="c-retry" hidden>Retry refused results</button>
-          <button type="button" id="c-cards" hidden>Print login cards</button>
-          <button type="button" id="c-unlink">Unlink</button>
-        </div>
-        <ul id="c-failed-list"></ul>
-      </div>
-      <p class="status" id="cloud-status" role="status" aria-live="polite"></p>
-    </section>
-
-    <section class="card">
-      <h2>Backups</h2>
-      <p class="help">Copies the exam database to a USB drive or second disk. While the server runs, a new copy is made every 10 minutes. It is safe during an exam.</p>
-      <p id="backup-folder" class="help">No backup folder chosen yet.</p>
-      <div class="actions"><button id="choose-backup">Choose folder and back up now</button><button id="backup-now" disabled>Back up now</button></div>
-      <ul id="backup-list"></ul>
-      <p class="status" id="backup-status" role="status"></p>
+    <section class="view" data-panel="settings" hidden>
+      <section class="card"><h2>Theme</h2><span data-theme-switch data-labels></span></section>
+      <section class="card" id="update-card">
+        <h2>Updates</h2>
+        <p id="update-text">Checking…</p>
+        <div class="actions"><button type="button" id="update-install" class="primary" hidden>Restart and install update</button><button type="button" id="update-check">Check for updates</button></div>
+        <p class="status" id="update-status" role="status" aria-live="polite"></p>
+      </section>
     </section>
   </main>
+  <dialog id="confirm-dialog" role="alertdialog" aria-labelledby="confirm-title" aria-describedby="confirm-text"><h2 id="confirm-title"></h2><p id="confirm-text"></p><div class="actions"><button type="button" id="confirm-no">Cancel</button><button type="button" id="confirm-yes"></button></div></dialog>
   <section id="cards-print" aria-hidden="true"></section>
 </body>
 </html>

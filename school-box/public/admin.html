@@ -4,85 +4,194 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GradePath School Box · Staff</title>
-  <link rel="stylesheet" href="student.css">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="admin.css">
+  <script src="pin-field.js" defer></script>
   <script src="admin.js" defer></script>
 </head>
 <body>
-  <header class="bar"><strong class="brand">GradePath · Staff</strong><span id="who"></span><button type="button" id="sign-out" hidden>Sign out</button></header>
-  <main class="wide">
-    <section id="login" class="card" hidden>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <section id="login" class="sign-in" hidden>
+    <div class="card">
+      <div class="brand"><span class="brand-mark"></span>GradePath <span class="muted">School Box</span></div>
       <h1>Staff sign in</h1>
       <form id="login-form">
-        <label>Staff ID <input id="login-id" autocomplete="username" autocapitalize="characters" required></label>
-        <label>PIN <input id="login-pin" type="password" inputmode="numeric" autocomplete="current-password" required></label>
+        <label>Staff ID <input id="login-id" autocomplete="username" autocapitalize="characters" spellcheck="false" required></label>
+        <label>PIN <input id="login-pin" data-pin type="password" inputmode="numeric" autocomplete="current-password" required></label>
         <button class="primary" type="submit">Sign in</button>
         <p class="status" id="login-status" role="status"></p>
       </form>
-    </section>
-
-    <div id="app" hidden>
-      <section class="card" id="create-card">
-        <h2>New exam</h2>
-        <form id="create-form">
-          <div class="row">
-            <label>Title <input id="c-title" maxlength="120" required placeholder="SS3 JAMB Mock 1"></label>
-            <label>Template <select id="c-template"></select></label>
-            <label>Minutes <input id="c-minutes" type="number" min="5" max="300"></label>
-          </div>
-          <fieldset><legend id="c-subjects-legend">Subjects</legend><div id="c-subjects" class="checks"></div></fieldset>
-          <button class="primary" type="submit">Create exam</button>
-          <p class="status" id="create-status" role="status"></p>
-        </form>
-      </section>
-
-      <section class="card" id="questions-card">
-        <h2>Question bank</h2>
-        <p class="status">One row per question with the columns Subject, Topic, Question, A, B, C, D, Answer (a letter), Explanation. Optional: E, Difficulty, Exam. Questions you add are labelled "Set by your school".</p>
-        <a id="question-template" download="gradepath-questions-template.csv">Download the template</a>
-        <form id="qimport-form">
-          <label>Question sheet (.xlsx or .csv) <input type="file" id="qimport-file" accept=".xlsx,.csv,text/csv" required></label>
-          <button class="primary" type="submit">Import questions</button>
-          <p class="status" id="qimport-status" role="status"></p>
-        </form>
-      </section>
-
-      <section class="card" id="students-card">
-        <h2>Students</h2>
-        <form id="import-form">
-          <label>Student list (.xlsx or .csv with a "Name" column, optional "Class" and "Login ID")
-            <input type="file" id="import-file" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required></label>
-          <button class="primary" type="submit">Import and make login cards</button>
-          <p class="status" id="import-status" role="status"></p>
-        </form>
-        <p class="status" id="student-count"></p>
-      </section>
-
-      <section class="card" id="cards-card" hidden>
-        <h2>Login cards</h2>
-        <p class="status">Print these now: PINs are not stored in readable form and can't be shown again. A lost PIN can be reset.</p>
-        <button type="button" id="print-cards" class="primary">Print login cards</button>
-        <div class="login-cards" id="login-cards"></div>
-      </section>
-
-      <section class="card">
-        <h2>Exams</h2>
-        <table class="table"><thead><tr><th>Exam</th><th>Template</th><th>Status</th><th></th></tr></thead><tbody id="exam-rows"></tbody></table>
-      </section>
-
-      <section class="card" id="live-card" hidden>
-        <h2 id="live-title">Live</h2>
-        <p class="status" id="live-summary" role="status"></p>
-        <div class="actions" id="live-actions"></div>
-        <table class="table"><thead><tr><th>Student</th><th>Status</th><th>Answered</th><th>Now on</th><th>Time left / score</th><th>Warnings</th><th></th></tr></thead><tbody id="live-rows"></tbody></table>
-      </section>
-
-      <section class="card" id="results-card" hidden>
-        <h2 id="results-title">Results</h2>
-        <table class="table"><thead><tr><th>Position</th><th>Student</th><th>Login ID</th><th>Score</th></tr></thead><tbody id="result-rows"></tbody></table>
-        <button type="button" id="print-results">Print results</button>
-      </section>
+      <p class="hint small-print">Forgot your PIN? An admin can give you a new one. Admins reset theirs in the School Box window on the exam server computer.</p>
     </div>
-  </main>
+    <span data-theme-switch></span>
+  </section>
+
+  <div id="app" class="shell" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="School Box">
+      <div class="brand"><span class="brand-mark"></span><span class="label">GradePath <span class="muted">School Box</span></span></div>
+      <nav id="nav" aria-label="Main"></nav>
+      <div class="account">
+        <a href="#/settings" class="who"><span class="avatar" id="avatar" aria-hidden="true"></span><span class="label"><strong id="who"></strong><small id="who-role"></small></span></a>
+        <button type="button" class="quiet icon-only" id="sign-out" aria-label="Sign out" title="Sign out"></button>
+      </div>
+    </aside>
+    <button type="button" class="scrim" id="scrim" aria-label="Close menu" hidden></button>
+
+    <div class="page">
+      <header class="topbar">
+        <button type="button" class="quiet icon-only" id="menu" aria-label="Menu" aria-controls="sidebar" aria-expanded="false"></button>
+        <h1 id="page-title" tabindex="-1"></h1>
+        <span class="pill" id="connection" role="status"></span>
+        <span data-theme-switch></span>
+      </header>
+
+      <main id="content">
+        <section class="view" data-view="overview" hidden>
+          <div id="overview-note"></div>
+          <div class="stats" id="overview-stats"></div>
+          <div class="columns">
+            <section class="card" aria-labelledby="ov-exams"><div class="card-head"><h2 id="ov-exams">Open exams</h2><a href="#/exams">All exams</a></div><div id="overview-exams"></div></section>
+            <section class="card" aria-labelledby="ov-system"><div class="card-head"><h2 id="ov-system">This exam server</h2></div><dl class="facts" id="overview-system"></dl></section>
+          </div>
+          <section class="card" id="performance-card" aria-labelledby="ov-perf"><div class="card-head"><h2 id="ov-perf">Average score by exam</h2><small>Last six exams with submitted papers</small></div><ol class="bars" id="performance"></ol></section>
+        </section>
+
+        <section class="view" data-view="exams" hidden>
+          <div class="card flush">
+            <div class="card-head"><h2>Exams</h2><a class="button primary" id="new-exam" href="#/new-exam">New exam</a></div>
+            <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Exam</th><th scope="col">Type</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="exam-rows"></tbody></table></div>
+            <div class="empty" id="exams-empty" hidden></div>
+          </div>
+        </section>
+
+        <section class="view narrow" data-view="new-exam" hidden>
+          <div class="card" id="create-card">
+            <form id="create-form">
+              <label>Title <input id="c-title" maxlength="120" required placeholder="SS3 JAMB Mock 1"></label>
+              <div class="row">
+                <label>Type <select id="c-template"></select></label>
+                <label>Minutes <input id="c-minutes" type="number" min="5" max="300" required></label>
+              </div>
+              <fieldset><legend id="c-subjects-legend">Subjects</legend><div id="c-subjects" class="checks"></div></fieldset>
+              <p class="status" id="create-status" role="status"></p>
+              <div class="actions"><button class="primary" type="submit">Create exam</button><a class="button" href="#/exams">Cancel</a></div>
+            </form>
+          </div>
+        </section>
+
+        <section class="view" data-view="live" hidden>
+          <div class="card flush" id="live-card">
+            <div class="card-head"><div><h2 id="live-title">Live room</h2><p class="status" id="live-summary" role="status"></p></div><div class="actions" id="live-actions"></div></div>
+            <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Student</th><th scope="col">Status</th><th scope="col">Answered</th><th scope="col">Now on</th><th scope="col">Time left or score</th><th scope="col">Warnings</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="live-rows"></tbody></table></div>
+            <div class="empty" id="live-empty" hidden></div>
+          </div>
+        </section>
+
+        <section class="view" data-view="results" hidden>
+          <div class="stats" id="result-stats"></div>
+          <section class="card" id="spread-card" aria-labelledby="spread-title"><div class="card-head"><h2 id="spread-title">Spread of scores</h2><small>Papers in each 10% band</small></div><div class="columns-chart" id="spread"></div></section>
+          <div class="card flush" id="results-card">
+            <div class="card-head"><h2 id="results-title">Results</h2><div class="actions"><button type="button" id="export-results">Download CSV</button><button type="button" id="print-results">Print</button></div></div>
+            <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Position</th><th scope="col">Student</th><th scope="col">Login ID</th><th scope="col">Score</th><th scope="col">Percent</th></tr></thead><tbody id="result-rows"></tbody></table></div>
+            <div class="empty" id="results-empty" hidden></div>
+          </div>
+        </section>
+
+        <section class="view" data-view="students" hidden>
+          <section class="card" id="cards-card" hidden>
+            <div class="card-head"><h2>Login cards</h2><div class="actions"><button type="button" id="print-cards" class="primary">Print login cards</button><button type="button" id="close-cards">Done</button></div></div>
+            <p class="notice warn">Print these now. PINs can't be shown again after you leave this page. A lost PIN can be reset.</p>
+            <div class="login-cards" id="login-cards"></div>
+          </section>
+          <div class="card flush" id="students-card">
+            <div class="card-head"><div><h2>Students</h2><p class="status" id="student-count"></p></div><div class="actions"><button type="button" id="open-add">Add a student</button><button type="button" class="primary" id="open-import">Import a list</button></div></div>
+            <div class="filters"><label class="grow"><span class="sr-only">Search students</span><input type="search" id="s-search" placeholder="Search by name or login ID"></label><label><span class="sr-only">Class</span><select id="s-class"></select></label></div>
+            <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Name</th><th scope="col">Class</th><th scope="col">Login ID</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="student-rows"></tbody></table></div>
+            <div class="empty" id="students-empty" hidden></div>
+            <nav class="pager" id="student-pager" aria-label="Student pages" hidden></nav>
+          </div>
+        </section>
+
+        <section class="view" data-view="questions" hidden>
+          <div class="card" id="questions-card">
+            <div class="card-head"><h2>Add questions</h2><a id="question-template" download="gradepath-questions-template.csv">Download the template</a></div>
+            <form id="qimport-form">
+              <label>Question sheet (.xlsx or .csv) <input type="file" id="qimport-file" accept=".xlsx,.csv,text/csv" required></label>
+              <p class="hint">One row per question: Subject, Topic, Question, A, B, C, D, Answer (a letter), Explanation. You can also add E, Difficulty and Exam. Students see "Set by your school" on these questions.</p>
+              <p class="status" id="qimport-status" role="status"></p>
+              <div class="actions"><button class="primary" type="submit">Import questions</button></div>
+            </form>
+          </div>
+          <div class="card flush"><div class="card-head"><h2>Questions on this server</h2><small id="question-total"></small></div>
+            <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Subject</th><th scope="col">Questions</th></tr></thead><tbody id="question-rows"></tbody></table></div><div class="empty" id="questions-empty" hidden></div></div>
+        </section>
+
+        <section class="view" data-view="staff" hidden>
+          <div class="card flush"><div class="card-head"><h2>Staff</h2><button type="button" class="primary" id="open-staff">Add staff</button></div>
+            <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Name</th><th scope="col">Staff ID</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="staff-rows"></tbody></table></div></div>
+          <p class="hint">Teachers set exams, manage students and see results. Invigilators run the live room. Admins do everything.</p>
+        </section>
+
+        <section class="view" data-view="activity" hidden>
+          <div class="card flush"><div class="card-head"><h2>Activity</h2><small>The last 200 changes made by staff</small></div>
+            <div class="table-wrap"><table class="table"><thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">What</th><th scope="col">Detail</th></tr></thead><tbody id="activity-rows"></tbody></table></div><div class="empty" id="activity-empty" hidden></div></div>
+        </section>
+
+        <section class="view narrow" data-view="settings" hidden>
+          <section class="card"><div class="card-head"><h2>Theme</h2></div><span data-theme-switch data-labels></span></section>
+          <section class="card"><div class="card-head"><h2>Your account</h2></div><dl class="facts" id="account-facts"></dl></section>
+          <section class="card"><div class="card-head"><h2>Change your PIN</h2></div>
+            <form id="pin-form">
+              <input class="sr-only" id="p-user" autocomplete="username" tabindex="-1" aria-hidden="true" readonly>
+              <label>Current PIN <input id="p-current" data-pin type="password" inputmode="numeric" autocomplete="current-password" required></label>
+              <label>New PIN <input id="p-new" data-pin type="password" inputmode="numeric" autocomplete="new-password" required></label>
+              <p class="hint">6 to 8 digits. You'll be signed out on other devices.</p>
+              <p class="status" id="pin-status" role="status"></p>
+              <div class="actions"><button class="primary" type="submit">Change PIN</button></div>
+            </form>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <h2 id="import-title">Import a student list</h2>
+    <form id="import-form">
+      <label>Student list (.xlsx or .csv) <input type="file" id="import-file" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required></label>
+      <p class="hint">The sheet needs a "Name" column. "Class" and "Login ID" are optional: missing login IDs are made from the class name. Every student gets a PIN.</p>
+      <p class="status" id="import-status" role="status"></p>
+      <div class="actions"><button class="primary" type="submit">Import and make login cards</button><button type="button" data-close>Cancel</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="add-dialog" aria-labelledby="add-title">
+    <h2 id="add-title">Add a student</h2>
+    <form id="add-form">
+      <label>Full name <input id="n-name" maxlength="80" required autocomplete="off"></label>
+      <label>Class <input id="n-class" maxlength="40" list="class-list" autocomplete="off"><datalist id="class-list"></datalist></label>
+      <label>Login ID (optional) <input id="n-login" maxlength="20" autocomplete="off" spellcheck="false"></label>
+      <p class="status" id="add-status" role="status"></p>
+      <div class="actions"><button class="primary" type="submit">Add student</button><button type="button" data-close>Cancel</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="staff-dialog" aria-labelledby="staff-title">
+    <h2 id="staff-title">Add staff</h2>
+    <form id="staff-form">
+      <label>Full name <input id="t-name" maxlength="80" required autocomplete="off"></label>
+      <label>Staff ID <input id="t-login" maxlength="20" required autocomplete="off" spellcheck="false" placeholder="TCH-1"></label>
+      <label>Role <select id="t-role"><option value="teacher">Teacher</option><option value="invigilator">Invigilator</option><option value="admin">Admin</option></select></label>
+      <p class="status" id="staff-status" role="status"></p>
+      <div class="actions"><button class="primary" type="submit">Add staff</button><button type="button" data-close>Cancel</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="profile-dialog" class="wide" aria-labelledby="profile-title"><h2 id="profile-title"></h2><div id="profile-body"></div><div class="actions"><button type="button" id="profile-reset">Give a new PIN</button><button type="button" data-close>Close</button></div></dialog>
+  <dialog id="secret-dialog" aria-labelledby="secret-title"><h2 id="secret-title"></h2><p id="secret-text"></p><div class="secret"><code id="secret-pin"></code><button type="button" class="small" id="secret-copy">Copy PIN</button></div><p class="status" id="secret-status" role="status"></p><div class="actions"><button type="button" class="primary" data-close>Done</button></div></dialog>
+  <dialog id="confirm-dialog" role="alertdialog" aria-labelledby="confirm-title" aria-describedby="confirm-text"><h2 id="confirm-title"></h2><p id="confirm-text"></p><div class="actions"><button type="button" id="confirm-no">Cancel</button><button type="button" id="confirm-yes"></button></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

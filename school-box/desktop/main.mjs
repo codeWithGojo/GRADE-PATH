@@ -1,6 +1,6 @@
 // GradePath School Box desktop app (Electron). The window is a control panel: start/stop the exam server,
 // show the address and QR code students use, health, backups, and the staff page. Logic is in src/controller.js.
-import { app, BrowserWindow, dialog, ipcMain, safeStorage, shell } from "electron";
+import { app, BrowserWindow, dialog, ipcMain, nativeTheme, safeStorage, shell } from "electron";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import QRCode from "qrcode";
@@ -14,9 +14,14 @@ async function withQr(state) {
   return { ...state, qr: state.studentUrl ? await QRCode.toDataURL(state.studentUrl, { margin: 1, width: 280 }) : null };
 }
 
+/* The theme chosen in the control panel. Colours match --bg in public/theme.css, so no window flashes the wrong one. */
+const BACKGROUND = { light: "#f5f5f6", dark: "#151619" };
+const savedTheme = () => { const theme = controller?.service.setting("theme"); return ["light", "dark"].includes(theme) ? theme : "system"; };
+const background = () => { const theme = savedTheme(); return BACKGROUND[theme === "system" ? (nativeTheme.shouldUseDarkColors ? "dark" : "light") : theme]; };
+
 function createPanel() {
   panel = new BrowserWindow({
-    width: 980, height: 760, minWidth: 720, minHeight: 560, title: "GradePath School Box", backgroundColor: "#0b0b0c",
+    width: 980, height: 760, minWidth: 720, minHeight: 560, title: "GradePath School Box", backgroundColor: background(),
     webPreferences: { preload: fileURLToPath(new URL("./preload.cjs", import.meta.url)), contextIsolation: true, nodeIntegration: false, sandbox: true }
   });
   panel.removeMenu();
@@ -93,12 +98,20 @@ app.whenReady().then(async () => {
     }
     return withQr(await controller.backupNow(folder));
   });
+  ipcMain.handle("box:set-theme", async (event, choice, dark) => {
+    if (!["light", "dark", "system"].includes(choice)) return false;
+    if (controller.service.setting("theme") !== choice) controller.service.saveSetting("theme", choice);
+    panel?.setBackgroundColor(BACKGROUND[dark === true ? "dark" : "light"]);
+    return true;
+  });
   ipcMain.handle("box:open-staff", async () => {
     const { port, running } = controller.status();
     if (!running) throw new Error("Start the exam server first.");
-    const staff = new BrowserWindow({ width: 1200, height: 860, title: "GradePath School Box · Staff", backgroundColor: "#0b0b0c" });
+    const staff = new BrowserWindow({ width: 1200, height: 860, title: "GradePath School Box · Staff", backgroundColor: background(),
+      webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true } });
     staff.removeMenu();
-    staff.loadURL("http://127.0.0.1:" + port + "/admin.html");
+    staff.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
+    staff.loadURL("http://127.0.0.1:" + port + "/admin.html?theme=" + savedTheme());
     return true;
   });
   createPanel();

@@ -4,19 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GradePath School Box · Exam</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="student.css">
+  <script src="pin-field.js" defer></script>
   <script src="lib/bank.js" defer></script>
   <script src="lib/cbt.js" defer></script>
   <script src="student.js" defer></script>
 </head>
 <body>
-  <header class="bar"><strong class="brand">GradePath</strong><span id="who"></span><span class="timer" id="timer" role="timer" aria-label="Time remaining" hidden></span></header>
+  <header class="bar"><strong class="brand">GradePath</strong><span id="who"></span><span class="timer" id="timer" role="timer" aria-label="Time remaining" hidden></span><span data-theme-switch></span></header>
   <main>
     <section id="login" class="card" hidden>
       <h1>Sign in to your exam</h1>
       <form id="login-form">
-        <label>Login ID <input id="login-id" autocomplete="username" autocapitalize="characters" required></label>
-        <label>PIN <input id="login-pin" type="password" inputmode="numeric" autocomplete="current-password" required></label>
+        <label>Login ID <input id="login-id" autocomplete="username" autocapitalize="characters" spellcheck="false" required></label>
+        <label>PIN <input id="login-pin" data-pin type="password" inputmode="numeric" autocomplete="current-password" required></label>
         <button class="primary" type="submit">Sign in</button>
         <p class="status" id="login-status" role="status"></p>
       </form>
@@ -57,5 +60,10 @@
       <button type="button" id="back">Back to my exams</button>
     </section>
   </main>
+  <dialog id="submit-dialog" aria-labelledby="submit-title">
+    <h2 id="submit-title">Submit your exam?</h2>
+    <p id="submit-text"></p>
+    <div class="actions"><button type="button" id="submit-no">Keep writing</button><button type="button" class="primary" id="submit-yes">Submit exam</button></div>
+  </dialog>
 </body>
 </html>
