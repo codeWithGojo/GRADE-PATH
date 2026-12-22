@@ -33,7 +33,7 @@ export function createTenancy(db, { now = () => Date.now(), newId = () => random
     roleChecked = true;
   }
 
-  async function withContext({ userId = "", schoolId = "", platform = false, credentialHash = "" }, work) {
+  async function withContext({ userId = "", schoolId = "", platform = false, credentialHash = "", centreId = "" }, work) {
     return db.transaction(async tx => {
       await checkRole(tx);
       // Transaction-local only (is_local = true): nothing survives into the next request on a pooled connection.
@@ -41,7 +41,7 @@ export function createTenancy(db, { now = () => Date.now(), newId = () => random
         set_config('idle_in_transaction_session_timeout', ${IDLE_TIMEOUT}, true),
         set_config('app.user_id', ${String(userId)}, true),
         set_config('app.school_id', ${String(schoolId)}, true), set_config('app.platform', ${platform ? "on" : ""}, true),
-        set_config('app.credential_hash', ${String(credentialHash)}, true)`);
+        set_config('app.credential_hash', ${String(credentialHash)}, true), set_config('app.centre_id', ${String(centreId)}, true)`);
       return work(tx);
     });
   }
