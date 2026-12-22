@@ -3,7 +3,7 @@
 Source of truth: "GradePath product roadmap" (Claude Doc). Audited 15 Dec 2026 against `main` @ `3c69a01`; Phase 1 rows updated for branch `feat/phase-1-exam-core`.
 Status words: **Done** (built and tested), **Partial** (some of it exists), **Not started**.
 
-## School Box study tools (branch `feat/school-box-complete`, not merged)
+## School Box study tools (merged, pull request 28)
 
 | Item | Status | Where |
 |---|---|---|
@@ -11,7 +11,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Study assistant | Done; needs an OpenAI key for live AI | `school-box/src/assistant.js`, `server/tutor-core.mjs` |
 | Results by subject and corrections | Done | `school-box/public/admin.js` |
 | Installer download page | Done | `/download`, `server/downloads.mjs` |
-| New installer with these features | Not started: needs owner's OK | version 0.3.0 |
+| New installer with these features | Released with tag `school-box-v0.3.0` | version 0.3.0 |
 
 ## Upgrade of 22 Dec 2026 (branch `feat/upgrade-1-school-box`, not merged)
 
@@ -54,7 +54,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Shorter homepage + More tools grid | Done | Order: hero, paths, grades, practice/CBT, planner, More tools, CTA. Pricing not added (Phase 2, needs your copy sign-off). |
 | Lighter hero image on mobile | Done | Canvas drawn at 1x on phones (¼ of the pixels) |
 | Live mini GPA calculator in hero | Done | `#lp-mini-gpa`, `core.miniGpa`, `test/landing-mini-gpa.test.mjs` |
-| JAMB question bank, 800 per subject in 25 subjects | Partial (`feat/jamb-question-bank`) | 1,910 written, 0 approved. In School Box as drafts (`feat/school-box-question-bank`). `GradePath-Question-Bank/reports/tracker.md` |
+| JAMB question bank, 800 per subject in 25 subjects | Partial (`feat/jamb-question-bank`) | 2,528 written, 0 approved. In School Box as drafts (`feat/school-box-question-bank`). `GradePath-Question-Bank/reports/tracker.md` |
 
 ## Site redesign (owner request, 17 Dec, `feat/site-redesign`)
 

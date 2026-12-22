@@ -1,0 +1,1771 @@
+{
+ "subject": "Government",
+ "batch": 3,
+ "passages": {},
+ "questions": [
+  {
+   "id": "GOV-2.5-0003",
+   "subject": "Government",
+   "topic_code": "GOV-2.5",
+   "topic": "Post-independence constitutions",
+   "subtopic": "Post-independence constitutions",
+   "question": "Under Nigeria's 1960 Constitution, the final court of appeal was the",
+   "options": {
+    "A": "Supreme Court of Nigeria in Lagos",
+    "B": "Judicial Committee of the Privy Council",
+    "C": "International Court of Justice",
+    "D": "West African Court of Appeal"
+   },
+   "correct_answer": "B",
+   "explanation": "Appeals went from Nigeria to the Judicial Committee of the Privy Council in London until the 1963 Constitution ended them.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Compare constitutions since 1960",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Independence Constitutions (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.5-0004",
+   "subject": "Government",
+   "topic_code": "GOV-2.5",
+   "topic": "Post-independence constitutions",
+   "subtopic": "Post-independence constitutions",
+   "question": "Nigeria became a republic on 1 October",
+   "options": {
+    "A": "1963",
+    "B": "1960",
+    "C": "1966",
+    "D": "1979"
+   },
+   "correct_answer": "A",
+   "explanation": "The 1963 Constitution ended the Queen's role as head of state and made Nigeria a republic within the Commonwealth.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Compare constitutions since 1960",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Independence Constitutions (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.5-0005",
+   "subject": "Government",
+   "topic_code": "GOV-2.5",
+   "topic": "Post-independence constitutions",
+   "subtopic": "Post-independence constitutions",
+   "question": "Which change was introduced by the 1963 Constitution?",
+   "options": {
+    "A": "The country was divided into twelve states",
+    "B": "An executive president was directly elected",
+    "C": "Appeals to the Privy Council were ended",
+    "D": "The regions were replaced with provinces"
+   },
+   "correct_answer": "C",
+   "explanation": "The Supreme Court became the final court of appeal. The states came in 1967 and the executive presidency in 1979.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Compare constitutions since 1960",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Independence Constitutions (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.5-0006",
+   "subject": "Government",
+   "topic_code": "GOV-2.5",
+   "topic": "Post-independence constitutions",
+   "subtopic": "Post-independence constitutions",
+   "question": "The constitution under which Nigeria returned to civil rule in May 1999 was brought into force by the government of",
+   "options": {
+    "A": "Olusegun Obasanjo",
+    "B": "Ibrahim Babangida",
+    "C": "Abdulsalami Abubakar",
+    "D": "Ernest Shonekan"
+   },
+   "correct_answer": "C",
+   "explanation": "General Abdulsalami Abubakar's government issued the 1999 Constitution by decree and handed over power on 29 May 1999.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Compare constitutions since 1960",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Independence Constitutions (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.5-0007",
+   "subject": "Government",
+   "topic_code": "GOV-2.5",
+   "topic": "Post-independence constitutions",
+   "subtopic": "Post-independence constitutions",
+   "question": "The federal character principle in the Nigerian constitution is meant to",
+   "options": {
+    "A": "give every state the same amount of money each month",
+    "B": "allow only one political party to exist in each state",
+    "C": "make the local languages official in all the courts",
+    "D": "make sure public posts reflect all parts of the country"
+   },
+   "correct_answer": "D",
+   "explanation": "Federal character requires appointments to reflect the country's diversity, so that no few states or ethnic groups dominate government.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare constitutions since 1960",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Independence Constitutions (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.5-0008",
+   "subject": "Government",
+   "topic_code": "GOV-2.5",
+   "topic": "Post-independence constitutions",
+   "subtopic": "Post-independence constitutions",
+   "question": "A presidential candidate under the 1999 Constitution needs the highest number of votes and at least a quarter of the votes in",
+   "options": {
+    "A": "two-thirds of the states and the FCT",
+    "B": "one-half of the states and the FCT",
+    "C": "three-quarters of the states and the FCT",
+    "D": "one-third of the states and the FCT"
+   },
+   "correct_answer": "A",
+   "explanation": "The spread rule, at least 25 per cent of votes in two-thirds of the states and the FCT, makes a president seek national support.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Compare constitutions since 1960",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Independence Constitutions (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.6-0002",
+   "subject": "Government",
+   "topic_code": "GOV-2.6",
+   "topic": "Institutions of government after independence",
+   "subtopic": "Institutions of government after independence",
+   "question": "How many senators represent each state in Nigeria's National Assembly?",
+   "options": {
+    "A": "One",
+    "B": "Two",
+    "C": "Three",
+    "D": "Five"
+   },
+   "correct_answer": "C",
+   "explanation": "Each of the 36 states elects three senators and the Federal Capital Territory elects one, making 109 senators.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Describe national institutions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Institutions of Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.6-0003",
+   "subject": "Government",
+   "topic_code": "GOV-2.6",
+   "topic": "Institutions of government after independence",
+   "subtopic": "Institutions of government after independence",
+   "question": "How many members has Nigeria's House of Representatives under the 1999 Constitution?",
+   "options": {
+    "A": "109",
+    "B": "360",
+    "C": "300",
+    "D": "469"
+   },
+   "correct_answer": "B",
+   "explanation": "The House has 360 members and the Senate has 109, so the whole National Assembly has 469 members.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe national institutions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Institutions of Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.6-0004",
+   "subject": "Government",
+   "topic_code": "GOV-2.6",
+   "topic": "Institutions of government after independence",
+   "subtopic": "Institutions of government after independence",
+   "question": "The presiding officer of Nigeria's House of Representatives is the",
+   "options": {
+    "A": "Senate President",
+    "B": "Speaker",
+    "C": "Chief Whip",
+    "D": "Majority Leader"
+   },
+   "correct_answer": "B",
+   "explanation": "The Speaker presides over the House of Representatives, while the Senate President presides over the Senate.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe national institutions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Institutions of Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.6-0005",
+   "subject": "Government",
+   "topic_code": "GOV-2.6",
+   "topic": "Institutions of government after independence",
+   "subtopic": "Institutions of government after independence",
+   "question": "The head of the Nigerian judiciary is the",
+   "options": {
+    "A": "Attorney-General of the Federation",
+    "B": "President of the Court of Appeal",
+    "C": "Chief Justice of Nigeria",
+    "D": "Chief Judge of the High Court"
+   },
+   "correct_answer": "C",
+   "explanation": "The Chief Justice of Nigeria heads the judiciary and presides over the Supreme Court. The Attorney-General belongs to the executive.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe national institutions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Institutions of Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.6-0006",
+   "subject": "Government",
+   "topic_code": "GOV-2.6",
+   "topic": "Institutions of government after independence",
+   "subtopic": "Institutions of government after independence",
+   "question": "A dispute arises between the Federal Government and a state government over revenue. The court with original jurisdiction is the",
+   "options": {
+    "A": "High Court of the state",
+    "B": "Magistrate court",
+    "C": "Supreme Court",
+    "D": "Court of Appeal"
+   },
+   "correct_answer": "C",
+   "explanation": "The 1999 Constitution gives the Supreme Court original jurisdiction in disputes between the Federation and a state, or between states.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Describe national institutions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Institutions of Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.6-0007",
+   "subject": "Government",
+   "topic_code": "GOV-2.6",
+   "topic": "Institutions of government after independence",
+   "subtopic": "Institutions of government after independence",
+   "question": "Nigeria's first executive president was",
+   "options": {
+    "A": "Shehu Shagari",
+    "B": "Nnamdi Azikiwe",
+    "C": "Abubakar Tafawa Balewa",
+    "D": "Olusegun Obasanjo"
+   },
+   "correct_answer": "A",
+   "explanation": "Azikiwe was a ceremonial president in the First Republic. Shagari, sworn in on 1 October 1979, was the first executive president.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe national institutions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Institutions of Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.7-0003",
+   "subject": "Government",
+   "topic_code": "GOV-2.7",
+   "topic": "Public commissions",
+   "subtopic": "Public commissions",
+   "question": "The appointment and discipline of federal civil servants in Nigeria is mainly the work of the",
+   "options": {
+    "A": "Federal Civil Service Commission",
+    "B": "National Population Commission",
+    "C": "Code of Conduct Bureau",
+    "D": "National Assembly"
+   },
+   "correct_answer": "A",
+   "explanation": "The Federal Civil Service Commission appoints, promotes and disciplines federal civil servants. The other bodies have different duties.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "State the functions of commissions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Public Commissions (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.7-0004",
+   "subject": "Government",
+   "topic_code": "GOV-2.7",
+   "topic": "Public commissions",
+   "subtopic": "Public commissions",
+   "question": "The body responsible for conducting the census in Nigeria is the",
+   "options": {
+    "A": "National Electoral Commission",
+    "B": "Revenue Mobilization Commission",
+    "C": "National Orientation Agency",
+    "D": "National Population Commission"
+   },
+   "correct_answer": "D",
+   "explanation": "The National Population Commission counts the population and keeps records of births, deaths and migration.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "State the functions of commissions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Public Commissions (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.7-0005",
+   "subject": "Government",
+   "topic_code": "GOV-2.7",
+   "topic": "Public commissions",
+   "subtopic": "Public commissions",
+   "question": "A public officer is asked to declare his assets on taking office. The declaration is made to the",
+   "options": {
+    "A": "Public Complaints Commission",
+    "B": "Federal Character Commission",
+    "C": "Code of Conduct Bureau",
+    "D": "National Judicial Council"
+   },
+   "correct_answer": "C",
+   "explanation": "The Code of Conduct Bureau receives and examines assets declarations of public officers, as the constitution requires.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "State the functions of commissions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Public Commissions (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.7-0006",
+   "subject": "Government",
+   "topic_code": "GOV-2.7",
+   "topic": "Public commissions",
+   "subtopic": "Public commissions",
+   "question": "Electoral commission members should be independent of the ruling party so that",
+   "options": {
+    "A": "the ruling party can win easily",
+    "B": "elections can be held in secret",
+    "C": "results can be trusted by all sides",
+    "D": "voters can be paid for their votes"
+   },
+   "correct_answer": "C",
+   "explanation": "If the body that conducts elections favours one party, others will not accept the results, and democracy is weakened.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "State the functions of commissions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Public Commissions (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.8-0003",
+   "subject": "Government",
+   "topic_code": "GOV-2.8",
+   "topic": "Political parties and party politics",
+   "subtopic": "Political parties and party politics",
+   "question": "The Action Group, formed in 1951, was led by",
+   "options": {
+    "A": "Obafemi Awolowo",
+    "B": "Aminu Kano",
+    "C": "Nnamdi Azikiwe",
+    "D": "Joseph Tarka"
+   },
+   "correct_answer": "A",
+   "explanation": "Chief Obafemi Awolowo led the Action Group, which was strongest in the Western Region.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify parties of the republics",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Political Parties and Party Politics (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.8-0004",
+   "subject": "Government",
+   "topic_code": "GOV-2.8",
+   "topic": "Political parties and party politics",
+   "subtopic": "Political parties and party politics",
+   "question": "The leader of the Northern Elements Progressive Union was",
+   "options": {
+    "A": "Ahmadu Bello",
+    "B": "Aminu Kano",
+    "C": "Waziri Ibrahim",
+    "D": "Samuel Akintola"
+   },
+   "correct_answer": "B",
+   "explanation": "Mallam Aminu Kano led NEPU, which opposed the Northern People's Congress and spoke for the common people, the talakawa.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify parties of the republics",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Political Parties and Party Politics (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.8-0005",
+   "subject": "Government",
+   "topic_code": "GOV-2.8",
+   "topic": "Political parties and party politics",
+   "subtopic": "Political parties and party politics",
+   "question": "In the Second Republic, Obafemi Awolowo contested the presidency on the platform of the",
+   "options": {
+    "A": "National Party of Nigeria",
+    "B": "Unity Party of Nigeria",
+    "C": "People's Redemption Party",
+    "D": "Great Nigeria People's Party"
+   },
+   "correct_answer": "B",
+   "explanation": "Awolowo founded and led the UPN. The NPN presented Shehu Shagari, the PRP Aminu Kano and the GNPP Waziri Ibrahim.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify parties of the republics",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Political Parties and Party Politics (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.8-0006",
+   "subject": "Government",
+   "topic_code": "GOV-2.8",
+   "topic": "Political parties and party politics",
+   "subtopic": "Political parties and party politics",
+   "question": "The two parties created by the Babangida government for the Third Republic were the SDP and the",
+   "options": {
+    "A": "NRC",
+    "B": "NPN",
+    "C": "PDP",
+    "D": "NCNC"
+   },
+   "correct_answer": "A",
+   "explanation": "The Social Democratic Party and the National Republican Convention were set up by the government in 1989.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify parties of the republics",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Political Parties and Party Politics (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.8-0007",
+   "subject": "Government",
+   "topic_code": "GOV-2.8",
+   "topic": "Political parties and party politics",
+   "subtopic": "Political parties and party politics",
+   "question": "The winner of the presidential election of 12 June 1993, which was annulled, is generally accepted to be",
+   "options": {
+    "A": "Bashir Tofa",
+    "B": "Ernest Shonekan",
+    "C": "Alex Ekwueme",
+    "D": "M. K. O. Abiola"
+   },
+   "correct_answer": "D",
+   "explanation": "Chief M. K. O. Abiola of the SDP led Bashir Tofa of the NRC in the results before the Babangida government annulled the election.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify parties of the republics",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Political Parties and Party Politics (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.8-0008",
+   "subject": "Government",
+   "topic_code": "GOV-2.8",
+   "topic": "Political parties and party politics",
+   "subtopic": "Political parties and party politics",
+   "question": "The main parties of the First Republic weakened national unity chiefly because they",
+   "options": {
+    "A": "were led by officers serving in the armed forces",
+    "B": "refused to take part in any elections",
+    "C": "were formed and paid for by the colonial government",
+    "D": "drew support mostly from one region or ethnic group"
+   },
+   "correct_answer": "D",
+   "explanation": "The NPC, NCNC and AG were each strongest in one region, so competition between parties often became competition between ethnic groups.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Identify parties of the republics",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Political Parties and Party Politics (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.9-0003",
+   "subject": "Government",
+   "topic_code": "GOV-2.9",
+   "topic": "Structure and workings of Nigerian federalism",
+   "subtopic": "Structure and workings of Nigerian federalism",
+   "question": "Matters on which both the federal and state governments may make laws are on the",
+   "options": {
+    "A": "exclusive list",
+    "B": "concurrent list",
+    "C": "residual list",
+    "D": "order paper"
+   },
+   "correct_answer": "B",
+   "explanation": "Both levels may legislate on concurrent matters. Exclusive matters belong to the federal government and residual matters to the states.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain division of powers and state creation",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Structure and Workings (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.9-0004",
+   "subject": "Government",
+   "topic_code": "GOV-2.9",
+   "topic": "Structure and workings of Nigerian federalism",
+   "subtopic": "Structure and workings of Nigerian federalism",
+   "question": "If a state law on a concurrent matter conflicts with a valid federal law,",
+   "options": {
+    "A": "the federal law prevails",
+    "B": "the state law prevails",
+    "C": "the two laws both apply",
+    "D": "the local government decides"
+   },
+   "correct_answer": "A",
+   "explanation": "Section 4(5) of the 1999 Constitution makes a state law void to the extent that it is inconsistent with a valid Act of the National Assembly.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain division of powers and state creation",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Structure and Workings (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.9-0005",
+   "subject": "Government",
+   "topic_code": "GOV-2.9",
+   "topic": "Structure and workings of Nigerian federalism",
+   "subtopic": "Structure and workings of Nigerian federalism",
+   "question": "Which region was created in Nigeria in 1963?",
+   "options": {
+    "A": "Mid-Western Region",
+    "B": "Northern Region",
+    "C": "Eastern Region",
+    "D": "Middle Belt Region"
+   },
+   "correct_answer": "A",
+   "explanation": "The Mid-Western Region was carved out of the Western Region in 1963. The others existed earlier, or in the Middle Belt's case, never became a region.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain division of powers and state creation",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Structure and Workings (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.9-0006",
+   "subject": "Government",
+   "topic_code": "GOV-2.9",
+   "topic": "Structure and workings of Nigerian federalism",
+   "subtopic": "Structure and workings of Nigerian federalism",
+   "question": "How many states has Nigeria had since 1996?",
+   "options": {
+    "A": "19",
+    "B": "21",
+    "C": "30",
+    "D": "36"
+   },
+   "correct_answer": "D",
+   "explanation": "The Abacha government created six states in October 1996, which brought the number to 36.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain division of powers and state creation",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Structure and Workings (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.9-0007",
+   "subject": "Government",
+   "topic_code": "GOV-2.9",
+   "topic": "Structure and workings of Nigerian federalism",
+   "subtopic": "Structure and workings of Nigerian federalism",
+   "question": "The main argument used by minority groups who asked for more states was",
+   "options": {
+    "A": "desire to join neighbouring countries",
+    "B": "fear of domination by larger ethnic groups",
+    "C": "the need to reduce the number of schools",
+    "D": "opposition to the use of a constitution"
+   },
+   "correct_answer": "B",
+   "explanation": "Minorities feared that the large ethnic groups in each region would control jobs, development and power. The Willink Commission examined these fears.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain division of powers and state creation",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Structure and Workings (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.9-0008",
+   "subject": "Government",
+   "topic_code": "GOV-2.9",
+   "topic": "Structure and workings of Nigerian federalism",
+   "subtopic": "Structure and workings of Nigerian federalism",
+   "question": "Education appears on the concurrent list. This explains why Nigeria has",
+   "options": {
+    "A": "only federally owned secondary schools",
+    "B": "federal universities and state universities",
+    "C": "no private primary or secondary schools",
+    "D": "a single school calendar for all states"
+   },
+   "correct_answer": "B",
+   "explanation": "Since both levels may act on concurrent matters, the federal and state governments each set up and run universities.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain division of powers and state creation",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Structure and Workings (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.9-0009",
+   "subject": "Government",
+   "topic_code": "GOV-2.9",
+   "topic": "Structure and workings of Nigerian federalism",
+   "subtopic": "Structure and workings of Nigerian federalism",
+   "question": "The sharing of centrally collected revenue among levels of government is called",
+   "options": {
+    "A": "capital flight",
+    "B": "deficit financing",
+    "C": "indirect taxation",
+    "D": "revenue allocation"
+   },
+   "correct_answer": "D",
+   "explanation": "Revenue allocation shares the money in the Federation Account among federal, state and local governments by an agreed formula.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain division of powers and state creation",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Structure and Workings (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.10-0002",
+   "subject": "Government",
+   "topic_code": "GOV-2.10",
+   "topic": "Public corporations and parastatals",
+   "subtopic": "Public corporations and parastatals",
+   "question": "The policy of selling government-owned enterprises to private investors is",
+   "options": {
+    "A": "privatization",
+    "B": "nationalization",
+    "C": "indigenization",
+    "D": "commercialization"
+   },
+   "correct_answer": "A",
+   "explanation": "Privatization transfers ownership to private hands. Commercialization leaves ownership with government but makes the enterprise seek profit.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain public corporations",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Public Corporations (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.10-0003",
+   "subject": "Government",
+   "topic_code": "GOV-2.10",
+   "topic": "Public corporations and parastatals",
+   "subtopic": "Public corporations and parastatals",
+   "question": "Day-to-day management of a public corporation is normally controlled by",
+   "options": {
+    "A": "the Supreme Court and its judges",
+    "B": "the Senate and its committees",
+    "C": "a board and its chief executive",
+    "D": "the shareholders and the brokers"
+   },
+   "correct_answer": "C",
+   "explanation": "The government appoints a board that sets policy, and a chief executive who runs the corporation. This gives it some independence.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain public corporations",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Public Corporations (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.10-0004",
+   "subject": "Government",
+   "topic_code": "GOV-2.10",
+   "topic": "Public corporations and parastatals",
+   "subtopic": "Public corporations and parastatals",
+   "question": "A public corporation makes losses every year although demand for its service is high. Which reform attacks the cause most directly?",
+   "options": {
+    "A": "Increasing the number of ministers who direct it",
+    "B": "Hiring more staff to support the ruling party",
+    "C": "Stopping the publication of its yearly accounts",
+    "D": "Appointing managers on merit and auditing accounts"
+   },
+   "correct_answer": "D",
+   "explanation": "When demand is high, losses usually point to poor management or waste. Skilled managers and proper audits deal with this directly.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Explain public corporations",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Public Corporations (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.11-0003",
+   "subject": "Government",
+   "topic_code": "GOV-2.11",
+   "topic": "Local government",
+   "subtopic": "Local government",
+   "question": "The level of government closest to the people in Nigeria is the",
+   "options": {
+    "A": "local government",
+    "B": "state government",
+    "C": "federal government",
+    "D": "regional government"
+   },
+   "correct_answer": "A",
+   "explanation": "Local councils deal with matters in each community, such as markets, motor parks and refuse disposal.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Explain local government and its reform",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Local Government (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.11-0004",
+   "subject": "Government",
+   "topic_code": "GOV-2.11",
+   "topic": "Local government",
+   "subtopic": "Local government",
+   "question": "The 1976 reform improved local government by making it",
+   "options": {
+    "A": "a branch of the judiciary",
+    "B": "a third tier of government",
+    "C": "part of the armed forces",
+    "D": "a department of the police"
+   },
+   "correct_answer": "B",
+   "explanation": "The reform recognized local government as a separate level, with its own functions, elected councils and money from the federal government.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain local government and its reform",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Local Government (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.11-0005",
+   "subject": "Government",
+   "topic_code": "GOV-2.11",
+   "topic": "Local government",
+   "subtopic": "Local government",
+   "question": "The elected political head of a local government council in Nigeria is the",
+   "options": {
+    "A": "governor",
+    "B": "chairman",
+    "C": "secretary",
+    "D": "treasurer"
+   },
+   "correct_answer": "B",
+   "explanation": "An elected chairman heads the council's executive, while elected councillors represent the wards.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain local government and its reform",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Local Government (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.11-0006",
+   "subject": "Government",
+   "topic_code": "GOV-2.11",
+   "topic": "Local government",
+   "subtopic": "Local government",
+   "question": "Which of these is an internally generated source of revenue for a local government?",
+   "options": {
+    "A": "Statutory allocation from Abuja",
+    "B": "Grants from the state government",
+    "C": "Loans from the World Bank",
+    "D": "Market fees and motor park charges"
+   },
+   "correct_answer": "D",
+   "explanation": "Fees collected within the area are internal revenue. Allocations, grants and loans all come from outside.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain local government and its reform",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Local Government (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.11-0007",
+   "subject": "Government",
+   "topic_code": "GOV-2.11",
+   "topic": "Local government",
+   "subtopic": "Local government",
+   "question": "A council depends almost wholly on allocations from above. The likely result is that it will",
+   "options": {
+    "A": "have little freedom to act on local needs",
+    "B": "collect more local taxes than it requires",
+    "C": "become independent of the state government",
+    "D": "have no need to account for its spending"
+   },
+   "correct_answer": "A",
+   "explanation": "A council that relies on outside money must follow the conditions and timing of those who provide it, which reduces its independence.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Explain local government and its reform",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Local Government (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.12-0003",
+   "subject": "Government",
+   "topic_code": "GOV-2.12",
+   "topic": "The military in Nigerian politics",
+   "subtopic": "The military in Nigerian politics",
+   "question": "The first military coup in Nigeria took place in",
+   "options": {
+    "A": "October 1960",
+    "B": "July 1975",
+    "C": "January 1966",
+    "D": "December 1983"
+   },
+   "correct_answer": "C",
+   "explanation": "Young officers struck on 15 January 1966 and the First Republic ended. A second coup followed in July of the same year.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Trace military rule",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Military in Nigerian Politics (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.12-0004",
+   "subject": "Government",
+   "topic_code": "GOV-2.12",
+   "topic": "The military in Nigerian politics",
+   "subtopic": "The military in Nigerian politics",
+   "question": "The military head of state who handed power to civilians in 1979 was",
+   "options": {
+    "A": "Murtala Muhammed",
+    "B": "Yakubu Gowon",
+    "C": "Olusegun Obasanjo",
+    "D": "Muhammadu Buhari"
+   },
+   "correct_answer": "C",
+   "explanation": "Obasanjo became head of state after Murtala Muhammed was killed in February 1976 and handed over to Shehu Shagari on 1 October 1979.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Trace military rule",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Military in Nigerian Politics (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.12-0005",
+   "subject": "Government",
+   "topic_code": "GOV-2.12",
+   "topic": "The military in Nigerian politics",
+   "subtopic": "The military in Nigerian politics",
+   "question": "The programme known as War Against Indiscipline was started by the government of",
+   "options": {
+    "A": "Ibrahim Babangida",
+    "B": "Yakubu Gowon",
+    "C": "Sani Abacha",
+    "D": "Muhammadu Buhari"
+   },
+   "correct_answer": "D",
+   "explanation": "The Buhari government launched War Against Indiscipline in 1984 to promote queuing, punctuality and environmental sanitation.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Trace military rule",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Military in Nigerian Politics (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.12-0006",
+   "subject": "Government",
+   "topic_code": "GOV-2.12",
+   "topic": "The military in Nigerian politics",
+   "subtopic": "The military in Nigerian politics",
+   "question": "During military rule in Nigeria, laws made by the federal government were called",
+   "options": {
+    "A": "edicts",
+    "B": "decrees",
+    "C": "bye-laws",
+    "D": "acts"
+   },
+   "correct_answer": "B",
+   "explanation": "The federal military government made decrees, state military governors issued edicts, and Acts are made by the National Assembly.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Trace military rule",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Military in Nigerian Politics (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.12-0007",
+   "subject": "Government",
+   "topic_code": "GOV-2.12",
+   "topic": "The military in Nigerian politics",
+   "subtopic": "The military in Nigerian politics",
+   "question": "The Nigerian Civil War lasted from",
+   "options": {
+    "A": "1960 to 1963",
+    "B": "1967 to 1970",
+    "C": "1966 to 1967",
+    "D": "1975 to 1979"
+   },
+   "correct_answer": "B",
+   "explanation": "Fighting began in July 1967, after the Eastern Region declared itself the Republic of Biafra, and ended in January 1970.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Trace military rule",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Military in Nigerian Politics (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.12-0008",
+   "subject": "Government",
+   "topic_code": "GOV-2.12",
+   "topic": "The military in Nigerian politics",
+   "subtopic": "The military in Nigerian politics",
+   "question": "Which effect of long military rule was most damaging to federalism in Nigeria?",
+   "options": {
+    "A": "Power was concentrated at the centre",
+    "B": "The number of states was increased",
+    "C": "New roads were built across the states",
+    "D": "Civil servants kept their positions"
+   },
+   "correct_answer": "A",
+   "explanation": "Military command runs from the top down, so state governors took orders from the centre and the states lost their independence.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Trace military rule",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Military in Nigerian Politics (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-3.1-0002",
+   "subject": "Government",
+   "topic_code": "GOV-3.1",
+   "topic": "Foreign policy",
+   "subtopic": "Foreign policy",
+   "question": "Which of these is an internal factor that shapes a country's foreign policy?",
+   "options": {
+    "A": "Decisions of the United Nations",
+    "B": "The actions of its neighbours",
+    "C": "Changes in world oil prices",
+    "D": "Its economic strength"
+   },
+   "correct_answer": "D",
+   "explanation": "Economic strength, population, public opinion and leadership are found within the country. The others come from outside it.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain foreign policy and its determinants",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Foreign Policy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-3.1-0003",
+   "subject": "Government",
+   "topic_code": "GOV-3.1",
+   "topic": "Foreign policy",
+   "subtopic": "Foreign policy",
+   "question": "A country's official representative of the highest rank in another country is",
+   "options": {
+    "A": "an ambassador",
+    "B": "an attaché",
+    "C": "a consul",
+    "D": "a legislator"
+   },
+   "correct_answer": "A",
+   "explanation": "An ambassador is the chief diplomat. Between Commonwealth countries the same officer is called a high commissioner.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Explain foreign policy and its determinants",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Foreign Policy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-3.1-0004",
+   "subject": "Government",
+   "topic_code": "GOV-3.1",
+   "topic": "Foreign policy",
+   "subtopic": "Foreign policy",
+   "question": "An instrument of foreign policy that relies on discussion between states is",
+   "options": {
+    "A": "sabotage",
+    "B": "embargo",
+    "C": "warfare",
+    "D": "diplomacy"
+   },
+   "correct_answer": "D",
+   "explanation": "Diplomacy is the conduct of relations by negotiation. An embargo uses economic pressure and warfare uses force.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain foreign policy and its determinants",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Foreign Policy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-3.2-0003",
+   "subject": "Government",
+   "topic_code": "GOV-3.2",
+   "topic": "Nigeria's foreign policy",
+   "subtopic": "Nigeria's foreign policy",
+   "question": "Nigeria's first prime minister, who announced its foreign policy principles at independence, was",
+   "options": {
+    "A": "Ahmadu Bello",
+    "B": "Jaja Wachuku",
+    "C": "Nnamdi Azikiwe",
+    "D": "Abubakar Tafawa Balewa"
+   },
+   "correct_answer": "D",
+   "explanation": "Balewa set out the principles in 1960, including friendship with all states and respect for their independence. Wachuku was later foreign minister.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain principles of Nigeria's foreign policy",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Foreign Policy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-3.2-0004",
+   "subject": "Government",
+   "topic_code": "GOV-3.2",
+   "topic": "Nigeria's foreign policy",
+   "subtopic": "Nigeria's foreign policy",
+   "question": "Nigeria broke off diplomatic relations with France in January 1961 because France",
+   "options": {
+    "A": "tested atomic bombs in the Sahara",
+    "B": "refused to buy Nigerian groundnuts",
+    "C": "supported the breakaway of Biafra",
+    "D": "closed its embassy in Lagos"
+   },
+   "correct_answer": "A",
+   "explanation": "Nigeria protested against French nuclear tests in the Sahara Desert, which were seen as a danger and an insult to Africa.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain principles of Nigeria's foreign policy",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Foreign Policy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-3.2-0005",
+   "subject": "Government",
+   "topic_code": "GOV-3.2",
+   "topic": "Nigeria's foreign policy",
+   "subtopic": "Nigeria's foreign policy",
+   "question": "Nigeria's \"economic diplomacy\" of the late 1980s was mainly intended to",
+   "options": {
+    "A": "end trade with other countries in West Africa",
+    "B": "take over the assets of foreign oil companies",
+    "C": "attract foreign investment and boost exports",
+    "D": "withdraw the country from the United Nations"
+   },
+   "correct_answer": "C",
+   "explanation": "Under the Babangida government, foreign policy was used to support economic recovery through investment, debt relief and trade.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain principles of Nigeria's foreign policy",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Foreign Policy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-3.3-0003",
+   "subject": "Government",
+   "topic_code": "GOV-3.3",
+   "topic": "Nigeria's relations with African countries",
+   "subtopic": "Nigeria's relations with African countries",
+   "question": "Nigeria hosted the Second World Black and African Festival of Arts and Culture in",
+   "options": {
+    "A": "1960",
+    "B": "1977",
+    "C": "1973",
+    "D": "1991"
+   },
+   "correct_answer": "B",
+   "explanation": "FESTAC '77 was held in Lagos and Kaduna in January and February 1977, showing Nigeria's cultural leadership among black peoples.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Assess Nigeria's role in Africa",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Relations with African (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-3.3-0004",
+   "subject": "Government",
+   "topic_code": "GOV-3.3",
+   "topic": "Nigeria's relations with African countries",
+   "subtopic": "Nigeria's relations with African countries",
+   "question": "Nigeria was counted among the \"frontline states\", though far from southern Africa, because it",
+   "options": {
+    "A": "shared a land border with the Republic of South Africa",
+    "B": "supplied crude oil to the apartheid government",
+    "C": "hosted the headquarters of the African Union",
+    "D": "gave strong support to the fight against apartheid"
+   },
+   "correct_answer": "D",
+   "explanation": "Nigeria gave money and diplomatic support to liberation movements, so it was treated as a frontline state in spite of the distance.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Assess Nigeria's role in Africa",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Relations with African (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-3.3-0005",
+   "subject": "Government",
+   "topic_code": "GOV-3.3",
+   "topic": "Nigeria's relations with African countries",
+   "subtopic": "Nigeria's relations with African countries",
+   "question": "The International Court of Justice in 2002 decided the ownership of Bakassi in favour of",
+   "options": {
+    "A": "Cameroon",
+    "B": "Nigeria",
+    "C": "Equatorial Guinea",
+    "D": "Chad"
+   },
+   "correct_answer": "A",
+   "explanation": "The court ruled for Cameroon in October 2002, and Nigeria withdrew under the Green Tree Agreement signed in 2006.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Assess Nigeria's role in Africa",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Relations with African (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-3.4-0003",
+   "subject": "Government",
+   "topic_code": "GOV-3.4",
+   "topic": "Nigeria in international organizations",
+   "subtopic": "Nigeria in international organizations",
+   "question": "Nigeria joined the Organization of Petroleum Exporting Countries in",
+   "options": {
+    "A": "1960",
+    "B": "1965",
+    "C": "1971",
+    "D": "1979"
+   },
+   "correct_answer": "C",
+   "explanation": "Nigeria became a member of OPEC in July 1971, soon after oil had become its leading export.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe Nigeria's membership of organizations",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Nigeria in International Organizations (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-3.4-0004",
+   "subject": "Government",
+   "topic_code": "GOV-3.4",
+   "topic": "Nigeria in international organizations",
+   "subtopic": "Nigeria in international organizations",
+   "question": "Which Nigerian served as Secretary-General of the Commonwealth from 1990 to 2000?",
+   "options": {
+    "A": "Joseph Garba",
+    "B": "Emeka Anyaoku",
+    "C": "Ibrahim Gambari",
+    "D": "Rilwanu Lukman"
+   },
+   "correct_answer": "B",
+   "explanation": "Chief Emeka Anyaoku held the office for ten years. Lukman served as Secretary-General of OPEC.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe Nigeria's membership of organizations",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Nigeria in International Organizations (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-3.4-0005",
+   "subject": "Government",
+   "topic_code": "GOV-3.4",
+   "topic": "Nigeria in international organizations",
+   "subtopic": "Nigeria in international organizations",
+   "question": "The Nigerian and Togolese leaders who led the efforts to form ECOWAS were Yakubu Gowon and",
+   "options": {
+    "A": "Kwame Nkrumah",
+    "B": "Léopold Senghor",
+    "C": "Gnassingbé Eyadéma",
+    "D": "Félix Houphouët-Boigny"
+   },
+   "correct_answer": "C",
+   "explanation": "Gowon and Eyadéma worked together from 1972 to win support for the community, which was founded in Lagos in May 1975.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe Nigeria's membership of organizations",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Nigeria in International Organizations (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-4.1-0003",
+   "subject": "Government",
+   "topic_code": "GOV-4.1",
+   "topic": "International organizations",
+   "subtopic": "International organizations",
+   "question": "The United Nations was founded in",
+   "options": {
+    "A": "1919",
+    "B": "1939",
+    "C": "1960",
+    "D": "1945"
+   },
+   "correct_answer": "D",
+   "explanation": "The UN Charter came into force on 24 October 1945, after the Second World War. The League of Nations dates from after the First World War.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "State the structure and aims of organizations",
+   "syllabus_reference": "JAMB 2027 Government syllabus: International Organizations (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-4.1-0004",
+   "subject": "Government",
+   "topic_code": "GOV-4.1",
+   "topic": "International organizations",
+   "subtopic": "International organizations",
+   "question": "The power of a permanent member to stop a decision of the UN Security Council is the",
+   "options": {
+    "A": "quorum",
+    "B": "mandate",
+    "C": "veto",
+    "D": "sanction"
+   },
+   "correct_answer": "C",
+   "explanation": "China, France, Russia, the United Kingdom and the United States can each block a resolution that is not about procedure by voting against it.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "State the structure and aims of organizations",
+   "syllabus_reference": "JAMB 2027 Government syllabus: International Organizations (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-4.1-0005",
+   "subject": "Government",
+   "topic_code": "GOV-4.1",
+   "topic": "International organizations",
+   "subtopic": "International organizations",
+   "question": "In which UN organ does every member state have one vote?",
+   "options": {
+    "A": "Security Council",
+    "B": "General Assembly",
+    "C": "Secretariat",
+    "D": "International Court of Justice"
+   },
+   "correct_answer": "B",
+   "explanation": "All members are represented in the General Assembly on equal terms. The Security Council has fifteen members.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "State the structure and aims of organizations",
+   "syllabus_reference": "JAMB 2027 Government syllabus: International Organizations (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-4.1-0006",
+   "subject": "Government",
+   "topic_code": "GOV-4.1",
+   "topic": "International organizations",
+   "subtopic": "International organizations",
+   "question": "The Organization of African Unity was founded in 1963 in",
+   "options": {
+    "A": "Lagos",
+    "B": "Accra",
+    "C": "Addis Ababa",
+    "D": "Cairo"
+   },
+   "correct_answer": "C",
+   "explanation": "Thirty-two African states signed the OAU Charter in Addis Ababa on 25 May 1963. The African Union replaced the OAU in 2002.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "State the structure and aims of organizations",
+   "syllabus_reference": "JAMB 2027 Government syllabus: International Organizations (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-4.1-0007",
+   "subject": "Government",
+   "topic_code": "GOV-4.1",
+   "topic": "International organizations",
+   "subtopic": "International organizations",
+   "question": "The headquarters of ECOWAS is in",
+   "options": {
+    "A": "Accra",
+    "B": "Dakar",
+    "C": "Lomé",
+    "D": "Abuja"
+   },
+   "correct_answer": "D",
+   "explanation": "The community was founded in Lagos in 1975, and its headquarters is now in Abuja, Nigeria.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "State the structure and aims of organizations",
+   "syllabus_reference": "JAMB 2027 Government syllabus: International Organizations (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-4.1-0008",
+   "subject": "Government",
+   "topic_code": "GOV-4.1",
+   "topic": "International organizations",
+   "subtopic": "International organizations",
+   "question": "The headquarters of OPEC is in",
+   "options": {
+    "A": "Geneva",
+    "B": "Vienna",
+    "C": "Riyadh",
+    "D": "New York"
+   },
+   "correct_answer": "B",
+   "explanation": "OPEC was founded in Baghdad in 1960. Its secretariat moved from Geneva to Vienna, Austria, in 1965.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "State the structure and aims of organizations",
+   "syllabus_reference": "JAMB 2027 Government syllabus: International Organizations (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-4.1-0009",
+   "subject": "Government",
+   "topic_code": "GOV-4.1",
+   "topic": "International organizations",
+   "subtopic": "International organizations",
+   "question": "A dispute over a boundary between two countries can be taken for judgment to the",
+   "options": {
+    "A": "World Health Organization",
+    "B": "International Monetary Fund",
+    "C": "International Court of Justice",
+    "D": "Universal Postal Union"
+   },
+   "correct_answer": "C",
+   "explanation": "The International Court of Justice at The Hague settles legal disputes between states, such as the Bakassi case.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "State the structure and aims of organizations",
+   "syllabus_reference": "JAMB 2027 Government syllabus: International Organizations (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-4.1-0010",
+   "subject": "Government",
+   "topic_code": "GOV-4.1",
+   "topic": "International organizations",
+   "subtopic": "International organizations",
+   "question": "One weakness of the Commonwealth as an international organization is that it",
+   "options": {
+    "A": "has no force to make members obey its decisions",
+    "B": "admits only countries on the European continent",
+    "C": "requires all of its members to be monarchies",
+    "D": "meets only when there is a war between members"
+   },
+   "correct_answer": "A",
+   "explanation": "The Commonwealth is a voluntary association. It can suspend a member or express disapproval, but it has no army or binding court.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "State the structure and aims of organizations",
+   "syllabus_reference": "JAMB 2027 Government syllabus: International Organizations (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

@@ -11,13 +11,13 @@
 | Biology | 800 | 123 | 0 | 677 | In progress |
 | Agricultural Science | 800 | 70 | 0 | 730 | In progress |
 | Economics | 800 | 60 | 0 | 740 | In progress |
-| Government | 800 | 64 | 0 | 736 | In progress |
+| Government | 800 | 380 | 0 | 420 | In progress |
 | Literature in English | 800 | 243 | 0 | 557 | In progress |
 | Commerce | 800 | 60 | 0 | 740 | In progress |
 | Principles of Accounts | 800 | 55 | 0 | 745 | In progress |
 | Geography | 800 | 56 | 0 | 744 | In progress |
 | History | 800 | 67 | 0 | 733 | In progress |
-| Christian Religious Studies | 800 | 66 | 0 | 734 | In progress |
+| Christian Religious Studies | 800 | 368 | 0 | 432 | In progress |
 | Islamic Studies | 800 | 57 | 0 | 743 | In progress |
 | Computer Studies | 800 | 58 | 0 | 742 | In progress |
 | Home Economics | 800 | 62 | 0 | 738 | In progress |
@@ -29,4 +29,4 @@
 | Hausa | 800 | 0 | 0 | 800 | Not started |
 | Igbo | 800 | 0 | 0 | 800 | Not started |
 | Yoruba | 800 | 0 | 0 | 800 | Not started |
-| **Total** | **20000** | **1910** | **0** | **18090** | |
+| **Total** | **20000** | **2528** | **0** | **17472** | |
