@@ -10,27 +10,39 @@ import { schools, schoolMemberships, auditLog, SCHOOL_ROLES } from "./tenancy-sc
 const SLUG = /^[a-z0-9]([a-z0-9-]{1,38}[a-z0-9])$/;
 const noAccess = () => new AppError(403, "You don't have access to this school.");
 const code = error => error?.code ?? error?.cause?.code;
+// Long enough for a broadsheet or a 500-result School Box batch, short enough that a stuck query frees its connection.
+const STATEMENT_TIMEOUT = "15s";
+const IDLE_TIMEOUT = "30s";
 
 /* db: a Drizzle Postgres database (node-postgres in production, PGlite in tests). */
 export function createTenancy(db, { now = () => Date.now(), newId = () => randomUUID() } = {}) {
   let roleChecked = false;
 
-  /* RLS is silently skipped for superusers and BYPASSRLS roles, so refuse to run as one. */
+  /* RLS is silently skipped for superusers and BYPASSRLS roles, so refuse to run as one, or as a role that is a member
+     of one (it could SET ROLE to it), or as the owner of a school table (an owner can turn RLS off). */
   async function checkRole(tx) {
     if (roleChecked) return;
-    const { rows } = await tx.execute(sql`SELECT rolsuper, rolbypassrls FROM pg_roles WHERE rolname = current_user`);
-    if (!rows[0] || rows[0].rolsuper || rows[0].rolbypassrls) {
+    const { rows } = await tx.execute(sql`SELECT
+        bool_or(r.rolsuper OR r.rolbypassrls) AS unsafe,
+        EXISTS (SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+          WHERE n.nspname = 'gradepath' AND pg_has_role(current_user, c.relowner, 'MEMBER')) AS owns_tables
+      FROM pg_roles r WHERE pg_has_role(current_user, r.oid, 'MEMBER')`);
+    if (!rows[0] || rows[0].unsafe !== false || rows[0].owns_tables) {
       throw new Error("Tenancy needs a database role without superuser or BYPASSRLS. See docs/TENANCY.md.");
     }
     roleChecked = true;
   }
 
-  async function withContext({ userId = "", schoolId = "", platform = false, credentialHash = "" }, work) {
+  async function withContext({ userId = "", schoolId = "", platform = false, credentialHash = "", centreId = "", orgId = "" }, work) {
     return db.transaction(async tx => {
       await checkRole(tx);
-      await tx.execute(sql`SELECT set_config('app.user_id', ${String(userId)}, true),
+      // Transaction-local only (is_local = true): nothing survives into the next request on a pooled connection.
+      await tx.execute(sql`SELECT set_config('statement_timeout', ${STATEMENT_TIMEOUT}, true),
+        set_config('idle_in_transaction_session_timeout', ${IDLE_TIMEOUT}, true),
+        set_config('app.user_id', ${String(userId)}, true),
         set_config('app.school_id', ${String(schoolId)}, true), set_config('app.platform', ${platform ? "on" : ""}, true),
-        set_config('app.credential_hash', ${String(credentialHash)}, true)`);
+        set_config('app.credential_hash', ${String(credentialHash)}, true), set_config('app.centre_id', ${String(centreId)}, true),
+        set_config('app.org_id', ${String(orgId)}, true)`);
       return work(tx);
     });
   }
@@ -99,5 +111,14 @@ export function createTenancy(db, { now = () => Date.now(), newId = () => random
     });
   }
 
-  return { withContext, createSchool, schoolsFor, inSchool, asPlatform, audit };
+  /* Schools, centres and organisations that would have nobody in charge if this account went. */
+  const onlyOwnerOf = userId => withContext({ userId: String(userId), platform: true }, async tx => (await tx.execute(sql`
+    SELECT x.name FROM gradepath.school_memberships m JOIN gradepath.schools x ON x.id = m.school_id WHERE m.user_id = ${String(userId)} AND m.role = 'owner' AND m.status = 'active'
+      AND NOT EXISTS (SELECT 1 FROM gradepath.school_memberships o WHERE o.school_id = m.school_id AND o.role = 'owner' AND o.status = 'active' AND o.user_id <> m.user_id)
+    UNION ALL SELECT x.name FROM gradepath.centre_members m JOIN gradepath.centres x ON x.id = m.centre_id WHERE m.user_id = ${String(userId)} AND m.role = 'owner' AND m.status = 'active'
+      AND NOT EXISTS (SELECT 1 FROM gradepath.centre_members o WHERE o.centre_id = m.centre_id AND o.role = 'owner' AND o.status = 'active' AND o.user_id <> m.user_id)
+    UNION ALL SELECT x.name FROM gradepath.organisation_members m JOIN gradepath.organisations x ON x.id = m.organisation_id WHERE m.user_id = ${String(userId)} AND m.role = 'owner' AND m.status = 'active'
+      AND NOT EXISTS (SELECT 1 FROM gradepath.organisation_members o WHERE o.organisation_id = m.organisation_id AND o.role = 'owner' AND o.status = 'active' AND o.user_id <> m.user_id)`)).rows.map(r => r.name));
+
+  return { withContext, createSchool, schoolsFor, inSchool, asPlatform, audit, onlyOwnerOf };
 }

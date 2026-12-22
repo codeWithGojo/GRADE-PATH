@@ -1,0 +1,1747 @@
+{
+ "subject": "Home Economics",
+ "batch": 1,
+ "passages": {},
+ "questions": [
+  {
+   "id": "HEC-A1-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-A1",
+   "topic": "Home economics: meaning and importance",
+   "subtopic": "Meaning and importance of Home Economics",
+   "question": "Home Economics is mainly concerned with",
+   "options": {
+    "A": "training people to work in heavy industries only",
+    "B": "teaching families to avoid the use of money",
+    "C": "preparing women alone for work in the kitchen",
+    "D": "improving the life of the individual and the family"
+   },
+   "correct_answer": "D",
+   "explanation": "The subject covers food, clothing, housing, child care and the use of resources, and it serves men and women alike.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Explain the scope and value of Home Economics",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Home Economics (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-A1-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-A1",
+   "topic": "Home economics: meaning and importance",
+   "subtopic": "Meaning and importance of Home Economics",
+   "question": "A family uses what it learnt in Home Economics to make soap and sell it. This shows that the subject can",
+   "options": {
+    "A": "remove the need for work",
+    "B": "replace formal schooling",
+    "C": "reduce family skills",
+    "D": "increase family income"
+   },
+   "correct_answer": "D",
+   "explanation": "Skills learnt in the subject can be used to produce goods for sale, so they help the family to earn and to save.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain the scope and value of Home Economics",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Home Economics (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-A2-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-A2",
+   "topic": "Areas and careers in home economics",
+   "subtopic": "Careers in Home Economics",
+   "question": "Bisi wants to plan special diets for patients in a hospital. The most suitable career is",
+   "options": {
+    "A": "modelling",
+    "B": "floristry",
+    "C": "dietetics",
+    "D": "laundry work"
+   },
+   "correct_answer": "C",
+   "explanation": "A dietitian applies knowledge of nutrition to the treatment of illness through food. The work belongs to Foods and Nutrition.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Relate careers to areas of Home Economics",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Careers in Home Economics (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-A3-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-A3",
+   "topic": "Interrelationship with other subjects",
+   "subtopic": "Relationship with other subjects",
+   "question": "Knowledge of heat transfer, which is useful in cooking and ironing, comes mainly from",
+   "options": {
+    "A": "Physics",
+    "B": "Geography",
+    "C": "Civic Education",
+    "D": "Economics"
+   },
+   "correct_answer": "A",
+   "explanation": "Conduction, convection and radiation are studied in Physics and explain how pots, ovens and irons work.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Relate Home Economics to other subjects",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Interrelationship of Home Economics (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B1-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B1",
+   "topic": "Principles of home management",
+   "subtopic": "Management process and motivators",
+   "question": "What is the usual order of the steps in the management process?",
+   "options": {
+    "A": "Organizing, evaluating, planning, implementing",
+    "B": "Planning, organizing, implementing, evaluating",
+    "C": "Evaluating, implementing, organizing, planning",
+    "D": "Implementing, planning, evaluating, organizing"
+   },
+   "correct_answer": "B",
+   "explanation": "A family first decides what to do, then arranges its resources, carries out the plan and finally judges the result.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Apply the steps of home management",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Principles of Home Management (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B1-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B1",
+   "topic": "Principles of home management",
+   "subtopic": "Management process and motivators",
+   "question": "The things a family considers most important, such as honesty and education, are its",
+   "options": {
+    "A": "goals",
+    "B": "values",
+    "C": "standards",
+    "D": "resources"
+   },
+   "correct_answer": "B",
+   "explanation": "Values guide choices. Goals are the ends a family works towards, and standards measure how well they are reached.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Apply the steps of home management",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Principles of Home Management (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B1-0003",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B1",
+   "topic": "Principles of home management",
+   "subtopic": "Management process and motivators",
+   "question": "After a party, the Bello family discusses what went well and what should be changed next time. They are",
+   "options": {
+    "A": "evaluating",
+    "B": "organizing",
+    "C": "budgeting",
+    "D": "implementing"
+   },
+   "correct_answer": "A",
+   "explanation": "Evaluation looks back at the result of a plan so that later plans can be better.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply the steps of home management",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Principles of Home Management (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B2-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B2",
+   "topic": "Resources",
+   "subtopic": "Resources and household budgeting",
+   "question": "Which of these is a human resource?",
+   "options": {
+    "A": "Money",
+    "B": "Furniture",
+    "C": "Land",
+    "D": "Skill"
+   },
+   "correct_answer": "D",
+   "explanation": "Human resources are found within people, such as skill, time, energy and knowledge. The others are material resources.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Manage time, energy and money",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Resources (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B2-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B2",
+   "topic": "Resources",
+   "subtopic": "Resources and household budgeting",
+   "question": "A family earns ₦180,000 in a month and plans to spend 45% of it on food. How much is set aside for food?",
+   "options": {
+    "A": "₦45,000",
+    "B": "₦99,000",
+    "C": "₦81,000",
+    "D": "₦72,000"
+   },
+   "correct_answer": "C",
+   "explanation": "Forty-five per cent of ₦180,000 is 0.45 × 180,000 = ₦81,000. The remaining ₦99,000 is for other needs.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Manage time, energy and money",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Resources (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.45*180000"
+   }
+  },
+  {
+   "id": "HEC-B2-0003",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B2",
+   "topic": "Resources",
+   "subtopic": "Resources and household budgeting",
+   "question": "Mrs Ojo keeps all the ingredients for baking on one shelf near the oven. This is an example of",
+   "options": {
+    "A": "credit management",
+    "B": "impulse buying",
+    "C": "work simplification",
+    "D": "conflict resolution"
+   },
+   "correct_answer": "C",
+   "explanation": "Keeping items close to where they are used cuts out unnecessary movement and so saves time and energy.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Manage time, energy and money",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Resources (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B3-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B3",
+   "topic": "Family living",
+   "subtopic": "Family types and relationships",
+   "question": "A family made up of a father, a mother and their children only is",
+   "options": {
+    "A": "a nuclear family",
+    "B": "an extended family",
+    "C": "a compound family",
+    "D": "a polygamous family"
+   },
+   "correct_answer": "A",
+   "explanation": "An extended family also includes relatives such as grandparents, uncles, aunts and cousins.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Compare family types and solve conflicts",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Family Living (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B3-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B3",
+   "topic": "Family living",
+   "subtopic": "Family types and relationships",
+   "question": "A person who prefers quiet activities and thinks a lot before speaking to others is best described as",
+   "options": {
+    "A": "an introvert",
+    "B": "an extrovert",
+    "C": "a delinquent",
+    "D": "an optimist"
+   },
+   "correct_answer": "A",
+   "explanation": "An introvert tends to be reserved, while an extrovert enjoys company and expresses feelings freely.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare family types and solve conflicts",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Family Living (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B3-0003",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B3",
+   "topic": "Family living",
+   "subtopic": "Family types and relationships",
+   "question": "Two brothers quarrel over the use of one phone. Which step is most likely to settle the matter fairly?",
+   "options": {
+    "A": "Giving it to the one who shouts louder",
+    "B": "Refusing to speak about it again",
+    "C": "Agreeing on times for each to use it",
+    "D": "Punishing the younger one at once"
+   },
+   "correct_answer": "C",
+   "explanation": "Conflict is best resolved by discussion and compromise, so that the needs of each person are considered.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare family types and solve conflicts",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Family Living (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B4-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B4",
+   "topic": "Marriage and reproductive health",
+   "subtopic": "Marriage and reproductive health",
+   "question": "The main purpose of courtship is to",
+   "options": {
+    "A": "help the couple know each other well",
+    "B": "allow the couple to share property",
+    "C": "make the marriage legal in a court",
+    "D": "let the families divide the bride price"
+   },
+   "correct_answer": "A",
+   "explanation": "During courtship, partners learn about each other's character, health and background before deciding to marry.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain courtship, marriage and STIs",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Marriage and Reproductive Health (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B4-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B4",
+   "topic": "Marriage and reproductive health",
+   "subtopic": "Marriage and reproductive health",
+   "question": "Which of these is a sexually transmitted infection?",
+   "options": {
+    "A": "Kwashiorkor",
+    "B": "Scurvy",
+    "C": "Gonorrhoea",
+    "D": "Malaria"
+   },
+   "correct_answer": "C",
+   "explanation": "It is caused by bacteria and is passed on through sexual contact. Malaria is spread by the mosquito.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain courtship, marriage and STIs",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Marriage and Reproductive Health (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B5-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B5",
+   "topic": "Pregnancy and childbirth",
+   "subtopic": "Pregnancy, childbirth and child care",
+   "question": "The set of clothes and other items prepared for a new baby is called the",
+   "options": {
+    "A": "trousseau",
+    "B": "wardrobe",
+    "C": "hamper",
+    "D": "layette"
+   },
+   "correct_answer": "D",
+   "explanation": "It includes gowns, napkins, shawls and toilet items. A trousseau is the collection prepared for a bride.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Care for mother and child",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Pregnancy and childbirth (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B5-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B5",
+   "topic": "Pregnancy and childbirth",
+   "subtopic": "Pregnancy, childbirth and child care",
+   "question": "Colostrum is valuable to a newborn baby mainly because it",
+   "options": {
+    "A": "helps the baby to sleep all night",
+    "B": "contains antibodies that fight infection",
+    "C": "makes the baby's teeth grow early",
+    "D": "replaces all immunization in childhood"
+   },
+   "correct_answer": "B",
+   "explanation": "The thick yellowish milk of the first days after birth is rich in protein and protective substances.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Care for mother and child",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Pregnancy and childbirth (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B5-0003",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B5",
+   "topic": "Pregnancy and childbirth",
+   "subtopic": "Pregnancy, childbirth and child care",
+   "question": "Weaning is the process of",
+   "options": {
+    "A": "gradually adding other foods to a baby's milk diet",
+    "B": "giving a baby its first bath after it is born",
+    "C": "teaching a baby to use the toilet without any help",
+    "D": "taking a baby to the clinic to be weighed each month"
+   },
+   "correct_answer": "A",
+   "explanation": "Breast milk alone is enough for about the first six months. After that, soft foods are introduced little by little.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Care for mother and child",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Pregnancy and childbirth (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B5-0004",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B5",
+   "topic": "Pregnancy and childbirth",
+   "subtopic": "Pregnancy, childbirth and child care",
+   "question": "In normal labour, the baby is born during the",
+   "options": {
+    "A": "first stage",
+    "B": "third stage",
+    "C": "fourth stage",
+    "D": "second stage"
+   },
+   "correct_answer": "D",
+   "explanation": "The first stage is the opening of the cervix, and the third is the delivery of the placenta.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Care for mother and child",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Pregnancy and childbirth (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B6-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B6",
+   "topic": "Housing the family",
+   "subtopic": "Housing and interior decoration",
+   "question": "Which colours are described as warm colours?",
+   "options": {
+    "A": "Blue, green and violet",
+    "B": "White, grey and black",
+    "C": "Red, orange and yellow",
+    "D": "Blue, grey and green"
+   },
+   "correct_answer": "C",
+   "explanation": "Warm colours suggest fire and sunlight and make a room look smaller and cosier. Blue and green are cool colours.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Choose housing and decorate the home",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Housing the family (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B6-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B6",
+   "topic": "Housing the family",
+   "subtopic": "Housing and interior decoration",
+   "question": "A small, low room is to be made to look higher. The best choice of curtain or wallpaper is one with",
+   "options": {
+    "A": "horizontal stripes",
+    "B": "vertical stripes",
+    "C": "very large flowers",
+    "D": "dark wide checks"
+   },
+   "correct_answer": "B",
+   "explanation": "Vertical lines lead the eye upwards and give an impression of height. Horizontal lines make a space look wider and lower.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose housing and decorate the home",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Housing the family (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B7-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B7",
+   "topic": "Home surfaces",
+   "subtopic": "Home surfaces and cleaning agents",
+   "question": "Which cleaning agent should NOT be used on a formica table top because it scratches the surface?",
+   "options": {
+    "A": "Warm water",
+    "B": "Liquid soap",
+    "C": "Coarse sand",
+    "D": "A damp cloth"
+   },
+   "correct_answer": "C",
+   "explanation": "Coarse sand is a harsh abrasive. Smooth plastic surfaces are cleaned with a soft cloth, water and mild soap.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Care for surfaces in the home",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Home surfaces (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B8-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B8",
+   "topic": "Sanitation in the home",
+   "subtopic": "Sanitation, pests and refuse",
+   "question": "Which practice helps to prevent mosquitoes from breeding around the home?",
+   "options": {
+    "A": "Planting more flowers",
+    "B": "Removing stagnant water",
+    "C": "Painting the walls white",
+    "D": "Opening the windows at night"
+   },
+   "correct_answer": "B",
+   "explanation": "Mosquitoes lay eggs in still water, so gutters should be kept clear and empty containers thrown away or covered.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Keep the home clean and healthy",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Sanitation in the Home (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B8-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B8",
+   "topic": "Sanitation in the home",
+   "subtopic": "Sanitation, pests and refuse",
+   "question": "Which disease is spread mainly by the rat?",
+   "options": {
+    "A": "Malaria",
+    "B": "River blindness",
+    "C": "Lassa fever",
+    "D": "Sleeping sickness"
+   },
+   "correct_answer": "C",
+   "explanation": "Food and surfaces touched by the urine or droppings of infected rats can pass on the virus. Food should be kept covered.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Keep the home clean and healthy",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Sanitation in the Home (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B8-0003",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B8",
+   "topic": "Sanitation in the home",
+   "subtopic": "Sanitation, pests and refuse",
+   "question": "The best use for vegetable peelings and other kitchen waste that rots is",
+   "options": {
+    "A": "making compost",
+    "B": "blocking the drains",
+    "C": "filling the wash basin",
+    "D": "burning them indoors"
+   },
+   "correct_answer": "A",
+   "explanation": "Waste that decays can be turned into manure for the garden, which reduces the refuse to be thrown away.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Keep the home clean and healthy",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Sanitation in the Home (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B9-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B9",
+   "topic": "Consumer education",
+   "subtopic": "Consumer education",
+   "question": "Which agency in Nigeria is responsible for registering and controlling packaged foods and drugs?",
+   "options": {
+    "A": "NDLEA",
+    "B": "NAFDAC",
+    "C": "FRSC",
+    "D": "NCC"
+   },
+   "correct_answer": "B",
+   "explanation": "NAFDAC gives registration numbers that appear on the label. The NCC regulates telecommunications.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Buy wisely and know consumer rights",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Consumer Education (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B9-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B9",
+   "topic": "Consumer education",
+   "subtopic": "Consumer education",
+   "question": "Impulse buying means buying goods",
+   "options": {
+    "A": "in large quantities at once",
+    "B": "without planning for them",
+    "C": "only after comparing prices",
+    "D": "directly from the factory"
+   },
+   "correct_answer": "B",
+   "explanation": "A shopping list and a budget help a shopper to avoid buying things that are not needed.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Buy wisely and know consumer rights",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Consumer Education (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B9-0003",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B9",
+   "topic": "Consumer education",
+   "subtopic": "Consumer education",
+   "question": "A 5 kg bag of rice costs ₦9,500 and a 2 kg bag of the same rice costs ₦4,200. How much is saved per kilogram by buying the larger bag?",
+   "options": {
+    "A": "₦5,300",
+    "B": "₦1,900",
+    "C": "₦100",
+    "D": "₦200"
+   },
+   "correct_answer": "D",
+   "explanation": "The larger bag costs 9,500 ÷ 5 = ₦1,900 per kg and the smaller one 4,200 ÷ 2 = ₦2,100 per kg, a difference of ₦200.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Buy wisely and know consumer rights",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Consumer Education (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "4200/2-9500/5"
+   }
+  },
+  {
+   "id": "HEC-C1-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C1",
+   "topic": "Foods and nutrition",
+   "subtopic": "Nutrients, food groups and digestion",
+   "question": "Which nutrient is needed mainly for body building and repair?",
+   "options": {
+    "A": "Carbohydrate",
+    "B": "Protein",
+    "C": "Fat",
+    "D": "Vitamin C"
+   },
+   "correct_answer": "B",
+   "explanation": "Meat, fish, eggs, beans and milk are good sources. Carbohydrates and fats supply energy.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Relate nutrients to health",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Foods and Nutrition (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C1-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C1",
+   "topic": "Foods and nutrition",
+   "subtopic": "Nutrients, food groups and digestion",
+   "question": "Lack of vitamin C in the diet leads to",
+   "options": {
+    "A": "rickets",
+    "B": "beriberi",
+    "C": "goitre",
+    "D": "scurvy"
+   },
+   "correct_answer": "D",
+   "explanation": "The gums bleed and wounds heal slowly. Rickets is linked with vitamin D, beriberi with vitamin B1 and goitre with iodine.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Relate nutrients to health",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Foods and Nutrition (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C1-0003",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C1",
+   "topic": "Foods and nutrition",
+   "subtopic": "Nutrients, food groups and digestion",
+   "question": "A teenage girl is pale and gets tired easily. Which food would best help to correct a lack of iron?",
+   "options": {
+    "A": "White rice",
+    "B": "Butter",
+    "C": "Liver",
+    "D": "Sugar"
+   },
+   "correct_answer": "C",
+   "explanation": "Iron is needed to form haemoglobin. Liver, red meat, beans and dark green vegetables are good sources.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Relate nutrients to health",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Foods and Nutrition (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C1-0004",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C1",
+   "topic": "Foods and nutrition",
+   "subtopic": "Nutrients, food groups and digestion",
+   "question": "Beans eaten together with rice provide better protein than either food alone because",
+   "options": {
+    "A": "cooking them together creates new vitamins",
+    "B": "rice stops the body from digesting starch",
+    "C": "beans change the starch in rice into protein",
+    "D": "each supplies amino acids that the other lacks"
+   },
+   "correct_answer": "D",
+   "explanation": "This is called the complementary or supplementary value of plant proteins. The mixture is closer in quality to animal protein.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Relate nutrients to health",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Foods and Nutrition (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C1-0005",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C1",
+   "topic": "Foods and nutrition",
+   "subtopic": "Nutrients, food groups and digestion",
+   "question": "A meal contains 60 g of carbohydrate, 20 g of protein and 10 g of fat. Using 4 kcal per gram for carbohydrate and protein and 9 kcal per gram for fat, find its energy value.",
+   "options": {
+    "A": "410 kcal",
+    "B": "360 kcal",
+    "C": "90 kcal",
+    "D": "810 kcal"
+   },
+   "correct_answer": "A",
+   "explanation": "The energy is 60 × 4 + 20 × 4 + 10 × 9 = 240 + 80 + 90 = 410 kcal.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Relate nutrients to health",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Foods and Nutrition (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "60*4+20*4+10*9"
+   }
+  },
+  {
+   "id": "HEC-C2-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C2",
+   "topic": "Meal planning",
+   "subtopic": "Planning and serving meals",
+   "question": "Which meal is most suitable for a convalescent patient?",
+   "options": {
+    "A": "Fried meat with much oil",
+    "B": "Spicy stew with hard bones",
+    "C": "Light pepper soup with soft yam",
+    "D": "Pastry filled with rich cream"
+   },
+   "correct_answer": "C",
+   "explanation": "A person recovering from illness needs food that is nourishing, attractive and easy to digest.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Plan meals for groups and occasions",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Meal planning (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C2-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C2",
+   "topic": "Meal planning",
+   "subtopic": "Planning and serving meals",
+   "question": "A lacto-vegetarian eats plant foods and also takes",
+   "options": {
+    "A": "fish",
+    "B": "milk",
+    "C": "chicken",
+    "D": "beef"
+   },
+   "correct_answer": "B",
+   "explanation": "The word lacto refers to milk. Such a person does not eat meat, fish or poultry.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Plan meals for groups and occasions",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Meal planning (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C2-0003",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C2",
+   "topic": "Meal planning",
+   "subtopic": "Planning and serving meals",
+   "question": "When a table is set for a formal meal, the knife is placed on the",
+   "options": {
+    "A": "left of the plate",
+    "B": "right of the plate",
+    "C": "top of the napkin",
+    "D": "edge of the glass"
+   },
+   "correct_answer": "B",
+   "explanation": "The knife is held in the right hand, so it lies on the right with the blade facing the plate. The fork lies on the left.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Plan meals for groups and occasions",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Meal planning (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C3-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C3",
+   "topic": "Cookers and cooking",
+   "subtopic": "Cookers, cooking methods and heat transfer",
+   "question": "Which of these is a moist method of cooking?",
+   "options": {
+    "A": "Grilling",
+    "B": "Roasting",
+    "C": "Baking",
+    "D": "Steaming"
+   },
+   "correct_answer": "D",
+   "explanation": "Food is cooked in the vapour from boiling water. The other methods use dry heat.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Compare methods of cooking",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Cookers and cooking (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C3-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C3",
+   "topic": "Cookers and cooking",
+   "subtopic": "Cookers, cooking methods and heat transfer",
+   "question": "Steaming is preferred to boiling for vegetables because it",
+   "options": {
+    "A": "needs a much larger pot",
+    "B": "keeps more of the vitamins",
+    "C": "makes the food brown",
+    "D": "adds fat to the food"
+   },
+   "correct_answer": "B",
+   "explanation": "Vitamins B and C dissolve in water, so some are lost when food is boiled and the water is thrown away.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Compare methods of cooking",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Cookers and cooking (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C3-0003",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C3",
+   "topic": "Cookers and cooking",
+   "subtopic": "Cookers, cooking methods and heat transfer",
+   "question": "In boiling yam in a pot of water, heat travels through the water mainly by",
+   "options": {
+    "A": "convection",
+    "B": "conduction",
+    "C": "radiation",
+    "D": "evaporation"
+   },
+   "correct_answer": "A",
+   "explanation": "Hot water rises and cooler water sinks to take its place. Heat passes through the metal of the pot by conduction.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Compare methods of cooking",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Cookers and cooking (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C4-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C4",
+   "topic": "Flours and uses",
+   "subtopic": "Flours and raising agents",
+   "question": "Strong wheat flour is chosen for bread because it",
+   "options": {
+    "A": "has a high gluten content",
+    "B": "contains no protein at all",
+    "C": "is darker than other flours",
+    "D": "needs no water for mixing"
+   },
+   "correct_answer": "A",
+   "explanation": "Gluten becomes elastic when wet and kneaded, and it holds the gas produced by yeast, so the dough rises.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Choose flour and raising agents",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Flours and uses (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C4-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C4",
+   "topic": "Flours and uses",
+   "subtopic": "Flours and raising agents",
+   "question": "The gas produced by yeast that makes dough rise is",
+   "options": {
+    "A": "oxygen",
+    "B": "nitrogen",
+    "C": "hydrogen",
+    "D": "carbon dioxide"
+   },
+   "correct_answer": "D",
+   "explanation": "Yeast ferments sugar to give carbon dioxide and alcohol. The gas expands in the oven and the alcohol evaporates.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Choose flour and raising agents",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Flours and uses (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C5-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C5",
+   "topic": "Basic mixtures",
+   "subtopic": "Batters, pastries, cakes and breads",
+   "question": "Which mixture is used for making pancakes?",
+   "options": {
+    "A": "Short crust pastry",
+    "B": "Batter",
+    "C": "Bread dough",
+    "D": "Choux paste"
+   },
+   "correct_answer": "B",
+   "explanation": "A batter is a thin mixture of flour, egg and milk or water that can be poured into the pan.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain basic mixtures and their faults",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Basic mixtures (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C5-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C5",
+   "topic": "Basic mixtures",
+   "subtopic": "Batters, pastries, cakes and breads",
+   "question": "A cake sinks in the middle after baking. A likely cause is that",
+   "options": {
+    "A": "too little sugar had been added",
+    "B": "the oven door was opened too early",
+    "C": "the flour was sieved before use",
+    "D": "the eggs were beaten very well"
+   },
+   "correct_answer": "B",
+   "explanation": "Cold air enters before the structure has set, so the mixture falls. Too much raising agent has a similar effect.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain basic mixtures and their faults",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Basic mixtures (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C6-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C6",
+   "topic": "Scientific methods in foods and nutrition",
+   "subtopic": "Food tests, measures and recipes",
+   "question": "Which reagent turns blue-black when dropped on yam?",
+   "options": {
+    "A": "Benedict's solution",
+    "B": "Millon's reagent",
+    "C": "Sudan III solution",
+    "D": "Iodine solution"
+   },
+   "correct_answer": "D",
+   "explanation": "The colour shows that starch is present. Millon's reagent is used for protein and Sudan III for fat.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Test foods and measure accurately",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Scientific methods in Foods (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C6-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C6",
+   "topic": "Scientific methods in foods and nutrition",
+   "subtopic": "Food tests, measures and recipes",
+   "question": "A recipe for 4 people uses 300 g of flour. How much flour is needed for 10 people?",
+   "options": {
+    "A": "600 g",
+    "B": "1,200 g",
+    "C": "700 g",
+    "D": "750 g"
+   },
+   "correct_answer": "D",
+   "explanation": "One person needs 300 ÷ 4 = 75 g, so ten people need 75 × 10 = 750 g.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Test foods and measure accurately",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Scientific methods in Foods (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "300/4*10"
+   }
+  },
+  {
+   "id": "HEC-C7-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C7",
+   "topic": "The kitchen",
+   "subtopic": "Kitchen types and equipment",
+   "question": "The work triangle in a kitchen joins the",
+   "options": {
+    "A": "door, window and dining table in the next room",
+    "B": "dustbin, shelf and kitchen clock on the wall",
+    "C": "broom cupboard, sink and back door of the house",
+    "D": "sink, cooker and food store or refrigerator"
+   },
+   "correct_answer": "D",
+   "explanation": "These are the three main work centres. A short distance between them saves the cook's time and energy.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Arrange and equip a kitchen",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: The Kitchen (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C8-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C8",
+   "topic": "Kitchen safety and hygiene",
+   "subtopic": "Safety, first aid and hygiene in the kitchen",
+   "question": "What should be done first for a minor burn on the hand?",
+   "options": {
+    "A": "Rub it with palm oil and salt",
+    "B": "Break any blisters that appear",
+    "C": "Cover it with a thick blanket",
+    "D": "Cool it under clean running water"
+   },
+   "correct_answer": "D",
+   "explanation": "Cooling reduces the pain and stops further damage. Oil holds the heat in, and broken blisters may become infected.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Prevent accidents and food poisoning",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Kitchen safety and hygiene (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C8-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C8",
+   "topic": "Kitchen safety and hygiene",
+   "subtopic": "Safety, first aid and hygiene in the kitchen",
+   "question": "A pan of oil catches fire on the cooker. The safest action is to",
+   "options": {
+    "A": "pour a bucket of water on the oil",
+    "B": "carry the burning pan outside",
+    "C": "turn off the heat and cover the pan",
+    "D": "blow hard at the flames"
+   },
+   "correct_answer": "C",
+   "explanation": "A lid cuts off the air supply. Water sinks under the hot oil, turns to steam and spreads the burning oil.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Prevent accidents and food poisoning",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Kitchen safety and hygiene (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C8-0003",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C8",
+   "topic": "Kitchen safety and hygiene",
+   "subtopic": "Safety, first aid and hygiene in the kitchen",
+   "question": "Raw meat and salad should be cut on separate boards in order to prevent",
+   "options": {
+    "A": "cross-contamination",
+    "B": "food enrichment",
+    "C": "loss of moisture",
+    "D": "enzyme browning"
+   },
+   "correct_answer": "A",
+   "explanation": "Bacteria from raw meat can pass to food that will be eaten without cooking.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Prevent accidents and food poisoning",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Kitchen safety and hygiene (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C9-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C9",
+   "topic": "Food storage and preservation",
+   "subtopic": "Food storage and preservation",
+   "question": "Salting preserves fish mainly by",
+   "options": {
+    "A": "drawing out water needed by bacteria",
+    "B": "raising the temperature of the fish",
+    "C": "adding vitamins that kill bacteria",
+    "D": "sealing the fish away from light"
+   },
+   "correct_answer": "A",
+   "explanation": "Micro-organisms cannot grow without enough moisture. Drying and sugaring work on a similar principle.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Preserve food and use leftovers safely",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Food Storage and Preservation (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C9-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C9",
+   "topic": "Food storage and preservation",
+   "subtopic": "Food storage and preservation",
+   "question": "Rechauffe dishes are dishes prepared from",
+   "options": {
+    "A": "fresh raw vegetables",
+    "B": "tinned food only",
+    "C": "unripe fruits",
+    "D": "left-over cooked food"
+   },
+   "correct_answer": "D",
+   "explanation": "They save food and money. The food must be reheated thoroughly and only once.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Preserve food and use leftovers safely",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Food Storage and Preservation (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C10-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C10",
+   "topic": "Home gardening",
+   "subtopic": "Home gardening",
+   "question": "Which garden tool is used for gathering dry leaves and levelling the soil?",
+   "options": {
+    "A": "Rake",
+    "B": "Cutlass",
+    "C": "Hand fork",
+    "D": "Watering can"
+   },
+   "correct_answer": "A",
+   "explanation": "The teeth of the rake collect leaves and break up small lumps of soil. A hand fork loosens the soil around plants.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain tools and benefits of a home garden",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Home Gardening (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-D1-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D1",
+   "topic": "Fibre and fabrics",
+   "subtopic": "Fibres, fabrics and finishes",
+   "question": "Cotton fibre is obtained from a",
+   "options": {
+    "A": "worm",
+    "B": "sheep",
+    "C": "plant",
+    "D": "mineral"
+   },
+   "correct_answer": "C",
+   "explanation": "It grows around the seeds of the cotton plant. Silk comes from the silkworm and wool from sheep.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Classify fibres and fabrics",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Fibre and Fabrics (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-D1-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D1",
+   "topic": "Fibre and fabrics",
+   "subtopic": "Fibres, fabrics and finishes",
+   "question": "Which fabric is most suitable for a school uniform in hot weather?",
+   "options": {
+    "A": "Cotton",
+    "B": "Wool",
+    "C": "Nylon",
+    "D": "Velvet"
+   },
+   "correct_answer": "A",
+   "explanation": "Cotton absorbs sweat, allows air to pass through and can be washed often. Nylon absorbs little moisture.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Classify fibres and fabrics",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Fibre and Fabrics (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-D1-0003",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D1",
+   "topic": "Fibre and fabrics",
+   "subtopic": "Fibres, fabrics and finishes",
+   "question": "A burning fibre smells like burnt hair and leaves a black ash that crushes easily. The fibre is most likely",
+   "options": {
+    "A": "cotton",
+    "B": "linen",
+    "C": "wool",
+    "D": "nylon"
+   },
+   "correct_answer": "C",
+   "explanation": "Animal fibres are made of protein and smell like burning hair. Cotton and linen smell like burning paper, and nylon melts.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Classify fibres and fabrics",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Fibre and Fabrics (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-D1-0004",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D1",
+   "topic": "Fibre and fabrics",
+   "subtopic": "Fibres, fabrics and finishes",
+   "question": "Fabric made by pressing and matting wool fibres together with heat, moisture and friction is",
+   "options": {
+    "A": "denim",
+    "B": "satin",
+    "C": "felt",
+    "D": "lace"
+   },
+   "correct_answer": "C",
+   "explanation": "It is made without weaving or knitting. Denim and satin are woven fabrics.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Classify fibres and fabrics",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Fibre and Fabrics (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-D2-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D2",
+   "topic": "Sewing equipment and garment construction",
+   "subtopic": "Sewing machine and garment construction",
+   "question": "Which part of the sewing machine moves the fabric forward as stitches are made?",
+   "options": {
+    "A": "Feed dog",
+    "B": "Presser foot",
+    "C": "Bobbin case",
+    "D": "Thread guide"
+   },
+   "correct_answer": "A",
+   "explanation": "The teeth of the feed dog rise and push the fabric along. The presser foot holds the fabric in place.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Use sewing processes correctly",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Sewing equipment and garment (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-D2-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D2",
+   "topic": "Sewing equipment and garment construction",
+   "subtopic": "Sewing machine and garment construction",
+   "question": "Temporary stitches used to hold two pieces of fabric together before sewing are called",
+   "options": {
+    "A": "hemming",
+    "B": "tacking",
+    "C": "overcasting",
+    "D": "back stitches"
+   },
+   "correct_answer": "B",
+   "explanation": "They are long and loose so that they can be removed easily after the permanent stitching is done.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Use sewing processes correctly",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Sewing equipment and garment (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-D2-0003",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D2",
+   "topic": "Sewing equipment and garment construction",
+   "subtopic": "Sewing machine and garment construction",
+   "question": "Darts are used in a garment mainly to",
+   "options": {
+    "A": "join two pieces of cloth at the edge",
+    "B": "shape it to the curves of the body",
+    "C": "keep the raw edges from fraying",
+    "D": "fix a label to the inside of it"
+   },
+   "correct_answer": "B",
+   "explanation": "A dart is a stitched fold that tapers to a point and takes in fullness at the bust, waist or shoulder.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Use sewing processes correctly",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Sewing equipment and garment (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-D3-0001",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D3",
+   "topic": "Laundry and care of clothes",
+   "subtopic": "Laundry, stains and ironing",
+   "question": "Which stain should be removed with cold water, because hot water sets it?",
+   "options": {
+    "A": "Candle wax",
+    "B": "Blood",
+    "C": "Grease",
+    "D": "Palm oil"
+   },
+   "correct_answer": "B",
+   "explanation": "Heat hardens the protein in blood and fixes it in the fabric. Grease is removed with warm water and detergent.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Launder clothes correctly",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Laundry and care of clothes (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-D3-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D3",
+   "topic": "Laundry and care of clothes",
+   "subtopic": "Laundry, stains and ironing",
+   "question": "Clothes are sorted before washing in order to",
+   "options": {
+    "A": "separate them by colour and fabric",
+    "B": "make them dry in less time",
+    "C": "remove the starch from them",
+    "D": "find out how much they cost"
+   },
+   "correct_answer": "A",
+   "explanation": "Coloured clothes may stain white ones, and delicate fabrics need gentler treatment than cotton.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Launder clothes correctly",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Laundry and care of clothes (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-D3-0003",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D3",
+   "topic": "Laundry and care of clothes",
+   "subtopic": "Laundry, stains and ironing",
+   "question": "Which fabric needs the lowest ironing temperature?",
+   "options": {
+    "A": "Linen",
+    "B": "Cotton",
+    "C": "Nylon",
+    "D": "Wool"
+   },
+   "correct_answer": "C",
+   "explanation": "Nylon is thermoplastic and melts under a hot iron. Linen and cotton can be ironed at high temperatures.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Launder clothes correctly",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Laundry and care of clothes (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

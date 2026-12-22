@@ -125,8 +125,10 @@ test("broadsheet, report card, comments, and locking (enforced by the database t
   const [ca1] = components.map(c => c.id);
   await assert.rejects(academics.saveScores(owner, school.id, { classId: klass.id, subjectId: mth.id, entries: [entry(kids[0], ca1, 1)] }), /locked/);
   await assert.rejects(academics.importBoxScores(owner, school.id, { classId: klass.id, subjectId: mth.id, componentId: ca1, examId: "WEEK3" }), /locked/);
-  // Below the app: a direct write to a locked class's scores is refused by the trigger.
-  await assert.rejects(tenancy.withContext({ schoolId: school.id }, tx => tx.execute(sql`UPDATE gradepath.scores SET score = 0 WHERE class_id = ${klass.id}`)),
+  // Below the app: without a staff user in context the database hides the rows from writes (migration 009)...
+  assert.equal((await tenancy.withContext({ schoolId: school.id }, tx => tx.execute(sql`UPDATE gradepath.scores SET score = 0 WHERE class_id = ${klass.id}`))).affectedRows ?? 0, 0);
+  // ...and even the owner's direct write to a locked class's scores is refused by the trigger.
+  await assert.rejects(tenancy.withContext({ userId: owner.id, schoolId: school.id }, tx => tx.execute(sql`UPDATE gradepath.scores SET score = 0 WHERE class_id = ${klass.id}`)),
     error => /locked/.test(error.cause?.message ?? error.message));
   await academics.setLock(owner, school.id, { classId: klass.id, status: "open" });
   assert.deepEqual(await academics.saveScores(maths, school.id, { classId: klass.id, subjectId: mth.id, entries: [entry(kids[0], ca1, 18)] }), { saved: 1, cleared: 0 });

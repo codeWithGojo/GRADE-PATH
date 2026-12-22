@@ -176,8 +176,9 @@ test("revocation, withdrawal and suspension stop access at once; the access log 
   await assert.rejects(guardians.accessLog(form, school.id), expectStatus(403));
   const count = async () => (await tenancy.withContext({ schoolId: school.id }, tx => tx.execute(sql`SELECT count(*)::int AS n FROM gradepath.guardian_access_log`))).rows[0].n;
   const n = await count();
-  await tenancy.withContext({ schoolId: school.id }, tx => tx.execute(sql`UPDATE gradepath.guardian_access_log SET action = 'x'`));
-  await tenancy.withContext({ schoolId: school.id }, tx => tx.execute(sql`DELETE FROM gradepath.guardian_access_log`));
+  const denied = error => /permission denied/.test(error.cause?.message ?? error.message);
+  await assert.rejects(tenancy.withContext({ schoolId: school.id }, tx => tx.execute(sql`UPDATE gradepath.guardian_access_log SET action = 'x'`)), denied);
+  await assert.rejects(tenancy.withContext({ schoolId: school.id }, tx => tx.execute(sql`DELETE FROM gradepath.guardian_access_log`)), denied);
   assert.equal(await count(), n, "updates and deletes change nothing");
   assert.equal((await tenancy.withContext({ schoolId: school.id }, tx => tx.execute(sql`SELECT count(*)::int AS n FROM gradepath.guardian_access_log WHERE action = 'x'`))).rows[0].n, 0);
 });

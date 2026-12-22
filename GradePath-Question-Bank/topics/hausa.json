@@ -1,0 +1,78 @@
+{
+  "subject": "Hausa",
+  "code": "HAU",
+  "slug": "hausa",
+  "target": 800,
+  "topics": [
+    {
+      "code": "HAU-1A",
+      "title": "Orthography (Ka'idojin rubutu)",
+      "target": 57,
+      "syllabus_heading": "Orthography",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "HAU-1B",
+      "title": "Comprehension (Auna fahimta)",
+      "target": 72,
+      "syllabus_heading": "Auna Fahimta",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "HAU-1C",
+      "title": "Composition (Rubutun insha'i)",
+      "target": 43,
+      "syllabus_heading": "Tsarin Rubutun",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "HAU-1D",
+      "title": "Translation (Fassara)",
+      "target": 57,
+      "syllabus_heading": "Fassara",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "HAU-1E",
+      "title": "Phonology (Tsarin sauti)",
+      "target": 72,
+      "syllabus_heading": "Tsarin Sauti",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "HAU-1F",
+      "title": "Morphology (Kirar kalma)",
+      "target": 57,
+      "syllabus_heading": "Morphology",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "HAU-1G",
+      "title": "Syntax (Ginin jumla)",
+      "target": 71,
+      "syllabus_heading": "Ginin Jumla",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "HAU-1H",
+      "title": "Semantics (Ma'ana)",
+      "target": 43,
+      "syllabus_heading": "Semantics",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "HAU-2",
+      "title": "Culture (Al'adu)",
+      "target": 157,
+      "syllabus_heading": "Culture",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "HAU-3",
+      "title": "Literature (Adabi)",
+      "target": 171,
+      "syllabus_heading": "Literature",
+      "syllabus_pdf_page": 1
+    }
+  ]
+}

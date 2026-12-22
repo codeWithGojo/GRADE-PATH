@@ -13,7 +13,7 @@ a:hover { text-decoration-thickness: 2px; }
 button, input, select, textarea { font: inherit; color: inherit; }
 img, svg, canvas { max-width: 100%; }
 h1, h2, h3, p, ul, ol, dl, figure { margin: 0; }
-h1, h2, .wordmark, .big-number, .price { font-family: var(--font-display); font-optical-sizing: auto; }
+h1, h2, .big-number, .price { font-family: var(--font-display); font-optical-sizing: auto; }
 h1 { font-size: var(--text-3xl); font-weight: 560; line-height: 1.05; letter-spacing: var(--tracking-display); text-wrap: balance; }
 h2 { font-size: var(--text-xl); font-weight: 600; line-height: var(--leading-snug); letter-spacing: -.02em; text-wrap: balance; }
 h3 { font-size: 1.02rem; font-weight: 650; line-height: 1.35; }
@@ -116,11 +116,11 @@ legend { font-weight: 650; font-size: var(--text-sm); padding: 0 4px; }
 /* ---------- App shell ---------- */
 .shell { min-height: 100vh; }
 .sidebar { color: var(--chrome-ink); background: var(--chrome); }
-.wordmark { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; text-decoration: none; font-size: 1.36rem; font-weight: 600; letter-spacing: -.03em; }
+/* The logo is drawn inline by scripts/brand.mjs. It takes the text colour, so it suits the surface it sits on. */
+.wordmark { display: inline-flex; align-items: center; min-height: 44px; color: #f8f7f3; text-decoration: none; }
+.gp-logo { display: block; width: auto; height: 32px; }
+.brand-credit { margin: 14px 0 0; color: var(--muted); font-size: var(--text-xs); }
 .wordmark:hover { text-decoration: none; }
-.mark { position: relative; width: 30px; height: 30px; border-radius: 8px; background: var(--accent); display: inline-flex; justify-content: center; align-items: end; padding: 7px; gap: 2px; flex: none; }
-.mark i { width: 4px; border-radius: 1px 1px 0 0; background: #fff; }
-.mark i:nth-child(1) { height: 5px; } .mark i:nth-child(2) { height: 10px; } .mark i:nth-child(3) { height: 16px; }
 .sidebar-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
 .mode-control { margin-top: var(--space-5); }
@@ -195,8 +195,7 @@ legend { font-weight: 650; font-size: var(--text-sm); padding: 0 4px; }
 @media (max-width: 899px) {
   :root { --dock-height: 64px; scroll-padding: 128px 0 calc(var(--dock-height) + env(safe-area-inset-bottom) + 14px); }
   .sidebar { position: sticky; top: 0; z-index: 35; padding: calc(8px + env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right)) 10px max(var(--gutter), env(safe-area-inset-left)); border-bottom: 1px solid var(--chrome-line); }
-  .wordmark { font-size: 1.2rem; }
-  .mark { width: 28px; height: 28px; }
+  .gp-logo { height: 28px; }
   .menu-button { display: inline-flex; gap: 8px; min-height: 40px; padding: 6px 12px; color: var(--chrome-ink); background: transparent; border-color: var(--chrome-line); border-radius: var(--radius-pill); }
   .menu-button:hover { background: var(--chrome-2); border-color: var(--chrome-muted); }
   .mode-control { margin-top: 8px; }
@@ -493,7 +492,7 @@ meter::-moz-meter-bar { background: var(--accent); }
 #school-admin .list ul li { border: 0; padding: 2px 0; list-style: disc; }
 #school-admin .sa-pick-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; font-weight: 400; }
 #school-admin textarea { width: 100%; font: inherit; }
-#school-admin .table-wrap { overflow-x: auto; }
+#school-admin .table-wrap, #platform-admin .table-wrap { overflow-x: auto; }
 #school-admin table { width: 100%; border-collapse: collapse; }
 #school-admin th, #school-admin td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line, rgba(127,127,127,.18)); }
 /* Phase 4: assessment, score entry, broadsheet and report cards (academics-ui.js) */
@@ -529,3 +528,66 @@ meter::-moz-meter-bar { background: var(--accent); }
 #pp-notices li.pp-unread::before { content: "● "; color: var(--accent, #c8102e); }
 #pp-pending .notice, #pp-consent { margin: 0.8rem 0; }
 #pp-child h3 { margin-top: 1.2rem; }
+
+/* School, student, CBT centre and plan screens (workspace-kit.js) */
+.ws > * + *, .ws-stack > * + *, .ws-panel > * + *, .ws-box > * + *, .ws-more > * + * { margin-top: 14px; }
+.ws-stack { display: block; min-width: 0; }
+.ws h3 { font-size: 1.15rem; margin-top: 26px; }
+.ws h3 + .help { margin-top: 4px; }
+.ws h4 { font-size: 1rem; }
+.ws-tabs { display: flex; gap: 4px; overflow-x: auto; padding: 3px; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+.ws-tabs button { flex: none; min-height: 44px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--muted); box-shadow: none; }
+.ws-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 650; }
+.ws-panel { padding-top: 6px; min-width: 0; }
+.ws-panel[aria-busy="true"] { opacity: .6; }
+.ws-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px 24px; margin: 0; }
+.ws-stats dt { color: var(--muted); font-size: var(--text-sm); }
+.ws-stats dd { margin: 2px 0 0; font-size: 1.5rem; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ws-stats dd.help { font-size: var(--text-sm); font-weight: 400; }
+.ws .table-wrap { overflow-x: auto; max-width: 100%; }
+.ws-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.ws-table th, .ws-table td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); }
+.ws-table th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.ws-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ws-table td button { margin: 0 6px 6px 0; }
+.ws-table meter { width: 110px; }
+.ws-table select, .ws-table input { min-width: 130px; }
+.ws-block { display: block; }
+.ws-more { border-top: 1px solid var(--line); padding: 4px 0; }
+.ws-more > summary { cursor: pointer; font-weight: 600; padding: 10px 0; min-height: 44px; }
+.ws-more[open] { padding-bottom: 18px; }
+.ws-more + .ws-more { margin-top: 0; }
+.ws-box { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); min-width: 0; }
+.ws-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
+.ws-row .field { flex: 1 1 180px; max-width: 320px; }
+.ws-narrow { max-width: 320px; }
+.ws-wide { grid-column: 1 / -1; }
+.ws-check { display: flex; gap: 8px; align-items: center; min-height: 44px; }
+.ws-check input { width: 20px; height: 20px; flex: none; }
+.ws-form textarea { width: 100%; font: inherit; }
+.ws .actions input[type="text"] { flex: 1 1 220px; }
+.ws-code code { display: block; margin: 8px 0; font: 650 1.25rem/1.4 var(--font-mono); letter-spacing: .04em; overflow-wrap: anywhere; user-select: all; }
+.ws-answer { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 70ch; }
+.ws-list, .ws-chat { list-style: none; padding: 0; margin: 0; }
+.ws-list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ws-list .help { display: block; }
+.ws-chat { display: grid; gap: 10px; }
+.ws-chat li { max-width: min(560px, 90%); padding: 10px 14px; border-radius: var(--radius); background: var(--surface-2); overflow-wrap: anywhere; }
+.ws-chat li.school { justify-self: end; background: var(--accent-soft); }
+.ws-chat p { margin: 2px 0 0; white-space: pre-wrap; }
+.ws-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.ws-plans > * { margin: 0 !important; }
+.ws-plans ul { padding-left: 1.1em; }
+.ws-price { font-size: 1.5rem; font-weight: 650; }
+.ws-price .help { font-size: var(--text-sm); font-weight: 400; }
+#school-ops, #organisations { margin-top: 18px; }
+@media (max-width: 760px) { #exam-body .cbt-main { grid-template-columns: 1fr; } #exam-body .cbt-side { position: static; } }
+@media (min-width: 900px) { .ws-tabs { flex-wrap: wrap; overflow: visible; } }
+/* While an exam is being written the study menu, tutor and page heading are out of the way. */
+.shell:has(#exam:not([hidden]) .cbt-question) { display: block; }
+.shell:has(#exam:not([hidden]) .cbt-question) :is(.sidebar, .topbar, .phone-dock, #exam .page-heading),
+body:has(#exam:not([hidden]) .cbt-question) :is(.workspace-footer, .phone-dock, #back-to-top) { display: none; }
+#exam-body .cbt-bar { top: 0; }
+#exam-body .cbt-side { top: 72px; }
+/* Staff of a school on GradePath see their school, not the sales page. */
+#schools:has(#school-ops:not([hidden])) > :is(.notice, .split) { display: none; }

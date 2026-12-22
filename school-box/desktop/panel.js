@@ -6,32 +6,79 @@
   const gb = bytes => bytes == null ? "–" : (bytes / 1e9).toFixed(1) + " GB";
   let state = null;
 
+  const clean = error => String(error.message).replace(/^Error invoking remote method '[^']+': (Error: )?/, "");
+
+  /* One screen at a time; the address keeps the place. */
+  const titles = { server: "Exam server", cloud: "GradePath online", backups: "Backups", access: "Admin access", settings: "Settings" };
+  function go() {
+    const view = titles[location.hash.slice(1)] ? location.hash.slice(1) : "server";
+    for (const panel of document.querySelectorAll("[data-panel]")) panel.hidden = panel.dataset.panel !== view;
+    for (const link of document.querySelectorAll("#nav a")) link.dataset.view === view ? link.setAttribute("aria-current", "page") : link.removeAttribute("aria-current");
+    $("page-title").textContent = titles[view];
+    if (view !== "access") hidePin();
+  }
+  window.addEventListener("hashchange", go);
+
+  function ask({ title, text, action, danger = false }) {
+    const box = $("confirm-dialog"), yes = $("confirm-yes");
+    $("confirm-title").textContent = title; $("confirm-text").textContent = text; yes.textContent = action; yes.className = danger ? "danger" : "primary";
+    box.showModal(); $("confirm-no").focus();
+    return new Promise(resolve => {
+      let answer = false;
+      yes.onclick = () => { answer = true; box.close(); };
+      $("confirm-no").onclick = () => box.close();
+      box.addEventListener("close", () => resolve(answer), { once: true });
+    });
+  }
+  async function copyFrom(id) {
+    try { await navigator.clipboard.writeText($(id).textContent); return true; } catch { /* fall back to a selection */ }
+    const range = document.createRange(); range.selectNodeContents($(id));
+    getSelection().removeAllRanges(); getSelection().addRange(range);
+    return document.execCommand("copy");
+  }
+  const hidePin = () => { $("recovery-secret").hidden = true; $("recovery-pin").textContent = ""; };
+
+  /* The app remembers the theme so the window opens in the right colour next time. */
+  const keepTheme = () => window.box.setTheme(window.BoxTheme.get(), document.documentElement.dataset.theme === "dark").catch(() => {});
+  window.addEventListener("box-theme", keepTheme);
+  keepTheme();
+
   function render(next) {
     state = next;
     $("state").textContent = state.running ? "Exam server running" : "Exam server stopped";
     $("state").className = "pill " + (state.running ? "on" : "off");
     $("admin-setup").hidden = !state.needsAdmin;
     $("url").textContent = state.running ? (state.studentUrl || "No network found: connect this computer to the Wi-Fi or LAN") : "Start the exam server";
+    $("url").classList.toggle("idle", !(state.running && state.studentUrl));
+    $("copy-url").disabled = !(state.running && state.studentUrl);
     $("other-urls").textContent = state.running && state.addresses.length > 1 ? "Other addresses: " + state.addresses.slice(1).map(a => a.url).join(", ") : "";
     $("qr").hidden = !(state.running && state.qr);
     if (state.qr) $("qr").src = state.qr;
     $("toggle").textContent = state.running ? "Stop exam server" : "Start exam server";
+    $("toggle").className = state.running ? "" : "primary"; $("staff").className = state.running ? "primary" : "";
     $("staff").disabled = !state.running;
-    say("server-status", state.error || "", Boolean(state.error));
+    if (state.error) say("server-status", state.error, true);
     $("online").textContent = state.health.online;
     $("writing").textContent = state.health.writing;
     $("disk").textContent = gb(state.health.diskFreeBytes);
     $("backup-folder").textContent = state.backup.folder ? "Backing up to: " + state.backup.folder : "No backup folder chosen yet.";
+    $("backup-dot").hidden = Boolean(state.backup.folder);
+    $("backup-dot").title = "No backup folder chosen";
     $("backup-now").disabled = !state.backup.folder;
     $("backup-list").replaceChildren(...state.backup.recent.map(b => Object.assign(document.createElement("li"), { textContent: b.name + " · " + (b.bytes / 1e6).toFixed(1) + " MB" })));
   }
 
   async function act(fn, statusId) {
     try { render(await fn()); if (statusId) say(statusId, ""); }
-    catch (error) { if (statusId) say(statusId, String(error.message).replace(/^Error invoking remote method '[^']+': (Error: )?/, ""), true); }
+    catch (error) { if (statusId) say(statusId, clean(error), true); }
   }
 
-  $("toggle").addEventListener("click", () => act(() => state?.running ? window.box.stop() : window.box.start(), "server-status"));
+  $("toggle").addEventListener("click", async () => {
+    if (state?.running && state.health.writing && !(await ask({ title: "Stop the exam server?", text: state.health.writing + (state.health.writing === 1 ? " paper is" : " papers are") + " still being written. Students can't continue until you start the server again. Their answers are saved.", action: "Stop exam server", danger: true }))) return;
+    say("server-status", "");
+    act(() => state?.running ? window.box.stop() : window.box.start());
+  });
+  $("copy-url").addEventListener("click", async () => say("server-status", await copyFrom("url") ? "Address copied." : "Couldn't copy. Select the address and copy it yourself."));
   $("staff").addEventListener("click", () => act(async () => { await window.box.openStaff(); return window.box.status(); }, "server-status"));
   $("choose-backup").addEventListener("click", () => act(() => window.box.backup(true), "backup-status"));
   $("backup-now").addEventListener("click", () => act(() => window.box.backup(false), "backup-status"));
@@ -51,12 +98,17 @@
   $("recovery-form").addEventListener("submit", async event => {
     event.preventDefault();
     const choice = $("r-admin").selectedOptions[0];
-    if (!choice || !window.confirm("Give " + choice.textContent + " a new PIN? The old PIN will stop working.")) return;
+    hidePin();
+    if (!choice || !(await ask({ title: "Give " + choice.textContent + " a new PIN?", text: "The old PIN stops working and they are signed out.", action: "Give a new PIN" }))) return;
     try {
       const result = await window.box.resetAdminPin(choice.value);
-      say("recovery-status", "New PIN for " + result.loginId + ": " + result.pin + " — write it down now; it is shown only once.");
-    } catch (error) { say("recovery-status", String(error.message).replace(/^Error invoking remote method '[^']+': (Error: )?/, ""), true); }
+      say("recovery-status", "New PIN for " + result.loginId + ". Write it down now. It is shown only once.");
+      /* On its own, so copying it can't pick up a neighbouring space (docs/SCHOOL_BOX_AUTHENTICATION_FIX.md). */
+      $("recovery-pin").textContent = result.pin; $("recovery-secret").hidden = false;
+    } catch (error) { say("recovery-status", clean(error), true); }
   });
+  $("recovery-copy").addEventListener("click", async () => say("recovery-status", await copyFrom("recovery-pin") ? "PIN copied." : "Couldn't copy. Select the PIN and copy it yourself."));
+  $("recovery-hide").addEventListener("click", () => { hidePin(); say("recovery-status", ""); });
   setInterval(() => { if (state && (state.needsAdmin ? 0 : 1) !== Math.min(adminsShown, 1)) loadAdmins().catch(() => {}); }, 3000);
   loadAdmins().catch(() => {});
 
@@ -65,6 +117,7 @@
     unavailable: "This copy does not update itself (portable or test build). Install School Box with the installer to get automatic updates.",
     idle: "Updates are checked automatically when this computer is online.",
     checking: "Checking for updates…", current: "School Box is up to date.",
+    failed: "Could not get an update right now. Try again later. School Box works normally without it.",
     offline: "Could not check for updates (no internet). School Box works normally offline.",
     ready: "is ready to install. Stop the exam server, then restart to install."
   };
@@ -79,18 +132,19 @@
   $("update-check").addEventListener("click", () => window.box.checkForUpdate().then(renderUpdate).catch(() => {}));
   $("update-install").addEventListener("click", async () => {
     try { await window.box.installUpdate(); }
-    catch (error) { say("update-status", String(error.message).replace(/^Error invoking remote method '[^']+': (Error: )?/, ""), true); }
+    catch (error) { say("update-status", clean(error), true); }
   });
 
   /* GradePath cloud link (Phase 3). */
   const when = ms => ms ? new Date(ms).toLocaleString() : "Never";
-  const clean = error => String(error.message).replace(/^Error invoking remote method '[^']+': (Error: )?/, "");
   let cloudShown = false;
   function renderCloud(c) {
     const pill = $("cloud-pill");
-    const [text, tone] = !c.linked ? ["Not linked", "off"] : c.revoked ? ["Removed by school", "off"] : c.suspended ? ["School suspended", "warn"]
-      : c.syncing ? ["Syncing…", "on"] : c.connected ? ["Connected", "on"] : ["Offline — will retry", "warn"];
+    const [text, tone] = !c.linked ? ["Not linked", ""] : c.revoked ? ["Removed by school", "off"] : c.suspended ? ["School suspended", "warn"]
+      : c.syncing ? ["Syncing…", "on"] : c.connected ? ["Connected", "on"] : ["Offline, will retry", "warn"];
     pill.textContent = text; pill.className = "pill " + tone;
+    $("cloud-dot").hidden = !(c.counts.failed || c.newCards || c.revoked);
+    $("cloud-dot").title = "Needs attention";
     $("cloud-form").hidden = c.linked && !c.revoked;
     $("cloud-linked").hidden = !c.linked;
     if (!cloudShown) { $("c-url").value = c.url; cloudShown = true; }
@@ -139,12 +193,13 @@
     await window.box.cloudStatus().then(renderCloud).catch(() => {});
     say("cloud-status", "Login cards for " + cards.length + " new students sent to the printer. If printing failed, reset those PINs on the staff page.");
   });
-  $("c-unlink").addEventListener("click", () => {
-    if (window.confirm("Unlink this box from GradePath? Results stay on this computer. To upload again you'll need a new link code.")) cloud(() => window.box.cloudUnlink());
+  $("c-unlink").addEventListener("click", async () => {
+    if (await ask({ title: "Unlink from GradePath?", text: "Results stay on this computer. To upload again you'll need a new link code.", action: "Unlink", danger: true })) cloud(() => window.box.cloudUnlink());
   });
   cloud(() => window.box.cloudStatus());
   setInterval(() => window.box.cloudStatus().then(renderCloud).catch(() => {}), 5000);
 
+  go();
   act(() => window.box.status());
   setInterval(() => act(() => window.box.status()), 3000);
 })();

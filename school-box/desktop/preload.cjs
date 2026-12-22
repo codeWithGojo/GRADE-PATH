@@ -12,6 +12,7 @@ contextBridge.exposeInMainWorld("box", {
   installUpdate: () => ipcRenderer.invoke("box:update-install"),
   onUpdate: listener => ipcRenderer.on("box:update", (event, state) => listener(state)),
   backup: choose => ipcRenderer.invoke("box:backup", choose),
+  setTheme: (choice, dark) => ipcRenderer.invoke("box:set-theme", choice, dark),
   openStaff: () => ipcRenderer.invoke("box:open-staff"),
   cloudStatus: () => ipcRenderer.invoke("box:cloud-status"),
   cloudLink: input => ipcRenderer.invoke("box:cloud-link", input),

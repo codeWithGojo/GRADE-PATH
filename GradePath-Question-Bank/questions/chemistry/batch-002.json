@@ -1,0 +1,2065 @@
+{
+ "subject": "Chemistry",
+ "batch": 2,
+ "passages": {},
+ "questions": [
+  {
+   "id": "CHM-1-0004",
+   "subject": "Chemistry",
+   "topic_code": "CHM-1",
+   "topic": "Separation of mixtures and purification",
+   "subtopic": "Separation of mixtures and purification",
+   "question": "A mixture of iodine crystals and sand can be separated most easily by",
+   "options": {
+    "A": "sublimation",
+    "B": "decantation",
+    "C": "magnetic separation",
+    "D": "fractional distillation"
+   },
+   "correct_answer": "A",
+   "explanation": "Iodine changes directly from solid to vapour when it is warmed, while sand does not. The vapour is cooled to give back pure crystals.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Choose suitable methods of separation",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Separation of Mixtures (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-1-0005",
+   "subject": "Chemistry",
+   "topic_code": "CHM-1",
+   "topic": "Separation of mixtures and purification",
+   "subtopic": "Separation of mixtures and purification",
+   "question": "The coloured substances in a sample of black ink are best separated by",
+   "options": {
+    "A": "chromatography",
+    "B": "filtration",
+    "C": "evaporation",
+    "D": "sublimation"
+   },
+   "correct_answer": "A",
+   "explanation": "The dyes travel different distances along the paper because they differ in solubility and in attraction to the paper.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Choose suitable methods of separation",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Separation of Mixtures (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-1-0006",
+   "subject": "Chemistry",
+   "topic_code": "CHM-1",
+   "topic": "Separation of mixtures and purification",
+   "subtopic": "Separation of mixtures and purification",
+   "question": "Which of the following is a compound?",
+   "options": {
+    "A": "Brass",
+    "B": "Air",
+    "C": "Water",
+    "D": "Sulphur"
+   },
+   "correct_answer": "C",
+   "explanation": "Water contains hydrogen and oxygen chemically joined in a fixed ratio. Brass and air are mixtures, and sulphur is an element.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Choose suitable methods of separation",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Separation of Mixtures (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-1-0007",
+   "subject": "Chemistry",
+   "topic_code": "CHM-1",
+   "topic": "Separation of mixtures and purification",
+   "subtopic": "Separation of mixtures and purification",
+   "question": "Which of these is a chemical change?",
+   "options": {
+    "A": "Melting of ice",
+    "B": "Rusting of iron",
+    "C": "Dissolving of sugar in water",
+    "D": "Magnetizing of steel"
+   },
+   "correct_answer": "B",
+   "explanation": "Rusting forms a new substance and is not easily reversed. The other three are physical changes.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Choose suitable methods of separation",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Separation of Mixtures (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-1-0008",
+   "subject": "Chemistry",
+   "topic_code": "CHM-1",
+   "topic": "Separation of mixtures and purification",
+   "subtopic": "Separation of mixtures and purification",
+   "question": "Two liquids that do not mix, such as kerosene and water, are separated with a",
+   "options": {
+    "A": "filter paper",
+    "B": "separating funnel",
+    "C": "fractionating column",
+    "D": "crystallizing dish"
+   },
+   "correct_answer": "B",
+   "explanation": "The liquids form two layers, and the denser water is run off from the bottom of the funnel.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Choose suitable methods of separation",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Separation of Mixtures (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-2-0005",
+   "subject": "Chemistry",
+   "topic_code": "CHM-2",
+   "topic": "Chemical combination",
+   "subtopic": "Chemical combination",
+   "question": "How many molecules are there in 11 g of carbon(IV) oxide? [C = 12, O = 16, Avogadro constant = 6.0 × 10²³ mol⁻¹]",
+   "options": {
+    "A": "6.0 × 10²³",
+    "B": "1.5 × 10²³",
+    "C": "2.4 × 10²⁴",
+    "D": "3.0 × 10²³"
+   },
+   "correct_answer": "B",
+   "explanation": "The molar mass is 44 g, so 11 g is 0.25 mole. The number of molecules is 0.25 × 6.0 × 10²³ = 1.5 × 10²³.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply the mole concept and laws of combination",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Combination (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-2-0006",
+   "subject": "Chemistry",
+   "topic_code": "CHM-2",
+   "topic": "Chemical combination",
+   "subtopic": "Chemical combination",
+   "question": "What is the percentage by mass of nitrogen in ammonium trioxonitrate(V), NH₄NO₃? [N = 14, H = 1, O = 16]",
+   "options": {
+    "A": "17.5%",
+    "B": "28.0%",
+    "C": "35.0%",
+    "D": "46.7%"
+   },
+   "correct_answer": "C",
+   "explanation": "The molar mass is 28 + 4 + 48 = 80 g, of which nitrogen is 28 g. The percentage is 28 ÷ 80 × 100 = 35%.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply the mole concept and laws of combination",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Combination (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "28/80*100"
+   }
+  },
+  {
+   "id": "CHM-2-0007",
+   "subject": "Chemistry",
+   "topic_code": "CHM-2",
+   "topic": "Chemical combination",
+   "subtopic": "Chemical combination",
+   "question": "What mass of magnesium oxide is formed when 6 g of magnesium burns completely in oxygen? [Mg = 24, O = 16]",
+   "options": {
+    "A": "6 g",
+    "B": "20 g",
+    "C": "10 g",
+    "D": "40 g"
+   },
+   "correct_answer": "C",
+   "explanation": "In 2Mg + O₂ → 2MgO, 24 g of magnesium gives 40 g of the oxide. So 6 g gives 6 × 40 ÷ 24 = 10 g.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply the mole concept and laws of combination",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Combination (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "6*40/24"
+   }
+  },
+  {
+   "id": "CHM-2-0008",
+   "subject": "Chemistry",
+   "topic_code": "CHM-2",
+   "topic": "Chemical combination",
+   "subtopic": "Chemical combination",
+   "question": "A compound has the empirical formula CH₂O and a molar mass of 180 g mol⁻¹. What is its molecular formula? [C = 12, H = 1, O = 16]",
+   "options": {
+    "A": "C₂H₄O₂",
+    "B": "C₅H₁₀O₅",
+    "C": "C₆H₁₂O₆",
+    "D": "C₁₂H₂₂O₁₁"
+   },
+   "correct_answer": "C",
+   "explanation": "The empirical formula mass is 30, and 180 ÷ 30 = 6. Multiplying each subscript by 6 gives C₆H₁₂O₆.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply the mole concept and laws of combination",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Combination (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-2-0009",
+   "subject": "Chemistry",
+   "topic_code": "CHM-2",
+   "topic": "Chemical combination",
+   "subtopic": "Chemical combination",
+   "question": "Water from a river and water made in a laboratory both contain hydrogen and oxygen in the mass ratio 1 : 8. This illustrates the law of",
+   "options": {
+    "A": "multiple proportions",
+    "B": "constant composition",
+    "C": "conservation of energy",
+    "D": "partial pressures"
+   },
+   "correct_answer": "B",
+   "explanation": "A pure compound always contains the same elements in the same ratio by mass, whatever its source.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Apply the mole concept and laws of combination",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Combination (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-2-0010",
+   "subject": "Chemistry",
+   "topic_code": "CHM-2",
+   "topic": "Chemical combination",
+   "subtopic": "Chemical combination",
+   "question": "What is the sum of the smallest whole-number coefficients when C₃H₈ + O₂ → CO₂ + H₂O is balanced?",
+   "options": {
+    "A": "12",
+    "B": "13",
+    "C": "9",
+    "D": "11"
+   },
+   "correct_answer": "B",
+   "explanation": "The balanced equation is C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. The coefficients add up to 1 + 5 + 3 + 4 = 13.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply the mole concept and laws of combination",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Combination (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1+5+3+4"
+   }
+  },
+  {
+   "id": "CHM-3-0004",
+   "subject": "Chemistry",
+   "topic_code": "CHM-3",
+   "topic": "Kinetic theory of matter and gas laws",
+   "subtopic": "Kinetic theory of matter and gas laws",
+   "question": "What volume of oxygen is needed to burn 100 cm³ of methane completely, both gases being measured at the same temperature and pressure?",
+   "options": {
+    "A": "100 cm³",
+    "B": "50 cm³",
+    "C": "400 cm³",
+    "D": "200 cm³"
+   },
+   "correct_answer": "D",
+   "explanation": "In CH₄ + 2O₂ → CO₂ + 2H₂O, one volume of methane needs two volumes of oxygen. So 100 cm³ needs 200 cm³.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply the gas laws",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Kinetic Theory of Matter and Gas Laws (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "100*2"
+   }
+  },
+  {
+   "id": "CHM-3-0005",
+   "subject": "Chemistry",
+   "topic_code": "CHM-3",
+   "topic": "Kinetic theory of matter and gas laws",
+   "subtopic": "Kinetic theory of matter and gas laws",
+   "question": "A gas collected over water has a total pressure of 760 mmHg. If the vapour pressure of water is 24 mmHg, what is the pressure of the dry gas?",
+   "options": {
+    "A": "736 mmHg",
+    "B": "784 mmHg",
+    "C": "760 mmHg",
+    "D": "24 mmHg"
+   },
+   "correct_answer": "A",
+   "explanation": "By Dalton's law, the total pressure is the sum of the partial pressures. The dry gas exerts 760 - 24 = 736 mmHg.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply the gas laws",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Kinetic Theory of Matter and Gas Laws (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "760-24"
+   }
+  },
+  {
+   "id": "CHM-3-0006",
+   "subject": "Chemistry",
+   "topic_code": "CHM-3",
+   "topic": "Kinetic theory of matter and gas laws",
+   "subtopic": "Kinetic theory of matter and gas laws",
+   "question": "A gas occupies 546 cm³ at s.t.p. What volume does it occupy at 91 °C and the same pressure?",
+   "options": {
+    "A": "728 cm³",
+    "B": "410 cm³",
+    "C": "637 cm³",
+    "D": "455 cm³"
+   },
+   "correct_answer": "A",
+   "explanation": "Convert the temperatures to 273 K and 364 K. By Charles' law, the volume is 546 × 364 ÷ 273 = 728 cm³.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply the gas laws",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Kinetic Theory of Matter and Gas Laws (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "546*364/273"
+   }
+  },
+  {
+   "id": "CHM-3-0007",
+   "subject": "Chemistry",
+   "topic_code": "CHM-3",
+   "topic": "Kinetic theory of matter and gas laws",
+   "subtopic": "Kinetic theory of matter and gas laws",
+   "question": "Real gases behave most like an ideal gas at",
+   "options": {
+    "A": "low temperature and high pressure",
+    "B": "high temperature and high pressure",
+    "C": "high temperature and low pressure",
+    "D": "low temperature and low pressure"
+   },
+   "correct_answer": "C",
+   "explanation": "Under these conditions the molecules are far apart and move fast, so their volume and attractions matter least.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Apply the gas laws",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Kinetic Theory of Matter and Gas Laws (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-3-0008",
+   "subject": "Chemistry",
+   "topic_code": "CHM-3",
+   "topic": "Kinetic theory of matter and gas laws",
+   "subtopic": "Kinetic theory of matter and gas laws",
+   "question": "The smell of cooking spreads through a house because of",
+   "options": {
+    "A": "osmosis",
+    "B": "diffusion",
+    "C": "sublimation",
+    "D": "condensation"
+   },
+   "correct_answer": "B",
+   "explanation": "Gas particles move about at random and spread from where they are concentrated to where they are fewer.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Apply the gas laws",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Kinetic Theory of Matter and Gas Laws (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-4-0008",
+   "subject": "Chemistry",
+   "topic_code": "CHM-4",
+   "topic": "Atomic structure and bonding",
+   "subtopic": "Atomic structure and bonding",
+   "question": "Which particle has a negligible mass and a negative charge?",
+   "options": {
+    "A": "Electron",
+    "B": "Proton",
+    "C": "Neutron",
+    "D": "Alpha particle"
+   },
+   "correct_answer": "A",
+   "explanation": "The electron has about 1/1840 of the mass of a proton and one unit of negative charge.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain atomic structure, periodicity and bonding",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Atomic Structure and Bonding (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-4-0009",
+   "subject": "Chemistry",
+   "topic_code": "CHM-4",
+   "topic": "Atomic structure and bonding",
+   "subtopic": "Atomic structure and bonding",
+   "question": "Chlorine consists of 75% of ³⁵Cl and 25% of ³⁷Cl. What is its relative atomic mass?",
+   "options": {
+    "A": "36.0",
+    "B": "36.5",
+    "C": "35.0",
+    "D": "35.5"
+   },
+   "correct_answer": "D",
+   "explanation": "The weighted average is 0.75 × 35 + 0.25 × 37 = 26.25 + 9.25 = 35.5.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Explain atomic structure, periodicity and bonding",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Atomic Structure and Bonding (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.75*35+0.25*37"
+   }
+  },
+  {
+   "id": "CHM-4-0010",
+   "subject": "Chemistry",
+   "topic_code": "CHM-4",
+   "topic": "Atomic structure and bonding",
+   "subtopic": "Atomic structure and bonding",
+   "question": "What is the electronic configuration of a calcium atom, whose atomic number is 20?",
+   "options": {
+    "A": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s²",
+    "B": "1s² 2s² 2p⁶ 3s² 3p⁸",
+    "C": "1s² 2s² 2p⁶ 3s² 3p⁶ 3d²",
+    "D": "1s² 2s² 2p⁸ 3s² 3p⁶"
+   },
+   "correct_answer": "A",
+   "explanation": "The 4s orbital is filled before 3d. A p sublevel can hold no more than six electrons, so two of the options are impossible.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain atomic structure, periodicity and bonding",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Atomic Structure and Bonding (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-4-0011",
+   "subject": "Chemistry",
+   "topic_code": "CHM-4",
+   "topic": "Atomic structure and bonding",
+   "subtopic": "Atomic structure and bonding",
+   "question": "Water has a much higher boiling point than hydrogen sulphide because water molecules are held together by",
+   "options": {
+    "A": "ionic bonds",
+    "B": "metallic bonds",
+    "C": "hydrogen bonds",
+    "D": "coordinate bonds"
+   },
+   "correct_answer": "C",
+   "explanation": "Oxygen is highly electronegative, so water molecules form hydrogen bonds. These need extra energy to break. Such bonding is very weak in hydrogen sulphide.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain atomic structure, periodicity and bonding",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Atomic Structure and Bonding (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-4-0012",
+   "subject": "Chemistry",
+   "topic_code": "CHM-4",
+   "topic": "Atomic structure and bonding",
+   "subtopic": "Atomic structure and bonding",
+   "question": "Down Group 1 of the periodic table, from lithium to potassium, the",
+   "options": {
+    "A": "ionization energy decreases",
+    "B": "atomic radius decreases",
+    "C": "number of valence electrons increases",
+    "D": "reactivity with water decreases"
+   },
+   "correct_answer": "A",
+   "explanation": "The outer electron is farther from the nucleus and better shielded, so it is lost more easily. Reactivity therefore increases.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain atomic structure, periodicity and bonding",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Atomic Structure and Bonding (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-4-0013",
+   "subject": "Chemistry",
+   "topic_code": "CHM-4",
+   "topic": "Atomic structure and bonding",
+   "subtopic": "Atomic structure and bonding",
+   "question": "What is the shape of a methane molecule?",
+   "options": {
+    "A": "Linear",
+    "B": "Trigonal planar",
+    "C": "Pyramidal",
+    "D": "Tetrahedral"
+   },
+   "correct_answer": "D",
+   "explanation": "The four pairs of electrons round the carbon atom repel each other equally and point to the corners of a tetrahedron.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain atomic structure, periodicity and bonding",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Atomic Structure and Bonding (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-4-0014",
+   "subject": "Chemistry",
+   "topic_code": "CHM-4",
+   "topic": "Atomic structure and bonding",
+   "subtopic": "Atomic structure and bonding",
+   "question": "Which pair of elements will most likely form an ionic compound?",
+   "options": {
+    "A": "Carbon and oxygen",
+    "B": "Magnesium and oxygen",
+    "C": "Hydrogen and chlorine",
+    "D": "Nitrogen and hydrogen"
+   },
+   "correct_answer": "B",
+   "explanation": "A metal gives electrons to a non-metal to form ions. The other pairs are non-metals, which share electrons.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain atomic structure, periodicity and bonding",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Atomic Structure and Bonding (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-4-0015",
+   "subject": "Chemistry",
+   "topic_code": "CHM-4",
+   "topic": "Atomic structure and bonding",
+   "subtopic": "Atomic structure and bonding",
+   "question": "A radioactive isotope has a half-life of 8 days. How much of a 40 g sample remains after 24 days?",
+   "options": {
+    "A": "10 g",
+    "B": "13.3 g",
+    "C": "5 g",
+    "D": "20 g"
+   },
+   "correct_answer": "C",
+   "explanation": "In 24 days there are three half-lives. The mass falls from 40 g to 20 g, 10 g and finally 5 g.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Explain atomic structure, periodicity and bonding",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Atomic Structure and Bonding (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "40/2**3"
+   }
+  },
+  {
+   "id": "CHM-5-0002",
+   "subject": "Chemistry",
+   "topic_code": "CHM-5",
+   "topic": "Air",
+   "subtopic": "Air",
+   "question": "Oxygen and nitrogen are separated industrially from liquid air because they differ in",
+   "options": {
+    "A": "colour",
+    "B": "solubility in oil",
+    "C": "chemical activity",
+    "D": "boiling point"
+   },
+   "correct_answer": "D",
+   "explanation": "In fractional distillation of liquid air, nitrogen boils off first at -196 °C, while oxygen boils at -183 °C.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Describe the composition and uses of air",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Air (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-5-0003",
+   "subject": "Chemistry",
+   "topic_code": "CHM-5",
+   "topic": "Air",
+   "subtopic": "Air",
+   "question": "Which gas in the air is used in filling electric light bulbs because it is unreactive?",
+   "options": {
+    "A": "Oxygen",
+    "B": "Argon",
+    "C": "Carbon(IV) oxide",
+    "D": "Water vapour"
+   },
+   "correct_answer": "B",
+   "explanation": "Argon is a noble gas and does not react with the hot filament. Oxygen would burn the filament.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Describe the composition and uses of air",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Air (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-6-0003",
+   "subject": "Chemistry",
+   "topic_code": "CHM-6",
+   "topic": "Water",
+   "subtopic": "Water",
+   "question": "Permanent hardness of water can be removed by adding",
+   "options": {
+    "A": "calcium chloride",
+    "B": "sodium chloride",
+    "C": "sodium trioxocarbonate(IV)",
+    "D": "magnesium tetraoxosulphate(VI)"
+   },
+   "correct_answer": "C",
+   "explanation": "Washing soda precipitates calcium and magnesium ions as trioxocarbonates(IV). Boiling removes only temporary hardness.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain hardness and treatment of water",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Water (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-6-0004",
+   "subject": "Chemistry",
+   "topic_code": "CHM-6",
+   "topic": "Water",
+   "subtopic": "Water",
+   "question": "What colour does water turn blue cobalt(II) chloride paper?",
+   "options": {
+    "A": "Pink",
+    "B": "White",
+    "C": "Green",
+    "D": "Yellow"
+   },
+   "correct_answer": "A",
+   "explanation": "The dry blue salt takes up water and becomes the pink hydrated form. The change is used as a test for water.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Explain hardness and treatment of water",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Water (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-7-0003",
+   "subject": "Chemistry",
+   "topic_code": "CHM-7",
+   "topic": "Solubility",
+   "subtopic": "Solubility",
+   "question": "The solubility of a salt is 60 g per 100 g of water at 50 °C and 35 g per 100 g of water at 20 °C. How much salt crystallizes when a saturated solution in 200 g of water is cooled from 50 °C to 20 °C?",
+   "options": {
+    "A": "25 g",
+    "B": "50 g",
+    "C": "70 g",
+    "D": "95 g"
+   },
+   "correct_answer": "B",
+   "explanation": "For each 100 g of water, 60 - 35 = 25 g comes out of solution. For 200 g of water, the mass is 50 g.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Interpret and calculate solubility",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Solubility (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(60-35)*2"
+   }
+  },
+  {
+   "id": "CHM-7-0004",
+   "subject": "Chemistry",
+   "topic_code": "CHM-7",
+   "topic": "Solubility",
+   "subtopic": "Solubility",
+   "question": "The solubility of most gases in water",
+   "options": {
+    "A": "increases as temperature rises",
+    "B": "is not affected by temperature",
+    "C": "decreases as temperature rises",
+    "D": "decreases as pressure rises"
+   },
+   "correct_answer": "C",
+   "explanation": "Heating gives gas molecules enough energy to leave the water. Higher pressure increases their solubility, as in bottled drinks.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Interpret and calculate solubility",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Solubility (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-7-0005",
+   "subject": "Chemistry",
+   "topic_code": "CHM-7",
+   "topic": "Solubility",
+   "subtopic": "Solubility",
+   "question": "Which of the following is a colloid?",
+   "options": {
+    "A": "Salt solution",
+    "B": "Milk",
+    "C": "Muddy water",
+    "D": "Vinegar"
+   },
+   "correct_answer": "B",
+   "explanation": "Milk has tiny fat droplets spread through water, too small to settle. Muddy water is a suspension that settles on standing.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Interpret and calculate solubility",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Solubility (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-8-0002",
+   "subject": "Chemistry",
+   "topic_code": "CHM-8",
+   "topic": "Environmental pollution",
+   "subtopic": "Environmental pollution",
+   "question": "Which gas from a car exhaust is poisonous because it combines with haemoglobin in the blood?",
+   "options": {
+    "A": "Carbon(II) oxide",
+    "B": "Carbon(IV) oxide",
+    "C": "Nitrogen",
+    "D": "Water vapour"
+   },
+   "correct_answer": "A",
+   "explanation": "Carbon(II) oxide binds to haemoglobin much more strongly than oxygen does, so less oxygen is carried round the body.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify pollutants and their effects",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Environmental Pollution (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-8-0003",
+   "subject": "Chemistry",
+   "topic_code": "CHM-8",
+   "topic": "Environmental pollution",
+   "subtopic": "Environmental pollution",
+   "question": "The ozone layer is important to life because it",
+   "options": {
+    "A": "supplies oxygen for breathing",
+    "B": "absorbs harmful ultraviolet rays",
+    "C": "prevents the formation of clouds",
+    "D": "reflects sound waves to the earth"
+   },
+   "correct_answer": "B",
+   "explanation": "Ozone in the upper atmosphere filters out much of the ultraviolet radiation. Chlorofluorocarbons damage it.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify pollutants and their effects",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Environmental Pollution (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-9-0004",
+   "subject": "Chemistry",
+   "topic_code": "CHM-9",
+   "topic": "Acids, bases and salts",
+   "subtopic": "Acids, bases and salts",
+   "question": "Which of these turns red litmus paper blue?",
+   "options": {
+    "A": "Lemon juice",
+    "B": "Common salt solution",
+    "C": "Ethanoic acid",
+    "D": "Ammonia solution"
+   },
+   "correct_answer": "D",
+   "explanation": "Ammonia dissolves in water to form an alkaline solution. Lemon juice and ethanoic acid are acidic, and salt solution is neutral.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain acid-base behaviour and calculate concentrations",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Acids, Bases and Salts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-9-0005",
+   "subject": "Chemistry",
+   "topic_code": "CHM-9",
+   "topic": "Acids, bases and salts",
+   "subtopic": "Acids, bases and salts",
+   "question": "What mass of sodium hydroxide is needed to make 500 cm³ of a 0.2 mol dm⁻³ solution? [Na = 23, O = 16, H = 1]",
+   "options": {
+    "A": "8 g",
+    "B": "2 g",
+    "C": "40 g",
+    "D": "4 g"
+   },
+   "correct_answer": "D",
+   "explanation": "The number of moles is 0.2 × 0.5 = 0.1. The molar mass is 40 g, so the mass is 4 g.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Explain acid-base behaviour and calculate concentrations",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Acids, Bases and Salts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.2*0.5*40"
+   }
+  },
+  {
+   "id": "CHM-9-0006",
+   "subject": "Chemistry",
+   "topic_code": "CHM-9",
+   "topic": "Acids, bases and salts",
+   "subtopic": "Acids, bases and salts",
+   "question": "Ethanoic acid is described as a weak acid because it",
+   "options": {
+    "A": "contains very little hydrogen",
+    "B": "can never react with metals",
+    "C": "has a pH greater than 7",
+    "D": "ionizes only slightly in water"
+   },
+   "correct_answer": "D",
+   "explanation": "The strength of an acid depends on how far it ionizes. It is different from concentration, which is the amount dissolved.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain acid-base behaviour and calculate concentrations",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Acids, Bases and Salts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-9-0007",
+   "subject": "Chemistry",
+   "topic_code": "CHM-9",
+   "topic": "Acids, bases and salts",
+   "subtopic": "Acids, bases and salts",
+   "question": "Which salt can be prepared by mixing two soluble salts in solution?",
+   "options": {
+    "A": "Sodium chloride",
+    "B": "Potassium trioxonitrate(V)",
+    "C": "Silver chloride",
+    "D": "Ammonium chloride"
+   },
+   "correct_answer": "C",
+   "explanation": "Silver chloride is insoluble, so it is precipitated in a double decomposition reaction. The other three are soluble.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain acid-base behaviour and calculate concentrations",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Acids, Bases and Salts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-9-0008",
+   "subject": "Chemistry",
+   "topic_code": "CHM-9",
+   "topic": "Acids, bases and salts",
+   "subtopic": "Acids, bases and salts",
+   "question": "When exposed to air, crystals of washing soda lose water of crystallization and become powdery. This is known as",
+   "options": {
+    "A": "efflorescence",
+    "B": "deliquescence",
+    "C": "effervescence",
+    "D": "hydrolysis"
+   },
+   "correct_answer": "A",
+   "explanation": "Efflorescent salts give up water to the air. Deliquescent substances, such as sodium hydroxide, absorb water and dissolve in it.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain acid-base behaviour and calculate concentrations",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Acids, Bases and Salts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-10-0003",
+   "subject": "Chemistry",
+   "topic_code": "CHM-10",
+   "topic": "Oxidation and reduction",
+   "subtopic": "Oxidation and reduction",
+   "question": "What is the oxidation number of chromium in $Cr_{2}O_{7}^{2-}$?",
+   "options": {
+    "A": "+6",
+    "B": "+7",
+    "C": "+3",
+    "D": "+12"
+   },
+   "correct_answer": "A",
+   "explanation": "Let the number be x. Then 2x + 7(-2) = -2, so 2x = 12 and x = +6.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Identify redox changes",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Oxidation and Reduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(7*2-2)/2"
+   }
+  },
+  {
+   "id": "CHM-10-0004",
+   "subject": "Chemistry",
+   "topic_code": "CHM-10",
+   "topic": "Oxidation and reduction",
+   "subtopic": "Oxidation and reduction",
+   "question": "In the reaction 2Fe²⁺ + Cl₂ → 2Fe³⁺ + 2Cl⁻, the iron(II) ions are",
+   "options": {
+    "A": "oxidized by losing electrons",
+    "B": "oxidized by gaining electrons",
+    "C": "reduced by losing electrons",
+    "D": "reduced by gaining electrons"
+   },
+   "correct_answer": "A",
+   "explanation": "Each iron(II) ion loses an electron, so its oxidation number rises from +2 to +3. Chlorine is the oxidizing agent.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Identify redox changes",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Oxidation and Reduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-10-0005",
+   "subject": "Chemistry",
+   "topic_code": "CHM-10",
+   "topic": "Oxidation and reduction",
+   "subtopic": "Oxidation and reduction",
+   "question": "Which gas turns moist potassium heptaoxodichromate(VI) paper from orange to green?",
+   "options": {
+    "A": "Carbon(IV) oxide",
+    "B": "Nitrogen",
+    "C": "Sulphur(IV) oxide",
+    "D": "Oxygen"
+   },
+   "correct_answer": "C",
+   "explanation": "Sulphur(IV) oxide is a reducing agent and reduces chromium from +6 to the green +3 state.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify redox changes",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Oxidation and Reduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-11-0003",
+   "subject": "Chemistry",
+   "topic_code": "CHM-11",
+   "topic": "Electrolysis",
+   "subtopic": "Electrolysis",
+   "question": "How many coulombs are needed to deposit one mole of aluminium from molten aluminium oxide? [1 F = 96,500 C]",
+   "options": {
+    "A": "96,500 C",
+    "B": "193,000 C",
+    "C": "32,167 C",
+    "D": "289,500 C"
+   },
+   "correct_answer": "D",
+   "explanation": "Each Al³⁺ ion needs three electrons, so one mole needs 3 faradays: 3 × 96,500 = 289,500 C.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply Faraday's laws and predict products",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Electrolysis (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "3*96500"
+   }
+  },
+  {
+   "id": "CHM-11-0004",
+   "subject": "Chemistry",
+   "topic_code": "CHM-11",
+   "topic": "Electrolysis",
+   "subtopic": "Electrolysis",
+   "question": "In electroplating an iron spoon with silver, the spoon should be made the",
+   "options": {
+    "A": "cathode",
+    "B": "anode",
+    "C": "electrolyte",
+    "D": "salt bridge"
+   },
+   "correct_answer": "A",
+   "explanation": "Silver ions are positive and are discharged at the cathode, forming a coat on the spoon. The anode is pure silver.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Apply Faraday's laws and predict products",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Electrolysis (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-11-0005",
+   "subject": "Chemistry",
+   "topic_code": "CHM-11",
+   "topic": "Electrolysis",
+   "subtopic": "Electrolysis",
+   "question": "Which of these substances is a non-electrolyte?",
+   "options": {
+    "A": "Dilute hydrochloric acid",
+    "B": "Sugar solution",
+    "C": "Molten lead(II) bromide",
+    "D": "Sodium hydroxide solution"
+   },
+   "correct_answer": "B",
+   "explanation": "Sugar dissolves as molecules and gives no ions, so its solution does not conduct electricity.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Apply Faraday's laws and predict products",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Electrolysis (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-11-0006",
+   "subject": "Chemistry",
+   "topic_code": "CHM-11",
+   "topic": "Electrolysis",
+   "subtopic": "Electrolysis",
+   "question": "During the electrolysis of dilute tetraoxosulphate(VI) acid with platinum electrodes, the gas given off at the anode is",
+   "options": {
+    "A": "hydrogen",
+    "B": "oxygen",
+    "C": "sulphur(IV) oxide",
+    "D": "chlorine"
+   },
+   "correct_answer": "B",
+   "explanation": "Hydroxide ions are discharged at the anode in preference to tetraoxosulphate(VI) ions, giving oxygen and water. Hydrogen forms at the cathode.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Apply Faraday's laws and predict products",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Electrolysis (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-12-0003",
+   "subject": "Chemistry",
+   "topic_code": "CHM-12",
+   "topic": "Energy changes",
+   "subtopic": "Energy changes",
+   "question": "Which of these processes is endothermic?",
+   "options": {
+    "A": "Burning of charcoal",
+    "B": "Neutralization of an acid",
+    "C": "Melting of ice",
+    "D": "Condensation of steam"
+   },
+   "correct_answer": "C",
+   "explanation": "Heat must be taken in to separate the particles of ice. The other three processes give out heat.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Classify and calculate heat changes",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Energy Changes (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-12-0004",
+   "subject": "Chemistry",
+   "topic_code": "CHM-12",
+   "topic": "Energy changes",
+   "subtopic": "Energy changes",
+   "question": "The heat of combustion of ethanol is 1,380 kJ mol⁻¹. How much heat is given out when 4.6 g of ethanol burns completely? [C₂H₅OH = 46 g mol⁻¹]",
+   "options": {
+    "A": "300 kJ",
+    "B": "13.8 kJ",
+    "C": "138 kJ",
+    "D": "6,348 kJ"
+   },
+   "correct_answer": "C",
+   "explanation": "The amount is 4.6 ÷ 46 = 0.1 mole. The heat given out is 0.1 × 1,380 = 138 kJ.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Classify and calculate heat changes",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Energy Changes (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "4.6/46*1380"
+   }
+  },
+  {
+   "id": "CHM-13-0003",
+   "subject": "Chemistry",
+   "topic_code": "CHM-13",
+   "topic": "Rates of chemical reaction",
+   "subtopic": "Rates of chemical reaction",
+   "question": "In a reaction, 48 cm³ of hydrogen is collected in the first 2 minutes. What is the average rate in cm³ per second?",
+   "options": {
+    "A": "24",
+    "B": "0.8",
+    "C": "4.0",
+    "D": "0.4"
+   },
+   "correct_answer": "D",
+   "explanation": "Two minutes is 120 seconds. The average rate is 48 ÷ 120 = 0.4 cm³ per second.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Explain factors that affect rates",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Rates of Chemical Reaction (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "48/120"
+   }
+  },
+  {
+   "id": "CHM-13-0004",
+   "subject": "Chemistry",
+   "topic_code": "CHM-13",
+   "topic": "Rates of chemical reaction",
+   "subtopic": "Rates of chemical reaction",
+   "question": "Raising the temperature increases the rate of a reaction chiefly because",
+   "options": {
+    "A": "the particles become larger",
+    "B": "the activation energy is increased",
+    "C": "more particles have enough energy to react",
+    "D": "fewer collisions take place"
+   },
+   "correct_answer": "C",
+   "explanation": "At a higher temperature, a larger fraction of the collisions have at least the activation energy, which itself does not change.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain factors that affect rates",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Rates of Chemical Reaction (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-14-0002",
+   "subject": "Chemistry",
+   "topic_code": "CHM-14",
+   "topic": "Chemical equilibria",
+   "subtopic": "Chemical equilibria",
+   "question": "For the equilibrium 2SO₂(g) + O₂(g) ⇌ 2SO₃(g), an increase in pressure will",
+   "options": {
+    "A": "favour the decomposition of SO₃",
+    "B": "have no effect on the equilibrium",
+    "C": "stop the reaction in both directions",
+    "D": "favour the formation of SO₃"
+   },
+   "correct_answer": "D",
+   "explanation": "Three volumes of gas form two volumes. A higher pressure shifts the equilibrium to the side with fewer gas molecules.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Apply Le Chatelier's principle",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Equilibra (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-14-0003",
+   "subject": "Chemistry",
+   "topic_code": "CHM-14",
+   "topic": "Chemical equilibria",
+   "subtopic": "Chemical equilibria",
+   "question": "At equilibrium in a reversible reaction, the",
+   "options": {
+    "A": "forward and backward reactions have stopped",
+    "B": "forward and backward rates are equal",
+    "C": "amounts of all substances are equal",
+    "D": "products have been completely used up"
+   },
+   "correct_answer": "B",
+   "explanation": "Chemical equilibrium is dynamic. Both reactions go on at the same rate, so the concentrations stay constant though not necessarily equal.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Apply Le Chatelier's principle",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Equilibra (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-15-0005",
+   "subject": "Chemistry",
+   "topic_code": "CHM-15",
+   "topic": "Non-metals and their compounds",
+   "subtopic": "Non-metals and their compounds",
+   "question": "Which gas relights a glowing splint?",
+   "options": {
+    "A": "Hydrogen",
+    "B": "Carbon(IV) oxide",
+    "C": "Oxygen",
+    "D": "Nitrogen"
+   },
+   "correct_answer": "C",
+   "explanation": "Oxygen supports burning strongly. Hydrogen burns with a pop, while carbon(IV) oxide and nitrogen put out the splint.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Describe the preparation, properties and tests of non-metals",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Non-metals and Their Compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-15-0006",
+   "subject": "Chemistry",
+   "topic_code": "CHM-15",
+   "topic": "Non-metals and their compounds",
+   "subtopic": "Non-metals and their compounds",
+   "question": "In the Haber process, ammonia is made from hydrogen and nitrogen with the use of a catalyst of",
+   "options": {
+    "A": "finely divided iron",
+    "B": "vanadium(V) oxide",
+    "C": "manganese(IV) oxide",
+    "D": "platinum gauze"
+   },
+   "correct_answer": "A",
+   "explanation": "Iron is the catalyst for making ammonia. Vanadium(V) oxide is used in the Contact process.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe the preparation, properties and tests of non-metals",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Non-metals and Their Compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-15-0007",
+   "subject": "Chemistry",
+   "topic_code": "CHM-15",
+   "topic": "Non-metals and their compounds",
+   "subtopic": "Non-metals and their compounds",
+   "question": "Chlorine bleaches damp litmus paper by",
+   "options": {
+    "A": "reduction",
+    "B": "dehydration",
+    "C": "hydrolysis of the paper",
+    "D": "oxidation"
+   },
+   "correct_answer": "D",
+   "explanation": "Chlorine and water form oxochlorate(I) acid, which releases oxygen to the dye. Sulphur(IV) oxide bleaches by reduction.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Describe the preparation, properties and tests of non-metals",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Non-metals and Their Compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-15-0008",
+   "subject": "Chemistry",
+   "topic_code": "CHM-15",
+   "topic": "Non-metals and their compounds",
+   "subtopic": "Non-metals and their compounds",
+   "question": "Concentrated tetraoxosulphate(VI) acid turns sugar into a black mass. In this reaction the acid acts as",
+   "options": {
+    "A": "a dehydrating agent",
+    "B": "a reducing agent",
+    "C": "a drying agent for gases",
+    "D": "a catalyst"
+   },
+   "correct_answer": "A",
+   "explanation": "The acid removes the elements of water from the sugar and leaves carbon behind. Drying removes only water that is already present.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Describe the preparation, properties and tests of non-metals",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Non-metals and Their Compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-15-0009",
+   "subject": "Chemistry",
+   "topic_code": "CHM-15",
+   "topic": "Non-metals and their compounds",
+   "subtopic": "Non-metals and their compounds",
+   "question": "Which form of sulphur is stable at room temperature?",
+   "options": {
+    "A": "Monoclinic",
+    "B": "Plastic",
+    "C": "Colloidal",
+    "D": "Rhombic"
+   },
+   "correct_answer": "D",
+   "explanation": "Rhombic sulphur is stable below 96 °C and monoclinic sulphur above it. Plastic sulphur slowly changes to rhombic.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe the preparation, properties and tests of non-metals",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Non-metals and Their Compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-15-0010",
+   "subject": "Chemistry",
+   "topic_code": "CHM-15",
+   "topic": "Non-metals and their compounds",
+   "subtopic": "Non-metals and their compounds",
+   "question": "A colourless gas turns brown when it meets the air. The gas is",
+   "options": {
+    "A": "nitrogen(II) oxide",
+    "B": "nitrogen(IV) oxide",
+    "C": "dinitrogen(I) oxide",
+    "D": "ammonia"
+   },
+   "correct_answer": "A",
+   "explanation": "Nitrogen(II) oxide reacts at once with oxygen to form nitrogen(IV) oxide, which is reddish-brown.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Describe the preparation, properties and tests of non-metals",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Non-metals and Their Compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-16-0004",
+   "subject": "Chemistry",
+   "topic_code": "CHM-16",
+   "topic": "Metals and their compounds",
+   "subtopic": "Metals and their compounds",
+   "question": "Which metal will displace copper from copper(II) tetraoxosulphate(VI) solution?",
+   "options": {
+    "A": "Silver",
+    "B": "Zinc",
+    "C": "Gold",
+    "D": "Mercury"
+   },
+   "correct_answer": "B",
+   "explanation": "Zinc is above copper in the activity series. Silver, gold and mercury are all below copper and cannot displace it.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Describe the extraction, properties and tests of metals",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Metals and their compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-16-0005",
+   "subject": "Chemistry",
+   "topic_code": "CHM-16",
+   "topic": "Metals and their compounds",
+   "subtopic": "Metals and their compounds",
+   "question": "A salt gives a golden-yellow flame. Which metal ion does it contain?",
+   "options": {
+    "A": "Potassium",
+    "B": "Calcium",
+    "C": "Copper",
+    "D": "Sodium"
+   },
+   "correct_answer": "D",
+   "explanation": "Sodium compounds colour a flame golden yellow. Potassium gives lilac, calcium brick red and copper blue-green.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Describe the extraction, properties and tests of metals",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Metals and their compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-16-0006",
+   "subject": "Chemistry",
+   "topic_code": "CHM-16",
+   "topic": "Metals and their compounds",
+   "subtopic": "Metals and their compounds",
+   "question": "In the blast furnace, limestone is added in order to",
+   "options": {
+    "A": "supply heat to the furnace",
+    "B": "reduce the iron ore directly",
+    "C": "prevent the iron from melting",
+    "D": "remove silica as slag"
+   },
+   "correct_answer": "D",
+   "explanation": "Limestone breaks down to calcium oxide, which combines with sandy impurities to form molten slag. Coke supplies the heat.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe the extraction, properties and tests of metals",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Metals and their compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-16-0007",
+   "subject": "Chemistry",
+   "topic_code": "CHM-16",
+   "topic": "Metals and their compounds",
+   "subtopic": "Metals and their compounds",
+   "question": "Sodium hydroxide solution is added to a solution of a salt and gives a reddish-brown precipitate. The salt contains",
+   "options": {
+    "A": "iron(II) ions",
+    "B": "copper(II) ions",
+    "C": "zinc ions",
+    "D": "iron(III) ions"
+   },
+   "correct_answer": "D",
+   "explanation": "Iron(III) hydroxide is reddish-brown. Iron(II) gives dirty green, copper(II) gives blue, and zinc gives white that dissolves in excess alkali.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Describe the extraction, properties and tests of metals",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Metals and their compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-16-0008",
+   "subject": "Chemistry",
+   "topic_code": "CHM-16",
+   "topic": "Metals and their compounds",
+   "subtopic": "Metals and their compounds",
+   "question": "Which property is typical of transition metals?",
+   "options": {
+    "A": "They have only one oxidation state",
+    "B": "They form coloured compounds",
+    "C": "They float on water",
+    "D": "They are soft and easily cut"
+   },
+   "correct_answer": "B",
+   "explanation": "Transition metals have partly filled d orbitals. They show variable oxidation states, form coloured ions and are often good catalysts.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe the extraction, properties and tests of metals",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Metals and their compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0008",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Organic compounds",
+   "question": "What is the general formula of the alkenes?",
+   "options": {
+    "A": "$C_{n}H_{2n+2}$",
+    "B": "$C_{n}H_{2n-2}$",
+    "C": "$C_{n}H_{2n+1}OH$",
+    "D": "$C_{n}H_{2n}$"
+   },
+   "correct_answer": "D",
+   "explanation": "Alkenes have one carbon-carbon double bond. Alkanes have two more hydrogen atoms per molecule and alkynes have two fewer.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Name, classify and describe organic compounds",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0009",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Organic compounds",
+   "question": "What is the functional group of the alkanols?",
+   "options": {
+    "A": "–OH",
+    "B": "–COOH",
+    "C": "–CHO",
+    "D": "–NH₂"
+   },
+   "correct_answer": "A",
+   "explanation": "The hydroxyl group is found in all alkanols. The –COOH group belongs to alkanoic acids and –NH₂ to amines.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Name, classify and describe organic compounds",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0010",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Organic compounds",
+   "question": "Margarine is made from vegetable oil by a process of",
+   "options": {
+    "A": "fermentation",
+    "B": "hydrogenation",
+    "C": "saponification",
+    "D": "polymerization"
+   },
+   "correct_answer": "B",
+   "explanation": "Hydrogen is added across the double bonds of the oil in the presence of nickel. This turns the liquid oil into a solid fat.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Name, classify and describe organic compounds",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0011",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Organic compounds",
+   "question": "Soap is produced by boiling a fat or oil with",
+   "options": {
+    "A": "dilute hydrochloric acid",
+    "B": "sodium chloride solution",
+    "C": "sodium hydroxide solution",
+    "D": "ethanol"
+   },
+   "correct_answer": "C",
+   "explanation": "The alkali breaks down the fat into soap and propane-1,2,3-triol. Salt is added later to separate the soap.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Name, classify and describe organic compounds",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0012",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Organic compounds",
+   "question": "What is the name of the ester with the formula CH₃COOC₂H₅?",
+   "options": {
+    "A": "Methyl propanoate",
+    "B": "Ethyl methanoate",
+    "C": "Ethyl ethanoate",
+    "D": "Propyl ethanoate"
+   },
+   "correct_answer": "C",
+   "explanation": "The C₂H₅ group comes from ethanol and the CH₃COO part comes from ethanoic acid. This gives ethyl ethanoate.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Name, classify and describe organic compounds",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0013",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Organic compounds",
+   "question": "Which substance reacts with sodium trioxocarbonate(IV) to give off carbon(IV) oxide?",
+   "options": {
+    "A": "Ethanoic acid",
+    "B": "Ethanol",
+    "C": "Ethene",
+    "D": "Glucose"
+   },
+   "correct_answer": "A",
+   "explanation": "Alkanoic acids are acidic enough to release carbon(IV) oxide from trioxocarbonates(IV). Ethanol and glucose are neutral.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Name, classify and describe organic compounds",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0014",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Organic compounds",
+   "question": "Ethyne is prepared in the laboratory by the action of water on",
+   "options": {
+    "A": "calcium oxide",
+    "B": "calcium dicarbide",
+    "C": "sodium ethanoate",
+    "D": "aluminium carbide"
+   },
+   "correct_answer": "B",
+   "explanation": "Calcium dicarbide reacts with cold water to give ethyne and calcium hydroxide. Aluminium carbide gives methane.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Name, classify and describe organic compounds",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0015",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Organic compounds",
+   "question": "The petroleum fraction commonly used as fuel for cooking stoves and jet engines is",
+   "options": {
+    "A": "bitumen",
+    "B": "lubricating oil",
+    "C": "petrol",
+    "D": "kerosene"
+   },
+   "correct_answer": "D",
+   "explanation": "Kerosene boils at a higher range than petrol and lower than diesel oil. Bitumen is used for surfacing roads.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Name, classify and describe organic compounds",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0016",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Organic compounds",
+   "question": "Polyethene is formed from ethene by",
+   "options": {
+    "A": "condensation polymerization",
+    "B": "catalytic cracking",
+    "C": "addition polymerization",
+    "D": "alkaline hydrolysis"
+   },
+   "correct_answer": "C",
+   "explanation": "Ethene molecules join through their double bonds and nothing else is formed. Condensation polymerization also gives small molecules such as water.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Name, classify and describe organic compounds",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0017",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Organic compounds",
+   "question": "A drop of iodine solution turns a slice of yam blue-black. The yam contains",
+   "options": {
+    "A": "starch",
+    "B": "glucose",
+    "C": "protein",
+    "D": "fat"
+   },
+   "correct_answer": "A",
+   "explanation": "Iodine gives a blue-black colour with starch. Glucose is tested for with Fehling's or Benedict's solution.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Name, classify and describe organic compounds",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0018",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Organic compounds",
+   "question": "Benzene belongs to the class of compounds known as",
+   "options": {
+    "A": "aliphatic alkanes",
+    "B": "cyclic alkanols",
+    "C": "alkanoic acids",
+    "D": "aromatic hydrocarbons"
+   },
+   "correct_answer": "D",
+   "explanation": "Benzene, C₆H₆, has a ring of six carbon atoms with delocalized electrons. It contains only carbon and hydrogen.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Name, classify and describe organic compounds",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

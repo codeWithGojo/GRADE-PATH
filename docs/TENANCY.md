@@ -29,25 +29,21 @@ production steps the owner takes before any school feature goes live. Phase 1 ad
 
 ## Before production (owner steps)
 
-These change the production database, so they are the owner's call (CLAUDE.md). None has been done.
+Superseded by `docs/NEON_PRODUCTION_SETUP.md` (exact rollout, roles, env vars). Since migration 009:
 
-1. Back up the Neon database (Neon branch or `pg_dump`).
-2. Dry run, then apply the migration with the owner role:
-   `DATABASE_URL=<owner connection> npm run migrate:postgres -- --dry-run`, then without `--dry-run`.
-3. Create the role the app will use. Row-level security is skipped for superusers and roles with BYPASSRLS, and the
-   service refuses to start on such a role:
-   ```sql
-   CREATE ROLE gradepath_app LOGIN PASSWORD '<generate one>' NOSUPERUSER NOBYPASSRLS;
-   GRANT USAGE ON SCHEMA gradepath TO gradepath_app;
-   GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA gradepath TO gradepath_app;
-   ALTER DEFAULT PRIVILEGES IN SCHEMA gradepath GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO gradepath_app;
-   ```
-   Then point the Vercel `DATABASE_URL` at `gradepath_app`. Keep the owner connection for migrations only.
-4. Check on a Neon branch first that the existing account, sync and billing flows still work with the new role.
+- `gradepath_app` is created by the migration (NOLOGIN, NOSUPERUSER, NOBYPASSRLS, NOINHERIT, no CREATEDB/CREATEROLE)
+  with least-privilege grants; the owner only adds a password (`ALTER ROLE gradepath_app WITH LOGIN PASSWORD ...`).
+  Do not create it in the Neon console (console roles join `neon_superuser`, which can bypass RLS).
+- On top of "same school", RESTRICTIVE policies check the user's active role in the school for every write to academic
+  records (admin-only structure and locks, subject-teacher scores, form-teacher comments, staff announcements).
+- `checkRole` also refuses a role that inherits BYPASSRLS/superuser or owns the tables.
+- Each transaction also sets `statement_timeout` (15 s) transaction-locally.
+- Security model and residual risks: `docs/PRODUCTION_DATABASE_SECURITY.md`.
 
 ## Not covered yet
 
-- Local development: the tenancy tables exist only on Postgres. The local SQLite server has no schools. Tests use PGlite.
+- Local development: the tenancy tables exist only on Postgres. The local SQLite server has no schools. Tests use PGlite
+  as `gradepath_app` (migration 009), the same role and grants as production.
 - No HTTP endpoints, invites or UI (Phase 2).
 - Students without a GradePath account (enrolment) and guardians (Phase 2 and 6).
 - School Box still uses its own `school-1` id (Phase 3).

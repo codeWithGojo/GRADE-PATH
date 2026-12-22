@@ -1,0 +1,2559 @@
+{
+ "subject": "Physics",
+ "batch": 2,
+ "passages": {},
+ "questions": [
+  {
+   "id": "PHY-1-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-1",
+   "topic": "Measurements and units",
+   "subtopic": "Measurements and units",
+   "question": "What are the dimensions of pressure?",
+   "options": {
+    "A": "$MLT^{-2}$",
+    "B": "$ML^{2}T^{-2}$",
+    "C": "$ML^{-1}T^{-2}$",
+    "D": "$ML^{-2}T^{-1}$"
+   },
+   "correct_answer": "C",
+   "explanation": "Pressure is force divided by area. Force has dimensions MLT⁻² and area has L², so pressure has ML⁻¹T⁻².",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Use units, dimensions and measuring instruments",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: MEASUREMENTS AND UNITS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-1-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-1",
+   "topic": "Measurements and units",
+   "subtopic": "Measurements and units",
+   "question": "Which of the following is a fundamental quantity?",
+   "options": {
+    "A": "Speed",
+    "B": "Length",
+    "C": "Force",
+    "D": "Volume"
+   },
+   "correct_answer": "B",
+   "explanation": "Length is one of the basic quantities from which others are derived. Speed, force and volume are all built from length, mass and time.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Use units, dimensions and measuring instruments",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: MEASUREMENTS AND UNITS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-1-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-1",
+   "topic": "Measurements and units",
+   "subtopic": "Measurements and units",
+   "question": "A metal block has a mass of 540 g and measures 10 cm by 5 cm by 4 cm. What is its density?",
+   "options": {
+    "A": "2.7 g cm⁻³",
+    "B": "0.37 g cm⁻³",
+    "C": "27 g cm⁻³",
+    "D": "5.4 g cm⁻³"
+   },
+   "correct_answer": "A",
+   "explanation": "The volume is 10 × 5 × 4 = 200 cm³. Density is mass divided by volume, 540 ÷ 200 = 2.7 g cm⁻³.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Use units, dimensions and measuring instruments",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: MEASUREMENTS AND UNITS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "540/(10*5*4)"
+   }
+  },
+  {
+   "id": "PHY-2-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-2",
+   "topic": "Scalars and vectors",
+   "subtopic": "Scalars and vectors",
+   "question": "A force of 20 N acts at 60° to the horizontal. What is its horizontal component?",
+   "options": {
+    "A": "17.3 N",
+    "B": "20 N",
+    "C": "40 N",
+    "D": "10 N"
+   },
+   "correct_answer": "D",
+   "explanation": "The horizontal component is F cos θ = 20 × cos 60° = 10 N. The vertical component is 17.3 N.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Resolve and combine vectors",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Scalars and Vectors (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "20*cos(60)"
+   }
+  },
+  {
+   "id": "PHY-2-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-2",
+   "topic": "Scalars and vectors",
+   "subtopic": "Scalars and vectors",
+   "question": "A boat heads due north at 4 m s⁻¹ across a river that flows due east at 3 m s⁻¹. What is its resultant speed?",
+   "options": {
+    "A": "5 m s⁻¹",
+    "B": "7 m s⁻¹",
+    "C": "1 m s⁻¹",
+    "D": "12 m s⁻¹"
+   },
+   "correct_answer": "A",
+   "explanation": "The two velocities are at right angles, so the resultant is √(4² + 3²) = 5 m s⁻¹.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Resolve and combine vectors",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Scalars and Vectors (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "sqrt(4**2+3**2)"
+   }
+  },
+  {
+   "id": "PHY-3-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Motion",
+   "question": "A stone is thrown vertically upwards with a speed of 30 m s⁻¹. What greatest height does it reach? [g = 10 m s⁻²]",
+   "options": {
+    "A": "90 m",
+    "B": "45 m",
+    "C": "30 m",
+    "D": "15 m"
+   },
+   "correct_answer": "B",
+   "explanation": "At the highest point the speed is zero, so h = u²/2g = 900 ÷ 20 = 45 m.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply equations of motion and Newton's laws",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "30**2/(2*10)"
+   }
+  },
+  {
+   "id": "PHY-3-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Motion",
+   "question": "A force of 15 N acts on a body of mass 3 kg for 4 s. What is the change in momentum of the body?",
+   "options": {
+    "A": "20 N s",
+    "B": "45 N s",
+    "C": "180 N s",
+    "D": "60 N s"
+   },
+   "correct_answer": "D",
+   "explanation": "The change in momentum equals the impulse, which is force multiplied by time: 15 × 4 = 60 N s. The mass is not needed.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply equations of motion and Newton's laws",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "15*4"
+   }
+  },
+  {
+   "id": "PHY-3-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Motion",
+   "question": "Passengers in a moving bus jerk forward when the driver brakes suddenly because of",
+   "options": {
+    "A": "friction",
+    "B": "inertia",
+    "C": "gravity",
+    "D": "pressure"
+   },
+   "correct_answer": "B",
+   "explanation": "By Newton's first law, their bodies tend to keep moving at the original speed when the bus slows down.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Apply equations of motion and Newton's laws",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-3-0008",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Motion",
+   "question": "A man of mass 60 kg stands in a lift that accelerates upwards at 2 m s⁻². What is the reaction of the floor on him? [g = 10 m s⁻²]",
+   "options": {
+    "A": "480 N",
+    "B": "600 N",
+    "C": "120 N",
+    "D": "720 N"
+   },
+   "correct_answer": "D",
+   "explanation": "The floor must support his weight and also accelerate him: R = m(g + a) = 60 × 12 = 720 N.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply equations of motion and Newton's laws",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "60*(10+2)"
+   }
+  },
+  {
+   "id": "PHY-3-0009",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Motion",
+   "question": "A stone tied to a string moves in a circle of radius 0.5 m at a speed of 4 m s⁻¹. What is its centripetal acceleration?",
+   "options": {
+    "A": "32 m s⁻²",
+    "B": "8 m s⁻²",
+    "C": "2 m s⁻²",
+    "D": "16 m s⁻²"
+   },
+   "correct_answer": "A",
+   "explanation": "Centripetal acceleration is v²/r = 16 ÷ 0.5 = 32 m s⁻². It is directed towards the centre of the circle.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply equations of motion and Newton's laws",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "4**2/0.5"
+   }
+  },
+  {
+   "id": "PHY-4-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-4",
+   "topic": "Gravitational field",
+   "subtopic": "Gravitational field",
+   "question": "The escape velocity of a body from the earth's surface does not depend on the",
+   "options": {
+    "A": "radius of the earth",
+    "B": "mass of the earth",
+    "C": "mass of the body",
+    "D": "acceleration due to gravity"
+   },
+   "correct_answer": "C",
+   "explanation": "Escape velocity is √(2gR). It involves g and the radius of the earth, but the mass of the escaping body cancels out.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain gravitational force and escape velocity",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Gravitational field (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-4-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-4",
+   "topic": "Gravitational field",
+   "subtopic": "Gravitational field",
+   "question": "An object weighs 60 N on the earth. What does it weigh on a planet where gravity is one-third of that on the earth?",
+   "options": {
+    "A": "60 N",
+    "B": "180 N",
+    "C": "30 N",
+    "D": "20 N"
+   },
+   "correct_answer": "D",
+   "explanation": "Weight is mass times the acceleration due to gravity. The mass is unchanged, so the weight becomes 60 ÷ 3 = 20 N.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain gravitational force and escape velocity",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Gravitational field (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "60/3"
+   }
+  },
+  {
+   "id": "PHY-5-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-5",
+   "topic": "Equilibrium of forces",
+   "subtopic": "Equilibrium of forces",
+   "question": "A body is in stable equilibrium if, when it is slightly tilted, its centre of gravity",
+   "options": {
+    "A": "falls",
+    "B": "rises",
+    "C": "stays at the same height",
+    "D": "moves outside the base"
+   },
+   "correct_answer": "B",
+   "explanation": "In stable equilibrium the centre of gravity is raised by a small tilt, so the body falls back to its first position.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Apply the conditions of equilibrium",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Equilibrium of Forces (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-5-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-5",
+   "topic": "Equilibrium of forces",
+   "subtopic": "Equilibrium of forces",
+   "question": "Two equal and opposite forces of 8 N act on a steering wheel at the ends of a diameter of 0.4 m. What is the moment of the couple?",
+   "options": {
+    "A": "3.2 N m",
+    "B": "1.6 N m",
+    "C": "6.4 N m",
+    "D": "20 N m"
+   },
+   "correct_answer": "A",
+   "explanation": "The moment of a couple is one of the forces multiplied by the perpendicular distance between them: 8 × 0.4 = 3.2 N m.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply the conditions of equilibrium",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Equilibrium of Forces (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "8*0.4"
+   }
+  },
+  {
+   "id": "PHY-6-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-6",
+   "topic": "Work, energy and power",
+   "subtopic": "Work, energy and power",
+   "question": "A boy pushes a box with a horizontal force of 40 N through 5 m in the direction of the force. What work does he do?",
+   "options": {
+    "A": "8 J",
+    "B": "200 J",
+    "C": "45 J",
+    "D": "100 J"
+   },
+   "correct_answer": "B",
+   "explanation": "Work is force multiplied by the distance moved in the direction of the force: 40 × 5 = 200 J.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Calculate work, energy and power",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Work, Energy and Power (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "40*5"
+   }
+  },
+  {
+   "id": "PHY-6-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-6",
+   "topic": "Work, energy and power",
+   "subtopic": "Work, energy and power",
+   "question": "What is the kinetic energy of a 1,000 kg car that is moving at 20 m s⁻¹?",
+   "options": {
+    "A": "400 kJ",
+    "B": "20 kJ",
+    "C": "200 kJ",
+    "D": "10 kJ"
+   },
+   "correct_answer": "C",
+   "explanation": "Kinetic energy is ½mv² = ½ × 1,000 × 400 = 200,000 J, which is 200 kJ.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Calculate work, energy and power",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Work, Energy and Power (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.5*1000*20**2/1000"
+   }
+  },
+  {
+   "id": "PHY-6-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-6",
+   "topic": "Work, energy and power",
+   "subtopic": "Work, energy and power",
+   "question": "The energy stored in a stretched catapult is",
+   "options": {
+    "A": "kinetic energy",
+    "B": "chemical energy",
+    "C": "elastic potential energy",
+    "D": "heat energy"
+   },
+   "correct_answer": "C",
+   "explanation": "Work done in stretching the rubber is stored in it. It changes to kinetic energy when the rubber is released.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Calculate work, energy and power",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Work, Energy and Power (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-7-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-7",
+   "topic": "Friction",
+   "subtopic": "Friction",
+   "question": "Which of these would increase the friction between a tyre and the road?",
+   "options": {
+    "A": "Oil spilt on the road",
+    "B": "A worn and smooth tyre",
+    "C": "Rainwater on the surface",
+    "D": "A deeper tread on the tyre"
+   },
+   "correct_answer": "D",
+   "explanation": "A good tread grips the road and lets water escape. Oil, water and worn tyres all reduce friction.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain friction and its effects",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Friction (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-8-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-8",
+   "topic": "Simple machines",
+   "subtopic": "Simple machines",
+   "question": "A block and tackle has 6 pulleys and lifts a load of 450 N with an effort of 100 N. What is its efficiency?",
+   "options": {
+    "A": "60%",
+    "B": "75%",
+    "C": "45%",
+    "D": "90%"
+   },
+   "correct_answer": "B",
+   "explanation": "The velocity ratio is 6 and the mechanical advantage is 450 ÷ 100 = 4.5. Efficiency is 4.5 ÷ 6 × 100 = 75%.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Calculate mechanical advantage, velocity ratio and efficiency",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Simple Machines (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "450/100/6*100"
+   }
+  },
+  {
+   "id": "PHY-8-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-8",
+   "topic": "Simple machines",
+   "subtopic": "Simple machines",
+   "question": "The efficiency of a real machine is always less than 100% because",
+   "options": {
+    "A": "the load is larger than the effort",
+    "B": "the velocity ratio keeps changing",
+    "C": "some work is done against friction",
+    "D": "energy is destroyed in the machine"
+   },
+   "correct_answer": "C",
+   "explanation": "Part of the work put in is changed to heat by friction and part may lift moving parts of the machine. Energy is never destroyed.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Calculate mechanical advantage, velocity ratio and efficiency",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Simple Machines (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-9-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-9",
+   "topic": "Elasticity",
+   "subtopic": "Elasticity",
+   "question": "Find the energy stored in a spring of force constant 400 N m⁻¹ when it is compressed by 0.1 m.",
+   "options": {
+    "A": "4 J",
+    "B": "20 J",
+    "C": "2 J",
+    "D": "40 J"
+   },
+   "correct_answer": "C",
+   "explanation": "The energy stored is ½ke² = ½ × 400 × 0.01 = 2 J. The compression must be squared first.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply Hooke's law and find stored energy",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Elasticity (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.5*400*0.1**2"
+   }
+  },
+  {
+   "id": "PHY-10-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-10",
+   "topic": "Pressure",
+   "subtopic": "Pressure",
+   "question": "A sharp knife cuts better than a blunt one because its edge has a",
+   "options": {
+    "A": "larger area and exerts a greater pressure",
+    "B": "smaller area and exerts a smaller pressure",
+    "C": "smaller area and exerts a greater pressure",
+    "D": "larger area and exerts a smaller pressure"
+   },
+   "correct_answer": "C",
+   "explanation": "Pressure is force divided by area. For the same force, a smaller area gives a greater pressure on the object being cut.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain atmospheric and liquid pressure",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Pressure (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-10-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-10",
+   "topic": "Pressure",
+   "subtopic": "Pressure",
+   "question": "Which instrument is used to measure atmospheric pressure?",
+   "options": {
+    "A": "Hydrometer",
+    "B": "Hygrometer",
+    "C": "Thermometer",
+    "D": "Barometer"
+   },
+   "correct_answer": "D",
+   "explanation": "A barometer measures atmospheric pressure. A hydrometer measures relative density and a hygrometer measures humidity.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain atmospheric and liquid pressure",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Pressure (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-11-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-11",
+   "topic": "Liquids at rest",
+   "subtopic": "Liquids at rest",
+   "question": "A block of wood of volume 200 cm³ floats in water with 0.6 of its volume below the surface. What is the density of the wood? [Density of water = 1.0 g cm⁻³]",
+   "options": {
+    "A": "0.4 g cm⁻³",
+    "B": "0.6 g cm⁻³",
+    "C": "1.2 g cm⁻³",
+    "D": "1.7 g cm⁻³"
+   },
+   "correct_answer": "B",
+   "explanation": "A floating body displaces its own weight of liquid. The fraction below the surface equals the ratio of the two densities, so the density is 0.6 g cm⁻³.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply Archimedes' principle and flotation",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Liquids At Rest (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.6*1"
+   }
+  },
+  {
+   "id": "PHY-11-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-11",
+   "topic": "Liquids at rest",
+   "subtopic": "Liquids at rest",
+   "question": "A hydrometer floats deeper in paraffin than in water because paraffin",
+   "options": {
+    "A": "is more dense than water",
+    "B": "has a higher boiling point",
+    "C": "is less dense than water",
+    "D": "wets the glass more easily"
+   },
+   "correct_answer": "C",
+   "explanation": "The hydrometer must displace its own weight. More of a less dense liquid is needed for this, so the instrument sinks further.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Apply Archimedes' principle and flotation",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Liquids At Rest (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-12-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-12",
+   "topic": "Temperature and its measurement",
+   "subtopic": "Temperature and its measurement",
+   "question": "What is 37 °C on the kelvin scale?",
+   "options": {
+    "A": "236 K",
+    "B": "300 K",
+    "C": "310 K",
+    "D": "273 K"
+   },
+   "correct_answer": "C",
+   "explanation": "The kelvin temperature is found by adding 273 to the Celsius temperature: 37 + 273 = 310 K.",
+   "difficulty": "easy",
+   "skill": "calculation",
+   "learning_objective": "Convert and measure temperatures",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Temperature and Its Measurement (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "37+273"
+   }
+  },
+  {
+   "id": "PHY-13-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-13",
+   "topic": "Thermal expansion",
+   "subtopic": "Thermal expansion",
+   "question": "A bimetallic strip bends when it is heated because the two metals",
+   "options": {
+    "A": "melt at different temperatures",
+    "B": "have different densities",
+    "C": "expand by different amounts",
+    "D": "repel each other when hot"
+   },
+   "correct_answer": "C",
+   "explanation": "The metal with the larger expansivity becomes longer and forms the outside of the curve. The effect is used in thermostats.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain and calculate expansion",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Thermal Expansion (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-13-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-13",
+   "topic": "Thermal expansion",
+   "subtopic": "Thermal expansion",
+   "question": "If the linear expansivity of a metal is $\\alpha$, its cubic expansivity is approximately",
+   "options": {
+    "A": "$2\\alpha$",
+    "B": "$\\alpha^{3}$",
+    "C": "$3\\alpha$",
+    "D": "$\\frac{\\alpha}{3}$"
+   },
+   "correct_answer": "C",
+   "explanation": "A solid expands in three dimensions, so its cubic expansivity is about three times the linear value. The area expansivity is about twice.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain and calculate expansion",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Thermal Expansion (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-14-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-14",
+   "topic": "Gas laws",
+   "subtopic": "Gas laws",
+   "question": "A gas at a pressure of 2 × 10⁵ Pa and a temperature of 300 K is heated at constant volume to 450 K. What is its new pressure?",
+   "options": {
+    "A": "3 × 10⁵ Pa",
+    "B": "1.3 × 10⁵ Pa",
+    "C": "4.5 × 10⁵ Pa",
+    "D": "6 × 10⁵ Pa"
+   },
+   "correct_answer": "A",
+   "explanation": "At constant volume the pressure is proportional to the kelvin temperature: 2 × 10⁵ × 450 ÷ 300 = 3 × 10⁵ Pa.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply the gas laws",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Gas Laws (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-14-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-14",
+   "topic": "Gas laws",
+   "subtopic": "Gas laws",
+   "question": "Boyle's law applies to a fixed mass of gas when the",
+   "options": {
+    "A": "pressure is constant",
+    "B": "volume is constant",
+    "C": "density is constant",
+    "D": "temperature is constant"
+   },
+   "correct_answer": "D",
+   "explanation": "Boyle's law states that the volume is inversely proportional to the pressure at constant temperature.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Apply the gas laws",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Gas Laws (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-15-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-15",
+   "topic": "Quantity of heat",
+   "subtopic": "Quantity of heat",
+   "question": "Hot water of mass 0.2 kg at 90 °C is mixed with 0.3 kg of water at 40 °C. If no heat is lost, what is the final temperature?",
+   "options": {
+    "A": "65 °C",
+    "B": "60 °C",
+    "C": "70 °C",
+    "D": "50 °C"
+   },
+   "correct_answer": "B",
+   "explanation": "Heat lost equals heat gained: 0.2(90 - T) = 0.3(T - 40). So 18 + 12 = 0.5T and T = 60 °C.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Calculate heat exchanged",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Quantity of Heat (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(0.2*90+0.3*40)/0.5"
+   }
+  },
+  {
+   "id": "PHY-16-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-16",
+   "topic": "Change of state",
+   "subtopic": "Change of state",
+   "question": "Water kept in a clay pot stays cool because",
+   "options": {
+    "A": "water evaporates through its pores",
+    "B": "clay is a good conductor of heat",
+    "C": "the pot reflects all radiant heat",
+    "D": "clay lowers the freezing point"
+   },
+   "correct_answer": "A",
+   "explanation": "Water seeps through the porous walls and evaporates. The latent heat needed is taken from the pot and the water left inside.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain evaporation, boiling and latent heat",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Change of State (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-16-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-16",
+   "topic": "Change of state",
+   "subtopic": "Change of state",
+   "question": "Adding salt to pure water",
+   "options": {
+    "A": "lowers its boiling point and raises its freezing point",
+    "B": "raises its boiling point and lowers its freezing point",
+    "C": "raises both its boiling point and its freezing point",
+    "D": "lowers both its boiling point and its freezing point"
+   },
+   "correct_answer": "B",
+   "explanation": "Impurities raise the boiling point and lower the freezing point of a liquid. This is why salt is used to melt ice.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain evaporation, boiling and latent heat",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Change of State (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-17-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-17",
+   "topic": "Vapours",
+   "subtopic": "Vapours",
+   "question": "The temperature at which water vapour in the air just begins to saturate it is the",
+   "options": {
+    "A": "ice point",
+    "B": "dew point",
+    "C": "boiling point",
+    "D": "triple point"
+   },
+   "correct_answer": "B",
+   "explanation": "When air cools to its dew point, the vapour present is just enough to saturate it. Further cooling produces dew or mist.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain vapour pressure, dew point and humidity",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Vapours (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-18-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-18",
+   "topic": "Structure of matter and kinetic theory",
+   "subtopic": "Structure of matter and kinetic theory",
+   "question": "Smoke particles seen through a microscope move in a random zigzag way. This is evidence that",
+   "options": {
+    "A": "smoke particles attract one another",
+    "B": "light pushes the smoke particles",
+    "C": "smoke is heavier than air",
+    "D": "air molecules are in constant motion"
+   },
+   "correct_answer": "D",
+   "explanation": "The visible particles are knocked about unevenly by fast, invisible air molecules. This is called Brownian motion.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Explain evidence for the motion of particles",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Structure of Matter and Kinetic Theory (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-19-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-19",
+   "topic": "Heat transfer",
+   "subtopic": "Heat transfer",
+   "question": "The vacuum between the double walls of a thermos flask prevents heat loss by",
+   "options": {
+    "A": "conduction and convection",
+    "B": "radiation and conduction",
+    "C": "convection and radiation",
+    "D": "radiation only"
+   },
+   "correct_answer": "A",
+   "explanation": "Conduction and convection both need a material medium. Radiation can cross a vacuum and is reduced by the silvered walls.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain conduction, convection and radiation",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Heat Transfer (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-20-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-20",
+   "topic": "Waves",
+   "subtopic": "Waves",
+   "question": "Water waves travel at 0.6 m s⁻¹ and successive crests are 0.15 m apart. What is their frequency?",
+   "options": {
+    "A": "0.09 Hz",
+    "B": "4 Hz",
+    "C": "0.25 Hz",
+    "D": "0.75 Hz"
+   },
+   "correct_answer": "B",
+   "explanation": "The distance between crests is the wavelength. Frequency is speed divided by wavelength: 0.6 ÷ 0.15 = 4 Hz.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Relate wave quantities and properties",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Waves (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.6/0.15"
+   }
+  },
+  {
+   "id": "PHY-20-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-20",
+   "topic": "Waves",
+   "subtopic": "Waves",
+   "question": "When a wave passes from one medium into another, which quantity does not change?",
+   "options": {
+    "A": "Speed",
+    "B": "Wavelength",
+    "C": "Direction of travel in every case",
+    "D": "Frequency"
+   },
+   "correct_answer": "D",
+   "explanation": "The frequency is fixed by the source. The speed and the wavelength change together, and the direction usually changes too.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Relate wave quantities and properties",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Waves (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-20-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-20",
+   "topic": "Waves",
+   "subtopic": "Waves",
+   "question": "The spreading of waves round the edge of an obstacle is called",
+   "options": {
+    "A": "refraction",
+    "B": "diffraction",
+    "C": "reflection",
+    "D": "polarization"
+   },
+   "correct_answer": "B",
+   "explanation": "Diffraction is most noticeable when the gap or obstacle is about the same size as the wavelength.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Relate wave quantities and properties",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Waves (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-21-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-21",
+   "topic": "Propagation of sound waves",
+   "subtopic": "Propagation of sound waves",
+   "question": "An electric bell ringing inside a jar becomes faint as air is pumped out because sound",
+   "options": {
+    "A": "travels faster in a vacuum",
+    "B": "is absorbed by the glass",
+    "C": "needs a material medium",
+    "D": "is a transverse wave"
+   },
+   "correct_answer": "C",
+   "explanation": "Sound is carried by the vibration of particles. As fewer particles remain in the jar, less sound reaches the ear.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Explain how sound travels",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Propagation of Sound Waves (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-22-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-22",
+   "topic": "Characteristics of sound waves",
+   "subtopic": "Characteristics of sound waves",
+   "question": "The frequency of a stretched string will be increased by",
+   "options": {
+    "A": "tightening it",
+    "B": "lengthening it",
+    "C": "using a thicker string",
+    "D": "plucking it harder"
+   },
+   "correct_answer": "A",
+   "explanation": "Frequency rises with tension and falls with greater length or mass per unit length. Plucking harder only makes the sound louder.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Relate pitch, loudness and vibration",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Characteristics of Sound Waves (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-22-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-22",
+   "topic": "Characteristics of sound waves",
+   "subtopic": "Characteristics of sound waves",
+   "question": "The loudness of a sound depends mainly on its",
+   "options": {
+    "A": "wavelength",
+    "B": "speed",
+    "C": "frequency",
+    "D": "amplitude"
+   },
+   "correct_answer": "D",
+   "explanation": "A larger amplitude carries more energy and gives a louder sound. Pitch depends on frequency.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Relate pitch, loudness and vibration",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Characteristics of Sound Waves (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-23-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-23",
+   "topic": "Light energy",
+   "subtopic": "Light energy",
+   "question": "A pinhole camera is 20 cm long. A tree 6 m tall stands 10 m from the pinhole. How tall is the image?",
+   "options": {
+    "A": "6 cm",
+    "B": "30 cm",
+    "C": "12 cm",
+    "D": "3 cm"
+   },
+   "correct_answer": "C",
+   "explanation": "By similar triangles, image height is 6 m × 0.20 m ÷ 10 m = 0.12 m, which is 12 cm.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Explain rectilinear propagation of light",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Light Energy (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "6*0.20/10*100"
+   }
+  },
+  {
+   "id": "PHY-24-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-24",
+   "topic": "Reflection of light at plane and curved surfaces",
+   "subtopic": "Reflection of light at plane and curved surfaces",
+   "question": "A convex mirror is used as a driving mirror mainly because it",
+   "options": {
+    "A": "produces real images",
+    "B": "gives a wide field of view",
+    "C": "magnifies distant vehicles",
+    "D": "shows objects at their true distance"
+   },
+   "correct_answer": "B",
+   "explanation": "Its images are always upright, virtual and smaller, so more of the road can be seen. They make vehicles look farther away than they are.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Locate images in mirrors",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Reflection of Light at Plane and Curved (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-24-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-24",
+   "topic": "Reflection of light at plane and curved surfaces",
+   "subtopic": "Reflection of light at plane and curved surfaces",
+   "question": "Two plane mirrors are inclined at 60° to each other. How many images of an object placed between them are formed?",
+   "options": {
+    "A": "6",
+    "B": "3",
+    "C": "7",
+    "D": "5"
+   },
+   "correct_answer": "D",
+   "explanation": "The number of images is 360/θ - 1 = 360 ÷ 60 - 1 = 5. This holds when 360/θ is even.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Locate images in mirrors",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Reflection of Light at Plane and Curved (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "360/60-1"
+   }
+  },
+  {
+   "id": "PHY-25-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-25",
+   "topic": "Refraction of light",
+   "subtopic": "Refraction of light",
+   "question": "An object is placed 30 cm from a converging lens of focal length 20 cm. How far from the lens is the image?",
+   "options": {
+    "A": "12 cm",
+    "B": "60 cm",
+    "C": "50 cm",
+    "D": "10 cm"
+   },
+   "correct_answer": "B",
+   "explanation": "From 1/v = 1/f - 1/u = 1/20 - 1/30 = 1/60, the image is 60 cm from the lens on the other side.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply the laws of refraction and the lens formula",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Refraction of Light Through (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1/(1/20-1/30)"
+   }
+  },
+  {
+   "id": "PHY-25-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-25",
+   "topic": "Refraction of light",
+   "subtopic": "Refraction of light",
+   "question": "The critical angle for a transparent material in air is 30°. What is its refractive index?",
+   "options": {
+    "A": "0.5",
+    "B": "1.5",
+    "C": "2.0",
+    "D": "1.73"
+   },
+   "correct_answer": "C",
+   "explanation": "The refractive index is 1 ÷ sin C. With C = 30°, sin C is 0.5 and the index is 2.0.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply the laws of refraction and the lens formula",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Refraction of Light Through (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1/sin(30)"
+   }
+  },
+  {
+   "id": "PHY-25-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-25",
+   "topic": "Refraction of light",
+   "subtopic": "Refraction of light",
+   "question": "What is the power of a converging lens of focal length 25 cm?",
+   "options": {
+    "A": "+0.04 dioptre",
+    "B": "+2.5 dioptres",
+    "C": "+4 dioptres",
+    "D": "-4 dioptres"
+   },
+   "correct_answer": "C",
+   "explanation": "Power is the reciprocal of the focal length in metres: 1 ÷ 0.25 = 4 dioptres. It is positive for a converging lens.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply the laws of refraction and the lens formula",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Refraction of Light Through (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-26-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-26",
+   "topic": "Optical instruments",
+   "subtopic": "Optical instruments",
+   "question": "In the human eye, the amount of light that enters is controlled by the",
+   "options": {
+    "A": "iris",
+    "B": "retina",
+    "C": "lens",
+    "D": "cornea"
+   },
+   "correct_answer": "A",
+   "explanation": "The iris changes the size of the pupil. The retina receives the image, and the lens changes the focus.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the working of optical instruments",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Optical Instruments (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-27-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-27",
+   "topic": "Dispersion of light and electromagnetic spectrum",
+   "subtopic": "Dispersion of light and electromagnetic spectrum",
+   "question": "When white light passes through a glass prism, which colour is deviated most?",
+   "options": {
+    "A": "Violet",
+    "B": "Red",
+    "C": "Yellow",
+    "D": "Green"
+   },
+   "correct_answer": "A",
+   "explanation": "Glass has the greatest refractive index for violet light, so violet is bent most and red is bent least.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain dispersion, colour and the electromagnetic spectrum",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Dispersion of light and colours (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-27-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-27",
+   "topic": "Dispersion of light and electromagnetic spectrum",
+   "subtopic": "Dispersion of light and electromagnetic spectrum",
+   "question": "A red cloth is viewed in pure green light. What colour does it appear?",
+   "options": {
+    "A": "Red",
+    "B": "Black",
+    "C": "Green",
+    "D": "Yellow"
+   },
+   "correct_answer": "B",
+   "explanation": "The cloth reflects only red light. There is none in pure green light, so almost nothing is reflected and it looks black.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain dispersion, colour and the electromagnetic spectrum",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Dispersion of light and colours (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-27-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-27",
+   "topic": "Dispersion of light and electromagnetic spectrum",
+   "subtopic": "Dispersion of light and electromagnetic spectrum",
+   "question": "Which list gives electromagnetic waves in order of increasing wavelength?",
+   "options": {
+    "A": "Radio waves, visible light, X-rays",
+    "B": "X-rays, visible light, radio waves",
+    "C": "Visible light, X-rays, radio waves",
+    "D": "X-rays, radio waves, visible light"
+   },
+   "correct_answer": "B",
+   "explanation": "X-rays have very short wavelengths, visible light has longer ones, and radio waves have the longest of the three.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain dispersion, colour and the electromagnetic spectrum",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Dispersion of light and colours (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-27-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-27",
+   "topic": "Dispersion of light and electromagnetic spectrum",
+   "subtopic": "Dispersion of light and electromagnetic spectrum",
+   "question": "Which radiation is mainly responsible for the warmth felt from a glowing charcoal fire?",
+   "options": {
+    "A": "Infrared",
+    "B": "Ultraviolet",
+    "C": "X-rays",
+    "D": "Gamma rays"
+   },
+   "correct_answer": "A",
+   "explanation": "Hot bodies give out infrared radiation, which is felt as heat when it is absorbed by the skin.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain dispersion, colour and the electromagnetic spectrum",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Dispersion of light and colours (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-27-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-27",
+   "topic": "Dispersion of light and electromagnetic spectrum",
+   "subtopic": "Dispersion of light and electromagnetic spectrum",
+   "question": "Which two colours of light combine to give yellow light?",
+   "options": {
+    "A": "Red and blue",
+    "B": "Red and green",
+    "C": "Blue and green",
+    "D": "Blue and violet"
+   },
+   "correct_answer": "B",
+   "explanation": "Red, green and blue are the primary colours of light. Red and green light together produce yellow.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain dispersion, colour and the electromagnetic spectrum",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Dispersion of light and colours (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-28-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-28",
+   "topic": "Electrostatics",
+   "subtopic": "Electrostatics",
+   "question": "A negatively charged rod is brought near the cap of a neutral electroscope and the leaf rises. The leaf then carries",
+   "options": {
+    "A": "positive charge",
+    "B": "negative charge",
+    "C": "no charge",
+    "D": "equal numbers of both charges"
+   },
+   "correct_answer": "B",
+   "explanation": "Electrons in the cap are repelled down to the plate and leaf. Both become negative and repel each other.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain charging and electric fields",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electrostatics (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-28-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-28",
+   "topic": "Electrostatics",
+   "subtopic": "Electrostatics",
+   "question": "What is the electric field strength at a point where a charge of 2 × 10⁻⁶ C experiences a force of 0.04 N?",
+   "options": {
+    "A": "2 × 10⁴ N C⁻¹",
+    "B": "8 × 10⁻⁸ N C⁻¹",
+    "C": "5 × 10⁻⁵ N C⁻¹",
+    "D": "2 × 10⁻⁴ N C⁻¹"
+   },
+   "correct_answer": "A",
+   "explanation": "Field strength is force per unit charge: 0.04 ÷ (2 × 10⁻⁶) = 20,000 N C⁻¹.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Explain charging and electric fields",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electrostatics (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-29-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-29",
+   "topic": "Capacitors",
+   "subtopic": "Capacitors",
+   "question": "How much energy is stored in a 4 μF capacitor charged to 100 V?",
+   "options": {
+    "A": "0.04 J",
+    "B": "0.2 J",
+    "C": "2 J",
+    "D": "0.02 J"
+   },
+   "correct_answer": "D",
+   "explanation": "The energy is ½CV² = ½ × 4 × 10⁻⁶ × 10,000 = 0.02 J. The capacitance must be in farads.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Calculate charge and energy of capacitors",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Capacitors (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.5*4*0.000001*100**2"
+   }
+  },
+  {
+   "id": "PHY-30-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-30",
+   "topic": "Electric cells",
+   "subtopic": "Electric cells",
+   "question": "Polarization in a simple cell is caused by",
+   "options": {
+    "A": "impurities in the zinc plate",
+    "B": "hydrogen bubbles on the copper plate",
+    "C": "evaporation of the acid",
+    "D": "a break in the outer circuit"
+   },
+   "correct_answer": "B",
+   "explanation": "The layer of hydrogen increases the internal resistance and sets up an opposing e.m.f. Impurities in the zinc cause local action.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain cells, their defects and arrangements",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electric Cells (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-30-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-30",
+   "topic": "Electric cells",
+   "subtopic": "Electric cells",
+   "question": "In a Leclanché cell, manganese(IV) oxide acts as the",
+   "options": {
+    "A": "electrolyte",
+    "B": "positive pole",
+    "C": "container",
+    "D": "depolarizer"
+   },
+   "correct_answer": "D",
+   "explanation": "It oxidizes the hydrogen formed at the carbon rod to water. The electrolyte is ammonium chloride solution.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain cells, their defects and arrangements",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electric Cells (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-30-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-30",
+   "topic": "Electric cells",
+   "subtopic": "Electric cells",
+   "question": "Three cells, each of e.m.f. 1.5 V and internal resistance 0.5 Ω, are joined in series to a 3 Ω resistor. What current flows?",
+   "options": {
+    "A": "1.0 A",
+    "B": "1.5 A",
+    "C": "0.5 A",
+    "D": "1.3 A"
+   },
+   "correct_answer": "A",
+   "explanation": "The total e.m.f. is 4.5 V and the total resistance is 3 + 1.5 = 4.5 Ω. The current is 4.5 ÷ 4.5 = 1.0 A.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Explain cells, their defects and arrangements",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electric Cells (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "3*1.5/(3+3*0.5)"
+   }
+  },
+  {
+   "id": "PHY-30-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-30",
+   "topic": "Electric cells",
+   "subtopic": "Electric cells",
+   "question": "Which statement about a lead-acid accumulator is correct?",
+   "options": {
+    "A": "It uses an alkali as electrolyte",
+    "B": "It is a primary cell",
+    "C": "Its acid gets denser as it discharges",
+    "D": "It can be recharged after use"
+   },
+   "correct_answer": "D",
+   "explanation": "It is a secondary cell containing dilute tetraoxosulphate(VI) acid. The acid becomes less dense during discharge and denser during charging.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain cells, their defects and arrangements",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electric Cells (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-31-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-31",
+   "topic": "Current electricity",
+   "subtopic": "Current electricity",
+   "question": "Resistors of 6 Ω and 3 Ω in parallel are joined in series with a 4 Ω resistor. What is the total resistance?",
+   "options": {
+    "A": "6 Ω",
+    "B": "13 Ω",
+    "C": "2 Ω",
+    "D": "8.5 Ω"
+   },
+   "correct_answer": "A",
+   "explanation": "The parallel pair gives (6 × 3) ÷ (6 + 3) = 2 Ω. Adding 4 Ω in series gives 6 Ω.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply Ohm's law and resistivity",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Current Electricity (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "6*3/(6+3)+4"
+   }
+  },
+  {
+   "id": "PHY-31-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-31",
+   "topic": "Current electricity",
+   "subtopic": "Current electricity",
+   "question": "A wire of resistance R is stretched uniformly until its length is doubled. If its volume does not change, its new resistance is",
+   "options": {
+    "A": "2R",
+    "B": "R",
+    "C": "4R",
+    "D": "$\\frac{R}{2}$"
+   },
+   "correct_answer": "C",
+   "explanation": "The length is doubled and the cross-sectional area is halved. Since R = ρl/A, the resistance becomes four times as large.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Apply Ohm's law and resistivity",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Current Electricity (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-31-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-31",
+   "topic": "Current electricity",
+   "subtopic": "Current electricity",
+   "question": "A charge of 90 C passes through a lamp in 30 s. What is the current?",
+   "options": {
+    "A": "60 A",
+    "B": "3 A",
+    "C": "0.33 A",
+    "D": "2,700 A"
+   },
+   "correct_answer": "B",
+   "explanation": "Current is charge divided by time: 90 ÷ 30 = 3 A. One ampere is one coulomb per second.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply Ohm's law and resistivity",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Current Electricity (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "90/30"
+   }
+  },
+  {
+   "id": "PHY-31-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-31",
+   "topic": "Current electricity",
+   "subtopic": "Current electricity",
+   "question": "How should an ammeter and a voltmeter be connected to measure the current through a lamp and the voltage across it?",
+   "options": {
+    "A": "Ammeter in parallel, voltmeter in series",
+    "B": "Ammeter and voltmeter in series",
+    "C": "Ammeter and voltmeter in parallel",
+    "D": "Ammeter in series, voltmeter in parallel"
+   },
+   "correct_answer": "D",
+   "explanation": "An ammeter has a very low resistance and must carry the lamp's current. A voltmeter has a high resistance and is joined across the lamp.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Apply Ohm's law and resistivity",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Current Electricity (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-31-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-31",
+   "topic": "Current electricity",
+   "subtopic": "Current electricity",
+   "question": "The balance point of a metre bridge is at 40 cm from the end next to a 6 Ω standard resistor. What is the unknown resistance on the other side?",
+   "options": {
+    "A": "4 Ω",
+    "B": "2.4 Ω",
+    "C": "9 Ω",
+    "D": "15 Ω"
+   },
+   "correct_answer": "C",
+   "explanation": "At balance, 6/X = 40/60. So X = 6 × 60 ÷ 40 = 9 Ω. The two lengths add up to 100 cm.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply Ohm's law and resistivity",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Current Electricity (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "6*60/40"
+   }
+  },
+  {
+   "id": "PHY-32-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-32",
+   "topic": "Electrical energy and power",
+   "subtopic": "Electrical energy and power",
+   "question": "Which fuse is most suitable for an electric iron rated 1,000 W, 250 V?",
+   "options": {
+    "A": "5 A",
+    "B": "3 A",
+    "C": "1 A",
+    "D": "30 A"
+   },
+   "correct_answer": "A",
+   "explanation": "The working current is 1,000 ÷ 250 = 4 A. The fuse should be just above this, so 5 A is best. A 30 A fuse would not protect the iron.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Calculate power and choose fuses",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electrical Energy and Power (PDF page 15)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-32-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-32",
+   "topic": "Electrical energy and power",
+   "subtopic": "Electrical energy and power",
+   "question": "How much heat is produced in a 20 Ω resistor that carries 3 A for 10 s?",
+   "options": {
+    "A": "600 J",
+    "B": "180 J",
+    "C": "6,000 J",
+    "D": "1,800 J"
+   },
+   "correct_answer": "D",
+   "explanation": "The heat is I²Rt = 9 × 20 × 10 = 1,800 J. Note that the current is squared.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Calculate power and choose fuses",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electrical Energy and Power (PDF page 15)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "3**2*20*10"
+   }
+  },
+  {
+   "id": "PHY-33-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-33",
+   "topic": "Magnets and magnetic fields",
+   "subtopic": "Magnets and magnetic fields",
+   "question": "Which of these materials is best for the core of an electromagnet?",
+   "options": {
+    "A": "Soft iron",
+    "B": "Steel",
+    "C": "Copper",
+    "D": "Brass"
+   },
+   "correct_answer": "A",
+   "explanation": "Soft iron is easily magnetized and quickly loses its magnetism when the current is switched off. Steel would keep it.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Explain magnetization and the earth's field",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Magnets and Magnetic Fields (PDF page 15)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-33-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-33",
+   "topic": "Magnets and magnetic fields",
+   "subtopic": "Magnets and magnetic fields",
+   "question": "The angle between the magnetic meridian and the geographic meridian at a place is the",
+   "options": {
+    "A": "angle of declination",
+    "B": "angle of dip",
+    "C": "angle of latitude",
+    "D": "critical angle"
+   },
+   "correct_answer": "A",
+   "explanation": "Declination, or variation, is the angle between true north and magnetic north. The angle of dip is measured from the horizontal.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain magnetization and the earth's field",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Magnets and Magnetic Fields (PDF page 15)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-33-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-33",
+   "topic": "Magnets and magnetic fields",
+   "subtopic": "Magnets and magnetic fields",
+   "question": "The surest test that a steel bar is a magnet is that one end of it",
+   "options": {
+    "A": "repels a pole of a known magnet",
+    "B": "attracts a pole of a known magnet",
+    "C": "attracts pieces of soft iron",
+    "D": "points downwards when it is hung"
+   },
+   "correct_answer": "A",
+   "explanation": "A magnet can attract an unmagnetized bar too, so attraction proves nothing. Repulsion occurs only between two magnets.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Explain magnetization and the earth's field",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Magnets and Magnetic Fields (PDF page 15)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-33-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-33",
+   "topic": "Magnets and magnetic fields",
+   "subtopic": "Magnets and magnetic fields",
+   "question": "A bar magnet can be demagnetized by",
+   "options": {
+    "A": "heating it strongly",
+    "B": "cooling it in ice",
+    "C": "placing it on wood",
+    "D": "painting its poles"
+   },
+   "correct_answer": "A",
+   "explanation": "Strong heating or hammering disturbs the alignment of the magnetic domains, so the magnetism is lost.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain magnetization and the earth's field",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Magnets and Magnetic Fields (PDF page 15)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-34-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-34",
+   "topic": "Force on a current-carrying conductor",
+   "subtopic": "Force on a current-carrying conductor",
+   "question": "A wire 0.5 m long carries a current of 4 A at right angles to a magnetic field of flux density 0.3 T. What force acts on it?",
+   "options": {
+    "A": "1.2 N",
+    "B": "2.4 N",
+    "C": "0.15 N",
+    "D": "0.6 N"
+   },
+   "correct_answer": "D",
+   "explanation": "The force is BIl = 0.3 × 4 × 0.5 = 0.6 N. The angle is 90°, so sin θ is 1.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Explain the motor effect",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Force on a Current-Carrying Conductor (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.3*4*0.5"
+   }
+  },
+  {
+   "id": "PHY-34-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-34",
+   "topic": "Force on a current-carrying conductor",
+   "subtopic": "Force on a current-carrying conductor",
+   "question": "In Fleming's left-hand rule, the second finger points in the direction of the",
+   "options": {
+    "A": "field",
+    "B": "force",
+    "C": "motion",
+    "D": "current"
+   },
+   "correct_answer": "D",
+   "explanation": "The first finger shows the field, the second finger the current and the thumb the motion or force.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain the motor effect",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Force on a Current-Carrying Conductor (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-34-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-34",
+   "topic": "Force on a current-carrying conductor",
+   "subtopic": "Force on a current-carrying conductor",
+   "question": "Two long parallel wires carry currents in the same direction. The wires will",
+   "options": {
+    "A": "repel each other",
+    "B": "rotate about each other",
+    "C": "have no effect on each other",
+    "D": "attract each other"
+   },
+   "correct_answer": "D",
+   "explanation": "Between the wires the two magnetic fields oppose each other and so the field is weaker there. The wires are pushed together.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain the motor effect",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Force on a Current-Carrying Conductor (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-34-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-34",
+   "topic": "Force on a current-carrying conductor",
+   "subtopic": "Force on a current-carrying conductor",
+   "question": "A galvanometer is converted into a voltmeter by connecting to it a",
+   "options": {
+    "A": "low resistance in series",
+    "B": "high resistance in parallel",
+    "C": "low resistance in parallel",
+    "D": "high resistance in series"
+   },
+   "correct_answer": "D",
+   "explanation": "A high series resistance, called a multiplier, limits the current. A low parallel resistance, or shunt, would make it an ammeter.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain the motor effect",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Force on a Current-Carrying Conductor (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-35-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-35",
+   "topic": "Electromagnetic induction",
+   "subtopic": "Electromagnetic induction",
+   "question": "The direction of an induced current is such that it opposes the change that produces it. This is",
+   "options": {
+    "A": "Lenz's law",
+    "B": "Ohm's law",
+    "C": "Hooke's law",
+    "D": "Coulomb's law"
+   },
+   "correct_answer": "A",
+   "explanation": "Lenz's law follows from the conservation of energy. Faraday's law gives the size of the induced e.m.f.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain induced e.m.f. and transformers",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electromagnetic Induction (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-35-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-35",
+   "topic": "Electromagnetic induction",
+   "subtopic": "Electromagnetic induction",
+   "question": "The core of a transformer is laminated in order to reduce",
+   "options": {
+    "A": "eddy currents",
+    "B": "copper losses",
+    "C": "the turns ratio",
+    "D": "the input voltage"
+   },
+   "correct_answer": "A",
+   "explanation": "Thin insulated sheets give eddy currents a high resistance, so less energy is wasted as heat in the core.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain induced e.m.f. and transformers",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electromagnetic Induction (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-36-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-36",
+   "topic": "Simple a.c. circuits",
+   "subtopic": "Simple a.c. circuits",
+   "question": "The peak value of an alternating voltage is 311 V. What is its r.m.s. value?",
+   "options": {
+    "A": "440 V",
+    "B": "220 V",
+    "C": "156 V",
+    "D": "311 V"
+   },
+   "correct_answer": "B",
+   "explanation": "The r.m.s. value is the peak value divided by √2: 311 ÷ 1.414 is about 220 V.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Calculate reactance, impedance and r.m.s. values",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Simple A. C. Circuits (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "311/sqrt(2)"
+   }
+  },
+  {
+   "id": "PHY-36-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-36",
+   "topic": "Simple a.c. circuits",
+   "subtopic": "Simple a.c. circuits",
+   "question": "A resistance of 30 Ω and an inductive reactance of 40 Ω are connected in series. What is the impedance?",
+   "options": {
+    "A": "70 Ω",
+    "B": "10 Ω",
+    "C": "50 Ω",
+    "D": "17 Ω"
+   },
+   "correct_answer": "C",
+   "explanation": "Resistance and reactance combine as √(R² + X²) = √(900 + 1,600) = 50 Ω.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Calculate reactance, impedance and r.m.s. values",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Simple A. C. Circuits (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "sqrt(30**2+40**2)"
+   }
+  },
+  {
+   "id": "PHY-36-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-36",
+   "topic": "Simple a.c. circuits",
+   "subtopic": "Simple a.c. circuits",
+   "question": "As the frequency of an a.c. supply increases, the reactance of a capacitor connected to it",
+   "options": {
+    "A": "increases",
+    "B": "stays the same",
+    "C": "decreases",
+    "D": "becomes negative"
+   },
+   "correct_answer": "C",
+   "explanation": "Capacitive reactance is 1/(2πfC), so it falls as the frequency rises. The reactance of an inductor rises.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Calculate reactance, impedance and r.m.s. values",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Simple A. C. Circuits (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-36-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-36",
+   "topic": "Simple a.c. circuits",
+   "subtopic": "Simple a.c. circuits",
+   "question": "At resonance in a series circuit containing R, L and C, the",
+   "options": {
+    "A": "impedance is a maximum",
+    "B": "current is a maximum",
+    "C": "voltage of the supply is zero",
+    "D": "resistance is zero"
+   },
+   "correct_answer": "B",
+   "explanation": "The inductive and capacitive reactances are equal and cancel. The impedance is then just R, its least value, so the current is greatest.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Calculate reactance, impedance and r.m.s. values",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Simple A. C. Circuits (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-36-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-36",
+   "topic": "Simple a.c. circuits",
+   "subtopic": "Simple a.c. circuits",
+   "question": "What is the reactance of a 0.5 H inductor on a 50 Hz supply? [Take π = 3.14]",
+   "options": {
+    "A": "25 Ω",
+    "B": "78.5 Ω",
+    "C": "157 Ω",
+    "D": "314 Ω"
+   },
+   "correct_answer": "C",
+   "explanation": "Inductive reactance is 2πfL = 2 × 3.14 × 50 × 0.5 = 157 Ω. It increases with frequency.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Calculate reactance, impedance and r.m.s. values",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Simple A. C. Circuits (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2*3.14*50*0.5"
+   }
+  },
+  {
+   "id": "PHY-37-0001",
+   "subject": "Physics",
+   "topic_code": "PHY-37",
+   "topic": "Conduction of electricity through liquids and gases",
+   "subtopic": "Conduction of electricity through liquids and gases",
+   "question": "The current in an electrolyte is carried by",
+   "options": {
+    "A": "free electrons only",
+    "B": "neutral molecules",
+    "C": "protons only",
+    "D": "positive and negative ions"
+   },
+   "correct_answer": "D",
+   "explanation": "Positive ions move to the cathode and negative ions to the anode. In metals the carriers are free electrons.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Apply Faraday's laws and explain discharge in gases",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Conduction of Electricity Through (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-37-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-37",
+   "topic": "Conduction of electricity through liquids and gases",
+   "subtopic": "Conduction of electricity through liquids and gases",
+   "question": "A current of 2 A deposits 1.2 g of a metal in a certain time. What mass would a current of 5 A deposit in the same time?",
+   "options": {
+    "A": "3.0 g",
+    "B": "0.48 g",
+    "C": "2.4 g",
+    "D": "6.0 g"
+   },
+   "correct_answer": "A",
+   "explanation": "By Faraday's first law, mass is proportional to charge. For the same time, the mass is 1.2 × 5 ÷ 2 = 3.0 g.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Apply Faraday's laws and explain discharge in gases",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Conduction of Electricity Through (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1.2*5/2"
+   }
+  },
+  {
+   "id": "PHY-37-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-37",
+   "topic": "Conduction of electricity through liquids and gases",
+   "subtopic": "Conduction of electricity through liquids and gases",
+   "question": "Air at ordinary pressure is a poor conductor, but a gas in a discharge tube conducts when the",
+   "options": {
+    "A": "pressure is high and the voltage is low",
+    "B": "pressure and the voltage are both low",
+    "C": "pressure is low and the voltage is high",
+    "D": "tube is covered with black paper"
+   },
+   "correct_answer": "C",
+   "explanation": "At low pressure, ions and electrons travel far enough between collisions to gain energy and ionize more gas.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Apply Faraday's laws and explain discharge in gases",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Conduction of Electricity Through (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-38-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-38",
+   "topic": "Elementary modern physics",
+   "subtopic": "Elementary modern physics",
+   "question": "Which radiation is not deflected by a magnetic field?",
+   "options": {
+    "A": "Alpha particles",
+    "B": "Beta particles",
+    "C": "Cathode rays",
+    "D": "Gamma rays"
+   },
+   "correct_answer": "D",
+   "explanation": "Gamma rays carry no charge. Alpha particles are positive, and beta particles and cathode rays are negative electrons.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain radioactivity and the photoelectric effect",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Elementary Modern Physics (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-38-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-38",
+   "topic": "Elementary modern physics",
+   "subtopic": "Elementary modern physics",
+   "question": "A photon has energy 6.6 × 10⁻¹⁹ J. What is its frequency? [Planck constant = 6.6 × 10⁻³⁴ J s]",
+   "options": {
+    "A": "1.0 × 10¹⁵ Hz",
+    "B": "1.0 × 10⁻¹⁵ Hz",
+    "C": "4.4 × 10⁻⁵² Hz",
+    "D": "1.0 × 10⁵³ Hz"
+   },
+   "correct_answer": "A",
+   "explanation": "From E = hf, the frequency is 6.6 × 10⁻¹⁹ ÷ 6.6 × 10⁻³⁴ = 1.0 × 10¹⁵ Hz.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Explain radioactivity and the photoelectric effect",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Elementary Modern Physics (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-38-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-38",
+   "topic": "Elementary modern physics",
+   "subtopic": "Elementary modern physics",
+   "question": "If the intensity of light above the threshold frequency is increased, the photoelectrons emitted",
+   "options": {
+    "A": "move much faster",
+    "B": "gain more charge",
+    "C": "increase in number",
+    "D": "stop leaving the metal"
+   },
+   "correct_answer": "C",
+   "explanation": "Greater intensity means more photons per second, so more electrons leave. Their greatest energy depends on the frequency.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain radioactivity and the photoelectric effect",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Elementary Modern Physics (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-39-0002",
+   "subject": "Physics",
+   "topic_code": "PHY-39",
+   "topic": "Introductory electronics",
+   "subtopic": "Introductory electronics",
+   "question": "A single diode placed in an a.c. circuit produces",
+   "options": {
+    "A": "full-wave rectification",
+    "B": "half-wave rectification",
+    "C": "amplification",
+    "D": "a steady direct current"
+   },
+   "correct_answer": "B",
+   "explanation": "The diode conducts during only one half of each cycle. Four diodes in a bridge give full-wave rectification.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain the use of semiconductor devices",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Introductory Electronics (PDF page 18)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

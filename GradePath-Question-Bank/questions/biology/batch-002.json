@@ -1,0 +1,2027 @@
+{
+ "subject": "Biology",
+ "batch": 2,
+ "passages": {},
+ "questions": [
+  {
+   "id": "BIO-A1-0005",
+   "subject": "Biology",
+   "topic_code": "BIO-A1",
+   "topic": "Living organisms",
+   "subtopic": "Living organisms",
+   "question": "Which organelle modifies and packages proteins for secretion?",
+   "options": {
+    "A": "Golgi body",
+    "B": "Ribosome",
+    "C": "Lysosome",
+    "D": "Centriole"
+   },
+   "correct_answer": "A",
+   "explanation": "Ribosomes make proteins, and the Golgi body modifies them and packs them into vesicles. Lysosomes contain digestive enzymes.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe cells, tissues and levels of organization",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Living organisms (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A1-0006",
+   "subject": "Biology",
+   "topic_code": "BIO-A1",
+   "topic": "Living organisms",
+   "subtopic": "Living organisms",
+   "question": "A red blood cell placed in distilled water swells and bursts because",
+   "options": {
+    "A": "salts enter it by diffusion",
+    "B": "water leaves it by osmosis",
+    "C": "water enters it by osmosis",
+    "D": "the cell wall is dissolved"
+   },
+   "correct_answer": "C",
+   "explanation": "The cell contents are more concentrated than distilled water, so water passes in through the membrane. An animal cell has no wall to resist the pressure.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Describe cells, tissues and levels of organization",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Living organisms (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A1-0007",
+   "subject": "Biology",
+   "topic_code": "BIO-A1",
+   "topic": "Living organisms",
+   "subtopic": "Living organisms",
+   "question": "Which of these organisms is made up of a single cell?",
+   "options": {
+    "A": "Hydra",
+    "B": "Amoeba",
+    "C": "Spirogyra",
+    "D": "Earthworm"
+   },
+   "correct_answer": "B",
+   "explanation": "Amoeba carries out all its life processes in one cell. Spirogyra is a filament of cells, and Hydra has two layers of cells.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Describe cells, tissues and levels of organization",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Living organisms (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A1-0008",
+   "subject": "Biology",
+   "topic_code": "BIO-A1",
+   "topic": "Living organisms",
+   "subtopic": "Living organisms",
+   "question": "Which organism has features of both plants and animals because it has chloroplasts and also moves with a flagellum?",
+   "options": {
+    "A": "Paramecium",
+    "B": "Amoeba",
+    "C": "Rhizopus",
+    "D": "Euglena"
+   },
+   "correct_answer": "D",
+   "explanation": "Euglena makes food in its chloroplasts in the light and swims with its flagellum. Paramecium moves with cilia and has no chloroplasts.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe cells, tissues and levels of organization",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Living organisms (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A2-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-A2",
+   "topic": "Evolution among plants and animals",
+   "subtopic": "Evolution among plants and animals",
+   "question": "Which of these animals is cold-blooded and has moist skin without scales?",
+   "options": {
+    "A": "Lizard",
+    "B": "Frog",
+    "C": "Pigeon",
+    "D": "Tilapia"
+   },
+   "correct_answer": "B",
+   "explanation": "Frogs are amphibians and use their moist skin for gaseous exchange. Lizards and tilapia have scales.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Classify organisms by their features",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Evolution among the following (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A2-0005",
+   "subject": "Biology",
+   "topic_code": "BIO-A2",
+   "topic": "Evolution among plants and animals",
+   "subtopic": "Evolution among plants and animals",
+   "question": "To which group does a mushroom belong?",
+   "options": {
+    "A": "Algae",
+    "B": "Mosses",
+    "C": "Ferns",
+    "D": "Fungi"
+   },
+   "correct_answer": "D",
+   "explanation": "A mushroom has no chlorophyll and feeds on dead organic matter. Algae, mosses and ferns all contain chlorophyll.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Classify organisms by their features",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Evolution among the following (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A2-0006",
+   "subject": "Biology",
+   "topic_code": "BIO-A2",
+   "topic": "Evolution among plants and animals",
+   "subtopic": "Evolution among plants and animals",
+   "question": "An insect, a spider and a crab are all placed in the phylum Arthropoda because they have",
+   "options": {
+    "A": "jointed legs and an exoskeleton",
+    "B": "three pairs of legs and wings",
+    "C": "gills and a soft body",
+    "D": "a backbone and a closed circulation"
+   },
+   "correct_answer": "A",
+   "explanation": "All arthropods share these two features. Only insects among them have exactly three pairs of legs.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Classify organisms by their features",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Evolution among the following (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A2-0007",
+   "subject": "Biology",
+   "topic_code": "BIO-A2",
+   "topic": "Evolution among plants and animals",
+   "subtopic": "Evolution among plants and animals",
+   "question": "Bryophytes, such as mosses, differ from ferns in that mosses",
+   "options": {
+    "A": "have no vascular tissue",
+    "B": "produce seeds",
+    "C": "lack chlorophyll",
+    "D": "bear flowers"
+   },
+   "correct_answer": "A",
+   "explanation": "Mosses have no true xylem or phloem, so they remain small and live in damp places. Ferns are vascular plants.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Classify organisms by their features",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Evolution among the following (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A2-0008",
+   "subject": "Biology",
+   "topic_code": "BIO-A2",
+   "topic": "Evolution among plants and animals",
+   "subtopic": "Evolution among plants and animals",
+   "question": "The scientific name of an organism is made up of its",
+   "options": {
+    "A": "genus and species",
+    "B": "family and genus",
+    "C": "order and family",
+    "D": "phylum and class"
+   },
+   "correct_answer": "A",
+   "explanation": "In the binomial system the genus is written first with a capital letter, followed by the species, as in Zea mays.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Classify organisms by their features",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Evolution among the following (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A3-0003",
+   "subject": "Biology",
+   "topic_code": "BIO-A3",
+   "topic": "Structural, functional and behavioural adaptations",
+   "subtopic": "Structural, functional and behavioural adaptations",
+   "question": "Which feature helps a cactus to reduce the loss of water?",
+   "options": {
+    "A": "Broad and thin leaves",
+    "B": "Many stomata on the leaves",
+    "C": "Leaves reduced to spines",
+    "D": "Shallow stem without tissue for storage"
+   },
+   "correct_answer": "C",
+   "explanation": "Spines have a very small surface area, so little water is lost. The fleshy stem stores water and carries out photosynthesis.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Relate features to ways of life",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: behavioural (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A3-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-A3",
+   "topic": "Structural, functional and behavioural adaptations",
+   "subtopic": "Structural, functional and behavioural adaptations",
+   "question": "The webbed feet of a duck are an adaptation for",
+   "options": {
+    "A": "swimming",
+    "B": "perching",
+    "C": "catching prey",
+    "D": "scratching the soil"
+   },
+   "correct_answer": "A",
+   "explanation": "The skin between the toes gives a broad surface that pushes against the water.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Relate features to ways of life",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: behavioural (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A3-0005",
+   "subject": "Biology",
+   "topic_code": "BIO-A3",
+   "topic": "Structural, functional and behavioural adaptations",
+   "subtopic": "Structural, functional and behavioural adaptations",
+   "question": "The period of inactivity by which some animals survive the hot, dry season is called",
+   "options": {
+    "A": "hibernation",
+    "B": "migration",
+    "C": "territoriality",
+    "D": "aestivation"
+   },
+   "correct_answer": "D",
+   "explanation": "Lungfish and some snails aestivate in dry periods. Hibernation is the similar state during winter.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Relate features to ways of life",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: behavioural (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B1-0003",
+   "subject": "Biology",
+   "topic_code": "BIO-B1",
+   "topic": "Internal structure of a flowering plant and mammal",
+   "subtopic": "Internal structure of a flowering plant and mammal",
+   "question": "Which tissue in a plant stem divides to increase its thickness?",
+   "options": {
+    "A": "Cortex",
+    "B": "Pith",
+    "C": "Epidermis",
+    "D": "Cambium"
+   },
+   "correct_answer": "D",
+   "explanation": "The cells of the cambium divide to form new xylem on the inside and new phloem on the outside.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify tissues and organs",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Internal structure of a flowering plant (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B1-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-B1",
+   "topic": "Internal structure of a flowering plant and mammal",
+   "subtopic": "Internal structure of a flowering plant and mammal",
+   "question": "Most of the chloroplasts in a leaf are found in the",
+   "options": {
+    "A": "upper epidermis",
+    "B": "xylem vessels",
+    "C": "palisade layer",
+    "D": "lower epidermis"
+   },
+   "correct_answer": "C",
+   "explanation": "Palisade cells lie just below the upper surface, where the light is strongest. Ordinary epidermal cells usually have no chloroplasts.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify tissues and organs",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Internal structure of a flowering plant (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0007",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Nutrition",
+   "question": "Which vitamin deficiency causes scurvy?",
+   "options": {
+    "A": "Vitamin A",
+    "B": "Vitamin D",
+    "C": "Vitamin K",
+    "D": "Vitamin C"
+   },
+   "correct_answer": "D",
+   "explanation": "Lack of vitamin C causes bleeding gums and poor healing of wounds. Lack of vitamin D causes rickets.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain autotrophic and heterotrophic nutrition",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0008",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Nutrition",
+   "question": "Which test would show that a food sample contains protein?",
+   "options": {
+    "A": "It turns blue-black with iodine",
+    "B": "It leaves a clear stain on paper",
+    "C": "It turns violet with Biuret reagent",
+    "D": "It gives a red colour with Sudan III"
+   },
+   "correct_answer": "C",
+   "explanation": "Biuret reagent gives a violet or purple colour with protein. Iodine tests for starch, and the other two results show fat.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain autotrophic and heterotrophic nutrition",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0009",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Nutrition",
+   "question": "Bile helps in digestion mainly by",
+   "options": {
+    "A": "digesting starch",
+    "B": "making the food acidic",
+    "C": "emulsifying fats",
+    "D": "killing all bacteria"
+   },
+   "correct_answer": "C",
+   "explanation": "Bile salts break fats into tiny droplets, which gives lipase a larger surface to act on. Bile contains no digestive enzyme.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain autotrophic and heterotrophic nutrition",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0010",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Nutrition",
+   "question": "A leaf is boiled in ethanol during the test for starch in order to",
+   "options": {
+    "A": "kill the leaf cells",
+    "B": "soften the cell walls",
+    "C": "turn the starch to sugar",
+    "D": "remove the chlorophyll"
+   },
+   "correct_answer": "D",
+   "explanation": "Without the green colour, the blue-black colour with iodine is easy to see. The leaf is killed earlier in boiling water.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain autotrophic and heterotrophic nutrition",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0011",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Nutrition",
+   "question": "An organism that feeds on dead and decaying matter is described as",
+   "options": {
+    "A": "a parasite",
+    "B": "an autotroph",
+    "C": "a carnivore",
+    "D": "a saprophyte"
+   },
+   "correct_answer": "D",
+   "explanation": "Rhizopus on stale bread is an example. A parasite feeds on a living host.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain autotrophic and heterotrophic nutrition",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0012",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Nutrition",
+   "question": "In which part of the human gut is most digested food absorbed?",
+   "options": {
+    "A": "Stomach",
+    "B": "Large intestine",
+    "C": "Oesophagus",
+    "D": "Small intestine"
+   },
+   "correct_answer": "D",
+   "explanation": "The ileum has many villi that give a very large surface. The large intestine absorbs mostly water.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain autotrophic and heterotrophic nutrition",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B3-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-B3",
+   "topic": "Transport",
+   "subtopic": "Transport",
+   "question": "Manufactured food is carried from the leaves to other parts of a plant through the",
+   "options": {
+    "A": "xylem",
+    "B": "cambium",
+    "C": "epidermis",
+    "D": "phloem"
+   },
+   "correct_answer": "D",
+   "explanation": "The movement of food in the phloem is called translocation. Xylem carries water and mineral salts.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain transport in plants and animals",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Transport (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B3-0005",
+   "subject": "Biology",
+   "topic_code": "BIO-B3",
+   "topic": "Transport",
+   "subtopic": "Transport",
+   "question": "A person of blood group O can donate blood to people of any ABO group because the red cells of the donor have",
+   "options": {
+    "A": "both A and B antigens",
+    "B": "no antibodies in the plasma",
+    "C": "no A or B antigens",
+    "D": "more haemoglobin than others"
+   },
+   "correct_answer": "C",
+   "explanation": "The recipient's antibodies have no A or B antigens to attack. Plasma from group O actually contains both anti-A and anti-B.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain transport in plants and animals",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Transport (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B3-0006",
+   "subject": "Biology",
+   "topic_code": "BIO-B3",
+   "topic": "Transport",
+   "subtopic": "Transport",
+   "question": "Which chamber of the human heart has the thickest wall?",
+   "options": {
+    "A": "Right ventricle",
+    "B": "Left ventricle",
+    "C": "Left auricle",
+    "D": "Right auricle"
+   },
+   "correct_answer": "B",
+   "explanation": "The left ventricle pumps blood to the whole body and so needs the greatest force. The right ventricle pumps only to the lungs.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain transport in plants and animals",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Transport (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B3-0007",
+   "subject": "Biology",
+   "topic_code": "BIO-B3",
+   "topic": "Transport",
+   "subtopic": "Transport",
+   "question": "Which structures in veins prevent blood from flowing backwards?",
+   "options": {
+    "A": "Villi",
+    "B": "Valves",
+    "C": "Capillaries",
+    "D": "Platelets"
+   },
+   "correct_answer": "B",
+   "explanation": "Blood in veins is at low pressure. Valves close when it tends to flow back, so it moves only towards the heart.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain transport in plants and animals",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Transport (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B4-0003",
+   "subject": "Biology",
+   "topic_code": "BIO-B4",
+   "topic": "Respiration",
+   "subtopic": "Respiration",
+   "question": "In an experiment, germinating seeds are kept in a vacuum flask with a thermometer. The temperature rises because",
+   "options": {
+    "A": "photosynthesis stores light energy",
+    "B": "respiration releases heat",
+    "C": "the seeds absorb water from the air",
+    "D": "the flask warms the seeds"
+   },
+   "correct_answer": "B",
+   "explanation": "Living seeds break down food and part of the energy is given out as heat. The flask only prevents the heat from escaping.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain respiration and gaseous exchange",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Respiration (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B4-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-B4",
+   "topic": "Respiration",
+   "subtopic": "Respiration",
+   "question": "In which part of the human lungs does gaseous exchange take place?",
+   "options": {
+    "A": "Trachea",
+    "B": "Alveoli",
+    "C": "Bronchi",
+    "D": "Bronchioles"
+   },
+   "correct_answer": "B",
+   "explanation": "Alveoli have thin, moist walls and a rich supply of blood capillaries. The other parts are passages for air.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain respiration and gaseous exchange",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Respiration (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B4-0005",
+   "subject": "Biology",
+   "topic_code": "BIO-B4",
+   "topic": "Respiration",
+   "subtopic": "Respiration",
+   "question": "When a person breathes in, the diaphragm",
+   "options": {
+    "A": "contracts and curves upwards",
+    "B": "contracts and becomes flatter",
+    "C": "relaxes and becomes flatter",
+    "D": "relaxes and curves upwards"
+   },
+   "correct_answer": "B",
+   "explanation": "The flattening of the diaphragm enlarges the chest cavity and lowers the pressure, so air flows into the lungs.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain respiration and gaseous exchange",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Respiration (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B5-0003",
+   "subject": "Biology",
+   "topic_code": "BIO-B5",
+   "topic": "Excretion",
+   "subtopic": "Excretion",
+   "question": "In which organ is urea formed in mammals?",
+   "options": {
+    "A": "Kidney",
+    "B": "Bladder",
+    "C": "Liver",
+    "D": "Pancreas"
+   },
+   "correct_answer": "C",
+   "explanation": "The liver breaks down excess amino acids and forms urea. The kidneys only remove it from the blood.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain excretion and its organs",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Excretion (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B5-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-B5",
+   "topic": "Excretion",
+   "subtopic": "Excretion",
+   "question": "The urine of a healthy person should not contain",
+   "options": {
+    "A": "water",
+    "B": "urea",
+    "C": "mineral salts",
+    "D": "glucose"
+   },
+   "correct_answer": "D",
+   "explanation": "Glucose filtered from the blood is normally all reabsorbed in the kidney tubules. Its presence in urine may point to diabetes.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain excretion and its organs",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Excretion (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B5-0005",
+   "subject": "Biology",
+   "topic_code": "BIO-B5",
+   "topic": "Excretion",
+   "subtopic": "Excretion",
+   "question": "Through which structures do most flowering plants give out waste gases from their leaves?",
+   "options": {
+    "A": "Root hairs",
+    "B": "Xylem vessels",
+    "C": "Pollen sacs",
+    "D": "Stomata"
+   },
+   "correct_answer": "D",
+   "explanation": "Oxygen, carbon(IV) oxide and water vapour pass out through the stomata. Lenticels do similar work in woody stems.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain excretion and its organs",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Excretion (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B6-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-B6",
+   "topic": "Support and movement",
+   "subtopic": "Support and movement",
+   "question": "Which tissue joins a muscle to a bone?",
+   "options": {
+    "A": "Ligament",
+    "B": "Tendon",
+    "C": "Cartilage",
+    "D": "Marrow"
+   },
+   "correct_answer": "B",
+   "explanation": "Tendons are tough and do not stretch much. Ligaments join bone to bone at a joint.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Relate skeletal structures to their functions",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Support and movement (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B6-0005",
+   "subject": "Biology",
+   "topic_code": "BIO-B6",
+   "topic": "Support and movement",
+   "subtopic": "Support and movement",
+   "question": "The skeleton of an earthworm is described as",
+   "options": {
+    "A": "exoskeleton",
+    "B": "endoskeleton",
+    "C": "cartilaginous",
+    "D": "hydrostatic"
+   },
+   "correct_answer": "D",
+   "explanation": "The fluid in the body cavity is kept under pressure by the muscles and supports the body. The worm has no bones or hard covering.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Relate skeletal structures to their functions",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Support and movement (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B6-0006",
+   "subject": "Biology",
+   "topic_code": "BIO-B6",
+   "topic": "Support and movement",
+   "subtopic": "Support and movement",
+   "question": "Which vertebra allows the head to be turned from side to side by means of its odontoid process?",
+   "options": {
+    "A": "Atlas",
+    "B": "Thoracic",
+    "C": "Axis",
+    "D": "Lumbar"
+   },
+   "correct_answer": "C",
+   "explanation": "The atlas turns round the odontoid process of the axis. The joint between the skull and the atlas allows nodding.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Relate skeletal structures to their functions",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Support and movement (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B7-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-B7",
+   "topic": "Reproduction",
+   "subtopic": "Reproduction",
+   "question": "After fertilization in a flowering plant, the ovule develops into the",
+   "options": {
+    "A": "fruit",
+    "B": "flower",
+    "C": "embryo sac",
+    "D": "seed"
+   },
+   "correct_answer": "D",
+   "explanation": "The ovary grows into the fruit, while each fertilized ovule becomes a seed.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain reproduction in plants and animals",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Reproduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B7-0005",
+   "subject": "Biology",
+   "topic_code": "BIO-B7",
+   "topic": "Reproduction",
+   "subtopic": "Reproduction",
+   "question": "A farmer grows cassava from stem cuttings so that the new plants will",
+   "options": {
+    "A": "show a great deal of variation",
+    "B": "be produced from fertilized ovules",
+    "C": "have the same characters as the parent",
+    "D": "need no water during growth"
+   },
+   "correct_answer": "C",
+   "explanation": "Stem cuttings are a form of vegetative reproduction, so the new plants are genetically identical to the parent.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain reproduction in plants and animals",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Reproduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B7-0006",
+   "subject": "Biology",
+   "topic_code": "BIO-B7",
+   "topic": "Reproduction",
+   "subtopic": "Reproduction",
+   "question": "Through which structure does a human foetus obtain food and oxygen from its mother?",
+   "options": {
+    "A": "Placenta",
+    "B": "Oviduct",
+    "C": "Amniotic fluid",
+    "D": "Ovary"
+   },
+   "correct_answer": "A",
+   "explanation": "Food and oxygen pass from the mother's blood to that of the foetus across the placenta. The two bloods do not normally mix.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain reproduction in plants and animals",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Reproduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B7-0007",
+   "subject": "Biology",
+   "topic_code": "BIO-B7",
+   "topic": "Reproduction",
+   "subtopic": "Reproduction",
+   "question": "In a typical human menstrual cycle of 28 days, ovulation occurs at about day",
+   "options": {
+    "A": "1",
+    "B": "14",
+    "C": "7",
+    "D": "28"
+   },
+   "correct_answer": "B",
+   "explanation": "An ovum is released about the middle of the cycle. Day 1 is the first day of bleeding.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain reproduction in plants and animals",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Reproduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B7-0008",
+   "subject": "Biology",
+   "topic_code": "BIO-B7",
+   "topic": "Reproduction",
+   "subtopic": "Reproduction",
+   "question": "A fruit with hooks on its surface is most likely to be dispersed by",
+   "options": {
+    "A": "wind",
+    "B": "animals",
+    "C": "water",
+    "D": "explosive action"
+   },
+   "correct_answer": "B",
+   "explanation": "The hooks cling to the fur of animals or to clothing, as in Desmodium. Wind-dispersed fruits are light and often have wings or hairs.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain reproduction in plants and animals",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Reproduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B8-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-B8",
+   "topic": "Growth",
+   "subtopic": "Growth",
+   "question": "In hypogeal germination, the",
+   "options": {
+    "A": "cotyledons are carried above the soil",
+    "B": "radicle fails to develop",
+    "C": "cotyledons remain below the soil",
+    "D": "seed coat becomes the first leaf"
+   },
+   "correct_answer": "C",
+   "explanation": "The epicotyl grows quickly and the cotyledons stay underground, as in maize. In cowpea they are carried up, which is epigeal germination.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain growth and germination",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Growth (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B8-0003",
+   "subject": "Biology",
+   "topic_code": "BIO-B8",
+   "topic": "Growth",
+   "subtopic": "Growth",
+   "question": "Which plant hormone is mainly responsible for the ripening of fruits?",
+   "options": {
+    "A": "Auxin",
+    "B": "Ethene",
+    "C": "Gibberellin",
+    "D": "Cytokinin"
+   },
+   "correct_answer": "B",
+   "explanation": "Ripe fruits give off ethene, which makes others near them ripen. Auxins control the growth of shoots and roots.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain growth and germination",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Growth (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B9-0005",
+   "subject": "Biology",
+   "topic_code": "BIO-B9",
+   "topic": "Co-ordination and control",
+   "subtopic": "Co-ordination and control",
+   "question": "A student can see distant objects clearly but not near ones. The defect is",
+   "options": {
+    "A": "short-sightedness",
+    "B": "colour blindness",
+    "C": "long-sightedness",
+    "D": "night blindness"
+   },
+   "correct_answer": "C",
+   "explanation": "The image of a near object would form behind the retina. The defect is corrected with converging lenses.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain nervous and hormonal control and sense organs",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Co-ordination and control (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B9-0006",
+   "subject": "Biology",
+   "topic_code": "BIO-B9",
+   "topic": "Co-ordination and control",
+   "subtopic": "Co-ordination and control",
+   "question": "Which gland is called the master gland because it controls many others?",
+   "options": {
+    "A": "Thyroid",
+    "B": "Adrenal",
+    "C": "Pancreas",
+    "D": "Pituitary"
+   },
+   "correct_answer": "D",
+   "explanation": "The pituitary gland at the base of the brain secretes hormones that control the thyroid, the adrenal cortex and the gonads.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain nervous and hormonal control and sense organs",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Co-ordination and control (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B9-0007",
+   "subject": "Biology",
+   "topic_code": "BIO-B9",
+   "topic": "Co-ordination and control",
+   "subtopic": "Co-ordination and control",
+   "question": "Goitre may result from a shortage in the diet of",
+   "options": {
+    "A": "iron",
+    "B": "iodine",
+    "C": "calcium",
+    "D": "sodium"
+   },
+   "correct_answer": "B",
+   "explanation": "The thyroid gland needs iodine to make thyroxine. When iodine is lacking, the gland may swell.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain nervous and hormonal control and sense organs",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Co-ordination and control (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B9-0008",
+   "subject": "Biology",
+   "topic_code": "BIO-B9",
+   "topic": "Co-ordination and control",
+   "subtopic": "Co-ordination and control",
+   "question": "Which part of the ear changes sound vibrations into nerve impulses?",
+   "options": {
+    "A": "Cochlea",
+    "B": "Eardrum",
+    "C": "Pinna",
+    "D": "Semicircular canals"
+   },
+   "correct_answer": "A",
+   "explanation": "The cochlea has sensory cells joined to the auditory nerve. The semicircular canals are concerned with balance.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain nervous and hormonal control and sense organs",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Co-ordination and control (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C1-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-C1",
+   "topic": "Factors affecting distribution of organisms",
+   "subtopic": "Factors affecting distribution of organisms",
+   "question": "Which of the following is a biotic factor in a pond?",
+   "options": {
+    "A": "Temperature of the water",
+    "B": "Amount of dissolved oxygen",
+    "C": "Speed of the current",
+    "D": "Competition among fish"
+   },
+   "correct_answer": "D",
+   "explanation": "Biotic factors come from living things. The other three are physical or chemical features of the pond.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify abiotic and biotic factors",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Factors affecting the distribution (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C1-0003",
+   "subject": "Biology",
+   "topic_code": "BIO-C1",
+   "topic": "Factors affecting distribution of organisms",
+   "subtopic": "Factors affecting distribution of organisms",
+   "question": "A Secchi disc is used to measure the",
+   "options": {
+    "A": "speed of wind",
+    "B": "acidity of soil",
+    "C": "transparency of water",
+    "D": "height of trees"
+   },
+   "correct_answer": "C",
+   "explanation": "The disc is lowered into the water until it can no longer be seen. The depth shows how clear the water is.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Identify abiotic and biotic factors",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Factors affecting the distribution (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C2-0003",
+   "subject": "Biology",
+   "topic_code": "BIO-C2",
+   "topic": "Symbiotic interactions",
+   "subtopic": "Symbiotic interactions",
+   "question": "An orchid grows on the branch of a tree without harming it. The association is called",
+   "options": {
+    "A": "parasitism",
+    "B": "mutualism",
+    "C": "commensalism",
+    "D": "predation"
+   },
+   "correct_answer": "C",
+   "explanation": "The orchid gains support and light, while the tree neither gains nor loses. In mutualism both partners benefit.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Distinguish types of association and trace energy flow",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Symbiotic interactions (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C2-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-C2",
+   "topic": "Symbiotic interactions",
+   "subtopic": "Symbiotic interactions",
+   "question": "If the producers in an ecosystem contain 20,000 kJ of energy and 10% passes on at each step, how much reaches the secondary consumers?",
+   "options": {
+    "A": "2,000 kJ",
+    "B": "200 kJ",
+    "C": "20 kJ",
+    "D": "1,000 kJ"
+   },
+   "correct_answer": "B",
+   "explanation": "The primary consumers receive 2,000 kJ and the secondary consumers receive a tenth of that, which is 200 kJ.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Distinguish types of association and trace energy flow",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Symbiotic interactions (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "20000*0.1*0.1"
+   }
+  },
+  {
+   "id": "BIO-C2-0005",
+   "subject": "Biology",
+   "topic_code": "BIO-C2",
+   "topic": "Symbiotic interactions",
+   "subtopic": "Symbiotic interactions",
+   "question": "Which process returns nitrogen gas from the soil to the atmosphere?",
+   "options": {
+    "A": "Denitrification",
+    "B": "Nitrification",
+    "C": "Nitrogen fixation",
+    "D": "Ammonification"
+   },
+   "correct_answer": "A",
+   "explanation": "Denitrifying bacteria change trioxonitrates(V) to nitrogen gas, especially in waterlogged soil. Nitrification forms trioxonitrates(V).",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Distinguish types of association and trace energy flow",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Symbiotic interactions (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C3-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-C3",
+   "topic": "Natural habitats",
+   "subtopic": "Natural habitats",
+   "question": "Which of these organisms is best suited to life in fast-flowing fresh water?",
+   "options": {
+    "A": "A snail with a loosely held shell",
+    "B": "A plant with free-floating leaves",
+    "C": "A fish with a streamlined body",
+    "D": "A jellyfish that drifts with the current"
+   },
+   "correct_answer": "C",
+   "explanation": "A streamlined body offers little resistance to the current. Floating or loosely attached organisms would be swept away.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Describe habitats and their organisms",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Natural Habitats (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C4-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-C4",
+   "topic": "Local (Nigerian) biomes",
+   "subtopic": "Local (Nigerian) biomes",
+   "question": "Which Nigerian biome has tall trees that form several layers, with heavy rain for most of the year?",
+   "options": {
+    "A": "Guinea savanna",
+    "B": "Sudan savanna",
+    "C": "Tropical rain forest",
+    "D": "Sahel savanna"
+   },
+   "correct_answer": "C",
+   "explanation": "Heavy rainfall supports dense, layered vegetation in the south. The savannas have fewer trees and more grass towards the north.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Relate vegetation to rainfall",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Local (Nigerian) Biomes (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C5-0003",
+   "subject": "Biology",
+   "topic_code": "BIO-C5",
+   "topic": "Ecology of populations",
+   "subtopic": "Ecology of populations",
+   "question": "In a pond, 60 fish were caught, marked and released. Later, 50 fish were caught and 10 of them were marked. Estimate the fish population.",
+   "options": {
+    "A": "300",
+    "B": "110",
+    "C": "500",
+    "D": "600"
+   },
+   "correct_answer": "A",
+   "explanation": "The estimate is the number first marked multiplied by the second catch and divided by the marked fish recaptured: 60 × 50 ÷ 10 = 300.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Calculate and explain population changes",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: The Ecology of Populations (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "60*50/10"
+   }
+  },
+  {
+   "id": "BIO-C5-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-C5",
+   "topic": "Ecology of populations",
+   "subtopic": "Ecology of populations",
+   "question": "Which of these changes would reduce the size of a population?",
+   "options": {
+    "A": "Immigration",
+    "B": "A higher birth rate",
+    "C": "More available food",
+    "D": "Emigration"
+   },
+   "correct_answer": "D",
+   "explanation": "Emigration is the movement of members out of an area. The other three changes tend to increase numbers.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Calculate and explain population changes",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: The Ecology of Populations (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C6-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-C6",
+   "topic": "Soil",
+   "subtopic": "Soil",
+   "question": "Which type of soil is best for growing most crops?",
+   "options": {
+    "A": "Sand",
+    "B": "Clay",
+    "C": "Loam",
+    "D": "Gravel"
+   },
+   "correct_answer": "C",
+   "explanation": "Loam holds enough water and air and is usually rich in humus. Sand drains too fast, and clay becomes waterlogged.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Compare soil types and explain fertility",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: SOIL (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C6-0003",
+   "subject": "Biology",
+   "topic_code": "BIO-C6",
+   "topic": "Soil",
+   "subtopic": "Soil",
+   "question": "Planting different crops on the same land in a regular order helps to",
+   "options": {
+    "A": "increase soil erosion",
+    "B": "maintain soil fertility",
+    "C": "encourage crop pests",
+    "D": "remove humus quickly"
+   },
+   "correct_answer": "B",
+   "explanation": "Crops differ in the nutrients they take, and legumes add nitrogen. Pests that depend on one crop are also reduced.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Compare soil types and explain fertility",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: SOIL (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C7-0003",
+   "subject": "Biology",
+   "topic_code": "BIO-C7",
+   "topic": "Humans and environment",
+   "subtopic": "Humans and environment",
+   "question": "Which disease is spread by drinking water polluted with faeces?",
+   "options": {
+    "A": "Malaria",
+    "B": "Cholera",
+    "C": "Tetanus",
+    "D": "Ringworm"
+   },
+   "correct_answer": "B",
+   "explanation": "The bacterium Vibrio cholerae is taken in with contaminated food or water. Malaria is spread by female Anopheles mosquitoes.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain diseases, pollution and conservation",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Humans and Environment (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C7-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-C7",
+   "topic": "Humans and environment",
+   "subtopic": "Humans and environment",
+   "question": "The growth of thick masses of algae in a lake that receives fertilizer from farms is a result of",
+   "options": {
+    "A": "eutrophication",
+    "B": "transpiration",
+    "C": "desertification",
+    "D": "succession on bare rock"
+   },
+   "correct_answer": "A",
+   "explanation": "Extra nutrients make algae grow rapidly. When they die, decay uses up the oxygen and fish may suffocate.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain diseases, pollution and conservation",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Humans and Environment (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C7-0005",
+   "subject": "Biology",
+   "topic_code": "BIO-C7",
+   "topic": "Humans and environment",
+   "subtopic": "Humans and environment",
+   "question": "Tuberculosis is caused by",
+   "options": {
+    "A": "a bacterium",
+    "B": "a virus",
+    "C": "a fungus",
+    "D": "a protozoan"
+   },
+   "correct_answer": "A",
+   "explanation": "The cause is Mycobacterium tuberculosis. It spreads in droplets when an infected person coughs, and BCG vaccine gives protection.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain diseases, pollution and conservation",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Humans and Environment (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D1-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-D1",
+   "topic": "Variation in population",
+   "subtopic": "Variation in population",
+   "question": "Fingerprints are useful in crime detection because they",
+   "options": {
+    "A": "are different in every individual",
+    "B": "change as a person grows older",
+    "C": "are the same in every family",
+    "D": "show a person's blood group"
+   },
+   "correct_answer": "A",
+   "explanation": "No two people have been found with the same fingerprints, and the pattern stays the same throughout life.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Distinguish types and uses of variation",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Variation (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D1-0003",
+   "subject": "Biology",
+   "topic_code": "BIO-D1",
+   "topic": "Variation in population",
+   "subtopic": "Variation in population",
+   "question": "Which human character shows continuous variation?",
+   "options": {
+    "A": "ABO blood group",
+    "B": "Tongue rolling",
+    "C": "Height",
+    "D": "Sex"
+   },
+   "correct_answer": "C",
+   "explanation": "Heights range gradually from short to tall with many values between. The others fall into separate groups.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Distinguish types and uses of variation",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Variation (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D2-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-D2",
+   "topic": "Heredity",
+   "subtopic": "Heredity",
+   "question": "In a certain plant, red flower (R) is dominant to white (r). What percentage of the offspring of Rr × rr will have white flowers?",
+   "options": {
+    "A": "50%",
+    "B": "25%",
+    "C": "75%",
+    "D": "100%"
+   },
+   "correct_answer": "A",
+   "explanation": "The cross gives Rr and rr in equal numbers. The rr plants, half of the total, have white flowers.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve problems on inheritance",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Heredity (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1/2*100"
+   }
+  },
+  {
+   "id": "BIO-D2-0005",
+   "subject": "Biology",
+   "topic_code": "BIO-D2",
+   "topic": "Heredity",
+   "subtopic": "Heredity",
+   "question": "Two parents, each with genotype AS, plan to have a child. What is the probability that the child will have sickle-cell anaemia?",
+   "options": {
+    "A": "$\\frac{1}{2}$",
+    "B": "$\\frac{1}{4}$",
+    "C": "$\\frac{3}{4}$",
+    "D": "0"
+   },
+   "correct_answer": "B",
+   "explanation": "The possible genotypes are AA, AS, AS and SS. Only SS, one of the four, has sickle-cell anaemia.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Solve problems on inheritance",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Heredity (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D2-0006",
+   "subject": "Biology",
+   "topic_code": "BIO-D2",
+   "topic": "Heredity",
+   "subtopic": "Heredity",
+   "question": "The sex of a human child is determined by the",
+   "options": {
+    "A": "sperm that fertilizes the ovum",
+    "B": "ovum that is released",
+    "C": "age of the mother",
+    "D": "food eaten in pregnancy"
+   },
+   "correct_answer": "A",
+   "explanation": "Every ovum carries an X chromosome. A sperm carries either X, which gives a girl, or Y, which gives a boy.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Solve problems on inheritance",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Heredity (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D2-0007",
+   "subject": "Biology",
+   "topic_code": "BIO-D2",
+   "topic": "Heredity",
+   "subtopic": "Heredity",
+   "question": "A human body cell has 46 chromosomes. How many are there in a normal human sperm?",
+   "options": {
+    "A": "46",
+    "B": "23",
+    "C": "22",
+    "D": "92"
+   },
+   "correct_answer": "B",
+   "explanation": "Gametes are formed by meiosis, which halves the chromosome number. Fertilization restores the number to 46.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Solve problems on inheritance",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Heredity (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "46/2"
+   }
+  },
+  {
+   "id": "BIO-D3-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-D3",
+   "topic": "Biotechnology",
+   "subtopic": "Biotechnology",
+   "question": "The transfer of a useful gene from one organism into another is called",
+   "options": {
+    "A": "artificial selection",
+    "B": "tissue grafting",
+    "C": "cross-pollination",
+    "D": "genetic engineering"
+   },
+   "correct_answer": "D",
+   "explanation": "A gene is cut out and inserted into the genetic material of another organism. The product is a genetically modified organism.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain simple uses of biotechnology",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Biotechnology (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D3-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-D3",
+   "topic": "Biotechnology",
+   "subtopic": "Biotechnology",
+   "question": "Human insulin for treating diabetes is now produced on a large scale by",
+   "options": {
+    "A": "yeast grown without oxygen",
+    "B": "the kidneys of cattle",
+    "C": "viruses grown in water",
+    "D": "bacteria carrying the human gene"
+   },
+   "correct_answer": "D",
+   "explanation": "The human insulin gene is put into bacteria, which multiply quickly and make the hormone. Genetically modified yeast is also used, but ordinary fermentation does not make insulin.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain simple uses of biotechnology",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Biotechnology (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D3-0003",
+   "subject": "Biology",
+   "topic_code": "BIO-D3",
+   "topic": "Biotechnology",
+   "subtopic": "Biotechnology",
+   "question": "Which of these is an advantage of growing plants by tissue culture?",
+   "options": {
+    "A": "Many identical plants are produced quickly",
+    "B": "The plants show wide genetic variation",
+    "C": "The plants need no nutrients at all",
+    "D": "Each new plant is formed from two parents"
+   },
+   "correct_answer": "A",
+   "explanation": "Small pieces of tissue from one good plant are grown on a sterile medium. All the new plants have its characters.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain simple uses of biotechnology",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Biotechnology (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D3-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-D3",
+   "topic": "Biotechnology",
+   "subtopic": "Biotechnology",
+   "question": "Which organism is used in making bread rise?",
+   "options": {
+    "A": "Lactobacillus",
+    "B": "Rhizobium",
+    "C": "Yeast",
+    "D": "Spirogyra"
+   },
+   "correct_answer": "C",
+   "explanation": "Yeast ferments sugar and gives off carbon(IV) oxide, which makes the dough rise. Lactobacillus is used to make yoghurt.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Explain simple uses of biotechnology",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Biotechnology (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D3-0005",
+   "subject": "Biology",
+   "topic_code": "BIO-D3",
+   "topic": "Biotechnology",
+   "subtopic": "Biotechnology",
+   "question": "DNA tests are used in cases of disputed paternity because",
+   "options": {
+    "A": "a child receives half of its DNA from each parent",
+    "B": "a child's DNA is the same as its father's",
+    "C": "DNA changes completely at every birth",
+    "D": "only fathers pass on DNA to their children"
+   },
+   "correct_answer": "A",
+   "explanation": "The child's DNA is compared with that of the possible father. About half of it must match if he is the true father.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain simple uses of biotechnology",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Biotechnology (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-E1-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-E1",
+   "topic": "Theories of evolution",
+   "subtopic": "Theories of evolution",
+   "question": "Lamarck's theory of evolution was based on the idea of",
+   "options": {
+    "A": "inheritance of acquired characters",
+    "B": "survival of the fittest",
+    "C": "mutation of genes",
+    "D": "special creation"
+   },
+   "correct_answer": "A",
+   "explanation": "Lamarck believed that parts developed by use were passed on to the young. Darwin explained evolution by natural selection.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Compare theories of evolution",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Theories of evolution (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-E2-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-E2",
+   "topic": "Evidence of evolution",
+   "subtopic": "Evidence of evolution",
+   "question": "The study of the remains and impressions of ancient organisms preserved in rocks gives evidence of evolution from",
+   "options": {
+    "A": "embryology",
+    "B": "fossils",
+    "C": "blood tests",
+    "D": "vestigial organs"
+   },
+   "correct_answer": "B",
+   "explanation": "Fossils in older and younger rocks show how organisms have changed with time. Embryology compares stages of early development.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Interpret evidence for evolution",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Evidence of evolution (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-E2-0003",
+   "subject": "Biology",
+   "topic_code": "BIO-E2",
+   "topic": "Evidence of evolution",
+   "subtopic": "Evidence of evolution",
+   "question": "The human appendix is often described as a vestigial organ because it",
+   "options": {
+    "A": "has lost most of its original function",
+    "B": "is found only in human beings",
+    "C": "grows larger in each generation",
+    "D": "was formed by surgery"
+   },
+   "correct_answer": "A",
+   "explanation": "It is thought to be the remains of a larger organ that helped plant-eating ancestors to digest cellulose.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Interpret evidence for evolution",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Evidence of evolution (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

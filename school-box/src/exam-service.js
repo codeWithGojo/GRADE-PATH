@@ -1,10 +1,11 @@
 // Exam logic for School Box on top of the shared schema. Timing and scoring reuse the web app's cbt.js engine,
 // so a mock scores the same way on a phone at home and in a school lab.
 import { randomBytes, randomInt, scryptSync, timingSafeEqual } from "node:crypto";
-import { and, asc, desc, eq, isNotNull, isNull } from "drizzle-orm";
+import { and, asc, desc, eq, isNotNull, isNull, sql } from "drizzle-orm";
 import { ulid } from "ulid";
 
 import { CBT, Bank } from "./shared.js";
+import { normalLoginId, pinDigits } from "./credentials.js";
 
 export class ExamError extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -19,6 +20,15 @@ export function checkPin(pin, stored) {
   if (!salt || !hash) return false;
   const given = scryptSync(String(pin), salt, 32);
   return timingSafeEqual(given, Buffer.from(hash, "hex"));
+}
+
+/* The exact input first; only if that fails, the same PIN without the white space that copying adds. */
+export function pinMatches(input, stored) {
+  if (typeof input !== "string" && typeof input !== "number") return false;
+  if (String(input).length > 64) return false;
+  if (checkPin(input, stored)) return true;
+  const digits = pinDigits(input);
+  return digits !== null && digits !== String(input) && checkPin(digits, stored);
 }
 
 const parse = text => JSON.parse(text);
@@ -106,14 +116,21 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
       if (problems.length) throw new ExamError(400, "Question " + (q.id || "?") + ": " + problems.join(", "));
       const data = JSON.stringify(q.passageId ? { ...q, passage: { title: String(passages[q.passageId].title), text: String(passages[q.passageId].text) } } : q);
       db.insert(questions).values({ id: q.id, schoolId: pack ? null : schoolId, subject: q.subject, topic: q.topic, type: q.type, data, updatedAt: now })
-        .onConflictDoUpdate({ target: questions.id, set: { data, subject: q.subject, topic: q.topic, updatedAt: now } }).run();
+        .onConflictDoUpdate({ target: questions.id, set: { data, subject: q.subject, topic: q.topic, type: q.type, updatedAt: now } }).run();
     }
   }
 
   /* GradePath's built-in questions (schoolId null = "question pack"). Loaded every time the box starts, so a new
-     box can run a mock without importing anything, and app updates refresh the pack. School questions are untouched. */
+     box can run a mock without importing anything, and app updates refresh the pack. A question dropped from the pack (say, a teacher rejected it) is retired: no new exam uses it,
+     while exams already made with it still work. School questions are untouched. */
   function loadQuestionPack(content) {
-    db.transaction(() => addQuestions(content.questions, content.passages, { pack: true }));
+    const current = new Set(content.questions.map(q => q.id));
+    db.transaction(() => {
+      addQuestions(content.questions, content.passages, { pack: true });
+      for (const row of db.select({ id: questions.id }).from(questions).where(isNull(questions.schoolId)).all()) {
+        if (!current.has(row.id)) db.update(questions).set({ type: "retired", updatedAt: clock() }).where(eq(questions.id, row.id)).run();
+      }
+    });
     return content.questions.length;
   }
 
@@ -196,8 +213,8 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
   }
 
   function login(loginId, pin) {
-    const student = db.select().from(students).where(and(eq(students.schoolId, schoolId), eq(students.loginId, String(loginId || "").toUpperCase()))).get();
-    if (!student || !checkPin(pin, student.pinHash)) throw new ExamError(401, "Check your login ID and PIN. Staff sign in on the staff page (/admin.html).");
+    const student = db.select().from(students).where(and(eq(students.schoolId, schoolId), eq(students.loginId, normalLoginId(loginId)))).get();
+    if (!student || !pinMatches(pin, student.pinHash)) throw new ExamError(401, "Check your login ID and PIN. Staff sign in on the staff page (/admin.html).");
     return { id: student.id, name: student.name, className: student.className };
   }
 
@@ -230,12 +247,18 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
     return { required: rules.firstSubject, pick: rules.subjects - 1, options: names.filter(name => name !== rules.firstSubject) };
   }
 
+  /* unreviewed: GradePath's own questions that no teacher has checked yet (a school's own questions are its business). */
   function subjectSummary() {
     const counts = new Map();
-    for (const row of db.select({ subject: questions.subject, type: questions.type }).from(questions).all()) {
-      if (row.type === "objective") counts.set(row.subject, (counts.get(row.subject) || 0) + 1);
+    const review = sql`json_extract(${questions.data}, '$.review.status')`;
+    for (const row of db.select({ subject: questions.subject, type: questions.type, schoolId: questions.schoolId, review }).from(questions).all()) {
+      if (row.type !== "objective") continue;
+      const entry = counts.get(row.subject) || { subject: row.subject, count: 0, unreviewed: 0 };
+      entry.count += 1;
+      if (row.schoolId === null && row.review !== "reviewed") entry.unreviewed += 1;
+      counts.set(row.subject, entry);
     }
-    return [...counts].map(([subject, count]) => ({ subject, count })).sort((a, b) => a.subject.localeCompare(b.subject));
+    return [...counts.values()].sort((a, b) => a.subject.localeCompare(b.subject));
   }
 
   /* Builds an exam from the question bank using a template's rules. */
@@ -410,11 +433,100 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
 
   function addStaff({ loginId, pin, name, role }) {
     if (!STAFF_ROLES.includes(role)) throw new ExamError(400, "Choose admin, teacher or invigilator.");
-    if (!/^[A-Za-z0-9-]{3,20}$/.test(loginId || "")) throw new ExamError(400, "Login IDs use 3–20 letters, digits or dashes.");
-    if (!/^\d{6,8}$/.test(String(pin || ""))) throw new ExamError(400, "Staff PINs are 6–8 digits.");
+    const login = normalLoginId(loginId), digits = pinDigits(pin), fullName = String(name ?? "").trim().slice(0, 80);
+    if (!/^[A-Z0-9-]{3,20}$/.test(login)) throw new ExamError(400, "Login IDs use 3–20 letters, digits or dashes.");
+    if (!digits || digits.length < 6) throw new ExamError(400, "Staff PINs are 6–8 digits.");
+    if (!fullName) throw new ExamError(400, "Enter the staff member's name.");
+    if (db.select({ id: staff.id }).from(staff).where(and(eq(staff.schoolId, schoolId), eq(staff.loginId, login))).get()) throw new ExamError(409, "Staff ID " + login + " is already used.");
     const id = ulid();
-    db.insert(staff).values({ id, schoolId, loginId: loginId.toUpperCase(), pinHash: hashPin(pin), name: String(name).trim().slice(0, 80), role, updatedAt: clock() }).run();
+    db.insert(staff).values({ id, schoolId, loginId: login, pinHash: hashPin(digits), name: fullName, role, updatedAt: clock() }).run();
     return id;
+  }
+
+  /* ---- Staff accounts, managed by an admin on the staff page ---- */
+  const newStaffPin = () => String(randomInt(0, 100_000_000)).padStart(8, "0");
+  const staffRow = staffId => {
+    const row = db.select().from(staff).where(and(eq(staff.id, String(staffId || "")), eq(staff.schoolId, schoolId))).get();
+    if (!row) throw new ExamError(404, "Staff member not found.");
+    return row;
+  };
+
+  function listStaff() {
+    return db.select({ id: staff.id, name: staff.name, loginId: staff.loginId, role: staff.role, disabledAt: staff.disabledAt })
+      .from(staff).where(eq(staff.schoolId, schoolId)).all().sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  /* New staff get a random 8-digit PIN, returned once. */
+  function createStaff({ loginId, name, role }, byStaffId) {
+    const pin = newStaffPin();
+    const id = addStaff({ loginId, name, role, pin });
+    const row = staffRow(id);
+    log(byStaffId, "staff.create", { staffId: id, loginId: row.loginId, role });
+    return { id, name: row.name, loginId: row.loginId, role, pin };
+  }
+
+  /* Admin PINs are reset on the server PC only (see resetAdminPin), so a stolen admin sign-in can't lock out the others. */
+  function resetStaffPin(staffId, byStaffId) {
+    const row = staffRow(staffId);
+    if (row.role === "admin") throw new ExamError(403, "Reset an admin's PIN in the School Box window on the exam server computer.");
+    const pin = newStaffPin();
+    db.update(staff).set({ pinHash: hashPin(pin), updatedAt: clock() }).where(eq(staff.id, row.id)).run();
+    log(byStaffId, "staff.reset-pin", { staffId: row.id, loginId: row.loginId });
+    return { id: row.id, name: row.name, loginId: row.loginId, role: row.role, pin };
+  }
+
+  function setStaffDisabled(staffId, disabled, byStaffId) {
+    const row = staffRow(staffId);
+    if (row.id === byStaffId) throw new ExamError(409, "You can't switch off your own account.");
+    db.update(staff).set({ disabledAt: disabled ? clock() : null, updatedAt: clock() }).where(eq(staff.id, row.id)).run();
+    log(byStaffId, disabled ? "staff.disable" : "staff.enable", { staffId: row.id, loginId: row.loginId });
+  }
+
+  function changeOwnPin(staffId, currentPin, newPin) {
+    const row = staffRow(staffId);
+    if (!pinMatches(currentPin, row.pinHash)) throw new ExamError(401, "Your current PIN is not right.");
+    const digits = pinDigits(newPin);
+    if (!digits || digits.length < 6) throw new ExamError(400, "Staff PINs are 6–8 digits.");
+    if (checkPin(digits, row.pinHash)) throw new ExamError(400, "Choose a PIN different from your current one.");
+    db.update(staff).set({ pinHash: hashPin(digits), updatedAt: clock() }).where(eq(staff.id, row.id)).run();
+    log(row.id, "staff.change-pin", {});
+  }
+
+  /* ---- Overview and student profile: counts of what is in the database, nothing estimated ---- */
+  const percent = (score, max) => max ? Math.round(score / max * 1000) / 10 : null;
+
+  function overview() {
+    const list = allExams();
+    const people = listStudents();
+    const averages = db.select({ examId: sessions.examId, score: sessions.score, maxScore: sessions.maxScore, submittedAt: sessions.submittedAt })
+      .from(sessions).where(and(eq(sessions.schoolId, schoolId), eq(sessions.status, "submitted"))).all();
+    const byExam = new Map();
+    for (const row of averages) {
+      const entry = byExam.get(row.examId) || { sum: 0, count: 0, last: 0 };
+      if (row.maxScore) { entry.sum += row.score / row.maxScore * 100; entry.count++; }
+      entry.last = Math.max(entry.last, row.submittedAt || 0);
+      byExam.set(row.examId, entry);
+    }
+    const performance = list.filter(exam => byExam.get(exam.id)?.count)
+      .map(exam => { const e = byExam.get(exam.id); return { examId: exam.id, title: exam.title, papers: e.count, average: Math.round(e.sum / e.count * 10) / 10, last: e.last }; })
+      .sort((a, b) => b.last - a.last).slice(0, 6);
+    return {
+      students: people.length, classes: new Set(people.map(row => row.className).filter(Boolean)).size,
+      questions: subjectSummary().reduce((sum, row) => sum + row.count, 0),
+      exams: { draft: list.filter(e => e.status === "draft").length, open: list.filter(e => e.status === "open").length, closed: list.filter(e => e.status === "closed").length },
+      papers: averages.length, ...health(), current: list.filter(exam => exam.status === "open"), performance, cloud: cloudCounts()
+    };
+  }
+
+  function studentProfile(studentId) {
+    const row = db.select({ id: students.id, name: students.name, className: students.className, loginId: students.loginId, cloudId: students.cloudId })
+      .from(students).where(and(eq(students.id, studentId), eq(students.schoolId, schoolId))).get();
+    if (!row) throw new ExamError(404, "Student not found.");
+    const history = db.select({ examId: sessions.examId, title: exams.title, status: sessions.status, score: sessions.score, maxScore: sessions.maxScore, startedAt: sessions.startedAt, submittedAt: sessions.submittedAt, warnings: sessions.warnings })
+      .from(sessions).innerJoin(exams, eq(exams.id, sessions.examId)).where(eq(sessions.studentId, studentId)).all()
+      .sort((a, b) => b.startedAt - a.startedAt).map(item => ({ ...item, percent: item.score === null ? null : percent(item.score, item.maxScore) }));
+    const { cloudId, ...student } = row;
+    return { ...student, onGradePath: Boolean(cloudId), history };
   }
 
   /* Desktop-only recovery: lists admins so the person at the server PC can pick one to reset. */
@@ -444,9 +556,9 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
   }
 
   function staffLogin(loginId, pin) {
-    const row = db.select().from(staff).where(and(eq(staff.schoolId, schoolId), eq(staff.loginId, String(loginId || "").toUpperCase()))).get();
-    if (!row || !checkPin(pin, row.pinHash)) throw new ExamError(401, "Check your staff ID and PIN.");
-    return { id: row.id, name: row.name, role: row.role };
+    const row = db.select().from(staff).where(and(eq(staff.schoolId, schoolId), eq(staff.loginId, normalLoginId(loginId)))).get();
+    if (!row || row.disabledAt || !pinMatches(pin, row.pinHash)) throw new ExamError(401, "Check your staff ID and PIN.");
+    return { id: row.id, name: row.name, role: row.role, loginId: row.loginId };
   }
 
   /* Every staff action that changes an exam or a student's session is logged. */
@@ -455,8 +567,9 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
   }
 
   function changes(limit = 200) {
+    const names = new Map(listStaff().map(row => [row.id, row.name]));
     return db.select().from(changeLog).where(eq(changeLog.schoolId, schoolId)).all()
-      .sort((a, b) => b.at - a.at).slice(0, limit).map(row => ({ ...row, detail: parse(row.detail) }));
+      .sort((a, b) => b.at - a.at).slice(0, limit).map(row => ({ ...row, staffName: names.get(row.staffId) || "", detail: parse(row.detail) }));
   }
 
   /* ---------- Invigilation ---------- */
@@ -748,6 +861,6 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
   return {
     applyRoster, cloudQueue, markCloud, noteCloudAttempt, cloudCounts, failedUploads, retryFailedUploads, setting: readMeta, saveSetting: writeMeta,
     heartbeat, HEARTBEAT_MS, addQuestions, loadQuestionPack, addStudent, login, examsFor, createExam, setExamStatus, startSession, answer, submit, resetLogin, results, corrections, view, publicQuestion,
-    addStaff, staffLogin, staffCount, listAdmins, resetAdminPin, health, changes, allExams, openExam, subjectSummary, createExamFromBank, importQuestions, importStudents, resetPin, listStudents, pauseExam, resumeExam, pauseStudent, resumeStudent, extend, closeExam, reportActivity, liveView
+    addStaff, listStaff, createStaff, resetStaffPin, setStaffDisabled, changeOwnPin, overview, studentProfile, staffLogin, staffCount, listAdmins, resetAdminPin, health, changes, allExams, openExam, subjectSummary, createExamFromBank, importQuestions, importStudents, resetPin, listStudents, pauseExam, resumeExam, pauseStudent, resumeStudent, extend, closeExam, reportActivity, liveView
   };
 }

@@ -1,0 +1,99 @@
+{
+  "subject": "Art",
+  "code": "ART",
+  "slug": "art",
+  "target": 800,
+  "topics": [
+    {
+      "code": "ART-A1",
+      "title": "Classification of art",
+      "target": 45,
+      "syllabus_heading": "CLASSIFICATION OF ART",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "ART-A2",
+      "title": "Elements and principles of art",
+      "target": 80,
+      "syllabus_heading": "ELEMENTS AND PRINCIPLES OF",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "ART-A3",
+      "title": "Art terms",
+      "target": 53,
+      "syllabus_heading": "ART TERMS",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "ART-B1",
+      "title": "Historical dimensions of art",
+      "target": 80,
+      "syllabus_heading": "HISTORICAL DIMENSIONS OF ART",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "ART-B2",
+      "title": "Traditional African art",
+      "target": 62,
+      "syllabus_heading": "TRADITIONAL AFRICAN ART",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "ART-B3",
+      "title": "Traditional Nigerian art",
+      "target": 80,
+      "syllabus_heading": "TRADITIONAL NIGERIAN ART",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "ART-B4",
+      "title": "Nigerian crafts",
+      "target": 53,
+      "syllabus_heading": "NIGERIAN CRAFTS",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "ART-B5",
+      "title": "Contemporary Nigerian arts and artists",
+      "target": 80,
+      "syllabus_heading": "DEVELOPMENT IN CONTEMPORARY",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "ART-C1",
+      "title": "Artistic skills, techniques and processes",
+      "target": 89,
+      "syllabus_heading": "ARTISTIC SKILLS, TECHNIQUES",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "ART-C2",
+      "title": "Tools, materials and equipment",
+      "target": 53,
+      "syllabus_heading": "TOOLS, MATERIALS AND",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "ART-D1",
+      "title": "Art appreciation",
+      "target": 45,
+      "syllabus_heading": "ART APPRECIATION",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "ART-D2",
+      "title": "Meaning and functions of art in society",
+      "target": 44,
+      "syllabus_heading": "MEANING AND FUNCTIONS OF ART",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "ART-D3",
+      "title": "Art entrepreneurship",
+      "target": 36,
+      "syllabus_heading": "ART ENTREPRENEURSHIP",
+      "syllabus_pdf_page": 4
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { DatabaseSync } from "node:sqlite";
+import * as nodeCrypto from "node:crypto";
 import { createHash, randomBytes, randomUUID, scrypt as deriveKey, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import { mkdirSync } from "node:fs";
@@ -10,6 +11,52 @@ const sessionAge = 14 * 24 * 60 * 60;
 const cookieName = "gradepath_session";
 const benchmarkMin = 25;
 const scryptSettings = { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
+
+/* Passwords. New hashes are Argon2id (OWASP: m=19 MiB, t=2, p=1) in the standard PHC string
+   "$argon2id$v=19$m=19456,t=2,p=1$<salt>$<hash>", with a fresh 16-byte salt each time; users.salt is then "".
+   Older rows hold a hex scrypt hash and a hex salt: they still verify, and are rehashed to Argon2id at the next
+   successful sign-in. Node's built-in argon2 (24.7+) is used; if a runtime lacks it, new hashes fall back to scrypt. */
+export const ARGON2 = { memory: 19456, passes: 2, parallelism: 1, tagLength: 32 };
+const argon2 = typeof nodeCrypto.argon2 === "function" ? promisify(nodeCrypto.argon2) : null;
+const b64 = buffer => buffer.toString("base64").replace(/=+$/, "");
+const PHC = /^\$argon2id\$v=19\$m=(\d+),t=(\d+),p=(\d+)\$([A-Za-z0-9+/]+)\$([A-Za-z0-9+/]+)$/;
+
+async function argon2id(password, nonce, { memory, passes, parallelism, tagLength }) {
+  return argon2("argon2id", { message: Buffer.from(String(password)), nonce, memory, passes, parallelism, tagLength });
+}
+
+export async function hashPassword(password) {
+  if (!argon2) {
+    const salt = randomBytes(16).toString("hex");
+    return { salt, hash: (await scrypt(password, salt, 64, scryptSettings)).toString("hex") };
+  }
+  const nonce = randomBytes(16);
+  const tag = await argon2id(password, nonce, ARGON2);
+  return { salt: "", hash: `$argon2id$v=19$m=${ARGON2.memory},t=${ARGON2.passes},p=${ARGON2.parallelism}$${b64(nonce)}$${b64(tag)}` };
+}
+
+/* Constant-time check against either format. A malformed stored value never matches. */
+export async function checkPassword(password, salt, stored) {
+  const phc = PHC.exec(stored || "");
+  if (phc) {
+    if (!argon2) throw new AppError(503, "Sign-in is unavailable on this server. Please try again later.");
+    const expected = Buffer.from(phc[5], "base64");
+    const actual = await argon2id(password, Buffer.from(phc[4], "base64"),
+      { memory: Number(phc[1]), passes: Number(phc[2]), parallelism: Number(phc[3]), tagLength: expected.length });
+    return expected.length > 0 && timingSafeEqual(actual, expected);
+  }
+  const expected = /^[0-9a-f]{128}$/.test(stored || "") ? Buffer.from(stored, "hex") : Buffer.alloc(64);
+  const actual = await scrypt(String(password), salt || "gradepath-missing-account", 64, scryptSettings);
+  return timingSafeEqual(actual, expected) && /^[0-9a-f]{128}$/.test(stored || "");
+}
+
+export function needsRehash(stored) {
+  if (!argon2) return false;
+  const phc = PHC.exec(stored || "");
+  return !phc || Number(phc[1]) !== ARGON2.memory || Number(phc[2]) !== ARGON2.passes || Number(phc[3]) !== ARGON2.parallelism;
+}
+// Compared against when the email has no account, so a missing account takes as long as a wrong password.
+let decoyHash = null;
 
 export class AppError extends Error {
   constructor(status, message) {
@@ -43,8 +90,7 @@ export function createDatabase(path) {
 }
 
 export async function createUser(db, email, password) {
-  const salt = randomBytes(16).toString("hex");
-  const hash = (await scrypt(password, salt, 64, scryptSettings)).toString("hex");
+  const { salt, hash } = await hashPassword(password);
   const user = { id: randomUUID(), email };
   const result = await db.prepare(`
     INSERT INTO users(id, email, salt, password_hash, created) VALUES (?, ?, ?, ?, ?) ON CONFLICT(email) DO NOTHING
@@ -55,15 +101,22 @@ export async function createUser(db, email, password) {
 
 export async function verifyUser(db, email, password) {
   const user = await db.prepare("SELECT id, email, salt, password_hash FROM users WHERE email = ?").get(email);
-  const actual = await scrypt(password, user?.salt ?? "gradepath-missing-account", 64, scryptSettings);
-  const expected = Buffer.from(user?.password_hash ?? "00".repeat(64), "hex");
-  if (!timingSafeEqual(actual, expected) || !user) throw new AppError(401, "Email or password is incorrect.");
+  if (!user) decoyHash ??= (await hashPassword("gradepath-decoy")).hash;
+  const ok = await checkPassword(password, user?.salt ?? "", user?.password_hash ?? decoyHash);
+  if (!ok || !user) throw new AppError(401, "Email or password is incorrect.");
+  if (needsRehash(user.password_hash)) {
+    // Upgrade the stored hash now that we hold the correct password. Only if it is still the row we checked.
+    const fresh = await hashPassword(password);
+    try {
+      await db.prepare("UPDATE users SET salt=?, password_hash=? WHERE id=? AND password_hash=?")
+        .run(fresh.salt, fresh.hash, user.id, user.password_hash);
+    } catch { /* the old hash still works; try again next sign-in */ }
+  }
   return { id: user.id, email: user.email };
 }
 
 export async function setPassword(db, userId, password) {
-  const salt = randomBytes(16).toString("hex");
-  const hash = (await scrypt(password, salt, 64, scryptSettings)).toString("hex");
+  const { salt, hash } = await hashPassword(password);
   await transaction(db, async () => {
     await db.prepare("UPDATE users SET salt=?, password_hash=? WHERE id=?").run(salt, hash, userId);
     await db.prepare("DELETE FROM sessions WHERE user_id=?").run(userId);

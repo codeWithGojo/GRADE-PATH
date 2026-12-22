@@ -2,14 +2,63 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: School Box results by subject and corrections (20 Dec 2026)
-- **Branch:** `feat/school-box-results-corrections` (from main).
-- **Done:** Results show each subject's mark out of 100 next to the total (a dash where a student didn't take a subject).
-  A "Corrections" button opens a student's marked paper: every question, their answer, the right answer and the explanation,
-  with a "wrong or skipped only" filter and its own print. Students get "See corrections" under their exams once the exam
-  is closed for everyone (never while anyone is still writing). A Live room left open when an exam closes now reads "Ended",
-  "Stopped at" and "Score" and stops refreshing.
-- **Exact next step:** owner opens the PR; then Stage D (Phase 7).
+## Latest checkpoint: the question bank in School Box (22 Dec 2026)
+- **Branch:** `feat/school-box-question-bank`, cut from `main` @ `f523035`, pushed. Not merged.
+- **Done:** School Box now carries all 1,910 syllabus questions (2,062 with the built-in ones, 20 subjects), at the owner's request.
+  They keep the "draft" label; the staff page shows how many are not yet reviewed. The website still gets published questions only (0).
+  App ids now start with `QB-`, because 21 bank ids matched older built-in questions and would have replaced them.
+  A question dropped from the bank is retired on installed boxes: no new exam uses it, old exams keep it.
+- **Checked:** a 180-question JAMB mock (English, Government, History, Literature) in a real browser; site tests 230/230, School Box 69 passed, 1 skipped.
+- **Exact next step:** owner's OK to merge, then release School Box 0.2.1 (0.2.0 was released without these questions).
+
+## Earlier checkpoint: question bank, set books and second English round (22 Dec 2026)
+- **Branch:** `feat/jamb-question-bank`, pushed to GitHub. Pull request 22 was merged into `main` on 22 Dec 2026 (`6839cca`) at the owner's request, and Vercel deployed it. To undo: revert that merge commit. Start the next work on a new branch from `main`.
+- **CI fix:** `school-box-windows.yml` and `school-box-release.yml` had two steps joined on one line (invalid YAML), so GitHub reported a failed run on every push. Split again; two outdated `admin-ui` tests fixed too.
+- **Done:** 1,657 more questions, 1,910 in all, **0 approved, 0 published**. Use of English 298 (99 on *Wounds to Wings*, the full share; batch 4 is cloze and oral forms), Mathematics 129, Physics 139, Chemistry 122, Biology 123, Economics 60, Government 64, Commerce 60, Principles of Accounts 55, CRS 66, Geography 56, Agricultural Science 70, History 67, Islamic Studies 57, Computer Studies 58, Home Economics 62, Physical and Health Education 64, Art 53, Music 64,
+  Literature in English 243 (*The Marriage of Anansewa* 67, *Antony and Cleopatra* 67, poems 49, literary terms and an unseen poem 60).
+  The compiler now refuses a batch where the correct option is the longest one more than 40% of the time.
+- **Sources:** *Wounds to Wings* read from the owner's scan (its copyright page names JAMB). Anansewa read from a 2013 stage script edited by
+  D. Glikpoe, so a teacher should check it against the published play. Poems (batch 3) were written without the texts to hand: check them against the anthology.
+- **Owner decision:** the set books and the reading text must appear in the bank.
+- **Blocked until the texts are supplied:** *So the Path Does Not Die*, *Redemption Road*, *Path of Lucas*; the poems *New Tongue*,
+  *Hearty Garlands*, *The Breast of the Sea*, *The Stone*; the Hausa, Igbo and Yoruba set texts.
+- **Last checks:** lint 152 files, `npm test` 188/188, build 65 files and 17 pages.
+- **Exact next step:** 20 of 25 subjects have a first batch. French, Arabic, Hausa, Igbo and Yoruba are still at 0 (they need fluent reviewers; the last three also need the set texts). Deepen Economics, Government, Commerce and Accounts, which are almost all medium difficulty.
+
+## Checkpoint: JAMB 2027 question bank, foundation and first batches (22 Dec 2026)
+- **Branch:** `feat/jamb-question-bank`, cut from `feat/upgrade-1-school-box` @ `1c83a54` (contains `main`). Not pushed.
+- **Done:** `GradePath-Question-Bank/` (25-subject catalogue, syllabus records, 550 topics mapped to 800 per subject, reports),
+  `scripts/qbank/` (syllabus, compile, report, review, pack), `qbank.js`. 253 questions written and passing the automatic checks:
+  Use of English 54, Mathematics 50, Physics 49, Chemistry 49, Biology 51. **0 approved, 0 published.**
+- **App:** published questions load per subject in the CBT and library, are cached offline and ship with School Box; combination
+  check; 60/40/40/40 selection; notice when a subject is short; answer review with explanations after a mock.
+- **Last checks:** lint 152 files, `npm test` 185/185, build 65 files and 17 pages. School Box 55 pass, 2 fail, 1 skipped: both failures are in
+  `test/admin-ui.test.js`. The JAMB mock one also fails with the original `shared.js`; the Excel one is a Windows path bug in the test (`C:\\C:\\`).
+- **Browser check:** 180-question mock, resume after refresh, review and library with questions temporarily published (undone); offline resume in Chromium.
+- **Exact next step:** Use of English batch 2, following `reports/coverage-use-of-english.md`; then the reading text *Wounds to Wings*
+  (scanned PDF, must be read as images). A teacher should review batch 1 early, before many more are written in the same style.
+- **Not built:** admin dashboard and database storage (needs a production schema change, owner approval), course-specific
+  combinations (needs JAMB brochure data), bookmarks, time per question, shuffling options per attempt.
+
+## Checkpoint: Neon production hardening, DONE on branch (21 Dec 2026)
+- **Branch:** `feat/neon-production-hardening` (pushed), with `main` merged in (Phase 4 PR #16 and Phase 6 PR #17).
+- **Done:** migration 009 (gradepath_app role, least-privilege grants, restrictive role-aware RLS, indexes); stricter role
+  check; transaction-local timeouts; TLS guard; Argon2id with scrypt upgrade; tests rls-security (11) + credentials (4);
+  docs NEON_PRODUCTION_SETUP, PRODUCTION_DATABASE_SECURITY, PRODUCTION_VERIFICATION_REPORT, DATABASE_BACKUP_AND_RECOVERY,
+  DATABASE_PERFORMANCE; TENANCY.md and STATUS.md updated.
+- **Neon:** `staging` (br-polished-snow-bgq3b7m5) has migrations 1-9, seeded `stg-*` test schools (1,250 students, 37,500
+  scores) and a staging-only grant (gradepath_app TO gradepath_owner, SET only) for testing. All RLS attack checks passed
+  there as gradepath_app. Restore drill branch `restore-test-20261221` (safe to delete). 
+- **Last checks:** lint 137 OK, npm test 168/168, build 62 files 17 pages.
+- **Production rollout (owner approved, 21 Dec ~04:15 UTC):** backup branch `pre-009-20261221` (br-rapid-cake-bgpeaoug), then 004-009
+  applied to `production` one transaction each; verified: migrations 1-9, 26 tables forced RLS, 85/39 policies, data unchanged.
+- **21 Dec ~04:35 UTC:** owner set gradepath_app LOGIN + password and switched Vercel Production DATABASE_URL (pooled);
+  production now sees the site connect as gradepath_app and a sign-in session was written. Neon branch protection refused (plan).
+- **Verdict:** NO-GO for GRADEPATH_SCHOOLS=on until backups are extended (6 h history, no snapshots) and this branch is merged and deployed.
+- **Handover:** `docs/HANDOFF.md` (for the partner taking over the remaining work).
+- **Exact next step (owner):** merge this branch into `main` (PR) so Argon2id, the stricter role check, timeouts and the
+  TLS guard deploy; then decide on Neon backups (paid plan) before `GRADEPATH_SCHOOLS=on`.
+
 
 ## Checkpoint: Stage C / SaaS Phase 6, parent and guardian portal (20 Dec 2026)
 - **Branch:** `feat/saas-phase-6-parent-portal`, cut from `feat/saas-phase-4-academics` (merge Phase 4 first).
@@ -100,6 +149,8 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
   No code, schema or pricing changed. Key findings: no tenancy on the web side; School Box outbox is never sent and every
   box uses `school-1`; two migration tracks with different numbering and no Postgres runner; free-tier quotas are
   browser-only; school pricing in the brief differs from the roadmap.
+- **School Box installer (20 Dec, 21:27)** from `feat/neon-production-hardening` HEAD: `school-box/dist/GradePath School Box Setup 0.1.0.exe`
+  (not committed). School Box tests 53 pass / 0 fail / 5 skipped; packaged native SQLite verified; admin.js has the JAMB choice UI.
 - **School Box portable build** of `e2e70c1`: `school-box/dist/GradePath School Box 0.1.0.exe` (not committed), native SQLite
   verified with `--verify-native-sqlite`, question pack files present in app.asar.
 - **Last checks:** lint 112 files OK · `npm test` 103 pass · build 59 files, 16 pages.
@@ -312,3 +363,41 @@ Order chosen by Claude (owner said "your choice"):
   .github/workflows/school-box-release.yml builds and publishes the installer.
 - Open: owner reports staff login refusing a correct PIN; not reproduced here (login works in a browser test).
   Most likely the 10-minute lockout after 8 wrong PINs. Waiting for the exact message.
+
+## 2026-12-22: Phase 7 academic intelligence (branch feat/phase-7-academic-intelligence)
+- Done: `GET /api/schools/:id/insights` (owner/admin or the class's form teacher) and a "Class insights" section on the
+  For schools page. No schema change. 172 tests, lint and build pass on Node 24. Screen checked with sample data only,
+  not against a real database.
+- Defaults to confirm with the owner (`RULES` in `server/intelligence-calc.mjs`): weak topic under 50% with 10+ answers;
+  at risk under a 40 average or down 10+ points since the last term.
+- Next: owner review, try it on a test database, then Phase 8 (platform admin).
+
+## 2026-12-22: Phase 8 platform admin (branch feat/phase-8-platform-admin, on top of Phase 7)
+- Done: `GET /api/platform/schools` and `POST /api/platform/schools/:id/status` (users.role = 'admin' only), shown as a
+  card on the For schools page. Suspending needs a reason, is written to the audit log and deletes nothing. No schema change.
+- Admins are still made in the database (`users.role = 'admin'`); there is no screen for it.
+- Next: merge after the Phase 7 pull request; try both on a test database.
+
+## 2026-12-22: Complete upgrade (branch feat/upgrade-1-school-box)
+- Done: Neon audit (NO-GO), School Box redesign, themes and copied-PIN fix, school management, CBT centres, plans for schools,
+  organisations and centres, student and parent portals. Migrations 010-012 added, **not applied to any Neon branch**.
+- Checked: lint, 216 tests, School Box 68, build, 21-page smoke, browser test of every role. Details: `docs/CLAUDE_EXECUTION_TRACKER.md`.
+- Not pushed, merged or deployed. No production setting or data was changed.
+- Next: 1) owner reviews the branch; 2) rehearse migrations on `upgrade-verify-20261222` (`docs/MIGRATIONS_010_012.md`);
+  3) close the NO-GO items; 4) try billing with Paystack test keys; 5) theory marking.
+- Questions for the owner: school, organisation and centre prices and limits; daily snapshots (may cost money); how long to keep
+  applicant and candidate details; who sets up the daily reminder job.
+
+- 22 Dec, later: merged `main` (JAMB question bank) into this branch and pushed it for review. Lint, 229 tests, School Box 68, build,
+  smoke and browser test pass on the combined code. Next: owner reviews the pull request.
+
+## 2026-12-22: School Box 0.2.0 (branch feat/school-box-0.2.0)
+- First published release. The upgrade branch is merged (PR 23) and live; school features stay off.
+- Update message no longer blames the internet when there is no release. Releases use the tag `school-box-vX.Y.Z`.
+- To release again: raise `version` in `school-box/package.json` and the lock file, merge, then push the matching tag.
+
+## 2026-12-22: New logo (branch feat/brand-logo)
+- School Box 0.2.0 is published as a GitHub release.
+- Done: new logo in the web app, School Box, browser tab, phone icons, program icon and startup screen. Guide: `docs/BRAND.md`.
+- Checked: lint, 231 tests, School Box 68, build, 21-page smoke, browser test, a local Windows package.
+- Pull request 25. Owner approved merging it and publishing School Box 0.2.1 (tag `school-box-v0.2.1` on main after the merge).

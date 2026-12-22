@@ -1,0 +1,106 @@
+{
+  "subject": "Use of English",
+  "code": "ENG",
+  "slug": "use-of-english",
+  "target": 800,
+  "topics": [
+    {
+      "code": "ENG-COMP",
+      "title": "Comprehension passages",
+      "target": 107,
+      "syllabus_heading": "Comprehension of the whole or part",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "ENG-CLOZE",
+      "title": "Cloze passages",
+      "target": 107,
+      "syllabus_heading": "cloze test",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "ENG-READ",
+      "title": "Prescribed reading text",
+      "target": 99,
+      "syllabus_heading": "Approved Reading Text",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "ENG-INTERP",
+      "title": "Sentence interpretation",
+      "target": 53,
+      "syllabus_heading": "Sentence interpretation",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "ENG-ANT",
+      "title": "Antonyms",
+      "target": 53,
+      "syllabus_heading": "antonyms",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "ENG-SYN",
+      "title": "Synonyms",
+      "target": 53,
+      "syllabus_heading": "synonyms",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "ENG-GRAM",
+      "title": "Basic grammar",
+      "target": 107,
+      "syllabus_heading": "Basic Grammar",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "ENG-IDIOM",
+      "title": "Idiomatic and figurative usage",
+      "target": 46,
+      "syllabus_heading": "idiomatic usage",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "ENG-MECH",
+      "title": "Mechanics and spelling",
+      "target": 31,
+      "syllabus_heading": "mechanics",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "ENG-VOWEL",
+      "title": "Vowels",
+      "target": 31,
+      "syllabus_heading": "Vowels",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "ENG-CONS",
+      "title": "Consonants",
+      "target": 30,
+      "syllabus_heading": "Consonants",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "ENG-RHYME",
+      "title": "Rhymes and homophones",
+      "target": 23,
+      "syllabus_heading": "Rhymes",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "ENG-STRESS",
+      "title": "Word stress",
+      "target": 30,
+      "syllabus_heading": "Word stress",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "ENG-EMPH",
+      "title": "Emphatic stress",
+      "target": 30,
+      "syllabus_heading": "Emphatic stress",
+      "syllabus_pdf_page": 2
+    }
+  ]
+}

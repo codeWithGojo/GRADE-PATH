@@ -135,6 +135,8 @@
 
   const pageNames = Object.fromEntries([...document.querySelectorAll(".nav a")]
     .map(anchor => [anchor.getAttribute("href").slice(1), anchor.textContent.trim()]));
+  // Pages people reach from a link rather than the menu.
+  Object.assign(pageNames, { apply: "Apply to a school", exam: "Exam hall" });
 
   const Routes = window.GradePathRoutes;
   /* The page comes from the web address (/nigerian-history); old #history links still work. */

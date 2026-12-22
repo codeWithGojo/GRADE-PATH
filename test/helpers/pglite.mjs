@@ -12,10 +12,8 @@ export async function migratedDatabase({ users = [], admins = [], appRole = true
   for (const id of users) await addUser(pg, id);
   for (const id of admins) await pg.query("UPDATE gradepath.users SET role = 'admin' WHERE id = $1", [id]);
   if (appRole) {
-    await pg.exec(`CREATE ROLE gradepath_app NOLOGIN NOSUPERUSER NOBYPASSRLS;
-      GRANT USAGE ON SCHEMA gradepath TO gradepath_app;
-      GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA gradepath TO gradepath_app;
-      SET ROLE gradepath_app;`);
+    // The role and its grants come from migration 009, exactly as in production.
+    await pg.exec("SET ROLE gradepath_app");
   }
   return { pg, db: drizzle(pg, { schema: tenancySchema }) };
 }

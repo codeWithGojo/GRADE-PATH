@@ -161,6 +161,20 @@ export function createGuardians(tenancy, academics, {
     });
   }
 
+  /* Registration of an approved application (server/admissions.mjs), inside that transaction. The link stays pending until
+     the guardian signs in and consents. A code is returned only for someone who hasn't signed up yet. */
+  async function linkFromApplication(tx, schoolId, actorId, { fullName, email, phone, relationship, studentId }) {
+    let guardian = await one(tx, sql`SELECT id, user_id, status FROM gradepath.guardians WHERE school_id = ${schoolId} AND email = ${email}`);
+    if (!guardian) {
+      guardian = { id: newId(), user_id: null, status: "invited" };
+      await tx.execute(sql`INSERT INTO gradepath.guardians(id, school_id, full_name, email, phone, created_by, created_at, updated_at)
+        VALUES (${guardian.id}, ${schoolId}, ${fullName}, ${email}, ${phone}, ${actorId}, ${now()}, ${now()})`);
+    }
+    await tx.execute(sql`INSERT INTO gradepath.guardian_links(school_id, guardian_id, student_id, relationship, created_by, created_at)
+      VALUES (${schoolId}, ${guardian.id}, ${studentId}, ${relationship}, ${actorId}, ${now()}) ON CONFLICT DO NOTHING`);
+    return { email, invite: guardian.user_id ? null : await issueInvite(tx, schoolId, guardian.id, actorId) };
+  }
+
   async function reinvite(user, schoolId, guardianId) {
     return tenancy.inSchool(user.id, schoolId, ADMINS, async tx => {
       const guardian = await one(tx, sql`SELECT id, user_id, status FROM gradepath.guardians WHERE id = ${String(guardianId)}`);
@@ -502,8 +516,9 @@ export function createGuardians(tenancy, academics, {
   }
 
   return {
+    linkFromApplication, notifyGuardiansOf, deliverPending, withChild,
     listGuardians, addGuardian, reinvite, setGuardianStatus, revokeLink, accessLog, postAnnouncement, listAnnouncements, withdrawAnnouncement,
-    sendNotice, resultsPublished, deliverPending, previewInvite, acceptInvite, children, child, childReportCard, respondToLink, withdrawConsent,
+    sendNotice, resultsPublished, previewInvite, acceptInvite, children, child, childReportCard, respondToLink, withdrawConsent,
     notifications, markRead, setPreferences
   };
 }

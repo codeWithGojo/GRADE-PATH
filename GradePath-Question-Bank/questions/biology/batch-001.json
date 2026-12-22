@@ -1,0 +1,1437 @@
+{
+ "subject": "Biology",
+ "batch": 1,
+ "passages": {},
+ "questions": [
+  {
+   "id": "BIO-A1-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-A1",
+   "topic": "Living organisms",
+   "subtopic": "Characteristics of living things",
+   "question": "Which characteristic is shown by a living cell but not by a growing crystal?",
+   "options": {
+    "A": "Increase in size",
+    "B": "Respiration",
+    "C": "Possession of a definite shape",
+    "D": "Presence of mass"
+   },
+   "correct_answer": "B",
+   "explanation": "A crystal can grow by adding material to its outside, and it has shape and mass, but it does not release energy from food. Respiration takes place only in living cells.",
+   "difficulty": "easy",
+   "skill": "concept",
+   "learning_objective": "Differentiate between the characteristics of living and non-living things",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Living organisms (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A1-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-A1",
+   "topic": "Living organisms",
+   "subtopic": "Cell structure",
+   "question": "In which part of a cell does most aerobic respiration take place?",
+   "options": {
+    "A": "Ribosome",
+    "B": "Mitochondrion",
+    "C": "Vacuole",
+    "D": "Golgi body"
+   },
+   "correct_answer": "B",
+   "explanation": "The mitochondrion is where most of the energy in food is released as ATP. Ribosomes make proteins, the vacuole stores water and dissolved substances, and the Golgi body packs materials for secretion.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Identify the structures of plant and animal cells and their functions",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Living organisms (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A1-0003",
+   "subject": "Biology",
+   "topic_code": "BIO-A1",
+   "topic": "Living organisms",
+   "subtopic": "Cell structure",
+   "question": "A cell with a cell wall, a large central vacuole and chloroplasts is most likely to come from",
+   "options": {
+    "A": "the palisade tissue of a leaf",
+    "B": "the skin of a toad",
+    "C": "the liver of a goat",
+    "D": "the epidermis of an onion bulb"
+   },
+   "correct_answer": "A",
+   "explanation": "Cell walls and large vacuoles are found in plant cells, and chloroplasts are found only in the green parts. Palisade cells have many of them. Onion bulb cells grow underground and have no chloroplasts, and animal cells have none of these three features.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify the structures of plant and animal cells and their functions",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Living organisms (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A1-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-A1",
+   "topic": "Living organisms",
+   "subtopic": "Levels of organization",
+   "question": "The heart is an example of",
+   "options": {
+    "A": "a tissue",
+    "B": "a cell",
+    "C": "a system",
+    "D": "an organ"
+   },
+   "correct_answer": "D",
+   "explanation": "An organ is made of different tissues that work together. The heart contains muscle, nerve and connective tissue. Together with the blood vessels and blood, it forms the circulatory system.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Identify the level of organization of life",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Living organisms (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A2-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-A2",
+   "topic": "Evolution among plants and animals",
+   "subtopic": "Classification of plants",
+   "question": "Which group of plants bears seeds that are not enclosed in a fruit?",
+   "options": {
+    "A": "Gymnosperms",
+    "B": "Angiosperms",
+    "C": "Pteridophytes",
+    "D": "Bryophytes"
+   },
+   "correct_answer": "A",
+   "explanation": "Gymnosperms such as pine carry naked seeds on cones. Angiosperms enclose their seeds in fruits. Pteridophytes (ferns) and bryophytes (mosses) reproduce by spores and have no seeds.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Trace the advancement of plants from simple to complex",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Evolution among the following (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A2-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-A2",
+   "topic": "Evolution among plants and animals",
+   "subtopic": "Classification of animals",
+   "question": "An animal has a segmented body, jointed legs, an exoskeleton and three pairs of legs. It belongs to the class",
+   "options": {
+    "A": "Arachnida",
+    "B": "Crustacea",
+    "C": "Insecta",
+    "D": "Myriapoda"
+   },
+   "correct_answer": "C",
+   "explanation": "All four classes are arthropods, but only insects have three pairs of legs. Arachnids such as spiders have four pairs, crustaceans such as crabs usually have five or more, and millipedes and centipedes have many.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Trace the advancement of invertebrate and vertebrate animals",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Evolution among the following (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A2-0003",
+   "subject": "Biology",
+   "topic_code": "BIO-A2",
+   "topic": "Evolution among plants and animals",
+   "subtopic": "Classification of animals",
+   "question": "Which of these animals is a mammal?",
+   "options": {
+    "A": "Lizard",
+    "B": "Toad",
+    "C": "Penguin",
+    "D": "Bat"
+   },
+   "correct_answer": "D",
+   "explanation": "A bat has hair, feeds its young on milk and gives birth to live young, so it is a mammal although it flies. A lizard is a reptile, a toad is an amphibian and a penguin is a bird.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Trace the advancement of invertebrate and vertebrate animals",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Evolution among the following (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A3-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-A3",
+   "topic": "Structural, functional and behavioural adaptations",
+   "subtopic": "Adaptive coloration",
+   "question": "A harmless insect that looks like a stinging wasp is protected from its enemies by",
+   "options": {
+    "A": "hibernation",
+    "B": "territoriality",
+    "C": "metamorphosis",
+    "D": "mimicry"
+   },
+   "correct_answer": "D",
+   "explanation": "In mimicry a harmless species gains protection by resembling a dangerous one that predators have learnt to avoid. Hibernation is inactivity in cold weather, and metamorphosis is a change of form during development.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Describe adaptive colouration and its functions",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: behavioural (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A3-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-A3",
+   "topic": "Structural, functional and behavioural adaptations",
+   "subtopic": "Structural adaptations",
+   "question": "A bird with a strong, short and hooked beak most probably feeds on",
+   "options": {
+    "A": "nectar",
+    "B": "small seeds",
+    "C": "mud-dwelling worms",
+    "D": "flesh"
+   },
+   "correct_answer": "D",
+   "explanation": "A hooked beak tears flesh, as in hawks and eagles. Nectar feeders have long, thin beaks, seed eaters have short, cone-shaped beaks, and birds that search mud have long, probing beaks.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Identify structural adaptations in animals",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: behavioural (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B1-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-B1",
+   "topic": "Internal structure of a flowering plant and mammal",
+   "subtopic": "Internal structure of a flowering plant",
+   "question": "In a transverse section of a dicotyledonous stem, the vascular bundles are",
+   "options": {
+    "A": "scattered throughout the ground tissue",
+    "B": "arranged in a ring",
+    "C": "absent",
+    "D": "found only in the centre as a star"
+   },
+   "correct_answer": "B",
+   "explanation": "In a dicot stem the vascular bundles form a ring, with cambium between xylem and phloem. In a monocot stem they are scattered. A star-shaped xylem in the centre is typical of a dicot root.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Identify the transverse sections of the root, stem and leaf",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Internal structure of a flowering plant (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B1-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-B1",
+   "topic": "Internal structure of a flowering plant and mammal",
+   "subtopic": "Supporting tissues in plants",
+   "question": "Which plant tissue is made up of dead cells with walls thickened by lignin?",
+   "options": {
+    "A": "Parenchyma",
+    "B": "Sclerenchyma",
+    "C": "Collenchyma",
+    "D": "Cambium"
+   },
+   "correct_answer": "B",
+   "explanation": "Sclerenchyma cells lose their contents when mature, and their lignified walls give strength. Collenchyma cells are living, with extra cellulose at the corners. Parenchyma cells are living packing cells, and cambium cells divide.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Relate the structure of plant tissues to their functions",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Internal structure of a flowering plant (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Photosynthesis",
+   "question": "During photosynthesis, the oxygen given off comes from",
+   "options": {
+    "A": "water",
+    "B": "carbon(IV) oxide",
+    "C": "glucose",
+    "D": "chlorophyll"
+   },
+   "correct_answer": "A",
+   "explanation": "In the light stage, light energy splits water molecules into hydrogen and oxygen (photolysis). The hydrogen is used to reduce carbon(IV) oxide and the oxygen is released. Many students wrongly choose carbon(IV) oxide.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Describe photosynthesis and the conditions it needs",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Photosynthesis",
+   "question": "A leaf that was partly covered with black paper and left in the sun for six hours was tested with iodine. Only the uncovered part turned blue-black. This shows that",
+   "options": {
+    "A": "chlorophyll is necessary for photosynthesis",
+    "B": "carbon(IV) oxide is necessary for photosynthesis",
+    "C": "light is necessary for photosynthesis",
+    "D": "oxygen is given off in photosynthesis"
+   },
+   "correct_answer": "C",
+   "explanation": "Blue-black shows starch, which formed only where light reached the leaf. The covered part still had chlorophyll and carbon(IV) oxide, so the only difference being tested was light.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Describe photosynthesis and the conditions it needs",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0003",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Mineral requirements of plants",
+   "question": "The leaves of a maize plant turn yellow, starting with the older ones, although it gets enough light. Which nutrient is most likely to be lacking?",
+   "options": {
+    "A": "Calcium",
+    "B": "Boron",
+    "C": "Carbon",
+    "D": "Nitrogen"
+   },
+   "correct_answer": "D",
+   "explanation": "Nitrogen is needed to make proteins and chlorophyll. When it is short, the plant moves it from old leaves to young ones, so the older leaves turn yellow first. Calcium cannot be moved in this way, so its shortage shows first in young tissue.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Relate mineral deficiency to its symptoms",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Food substances and tests",
+   "question": "A food sample gives a brick-red precipitate when it is heated with Benedict's solution. The food contains",
+   "options": {
+    "A": "starch",
+    "B": "protein",
+    "C": "fat",
+    "D": "reducing sugar"
+   },
+   "correct_answer": "D",
+   "explanation": "Benedict's solution turns from blue to brick-red when it is heated with a reducing sugar such as glucose. Starch gives a blue-black colour with iodine, protein gives a violet colour in the Biuret test, and fat leaves a translucent mark on paper.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Identify classes of food and their tests",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0005",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Digestion",
+   "question": "Digestion of protein in humans begins in the",
+   "options": {
+    "A": "mouth",
+    "B": "duodenum",
+    "C": "colon",
+    "D": "stomach"
+   },
+   "correct_answer": "D",
+   "explanation": "Pepsin in the acidic stomach breaks proteins into shorter chains. The mouth has only salivary amylase, which acts on starch. Protein digestion continues in the duodenum and is completed in the ileum.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Relate enzymes to the digestion of food",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0006",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Teeth and dental formulae",
+   "question": "A herbivore such as a sheep has a gap between its front teeth and premolars. The gap is called the",
+   "options": {
+    "A": "diastema",
+    "B": "carnassial",
+    "C": "pulp cavity",
+    "D": "horny pad"
+   },
+   "correct_answer": "A",
+   "explanation": "The diastema gives the tongue room to turn food while it is being chewed. Carnassial teeth are the shearing teeth of carnivores, and the horny pad replaces the upper incisors in the sheep.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Relate the types of teeth to diet",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B3-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-B3",
+   "topic": "Transport",
+   "subtopic": "Circulatory system",
+   "question": "Which blood vessel carries oxygenated blood from the lungs to the heart?",
+   "options": {
+    "A": "Pulmonary artery",
+    "B": "Aorta",
+    "C": "Pulmonary vein",
+    "D": "Vena cava"
+   },
+   "correct_answer": "C",
+   "explanation": "Veins carry blood towards the heart. The pulmonary vein is unusual because its blood is oxygenated. The pulmonary artery takes deoxygenated blood to the lungs, and the aorta takes oxygenated blood away from the heart.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe the circulation of blood in a mammal",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Transport (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B3-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-B3",
+   "topic": "Transport",
+   "subtopic": "Blood composition",
+   "question": "Which component of blood is mainly responsible for clotting?",
+   "options": {
+    "A": "Red blood cells",
+    "B": "White blood cells",
+    "C": "Platelets",
+    "D": "Haemoglobin"
+   },
+   "correct_answer": "C",
+   "explanation": "When a vessel is cut, platelets release substances that lead to the change of fibrinogen into threads of fibrin, which trap blood cells and form a clot. Red cells carry oxygen, and white cells defend the body against germs.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Relate the components of blood to their functions",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Transport (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B3-0003",
+   "subject": "Biology",
+   "topic_code": "BIO-B3",
+   "topic": "Transport",
+   "subtopic": "Transport in plants",
+   "question": "On a hot, dry, windy day a potted plant wilts although its soil is moist. The best explanation is that",
+   "options": {
+    "A": "water is lost by transpiration faster than the roots absorb it",
+    "B": "the stomata stop taking in oxygen",
+    "C": "the phloem stops carrying water",
+    "D": "photosynthesis uses up all the water in the soil"
+   },
+   "correct_answer": "A",
+   "explanation": "Heat, dry air and wind all increase transpiration. When water loss is greater than uptake, cells lose turgor and the plant droops. Phloem carries sugars, not the main flow of water, and photosynthesis uses only a small part of the water absorbed.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Describe the uptake and movement of water in plants",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Transport (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B4-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-B4",
+   "topic": "Respiration",
+   "subtopic": "Aerobic and anaerobic respiration",
+   "question": "During a fast sprint, muscle cells may respire without oxygen. The substance that builds up in the muscles is",
+   "options": {
+    "A": "ethanol",
+    "B": "glycogen",
+    "C": "urea",
+    "D": "lactic acid"
+   },
+   "correct_answer": "D",
+   "explanation": "When oxygen is short, animal muscle changes glucose to lactic acid, which causes fatigue. Yeast and plant cells produce ethanol and carbon(IV) oxide instead. Extra oxygen is needed afterwards to remove the lactic acid (oxygen debt).",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Differentiate between aerobic and anaerobic respiration",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Respiration (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B4-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-B4",
+   "topic": "Respiration",
+   "subtopic": "Respiratory organs",
+   "question": "Gaseous exchange in an adult grasshopper takes place through the",
+   "options": {
+    "A": "tracheal system",
+    "B": "gills",
+    "C": "lungs",
+    "D": "moist skin"
+   },
+   "correct_answer": "A",
+   "explanation": "Air enters an insect through spiracles and travels along branching tracheae directly to the cells. Fish use gills, mammals use lungs, and an earthworm uses its moist skin.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Identify respiratory organs in animals",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Respiration (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B5-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-B5",
+   "topic": "Excretion",
+   "subtopic": "Excretory organs",
+   "question": "The organs of excretion in an insect are the",
+   "options": {
+    "A": "Malpighian tubules",
+    "B": "flame cells",
+    "C": "nephridia",
+    "D": "kidneys"
+   },
+   "correct_answer": "A",
+   "explanation": "Malpighian tubules remove nitrogenous waste as solid uric acid, which saves water. Flame cells are found in flatworms, nephridia in earthworms, and kidneys in vertebrates.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Relate excretory organs to the animals that have them",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Excretion (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B5-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-B5",
+   "topic": "Excretion",
+   "subtopic": "The mammalian kidney",
+   "question": "Which substance is filtered into the Bowman's capsule but is normally completely reabsorbed into the blood?",
+   "options": {
+    "A": "Glucose",
+    "B": "Urea",
+    "C": "Plasma protein",
+    "D": "Red blood cells"
+   },
+   "correct_answer": "A",
+   "explanation": "Glucose is small enough to be filtered, but healthy kidney tubules take all of it back, so it does not appear in urine. Glucose in the urine suggests diabetes. Proteins and blood cells are too large to be filtered, and much of the urea is passed out.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Explain the functions of the kidney",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Excretion (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B6-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-B6",
+   "topic": "Support and movement",
+   "subtopic": "Joints",
+   "question": "The type of joint found at the shoulder is",
+   "options": {
+    "A": "hinge",
+    "B": "gliding",
+    "C": "pivot",
+    "D": "ball and socket"
+   },
+   "correct_answer": "D",
+   "explanation": "In a ball and socket joint, a rounded bone end fits into a cup, allowing movement in nearly all directions, as at the shoulder and hip. The elbow and knee are hinge joints, which move mainly in one plane.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Describe the types of joints in mammals",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Support and movement (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B6-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-B6",
+   "topic": "Support and movement",
+   "subtopic": "Muscles and movement",
+   "question": "When the forearm is raised by bending the elbow, the",
+   "options": {
+    "A": "triceps contracts and the biceps relaxes",
+    "B": "biceps and triceps contract together",
+    "C": "biceps contracts and the triceps relaxes",
+    "D": "biceps and triceps relax together"
+   },
+   "correct_answer": "C",
+   "explanation": "Muscles can only pull, so they work in opposing (antagonistic) pairs. The biceps shortens to pull the forearm up while the triceps relaxes. To straighten the arm, the triceps contracts and the biceps relaxes.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Relate antagonistic muscles to movement",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Support and movement (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B6-0003",
+   "subject": "Biology",
+   "topic_code": "BIO-B6",
+   "topic": "Support and movement",
+   "subtopic": "Tropisms",
+   "question": "A shoot growing towards a window shows",
+   "options": {
+    "A": "positive phototropism",
+    "B": "negative phototropism",
+    "C": "positive geotropism",
+    "D": "nastic movement"
+   },
+   "correct_answer": "A",
+   "explanation": "A tropism is a growth movement whose direction depends on the direction of the stimulus. Growth towards light is positive phototropism. It happens because auxin collects on the shaded side, so the cells there grow longer.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Describe tropic responses in plants",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Support and movement (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B7-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-B7",
+   "topic": "Reproduction",
+   "subtopic": "Asexual reproduction",
+   "question": "Yeast commonly reproduces asexually by",
+   "options": {
+    "A": "binary fission",
+    "B": "fragmentation",
+    "C": "budding",
+    "D": "conjugation"
+   },
+   "correct_answer": "C",
+   "explanation": "In budding, a small outgrowth forms on the parent cell, receives a nucleus and separates. Bacteria and Amoeba reproduce by binary fission, and Spirogyra by fragmentation. Conjugation is a form of sexual reproduction.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Differentiate between asexual and sexual reproduction",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Reproduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B7-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-B7",
+   "topic": "Reproduction",
+   "subtopic": "Reproduction in flowering plants",
+   "question": "Which set of features best describes a wind-pollinated flower?",
+   "options": {
+    "A": "Small dull petals, light pollen and feathery stigmas",
+    "B": "Large bright petals, sticky pollen and nectar",
+    "C": "Strong scent, sticky pollen and small stigmas",
+    "D": "Bright petals, heavy pollen and enclosed anthers"
+   },
+   "correct_answer": "A",
+   "explanation": "Wind-pollinated flowers such as maize need no insects, so they have no bright petals, scent or nectar. They make plenty of light pollen, and feathery stigmas catch it from the air. The other options describe insect-pollinated flowers.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Relate flower structure to pollination",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Reproduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B7-0003",
+   "subject": "Biology",
+   "topic_code": "BIO-B7",
+   "topic": "Reproduction",
+   "subtopic": "Reproduction in mammals",
+   "question": "In a human female, fertilization normally takes place in the",
+   "options": {
+    "A": "ovary",
+    "B": "oviduct",
+    "C": "uterus",
+    "D": "vagina"
+   },
+   "correct_answer": "B",
+   "explanation": "The egg released from the ovary meets the sperm in the oviduct (fallopian tube). The zygote divides as it moves down and is then implanted in the wall of the uterus. The uterus is where the embryo develops, not where it is formed.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe the functions of the reproductive organs",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Reproduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B8-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-B8",
+   "topic": "Growth",
+   "subtopic": "Germination",
+   "question": "Seeds planted in a waterlogged field often fail to germinate because they lack",
+   "options": {
+    "A": "light",
+    "B": "oxygen",
+    "C": "mineral salts",
+    "D": "carbon(IV) oxide"
+   },
+   "correct_answer": "B",
+   "explanation": "Germinating seeds need water, warmth and oxygen for respiration. In waterlogged soil the air spaces are filled with water, so little oxygen is available. Most seeds do not need light or mineral salts in order to germinate, because they use stored food.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Identify the conditions necessary for germination",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Growth (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B9-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-B9",
+   "topic": "Co-ordination and control",
+   "subtopic": "The nervous system",
+   "question": "A person who staggers and cannot keep balance after a head injury has probably damaged the",
+   "options": {
+    "A": "cerebrum",
+    "B": "medulla oblongata",
+    "C": "olfactory lobe",
+    "D": "cerebellum"
+   },
+   "correct_answer": "D",
+   "explanation": "The cerebellum controls balance and the co-ordination of muscles. The cerebrum controls thought, memory and voluntary actions, and the medulla oblongata controls automatic actions such as breathing and heartbeat.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Describe the parts of the brain and their functions",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Co-ordination and control (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B9-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-B9",
+   "topic": "Co-ordination and control",
+   "subtopic": "Reflex action",
+   "question": "Which is the correct path of a nerve impulse in a simple reflex action?",
+   "options": {
+    "A": "Receptor, motor neurone, relay neurone, sensory neurone, effector",
+    "B": "Effector, sensory neurone, relay neurone, motor neurone, receptor",
+    "C": "Receptor, sensory neurone, relay neurone, motor neurone, effector",
+    "D": "Receptor, relay neurone, sensory neurone, effector, motor neurone"
+   },
+   "correct_answer": "C",
+   "explanation": "The receptor detects the stimulus. The sensory neurone carries the impulse to the spinal cord, the relay neurone passes it on, and the motor neurone takes it to the effector (a muscle or gland), which responds. The brain is not needed, so the action is quick.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Trace the path of a reflex arc",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Co-ordination and control (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B9-0003",
+   "subject": "Biology",
+   "topic_code": "BIO-B9",
+   "topic": "Co-ordination and control",
+   "subtopic": "Hormones",
+   "question": "Which hormone prepares the body for fight or flight?",
+   "options": {
+    "A": "Insulin",
+    "B": "Thyroxine",
+    "C": "Oestrogen",
+    "D": "Adrenaline"
+   },
+   "correct_answer": "D",
+   "explanation": "Adrenaline from the adrenal glands raises the heart rate, the breathing rate and the blood sugar level. Insulin lowers blood sugar, thyroxine controls the rate of metabolism, and oestrogen controls female sexual development.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Relate hormones to their functions",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Co-ordination and control (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B9-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-B9",
+   "topic": "Co-ordination and control",
+   "subtopic": "Homeostasis",
+   "question": "Which response helps to cool the human body on a hot day?",
+   "options": {
+    "A": "Shivering",
+    "B": "Narrowing of blood vessels near the skin",
+    "C": "Widening of blood vessels near the skin",
+    "D": "Raising of the body hairs"
+   },
+   "correct_answer": "C",
+   "explanation": "When the vessels near the skin widen (vasodilation), more warm blood flows close to the surface and heat is lost. Evaporation of sweat also cools the body. Shivering, narrowing of the vessels and raised hairs all help to keep heat in.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Relate organs to homeostatic control",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Co-ordination and control (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C1-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-C1",
+   "topic": "Factors affecting distribution of organisms",
+   "subtopic": "Abiotic factors",
+   "question": "Which instrument is used to measure the relative humidity of a habitat?",
+   "options": {
+    "A": "Anemometer",
+    "B": "Hygrometer",
+    "C": "Photometer",
+    "D": "Barometer"
+   },
+   "correct_answer": "B",
+   "explanation": "A hygrometer (for example, wet and dry bulb thermometers) measures humidity. An anemometer measures wind speed, a photometer measures light intensity, and a barometer measures atmospheric pressure.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Relate ecological instruments to the factors they measure",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Factors affecting the distribution (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C2-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-C2",
+   "topic": "Symbiotic interactions",
+   "subtopic": "Associations between organisms",
+   "question": "Bacteria in the root nodules of cowpea receive sugars from the plant and supply it with nitrogen compounds. This relationship is",
+   "options": {
+    "A": "parasitism",
+    "B": "commensalism",
+    "C": "mutualism",
+    "D": "saprophytism"
+   },
+   "correct_answer": "C",
+   "explanation": "In mutualism both partners gain. In parasitism one gains and the other is harmed, in commensalism one gains and the other is not affected, and saprophytes feed on dead matter.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Determine appropriate examples of symbiosis, parasitism, saprophytism and commensalism",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Symbiotic interactions (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C2-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-C2",
+   "topic": "Symbiotic interactions",
+   "subtopic": "Food chains and energy flow",
+   "question": "In the food chain grass → grasshopper → toad → snake, which organism is the secondary consumer?",
+   "options": {
+    "A": "Grass",
+    "B": "Toad",
+    "C": "Grasshopper",
+    "D": "Snake"
+   },
+   "correct_answer": "B",
+   "explanation": "Grass is the producer. The grasshopper eats the grass, so it is the primary consumer. The toad eats the grasshopper, so it is the secondary consumer, and the snake is the tertiary consumer.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Describe the flow of energy in an ecosystem",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Symbiotic interactions (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C3-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-C3",
+   "topic": "Natural habitats",
+   "subtopic": "Aquatic and terrestrial habitats",
+   "question": "Mangrove plants growing in waterlogged mud have breathing roots (pneumatophores) that grow upwards. Their function is to",
+   "options": {
+    "A": "absorb more light",
+    "B": "obtain oxygen from the air",
+    "C": "store starch",
+    "D": "take in salt water"
+   },
+   "correct_answer": "B",
+   "explanation": "Mud in a mangrove swamp contains very little oxygen. The roots grow above the mud and take in air through small pores so that the underground tissues can respire.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Associate plants and animals with their habitats",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Natural Habitats (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C4-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-C4",
+   "topic": "Local (Nigerian) biomes",
+   "subtopic": "Nigerian biomes",
+   "question": "A region of Nigeria has very short grasses, scattered thorny trees and rain for only about three months a year. It is",
+   "options": {
+    "A": "Guinea savanna",
+    "B": "mangrove swamp",
+    "C": "Sahel savanna",
+    "D": "tropical rainforest"
+   },
+   "correct_answer": "C",
+   "explanation": "The Sahel savanna in the extreme north-east is the driest biome in Nigeria. Guinea savanna has tall grasses and more trees, while the rainforest and mangrove swamp in the south receive heavy rain.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Relate characteristics to Nigerian biomes",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Local (Nigerian) Biomes (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C5-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-C5",
+   "topic": "Ecology of populations",
+   "subtopic": "Population studies",
+   "question": "A quadrat of area 0.25 m² was thrown 10 times in a field and a total of 50 Tridax plants was counted. What is the density of Tridax in plants per square metre?",
+   "options": {
+    "A": "5",
+    "B": "12.5",
+    "C": "200",
+    "D": "20"
+   },
+   "correct_answer": "D",
+   "explanation": "The total area sampled is 10 × 0.25 = 2.5 m². Density = number of plants ÷ area = 50 ÷ 2.5 = 20 plants per m². The figure 5 is the average number in each throw, not in each square metre.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Determine population density",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: The Ecology of Populations (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "50/(10*0.25)"
+   }
+  },
+  {
+   "id": "BIO-C5-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-C5",
+   "topic": "Ecology of populations",
+   "subtopic": "Ecological succession",
+   "question": "The first organisms to live on bare rock in a primary succession are usually",
+   "options": {
+    "A": "ferns",
+    "B": "grasses",
+    "C": "lichens",
+    "D": "shrubs"
+   },
+   "correct_answer": "C",
+   "explanation": "Lichens can grow without soil. They produce acids that break up the rock, and their remains form the first thin soil, in which mosses, then grasses, shrubs and trees can grow.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Trace the sequence in succession",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: The Ecology of Populations (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C6-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-C6",
+   "topic": "Soil",
+   "subtopic": "Properties of soil",
+   "question": "A farmer's soil drains water very quickly and dries out soon after rain. The soil is most likely to be",
+   "options": {
+    "A": "clayey",
+    "B": "sandy",
+    "C": "loamy",
+    "D": "waterlogged"
+   },
+   "correct_answer": "B",
+   "explanation": "Sand has large particles with large air spaces, so water passes through quickly. Clay has tiny particles that hold water, and loam, a mixture with humus, holds enough water while still draining well.",
+   "difficulty": "easy",
+   "skill": "application",
+   "learning_objective": "Differentiate between types of soil",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: SOIL (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C7-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-C7",
+   "topic": "Humans and environment",
+   "subtopic": "Diseases and vectors",
+   "question": "Which organism carries the parasite that causes sleeping sickness?",
+   "options": {
+    "A": "Female Anopheles mosquito",
+    "B": "Blackfly",
+    "C": "Tsetse fly",
+    "D": "Housefly"
+   },
+   "correct_answer": "C",
+   "explanation": "The tsetse fly (Glossina) passes on Trypanosoma when it bites. The female Anopheles mosquito carries the malaria parasite, and the blackfly (Simulium) carries the worm that causes river blindness.",
+   "difficulty": "easy",
+   "skill": "knowledge",
+   "learning_objective": "Relate diseases to their vectors",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Humans and Environment (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C7-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-C7",
+   "topic": "Humans and environment",
+   "subtopic": "Conservation of natural resources",
+   "question": "Which practice best helps to conserve a forest while still allowing timber to be used?",
+   "options": {
+    "A": "Replanting trees as mature ones are cut",
+    "B": "Clearing the whole forest every ten years",
+    "C": "Burning the undergrowth each dry season",
+    "D": "Grazing cattle among the young trees"
+   },
+   "correct_answer": "A",
+   "explanation": "Conservation means using a resource wisely so that it lasts. Replacing the trees that are felled keeps the forest going. Clear felling, bush burning and heavy grazing destroy seedlings and expose the soil to erosion.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Explain methods of conservation",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Humans and Environment (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D1-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-D1",
+   "topic": "Variation in population",
+   "subtopic": "Continuous and discontinuous variation",
+   "question": "Which of these human characters shows discontinuous variation?",
+   "options": {
+    "A": "Height",
+    "B": "Body mass",
+    "C": "Blood group",
+    "D": "Skin colour"
+   },
+   "correct_answer": "C",
+   "explanation": "In discontinuous variation people fall into separate groups with nothing in between, such as blood groups A, B, AB and O. Height, mass and skin colour vary gradually from one extreme to the other, which is continuous variation.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Differentiate between continuous and discontinuous variation",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Variation (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D2-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-D2",
+   "topic": "Heredity",
+   "subtopic": "Mendelian genetics",
+   "question": "Two tall pea plants, both heterozygous for height (Tt), are crossed. What percentage of the offspring is expected to be short?",
+   "options": {
+    "A": "0%",
+    "B": "25%",
+    "C": "50%",
+    "D": "75%"
+   },
+   "correct_answer": "B",
+   "explanation": "Tt × Tt gives TT, Tt, Tt and tt. Tall (T) is dominant, so only tt is short: 1 out of 4, or 25%. The other 75% are tall.",
+   "difficulty": "medium",
+   "skill": "calculation",
+   "learning_objective": "Predict the outcome of monohybrid crosses",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Heredity (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1/4*100"
+   }
+  },
+  {
+   "id": "BIO-D2-0002",
+   "subject": "Biology",
+   "topic_code": "BIO-D2",
+   "topic": "Heredity",
+   "subtopic": "Sex linkage and blood groups",
+   "question": "A man of blood group AB marries a woman of blood group O. Which blood groups are possible among their children?",
+   "options": {
+    "A": "AB or O only",
+    "B": "A or B only",
+    "C": "A, B, AB or O",
+    "D": "O only"
+   },
+   "correct_answer": "B",
+   "explanation": "The father can pass on either the A or the B gene, and the mother can pass on only O. The children are therefore AO (group A) or BO (group B). None can be AB or O, because each child gets one gene from the father and an O gene from the mother.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Solve problems on blood groups and sex-linked characters",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Heredity (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D2-0003",
+   "subject": "Biology",
+   "topic_code": "BIO-D2",
+   "topic": "Heredity",
+   "subtopic": "Sex linkage and blood groups",
+   "question": "Colour blindness is caused by a recessive gene on the X chromosome. It is more common in men than in women because men",
+   "options": {
+    "A": "have only one X chromosome",
+    "B": "have two X chromosomes",
+    "C": "inherit the gene from their fathers",
+    "D": "have a gene for it on the Y chromosome"
+   },
+   "correct_answer": "A",
+   "explanation": "A man (XY) with one recessive gene on his only X chromosome is colour-blind, because there is no second X to mask it. A woman needs the gene on both X chromosomes. A son receives his X chromosome from his mother, not his father.",
+   "difficulty": "medium",
+   "skill": "application",
+   "learning_objective": "Solve problems on blood groups and sex-linked characters",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Heredity (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-E1-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-E1",
+   "topic": "Theories of evolution",
+   "subtopic": "Theories of evolution",
+   "question": "Which statement agrees with Darwin's theory of evolution?",
+   "options": {
+    "A": "Individuals best suited to their environment survive and reproduce",
+    "B": "Organs that are used often grow larger and are passed on",
+    "C": "All species were formed at the same time and never change",
+    "D": "New species arise only by interbreeding of different species"
+   },
+   "correct_answer": "A",
+   "explanation": "Darwin proposed natural selection: individuals vary, more are born than can survive, and those with useful variations leave more offspring. The idea that characters gained through use are inherited belongs to Lamarck.",
+   "difficulty": "medium",
+   "skill": "concept",
+   "learning_objective": "Relate evolutionary theories to their proponents",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Theories of evolution (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-E2-0001",
+   "subject": "Biology",
+   "topic_code": "BIO-E2",
+   "topic": "Evidence of evolution",
+   "subtopic": "Evidence of evolution",
+   "question": "The arm of a man, the wing of a bat and the flipper of a whale have the same basic arrangement of bones. This is evidence of evolution from",
+   "options": {
+    "A": "fossil records",
+    "B": "comparative anatomy",
+    "C": "embryology",
+    "D": "molecular biology"
+   },
+   "correct_answer": "B",
+   "explanation": "Structures with the same basic plan but different uses are called homologous structures. They suggest that the animals share a common ancestor. Fossils are remains preserved in rocks, and embryology compares early stages of development.",
+   "difficulty": "medium",
+   "skill": "interpretation",
+   "learning_objective": "Mention the evidence for evolution",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Evidence of evolution (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-22"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

@@ -5,5 +5,10 @@ import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 const target = new URL("../shared/", import.meta.url);
 mkdirSync(target, { recursive: true });
 for (const file of ["cbt.js", "bank.js", "bank-jamb.js", "bank-content.js"]) copyFileSync(new URL("../../" + file, import.meta.url), new URL(file, target));
+/* The syllabus questions travel with the box, so a school needs no internet to use them. Those no teacher has reviewed yet are
+   included and stay labelled as drafts; the staff page says how many there are. */
+const { writePacks } = await import("../../scripts/qbank/pack.mjs");
+const { fileURLToPath } = await import("node:url");
+const count = writePacks(fileURLToPath(new URL("qbank/", target)), { drafts: true });
 writeFileSync(new URL("package.json", target), JSON.stringify({ type: "commonjs" }) + "\n");
-console.log("Copied cbt.js, bank.js, bank-jamb.js and bank-content.js into school-box/shared/.");
+console.log("Copied cbt.js, bank.js, bank-jamb.js and bank-content.js into school-box/shared/, with " + count + " syllabus questions.");

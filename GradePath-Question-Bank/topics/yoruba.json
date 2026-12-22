@@ -1,0 +1,71 @@
+{
+  "subject": "Yoruba",
+  "code": "YOR",
+  "slug": "yoruba",
+  "target": 800,
+  "topics": [
+    {
+      "code": "YOR-1A",
+      "title": "Comprehension",
+      "target": 133,
+      "syllabus_heading": "Comprehension",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "YOR-1B",
+      "title": "Essay writing",
+      "target": 84,
+      "syllabus_heading": "Essay Writing",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "YOR-1C",
+      "title": "Sound system",
+      "target": 67,
+      "syllabus_heading": "Sound System",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "YOR-1D",
+      "title": "Grammar",
+      "target": 84,
+      "syllabus_heading": "Grammar",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "YOR-1E",
+      "title": "Current orthography",
+      "target": 33,
+      "syllabus_heading": "Current Orthography",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "YOR-1F",
+      "title": "Translation",
+      "target": 33,
+      "syllabus_heading": "Translation",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "YOR-2A",
+      "title": "Oral literature",
+      "target": 83,
+      "syllabus_heading": "Oral Literature",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "YOR-2B",
+      "title": "Written literature",
+      "target": 100,
+      "syllabus_heading": "Written Literature",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "YOR-3",
+      "title": "Culture",
+      "target": 183,
+      "syllabus_heading": "CULTURE",
+      "syllabus_pdf_page": 1
+    }
+  ]
+}

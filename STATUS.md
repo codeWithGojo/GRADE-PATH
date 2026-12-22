@@ -3,6 +3,18 @@
 Source of truth: "GradePath product roadmap" (Claude Doc). Audited 15 Dec 2026 against `main` @ `3c69a01`; Phase 1 rows updated for branch `feat/phase-1-exam-core`.
 Status words: **Done** (built and tested), **Partial** (some of it exists), **Not started**.
 
+## Upgrade of 22 Dec 2026 (branch `feat/upgrade-1-school-box`, not merged)
+
+| Item | Status | Where |
+|---|---|---|
+| School Box redesign, themes, copied-PIN fix | Done | `DESIGN.md`, `docs/SCHOOL_BOX_AUTHENTICATION_FIX.md` |
+| School management | Done, small gaps | `docs/SCHOOL_OPERATIONS.md` |
+| Independent CBT centres | Done for objective exams | `docs/CBT_CENTRES.md` |
+| Plans and organisations | Built; prices and Paystack test run needed | `docs/INSTITUTIONAL_BILLING.md` |
+| Student and parent portals | Done | `docs/SCHOOL_OPERATIONS.md` |
+| WAEC theory marking, WhatsApp, SMS, load test | Not started | `docs/CBT_RELIABILITY_AND_INTEGRATIONS.md` |
+| Production | **NO-GO** until the owner's items are closed | `docs/NEON_PRODUCTION_READINESS_AUDIT.md` |
+
 ## Stack (as found)
 
 | Concern | What the repo uses |
@@ -32,7 +44,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Shorter homepage + More tools grid | Done | Order: hero, paths, grades, practice/CBT, planner, More tools, CTA. Pricing not added (Phase 2, needs your copy sign-off). |
 | Lighter hero image on mobile | Done | Canvas drawn at 1x on phones (¼ of the pixels) |
 | Live mini GPA calculator in hero | Done | `#lp-mini-gpa`, `core.miniGpa`, `test/landing-mini-gpa.test.mjs` |
-| 500 JAMB questions (roadmap build order) | Not started | Needs authored or licensed content: see decisions |
+| JAMB question bank, 800 per subject in 25 subjects | Partial (`feat/jamb-question-bank`) | 1,910 written, 0 approved. In School Box as drafts (`feat/school-box-question-bank`). `GradePath-Question-Bank/reports/tracker.md` |
 
 ## Site redesign (owner request, 17 Dec, `feat/site-redesign`)
 
@@ -88,8 +100,8 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 ## School SaaS platform (roadmap section 11)
 
 Owner decisions and the full plan: `docs/SAAS_TRANSFORMATION_AUDIT.md`. Nothing below is switched on in production:
-school features stay off until the owner applies Postgres migrations 004–008, moves `DATABASE_URL` to the
-restricted `gradepath_app` role and sets `GRADEPATH_SCHOOLS=on` (`docs/PHASE_3_SCHOOL_BOX_SYNC.md`).
+migrations 004–009 are on production since 21 Dec 2026 and the site connects as the restricted `gradepath_app` role; school
+features stay off until the owner extends backups and sets `GRADEPATH_SCHOOLS=on` (`docs/PHASE_3_SCHOOL_BOX_SYNC.md`).
 
 | Phase | Status | Where |
 |---|---|---|
@@ -97,10 +109,11 @@ restricted `gradepath_app` role and sets `GRADEPATH_SCHOOLS=on` (`docs/PHASE_3_S
 | 1. Tenancy foundation (schools, memberships, audit log, RLS) | Done (merged) | `migrations/postgres/004_tenancy.*`, `server/tenancy*.mjs`, `docs/TENANCY.md` |
 | 2. School management core (terms, classes, subjects, enrolment, staff invites) | Done (merged), not deployed | `migrations/postgres/006_school_core.*`, `server/school-core.mjs`, records sections in `school-admin-ui.js`, box roster down-sync. `docs/PHASE_2_SCHOOL_CORE.md` |
 | 3. School Box identity and result sync | Done (merged), not deployed | `migrations/postgres/005_school_devices.*`, `server/devices.mjs`, school/device routes in `server.mjs`, `school-admin-ui.js`, `school-box/src/cloud.js`, box window "GradePath cloud". Class-list down-sync added in Phase 2. `docs/PHASE_3_SCHOOL_BOX_SYNC.md` |
-| 4. Academic management (assessments, grades, scores, School Box marks into CA, broadsheet, positions, locks, report cards) | Done on branch, not deployed | `migrations/postgres/007_academics.*`, `server/results-calc.mjs`, `server/academics.mjs`, `academics-ui.js`. `docs/PHASE_4_ACADEMICS.md` |
-| 6. Parent and guardian portal (consented links, published report cards, notifications, access log) | Done on branch, not deployed | `migrations/postgres/008_guardians.*`, `server/guardians.mjs`, `parents-ui.js` (Parents page and For schools sections). `docs/PHASE_6_PARENT_PORTAL.md` |
-| 7. Academic intelligence | Not started | |
-| 8. Platform super-admin | Not started | |
+| 6. Parent and guardian portal (consented links, published report cards, notifications, access log) | Done (merged) | `migrations/postgres/008_guardians.*`, `server/guardians.mjs`, `parents-ui.js` (Parents page and For schools sections). `docs/PHASE_6_PARENT_PORTAL.md` |
+| Neon production hardening (least-privilege role, role-aware RLS, Argon2id, TLS, timeouts, backups, performance) | Done on branch; verified on Neon `staging`; **migrations 004–009 applied to production 21 Dec 2026**; site uses `gradepath_app` since 21 Dec; **NO-GO for `GRADEPATH_SCHOOLS=on`** until backups are extended | `migrations/postgres/009_*`, `docs/NEON_PRODUCTION_SETUP.md`, `docs/PRODUCTION_DATABASE_SECURITY.md`, `docs/PRODUCTION_VERIFICATION_REPORT.md`, `docs/DATABASE_BACKUP_AND_RECOVERY.md`, `docs/DATABASE_PERFORMANCE.md` |
+| 4. Academic management (assessments, grades, scores, School Box marks into CA, broadsheet, positions, locks, report cards) | Done (merged) | `migrations/postgres/007_academics.*`, `server/results-calc.mjs`, `server/academics.mjs`, `academics-ui.js`. `docs/PHASE_4_ACADEMICS.md` |
+| 7. Academic intelligence | Done on `feat/phase-7-academic-intelligence`, not deployed: weak topics (School Box answers), at-risk students, class trend. Thresholds are defaults awaiting the owner | `server/intelligence*.mjs`, `insights-ui.js`, `test/intelligence.test.mjs` |
+| 8. Platform super-admin | Done on `feat/phase-8-platform-admin` (stacked on Phase 7), not deployed: school list with counts, suspend and reactivate. No billing or revenue (prices undecided) | `server/platform.mjs`, `platform-ui.js`, `test/platform.test.mjs` |
 | School billing (monthly tiers; ₦1,000/week for students outside a school) | Not started | Pricing copy unchanged; monthly student plan still to confirm |
 ## Content rules check
 

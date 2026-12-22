@@ -88,4 +88,4 @@ Backups are safe to take during an exam.
 
 ## Data and privacy
 All data stays on the server PC (and your backups). Nothing is sent to the internet. Student PINs and staff
-PINs are stored hashed. Cloud sync of results is planned and will be opt-in.
+PINs are stored hashed. Results go online only if you link the box to your school on GradePath.

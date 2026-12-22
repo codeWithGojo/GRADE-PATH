@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 import { createServer } from "../src/server.js";
 
 const require = createRequire(import.meta.url);
@@ -24,12 +25,16 @@ test("staff page: create a JAMB mock, open it, watch a student, pause, extend, c
     await staff.goto(base + "/admin.html");
     await staff.fill("#login-id", "adm-1");
     await staff.fill("#login-pin", "135790");
-    await staff.click("#login-form button");
+    await staff.click("#login-form button[type=submit]");
+    await staff.waitForSelector("#overview-stats .stat");
+    await staff.click("#nav a[href='#/exams']");
+    await staff.click("#new-exam");
     await staff.waitForSelector("#c-subjects input");
     await staff.fill("#c-title", "SS3 JAMB Mock 1");
     await staff.selectOption("#c-template", "jamb");
-    for (const subject of ["Use of English", "Mathematics", "Physics", "Biology"]) await staff.check(`#c-subjects input[value="${subject}"]`);
-    await staff.click("#create-form button");
+    assert.equal(await staff.isDisabled('#c-subjects input[value="Use of English"]'), true, "Use of English is compulsory");
+    for (const subject of ["Mathematics", "Physics", "Biology"]) await staff.check(`#c-subjects input[value="${subject}"]`);
+    await staff.click("#create-form button[type=submit]");
     await staff.waitForSelector("#exam-rows tr");
     assert.match(await staff.textContent("#exam-rows"), /SS3 JAMB Mock 1.*draft/s);
     await staff.click("#exam-rows button:has-text('Live room')");
@@ -40,8 +45,11 @@ test("staff page: create a JAMB mock, open it, watch a student, pause, extend, c
     await phone.goto(base + "/");
     await phone.fill("#login-id", "SS3-001");
     await phone.fill("#login-pin", "4821");
-    await phone.click("#login-form button");
+    await phone.click("#login-form button[type=submit]");
     await phone.click("#exam-list button");
+    // Every subject starts ticked for a JAMB mock, so the student picks three to go with Use of English.
+    for (const subject of ["Mathematics", "Physics", "Biology"]) await phone.check(`#choose-list input[value="${subject}"]`);
+    await phone.click("#choose-start");
     await phone.waitForSelector(".option");
     await phone.keyboard.press("a");
 
@@ -53,7 +61,9 @@ test("staff page: create a JAMB mock, open it, watch a student, pause, extend, c
     await staff.waitForFunction(() => /EXAM PAUSED/.test(document.getElementById("live-summary").textContent));
     await staff.click("#live-actions button:has-text('Resume everyone')");
     await staff.click("#live-actions button:has-text('Close exam')");
+    await staff.click("#confirm-yes");
     await staff.waitForFunction(() => /1 submitted/.test(document.getElementById("live-summary").textContent));
+    await staff.click("#nav a[href='#/exams']");
     await staff.click("#exam-rows button:has-text('Results')");
     await staff.waitForSelector("#result-rows tr");
     assert.match(await staff.textContent("#result-rows"), /1\s*Ada\s*SS3-001\s*\d+ \/ 400/);
@@ -78,15 +88,17 @@ test("staff page: import a class from Excel and print login cards", { skip: !chr
     await page.goto(base + "/admin.html");
     await page.fill("#login-id", "TCH-1");
     await page.fill("#login-pin", "135790");
-    await page.click("#login-form button");
+    await page.click("#login-form button[type=submit]");
+    await page.click("#nav a[href='#/students']");
+    await page.click("#open-import");
     await page.waitForSelector("#import-file");
     // The fixture has a row with no name, so the first import is refused with a clear message.
-    await page.setInputFiles("#import-file", new URL("./fixtures/students.xlsx", import.meta.url).pathname);
-    await page.click("#import-form button");
+    await page.setInputFiles("#import-file", fileURLToPath(new URL("./fixtures/students.xlsx", import.meta.url)));
+    await page.click("#import-form button[type=submit]");
     await page.waitForSelector("#import-status.error");
     assert.match(await page.textContent("#import-status"), /row 6: no name/);
     await page.setInputFiles("#import-file", { name: "ss3.csv", mimeType: "text/csv", buffer: Buffer.from("Name,Class\nAdaeze Okafor,SS3 Gold\nBayo Adeyemi,SS3 Gold\n") });
-    await page.click("#import-form button");
+    await page.click("#import-form button[type=submit]");
     await page.waitForSelector(".login-card");
     assert.equal(await page.locator(".login-card").count(), 2);
     assert.match(await page.textContent(".login-cards"), /SS3GOLD-001.*SS3GOLD-002/s);
@@ -116,13 +128,16 @@ test("staff page: import a question sheet and use it in the exam builder", { ski
     await page.goto(base + "/admin.html");
     await page.fill("#login-id", "TCH-1");
     await page.fill("#login-pin", "135790");
-    await page.click("#login-form button");
+    await page.click("#login-form button[type=submit]");
+    await page.click("#nav a[href='#/questions']");
     await page.waitForSelector("#qimport-file");
     assert.match(await page.getAttribute("#question-template", "href"), /^data:text\/csv/);
     const sheet = "Subject,Topic,Question,A,B,C,D,Answer,Explanation\nAgricultural Science,Soil,Which soil holds most water?,Sandy,Clay,Loamy,Gravel,B,Clay particles are small.\n";
     await page.setInputFiles("#qimport-file", { name: "agric.csv", mimeType: "text/csv", buffer: Buffer.from(sheet) });
-    await page.click("#qimport-form button");
+    await page.click("#qimport-form button[type=submit]");
     await page.waitForFunction(() => /Imported 1 question\./.test(document.getElementById("qimport-status").textContent));
+    assert.match(await page.textContent("#question-rows"), /Agricultural Science/);
+    await page.goto(base + "/admin.html#/new-exam");
     await page.waitForSelector('#c-subjects input[value="Agricultural Science"]');
     assert.deepEqual(errors, []);
   } finally {

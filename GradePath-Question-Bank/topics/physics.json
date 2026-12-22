@@ -1,0 +1,281 @@
+{
+  "subject": "Physics",
+  "code": "PHY",
+  "slug": "physics",
+  "target": 800,
+  "topics": [
+    {
+      "code": "PHY-1",
+      "title": "Measurements and units",
+      "target": 29,
+      "syllabus_heading": "MEASUREMENTS AND UNITS",
+      "syllabus_pdf_page": 1
+    },
+    {
+      "code": "PHY-2",
+      "title": "Scalars and vectors",
+      "target": 22,
+      "syllabus_heading": "Scalars and Vectors",
+      "syllabus_pdf_page": 2
+    },
+    {
+      "code": "PHY-3",
+      "title": "Motion",
+      "target": 43,
+      "syllabus_heading": "Motion",
+      "syllabus_pdf_page": 3
+    },
+    {
+      "code": "PHY-4",
+      "title": "Gravitational field",
+      "target": 22,
+      "syllabus_heading": "Gravitational field",
+      "syllabus_pdf_page": 4
+    },
+    {
+      "code": "PHY-5",
+      "title": "Equilibrium of forces",
+      "target": 22,
+      "syllabus_heading": "Equilibrium of Forces",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "PHY-6",
+      "title": "Work, energy and power",
+      "target": 29,
+      "syllabus_heading": "Work, Energy and Power",
+      "syllabus_pdf_page": 5
+    },
+    {
+      "code": "PHY-7",
+      "title": "Friction",
+      "target": 14,
+      "syllabus_heading": "Friction",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "PHY-8",
+      "title": "Simple machines",
+      "target": 22,
+      "syllabus_heading": "Simple Machines",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "PHY-9",
+      "title": "Elasticity",
+      "target": 14,
+      "syllabus_heading": "Elasticity",
+      "syllabus_pdf_page": 6
+    },
+    {
+      "code": "PHY-10",
+      "title": "Pressure",
+      "target": 22,
+      "syllabus_heading": "Pressure",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "PHY-11",
+      "title": "Liquids at rest",
+      "target": 22,
+      "syllabus_heading": "Liquids At Rest",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "PHY-12",
+      "title": "Temperature and its measurement",
+      "target": 14,
+      "syllabus_heading": "Temperature and Its Measurement",
+      "syllabus_pdf_page": 7
+    },
+    {
+      "code": "PHY-13",
+      "title": "Thermal expansion",
+      "target": 22,
+      "syllabus_heading": "Thermal Expansion",
+      "syllabus_pdf_page": 8
+    },
+    {
+      "code": "PHY-14",
+      "title": "Gas laws",
+      "target": 22,
+      "syllabus_heading": "Gas Laws",
+      "syllabus_pdf_page": 8
+    },
+    {
+      "code": "PHY-15",
+      "title": "Quantity of heat",
+      "target": 22,
+      "syllabus_heading": "Quantity of Heat",
+      "syllabus_pdf_page": 8
+    },
+    {
+      "code": "PHY-16",
+      "title": "Change of state",
+      "target": 22,
+      "syllabus_heading": "Change of State",
+      "syllabus_pdf_page": 9
+    },
+    {
+      "code": "PHY-17",
+      "title": "Vapours",
+      "target": 14,
+      "syllabus_heading": "Vapours",
+      "syllabus_pdf_page": 9
+    },
+    {
+      "code": "PHY-18",
+      "title": "Structure of matter and kinetic theory",
+      "target": 14,
+      "syllabus_heading": "Structure of Matter and Kinetic Theory",
+      "syllabus_pdf_page": 9
+    },
+    {
+      "code": "PHY-19",
+      "title": "Heat transfer",
+      "target": 14,
+      "syllabus_heading": "Heat Transfer",
+      "syllabus_pdf_page": 10
+    },
+    {
+      "code": "PHY-20",
+      "title": "Waves",
+      "target": 29,
+      "syllabus_heading": "Waves",
+      "syllabus_pdf_page": 10
+    },
+    {
+      "code": "PHY-21",
+      "title": "Propagation of sound waves",
+      "target": 14,
+      "syllabus_heading": "Propagation of Sound Waves",
+      "syllabus_pdf_page": 11
+    },
+    {
+      "code": "PHY-22",
+      "title": "Characteristics of sound waves",
+      "target": 22,
+      "syllabus_heading": "Characteristics of Sound Waves",
+      "syllabus_pdf_page": 11
+    },
+    {
+      "code": "PHY-23",
+      "title": "Light energy",
+      "target": 14,
+      "syllabus_heading": "Light Energy",
+      "syllabus_pdf_page": 11
+    },
+    {
+      "code": "PHY-24",
+      "title": "Reflection of light at plane and curved surfaces",
+      "target": 22,
+      "syllabus_heading": "Reflection of Light at Plane and Curved",
+      "syllabus_pdf_page": 12
+    },
+    {
+      "code": "PHY-25",
+      "title": "Refraction of light",
+      "target": 29,
+      "syllabus_heading": "Refraction of Light Through",
+      "syllabus_pdf_page": 12
+    },
+    {
+      "code": "PHY-26",
+      "title": "Optical instruments",
+      "target": 14,
+      "syllabus_heading": "Optical Instruments",
+      "syllabus_pdf_page": 13
+    },
+    {
+      "code": "PHY-27",
+      "title": "Dispersion of light and electromagnetic spectrum",
+      "target": 14,
+      "syllabus_heading": "Dispersion of light and colours",
+      "syllabus_pdf_page": 13
+    },
+    {
+      "code": "PHY-28",
+      "title": "Electrostatics",
+      "target": 22,
+      "syllabus_heading": "Electrostatics",
+      "syllabus_pdf_page": 13
+    },
+    {
+      "code": "PHY-29",
+      "title": "Capacitors",
+      "target": 14,
+      "syllabus_heading": "Capacitors",
+      "syllabus_pdf_page": 14
+    },
+    {
+      "code": "PHY-30",
+      "title": "Electric cells",
+      "target": 14,
+      "syllabus_heading": "Electric Cells",
+      "syllabus_pdf_page": 14
+    },
+    {
+      "code": "PHY-31",
+      "title": "Current electricity",
+      "target": 36,
+      "syllabus_heading": "Current Electricity",
+      "syllabus_pdf_page": 14
+    },
+    {
+      "code": "PHY-32",
+      "title": "Electrical energy and power",
+      "target": 22,
+      "syllabus_heading": "Electrical Energy and Power",
+      "syllabus_pdf_page": 15
+    },
+    {
+      "code": "PHY-33",
+      "title": "Magnets and magnetic fields",
+      "target": 14,
+      "syllabus_heading": "Magnets and Magnetic Fields",
+      "syllabus_pdf_page": 15
+    },
+    {
+      "code": "PHY-34",
+      "title": "Force on a current-carrying conductor",
+      "target": 14,
+      "syllabus_heading": "Force on a Current-Carrying Conductor",
+      "syllabus_pdf_page": 16
+    },
+    {
+      "code": "PHY-35",
+      "title": "Electromagnetic induction",
+      "target": 22,
+      "syllabus_heading": "Electromagnetic Induction",
+      "syllabus_pdf_page": 16
+    },
+    {
+      "code": "PHY-36",
+      "title": "Simple a.c. circuits",
+      "target": 22,
+      "syllabus_heading": "Simple A. C. Circuits",
+      "syllabus_pdf_page": 17
+    },
+    {
+      "code": "PHY-37",
+      "title": "Conduction of electricity through liquids and gases",
+      "target": 14,
+      "syllabus_heading": "Conduction of Electricity Through",
+      "syllabus_pdf_page": 17
+    },
+    {
+      "code": "PHY-38",
+      "title": "Elementary modern physics",
+      "target": 29,
+      "syllabus_heading": "Elementary Modern Physics",
+      "syllabus_pdf_page": 17
+    },
+    {
+      "code": "PHY-39",
+      "title": "Introductory electronics",
+      "target": 14,
+      "syllabus_heading": "Introductory Electronics",
+      "syllabus_pdf_page": 18
+    }
+  ]
+}

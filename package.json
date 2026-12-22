@@ -12,6 +12,7 @@
     "test": "node --test \"test/*.test.mjs\"",
     "build": "node scripts/build.mjs",
     "lint": "node scripts/lint.mjs",
+    "qbank": "node scripts/qbank/report.mjs",
     "smoke": "node scripts/smoke-pages.cjs",
     "migrate:postgres": "node scripts/migrate-postgres.mjs"
   },

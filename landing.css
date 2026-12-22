@@ -35,7 +35,7 @@
 /* ---------- Header ---------- */
 .lp-header { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 76px; padding: env(safe-area-inset-top) var(--lp-pad) 0; background: transparent; border-bottom: 1px solid transparent; transition: background-color var(--dur-3) var(--ease-out), border-color var(--dur-3) var(--ease-out); }
 .lp-header.is-scrolled { background: rgb(11 11 12 / .86); backdrop-filter: saturate(1.4) blur(14px); border-bottom-color: var(--black-line); }
-.lp-header .wordmark { font-size: 1.4rem; }
+.lp-header .gp-logo { height: 34px; }
 .lp-links { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 36px); font-size: .92rem; }
 .lp-links a { position: relative; display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--on-dark-muted); }
 .lp-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--dur-2) var(--ease-out); }
@@ -214,7 +214,8 @@
 /* ---------- lp-footer ---------- */
 .lp-footer { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)); gap: 32px 24px; padding: clamp(48px, 6vw, 80px) var(--lp-pad) calc(28px + env(safe-area-inset-bottom)); background: var(--black); color: var(--on-dark-muted); font-size: var(--text-sm); }
 .lp-footer-brand { display: grid; gap: 12px; align-content: start; }
-.lp-footer-brand .wordmark { color: #fff; }
+.lp-footer-brand .wordmark, .lp-footer-brand .wordmark:hover { color: #f8f7f3; }
+.lp-footer-brand .lp-tagline { color: #f8f7f3; font-weight: 600; }
 .lp-footer-brand p { max-width: 36ch; }
 .lp-footer nav { display: grid; gap: 2px; align-content: start; }
 .lp-footer h2 { margin-bottom: 8px; color: #fff; font: 650 var(--text-xs) var(--font-body); letter-spacing: var(--tracking-label); text-transform: uppercase; }

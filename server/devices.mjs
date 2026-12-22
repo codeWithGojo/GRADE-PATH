@@ -49,7 +49,7 @@ export function checkResult(item, now) {
   return { row };
 }
 
-export function createDevices(tenancy, { now = () => Date.now(), newId = () => randomUUID(), code = newCode, secret = () => randomBytes(32).toString("base64url") } = {}) {
+export function createDevices(tenancy, { now = () => Date.now(), newId = () => randomUUID(), code = newCode, secret = () => randomBytes(32).toString("base64url"), limits = null } = {}) {
   /* School owner/admin: a new device and its one-time link code (valid 24 hours). */
   async function issue(user, schoolId, input = {}) {
     const name = clean(input.name, 80).replace(/\s+/g, " ");
@@ -57,6 +57,7 @@ export function createDevices(tenancy, { now = () => Date.now(), newId = () => r
     const plain = code();
     const at = now();
     const device = await tenancy.inSchool(user.id, schoolId, ADMINS, async tx => {
+      await limits?.check(tx, schoolId, "devices", 1);
       const id = newId();
       await tx.insert(schoolDevices).values({ id, schoolId, name, createdBy: user.id, createdAt: at });
       await tx.insert(deviceCredentials).values({ deviceId: id, schoolId, provisionHash: hash(normalCode(plain)), provisionExpiresAt: at + CODE_LIFETIME });

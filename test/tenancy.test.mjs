@@ -21,10 +21,8 @@ async function freshDatabase({ appRole = true } = {}) {
   await pg.query("UPDATE gradepath.users SET role = 'admin' WHERE id = 'u-staff'");
   if (appRole) {
     // What production must use: a plain role, no superuser, no BYPASSRLS (docs/TENANCY.md).
-    await pg.exec(`CREATE ROLE gradepath_app NOLOGIN NOSUPERUSER NOBYPASSRLS;
-      GRANT USAGE ON SCHEMA gradepath TO gradepath_app;
-      GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA gradepath TO gradepath_app;
-      SET ROLE gradepath_app;`);
+    // The role and its grants come from migration 009, exactly as in production.
+    await pg.exec("SET ROLE gradepath_app");
   }
   let n = 0;
   const db = drizzle(pg, { schema: tenancySchema });
@@ -117,11 +115,12 @@ test("inside school A, writes to school B are blocked by the database", async ()
 });
 
 test("the audit log can't be edited or deleted", async () => {
-  const result = await ctx.tenancy.inSchool("u-owner-a", schoolA.id, ["owner"], async tx => ({
-    updated: await tx.update(auditLog).set({ action: "changed" }).returning(),
-    deleted: await tx.delete(auditLog).returning()
-  }));
-  assert.deepEqual(result, { updated: [], deleted: [] });
+  // No UPDATE/DELETE privilege for the app role (migration 009), on top of having no update/delete policy (004).
+  const denied = error => /permission denied/.test(error.cause?.message ?? error.message);
+  await assert.rejects(ctx.tenancy.inSchool("u-owner-a", schoolA.id, ["owner"], tx => tx.update(auditLog).set({ action: "changed" }).returning()), denied);
+  await assert.rejects(ctx.tenancy.inSchool("u-owner-a", schoolA.id, ["owner"], tx => tx.delete(auditLog).returning()), denied);
+  const kept = await ctx.tenancy.inSchool("u-owner-a", schoolA.id, ["owner"], tx => tx.select().from(auditLog));
+  assert.ok(kept.length > 0 && kept.every(row => row.action !== "changed"));
 });
 
 test("membership and role are checked; a missing school looks the same as a forbidden one", async () => {
