@@ -31,6 +31,7 @@ const problems = [];
 async function open(who, path, options = {}) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, ...options });
   if (who) { const [name, value] = who.cookie.split("="); await context.addCookies([{ name, value, url: base }]); }
+  if (options.colorScheme === "dark") await context.addInitScript(() => localStorage.setItem("gradepath-theme", "dark"));
   const page = await context.newPage();
   page.on("pageerror", e => problems.push(path + ": " + e.message));
   page.on("console", m => { if (m.type() === "error" && !/Failed to load resource|ERR_INTERNET/.test(m.text())) problems.push(path + ": " + m.text()); });
@@ -110,7 +111,7 @@ try {
   await tab(c, "Sessions"); d = await openMore(c, "Schedule a session"); const soon = new Date(Date.now() + 120_000); await d.getByLabel("Starts").fill(new Date(soon - soon.getTimezoneOffset() * 60_000).toISOString().slice(0, 16)); await send(d, "Schedule"); await c.waitForTimeout(400); await settle(c); await shot(c, "centre-sessions"); step("a session is scheduled");
   const x = await open(null, "/exam-hall?centre=ibadan-hub"); await x.locator("#exam-body").getByLabel(/Full name/).fill("Uche Eze"); await x.locator("#exam-body").getByLabel("Phone").fill("08031111111"); await x.locator("#exam-body").getByLabel(/may use these details/).check(); await x.getByRole("button", { name: "Book my seat" }).click(); const examCode = await x.locator(".ws-code code").innerText(); step("a candidate books a seat");
   await send(c.locator("#centres-body"), "Open"); await c.waitForTimeout(300); await settle(c); for (const b of ["Identity checked", "Check in", "Start the session"]) { await send(c.locator("#centres-body"), b); await c.waitForTimeout(400); await settle(c); }
-  await x.locator("#exam-body").getByLabel("Your exam code").fill(examCode); await x.getByRole("button", { name: "Enter", exact: true }).click(); await x.getByRole("button", { name: "Start my exam" }).click(); await x.locator("#exam-body .cbt-question").waitFor(); await shot(x, "exam");
+  await x.locator("#exam-body").getByLabel("Your exam code").fill(examCode); await x.getByRole("button", { name: "Enter", exact: true }).click(); await x.getByRole("button", { name: "Start my exam" }).click(); await x.locator("#exam-body .cbt-question").waitFor(); assert.equal(await x.locator(".sidebar").isVisible(), false, "no study menu during an exam"); await shot(x, "exam");
   await x.keyboard.press("b"); await x.waitForTimeout(1300); assert.equal(await x.locator("#exam-body .cbt-save").innerText(), "All answers saved"); step("an answer is saved with the keyboard");
   await x.context().setOffline(true); await x.keyboard.press("n"); await x.keyboard.press("b"); await x.waitForTimeout(1300); assert.match(await x.locator("#exam-body .cbt-save").innerText(), /1 answer waiting/); await x.context().setOffline(false); await x.waitForFunction(() => document.querySelector("#exam-body .cbt-save").textContent === "All answers saved", null, { timeout: 8000 }); step("the connection drops, the answer waits, then sends itself");
   await x.reload(); await x.locator("#exam-body .cbt-question").waitFor(); assert.equal(await x.locator("#exam-body .cbt-grid .answered").count(), 2); step("a refresh brings the exam back with both answers");

@@ -583,3 +583,12 @@ meter::-moz-meter-bar { background: var(--accent); }
 .ws-price .help { font-size: var(--text-sm); font-weight: 400; }
 #school-ops, #organisations { margin-top: 18px; }
 @media (max-width: 760px) { #exam-body .cbt-main { grid-template-columns: 1fr; } #exam-body .cbt-side { position: static; } }
+@media (min-width: 900px) { .ws-tabs { flex-wrap: wrap; overflow: visible; } }
+/* While an exam is being written the study menu, tutor and page heading are out of the way. */
+.shell:has(#exam:not([hidden]) .cbt-question) { display: block; }
+.shell:has(#exam:not([hidden]) .cbt-question) :is(.sidebar, .topbar, .phone-dock, #exam .page-heading),
+body:has(#exam:not([hidden]) .cbt-question) :is(.workspace-footer, .phone-dock, #back-to-top) { display: none; }
+#exam-body .cbt-bar { top: 0; }
+#exam-body .cbt-side { top: 72px; }
+/* Staff of a school on GradePath see their school, not the sales page. */
+#schools:has(#school-ops:not([hidden])) > :is(.notice, .split) { display: none; }
