@@ -14,6 +14,8 @@ contextBridge.exposeInMainWorld("box", {
   backup: choose => ipcRenderer.invoke("box:backup", choose),
   setTheme: (choice, dark) => ipcRenderer.invoke("box:set-theme", choice, dark),
   openStaff: () => ipcRenderer.invoke("box:open-staff"),
+  aiStatus: () => ipcRenderer.invoke("box:ai-status"),
+  saveAiKey: key => ipcRenderer.invoke("box:ai-key", key),
   cloudStatus: () => ipcRenderer.invoke("box:cloud-status"),
   cloudLink: input => ipcRenderer.invoke("box:cloud-link", input),
   cloudSync: () => ipcRenderer.invoke("box:cloud-sync"),

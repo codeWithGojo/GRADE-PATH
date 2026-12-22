@@ -3,7 +3,7 @@
   "use strict";
   const C = window.GradePathCore;
   const catalog = window.GradePathCatalog;
-  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  if (!window.GradePathBox && "serviceWorker" in navigator && location.protocol !== "file:") {
     window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
   }
   const byId = id => document.getElementById(id);
@@ -388,7 +388,7 @@
   function useQuota(kind) {
     let storage = null;
     try { storage = window.localStorage; } catch { /* private mode */ }
-    const plus = Boolean(window.GP?.online?.session?.()?.account?.billing?.active);
+    const plus = Boolean(window.GradePathBox || window.GP?.online?.session?.()?.account?.billing?.active);
     return window.GradePathQuota.tryUse(kind, { storage, plus });
   }
 

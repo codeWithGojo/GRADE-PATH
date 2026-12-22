@@ -9,10 +9,11 @@ import { createCloudSync } from "./cloud.js";
 
 const AUTO_BACKUP_MS = 10 * 60_000;
 
-export function createController({ databasePath, port = 3000, host = "0.0.0.0", interfaces, clock = () => Date.now(), withQuestionPack = true, cloud: cloudOptions = {}, autoSync = true } = {}) {
-  let box = createServer({ databasePath, clock, withQuestionPack });
+export function createController({ databasePath, port = 3000, host = "0.0.0.0", interfaces, clock = () => Date.now(), withQuestionPack = true, cloud: cloudOptions = {}, autoSync = true, siteDir } = {}) {
+  let box = createServer({ databasePath, clock, withQuestionPack, siteDir });
   /* GradePath cloud link (Phase 3). Runs whether or not the exam server is on; exams never depend on it. */
   const cloud = createCloudSync({ service: box.service, clock, ...cloudOptions });
+  box.assistant.connect({ cloud, protect: cloudOptions.protect, unprotect: cloudOptions.unprotect });
   if (autoSync) cloud.startAuto();
   /* What the staff page may know about this computer: no folder paths, addresses or link details. */
   box.systemStatus = () => {
@@ -27,6 +28,8 @@ export function createController({ databasePath, port = 3000, host = "0.0.0.0", 
     try {
       http = await box.listen(port, host);
       startedAt = clock();
+      const examPort = http.address().port;
+      await box.study.listen(port ? port + 1 : 0, host, examPort);
       lastError = "";
       if (backupFolder) scheduleBackups();
     } catch (error) {
@@ -39,6 +42,7 @@ export function createController({ databasePath, port = 3000, host = "0.0.0.0", 
   async function stop() {
     if (!http) return status();
     clearInterval(autoTimer);
+    await box.study.close();
     await new Promise(resolve => http.close(resolve));
     http = null; startedAt = null;
     return status();
@@ -55,7 +59,7 @@ export function createController({ databasePath, port = 3000, host = "0.0.0.0", 
       running: Boolean(http), port: listening || port, startedAt, addresses, studentUrl: addresses[0]?.url || null,
       needsAdmin: box.service.staffCount() === 0, health: { ...box.service.health(), diskFreeBytes: diskFreeBytes() },
       backup: { folder: backupFolder, last: lastBackup, recent: backupFolder ? listBackups(backupFolder).slice(0, 5) : [] },
-      error: lastError
+      error: lastError, study: box.study.state()
     };
   }
 
@@ -91,5 +95,5 @@ export function createController({ databasePath, port = 3000, host = "0.0.0.0", 
 
   async function close() { cloud.stopAuto(); await stop(); await box.close(); }
 
-  return { start, stop, status, createAdmin, listAdmins, resetAdminPin, backupNow, close, cloud, get service() { return box.service; } };
+  return { start, stop, status, createAdmin, listAdmins, resetAdminPin, backupNow, close, cloud, assistant: box.assistant, get service() { return box.service; } };
 }

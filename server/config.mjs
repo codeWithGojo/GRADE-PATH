@@ -44,7 +44,10 @@ export function settings(env = process.env) {
       inputPrice: env.AI_INPUT_USD_PER_MILLION ? Number(env.AI_INPUT_USD_PER_MILLION) : null,
       outputPrice: env.AI_OUTPUT_USD_PER_MILLION ? Number(env.AI_OUTPUT_USD_PER_MILLION) : null,
       plusLimit: int(env.AI_PLUS_LIMIT, 60, 1, 1000, "AI_PLUS_LIMIT"),
-      dailyLimit: int(env.AI_DAILY_LIMIT, 150, 1, 10000, "AI_DAILY_LIMIT")
+      dailyLimit: int(env.AI_DAILY_LIMIT, 150, 1, 10000, "AI_DAILY_LIMIT"),
+      /* School Boxes linked to GradePath: questions a day for one box, and for all boxes together. */
+      boxLimit: int(env.AI_BOX_LIMIT, 50, 0, 10000, "AI_BOX_LIMIT"),
+      boxTotalLimit: int(env.AI_BOX_TOTAL_LIMIT, 200, 0, 100000, "AI_BOX_TOTAL_LIMIT")
     },
     payment: {
       key: paymentKey, plan: paymentPlan, mode: paymentMode, graceDays: graceDaysFrom(env.BILLING_GRACE_DAYS),

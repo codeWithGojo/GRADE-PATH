@@ -56,6 +56,8 @@ app.whenReady().then(async () => {
       if (!row?.version) throw new Error("SQLite returned no version.");
       sqlite.close();
       const { Bank, CBT } = await import("../src/shared.js");
+      const { siteDir } = await import("../src/shared.js");
+      if (!siteDir()) throw new Error("The Study room site is missing from this package.");
       if (typeof Bank.normalizeQuestion !== "function" || !CBT) throw new Error("Shared question engine did not load.");
       console.log("Packaged better-sqlite3 opened and migrated successfully (SQLite " + row.version + ").");
       app.quit();
@@ -76,6 +78,8 @@ app.whenReady().then(async () => {
       unprotect: canEncrypt ? text => safeStorage.decryptString(Buffer.from(text, "base64")) : null
     }
   });
+  ipcMain.handle("box:ai-status", async () => controller.assistant.status());
+  ipcMain.handle("box:ai-key", async (event, key) => controller.assistant.saveKey(key));
   ipcMain.handle("box:cloud-status", async () => controller.cloud.status());
   ipcMain.handle("box:cloud-link", async (event, input) => {
     const state = await controller.cloud.link({ url: String(input?.url || ""), code: String(input?.code || "") });

@@ -69,3 +69,13 @@ dialog.wide { width: min(720px, calc(100vw - 32px)); } dialog .table-wrap { marg
   .sidebar, .topbar, .toast, .skip, .actions, .stats, #spread-card, .table button { display: none !important; } .shell { display: block; } #content { max-width: none; padding: 0; } .card { border: 0; } .table th { background: none; }
   body.printing-cards #cards-card > :not(.login-cards), body.printing-cards #students-card { display: none !important; } body.printing-cards .login-cards { grid-template-columns: repeat(3, 1fr); } .login-card { border-color: #000; }
 }
+
+/* Results by subject and marked papers (corrections) */
+.table td.num, .table th.num { text-align: right; white-space: nowrap; }
+label.inline { display: flex; align-items: center; gap: var(--space-2); font-weight: 500; }
+.subject-block { display: grid; gap: var(--space-3); margin-top: var(--space-5); }
+.marked { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius); }
+.marked ol { margin: 0; padding-left: 1.8em; list-style: upper-alpha; }
+.marked li.key { color: var(--good); font-weight: 700; } .marked li.picked-wrong { color: var(--bad); text-decoration: line-through; }
+.marked .why, .marked .passage { color: var(--ink-2); } .marked img { max-width: 100%; }
+@media print { body.printing-corrections #results-card { display: none !important; } .marked { break-inside: avoid; } }

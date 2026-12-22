@@ -166,6 +166,13 @@ export function createCloudSync({ service, fetch = globalThis.fetch, clock = () 
     return running;
   }
 
+  /* One study question for GradePath's AI. The box's secret proves the school; no student is named. */
+  async function tutor(prepared) {
+    const state = read(), secret = secretOf(state);
+    if (!secret || state.revoked) throw new Error("Link this box to GradePath first.");
+    return request(state.url + "/api/device/tutor", { method: "POST", secret, body: prepared });
+  }
+
   /* Hands over the new students' login cards once (for printing) and forgets them. */
   function takeCards() {
     const cards = newCards;
@@ -192,5 +199,5 @@ export function createCloudSync({ service, fetch = globalThis.fetch, clock = () 
 
   function stopAuto() { clearInterval(timer); timer = null; }
 
-  return { status, link, unlink, syncNow, retryFailed, startAuto, stopAuto, takeCards };
+  return { status, link, unlink, tutor, syncNow, retryFailed, startAuto, stopAuto, takeCards };
 }

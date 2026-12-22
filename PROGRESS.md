@@ -2,7 +2,20 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: the question bank in School Box (22 Dec 2026)
+## Latest checkpoint: Study room, assistant and installer download (22 Dec 2026)
+- **Branch:** `feat/school-box-complete` = `main` @ `a39681b` + `feat/school-box-results-corrections` + this work. Not pushed, not merged.
+- **Done:** School Box serves GradePath's study tools offline in a Study room (see `docs/SCHOOL_BOX_STUDY_ROOM.md`), with a study assistant
+  (school's own OpenAI key, or the GradePath link through `POST /api/device/tutor`, or library answers offline). It closes while any exam is open.
+  The site has `/download`, linked to the newest GitHub release. Results by subject and corrections work in the redesigned staff page.
+  The owner's account was made site admin in the production database (role only; no schema change).
+- **Not in the box on purpose:** accounts, payments, parents, school, centre and exam-hall pages: they need the online service.
+- **Exact next step:** owner's OK to push and open a pull request; merge; then bump `school-box/package.json` to **0.3.0** and push tag `school-box-v0.3.0`.
+  The download page lists the new features only when the published version is 0.3.0 or later (`data-from` in `index.html`).
+- **Open:** live AI needs an OpenAI key in Vercel or in School Box (costs money); no real AI call has been tested. Likely merge conflicts with
+  `feat/exam-speed-guide` in `school-box/public/index.html` and `student.css`, and with `feat/school-box-0.2.2`.
+- **Browser tests** need Playwright on `NODE_PATH`; without it they skip.
+
+## Earlier checkpoint: the question bank in School Box (22 Dec 2026)
 - **Branch:** `feat/school-box-question-bank`, cut from `main` @ `f523035`, pushed. Not merged.
 - **Done:** School Box now carries all 1,910 syllabus questions (2,062 with the built-in ones, 20 subjects), at the owner's request.
   They keep the "draft" label; the staff page shows how many are not yet reviewed. The website still gets published questions only (0).

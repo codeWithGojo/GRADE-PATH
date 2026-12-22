@@ -38,3 +38,10 @@ input { min-height: 48px; font-size: 1rem; } button { min-height: 48px; font-siz
 body.paused .options { opacity: .5; pointer-events: none; }
 dialog .actions button { flex: 1; }
 @media (max-width: 400px) { .bar { gap: var(--space-2); } .card { padding: var(--space-4); } }
+/* Corrections after the exam closes */
+.review-filter { display: flex; gap: var(--space-2); align-items: center; margin: var(--space-2) 0 var(--space-3); } .review-filter input { width: 22px; height: 22px; min-height: 22px; }
+.marked { margin: var(--space-3) 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius); }
+.marked-options { padding-left: 1.6em; list-style: upper-alpha; } .marked-options li { margin: 4px 0; }
+.marked-options li.key { color: var(--good); font-weight: 700; } .marked-options li.picked-wrong { color: var(--bad); text-decoration: line-through; }
+.marked .why { color: var(--ink-2); }
+.study-room { display: grid; justify-items: start; gap: var(--space-2); margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--line); }

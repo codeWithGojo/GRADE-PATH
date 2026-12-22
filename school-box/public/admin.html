@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="admin.css">
   <script src="pin-field.js" defer></script>
+  <script src="lib/bank.js" defer></script>
   <script src="admin.js" defer></script>
 </head>
 <body>
@@ -87,7 +88,7 @@
         <section class="view" data-view="live" hidden>
           <div class="card flush" id="live-card">
             <div class="card-head"><div><h2 id="live-title">Live room</h2><p class="status" id="live-summary" role="status"></p></div><div class="actions" id="live-actions"></div></div>
-            <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Student</th><th scope="col">Status</th><th scope="col">Answered</th><th scope="col">Now on</th><th scope="col">Time left or score</th><th scope="col">Warnings</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="live-rows"></tbody></table></div>
+            <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Student</th><th scope="col">Status</th><th scope="col">Answered</th><th scope="col" id="live-where">Now on</th><th scope="col">Time left or score</th><th scope="col">Warnings</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="live-rows"></tbody></table></div>
             <div class="empty" id="live-empty" hidden></div>
           </div>
         </section>
@@ -97,9 +98,14 @@
           <section class="card" id="spread-card" aria-labelledby="spread-title"><div class="card-head"><h2 id="spread-title">Spread of scores</h2><small>Papers in each 10% band</small></div><div class="columns-chart" id="spread"></div></section>
           <div class="card flush" id="results-card">
             <div class="card-head"><h2 id="results-title">Results</h2><div class="actions"><button type="button" id="export-results">Download CSV</button><button type="button" id="print-results">Print</button></div></div>
-            <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Position</th><th scope="col">Student</th><th scope="col">Login ID</th><th scope="col">Score</th><th scope="col">Percent</th></tr></thead><tbody id="result-rows"></tbody></table></div>
+            <div class="table-wrap"><table class="table"><thead><tr id="result-head"></tr></thead><tbody id="result-rows"></tbody></table></div>
             <div class="empty" id="results-empty" hidden></div>
           </div>
+          <section class="card" id="corrections-card" aria-labelledby="corrections-title" hidden>
+            <div class="card-head"><div><h2 id="corrections-title" tabindex="-1">Corrections</h2><p class="status" id="corrections-summary"></p></div><div class="actions"><button type="button" id="print-corrections">Print</button><button type="button" id="close-corrections">Close</button></div></div>
+            <label class="inline"><input type="checkbox" id="corrections-wrong"> Show only questions they got wrong or skipped</label>
+            <div id="corrections-body"></div>
+          </section>
         </section>
 
         <section class="view" data-view="students" hidden>
@@ -145,6 +151,16 @@
         <section class="view narrow" data-view="settings" hidden>
           <section class="card"><div class="card-head"><h2>Theme</h2></div><span data-theme-switch data-labels></span></section>
           <section class="card"><div class="card-head"><h2>Your account</h2></div><dl class="facts" id="account-facts"></dl></section>
+          <section class="card" id="study-card" aria-labelledby="study-title" hidden><div class="card-head"><h2 id="study-title">Study room</h2><span class="pill" id="study-state"></span></div>
+            <form id="study-form">
+              <p class="hint">Students open it from the exam page after they sign in. It closes by itself while any exam is open.</p>
+              <div class="checks"><label><input type="checkbox" id="st-room"> Study room</label><label><input type="checkbox" id="st-assistant"> Study assistant</label></div>
+              <label>AI questions for each student a day <input type="number" id="st-limit" min="1" max="200" required></label>
+              <p class="notice" id="st-route"></p>
+              <p class="status" id="study-status" role="status"></p>
+              <div class="actions"><button class="primary" type="submit">Save</button></div>
+            </form>
+          </section>
           <section class="card"><div class="card-head"><h2>Change your PIN</h2></div>
             <form id="pin-form">
               <input class="sr-only" id="p-user" autocomplete="username" tabindex="-1" aria-hidden="true" readonly>
