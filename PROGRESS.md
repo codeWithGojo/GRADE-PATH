@@ -3,11 +3,11 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: Self-Practice Centre (23 Dec 2026)
-- **Branch:** `feat/self-practice-centre`, pull request 30. Not merged.
+- **Branch:** `feat/self-practice-centre`, pull request 30, merged into `main` (`16f9196`) at the owner's request on 23 Dec 2026 and live. To undo: revert that merge commit.
 - **Done:** practice sets, timer, results, mistake notebook, bookmarks, performance, account sync, and an opt-in school and class leaderboard. See `docs/PRACTICE_CENTRE.md`.
 - **Database:** migration 013 is written and tested on in-process Postgres (PGlite) only. Not applied to any Neon database.
 - **Checked:** lint, 272 tests, build; the screens at 375 and 1280 px, light and dark, signed out and signed in, on a local server.
-- **Exact next step:** owner reviews pull request 30 and decides on merging. Then rehearse migrations 010 to 013 on a Neon branch.
+- **Exact next step:** rehearse migrations 010 to 013 on a Neon branch (owner). Start new work on a new branch from `main`.
 - **Open:** when to apply 010 to 013 in production (sync and the leaderboard wait for it); teacher review of the draft questions.
 
 ## Earlier checkpoint: public demo dashboards (22 Dec 2026)
