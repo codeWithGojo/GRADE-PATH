@@ -1,6 +1,6 @@
 name: School Box release
 
-# Publishes a School Box installer to GitHub Releases. Installed copies check this
+# Publishes the School Box and GradePath Student installers to GitHub Releases. Installed copies check this
 # and update themselves. To release: bump "version" in school-box/package.json,
 # commit, then push a tag such as school-box-v0.2.0 (it must match the version).
 on:
@@ -43,10 +43,15 @@ jobs:
         run: npm run release:win
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # The student app shares the tag and version. Its own update file is student.yml, so the two never update to each other.
+      - name: Build and upload GradePath Student
+        run: npm run release:student
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Publish the release
         run: |
           $names = (gh release view "$env:GITHUB_REF_NAME" --json assets | ConvertFrom-Json).assets.name
-          if (-not ($names -contains "latest.yml") -or -not ($names -like "*.exe")) { throw "The release is missing files: $names" }
+          if (-not ($names -contains "latest.yml") -or -not ($names -contains "student.yml") -or @($names -like "*.exe").Count -lt 2) { throw "The release is missing files: $names" }
           gh release edit "$env:GITHUB_REF_NAME" --draft=false --latest
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

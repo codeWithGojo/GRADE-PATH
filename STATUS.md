@@ -3,6 +3,18 @@
 Source of truth: "GradePath product roadmap" (Claude Doc). Audited 15 Dec 2026 against `main` @ `3c69a01`; Phase 1 rows updated for branch `feat/phase-1-exam-core`.
 Status words: **Done** (built and tested), **Partial** (some of it exists), **Not started**.
 
+## Study notes, School Box 0.3.2, GradePath Student and school branding (branch `feat/study-notes`, not merged or released)
+
+| Item | Status | Where |
+|---|---|---|
+| Study notes: 423 topics in 16 of 25 JAMB subjects | Done as drafts; needs teacher review | `notes/`, `/study-notes` |
+| Notes for Arabic, Art, French, Hausa, Home Economics, Igbo, Music, PHE, Yoruba | Not started | |
+| Formula library by topic, 82 calculators, physics and chemistry laws | Done | `formulas-more.js`, `notes-ui.js` |
+| Nigerian History: 53 stories | Done as drafts; needs a historian's review | `history-modern.js` |
+| GradePath Student app for Windows | Done; not released | `docs/STUDENT_APP_AND_BRANDING.md` |
+| School badge, name and colour in School Box and the student app | Done; needs an active plan | `docs/STUDENT_APP_AND_BRANDING.md` |
+| School badge on the website | Not started; needs a production schema change | |
+
 ## Self-Practice Centre (branch `feat/self-practice-centre`, pull request 30, merged and live)
 
 | Item | Status | Where |

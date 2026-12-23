@@ -5,7 +5,7 @@
 const NO_INTERNET = /ERR_(INTERNET|NETWORK|NAME|CONNECTION|ADDRESS|PROXY|TIMED|TUNNEL)|ENOTFOUND|EAI_AGAIN|ECONN|ENETUNREACH|EHOSTUNREACH|ETIMEDOUT/;
 const SIX_HOURS = 6 * 60 * 60_000;
 
-export function createUpdates({ updater, enabled, isServerRunning, onChange = () => {}, setTimer = setInterval }) {
+export function createUpdates({ updater, enabled, isServerRunning, onChange = () => {}, setTimer = setInterval, busy = "Stop the exam server first. Updates never install during an exam." }) {
   const state = { enabled: Boolean(enabled), status: enabled ? "idle" : "unavailable", version: null, percent: 0, error: null };
   const set = patch => { Object.assign(state, patch); onChange({ ...state }); };
 
@@ -32,7 +32,7 @@ export function createUpdates({ updater, enabled, isServerRunning, onChange = ()
 
   function install() {
     if (state.status !== "ready") throw new Error("No update is ready yet.");
-    if (isServerRunning()) throw new Error("Stop the exam server first. Updates never install during an exam.");
+    if (isServerRunning()) throw new Error(busy);
     updater.quitAndInstall(false, true);
     return { ...state };
   }

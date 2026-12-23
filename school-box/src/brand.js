@@ -1,13 +1,9 @@
 // The school's own name, colour and logo on student screens. An admin can design it at any time.
 // Students see it only while the school's GradePath plan is active; GradePath sends the end date each time this box syncs,
 // so it keeps working through days without internet and stops by itself when the plan ends.
-import { readFileSync } from "node:fs";
 import { ExamError } from "./exam-service.js";
-
-/* public/brand.js is a browser script inside an ES-module package, so it is loaded as CommonJS by hand. */
-const holder = { exports: {} };
-new Function("module", readFileSync(new URL("../public/brand.js", import.meta.url), "utf8"))(holder);
-export const Brand = holder.exports;
+import { Brand } from "./brand-rules.js";
+export { Brand };
 
 export function createBrand({ service, clock = () => Date.now() }) {
   const design = () => service.setting("brand") || null;
