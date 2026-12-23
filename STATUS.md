@@ -3,6 +3,13 @@
 Source of truth: "GradePath product roadmap" (Claude Doc). Audited 15 Dec 2026 against `main` @ `3c69a01`; Phase 1 rows updated for branch `feat/phase-1-exam-core`.
 Status words: **Done** (built and tested), **Partial** (some of it exists), **Not started**.
 
+## GradePath 2.0 (school ERP and separate Super Admin)
+
+| Item | Status | Where |
+|---|---|---|
+| Phase 1: audit and plan | Done | `docs/ERP_AUDIT_AND_PLAN.md` |
+| Phases 2 to 7 | Not started | Section 7 of the same file |
+
 ## Study notes, School Box 0.3.2, GradePath Student and school branding (branch `feat/study-notes`, merged and live)
 
 | Item | Status | Where |

@@ -2,7 +2,14 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: study notes, student app, school branding (23 Dec 2026)
+## Latest checkpoint: GradePath 2.0, Phase 1 audit (23 Dec 2026)
+- **Branch:** `feat/phase-1-erp-audit`, cut from `feat/study-notes`. Documents only; no product code or database change.
+- **Done:** audit, findings and phased plan in `docs/ERP_AUDIT_AND_PLAN.md`.
+- **Checked:** lint 208 files, build, 276 site tests; School Box 86 of 87 (one test is timing-sensitive and passes alone; desktop window test not run).
+- **Exact next step:** owner confirms the design in section 6. Then branch `feat/phase-2-foundation`: first stop "left" and "suspended" staff getting in (findings 1 and 5 together), then roles and campuses.
+- **Open:** section 8 of the audit (prices, question reviewer, email key, backups, Vercel project for Super Admin).
+
+## Earlier checkpoint: study notes, student app, school branding (23 Dec 2026)
 - **Branch:** `feat/study-notes`, merged into `main` (`b9ab7f0`) at the owner's request on 23 Dec 2026 and live. To undo: revert that merge commit.
 - **Released:** tag `school-box-v0.3.2` publishes the School Box and GradePath Student installers.
 - **Done:** study notes, formulas and laws by topic, 22 more history stories, all in School Box too; the assistant searches the notes offline;
