@@ -6,6 +6,7 @@ import { createAttendance } from "./attendance.mjs";
 import { createTimetable } from "./timetable.mjs";
 import { createCoursework } from "./coursework.mjs";
 import { createSchoolFinance } from "./school-finance.mjs";
+import { createFinanceOffice } from "./finance-office.mjs";
 import { createAccess } from "./school-access.mjs";
 import { createPortal } from "./school-portal.mjs";
 import { createProgrammes } from "./programmes.mjs";
@@ -22,7 +23,7 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
   const attendance = createAttendance(kit, guardians);
   const timetable = createTimetable(kit, guardians);
   const coursework = createCoursework(kit, guardians);
-  const finance = createSchoolFinance(kit, guardians);
+  const office = createFinanceOffice(kit), finance = createSchoolFinance(kit, guardians, office.ask);
   const programmes = createProgrammes(kit, academics), approvals = createApprovals(kit, academics);
   const portal = createPortal(kit, { guardians, academics, attendance, timetable, coursework, finance, programmes });
 
@@ -171,7 +172,24 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
       "POST invoices/:id/void": () => write(input => finance.voidInvoice(user, schoolId, itemId, input)),
       "POST invoices/:id/pay": async () => created(await write(input => finance.pay(user, schoolId, itemId, input))),
       "GET payments": () => finance.payments(user, schoolId, q),
-      "POST payments/:id/reverse": () => write(input => finance.reverse(user, schoolId, itemId, input)),
+      "GET finance-requests": () => office.requests(user, schoolId, q),
+      "POST finance-requests": async () => created(await write(input => office.request(user, schoolId, input))),
+      "POST finance-requests/:id/decision": () => write(input => office.decide(user, schoolId, itemId, input)),
+      "POST finance-requests/:id/cancel": () => write(() => office.cancel(user, schoolId, itemId)),
+      "POST finance-requests/:id/paid": () => write(input => office.markPaid(user, schoolId, itemId, input)),
+      "POST finance-requests/:id/end": () => write(() => office.endScholarship(user, schoolId, itemId)),
+      "GET finance-setup": () => office.setup(user, schoolId),
+      "POST finance-categories": async () => created(await write(input => office.addCategories(user, schoolId, input))),
+      "POST finance-categories/:id/archive": () => write(() => office.archiveCategory(user, schoolId, itemId)),
+      "POST vendors": async () => created(await write(input => office.saveVendor(user, schoolId, "", input))),
+      "POST vendors/:id": () => write(input => office.saveVendor(user, schoolId, itemId, input)),
+      "GET other-income": () => office.income(user, schoolId, q),
+      "POST other-income": async () => created(await write(input => office.addIncome(user, schoolId, input))),
+      "GET budgets": () => office.budgets(user, schoolId),
+      "POST budgets": async () => created(await write(input => office.saveBudget(user, schoolId, "", input))),
+      "GET budgets/:id": () => office.budget(user, schoolId, itemId),
+      "POST budgets/:id": () => write(input => office.saveBudget(user, schoolId, itemId, input)),
+      "GET statement": () => office.statement(user, schoolId, q),
       "POST reconcile": () => write(input => finance.reconcile(user, schoolId, input), 200_000),
       "GET fee-report": () => finance.report(user, schoolId, q),
       // Staff and messages
@@ -183,5 +201,5 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
     };
   }
 
-  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, portal, access, programmes, approvals } };
+  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, office, portal, access, programmes, approvals } };
 }

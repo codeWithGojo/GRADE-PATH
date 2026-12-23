@@ -54,7 +54,7 @@ export function createOrganisations(kit, { limits = null } = {}) {
         (SELECT count(*)::int FROM gradepath.attendance_marks a JOIN gradepath.attendance_registers r ON r.id = a.register_id WHERE a.school_id = s.id AND r.day >= ${since}::date) AS marks,
         (SELECT count(*)::int FROM gradepath.attendance_marks a JOIN gradepath.attendance_registers r ON r.id = a.register_id WHERE a.school_id = s.id AND r.day >= ${since}::date AND a.status IN ('present', 'late')) AS present,
         (SELECT coalesce(sum(i.total_kobo), 0)::bigint FROM gradepath.invoices i WHERE i.school_id = s.id AND i.status <> 'void') AS billed,
-        (SELECT coalesce(sum(p.amount_kobo), 0)::bigint FROM gradepath.fee_payments p WHERE p.school_id = s.id AND p.reversed_at IS NULL) AS paid
+        (SELECT coalesce(sum(gradepath.payment_kept(p.id, p.amount_kobo)), 0)::bigint FROM gradepath.fee_payments p WHERE p.school_id = s.id AND p.reversed_at IS NULL) AS paid
       FROM gradepath.schools s WHERE s.id IN (${inList(ids)})`));
     const campuses = list.map(l => { const s = found.find(x => x.id === l.school_id); return { linkId: l.link_id, schoolId: s.id, name: l.campus_name || s.name, school: s.name, status: s.status, students: s.students, staff: s.staff,
       attendance: s.marks ? Math.round(s.present / s.marks * 1000) / 10 : null, billed: num(s.billed), paid: num(s.paid), outstanding: num(s.billed) - num(s.paid), marks: s.marks, present: s.present }; });

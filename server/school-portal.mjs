@@ -72,7 +72,7 @@ export function createPortal(kit, { guardians, academics, attendance, timetable,
     if (access.can("attendance.manage") && term) out.attendance = await one(tx, sql`SELECT count(DISTINCT r.id)::int AS registers, count(m.student_id)::int AS marked, count(*) FILTER (WHERE m.status IN ('present', 'late'))::int AS present
       FROM gradepath.attendance_registers r JOIN gradepath.classes c ON c.id = r.class_id LEFT JOIN gradepath.attendance_marks m ON m.register_id = r.id WHERE r.school_id = ${schoolId} AND r.day = ${today} AND ${at(sql`c.campus_id`, "attendance.manage")}`);
     if (access.can("finance.report") && term) {
-      const money = await one(tx, sql`SELECT coalesce(sum(i.total_kobo), 0)::bigint AS billed, coalesce(sum((SELECT sum(p.amount_kobo) FROM gradepath.fee_payments p WHERE p.invoice_id = i.id AND p.reversed_at IS NULL)), 0)::bigint AS paid
+      const money = await one(tx, sql`SELECT coalesce(sum(i.total_kobo), 0)::bigint AS billed, coalesce(sum((SELECT sum(gradepath.payment_kept(p.id, p.amount_kobo)) FROM gradepath.fee_payments p WHERE p.invoice_id = i.id AND p.reversed_at IS NULL)), 0)::bigint AS paid
         FROM gradepath.invoices i WHERE i.term_id = ${term.id} AND i.status = 'open' AND ${at(sql`i.campus_id`, "finance.report")}`);
       out.fees = { billed: num(money.billed), paid: num(money.paid), outstanding: num(money.billed) - num(money.paid) };
     }

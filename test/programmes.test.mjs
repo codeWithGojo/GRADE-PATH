@@ -246,7 +246,7 @@ test("someone who entered marks or payments can still close their account after 
   await academics.setLock(vc, S, { classId: klass.id, status: "published" });
   await f.finance.addItem(vc, S, { name: "Tuition", amount: "1000" }); await f.finance.issue(vc, S, { classId: klass.id });
   const [invoice] = (await f.finance.invoices(vc, S, {})).invoices, { payment } = await f.finance.pay(bursar, S, invoice.id, { amount: "50", method: "cash", requestKey: "gone-0001" });
-  await f.finance.reverse(bursar, S, payment.id, { reason: "Typed twice" });
+  const { request } = await f.office.request(vc, S, { kind: "reversal", paymentId: payment.id, reason: "Typed twice" }); await f.office.decide(bursar, S, request.id, { decision: "approve" });
   await assert.rejects(raw(vc, sql`UPDATE gradepath.scores SET updated_by = NULL WHERE student_id = ${s.id}`), error => (error.code ?? error.cause?.code) === "55000", "but nobody can blank a name while the account exists");
   await assert.rejects(raw(vc, sql`UPDATE gradepath.fee_payments SET reversed_by = NULL WHERE id = ${payment.id}`), error => (error.code ?? error.cause?.code) === "23514");
   await pg.query("DELETE FROM gradepath.users WHERE id = $1", [bursar.id]);

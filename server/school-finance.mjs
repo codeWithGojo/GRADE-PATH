@@ -1,14 +1,15 @@
 // School fees: what a school charges its own students. Fee items per term and class, invoices, payments the school
 // received outside GradePath (cash, transfer, POS), receipts, balances, reports and reconciliation against a bank list.
+// Reversals, refunds, discounts, scholarships and expenses are asked for and approved in server/finance-office.mjs.
 // GradePath never holds this money. Subscription billing for GradePath itself lives in server/org-billing.mjs.
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
 import { rows, one, num, text, inList, guarded, day, lagosDay, kobo, page } from "./school-kit.mjs";
 
-const METHODS = ["cash", "transfer", "pos", "cheque", "other"];
-const PAID = sql`coalesce((SELECT sum(p.amount_kobo) FROM gradepath.fee_payments p WHERE p.invoice_id = i.id AND p.reversed_at IS NULL), 0)::bigint`;
+export const METHODS = ["cash", "transfer", "pos", "cheque", "other"];
+const PAID = sql`coalesce((SELECT sum(gradepath.payment_kept(p.id, p.amount_kobo)) FROM gradepath.fee_payments p WHERE p.invoice_id = i.id AND p.reversed_at IS NULL), 0)::bigint`;
 
-export function createSchoolFinance(kit, guardians) {
+export function createSchoolFinance(kit, guardians, ask) {
   const { now, newId } = kit;
   const run = kit.withPermission;
 
@@ -22,10 +23,11 @@ export function createSchoolFinance(kit, guardians) {
       term: i.term_name + ", " + i.session_name, total, paid, balance: total - paid, dueOn: i.due_on, issuedAt: num(i.issued_at), voidReason: i.void_reason,
       status: i.status === "void" ? "void" : paid >= total ? "paid" : i.due_on && i.due_on < today ? "overdue" : paid ? "part-paid" : "unpaid" };
   };
-  const PAYMENTS = sql`SELECT p.*, p.paid_on::text AS paid_day, s.full_name, i.number AS invoice_number FROM gradepath.fee_payments p
+  const PAYMENTS = sql`SELECT p.*, gradepath.payment_kept(p.id, p.amount_kobo) AS kept,
+      (SELECT min(r.kind) FROM gradepath.finance_requests r WHERE r.payment_id = p.id AND r.status = 'pending') AS waiting, p.paid_on::text AS paid_day, s.full_name, i.number AS invoice_number FROM gradepath.fee_payments p
     JOIN gradepath.students s ON s.id = p.student_id JOIN gradepath.invoices i ON i.id = p.invoice_id`;
   const payment = p => ({ id: p.id, receipt: p.receipt_number, invoiceId: p.invoice_id, invoice: p.invoice_number, studentId: p.student_id, fullName: p.full_name, amount: num(p.amount_kobo),
-    method: p.method, reference: p.reference, paidOn: p.paid_day, recordedAt: num(p.recorded_at), reversed: Boolean(p.reversed_at), reverseReason: p.reverse_reason, reconciled: Boolean(p.reconciled_at) });
+    method: p.method, reference: p.reference, paidOn: p.paid_day, recordedAt: num(p.recorded_at), reversed: Boolean(p.reversed_at), reverseReason: p.reverse_reason, reconciled: Boolean(p.reconciled_at), refunded: num(p.amount_kobo) - num(p.kept), waiting: p.waiting || "" });
 
   /* ---------- fee structure ---------- */
 
@@ -71,21 +73,31 @@ export function createSchoolFinance(kit, guardians) {
         AND s.status = 'active' AND NOT EXISTS (SELECT 1 FROM gradepath.invoices i WHERE i.student_id = s.id AND i.term_id = ${term.id} AND i.status = 'open') ORDER BY s.full_name`)).map(r => r.id);
       const students = only ? members.filter(id => only.includes(id)) : members;
       if (!students.length) throw new AppError(409, "There's nobody left to bill in this class for this term.");
-      const total = lines.reduce((sum, line) => sum + num(line.amount_kobo), 0) - (discount?.amount ?? 0);
-      if (total < 0) throw new AppError(400, "The discount is more than the fees.");
+      const fees = lines.reduce((sum, line) => sum + num(line.amount_kobo), 0);
+      const awards = await rows(tx, sql`SELECT id, student_id, title, percent, amount_kobo FROM gradepath.finance_requests WHERE kind = 'scholarship' AND status = 'approved' AND ended_at IS NULL
+        AND student_id IN (${inList(students)}) ORDER BY decided_at, id`);
+      let billed = 0;
       const year = lagosDay(now()).slice(0, 4);
       for (const studentId of students) {
+        const off = []; let total = fees;
+        for (const a of awards.filter(a => a.student_id === studentId)) {
+          const amount = Math.min(total, a.percent ? Math.round(fees * a.percent / 100) : num(a.amount_kobo));
+          if (amount > 0) { off.push({ id: a.id, name: a.title, amount }); total -= amount; }
+        }
+        if (discount && discount.amount > total) throw new AppError(400, "The discount is more than the fees.");
+        billed += total;
         const id = newId(), number = "INV-" + year + "-" + String(await kit.nextNumber(tx, schoolId, "invoice")).padStart(5, "0");
         await tx.execute(sql`INSERT INTO gradepath.invoices(id, school_id, number, term_id, student_id, class_id, total_kobo, due_on, issued_by, issued_at)
           VALUES (${id}, ${schoolId}, ${number}, ${term.id}, ${studentId}, ${classId}, ${total}, ${dueOn}, ${user.id}, ${now()})`);
-        const values = [...lines.map(l => sql`(${newId()}, ${schoolId}, ${id}, ${l.id}, ${l.name}, ${num(l.amount_kobo)})`),
-          ...(discount ? [sql`(${newId()}, ${schoolId}, ${id}, ${null}, ${discount.name}, ${-discount.amount})`] : [])];
-        await tx.execute(sql`INSERT INTO gradepath.invoice_lines(id, school_id, invoice_id, fee_item_id, name, amount_kobo) VALUES ${sql.join(values, sql`, `)}`);
+        // Fees first: the database checks a scholarship against the fees already on the bill.
+        for (const values of [lines.map(l => sql`(${newId()}, ${schoolId}, ${id}, ${l.id}, ${l.name}, ${num(l.amount_kobo)}, ${null})`), off.map(o => sql`(${newId()}, ${schoolId}, ${id}, ${null}, ${o.name}, ${-o.amount}, ${o.id})`)])
+          if (values.length) await tx.execute(sql`INSERT INTO gradepath.invoice_lines(id, school_id, invoice_id, fee_item_id, name, amount_kobo, request_id) VALUES ${sql.join(values, sql`, `)}`);
+        if (discount) await ask(tx, schoolId, user, { kind: "discount", title: discount.name, reason: "Asked for when the invoice was issued.", amount: discount.amount, invoiceId: id });
       }
       const { created } = await guardians.notifyGuardiansOf(tx, schoolId, students, { kind: "fees", title: t => "School fees for " + t.full_name.split(/\s+/)[0],
         body: () => term.name + " fees are ready to view." + (dueOn ? " Due by " + dueOn + "." : ""), ref: t => "invoice:" + term.id + ":" + t.student_id });
-      await kit.audit(tx, schoolId, user, "invoice.issue", classId, { count: students.length, total });
-      return { issued: students.length, total, notified: created };
+      await kit.audit(tx, schoolId, user, "invoice.issue", classId, { count: students.length, total: billed });
+      return { issued: students.length, total: billed, notified: created, ...(discount && { discountWaiting: true }) };
     }, { missing: "Choose a class of this school.", duplicate: "Someone else billed this class just now. Refresh." }));
     if (result.notified) await guardians.deliverPending({ limit: 100 });
     return result;
@@ -121,7 +133,7 @@ export function createSchoolFinance(kit, guardians) {
       const row = await one(tx, sql`SELECT id, status FROM gradepath.invoices WHERE id = ${String(id)} AND school_id = ${schoolId} FOR UPDATE`);
       if (!row) throw new AppError(404, "Invoice not found.");
       if (row.status === "void") throw new AppError(409, "This invoice is already cancelled.");
-      if (await one(tx, sql`SELECT 1 AS paid FROM gradepath.fee_payments WHERE invoice_id = ${row.id} AND reversed_at IS NULL LIMIT 1`)) throw new AppError(409, "This invoice has payments. Reverse them first.");
+      if (await one(tx, sql`SELECT 1 AS paid FROM gradepath.fee_payments WHERE invoice_id = ${row.id} AND reversed_at IS NULL LIMIT 1`)) throw new AppError(409, "This invoice has payments. Ask for them to be reversed first.");
       await tx.execute(sql`UPDATE gradepath.invoices SET status = 'void', void_reason = ${reason}, voided_by = ${user.id}, voided_at = ${now()} WHERE id = ${row.id}`);
       await kit.audit(tx, schoolId, user, "invoice.void", row.id, { reason });
       return detail(tx, row.id);
@@ -147,7 +159,7 @@ export function createSchoolFinance(kit, guardians) {
         return { payment: payment(repeat), repeated: true };
       }
       if (row.status !== "open") throw new AppError(409, "This invoice was cancelled.");
-      const paid = num((await one(tx, sql`SELECT coalesce(sum(amount_kobo), 0)::bigint AS n FROM gradepath.fee_payments WHERE invoice_id = ${row.id} AND reversed_at IS NULL`)).n);
+      const paid = num((await one(tx, sql`SELECT coalesce(sum(gradepath.payment_kept(id, amount_kobo)), 0)::bigint AS n FROM gradepath.fee_payments WHERE invoice_id = ${row.id} AND reversed_at IS NULL`)).n);
       const left = num(row.total_kobo) - paid;
       if (amount > left) throw new AppError(400, "That's more than the balance of ₦" + (left / 100).toLocaleString("en-NG") + ".");
       const id = newId(), receipt = "RCT-" + lagosDay(now()).slice(0, 4) + "-" + String(await kit.nextNumber(tx, schoolId, "receipt")).padStart(5, "0");
@@ -160,18 +172,6 @@ export function createSchoolFinance(kit, guardians) {
     }, { rules: { fee_payments_reference: "That payment reference is already recorded." } }));
     if (result.notified) await guardians.deliverPending({ limit: 100 });
     return result;
-  }
-
-  async function reverse(user, schoolId, id, input = {}) {
-    const reason = clean(input.reason, 200);
-    if (reason.length < 3) throw new AppError(400, "Say why this payment is being reversed.");
-    return run(user, schoolId, "finance.reverse", async tx => {
-      const row = await one(tx, sql`UPDATE gradepath.fee_payments SET reversed_at = ${now()}, reversed_by = ${user.id}, reverse_reason = ${reason}, reconciled_at = NULL, reconciled_by = NULL
-        WHERE id = ${String(id)} AND school_id = ${schoolId} AND reversed_at IS NULL RETURNING id, receipt_number`);
-      if (!row) throw new AppError(409, "That payment isn't there or was already reversed.");
-      await kit.audit(tx, schoolId, user, "payment.reverse", row.id, { receipt: row.receipt_number, reason });
-      return { payment: payment(await one(tx, sql`${PAYMENTS} WHERE p.id = ${row.id}`)) };
-    });
   }
 
   const payments = (user, schoolId, query = {}) => run(user, schoolId, "finance.view", async tx => {
@@ -187,7 +187,7 @@ export function createSchoolFinance(kit, guardians) {
     const byClass = await rows(tx, sql`SELECT coalesce(c.name, 'No class') AS class_name, coalesce(k.name, '') AS campus, count(*)::int AS invoices, sum(i.total_kobo)::bigint AS billed, sum(${PAID})::bigint AS paid,
         sum(CASE WHEN i.due_on < ${today} THEN i.total_kobo - ${PAID} ELSE 0 END)::bigint AS overdue
       FROM gradepath.invoices i LEFT JOIN gradepath.classes c ON c.id = i.class_id LEFT JOIN gradepath.campuses k ON k.id = i.campus_id WHERE i.term_id = ${term.id} AND i.status = 'open' GROUP BY c.id, c.name, k.id, k.name ORDER BY c.name, k.name`);
-    const byMethod = await rows(tx, sql`SELECT p.method, count(*)::int AS n, sum(p.amount_kobo)::bigint AS total, sum(p.amount_kobo) FILTER (WHERE p.reconciled_at IS NOT NULL)::bigint AS reconciled
+    const byMethod = await rows(tx, sql`SELECT p.method, count(*)::int AS n, sum(gradepath.payment_kept(p.id, p.amount_kobo))::bigint AS total, sum(p.amount_kobo) FILTER (WHERE p.reconciled_at IS NOT NULL)::bigint AS reconciled
       FROM gradepath.fee_payments p JOIN gradepath.invoices i ON i.id = p.invoice_id WHERE i.term_id = ${term.id} AND p.reversed_at IS NULL GROUP BY p.method ORDER BY p.method`);
     const sum = key => byClass.reduce((total, row) => total + num(row[key]), 0);
     return { term: term.name + ", " + term.session_name, billed: sum("billed"), paid: sum("paid"), outstanding: sum("billed") - sum("paid"), overdue: sum("overdue"),
@@ -230,5 +230,5 @@ export function createSchoolFinance(kit, guardians) {
     return { invoices: out, balance: out.reduce((sum, i) => sum + i.balance, 0) };
   }
 
-  return { items, addItem, archiveItem, issue, invoices, getInvoice, voidInvoice, pay, reverse, payments, report, reconcile, forStudent };
+  return { items, addItem, archiveItem, issue, invoices, getInvoice, voidInvoice, pay, payments, report, reconcile, forStudent };
 }
