@@ -3,7 +3,7 @@
 Source of truth: "GradePath product roadmap" (Claude Doc). Audited 15 Dec 2026 against `main` @ `3c69a01`; Phase 1 rows updated for branch `feat/phase-1-exam-core`.
 Status words: **Done** (built and tested), **Partial** (some of it exists), **Not started**.
 
-## Study notes, School Box 0.3.2, GradePath Student and school branding (branch `feat/study-notes`, not merged or released)
+## Study notes, School Box 0.3.2, GradePath Student and school branding (branch `feat/study-notes`, merged and live)
 
 | Item | Status | Where |
 |---|---|---|
@@ -11,7 +11,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Notes for Arabic, Art, French, Hausa, Home Economics, Igbo, Music, PHE, Yoruba | Not started | |
 | Formula library by topic, 82 calculators, physics and chemistry laws | Done | `formulas-more.js`, `notes-ui.js` |
 | Nigerian History: 53 stories | Done as drafts; needs a historian's review | `history-modern.js` |
-| GradePath Student app for Windows | Done; not released | `docs/STUDENT_APP_AND_BRANDING.md` |
+| GradePath Student app for Windows | Done; released with tag `school-box-v0.3.2` | `docs/STUDENT_APP_AND_BRANDING.md` |
 | School badge, name and colour in School Box and the student app | Done; needs an active plan | `docs/STUDENT_APP_AND_BRANDING.md` |
 | School badge on the website | Not started; needs a production schema change | |
 
