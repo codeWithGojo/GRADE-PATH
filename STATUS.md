@@ -8,7 +8,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Item | Status | Where |
 |---|---|---|
 | Phase 1: audit and plan | Done | `docs/ERP_AUDIT_AND_PLAN.md` |
-| Phase 2: roles, campuses, departments, modules, activity log | Done and tested on this branch; migrations 014 and 015 in production since 23 Dec; code not merged | `docs/ROLES_AND_CAMPUSES.md` |
+| Phase 2: roles, campuses, departments, modules, activity log | Done, merged and live; migrations 014 and 015 in production since 23 Dec; school accounts still off | `docs/ROLES_AND_CAMPUSES.md` |
 | Phases 3 to 7 | Not started | Section 7 of the audit |
 
 ## Study notes, School Box 0.3.2, GradePath Student and school branding (branch `feat/study-notes`, merged and live)

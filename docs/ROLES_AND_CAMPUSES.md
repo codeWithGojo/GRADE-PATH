@@ -1,6 +1,6 @@
 # Roles, campuses and modules (GradePath 2.0, Phase 2)
 
-Built on `feat/phase-2-foundation`. **Migrations 014 and 015 were applied to production on 23 Dec 2026. The code isn't merged or deployed, so none of this is live yet.**
+Built on `feat/phase-2-foundation`. **Migrations 014 and 015 were applied to production on 23 Dec 2026. The code was merged into `main` (`006c0da`) and went live the same day. Schools see it once `GRADEPATH_SCHOOLS` is on.**
 
 ## What a school can do now
 
@@ -58,8 +58,8 @@ At the owner's request, through the Neon connector, with the statements that wer
 files; the 2 accounts were unchanged; the live pages and `/api/status` answered as before. **The way back is the branch `pre-014-20261223`
 (`br-sweet-surf-bgx62b7e`): keep it.**
 
-Next: deploy the code. Keep `GRADEPATH_SCHOOLS` unset until then, because the live code asks for a function that 015 removed. The current live code still works by duties,
-which 015 replaces, but only in the school pages, which are off (`GRADEPATH_SCHOOLS` unset). Each file has a down file, tested in
+To undo the code, revert merge `006c0da`. Code from before that merge uses a function 015 removed, so with it keep `GRADEPATH_SCHOOLS` unset or roll 015 back
+too. Each file has a down file, tested in
 `test/migration-owner.test.mjs`. Rolling 015 back removes roles the school made and who held them.
 
 ## Tests

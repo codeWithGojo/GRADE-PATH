@@ -3,16 +3,18 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: GradePath 2.0, Phase 2 foundation (23 Dec 2026)
-- **Branch:** `feat/phase-2-foundation`, cut from `feat/phase-1-erp-audit`. Not merged, not deployed.
+- **Branch:** `feat/phase-2-foundation`, cut from `feat/phase-1-erp-audit`. Merged into `main` (`006c0da`) at the owner's request on 23 Dec 2026 and live. To undo: revert that merge commit.
 - **Done:** staff who are suspended or have left are locked out; roles and permissions; campuses, departments and kinds of institution; module
   switches; campus transfers for students and staff; activity log; screens for all of it. Audit findings 1, 2, 5, 8, 9, 10 and 12 are fixed.
   See `docs/ROLES_AND_CAMPUSES.md`. The Windows app now shows the name School Box Exam Server (from its next release).
 - **Database:** migrations 014 and 015 are tested on PGlite, up and down, and rehearsed on the Neon copy `rehearse-014-015-20261223`, then **applied to production on 23 Dec** at the owner's request. Backup: Neon branch `pre-014-20261223`.
-  Don't set `GRADEPATH_SCHOOLS` until this branch is deployed: the older live code uses a function that 015 removed.
+  Code from before the merge uses a function that 015 removed, so after a revert keep `GRADEPATH_SCHOOLS` unset.
 - **Checked:** lint 211 files, build, 291 site tests, 87 School Box tests, colour contrast, and every school, student, parent and centre
   screen in a real browser (`scripts/e2e-institutions.mjs`), also at 375 px in dark theme.
 - **Not checked:** the down files on Neon, speed under load, screen readers, building the Windows installer with its new shortcut name.
-- **Exact next step:** owner decides on merging this branch into `main` (which deploys it). Then Phase 3a on `feat/phase-3-...`: programmes, courses, semesters.
+- **Exact next step:** owner signs in once on the live site. Then Phase 3a on `feat/phase-3-...`: programmes, courses, semesters.
+- **Open:** full page loads of the live site sometimes stalled (over 9 s, no error) in a test browser on the owner's PC right after the merge: 2 of 4, while
+  nextjs.org loaded 4 of 4 and all 56 scripts downloaded in about 1 s each with curl. Not known whether it began before the merge; the merge added 1 script and 25 KB of 994 KB.
 - **Open:** calendar, announcements and rooms are shared by all campuses; terms are still First to Third (Phase 3a); section 8 of the audit.
 
 ## Earlier checkpoint: GradePath 2.0, Phase 1 audit (23 Dec 2026)
