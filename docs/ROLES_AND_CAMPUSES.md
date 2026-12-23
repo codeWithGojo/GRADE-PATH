@@ -38,9 +38,23 @@ A school with one campus sees none of the campus choices. Every school starts wi
 - Staff already marked suspended or left lose access when 014 runs.
 - Members with "viewer" access to an organisation no longer see fee totals.
 
+## Rehearsal on Neon (23 Dec 2026)
+
+On `rehearse-014-015-20261223` (`br-fancy-water-bgwn5q47`), a fresh copy of `production`. Production itself was only read: still at migration 13.
+
+- Production has no schools yet, so two made-up schools (25 students, 6 staff, 10 invoices) were added to the copy first.
+- Both migrations applied without errors, as `gradepath_owner`. The 2 real accounts and 2 sessions were still there.
+- Tables, columns, constraints, indexes, policies, functions, triggers, row security, app grants and the role lists matched, by fingerprint, a
+  database built from the files (105 tables).
+- Every student, class, invoice and application got its main campus. Suspended and former staff were locked out; finance duty became Bursar.
+- Signed in as `gradepath_app`: owner and bursar saw invoices, the administrator saw none, and another school's owner saw none of this school's
+  students. An administrator couldn't make themselves bursar or suspend the owner.
+- **Not tested on Neon:** the down files (they restore every rule exactly on PGlite), `npm run migrate:postgres`, and the running site against the copy.
+  The SQL was entered through the connector.
+
 ## Applying it
 
-Order: rehearse 014 and 015 on a Neon copy, back up, apply to production, then deploy the code. The current live code still works by duties,
+Order: back up (a new Neon branch from `production`), apply to production, then deploy the code. The current live code still works by duties,
 which 015 replaces, but only in the school pages, which are off (`GRADEPATH_SCHOOLS` unset). Each file has a down file, tested in
 `test/migration-owner.test.mjs`. Rolling 015 back removes roles the school made and who held them.
 
