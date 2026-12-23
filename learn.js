@@ -340,15 +340,17 @@
     formula.discipline = byId("formula-discipline").value;
     const topics = visibleTopics();
     if (!topics.some(topic => topic.id === formula.topic)) formula.topic = topics[0]?.id || "";
-    byId("formula-list").replaceChildren(...topics.map(topic => {
+    /* Listed under their topic, in the order the topics are first met. */
+    const groups = [...new Set(topics.map(topic => topic.discipline))];
+    byId("formula-list").replaceChildren(...groups.flatMap(name => [el("li", name, "formula-group"), ...topics.filter(topic => topic.discipline === name).map(topic => {
       const item = el("li");
       const button = GP.clickButton("", () => { formula.topic = topic.id; remember("topic", topic.id); renderFormulaIndex(); if (matchMedia("(max-width: 899px)").matches) byId("formula-detail").scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" }); });
       button.className = "formula-pick";
       button.setAttribute("aria-current", String(topic.id === formula.topic));
-      button.append(el("span", topic.display, "formula-pick-eq"), el("span", topic.title, "formula-pick-title"), el("span", E.levels[topic.level] + " · " + topic.discipline, "formula-pick-meta"));
+      button.append(el("span", topic.display, "formula-pick-eq"), el("span", topic.title, "formula-pick-title"), el("span", E.levels[topic.level], "formula-pick-meta"));
       item.append(button);
       return item;
-    }));
+    })]));
     renderFormulaDetail();
   }
 

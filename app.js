@@ -3,7 +3,7 @@
   "use strict";
   const C = window.GradePathCore;
   const catalog = window.GradePathCatalog;
-  if (!window.GradePathBox && "serviceWorker" in navigator && location.protocol !== "file:") {
+  if (!window.GradePathBox && !window.GradePathApp && "serviceWorker" in navigator && location.protocol !== "file:") {
     window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
   }
   const byId = id => document.getElementById(id);
@@ -193,7 +193,7 @@
     for (const anchor of document.querySelectorAll(".nav a, .phone-dock a")) {
       const dockGroup = anchor.closest(".phone-dock") && (
         (anchor.hash === "#study" && ["exams", "projects", "coding", "tutor", "calendar"].includes(current)) ||
-        (anchor.hash === "#history" && current === "formulas") ||
+        (anchor.hash === "#topics" && ["history", "formulas"].includes(current)) ||
         (anchor.hash === "#practice" && ["cbt", "library"].includes(current)));
       if (anchor.getAttribute("href") === "#" + current || dockGroup) anchor.setAttribute("aria-current", "page");
       else anchor.removeAttribute("aria-current");
@@ -389,7 +389,7 @@
   function useQuota(kind) {
     let storage = null;
     try { storage = window.localStorage; } catch { /* private mode */ }
-    const plus = Boolean(window.GradePathBox || window.GP?.online?.session?.()?.account?.billing?.active);
+    const plus = Boolean(window.GradePathBox || window.GradePathApp || window.GP?.online?.session?.()?.account?.billing?.active);
     return window.GradePathQuota.tryUse(kind, { storage, plus });
   }
 

@@ -605,6 +605,15 @@
   }).observe(page, { attributes: true, attributeFilter: ["hidden"] });
   Shared?.packIndex?.().catch(() => {});
 
+  /* Study notes send students here with their topic already chosen. */
+  window.GradePathPractice = { async topic(subject, topic) {
+    window.GP.go("practice");
+    if (!playing) { resultId = ""; openTab = "practise"; }
+    try { await Shared?.loadSubjects?.([subject]); } catch { /* the questions already here still work */ }
+    Object.assign(setup, { subject, topic });
+    if (!playing) draw();
+  } };
+
   open(store.getItem(OWNER_KEY) || "");
   draw();
 })();

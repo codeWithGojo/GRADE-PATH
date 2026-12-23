@@ -16,6 +16,7 @@
     { page: "practice", path: "/practice", title: "Practice questions and mistake review", description: "Timed practice sets with explanations, plus spaced review of the questions you got wrong." },
     { page: "coding", path: "/ai-testing-lab", title: "AI Testing Lab: find the bugs in AI-written software", description: "Learn software testing by catching real bugs in code written by AI. No coding needed." },
     { page: "tutor", path: "/study-pal", title: "AI Study Pal", description: "An AI study partner that explains topics from your own notes and shows its sources." },
+    { page: "topics", path: "/study-notes", title: "JAMB study notes: summaries, definitions and formulas by topic", description: "Free revision notes for JAMB subjects: a summary of each syllabus topic with definitions, laws, formulas and points to know by heart." },
     { page: "history", path: "/nigerian-history", title: "Nigerian History: kingdoms, peoples and events", description: "Source-cited Nigerian history with study notes, maps, timelines and exam-style questions, from Nok to the Fourth Republic." },
     { page: "formulas", path: "/formulas", title: "Formula library with step-by-step calculators", description: "Physics, chemistry, maths and engineering formulas with symbols, units, worked examples and calculators." },
     { page: "schools", path: "/for-schools", title: "GradePath for schools: offline CBT mock days", description: "Run JAMB-style CBT mocks on your school's own network, no internet needed." },
