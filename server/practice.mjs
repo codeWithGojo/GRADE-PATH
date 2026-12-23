@@ -250,7 +250,7 @@ export function createPractice(db, tenancy, { now = () => Date.now(), questions 
     const first = new Map();
     for (const answer of answers) if (!first.has(answer.question_id)) first.set(answer.question_id, answer);
     for (const board of boards) {
-      const share = [...first.values()].filter(a => a.submitted_at >= board.joinedAt);
+      const share = [...first.values()].filter(a => a.submitted_at > board.joinedAt);
       if (share.length) await tenancy.withContext({ userId: user.id, schoolId: board.schoolId }, tx => tx.execute(sql`INSERT INTO gradepath.practice_board_answers(school_id, student_id, week, question_id, subject, correct, at)
         VALUES ${sql.join(share.map(a => sql`(${board.schoolId}, ${board.studentId}, ${day}, ${a.question_id}, ${a.subject}, ${a.correct}, ${a.submitted_at})`), sql`, `)} ON CONFLICT DO NOTHING`));
     }
