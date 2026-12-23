@@ -7,12 +7,12 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Done:** staff who are suspended or have left are locked out; roles and permissions; campuses, departments and kinds of institution; module
   switches; campus transfers for students and staff; activity log; screens for all of it. Audit findings 1, 2, 5, 8, 9, 10 and 12 are fixed.
   See `docs/ROLES_AND_CAMPUSES.md`. The Windows app now shows the name School Box Exam Server (from its next release).
-- **Database:** migrations 014 and 015 are tested on PGlite, up and down, and rehearsed on the Neon copy `rehearse-014-015-20261223`. **Not applied to production.**
-  The new server code needs them, so apply them *before* this branch is deployed. With `GRADEPATH_SCHOOLS` unset the school pages stay off.
+- **Database:** migrations 014 and 015 are tested on PGlite, up and down, and rehearsed on the Neon copy `rehearse-014-015-20261223`, then **applied to production on 23 Dec** at the owner's request. Backup: Neon branch `pre-014-20261223`.
+  Don't set `GRADEPATH_SCHOOLS` until this branch is deployed: the older live code uses a function that 015 removed.
 - **Checked:** lint 211 files, build, 291 site tests, 87 School Box tests, colour contrast, and every school, student, parent and centre
   screen in a real browser (`scripts/e2e-institutions.mjs`), also at 375 px in dark theme.
 - **Not checked:** the down files on Neon, speed under load, screen readers, building the Windows installer with its new shortcut name.
-- **Exact next step:** owner approves backing up production and applying 014 and 015. Then Phase 3a on `feat/phase-3-...`: programmes, courses, semesters.
+- **Exact next step:** owner decides on merging this branch into `main` (which deploys it). Then Phase 3a on `feat/phase-3-...`: programmes, courses, semesters.
 - **Open:** calendar, announcements and rooms are shared by all campuses; terms are still First to Third (Phase 3a); section 8 of the audit.
 
 ## Earlier checkpoint: GradePath 2.0, Phase 1 audit (23 Dec 2026)

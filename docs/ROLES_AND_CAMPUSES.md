@@ -1,6 +1,6 @@
 # Roles, campuses and modules (GradePath 2.0, Phase 2)
 
-Built on `feat/phase-2-foundation`. **Migrations 014 and 015 have not been applied to production, and nothing here is live.**
+Built on `feat/phase-2-foundation`. **Migrations 014 and 015 were applied to production on 23 Dec 2026. The code isn't merged or deployed, so none of this is live yet.**
 
 ## What a school can do now
 
@@ -40,7 +40,7 @@ A school with one campus sees none of the campus choices. Every school starts wi
 
 ## Rehearsal on Neon (23 Dec 2026)
 
-On `rehearse-014-015-20261223` (`br-fancy-water-bgwn5q47`), a fresh copy of `production`. Production itself was only read: still at migration 13.
+On `rehearse-014-015-20261223` (`br-fancy-water-bgwn5q47`), a fresh copy of `production`. Production itself was only read during the rehearsal.
 
 - Production has no schools yet, so two made-up schools (25 students, 6 staff, 10 invoices) were added to the copy first.
 - Both migrations applied without errors, as `gradepath_owner`. The 2 real accounts and 2 sessions were still there.
@@ -52,9 +52,13 @@ On `rehearse-014-015-20261223` (`br-fancy-water-bgwn5q47`), a fresh copy of `pro
 - **Not tested on Neon:** the down files (they restore every rule exactly on PGlite), `npm run migrate:postgres`, and the running site against the copy.
   The SQL was entered through the connector.
 
-## Applying it
+## Applied to production (23 Dec 2026)
 
-Order: back up (a new Neon branch from `production`), apply to production, then deploy the code. The current live code still works by duties,
+At the owner's request, through the Neon connector, with the statements that were rehearsed. Structure and role lists gave the same fingerprints as the
+files; the 2 accounts were unchanged; the live pages and `/api/status` answered as before. **The way back is the branch `pre-014-20261223`
+(`br-sweet-surf-bgx62b7e`): keep it.**
+
+Next: deploy the code. Keep `GRADEPATH_SCHOOLS` unset until then, because the live code asks for a function that 015 removed. The current live code still works by duties,
 which 015 replaces, but only in the school pages, which are off (`GRADEPATH_SCHOOLS` unset). Each file has a down file, tested in
 `test/migration-owner.test.mjs`. Rolling 015 back removes roles the school made and who held them.
 
