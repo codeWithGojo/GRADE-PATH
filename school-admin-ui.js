@@ -21,7 +21,8 @@
   }
 
   const show = (id, visible) => { $(id).hidden = !visible; };
-  const isAdmin = school => school.roles.some(role => role === "owner" || role === "admin");
+  /* What this person may do, from /overview: anywhere, or in the whole school. The server checks again. */
+  const can = key => Boolean(records?.permissions.includes(key)), wide = key => Boolean(records?.wide.includes(key)), on = module => !records?.modulesOff.includes(module);
 
   async function load() {
     if (location.protocol === "file:") { say("School accounts need the GradePath website."); return; }
@@ -48,17 +49,17 @@
   async function openSchool() {
     show("sa-school", true);
     $("sa-role").hidden = false;
-    $("sa-role").textContent = current.status === "active" ? current.roles.join(", ") : current.status;
-    const admin = isAdmin(current);
-    show("sa-issue", admin);
+    $("sa-role").textContent = current.status === "active" ? current.roles.map(role => role === "teacher" ? "staff" : role).join(", ") : current.status;
     $("sa-code").hidden = true;
-    document.querySelectorAll("#school-admin .sa-admin").forEach(node => { node.hidden = !admin; });
+    records = null;
     await loadRecords().catch(error => say(error.message, "error"));
+    const boxes = wide("exams.manage") && on("exams");
+    show("sa-issue", boxes); show("sa-boxes", on("exams") && Boolean(records));
     document.dispatchEvent(new CustomEvent("gradepath-school", { detail: current }));
     const [devices, results, history] = await Promise.all([
-      admin ? api("/schools/" + current.id + "/devices").then(data => data.devices) : [],
+      boxes ? api("/schools/" + current.id + "/devices").then(data => data.devices) : [],
       api("/schools/" + current.id + "/results").then(data => data.results).catch(() => []),
-      admin ? api("/schools/" + current.id + "/sync-history").catch(() => null) : null
+      boxes ? api("/schools/" + current.id + "/sync-history").catch(() => null) : null
     ]);
     $("sa-devices").replaceChildren(...devices.map(device => {
       const item = document.createElement("li");
@@ -121,8 +122,7 @@
 
   /* ---------- School records (Phase 2) ---------- */
 
-  const LEVELS = [["PRY1", "Primary 1"], ["PRY2", "Primary 2"], ["PRY3", "Primary 3"], ["PRY4", "Primary 4"], ["PRY5", "Primary 5"], ["PRY6", "Primary 6"],
-    ["JSS1", "JSS 1"], ["JSS2", "JSS 2"], ["JSS3", "JSS 3"], ["SS1", "SS 1"], ["SS2", "SS 2"], ["SS3", "SS 3"], ["OTHER", "Other"]];
+  const { levels, levelName } = window.GradePathKit;
   const TERM_NAMES = ["", "First term", "Second term", "Third term"];
   const node = (tag, text, props = {}) => Object.assign(document.createElement(tag), text === undefined ? {} : { textContent: text }, props);
   const option = (value, text) => node("option", text, { value });
@@ -138,13 +138,18 @@
 
   async function loadRecords() {
     records = await api(path("/overview"));
-    const admin = isAdmin(current);
+    Object.assign(current, { permissions: records.permissions, wide: records.wide, modulesOff: records.modulesOff }); // the other cards on this page use these
+    document.querySelectorAll("#school-admin [data-needs]").forEach(node => { node.hidden = !can(node.dataset.needs) || Boolean(node.dataset.module && !on(node.dataset.module)); });
+    document.querySelectorAll("#school-admin [data-needs-all]").forEach(node => { node.hidden = !wide(node.dataset.needsAll); });
+    const calendar = wide("academics.manage"), academics = can("academics.manage"), campuses = records.campuses.filter(c => c.status === "active"), many = records.campuses.length > 1;
+    const campusName = id => records.campuses.find(c => c.id === id)?.name || "", className = c => c.name + (many ? " · " + campusName(c.campusId) : "");
+    const campusOptions = first => [...(first ? [option("", first)] : []), ...campuses.map(c => option(c.id, c.name))];
     const staffName = id => { const person = records.staff.find(p => p.userId === id); return person ? person.name || person.email || "Staff member" : "–"; };
     const teacherOptions = () => [option("", "No one yet"), ...records.staff.map(p => option(p.userId, p.name || p.email || "Staff member"))];
     const subjectName = id => records.subjects.find(s => s.id === id)?.name ?? "?";
 
     $("sa-term").textContent = records.currentTerm ? "Current term: " + TERM_NAMES[records.currentTerm.number] + ", " + records.currentTerm.sessionName + "."
-      : admin ? "No current term yet. Open \"Year and terms\", add the session and its terms, then make one current." : "Your school hasn't set the current term yet.";
+      : calendar ? "No current term yet. Open \"Year and terms\", add the session and its terms, then make one current." : "Your school hasn't set the current term yet.";
 
     // Year and terms
     $("sa-term-session").replaceChildren(...records.sessions.map(s => option(s.id, s.name)));
@@ -153,7 +158,7 @@
       const terms = node("ul");
       for (const term of s.terms) {
         const row = node("li", TERM_NAMES[term.number] + (term.startsOn ? " · " + term.startsOn + " to " + (term.endsOn || "?") : "") + (term.isCurrent ? " · current" : ""));
-        if (admin && !term.isCurrent) row.append(" ", button("Make current", () => act(() => api(path("/terms/" + term.id + "/current"), "POST", {}), TERM_NAMES[term.number] + " " + s.name + " is now the current term.")));
+        if (calendar && !term.isCurrent) row.append(" ", button("Make current", () => act(() => api(path("/terms/" + term.id + "/current"), "POST", {}), TERM_NAMES[term.number] + " " + s.name + " is now the current term.")));
         terms.append(row);
       }
       if (!s.terms.length) terms.append(node("li", "No terms yet."));
@@ -162,16 +167,22 @@
     }));
 
     // Classes and subjects
-    $("sa-class-level").replaceChildren(...LEVELS.map(([value, text]) => option(value, text)));
+    const level = $("sa-class-level").value, campus = $("sa-class-campus").value;
+    $("sa-class-level").replaceChildren(...levels(records.kind).map(([value, text]) => option(value, text)));
+    if ([...$("sa-class-level").options].some(o => o.value === level)) $("sa-class-level").value = level;
+    show("sa-class-campus-field", many); $("sa-class-campus").replaceChildren(...campusOptions()); if (campus) $("sa-class-campus").value = campus;
+    for (const id of ["sa-class-department", "sa-subject-department"]) { show(id + "-field", records.departments.length > 0); $(id).replaceChildren(option("", "None"), ...records.departments.map(d => option(d.id, d.name))); }
     $("sa-class-teacher").replaceChildren(...teacherOptions());
     $("sa-class-list").replaceChildren(...records.classes.map(c => {
-      const item = node("li"); item.append(node("strong", c.name), " · " + (LEVELS.find(([v]) => v === c.level)?.[1] ?? c.level) + " · " + c.students + " students · form teacher: " + staffName(c.formTeacherId) + (c.status === "archived" ? " · archived" : ""));
+      const item = node("li"); item.append(node("strong", className(c)), " · " + levelName(c.level) + " · " + c.students + " students · form teacher: " + staffName(c.formTeacherId) + (c.status === "archived" ? " · archived" : ""));
       const subjectsLine = node("p", c.subjects.length ? "Subjects: " + c.subjects.map(link => subjectName(link.subjectId) + (link.teacherId ? " (" + staffName(link.teacherId) + ")" : "")).join(", ") : "No subjects yet.", { className: "help" });
       item.append(subjectsLine);
-      if (admin) {
+      if (academics) {
         const editor = node("details"); editor.append(node("summary", "Edit class, subjects and teachers"));
         const teacher = node("select"); teacher.append(...teacherOptions()); teacher.value = c.formTeacherId || "";
         editor.append(node("label", "Form teacher ", { className: "field" })); editor.lastChild.append(teacher);
+        const department = node("select"); department.append(option("", "None"), ...records.departments.map(d => option(d.id, d.name))); department.value = c.departmentId || "";
+        if (records.departments.length) { editor.append(node("label", "Department ", { className: "field" })); editor.lastChild.append(department); }
         const picks = records.subjects.map(s => {
           const link = c.subjects.find(l => l.subjectId === s.id);
           const box = node("input", undefined, { type: "checkbox", checked: Boolean(link) });
@@ -182,7 +193,7 @@
         });
         if (!records.subjects.length) editor.append(node("p", "Add subjects first.", { className: "help" }));
         editor.append(button("Save class", () => act(async () => {
-          await api(path("/classes/" + c.id), "POST", { formTeacherId: teacher.value || null });
+          await api(path("/classes/" + c.id), "POST", { formTeacherId: teacher.value || null, departmentId: department.value || null });
           await api(path("/classes/" + c.id + "/subjects"), "POST", { subjects: picks.filter(p => p.box.checked).map(p => ({ subjectId: p.subjectId, teacherId: p.who.value || null })) });
         }, c.name + " saved."), "primary"));
         editor.append(" ", button(c.status === "archived" ? "Restore class" : "Archive class", () => act(() => api(path("/classes/" + c.id), "POST", { status: c.status === "archived" ? "active" : "archived" }), c.name + " updated.")));
@@ -190,54 +201,59 @@
       }
       return item;
     }));
-    if (!records.classes.length) $("sa-class-list").replaceChildren(node("li", admin ? "No classes yet." : "You haven't been given a class yet. Ask your school admin."));
+    if (!records.classes.length) $("sa-class-list").replaceChildren(node("li", academics ? "No classes yet." : "You haven't been given a class yet. Ask your school admin."));
 
     // Students
     const activeClasses = records.classes.filter(c => c.status === "active");
     const filterValue = $("sa-student-filter").value;
-    $("sa-student-filter").replaceChildren(option("", "All students"), ...(admin ? [option("none", "Not in a class")] : []), ...records.classes.map(c => option(c.id, c.name)));
+    $("sa-student-filter").replaceChildren(option("", "All students"), ...(can("students.view") ? [option("none", "Not in a class")] : []), ...records.classes.map(c => option(c.id, className(c))));
     $("sa-student-filter").value = [...$("sa-student-filter").options].some(o => o.value === filterValue) ? filterValue : "";
-    $("sa-student-class").replaceChildren(option("", "No class yet"), ...activeClasses.map(c => option(c.id, c.name)));
-    await loadStudents(activeClasses, admin);
+    $("sa-student-class").replaceChildren(option("", "No class yet"), ...activeClasses.map(c => option(c.id, className(c))));
+    show("sa-student-campus-field", many); $("sa-student-campus").replaceChildren(...campusOptions("The class's campus"));
+    await loadStudents(activeClasses);
 
-    // Staff (admins only)
-    if (admin) {
-      const owner = current.roles.includes("owner");
-      $("sa-invite-role").options[1].disabled = !owner;
+    // Staff
+    if (can("staff.manage")) {
+      const owner = current.roles.includes("owner"), roles = (await api(path("/roles"))).roles.filter(r => r.mayGive);
+      const roleName = i => i.role === "admin" ? "administrator" : roles.find(r => r.id === i.roleId)?.name || (i.roleId ? "staff with a role" : "staff");
+      $("sa-invite-role").replaceChildren(option("", "Teacher or other staff"), ...(owner ? [option("admin", "Administrator, whole school")] : []), ...roles.filter(r => r.id !== "teacher").map(r => option(r.id, r.name)));
+      show("sa-invite-campus-field", many); $("sa-invite-campus").replaceChildren(...campusOptions(wide("staff.manage") ? "Every campus" : ""));
       $("sa-staff").replaceChildren(...records.staff.map(person => {
-        const item = node("li"); item.append(node("strong", person.name || person.email), " · " + person.email + " · " + person.roles.join(", "));
+        const item = node("li"); item.append(node("strong", person.name || person.email), " · " + person.email + " · " + person.roles.map(role => role === "teacher" ? "staff" : role).join(", "));
         for (const role of person.roles.filter(r => r === "teacher" || (r === "admin" && owner))) {
-          item.append(" ", button("Remove as " + role, () => {
-            if (window.confirm("Remove " + (person.name || person.email) + " as " + role + "? They lose access straight away.")) act(() => api(path("/staff/" + person.userId + "/remove"), "POST", { role }), "Removed.");
+          item.append(" ", button("Remove as " + (role === "teacher" ? "staff" : role), () => {
+            if (window.confirm("Remove " + (person.name || person.email) + " as " + (role === "teacher" ? "staff" : role) + "? They lose access straight away.")) act(() => api(path("/staff/" + person.userId + "/remove"), "POST", { role }), "Removed.");
           }));
         }
         return item;
       }));
       const invites = (await api(path("/invites"))).invites.filter(i => !i.acceptedAt && !i.revokedAt && i.expiresAt > Date.now());
       $("sa-invites").replaceChildren(...invites.map(i => {
-        const item = node("li", "Invited " + i.email + " as " + i.role + " · expires " + when(i.expiresAt) + " ");
+        const item = node("li", "Invited " + i.email + " as " + roleName(i) + (many && i.campusId ? " at " + campusName(i.campusId) : "") + " · expires " + when(i.expiresAt) + " ");
         item.append(button("Cancel invite", () => act(() => api(path("/invites/" + i.id + "/revoke"), "POST", {}), "Invite cancelled.")));
         return item;
       }));
     }
   }
 
-  async function loadStudents(activeClasses, admin) {
+  async function loadStudents(activeClasses) {
+    const many = records.campuses.length > 1, campusName = id => records.campuses.find(c => c.id === id)?.name || "";
     const classId = $("sa-student-filter").value;
     const list = (await api(path("/students" + (classId ? "?classId=" + encodeURIComponent(classId) : "")))).students;
     const rows = list.map(s => {
       const tr = node("tr");
       tr.append(node("td", s.admissionNo), node("td", s.fullName + (s.gender ? " (" + s.gender + ")" : "")));
       const classCell = node("td"), actions = node("td");
-      if (admin) {
-        const move = node("select"); move.append(option("", "No class"), ...activeClasses.map(c => option(c.id, c.name))); move.value = s.classId || "";
+      if (many) classCell.append(node("span", campusName(s.campusId), { className: "help" }), " ");
+      if (can("students.edit")) {
+        const move = node("select"); move.append(option("", "No class"), ...activeClasses.filter(c => !many || c.campusId === s.campusId).map(c => option(c.id, c.name))); move.value = s.classId || "";
         move.setAttribute("aria-label", "Class for " + s.fullName);
         move.addEventListener("change", () => act(() => api(path("/students/" + s.id), "POST", { classId: move.value }), s.fullName + " moved."));
         classCell.append(move);
         actions.append(button("Left school", () => {
           if (window.confirm(s.fullName + " has left the school? Their records stay; they no longer appear in class lists.")) act(() => api(path("/students/" + s.id), "POST", { status: "left" }), s.fullName + " marked as left.");
         }));
-      } else classCell.textContent = s.className || "–";
+      } else classCell.append(s.className || "–");
       tr.append(classCell, actions);
       return tr;
     });
@@ -257,26 +273,27 @@
   submit("sa-term-form", () => act(() => api(path("/terms"), "POST", { sessionId: $("sa-term-session").value, number: Number($("sa-term-number").value),
     startsOn: $("sa-term-start").value || null, endsOn: $("sa-term-end").value || null }), "Term added."));
   submit("sa-class-form", () => act(async () => {
-    await api(path("/classes"), "POST", { name: $("sa-class-name").value.trim(), level: $("sa-class-level").value, formTeacherId: $("sa-class-teacher").value || null });
+    await api(path("/classes"), "POST", { name: $("sa-class-name").value.trim(), level: $("sa-class-level").value, campusId: $("sa-class-campus").value, departmentId: $("sa-class-department").value, formTeacherId: $("sa-class-teacher").value || null });
     $("sa-class-name").value = "";
   }, "Class added."));
   submit("sa-subject-form", () => act(async () => {
-    await api(path("/subjects"), "POST", { name: $("sa-subject-name").value.trim(), code: $("sa-subject-code").value.trim() });
+    await api(path("/subjects"), "POST", { name: $("sa-subject-name").value.trim(), code: $("sa-subject-code").value.trim(), departmentId: $("sa-subject-department").value });
     $("sa-subject-name").value = ""; $("sa-subject-code").value = "";
   }, "Subject added. Tick it on each class that takes it."));
   submit("sa-student-form", () => act(async () => {
-    await api(path("/students"), "POST", { admissionNo: $("sa-student-adm").value, fullName: $("sa-student-name").value, gender: $("sa-student-gender").value, classId: $("sa-student-class").value });
+    await api(path("/students"), "POST", { admissionNo: $("sa-student-adm").value, fullName: $("sa-student-name").value, gender: $("sa-student-gender").value, classId: $("sa-student-class").value, campusId: $("sa-student-campus").value });
     $("sa-student-adm").value = ""; $("sa-student-name").value = ""; $("sa-student-adm").focus();
   }, "Student added."));
   submit("sa-bulk-form", () => {
     const list = parseBulk($("sa-bulk").value);
     if (!list.length) { say("Paste at least one line.", "error"); return; }
-    act(async () => { const added = await api(path("/students"), "POST", { students: list }); $("sa-bulk").value = ""; say(added.added + " students added.", "success"); });
+    act(async () => { const added = await api(path("/students"), "POST", { students: list, campusId: $("sa-student-campus").value }); $("sa-bulk").value = ""; say(added.added + " students added.", "success"); });
   });
   submit("sa-invite-form", async () => {
     try {
       const email = $("sa-invite-email").value.trim();
-      const { token } = await api(path("/invites"), "POST", { email, role: $("sa-invite-role").value });
+      const role = $("sa-invite-role").value, admin = role === "admin";
+      const { token } = await api(path("/invites"), "POST", { email, role: admin ? "admin" : "teacher", ...(admin ? {} : { roleId: role, campusId: $("sa-invite-campus").value }) });
       $("sa-invite-code").hidden = false;
       $("sa-invite-code").replaceChildren("Send this to " + email + ": sign in to GradePath with that email, open For schools, and enter the invite code ",
         node("strong", token), ". It works once, for that email only, within 7 days. It won't be shown again.");
@@ -284,17 +301,19 @@
       await loadRecords();
     } catch (error) { say(error.message, "error"); }
   });
-  $("sa-student-filter").addEventListener("change", () => loadStudents(records.classes.filter(c => c.status === "active"), isAdmin(current)).catch(error => say(error.message, "error")));
+  $("sa-student-filter").addEventListener("change", () => loadStudents(records.classes.filter(c => c.status === "active")).catch(error => say(error.message, "error")));
   submit("sa-join", async () => {
     try {
       const joined = await api("/invites/accept", "POST", { token: $("sa-join-code").value.trim() });
       $("sa-join-code").value = "";
       current = joined.school;
-      say("You joined " + joined.school.name + " as " + joined.role + ".", "success");
+      say("You joined " + joined.school.name + (joined.role === "admin" ? " as an administrator." : "."), "success");
       loaded = false;
       await load();
     } catch (error) { say(error.message, "error"); }
   });
+
+  document.addEventListener("gradepath-school-changed", () => loadRecords().catch(error => say(error.message, "error")));
 
   /* Load when the For schools page opens, and again after signing in or out. */
   const ready = () => { if (!$("schools").hidden && !loaded) load().catch(error => say(error.message, "error")); };

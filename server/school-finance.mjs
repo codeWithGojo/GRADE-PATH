@@ -184,14 +184,14 @@ export function createSchoolFinance(kit, guardians) {
   /* Term totals come only from issued invoices and payments that were not reversed. */
   const report = (user, schoolId, { termId } = {}) => run(user, schoolId, "finance.report", async tx => {
     const term = await kit.needTerm(tx, termId), today = lagosDay(now());
-    const byClass = await rows(tx, sql`SELECT coalesce(c.name, 'No class') AS class_name, count(*)::int AS invoices, sum(i.total_kobo)::bigint AS billed, sum(${PAID})::bigint AS paid,
+    const byClass = await rows(tx, sql`SELECT coalesce(c.name, 'No class') AS class_name, coalesce(k.name, '') AS campus, count(*)::int AS invoices, sum(i.total_kobo)::bigint AS billed, sum(${PAID})::bigint AS paid,
         sum(CASE WHEN i.due_on < ${today} THEN i.total_kobo - ${PAID} ELSE 0 END)::bigint AS overdue
-      FROM gradepath.invoices i LEFT JOIN gradepath.classes c ON c.id = i.class_id WHERE i.term_id = ${term.id} AND i.status = 'open' GROUP BY c.name ORDER BY c.name`);
+      FROM gradepath.invoices i LEFT JOIN gradepath.classes c ON c.id = i.class_id LEFT JOIN gradepath.campuses k ON k.id = i.campus_id WHERE i.term_id = ${term.id} AND i.status = 'open' GROUP BY c.id, c.name, k.id, k.name ORDER BY c.name, k.name`);
     const byMethod = await rows(tx, sql`SELECT p.method, count(*)::int AS n, sum(p.amount_kobo)::bigint AS total, sum(p.amount_kobo) FILTER (WHERE p.reconciled_at IS NOT NULL)::bigint AS reconciled
       FROM gradepath.fee_payments p JOIN gradepath.invoices i ON i.id = p.invoice_id WHERE i.term_id = ${term.id} AND p.reversed_at IS NULL GROUP BY p.method ORDER BY p.method`);
     const sum = key => byClass.reduce((total, row) => total + num(row[key]), 0);
     return { term: TERM_NAMES[term.number] + ", " + term.session_name, billed: sum("billed"), paid: sum("paid"), outstanding: sum("billed") - sum("paid"), overdue: sum("overdue"),
-      classes: byClass.map(c => ({ className: c.class_name, invoices: c.invoices, billed: num(c.billed), paid: num(c.paid), outstanding: num(c.billed) - num(c.paid) })),
+      classes: byClass.map(c => ({ className: c.class_name, campus: c.campus, invoices: c.invoices, billed: num(c.billed), paid: num(c.paid), outstanding: num(c.billed) - num(c.paid) })),
       methods: byMethod.map(m => ({ method: m.method, count: m.n, total: num(m.total), reconciled: num(m.reconciled) || 0 })) };
   });
 

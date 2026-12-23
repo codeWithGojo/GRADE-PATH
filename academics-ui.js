@@ -15,7 +15,7 @@
   let school = null, scheme = null, sheets = [], terms = [], sheet = null, board = null;
 
   function say(message, tone = "") { $("sa-status").textContent = message; $("sa-status").dataset.tone = tone; }
-  const admin = () => Boolean(school?.roles.some(role => role === "owner" || role === "admin"));
+  const setsScheme = () => Boolean(school?.wide?.includes("assessment.manage")), publishes = () => Boolean(school?.permissions?.includes("results.publish"));
   const path = suffix => "/schools/" + school.id + suffix;
   const termId = () => $("ac-term").value;
   const withTerm = (base, params) => base + "?" + new URLSearchParams({ ...params, ...(termId() ? { termId: termId() } : {}) });
@@ -37,7 +37,7 @@
   async function open(next) {
     school = next;
     sheet = null; board = null;
-    document.querySelectorAll("#school-admin .ac-admin").forEach(el => { el.hidden = !admin(); });
+    document.querySelectorAll("#school-admin .ac-admin").forEach(el => { el.hidden = !setsScheme(); });
     $("ac-card").hidden = true;
     const [schemeData, sheetData, overview] = await Promise.all([api(path("/assessment")), api(path("/my-sheets")), api(path("/overview"))]);
     scheme = schemeData; sheets = sheetData.sheets;
@@ -57,10 +57,10 @@
     const ready = scheme.totalMax === 100;
     $("ac-scheme-summary").textContent = scheme.components.length
       ? "Each subject is marked out of " + scheme.totalMax + ": " + scheme.components.map(c => c.name + " " + c.maxScore).join(", ") + "." + (ready ? "" : " This must add up to 100 before scores can be entered.")
-      : admin() ? "Set how each subject is marked, for example 1st CA 20, 2nd CA 20 and Exam 60." : "Your school hasn't set up how subjects are marked yet.";
+      : setsScheme() ? "Set how each subject is marked, for example 1st CA 20, 2nd CA 20 and Exam 60." : "Your school hasn't set up how subjects are marked yet.";
     $("ac-grade-summary").textContent = (scheme.customBands ? "Your school's grades: " : "Grades (GradePath's WAEC-style default): ")
       + scheme.bands.map(b => b.grade + " from " + b.minScore).join(", ") + ".";
-    if (!admin()) return;
+    if (!setsScheme()) return;
     $("ac-components").replaceChildren(...scheme.components.map(componentRow));
     if (!scheme.components.length) for (const c of scheme.defaultComponents) $("ac-components").append(componentRow(c));
     updateComponentTotal();
@@ -122,7 +122,7 @@
     $("ac-sheet").replaceChildren(option("", sheets.length ? "Choose class and subject" : "No subjects to show"),
       ...sheets.map(s => option(s.classId + "|" + s.subjectId, s.className + " · " + s.subjectName + (s.canEdit ? "" : " (view only)"))));
     $("ac-sheet").value = [...$("ac-sheet").options].some(o => o.value === keep) ? keep : "";
-    $("ac-sheet-help").textContent = sheets.length ? "" : admin() ? "Give each class its subjects under Classes and subjects first." : "You'll see your subjects here once your school admin assigns them to you.";
+    $("ac-sheet-help").textContent = sheets.length ? "" : school.permissions?.includes("academics.manage") ? "Give each class its subjects under Classes and subjects first." : "You'll see your subjects here once your school admin assigns them to you.";
     loadSheet().catch(error => say(error.message, "error"));
   }
 
@@ -235,9 +235,9 @@
     const status = board.lock.status;
     $("ac-lock-state").textContent = board.term.name + " · " + board.class.name + " · " + board.classSize + " students. "
       + (status === "open" ? "Open: teachers can still change scores." : status === "locked" ? "Locked: no score can change." : "Published: locked, and report cards are final.");
-    $("ac-lock").hidden = !admin() || status !== "open";
-    $("ac-publish").hidden = !admin() || status === "published";
-    $("ac-unlock").hidden = !admin() || status === "open";
+    $("ac-lock").hidden = !publishes() || status !== "open";
+    $("ac-publish").hidden = !publishes() || status === "published";
+    $("ac-unlock").hidden = !publishes() || status === "open";
     const head = node("tr");
     head.append(node("th", "Pos."), node("th", "Name"), ...board.subjects.map(s => node("th", s.name)), node("th", "Subjects"), node("th", "Total"), node("th", "Average"), node("th", ""));
     $("ac-broadsheet").tHead.replaceChildren(head);

@@ -287,7 +287,7 @@ export function createAdmissions(kit, guardians) {
     const attendance = await one(tx, sql`SELECT count(*)::int AS days, count(*) FILTER (WHERE m.status IN ('present', 'late'))::int AS present FROM gradepath.attendance_marks m
       JOIN gradepath.attendance_registers r ON r.id = m.register_id JOIN gradepath.terms t ON t.id = r.term_id AND t.is_current WHERE m.student_id = ${s.id}`);
     return {
-      student: { id: s.id, admissionNo: s.admission_no, fullName: s.full_name, gender: s.gender, dateOfBirth: s.dob, status: s.status, hasAccount: Boolean(s.user_id) },
+      student: { id: s.id, admissionNo: s.admission_no, fullName: s.full_name, gender: s.gender, dateOfBirth: s.dob, status: s.status, campusId: s.campus_id, hasAccount: Boolean(s.user_id) },
       classes: places.map(p => ({ className: p.class_name, session: p.session_name })), attendance,
       guardians: adults.map(g => ({ fullName: g.full_name, email: g.email, phone: g.phone, relationship: g.relationship, status: g.status })),
       history: moves.map(m => ({ kind: m.kind, note: m.note, at: num(m.at), from: m.from_name || "", to: m.to_name || "" }))

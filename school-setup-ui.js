@@ -1,0 +1,117 @@
+/* How a school is set up, on the For schools page: details, optional modules, campuses, departments, roles, the activity
+   log and totals by campus. school-ops-ui.js shows these as tabs, and gives each person only the ones their roles allow.
+   The server checks every action again. */
+(function () {
+  "use strict";
+  const K = window.GradePathKit;
+  if (!K) return;
+  const { h, money, when, percent, words, tag, button, status, act, form, table, stats, more, heading } = K;
+  const DEPARTMENT_KINDS = [["department", "Department"], ["faculty", "Faculty or school"], ["unit", "Unit"]];
+
+  /* Every tab gets { school, info, refresh }. refresh() loads the school again and comes back to the same tab. */
+  function tabs(ctx) {
+    const { school, info } = ctx, can = key => info.permissions.includes(key), wide = key => info.wide.includes(key);
+    const api = (path, method, data) => K.api("/schools/" + school.id + "/" + path, method, data);
+    const open = info.campuses.filter(c => c.status === "active");
+    return [
+      can("students.view") && info.campuses.length > 1 && { id: "campuses", label: "Campuses", render: panel => renderCampuses(panel, api) },
+      (can("roles.assign") || can("roles.manage")) && { id: "roles", label: "Roles", render: (panel, reload) => renderRoles(panel, reload, api) },
+      (wide("settings.manage") || wide("campuses.manage")) && { id: "setup", label: "School setup", render: panel => renderSetup(panel, api, ctx, open) },
+      wide("audit.view") && { id: "activity", label: "Activity log", render: panel => renderActivity(panel, api) }
+    ];
+  }
+
+  /* ---------- totals by campus ---------- */
+  async function renderCampuses(panel, api) {
+    const r = await api("campus-report"), withFees = r.campuses.some(c => c.fees), one = r.campuses.length === 1;
+    panel.append(h("p", { className: "help" }, "Attendance covers the last 30 days" + (withFees ? ", and fees the current term." : ".")),
+      one ? null : stats([["Students", r.totals.students], ["Classes", r.totals.classes], ["Attendance", percent(r.totals.attendance)], r.totals.fees && ["Outstanding fees", money(r.totals.fees.outstanding), money(r.totals.fees.paid) + " paid"]]),
+      table([["Campus", c => [h("strong", {}, c.name), c.status === "closed" ? [" ", tag("closed")] : null].flat().filter(Boolean)], ["Students", c => c.students, { num: 1 }], ["Classes", c => c.classes, { num: 1 }], ["Attendance", c => percent(c.attendance), { num: 1 }],
+        ...(withFees ? [["Billed", c => c.fees ? money(c.fees.billed) : "–", { num: 1 }], ["Paid", c => c.fees ? money(c.fees.paid) : "–", { num: 1 }], ["Outstanding", c => c.fees ? money(c.fees.outstanding) : "–", { num: 1 }]] : [])], r.campuses, { caption: "Campuses" }));
+  }
+
+  /* ---------- roles ---------- */
+  const areas = permissions => [...new Set(permissions.map(p => p.area))];
+
+  /* A role's form: its name, then one group of tick boxes for each area. Only what this person can do themselves is offered. */
+  function roleForm(data, role, onsubmit) {
+    const boxes = {}, el = form({ submit: role ? "Save role" : "Create role", keep: Boolean(role), done: "Saved.", fields: [
+      { name: "name", label: "Role name", required: true, max: 40, value: role?.name, placeholder: "Fees desk" }, { name: "description", label: "What it's for", max: 200, value: role?.description }],
+      onsubmit: v => onsubmit({ ...v, permissions: Object.keys(boxes).filter(key => boxes[key].checked) }) });
+    const groups = areas(data.permissions).map(area => h("fieldset", { className: "ws-ticks" }, h("legend", {}, area), data.permissions.filter(p => p.area === area).map(p => {
+      const mine = data.held.includes(p.key);
+      boxes[p.key] = h("input", { type: "checkbox", checked: Boolean(role?.permissions.includes(p.key)), defaultChecked: Boolean(role?.permissions.includes(p.key)), disabled: !mine });
+      return h("label", { className: "ws-check" }, boxes[p.key], h("span", {}, p.label, p.sensitive ? [" ", tag("sensitive", "accent")] : null, mine ? null : h("span", { className: "help ws-block" }, "You don't have this yourself")));
+    })));
+    el.querySelector(".actions").before(h("div", { className: "ws-tick-groups" }, groups));
+    return el;
+  }
+
+  async function renderRoles(panel, reload, api) {
+    const data = await api("roles"), line = status(), label = key => data.permissions.find(p => p.key === key);
+    const list = role => areas(role.permissions.map(label).filter(Boolean)).map(area => h("p", {}, h("strong", {}, area + ": "), role.permissions.map(label).filter(p => p?.area === area).map(p => p.label).join("; ") + "."));
+    const show = role => more(role.name + (role.holders ? " · " + role.holders + (role.holders === 1 ? " person" : " people") : ""),
+      role.description ? h("p", { className: "help" }, role.description) : null, ...(role.permissions.length ? list(role) : [h("p", {}, "No extra access. Teachers work with the classes and subjects they are given.")]),
+      !role.builtIn && data.canManage ? [roleForm(data, role, v => api("roles/" + role.id, "POST", v).then(reload)),
+        button("Archive role", e => window.confirm("Archive " + role.name + "? Anyone holding it loses what it allows straight away.") && act(line, () => api("roles/" + role.id, "POST", { name: role.name, description: role.description, permissions: role.permissions, status: "archived" }), "Archived.", e.currentTarget).then(ok => ok && reload()))] : null);
+    const own = data.roles.filter(r => !r.builtIn);
+    panel.append(h("p", { className: "help" }, "A role decides what someone can see and do. Give roles to people in the Staff tab, for the whole school or one campus or department. Only finance roles see money."), line.el,
+      ...heading("Ready-made roles"), h("div", {}, data.roles.filter(r => r.builtIn).map(show)),
+      own.length || data.canManage ? heading("Your school's own roles") : null, own.length ? h("div", {}, own.map(show)) : data.canManage ? h("p", { className: "empty" }, "None yet. Create one when no ready-made role fits.") : null,
+      data.canManage ? more("Create a role", roleForm(data, null, v => api("roles", "POST", v).then(reload))) : null);
+  }
+
+  /* ---------- school setup ---------- */
+  async function renderSetup(panel, api, ctx, open) {
+    const s = await api("settings"), line = status(), { refresh } = ctx;
+    const done = work => event => act(line, work, "Saved.", event.currentTarget).then(ok => ok && refresh());
+    panel.append(line.el);
+    if (s.can.settings) panel.append(...heading("School details"), form({ submit: "Save details", keep: true, fields: [{ name: "name", label: "School name", value: s.name, required: true, max: 120 },
+      { name: "kind", label: "Kind of institution", type: "select", value: s.kind, options: Object.entries(s.kinds), hint: "Decides which class levels you're offered" }], onsubmit: v => api("settings", "POST", v).then(refresh) }),
+    ...heading("Modules", "Switch off what your school doesn't use. Records are kept and come back when you switch it on again. Student records, classes and results are always on."),
+    h("ul", { className: "ws-list ws-switches" }, s.modules.map(m => h("li", {}, h("div", {}, h("strong", {}, m.name), " ", tag(m.enabled ? "on" : "off", m.enabled ? undefined : "accent"), h("span", { className: "help" }, m.about)),
+      h("button", { type: "button", "aria-label": "Switch " + (m.enabled ? "off " : "on ") + m.name, onclick: event => (!m.enabled || window.confirm("Switch off " + m.name + "? Staff, students and parents stop seeing it straight away. Nothing is deleted.")) && done(() => api("modules/" + m.id, "POST", { enabled: !m.enabled }))(event) }, m.enabled ? "Switch off" : "Switch on")))));
+    if (!s.can.campuses) return;
+    const campusFields = c => [{ name: "name", label: "Campus name", value: c?.name, required: true, max: 80 }, { name: "address", label: "Address", value: c?.address, max: 200 }];
+    panel.append(...heading("Campuses", open.length > 1 ? "Classes, students and invoices each belong to one campus." : "Your school has one campus, so nothing else changes. Add another only if you run more than one site."),
+      h("div", {}, s.campuses.map(c => more(c.name + (c.isDefault ? " · main" : "") + (c.status === "closed" ? " · closed" : ""), form({ submit: "Save campus", keep: true, fields: campusFields(c), onsubmit: v => api("campuses/" + c.id, "POST", { ...v, status: c.status }).then(refresh) }),
+        c.isDefault ? null : button(c.status === "closed" ? "Open again" : "Close campus", done(() => api("campuses/" + c.id, "POST", { name: c.name, address: c.address, status: c.status === "closed" ? "active" : "closed" })))))),
+      more("Add a campus", form({ submit: "Add campus", fields: campusFields(), onsubmit: v => api("campuses", "POST", v).then(refresh) })));
+    const faculties = s.departments.filter(d => d.kind === "faculty" && d.status === "active");
+    const departmentFields = d => [{ name: "name", label: "Name", value: d?.name, required: true, max: 80, placeholder: "Science" }, { name: "kind", label: "Kind", type: "select", value: d?.kind || "department", options: DEPARTMENT_KINDS },
+      ...(faculties.some(x => x.id !== d?.id) ? [{ name: "parentId", label: "Part of", type: "select", value: d?.parentId || "", options: [["", "Nothing"], ...faculties.filter(x => x.id !== d?.id).map(x => [x.id, x.name])] }] : [])];
+    const parent = d => s.departments.find(x => x.id === d.parentId)?.name;
+    panel.append(...heading("Departments", "Optional. Group subjects and classes so a head of department sees only their own."),
+      s.departments.length ? h("div", {}, s.departments.map(d => more(d.name + " · " + d.kind + (parent(d) ? " in " + parent(d) : "") + (d.status === "archived" ? " · archived" : ""), form({ submit: "Save", keep: true, fields: departmentFields(d), onsubmit: v => api("departments/" + d.id, "POST", { ...v, status: d.status }).then(refresh) }),
+        button(d.status === "archived" ? "Restore" : "Archive", done(() => api("departments/" + d.id, "POST", { name: d.name, kind: d.kind, parentId: d.parentId, status: d.status === "archived" ? "active" : "archived" })))))) : h("p", { className: "empty" }, "No departments yet."),
+      more("Add a department", form({ submit: "Add department", fields: departmentFields(), onsubmit: v => api("departments", "POST", v).then(refresh) })));
+  }
+
+  /* ---------- the activity log ---------- */
+  const ACTIONS = { "role.give": "Gave a role", "role.take": "Took a role away", "role.create": "Created a role", "role.update": "Changed a role", "role.archive": "Archived a role", "module.on": "Switched on a module", "module.off": "Switched off a module",
+    "staff.update": "Saved a staff record", "staff.remove": "Removed a member of staff", "staff.campus_transfer": "Moved a member of staff to another campus", "student.campus_transfer": "Moved a student to another campus", "student.add": "Added students",
+    "student.update": "Edited a student", "student.code": "Made a student login code", "student.link": "Linked a student's login", "student.unlink": "Unlinked a student's login", "invite.create": "Invited someone", "invite.accept": "Accepted an invite", "invite.revoke": "Cancelled an invite",
+    "payment.record": "Recorded a payment", "payment.reverse": "Reversed a payment", "payments.reconcile": "Matched a bank statement", "invoice.issue": "Sent invoices", "invoice.void": "Cancelled an invoice", "fee.create": "Added a fee", "fee.archive": "Removed a fee",
+    "scores.save": "Saved scores", "scores.import": "Brought in School Box marks", "assessment.set": "Changed how subjects are marked", "grading.set": "Changed the grades", "attendance.save": "Saved a register", "school.update": "Changed the school's details", "device.issue": "Added a School Box", "device.activate": "Linked a School Box", "device.revoke": "Removed a School Box" };
+  const AREAS = [["", "Everything"], ["role", "Roles"], ["staff", "Staff"], ["invite", "Invites"], ["student", "Students"], ["scores", "Scores"], ["results", "Results"], ["payment", "Payments"], ["invoice", "Invoices"], ["fee", "Fees"], ["attendance", "Attendance"], ["module", "Modules"], ["campus", "Campuses"], ["device", "School Boxes"], ["guardian", "Parents"]];
+  /* The parts of an entry worth reading: names, reasons and amounts, never internal ids. */
+  const detail = d => Object.entries(d).filter(([key, v]) => !/id$|^(from|to|fields|permissions)$/i.test(key) && ["string", "number", "boolean"].includes(typeof v) && v !== "")
+    .map(([key, v]) => /kobo$/i.test(key) ? words(key.replace(/_?kobo$/i, "")) + ": " + money(v) : words(key.replace(/([A-Z])/g, " $1").toLowerCase()) + ": " + v).join(" · ");
+
+  async function renderActivity(panel, api) {
+    const line = status(), box = h("div", {}), entries = [];
+    let next = "";
+    const pick = h("select", { onchange: () => act(line, () => load(true), "") }, AREAS.map(([value, text]) => h("option", { value }, text)));
+    const older = button("Show older", event => act(line, () => load(false), "", event.currentTarget));
+    async function load(fresh) {
+      const page = await api("activity?" + new URLSearchParams({ area: pick.value, before: fresh ? "" : next }));
+      if (fresh) entries.length = 0;
+      entries.push(...page.entries); next = page.next; older.hidden = !next;
+      box.replaceChildren(table([["When", e => when(e.at)], ["Who", e => e.actor], ["What", e => [ACTIONS[e.action] || words(e.action.replace(/[.]/g, " ")), detail(e.detail) ? h("span", { className: "help ws-block" }, detail(e.detail)) : null].filter(Boolean)], ["About", e => e.target || "–"]], entries, { caption: "Activity", empty: "Nothing recorded here yet." }));
+    }
+    await load(true);
+    panel.append(h("p", { className: "help" }, "Who changed what, newest first. Nobody can edit or delete this log, including the school owner."), h("label", { className: "field ws-narrow" }, "Show", pick), line.el, box, older);
+  }
+
+  window.GradePathSetup = { tabs };
+})();

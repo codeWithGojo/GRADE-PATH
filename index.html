@@ -66,14 +66,15 @@
   <script src="library-ui.js" defer></script>
   <script src="schools.js" defer></script>
   <script src="schools-ui.js" defer></script>
+  <script src="workspace-kit.js" defer></script>
   <script src="school-admin-ui.js" defer></script>
   <script src="academics-ui.js" defer></script>
   <script src="insights-ui.js" defer></script>
   <script src="platform-ui.js" defer></script>
-  <script src="workspace-kit.js" defer></script>
   <script src="practice-centre-ui.js" defer></script>
   <script src="notes-ui.js" defer></script>
   <script src="plans-ui.js" defer></script>
+  <script src="school-setup-ui.js" defer></script>
   <script src="school-ops-ui.js" defer></script>
   <script src="student-ui.js" defer></script>
   <script src="centre-ui.js" defer></script>
@@ -1201,7 +1202,7 @@
               <p id="sa-term" class="help"></p>
               <details class="sa-section" id="sa-year">
                 <summary>Year and terms</summary>
-                <div class="sa-admin">
+                <div data-needs-all="academics.manage" hidden>
                   <form id="sa-session-form" class="inline-form" novalidate>
                     <label class="field">New session <input id="sa-session-name" placeholder="2026/2027" maxlength="9" required></label>
                     <button type="submit">Add session</button>
@@ -1218,16 +1219,19 @@
               </details>
               <details class="sa-section" id="sa-classes-section">
                 <summary>Classes and subjects</summary>
-                <div class="sa-admin">
+                <div data-needs="academics.manage" hidden>
                   <form id="sa-class-form" class="inline-form" novalidate>
                     <label class="field">Class name <input id="sa-class-name" maxlength="40" placeholder="SS2 Gold" required></label>
                     <label class="field">Level <select id="sa-class-level" required></select></label>
+                    <label class="field" id="sa-class-campus-field" hidden>Campus <select id="sa-class-campus"></select></label>
+                    <label class="field" id="sa-class-department-field" hidden>Department <select id="sa-class-department"></select></label>
                     <label class="field">Form teacher <select id="sa-class-teacher"></select></label>
                     <button type="submit">Add class</button>
                   </form>
-                  <form id="sa-subject-form" class="inline-form" novalidate>
+                  <form id="sa-subject-form" class="inline-form" data-needs-all="academics.manage" novalidate>
                     <label class="field">Subject <input id="sa-subject-name" maxlength="60" placeholder="Mathematics" required></label>
                     <label class="field">Short code (optional) <input id="sa-subject-code" maxlength="12" placeholder="MTH"></label>
+                    <label class="field" id="sa-subject-department-field" hidden>Department <select id="sa-subject-department"></select></label>
                     <button type="submit">Add subject</button>
                   </form>
                 </div>
@@ -1236,7 +1240,8 @@
               <details class="sa-section" id="sa-students-section">
                 <summary>Students</summary>
                 <label class="field">Show <select id="sa-student-filter"></select></label>
-                <div class="sa-admin">
+                <div data-needs="students.create" hidden>
+                  <label class="field" id="sa-student-campus-field" hidden>Campus for new students <select id="sa-student-campus"></select></label>
                   <form id="sa-student-form" class="inline-form" novalidate>
                     <label class="field">Admission no. <input id="sa-student-adm" maxlength="20" placeholder="GSS/2026/014" required></label>
                     <label class="field">Full name <input id="sa-student-name" maxlength="80" required></label>
@@ -1331,7 +1336,7 @@
                   <div class="table-wrap"><table id="in-trend"><thead><tr><th>Term</th><th>Average</th><th>Change</th><th>Students</th></tr></thead><tbody></tbody></table></div>
                 </div>
               </details>
-              <details class="sa-section sa-admin" id="pg-guardians-section">
+              <details class="sa-section" id="pg-guardians-section" data-needs="guardians.manage" data-module="parents" hidden>
                 <summary>Parents and guardians</summary>
                 <p class="help">Add a parent with the email they'll sign in with and choose their children. GradePath gives you a one-time code to hand to them (on paper, by phone or by your own email). They need the code, that email and their own consent; an admission number alone never gives access.</p>
                 <form id="pg-add" novalidate>
@@ -1359,7 +1364,7 @@
                     <label class="field full">Message <textarea id="pg-body" rows="3" maxlength="2000" required></textarea></label>
                   </div>
                   <button type="submit" class="primary">Post announcement</button>
-                  <p class="help">Admins can post to the whole school; form teachers to their own class. Parents see it on their Parents page and get an email saying there's news (not the message itself).</p>
+                  <p class="help">People trusted with announcements can post to the whole school; form teachers to their own class. Parents see it on their Parents page and get an email saying there's news (not the message itself).</p>
                 </form>
                 <ul id="pg-announcements" class="list"></ul>
                 <h4>Notice about one student</h4>
@@ -1374,17 +1379,19 @@
                   <p class="help">Goes only to guardians with an active, consented link. Form teachers can send for their own class.</p>
                 </form>
               </details>
-              <details class="sa-section sa-admin" id="sa-staff-section">
+              <details class="sa-section" id="sa-staff-section" data-needs="staff.manage" hidden>
                 <summary>Staff</summary>
                 <form id="sa-invite-form" class="inline-form" novalidate>
                   <label class="field">Email <input id="sa-invite-email" type="email" maxlength="120" required></label>
-                  <label class="field">Role <select id="sa-invite-role"><option value="teacher">Teacher</option><option value="admin">Admin</option></select></label>
+                  <label class="field">Role <select id="sa-invite-role"></select></label>
+                  <label class="field" id="sa-invite-campus-field" hidden>Campus <select id="sa-invite-campus"></select></label>
                   <button type="submit">Invite</button>
                 </form>
                 <p id="sa-invite-code" class="notice" hidden></p>
                 <ul id="sa-staff" class="list"></ul>
                 <ul id="sa-invites" class="list"></ul>
               </details>
+              <div id="sa-boxes">
               <h3>School Boxes</h3>
               <p class="help">Each exam computer running School Box gets its own link code. Type the code into the box's <em>GradePath cloud</em> section. A code works once and expires after 24 hours.</p>
               <form id="sa-issue" class="inline-form" novalidate>
@@ -1396,6 +1403,7 @@
               <h3>Latest results from School Boxes</h3>
               <div class="table-wrap"><table id="sa-results"><thead><tr><th>Student</th><th>Class</th><th>Exam</th><th>Score</th><th>Submitted</th></tr></thead><tbody></tbody></table></div>
               <p id="sa-sync" class="help"></p>
+              </div>
             </div>
             <p id="sa-status" class="status" role="status" aria-live="polite"></p>
           </section>

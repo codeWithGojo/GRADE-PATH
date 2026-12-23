@@ -32,7 +32,7 @@ async function open(who, path, options = {}) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, ...options });
   if (who) { const [name, value] = who.cookie.split("="); await context.addCookies([{ name, value, url: base }]); }
   if (options.colorScheme === "dark") await context.addInitScript(() => localStorage.setItem("gradepath-theme", "dark"));
-  const page = await context.newPage();
+  context.setDefaultTimeout(10_000); const page = await context.newPage();
   page.on("pageerror", e => problems.push(path + ": " + e.message));
   page.on("console", m => { if (m.type() === "error" && !/Failed to load resource|ERR_INTERNET/.test(m.text())) problems.push(path + ": " + m.text()); });
   page.on("dialog", d => d.accept(d.type() === "prompt" ? (d.defaultValue() || "Tested") : undefined));
@@ -49,7 +49,7 @@ const step = text => console.log("ok  " + text);
 const overflow = async (page, name) => { const by = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (by > 1) problems.push(name + " is " + by + "px too wide on a phone"); };
 
 try {
-  const [owner, mum, pupil, hub, platform] = await Promise.all(["e2e-owner@example.com", "e2e-mum@example.com", "e2e-pupil@example.com", "e2e-hub@example.com", "e2e-platform@example.com"].map(person));
+  const [owner, mum, pupil, hub, platform] = await Promise.all(["e2e-owner@example.com", "e2e-mum@example.com", "e2e-pupil@example.com", "e2e-hub@example.com", "e2e-platform@example.com"].map(person)), [bursar, northHead] = await Promise.all(["e2e-bursar@example.com", "e2e-north@example.com"].map(person));
   await pg.exec("RESET ROLE"); await pg.query("UPDATE gradepath.users SET role = 'admin' WHERE id = $1", [platform.id]); await pg.exec("SET ROLE gradepath_app"); await accounts.prepare("UPDATE users SET role='admin' WHERE id=?").run(platform.id);
   const post = (path, body, who = owner) => call(path, { method: "POST", body, cookie: who.cookie }).then(r => r.data);
   const { school } = await post("/schools", { name: "Unity College", slug: "unity" }), at = "/schools/" + school.id + "/";
@@ -79,6 +79,20 @@ try {
   d = await openMore(s, "Match a bank statement"); await d.getByLabel(/Paste lines/).fill("FT-1, 20000\nFT-9, 500"); await send(d, "Match"); assert.match(await d.innerText(), /1 matched.*1 not recorded/); step("bank statement matched");
   for (const name of ["Messages", "Organisation", "Staff"]) await tab(s, name);
   d = await openMore(s, "Owner"); await d.getByLabel("Full name").fill("Ada Obi"); await d.getByLabel("Employment").selectOption("on_leave"); await send(d, "Save record"); step("staff record saved");
+
+  /* School setup: campuses, departments, modules, roles and the log */
+  const work = s.locator("#school-ops"), pause = async () => { await s.waitForTimeout(500); await settle(s); };
+  await tab(s, "School setup"); d = await openMore(s, "Add a campus"); await d.getByLabel("Campus name").fill("North campus"); await send(d, "Add campus"); await pause(); assert.equal(await s.getByRole("tab", { name: "School setup" }).getAttribute("aria-selected"), "true", "the same tab stays open");
+  d = await openMore(s, "Add a department"); await d.getByLabel("Name", { exact: true }).fill("Science"); await send(d, "Add department"); await pause(); assert.match(await work.innerText(), /North campus/); await tidy(s, "School setup"); await shot(s, "setup"); step("a campus and a department are added");
+  await work.getByRole("button", { name: "Switch off Timetable" }).click(); await pause(); assert.equal(await s.getByRole("tab", { name: "Timetable" }).count(), 0); await work.getByRole("button", { name: "Switch on Timetable" }).click(); await pause(); assert.equal(await s.getByRole("tab", { name: "Timetable" }).count(), 1); step("a module switches off and on");
+  await tab(s, "Roles"); d = await openMore(s, "Create a role"); await d.getByLabel("Role name").fill("Fees desk"); await d.getByLabel("See fees, invoices and payments").check(); await d.getByLabel("Record and reconcile payments").check(); await send(d, "Create role"); await pause(); assert.match(await work.innerText(), /Fees desk/); await openMore(s, "Bursar"); await shot(s, "roles"); step("the school makes its own role");
+  const records = s.locator("#school-admin"), invite = async (email, role, campus) => { const box = records.locator("#sa-staff-section"); if (!await box.evaluate(e => e.open)) await box.locator("summary").first().click(); await box.getByLabel("Email").fill(email); await box.getByLabel("Role").selectOption({ label: role }); await box.getByLabel("Campus").selectOption({ label: campus }); await box.getByRole("button", { name: "Invite", exact: true }).click(); await s.locator("#sa-invite-code strong", { hasText: /./ }).waitFor(); await s.waitForFunction(e => document.getElementById("sa-invite-code").textContent.includes(e), email); return s.locator("#sa-invite-code strong").innerText(); };
+  await post("/invites/accept", { token: await invite("e2e-bursar@example.com", "Bursar", "Every campus") }, bursar); await post("/invites/accept", { token: await invite("e2e-north@example.com", "School Administrator", "North campus") }, northHead);
+  const tabNames = async page => (await page.locator("#school-ops [role=tab]").allInnerTexts()).join(", ");
+  const b = await open(bursar, "/for-schools"); await b.locator("#school-ops").waitFor(); await settle(b); assert.match(await tabNames(b), /School fees/); assert.doesNotMatch(await tabNames(b), /School setup|Roles|Activity|Admissions|Students/); assert.equal(await b.locator("#sa-staff-section").isVisible(), false); await tab(b, "School fees"); assert.match(await b.locator("#school-ops").innerText(), /₦30,000/); await tidy(b, "Bursar"); await shot(b, "bursar"); step("a bursar gets the money and nothing else");
+  const n = await open(northHead, "/for-schools"); await n.locator("#school-ops").waitFor(); await settle(n); assert.doesNotMatch(await tabNames(n), /School fees|School setup|Activity/); await tab(n, "Students"); assert.doesNotMatch(await n.locator("#school-ops").innerText(), /Kemi/); await tab(n, "Campuses"); assert.doesNotMatch(await n.locator("#school-ops").innerText(), /main campus/i); for (const name of ["Staff", "Roles", "Attendance"]) await tab(n, name); await tidy(n, "Campus administrator"); await shot(n, "campus-admin"); step("a campus administrator sees only their campus");
+  await s.reload(); await s.locator("#school-ops").waitFor(); await settle(s); await tab(s, "Staff"); d = await openMore(s, "e2e-bursar"); await d.locator("select[name=roleId]").selectOption({ label: "Fees desk" }); await send(d, "Give role"); await pause(); d = await openMore(s, "e2e-bursar"); assert.match(await d.innerText(), /Fees desk/); await shot(s, "staff-roles"); await d.locator("tr", { hasText: "Bursar" }).getByRole("button", { name: "Take away" }).click(); await pause(); await b.reload(); await b.locator("#school-ops").waitFor(); await settle(b); await tab(b, "School fees"); assert.doesNotMatch(await b.locator("#school-ops").innerText(), /Overdue|Send invoices to a class/); step("changing someone's role changes what they see");
+  await tab(s, "Campuses"); assert.match(await work.innerText(), /North campus/); await shot(s, "campuses"); await tab(s, "Activity log"); assert.match(await work.innerText(), /Took a role away/); await tidy(s, "Activity log"); await shot(s, "activity"); step("the activity log shows it");
 
   /* Student */
   const p = await open(pupil, "/my-school"); await p.locator("#myschool-body").getByLabel("Code from your school").fill(studentCode); await p.getByRole("button", { name: "Link my record" }).click(); await p.getByRole("tab", { name: "Overview" }).waitFor(); await settle(p); assert.match(await p.locator("#myschool-body").innerText(), /Fractions/); await shot(p, "student");
@@ -131,7 +145,7 @@ try {
   assert.ok(formulas > 0 && pictures > 0, "formulas " + formulas + ", pictures " + pictures); step("a full maths paper shows its formulas and diagram");
 
   /* Phone width and dark theme */
-  for (const [who, path, name, tabs] of [[owner, "/for-schools", "phone-school", ["School fees", "Timetable", "GradePath plan"]], [hub, "/cbt-centres", "phone-centre", ["Sessions", "Exams"]], [pupil, "/my-school", "phone-student", ["Assignments"]], [null, "/apply?school=unity", "phone-apply", []], [null, "/exam-hall?centre=ibadan-hub", "phone-exam", []]]) {
+  for (const [who, path, name, tabs] of [[owner, "/for-schools", "phone-school", ["School fees", "Timetable", "Staff", "Roles", "School setup", "Campuses", "Activity log", "GradePath plan"]], [hub, "/cbt-centres", "phone-centre", ["Sessions", "Exams"]], [pupil, "/my-school", "phone-student", ["Assignments"]], [null, "/apply?school=unity", "phone-apply", []], [null, "/exam-hall?centre=ibadan-hub", "phone-exam", []]]) {
     const m = await open(who, path, { viewport: { width: 375, height: 812 }, colorScheme: "dark" }); await m.waitForTimeout(900); await settle(m); await overflow(m, name); for (const t of tabs) { await tab(m, t); await overflow(m, name + " " + t); } await shot(m, name); await m.context().close();
   }
   step("phone width and dark theme");
