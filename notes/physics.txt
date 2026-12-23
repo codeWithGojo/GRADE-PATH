@@ -1,0 +1,610 @@
+@ Physics
+## Measurement and motion
+# Measurements and units
+Physics measures things. Every measurement is a number and a unit. Fundamental quantities stand on their own; derived quantities are built from them.
+= Fundamental quantity: A basic quantity not defined from others: length, mass, time, temperature, electric current, amount of substance and luminous intensity.
+= Derived quantity: A quantity made by multiplying or dividing fundamental quantities, such as speed, force and density.
+= Dimension: The powers of mass (M), length (L) and time (T) that make up a quantity.
+= Precision: How close repeated readings are to one another.
+$ Density: ρ = m / V
+$ Relative density: R.D. = mass of substance / mass of equal volume of water
+$ Dimensions of force: M L T⁻²
+$ Dimensions of energy or work: M L² T⁻²
+$ Dimensions of power: M L² T⁻³
+$ Dimensions of pressure: M L⁻¹ T⁻²
+* SI base units: metre, kilogram, second, kelvin, ampere, mole, candela.
+* Metre rule reads to 0.1 cm, vernier calipers to 0.01 cm, micrometer screw gauge to 0.01 mm (0.001 cm).
+* Mass is measured with a beam balance and never changes; weight is measured with a spring balance and changes with g.
+* 1 km/h = 1/3.6 m/s, so 36 km/h = 10 m/s.
+? Writing weight in kilograms. Weight is a force, so its unit is the newton.
+? Forgetting to correct a zero error on the micrometer or calipers.
+# Scalars and vectors
+A scalar has size only. A vector has size and direction, so vectors are added with the parallelogram or triangle rule, not by simple addition.
+= Scalar: A quantity with magnitude only, such as mass, distance, speed, time, energy, temperature.
+= Vector: A quantity with magnitude and direction, such as displacement, velocity, acceleration, force, momentum.
+= Resultant: The single vector that has the same effect as two or more vectors together.
+= Relative velocity: The velocity of one body as seen from another.
+! Parallelogram law of vectors: If two vectors are represented in size and direction by the adjacent sides of a parallelogram, their resultant is represented by the diagonal drawn from the point where they meet.
+$ Resultant of perpendicular vectors: R = √(P² + Q²)
+$ Resultant at angle θ: R² = P² + Q² + 2PQ cos θ
+$ Horizontal component: Fₓ = F cos θ
+$ Vertical component: F_y = F sin θ
+* The resultant is greatest (P + Q) when the angle is 0° and least (P − Q) when it is 180°.
+* Relative velocity: same direction, subtract; opposite directions, add.
+? Calling energy or pressure a vector. Both are scalars.
+# Motion
+Motion is change of position with time. The types are translational, rotational, oscillatory (vibratory), circular and random. Uniform acceleration problems use the equations of motion.
+= Displacement: Distance moved in a stated direction.
+= Velocity: Rate of change of displacement (m/s).
+= Acceleration: Rate of change of velocity (m/s²).
+= Inertia: The tendency of a body to stay at rest or keep moving uniformly in a straight line.
+= Momentum: The product of mass and velocity (kg m/s or N s).
+= Impulse: The product of a force and the time for which it acts; it equals the change in momentum.
+= Projectile: A body thrown into the air that moves under gravity alone.
+= Simple harmonic motion: Motion in which acceleration is proportional to displacement from a fixed point and always directed towards that point.
+! Newton's first law: A body stays at rest, or keeps moving with uniform velocity in a straight line, unless a resultant external force acts on it.
+! Newton's second law: The rate of change of momentum is proportional to the resultant force and takes place in the direction of the force.
+! Newton's third law: To every action there is an equal and opposite reaction.
+! Conservation of linear momentum: In a system of colliding bodies, total momentum before collision equals total momentum after it, provided no external force acts.
+$ First equation of motion: v = u + at
+$ Second equation of motion: s = ut + ½at²
+$ Third equation of motion: v² = u² + 2as
+$ Force: F = ma
+$ Impulse: Ft = m(v − u)
+$ Conservation of momentum: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂
+$ Projectile time of flight: T = 2u sin θ / g
+$ Projectile maximum height: H = u² sin²θ / 2g
+$ Projectile range: R = u² sin 2θ / g
+$ Centripetal acceleration: a = v² / r = ω² r
+$ Centripetal force: F = mv² / r
+$ Period of a simple pendulum: T = 2π √(l / g)
+$ Period of a loaded spring: T = 2π √(m / k)
+$ Speed in S.H.M.: v = ω √(A² − x²)
+* Slope of a distance–time graph is speed. Slope of a velocity–time graph is acceleration; the area under it is distance.
+* Maximum range of a projectile is at 45°.
+* At the highest point the vertical velocity is zero, but the horizontal velocity is unchanged.
+* In S.H.M. speed is greatest at the centre; acceleration is greatest at the ends.
+* Elastic collision keeps kinetic energy; inelastic collision does not. Momentum is conserved in both.
+? Using g as positive for a body thrown upwards. Moving up, take a = −g.
+? Saying action and reaction cancel. They act on different bodies.
+# Gravitational field
+Every mass attracts every other mass. The Earth's field gives bodies weight and keeps satellites in orbit.
+= Gravitational field: The region around a mass where another mass feels a gravitational force.
+= Gravitational field strength: The force on a unit mass at a point (N/kg); numerically equal to g.
+= Gravitational potential: The work done in bringing a unit mass from infinity to a point.
+= Escape velocity: The least velocity a body needs to leave the Earth's gravitational field for good.
+= Geostationary satellite: A satellite with a period of 24 hours that stays above one point on the equator.
+! Newton's law of universal gravitation: The force between two masses is directly proportional to the product of the masses and inversely proportional to the square of the distance between them.
+$ Gravitational force: F = Gm₁m₂ / r²
+$ Field strength: g = GM / r²
+$ Potential: V = −GM / r
+$ Escape velocity: v = √(2gR)
+* g is greatest at the poles and least at the equator.
+* Escape velocity from Earth is about 11 km/s and does not depend on the mass of the body.
+* A freely falling body is weightless because it has no reaction from a support, not because gravity is gone.
+? Mixing G (6.67 × 10⁻¹¹ N m² kg⁻², the same everywhere) with g (about 10 m/s², changes from place to place).
+# Equilibrium of forces
+A body is in equilibrium when it has no resultant force and no resultant moment.
+= Moment of a force: The turning effect: force multiplied by the perpendicular distance from the pivot (N m).
+= Couple: Two equal, opposite and parallel forces that do not act along the same line; they cause rotation only.
+= Centre of gravity: The point through which the whole weight of a body appears to act.
+= Equilibrant: The single force that balances the resultant: equal in size, opposite in direction.
+! Principle of moments: For a body in equilibrium, the sum of clockwise moments about any point equals the sum of anticlockwise moments about the same point.
+! Lami's theorem: When three forces at a point are in equilibrium, each force is proportional to the sine of the angle between the other two.
+$ Moment: M = F × d
+$ Torque of a couple: τ = F × distance between the forces
+$ Lami's theorem: P / sin α = Q / sin β = R / sin γ
+* Stable equilibrium: returns when tilted. Unstable: falls. Neutral: stays in the new position.
+* A low centre of gravity and a wide base make a body more stable.
+* The centre of gravity of a uniform rod is at its midpoint.
+? Using the slant distance in a moment. It must be perpendicular to the force.
+# Work, energy and power
+Work is done when a force moves its point of application. Energy is the ability to do work, and power is how fast work is done.
+= Work: Force multiplied by the distance moved in the direction of the force (joule).
+= Energy: The ability to do work (joule).
+= Power: The rate of doing work (watt).
+= Potential energy: Energy due to position or state.
+= Kinetic energy: Energy due to motion.
+! Conservation of energy: Energy can neither be created nor destroyed, but it can be changed from one form to another.
+! Conservation of mechanical energy: In a system where only gravity acts, the sum of potential and kinetic energy stays constant.
+$ Work: W = Fs cos θ
+$ Kinetic energy: K.E. = ½mv²
+$ Potential energy: P.E. = mgh
+$ Power: P = W / t = Fv
+$ Speed after falling from height h: v = √(2gh)
+* Doubling the speed makes kinetic energy four times as big.
+* No work is done when the force is at right angles to the motion, as when carrying a load along level ground.
+* 1 horsepower = 746 W (about 750 W).
+* Renewable sources: solar, wind, hydro, biomass. Non-renewable: petroleum, coal, natural gas, nuclear fuel.
+? Forgetting to halve or to square v in ½mv².
+# Friction
+Friction opposes relative motion between surfaces in contact.
+= Static friction: The friction that must be overcome to start a body moving.
+= Dynamic (kinetic) friction: The friction on a body already sliding; smaller than static friction.
+= Coefficient of friction: The ratio of limiting friction to the normal reaction. It has no unit.
+= Terminal velocity: The constant velocity of a body falling through a fluid when its weight balances upthrust and viscous drag.
+= Viscosity: Internal friction between layers of a fluid.
+! Laws of solid friction: Friction opposes motion, depends on the nature of the surfaces, is proportional to the normal reaction, and does not depend on area of contact or on relative speed.
+$ Limiting friction: F = μR
+$ On an incline about to slip: μ = tan θ
+$ Force sliding down a smooth incline: F = mg sin θ
+$ Normal reaction on an incline: R = mg cos θ
+* Useful: walking, brakes, nails, belts. Harmful: wear, heat, wasted energy.
+* Reduce it with oil or grease, ball bearings, rollers, polishing and streamlining.
+? Saying a larger contact area gives more solid friction. It doesn't.
+# Simple machines
+A machine lets a small effort move a large load, or changes the direction of a force. No real machine is 100% efficient because of friction and moving parts.
+= Mechanical advantage: Load divided by effort.
+= Velocity ratio: Distance moved by effort divided by distance moved by load.
+= Efficiency: Useful work output as a percentage of work input.
+$ Mechanical advantage: M.A. = L / E
+$ Efficiency: η = (M.A. / V.R.) × 100%
+$ Inclined plane: V.R. = 1 / sin θ
+$ Screw: V.R. = 2πr / p
+$ Wheel and axle: V.R. = R / r
+$ Gears: V.R. = teeth on driven / teeth on driving wheel
+$ Hydraulic press: V.R. = R² / r²
+$ Block and tackle: V.R. = number of pulleys (rope sections supporting the load)
+* First-class lever: pivot in the middle (scissors, pliers). Second: load in the middle (wheelbarrow, nutcracker). Third: effort in the middle (tongs, forearm).
+* Friction lowers M.A. and efficiency but never changes V.R.
+? Turning the efficiency fraction upside down. M.A. is on top and is smaller than V.R.
+## Matter and fluids
+# Elasticity
+An elastic material returns to its original shape when the force is removed, up to its elastic limit.
+= Elastic limit: The greatest force a material can take and still return to its original length.
+= Yield point: The point beyond the elastic limit where a small extra force gives a large permanent stretch.
+= Stress: Force per unit area (N/m²).
+= Strain: Extension divided by original length. It has no unit.
+! Hooke's law: Provided the elastic limit is not exceeded, the extension of an elastic material is directly proportional to the force applied.
+$ Hooke's law: F = ke
+$ Stress: σ = F / A
+$ Strain: ε = e / l
+$ Young's modulus: E = (F / A) ÷ (e / l) = Fl / Ae
+$ Energy stored: W = ½Fe = ½ke²
+* The slope of a force–extension graph is the force constant k (N/m).
+* Springs in series are softer: 1/k = 1/k₁ + 1/k₂. In parallel they are stiffer: k = k₁ + k₂.
+? Using the total length instead of the extension.
+# Pressure
+Pressure is force spread over an area. The atmosphere presses on everything, and a barometer measures that pressure.
+= Pressure: Force acting perpendicularly per unit area (pascal, N/m²).
+= Atmospheric pressure: Pressure from the weight of the air above us, about 1.01 × 10⁵ N/m² or 760 mmHg at sea level.
+! Pascal's principle: Pressure applied to an enclosed fluid is transmitted equally in all directions through the fluid.
+$ Pressure: P = F / A
+$ Pressure in a liquid: P = ρgh
+$ Hydraulic press: F₁ / A₁ = F₂ / A₂
+$ Total pressure at a depth: P = P₀ + ρgh
+* Pressure in a liquid grows with depth and density, acts in all directions, and does not depend on the shape of the container.
+* Simple barometer uses mercury; aneroid barometer has no liquid; manometer measures gas pressure; hydrometer measures relative density.
+* Atmospheric pressure falls as you go higher. An altimeter is an aneroid barometer marked in height.
+* Uses: siphon, lift pump, force pump, syringe, drinking straw.
+? Leaving area in cm². Change to m²: 1 cm² = 10⁻⁴ m².
+# Liquids at rest
+A fluid pushes up on anything placed in it. A body floats when this upthrust equals its weight.
+= Upthrust: The upward force of a fluid on a body in it; it equals the apparent loss in weight.
+= Relative density: Density of a substance divided by the density of water.
+! Archimedes' principle: When a body is wholly or partly immersed in a fluid, it experiences an upthrust equal to the weight of the fluid displaced.
+! Law of flotation: A floating body displaces its own weight of the fluid in which it floats.
+$ Upthrust: U = weight in air − weight in fluid = ρ V g
+$ Relative density of a solid: R.D. = weight in air / upthrust in water
+$ Relative density of a liquid: R.D. = upthrust in liquid / upthrust in water
+$ Fraction submerged: density of body / density of fluid
+* A body sinks if denser than the fluid, floats if less dense, and stays suspended if equal.
+* A ship floats because its hollow shape makes its average density less than that of water.
+* A ship sinks deeper moving from sea water to fresh water because fresh water is less dense.
+? Using the volume of the whole body when only part is under the fluid.
+# Structure of matter and kinetic theory
+Matter is made of moving particles. Temperature measures their average kinetic energy.
+= Diffusion: Movement of particles from higher to lower concentration.
+= Brownian motion: The irregular motion of tiny particles suspended in a fluid, caused by collisions with its molecules.
+= Surface tension: The force per unit length along the surface of a liquid that makes it behave like a stretched skin.
+= Capillarity: The rise or fall of a liquid in a narrow tube.
+= Cohesion: Attraction between molecules of the same kind.
+= Adhesion: Attraction between molecules of different kinds.
+$ Surface tension: γ = F / l
+$ Average kinetic energy of a gas molecule: K.E. = (3/2) kT
+* Water wets glass because adhesion is greater than cohesion. Mercury does not wet glass because cohesion is greater.
+* Water rises in a capillary tube; mercury is pushed down.
+* Surface tension falls when temperature rises or when soap, oil or alcohol is added.
+* Kinetic theory explains gas pressure: molecules hit the walls and change momentum.
+? Swapping cohesion and adhesion.
+## Heat
+# Temperature and its measurement
+Temperature tells how hot a body is. A thermometer uses a property that changes steadily with temperature.
+= Temperature: The degree of hotness of a body, a measure of the average kinetic energy of its particles.
+= Lower fixed point: The temperature of pure melting ice at standard pressure (0 °C).
+= Upper fixed point: The temperature of steam from pure boiling water at standard pressure (100 °C).
+= Absolute zero: The temperature at which molecules have the least possible energy: −273 °C or 0 K.
+$ Celsius to kelvin: T = θ + 273
+$ Celsius to Fahrenheit: F = (9/5)C + 32
+$ Finding temperature from any property: θ = (Xθ − X₀) / (X₁₀₀ − X₀) × 100
+* Thermometer and property: liquid-in-glass (volume), gas (pressure or volume), resistance (resistance), thermocouple (e.m.f.), pyrometer (radiation).
+* Mercury: seen easily, does not wet glass, conducts well, boils at 357 °C. Alcohol: freezes at −115 °C, so it suits cold places.
+* A clinical thermometer has a narrow kink to hold the reading and a range of 35–43 °C.
+* −40° is the same on the Celsius and Fahrenheit scales.
+? Using °C in a gas law. Always change to kelvin.
+# Thermal expansion
+Most substances expand when heated because their particles move further apart. Gases expand most and solids least.
+= Linear expansivity: The increase in length per unit length per degree rise in temperature (K⁻¹).
+= Real cubic expansivity: The true expansion of a liquid.
+= Apparent cubic expansivity: The expansion of a liquid as seen in a container that also expands.
+$ Linear expansion: l₂ = l₁(1 + αΔθ)
+$ Linear expansivity: α = (l₂ − l₁) / (l₁Δθ)
+$ Area expansivity: β = 2α
+$ Cubic expansivity: γ = 3α
+$ Real and apparent expansivity: γᵣ = γₐ + γ(container)
+* Water contracts from 0 °C to 4 °C and is densest at 4 °C. This anomalous expansion lets fish live under ice.
+* Uses: bimetallic strips in thermostats and fire alarms, riveting, fitting metal tyres.
+* Problems: gaps are left in rails, bridges need rollers, power lines sag in the heat.
+* In a bimetallic strip the metal that expands more is on the outside of the bend.
+? Using α for a volume question. Multiply it by 3 first.
+# Gas laws
+The laws link the pressure, volume and temperature of a fixed mass of gas.
+= Ideal gas: A gas that obeys the gas laws at all temperatures and pressures.
+= S.T.P.: Standard temperature and pressure: 273 K and 760 mmHg (1.01 × 10⁵ N/m²).
+! Boyle's law: The volume of a fixed mass of gas is inversely proportional to its pressure at constant temperature.
+! Charles's law: The volume of a fixed mass of gas is directly proportional to its absolute temperature at constant pressure.
+! Pressure law (Gay-Lussac): The pressure of a fixed mass of gas is directly proportional to its absolute temperature at constant volume.
+$ Boyle's law: P₁V₁ = P₂V₂
+$ Charles's law: V₁ / T₁ = V₂ / T₂
+$ Pressure law: P₁ / T₁ = P₂ / T₂
+$ General gas equation: P₁V₁ / T₁ = P₂V₂ / T₂
+$ Ideal gas equation: PV = nRT
+* R = 8.31 J mol⁻¹ K⁻¹.
+* The volume of a gas falls by 1/273 of its volume at 0 °C for each 1 °C drop.
+* A graph of P against 1/V is a straight line through the origin.
+? Leaving temperature in °C.
+# Quantity of heat
+Heat is energy that moves because of a temperature difference. How much is needed depends on mass, material and temperature change.
+= Heat capacity: Heat needed to raise the temperature of a whole body by 1 K (J/K).
+= Specific heat capacity: Heat needed to raise the temperature of 1 kg of a substance by 1 K (J kg⁻¹ K⁻¹).
+! Principle of calorimetry: In a mixture with no heat loss to the surroundings, heat lost by the hot body equals heat gained by the cold body.
+$ Heat: H = mcΔθ
+$ Heat capacity: C = mc
+$ Electrical heating: IVt = mcΔθ
+$ Mixtures: m₁c₁(θ₁ − θ) = m₂c₂(θ − θ₂)
+* Specific heat capacity of water is 4200 J kg⁻¹ K⁻¹, high enough to make it a good coolant.
+* Land heats and cools faster than sea because sea water has a higher specific heat capacity. This causes sea and land breezes.
+? Leaving out the heat gained by the calorimeter.
+# Change of state
+During a change of state, heat is taken in or given out but the temperature stays the same. This hidden heat is latent heat.
+= Latent heat of fusion: Heat needed to change a solid to liquid at its melting point without a temperature change.
+= Latent heat of vaporization: Heat needed to change a liquid to vapour at its boiling point without a temperature change.
+= Specific latent heat: Latent heat for 1 kg of a substance (J/kg).
+= Regelation: Melting of ice under pressure and refreezing when the pressure is removed.
+$ Latent heat: H = mL
+$ Ice to steam: H = mc(ice)Δθ + mLf + mc(water)Δθ + mLv + mc(steam)Δθ
+* Ice: Lf is about 3.36 × 10⁵ J/kg. Water: Lv is about 2.26 × 10⁶ J/kg.
+* Steam burns worse than boiling water because it also gives out latent heat.
+* Pressure raises the boiling point (pressure cooker) and lowers the melting point of ice.
+* Impurities raise the boiling point and lower the melting point.
+? Using mcΔθ on the flat part of a heating curve. Use mL there.
+# Vapours
+A liquid evaporates at any temperature. In a closed space the vapour builds up until it is saturated.
+= Evaporation: Change from liquid to vapour at the surface, at any temperature below boiling point.
+= Boiling: Change to vapour throughout the liquid at a fixed temperature.
+= Saturated vapour pressure: Pressure of a vapour in equilibrium with its own liquid.
+= Dew point: The temperature at which the vapour present in the air is just enough to saturate it.
+= Relative humidity: How moist the air is compared with saturated air at the same temperature.
+$ Relative humidity: R.H. = (mass of vapour present / mass needed to saturate the same volume) × 100%
+$ From vapour pressure: R.H. = (s.v.p. at dew point / s.v.p. at air temperature) × 100%
+* A liquid boils when its saturated vapour pressure equals the external pressure.
+* Evaporation is faster with higher temperature, wind, larger surface and dry air. It causes cooling.
+* Humidity is measured with a hygrometer.
+* Dew, fog, mist, cloud and rain all form when water vapour condenses.
+? Saying evaporation needs 100 °C.
+# Heat transfer
+Heat travels by conduction, convection and radiation, always from hotter to cooler.
+= Conduction: Transfer through a material without the material moving as a whole.
+= Convection: Transfer in liquids and gases by the movement of the heated fluid itself.
+= Radiation: Transfer by electromagnetic (infrared) waves, which need no medium.
+$ Rate of conduction: Q / t = kA(θ₂ − θ₁) / l
+* Metals conduct well because of free electrons. Air, wood, wool and water are poor conductors.
+* Dull black surfaces are the best absorbers and radiators; shiny silver surfaces are the best reflectors.
+* Vacuum flask: the vacuum stops conduction and convection, silvering cuts radiation, the cork stops convection and evaporation.
+* By day the breeze blows from sea to land; by night from land to sea.
+? Saying convection happens in solids.
+## Waves, sound and light
+# Waves
+A wave carries energy from place to place without carrying the material along with it.
+= Transverse wave: Vibrations are at right angles to the direction of travel (light, water waves).
+= Longitudinal wave: Vibrations are along the direction of travel (sound).
+= Wavelength: Distance between two successive crests or compressions.
+= Frequency: Number of vibrations per second (hertz).
+= Amplitude: Greatest displacement from the rest position.
+= Interference: Combining of two waves to give a larger or smaller wave.
+= Diffraction: Spreading of waves round an obstacle or through a gap.
+= Polarization: Restricting vibrations to one plane.
+= Stationary wave: The pattern formed when two equal waves travel in opposite directions.
+$ Wave speed: v = fλ
+$ Period: T = 1 / f
+$ Wave equation: y = A sin 2π(ft − x/λ)
+$ Distance between neighbouring nodes: λ / 2
+* Only transverse waves can be polarized. So light can be, and sound cannot.
+* Mechanical waves need a medium; electromagnetic waves do not.
+* Frequency does not change when a wave enters another medium; speed and wavelength do.
+? Thinking the medium travels with the wave.
+# Propagation of sound waves
+Sound is a longitudinal mechanical wave made by vibrations. It needs a material to travel through.
+= Echo: Sound heard again after reflection from a hard surface.
+= Reverberation: Many reflections that run together so that sound seems to last longer.
+$ Echo: v = 2d / t
+$ Speed and temperature: v₁ / v₂ = √(T₁ / T₂)
+* Speed of sound: about 330–340 m/s in air, about 1500 m/s in water, about 5000 m/s in steel. Fastest in solids.
+* Sound cannot travel through a vacuum. The bell-jar experiment shows this.
+* Speed rises with temperature (and humidity) but does not change with pressure.
+* Uses of echoes: finding the depth of the sea (sonar), finding oil, bats' navigation.
+? Forgetting that an echo travels the distance twice.
+# Characteristics of sound waves
+We tell sounds apart by pitch, loudness and quality.
+= Pitch: How high or low a note is; it depends on frequency.
+= Loudness: How strong a sound seems; it depends on amplitude.
+= Quality (timbre): What makes two instruments sound different on the same note; it depends on overtones (harmonics).
+= Resonance: Large vibration when a body is driven at its own natural frequency.
+= Beats: The rise and fall in loudness when two notes of nearly equal frequency sound together.
+$ Beat frequency: f = f₁ − f₂
+$ Vibrating string: f = (1 / 2l) √(T / m)
+$ Closed pipe, fundamental: f = v / 4l
+$ Open pipe, fundamental: f = v / 2l
+$ Resonance tube: v = 2f(l₂ − l₁)
+* Humans hear about 20 Hz to 20,000 Hz. Above that is ultrasonic.
+* Closed pipes give odd harmonics only (f, 3f, 5f); open pipes give all (f, 2f, 3f).
+* A closed end is a node; an open end is an antinode.
+* In f = (1/2l)√(T/m), m is mass per unit length.
+? Linking pitch with amplitude. Pitch goes with frequency.
+# Light energy
+Light travels in straight lines, which explains shadows, eclipses and the pinhole camera.
+= Luminous body: One that makes its own light, such as the sun or a candle.
+= Umbra: The region of total shadow.
+= Penumbra: The region of partial shadow.
+$ Pinhole camera magnification: m = image height / object height = image distance / object distance
+* Speed of light in a vacuum is 3.0 × 10⁸ m/s.
+* Solar eclipse: the Moon is between the Sun and Earth. Lunar eclipse: Earth is between the Sun and Moon.
+* A pinhole image is real, inverted and gets smaller as the object moves away. A bigger hole blurs it.
+? Swapping the order of bodies in the two eclipses. The name tells you which body goes dark.
+# Reflection of light at plane and curved surfaces
+Mirrors reflect light. Plane mirrors give virtual, same-size images; curved mirrors can enlarge or shrink them.
+= Principal focus: The point where rays parallel to the axis meet (concave) or appear to come from (convex) after reflection.
+= Real image: Formed where rays really meet; can be caught on a screen.
+= Virtual image: Formed where rays only appear to meet; cannot be caught on a screen.
+! Laws of reflection: (1) The incident ray, the reflected ray and the normal at the point of incidence all lie in the same plane. (2) The angle of incidence equals the angle of reflection.
+$ Mirror formula: 1/f = 1/u + 1/v
+$ Focal length: f = r / 2
+$ Magnification: m = v / u
+$ Images in two inclined mirrors: n = 360/θ − 1
+* Plane mirror image: virtual, upright, same size, laterally inverted, as far behind as the object is in front.
+* Turning a plane mirror by θ turns the reflected ray by 2θ.
+* Convex mirror: always virtual, upright, small; used as a driving mirror for its wide view.
+* Concave mirror: shaving mirror, headlamps, dentists' mirrors.
+? Sign errors. With "real is positive", a virtual image and a convex mirror's focal length are negative.
+# Refraction of light
+Light bends when it passes from one medium to another because its speed changes.
+= Refraction: The change in direction of light as it passes from one medium to another of different density.
+= Refractive index: The ratio of the speed of light in a vacuum (or air) to its speed in the medium.
+= Critical angle: The angle of incidence in the denser medium for which the angle of refraction is 90°.
+= Total internal reflection: Reflection of all the light back into the denser medium when the angle of incidence is greater than the critical angle.
+! Snell's law: The ratio of the sine of the angle of incidence to the sine of the angle of refraction is constant for a given pair of media.
+$ Snell's law: n = sin i / sin r
+$ Refractive index from speed: n = speed in air / speed in medium
+$ Refractive index from depth: n = real depth / apparent depth
+$ Critical angle: n = 1 / sin c
+$ Prism at minimum deviation: n = sin ½(A + D) / sin ½A
+$ Lens formula: 1/f = 1/u + 1/v
+$ Power of a lens: P = 1 / f (f in metres)
+* From less dense to denser, light bends towards the normal; the other way, away from it.
+* Total internal reflection needs light going from denser to less dense, and an angle greater than the critical angle.
+* It explains mirages, optical fibres and the sparkle of diamonds.
+* Refractive index: water 1.33, glass about 1.5.
+* Lens power is in dioptres. Convex lens positive, concave negative.
+? Using the focal length in cm to find power.
+# Optical instruments
+Lenses and mirrors help us see small or distant things and correct poor sight.
+= Accommodation: The eye's ability to change the focal length of its lens.
+= Near point: The closest point at which the eye sees clearly, about 25 cm.
+= Far point: The farthest point the eye sees clearly, normally infinity.
+$ Simple microscope: M = 1 + D / f
+$ Astronomical telescope in normal adjustment: M = f₀ / fₑ
+$ Length of that telescope: L = f₀ + fₑ
+* Short sight (myopia): image forms in front of the retina; corrected with a concave (diverging) lens.
+* Long sight (hypermetropia): image would form behind the retina; corrected with a convex (converging) lens.
+* Old sight (presbyopia): bifocal lenses. Astigmatism: cylindrical lenses.
+* Compound microscope: both lenses have short focal lengths. Telescope: objective has a long focal length.
+* Eye and camera: iris and diaphragm, retina and film, eyelid and shutter.
+? Choosing a convex lens for short sight.
+# Dispersion of light and electromagnetic spectrum
+A prism splits white light because each colour bends by a different amount. Visible light is one small part of the electromagnetic spectrum.
+= Dispersion: The splitting of white light into its colours.
+= Primary colours of light: Red, green and blue.
+= Secondary colours of light: Yellow, cyan and magenta.
+$ Speed of all electromagnetic waves: c = fλ = 3 × 10⁸ m/s
+* Order: Red, Orange, Yellow, Green, Blue, Indigo, Violet. Red bends least; violet bends most.
+* Spectrum from longest wavelength: radio, microwave, infrared, visible, ultraviolet, X-rays, gamma rays.
+* Red + green = yellow; green + blue = cyan; red + blue = magenta.
+* A red cloth looks black in green light because it reflects only red.
+* Uses: radio (broadcasting), infrared (heating, remote controls), ultraviolet (sterilizing), X-rays (bones), gamma (cancer treatment).
+? Reversing the spectrum. Gamma rays have the shortest wavelength and highest frequency.
+## Electricity and magnetism
+# Electrostatics
+Rubbing moves electrons from one body to another. Like charges repel and unlike charges attract.
+= Electric field intensity: Force on a unit positive charge at a point (N/C or V/m).
+= Electric potential: Work done in bringing a unit positive charge from infinity to a point (volt).
+! Coulomb's law: The force between two point charges is directly proportional to the product of the charges and inversely proportional to the square of the distance between them.
+$ Coulomb's law: F = q₁q₂ / 4πε₀r²
+$ Field intensity: E = F / q = V / d
+$ Field of a point charge: E = q / 4πε₀r²
+$ Potential of a point charge: V = q / 4πε₀r
+$ Work moving a charge: W = qV
+* 1/4πε₀ = 9 × 10⁹ N m² C⁻². Charge on an electron = 1.6 × 10⁻¹⁹ C.
+* Losing electrons leaves a body positive; gaining them makes it negative.
+* Charge gathers at sharp points, which is how a lightning conductor works. There is no charge inside a hollow charged conductor.
+* A gold-leaf electroscope detects charge and tests its sign. A bigger divergence is the sure test.
+? Saying protons move when a body is rubbed. Only electrons move.
+# Capacitors
+A capacitor stores charge and electrical energy on two plates separated by a dielectric.
+= Capacitance: Charge stored per unit potential difference (farad).
+= Dielectric: The insulator between the plates.
+$ Capacitance: C = Q / V
+$ Parallel plates: C = εA / d
+$ In parallel: C = C₁ + C₂ + C₃
+$ In series: 1/C = 1/C₁ + 1/C₂ + 1/C₃
+$ Energy stored: W = ½CV² = ½QV = Q² / 2C
+* Capacitance increases with plate area and dielectric constant and decreases with separation.
+* In series each capacitor has the same charge; in parallel each has the same voltage.
+* Uses: tuning radios, smoothing d.c., preventing sparks at contacts.
+? Combining capacitors like resistors. The rules are the other way round.
+# Electric cells
+A cell turns chemical energy into electrical energy.
+= Primary cell: A cell that cannot be recharged, such as Leclanché, Daniell and dry cells.
+= Secondary cell (accumulator): A cell that can be recharged, such as lead–acid and nickel–iron (NiFe).
+= Polarization: Hydrogen bubbles covering the positive plate, which reduces the current.
+= Local action: Wasting of the zinc plate caused by impurities.
+* Simple cell: zinc negative, copper positive, dilute sulphuric acid.
+* Polarization is cured with a depolarizer (manganese(IV) oxide); local action by amalgamating the zinc with mercury.
+* Lead–acid accumulator: lead(IV) oxide positive, lead negative, sulphuric acid of relative density about 1.25 charged and 1.18 when it needs charging. Each cell gives about 2 V.
+* Cells in series add their e.m.f.; equal cells in parallel keep one cell's e.m.f. but lower the internal resistance.
+? Swapping the cures for polarization and local action.
+# Current electricity
+Current is the rate of flow of charge. Resistance opposes it.
+= Electromotive force (e.m.f.): Total energy per coulomb supplied by a cell, including inside the cell; the p.d. when no current flows.
+= Potential difference: Work done in moving one coulomb between two points.
+= Resistance: Opposition to current (ohm).
+= Resistivity: Resistance of a wire of unit length and unit cross-sectional area (Ω m).
+= Lost volt: The voltage used inside the cell, Ir.
+! Ohm's law: The current through a metallic conductor is directly proportional to the potential difference across it, provided temperature and other physical conditions are constant.
+! Kirchhoff's first law: The sum of currents entering a junction equals the sum of currents leaving it.
+! Kirchhoff's second law: Around any closed loop, the sum of the e.m.f.s equals the sum of the products of current and resistance.
+$ Current: I = Q / t
+$ Ohm's law: V = IR
+$ E.m.f.: E = I(R + r)
+$ Series: R = R₁ + R₂ + R₃
+$ Parallel: 1/R = 1/R₁ + 1/R₂ + 1/R₃
+$ Two in parallel: R = R₁R₂ / (R₁ + R₂)
+$ Resistance of a wire: R = ρl / A
+$ Metre bridge (Wheatstone): R₁ / R₂ = l₁ / l₂
+$ Potentiometer: E₁ / E₂ = l₁ / l₂
+$ Shunt (ammeter): S = I(g)R(g) / (I − I(g))
+$ Multiplier (voltmeter): R = V / I(g) − R(g)
+* Ammeter: in series, very low resistance. Voltmeter: in parallel, very high resistance.
+* Series: same current. Parallel: same voltage.
+* The resistance of a metal rises with temperature; that of a semiconductor falls.
+* Doubling a wire's diameter makes its resistance a quarter.
+? Forgetting to turn the answer over at the end of a parallel calculation.
+# Electrical energy and power
+Current gives out energy as heat, light or motion. Electricity bills charge for kilowatt-hours.
+= Kilowatt-hour: Energy used by a 1 kW appliance in 1 hour; 3.6 × 10⁶ J.
+= Fuse: A thin wire that melts and breaks the circuit when the current is too large.
+! Joule's law of heating: The heat produced in a conductor is proportional to the square of the current, to the resistance and to the time.
+$ Power: P = IV = I²R = V² / R
+$ Energy: W = IVt = I²Rt = V²t / R
+$ Cost: kilowatts × hours × price per unit
+* House wiring is in parallel, so each appliance gets the full voltage and works on its own.
+* The fuse and switch go in the live wire. The earth wire protects against shock.
+* Choose a fuse a little above the appliance's working current.
+* Power is sent at high voltage so the current, and the I²R loss, is small.
+? Putting watts into a bill calculation. Change to kilowatts first.
+# Magnets and magnetic fields
+A magnet has two poles. Like poles repel, and a magnetic field runs from north to south outside the magnet.
+= Magnetic field: The region round a magnet where a magnetic force is felt.
+= Magnetic flux: The number of field lines passing through an area (weber).
+= Angle of declination: The angle between the geographic and magnetic meridians.
+= Angle of dip: The angle between the Earth's field and the horizontal.
+$ Dip: tan θ = vertical component / horizontal component
+* Dip is 90° at the magnetic poles and 0° at the magnetic equator.
+* Soft iron is magnetized and loses magnetism easily: electromagnets, transformer cores. Steel keeps it: permanent magnets.
+* Destroy magnetism by heating, hammering or putting the magnet in a coil with alternating current. Keepers preserve it.
+* Repulsion is the only sure test for a magnet.
+? Using attraction as proof of a magnet. An unmagnetized iron bar is attracted too.
+# Force on a current-carrying conductor
+A wire carrying current in a magnetic field feels a force. Motors, loudspeakers and moving-coil meters use this.
+! Fleming's left-hand rule: Hold the thumb, first and second fingers of the left hand at right angles. First finger: Field. Second finger: Current. Thumb: Motion.
+$ Force on a conductor: F = BIl sin θ
+$ Force on a moving charge: F = qvB sin θ
+* The force is greatest when the wire is at right angles to the field and zero when parallel.
+* Parallel wires with currents in the same direction attract; in opposite directions they repel.
+* In a d.c. motor the split-ring commutator reverses the current each half turn. It changes electrical to mechanical energy.
+? Using the left hand for generators. Left for motors, right for generators.
+# Electromagnetic induction
+A changing magnetic field through a circuit produces an e.m.f. This is how generators and transformers work.
+= Electromagnetic induction: Production of an e.m.f. in a conductor when the magnetic flux linked with it changes.
+= Eddy currents: Currents induced in a metal core; they waste energy as heat.
+! Faraday's law: The size of the induced e.m.f. is proportional to the rate of change of magnetic flux linked with the circuit.
+! Lenz's law: The induced current flows in such a direction as to oppose the change producing it.
+! Fleming's right-hand rule: Thumb: Motion. First finger: Field. Second finger: Induced current.
+$ Induced e.m.f.: E = −N ΔΦ / Δt
+$ Moving conductor: E = Blv
+$ Transformer: Vₛ / Vₚ = Nₛ / Nₚ
+$ Transformer efficiency: η = (IₛVₛ / IₚVₚ) × 100%
+* Step-up transformer: more turns on the secondary, higher voltage, lower current. Transformers need a.c.
+* An a.c. generator has slip rings; a d.c. generator has a split ring.
+* Laminating the core cuts eddy currents; soft iron cuts hysteresis loss; thick copper wire cuts I²R loss.
+* Lenz's law is conservation of energy at work.
+? Saying a transformer works on steady d.c. It does not.
+# Simple a.c. circuits
+Alternating current changes size and direction regularly. Capacitors and inductors oppose it as well as resistors.
+= Root mean square value: The steady current that would produce the same heating as the alternating current.
+= Reactance: Opposition of a capacitor or inductor to a.c. (ohm).
+= Impedance: Total opposition of a circuit to a.c. (ohm).
+= Resonance: The state where inductive and capacitive reactance are equal, so impedance is least and current greatest.
+$ R.m.s. current: I = I₀ / √2
+$ Instantaneous value: I = I₀ sin 2πft
+$ Inductive reactance: X(L) = 2πfL
+$ Capacitive reactance: X(C) = 1 / 2πfC
+$ Impedance: Z = √(R² + (X(L) − X(C))²)
+$ Resonant frequency: f = 1 / 2π√(LC)
+$ Power factor: cos φ = R / Z
+$ Average power: P = IV cos φ
+* In a capacitor current leads voltage by 90°; in an inductor it lags by 90°. Remember CIVIL.
+* A capacitor blocks d.c. and passes a.c. more easily at high frequency.
+* At resonance Z = R.
+* Nigeria's mains is 220–240 V (r.m.s.) at 50 Hz.
+? Using the peak value for power. Use r.m.s. values.
+# Conduction of electricity through liquids and gases
+Liquids conduct through moving ions. Gases conduct at low pressure and high voltage.
+= Electrolyte: A liquid that conducts electricity and is decomposed by it.
+= Cathode rays: Streams of fast electrons.
+= Thermionic emission: Release of electrons from a hot metal surface.
+! Faraday's first law of electrolysis: The mass of a substance liberated is directly proportional to the quantity of electricity passed.
+! Faraday's second law of electrolysis: When the same quantity of electricity passes through different electrolytes, the masses liberated are proportional to their chemical equivalents.
+$ First law: m = ZIt
+* Cathode rays travel in straight lines, cause fluorescence and are deflected by electric and magnetic fields.
+* Uses of electrolysis: electroplating, purifying copper, extracting aluminium.
+* In electroplating, the object is the cathode and the plating metal is the anode.
+? Leaving time in minutes. Use seconds.
+## Modern physics
+# Elementary modern physics
+Atoms have a small nucleus surrounded by electrons in energy levels. Some nuclei break down and give out radiation.
+= Isotopes: Atoms of the same element with the same proton number but different numbers of neutrons.
+= Radioactivity: The spontaneous breakdown of an unstable nucleus with the release of radiation.
+= Half-life: The time taken for half of the atoms in a radioactive sample to decay.
+= Nuclear fission: The splitting of a heavy nucleus into lighter ones with release of energy.
+= Nuclear fusion: The joining of light nuclei to form a heavier one with release of energy.
+= Work function: The least energy needed to release an electron from a metal surface.
+= Threshold frequency: The lowest frequency of light that releases electrons from a metal.
+! Heisenberg uncertainty principle: The position and momentum of a particle cannot both be known exactly at the same time.
+! Radioactive decay law: The rate of decay is proportional to the number of undecayed atoms present.
+$ Energy of a photon: E = hf = hc / λ
+$ Einstein's photoelectric equation: hf = W₀ + ½mv²
+$ Mass–energy: E = mc²
+$ Half-life: T½ = 0.693 / λ
+$ Amount left after n half-lives: N = N₀ / 2ⁿ
+$ Energy levels: ΔE = E₂ − E₁ = hf
+$ De Broglie wavelength: λ = h / mv
+$ Energy of an X-ray electron: eV = ½mv² = hf(max)
+* Alpha: helium nucleus, +2, stopped by paper. Beta: electron, −1, stopped by thin aluminium. Gamma: wave, no charge, reduced by thick lead.
+* Alpha decay: mass number −4, atomic number −2. Beta decay: mass number unchanged, atomic number +1.
+* Brighter light releases more photoelectrons; higher frequency gives them more energy.
+* h = 6.6 × 10⁻³⁴ J s.
+* Models: Thomson (plum pudding), Rutherford (nucleus), Bohr (energy levels).
+* Fusion powers the Sun; fission powers nuclear stations.
+? Taking half off once for three half-lives. Three half-lives leave one eighth.
+# Introductory electronics
+Semiconductors conduct better than insulators but less than metals. Diodes and transistors are made from them.
+= Semiconductor: A material such as silicon or germanium whose conductivity rises with temperature.
+= Doping: Adding a tiny amount of impurity to a semiconductor to improve its conduction.
+= n-type: Doped with a group V element; electrons are the majority carriers.
+= p-type: Doped with a group III element; holes are the majority carriers.
+= Rectification: Changing a.c. to d.c.
+* A p–n junction diode conducts in forward bias (p to positive) and blocks in reverse bias.
+* One diode gives half-wave rectification; a bridge of four gives full-wave.
+* A transistor has an emitter, base and collector. It is used as an amplifier and as a switch.
+* Metals: resistance rises with heat. Semiconductors: resistance falls with heat.
+? Swapping the impurity groups. Group V gives n-type; group III gives p-type.
