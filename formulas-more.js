@@ -216,7 +216,7 @@
     example: { prompt: "0.2 mol of NaOH is dissolved to make 0.5 dm³ of solution. Find C.", target: "C", given: { n: 0.2, V: 0.5 } },
     practice: { question: "How many moles are in 250 cm³ (0.25 dm³) of 0.1 mol/dm³ HCl?", answer: "0.025 mol", explanation: "n = C V = 0.1 × 0.25 = 0.025 mol.", check: { target: "n", given: { C: 0.1, V: 0.25 }, value: 0.025 } },
     sources: [chemistry] });
-  add({ id: "ideal-gas", discipline: "Chemistry", principle: "Ideal gas equation", title: "Pressure, volume, temperature and amount", display: "P V = n R T",
+  add({ id: "ideal-gas", discipline: "Gas laws", principle: "Ideal gas equation", title: "Pressure, volume, temperature and amount", display: "P V = n R T",
     symbols: [["P", "Pressure", "Pa", "pascal"], ["n", "Amount of gas", "mol", "mole"], ["T", "Temperature", "K", "kelvin"], ["V", "Volume", "m³", "cubic metre"]],
     power: { out: "P", k: 8.314, kText: "R", factors: [["n", 1], ["T", 1], ["V", -1]] },
     assumptions: ["The gas behaves ideally (low pressure, not too cold).", "R = 8.314 J/(mol·K); temperature in kelvin (K = °C + 273)."],
@@ -226,7 +226,7 @@
     sources: [chemistry, halliday] });
 
   /* ---------------- Secondary: mathematics ---------------- */
-  add({ id: "simple-interest", discipline: "Mathematics", principle: "Simple interest", title: "Interest on a loan or saving", display: "I = P R T ÷ 100",
+  add({ id: "simple-interest", discipline: "Commercial arithmetic", principle: "Simple interest", title: "Interest on a loan or saving", display: "I = P R T ÷ 100",
     symbols: [["I", "Interest", "₦", "naira"], ["P", "Principal", "₦", "naira"], ["R", "Rate per year", "%", "percent"], ["T", "Time", "years", "years"]],
     power: { out: "I", k: 0.01, kText: "1/100", factors: [["P", 1], ["R", 1], ["T", 1]] },
     assumptions: ["Interest is charged only on the original principal."],
@@ -234,7 +234,7 @@
     example: { prompt: "₦50,000 is saved at 8% for 3 years. Find the simple interest.", target: "I", given: { P: 50000, R: 8, T: 3 } },
     practice: { question: "What principal earns ₦6,000 at 5% in 4 years?", answer: "₦30,000", explanation: "P = 100 I ÷ (R T) = 600,000 ÷ 20 = ₦30,000.", check: { target: "P", given: { I: 6000, R: 5, T: 4 }, value: 30000 } },
     sources: [maths] });
-  add({ id: "compound-interest", discipline: "Mathematics", principle: "Compound interest", title: "Growth of money with compounding", display: "A = P (1 + r/100)ⁿ",
+  add({ id: "compound-interest", discipline: "Commercial arithmetic", principle: "Compound interest", title: "Growth of money with compounding", display: "A = P (1 + r/100)ⁿ",
     symbols: [["A", "Amount after n years", "₦", "naira"], ["P", "Principal", "₦", "naira"], ["r", "Rate per year", "%", "percent"], ["n", "Number of years", "years", "years"]],
     solveFor: ["A", "P", "n"],
     solver: (target, x) => {
@@ -249,7 +249,7 @@
     example: { prompt: "₦100,000 is invested at 10% compound interest for 2 years. Find the amount.", target: "A", given: { P: 100000, r: 10, n: 2 } },
     practice: { question: "₦200,000 at 5% compound interest for 3 years grows to how much?", answer: "₦231,525", explanation: "A = 200,000 × 1.05³ = 200,000 × 1.157625 = ₦231,525.", check: { target: "A", given: { P: 200000, r: 5, n: 3 }, value: 231525 } },
     sources: [maths] });
-  add({ id: "pythagoras", discipline: "Mathematics", principle: "Pythagoras' theorem", title: "Sides of a right-angled triangle", display: "c² = a² + b²",
+  add({ id: "pythagoras", discipline: "Mensuration", principle: "Pythagoras' theorem", title: "Sides of a right-angled triangle", display: "c² = a² + b²",
     symbols: [["c", "Hypotenuse (longest side)", "units", "length units"], ["a", "One shorter side", "units", "length units"], ["b", "Other shorter side", "units", "length units"]],
     solver: (target, x) => {
       if (target === "c") { const c = need(x, ["a", "b"]); if (c) return c; const r = Math.hypot(x.a, x.b); return { value: r, unit: "units", steps: ["c = √(a² + b²)", "c = √(" + format(x.a) + "² + " + format(x.b) + "²)", "c = " + format(r)] }; }
@@ -266,7 +266,7 @@
     example: { prompt: "The shorter sides of a right-angled triangle are 6 cm and 8 cm. Find the hypotenuse.", target: "c", given: { a: 6, b: 8 } },
     practice: { question: "A 13 m ladder reaches 12 m up a wall. How far is its foot from the wall?", answer: "5 m", explanation: "a = √(13² − 12²) = √25 = 5 m.", check: { target: "a", given: { c: 13, b: 12 }, value: 5 } },
     sources: [maths] });
-  add({ id: "quadratic-formula", discipline: "Mathematics", principle: "Quadratic formula", title: "Roots of a x² + b x + c = 0", display: "x = (−b ± √(b² − 4ac)) ÷ 2a",
+  add({ id: "quadratic-formula", discipline: "Algebra", principle: "Quadratic formula", title: "Roots of a x² + b x + c = 0", display: "x = (−b ± √(b² − 4ac)) ÷ 2a",
     symbols: [["x", "Root (larger)", "—", "number"], ["a", "Coefficient of x²", "—", "number"], ["b", "Coefficient of x", "—", "number"], ["c", "Constant term", "—", "number"]],
     solveFor: ["x"],
     solver: (target, x) => {
@@ -283,7 +283,7 @@
     example: { prompt: "Solve x² − 5x + 6 = 0.", target: "x", given: { a: 1, b: -5, c: 6 } },
     practice: { question: "Find the larger root of 2x² − 3x − 2 = 0.", answer: "2 (the other root is −0.5)", explanation: "D = 9 + 16 = 25; x = (3 ± 5) ÷ 4, so x = 2 or −0.5.", check: { target: "x", given: { a: 2, b: -3, c: -2 }, value: 2 } },
     sources: [maths, stroud] });
-  add({ id: "cylinder-volume", discipline: "Mathematics", principle: "Mensuration", title: "Volume of a cylinder", display: "V = π r² h",
+  add({ id: "cylinder-volume", discipline: "Mensuration", principle: "Mensuration", title: "Volume of a cylinder", display: "V = π r² h",
     symbols: [["V", "Volume", "cm³", "cubic centimetre"], ["r", "Radius", "cm", "centimetre"], ["h", "Height", "cm", "centimetre"]],
     power: { out: "V", k: Math.PI, kText: "π", factors: [["r", 2], ["h", 1]] },
     assumptions: ["A right circular cylinder."],
@@ -291,7 +291,7 @@
     example: { prompt: "A tin has radius 7 cm and height 10 cm. Find its volume.", target: "V", given: { r: 7, h: 10 } },
     practice: { question: "A cylinder of radius 5 cm holds 1,000 cm³. Find its height (to 3 s.f.).", answer: "12.7 cm", explanation: "h = V ÷ (π r²) = 1,000 ÷ (π × 25) ≈ 12.7 cm.", check: { target: "h", given: { V: 1000, r: 5 }, value: 12.732 } },
     sources: [maths] });
-  add({ id: "cone-volume", discipline: "Mathematics", principle: "Mensuration", title: "Volume of a cone", display: "V = ⅓ π r² h",
+  add({ id: "cone-volume", discipline: "Mensuration", principle: "Mensuration", title: "Volume of a cone", display: "V = ⅓ π r² h",
     symbols: [["V", "Volume", "cm³", "cubic centimetre"], ["r", "Base radius", "cm", "centimetre"], ["h", "Height", "cm", "centimetre"]],
     power: { out: "V", k: Math.PI / 3, kText: "⅓π", factors: [["r", 2], ["h", 1]] },
     assumptions: ["A right circular cone; h is the perpendicular height."],
@@ -299,7 +299,7 @@
     example: { prompt: "A cone has radius 3 cm and height 4 cm. Find its volume.", target: "V", given: { r: 3, h: 4 } },
     practice: { question: "A cone of height 9 cm has volume 108π cm³ (≈ 339.3). Find its radius.", answer: "6 cm", explanation: "r = √(3V ÷ (π h)) = √(3 × 108π ÷ 9π) = √36 = 6 cm.", check: { target: "r", given: { V: 108 * Math.PI, h: 9 }, value: 6 } },
     sources: [maths] });
-  add({ id: "triangle-area", discipline: "Mathematics", principle: "Mensuration", title: "Area of a triangle", display: "A = ½ b h",
+  add({ id: "triangle-area", discipline: "Mensuration", principle: "Mensuration", title: "Area of a triangle", display: "A = ½ b h",
     symbols: [["A", "Area", "cm²", "square centimetre"], ["b", "Base", "cm", "centimetre"], ["h", "Perpendicular height", "cm", "centimetre"]],
     power: { out: "A", k: 0.5, kText: "½", factors: [["b", 1], ["h", 1]] },
     assumptions: ["h is measured at right angles to the base."],
@@ -382,6 +382,134 @@
     example: { prompt: "A 10 kΩ resistor charges a 100 μF capacitor. Find τ.", target: "τ", given: { R: 10000, C: 100e-6 } },
     practice: { question: "What capacitance gives τ = 2 s with R = 20 kΩ?", answer: "100 μF", explanation: "C = τ ÷ R = 2 ÷ 20,000 = 1 × 10⁻⁴ F = 100 μF.", check: { target: "C", given: { "τ": 2, R: 20000 }, value: 1e-4 } },
     sources: [theraja] });
+
+  /* ---------------- JAMB calculators, grouped under syllabus topics ----------------
+     j(id, topic, principle, title, display, symbols, maths, assumptions, explanation, [prompt, target, given], [question, answer, working, target, given, value], source) */
+  const written = { status: "draft", reviewer: null, lastReviewed: null, note: "Written by GradePath and recomputed by its tests. Awaiting review by a subject teacher." };
+  const economics = { title: "JAMB 2027 Economics syllabus", author: "Joint Admissions and Matriculation Board", publisher: "JAMB" };
+  const accounts = { title: "JAMB 2027 Principles of Accounts syllabus", author: "Joint Admissions and Matriculation Board", publisher: "JAMB" };
+  const j = (id, discipline, principle, title, display, symbols, how, assumptions, explanation, e, p, source) => add({
+    id, discipline, principle, title, display, symbols, ...how, assumptions, explanation, review: written, sources: [source],
+    example: { prompt: e[0], target: e[1], given: e[2] },
+    practice: { question: p[0], answer: p[1], explanation: p[2], check: { target: p[3], given: p[4], value: p[5] } } });
+  const by = (out, factors, k, kText) => ({ power: k === undefined ? { out, factors } : { out, k, kText, factors } });
+  const only = (target, needs, fn) => ({ solveFor: [target], inputs: () => needs, solver: (t, v) => { if (t !== target) return { error: "Solve for " + target + "." }; const c = need(v, needs); return c || fn(v); } });
+  const rad = Math.PI / 180;
+
+  j("impulse", "Mechanics", "Impulse", "Force acting for a time", "I = F t", [["I", "Impulse", "N s", "newton second"], ["F", "Force", "N", "newton"], ["t", "Time", "s", "second"]], by("I", [["F", 1], ["t", 1]]),
+    ["The force is steady while it acts."], "Impulse equals the change in momentum. A longer contact time means a smaller force, which is why a goalkeeper draws the hands back.",
+    ["A 50 N force acts for 0.2 s. Find the impulse.", "I", { F: 50, t: 0.2 }], ["An impulse of 12 N s is given in 0.04 s. Find the force.", "300 N", "F = I ÷ t = 12 ÷ 0.04 = 300 N.", "F", { I: 12, t: 0.04 }, 300], physics);
+  j("friction", "Mechanics", "Limiting friction", "Friction between two surfaces", "F = μ R", [["F", "Limiting friction", "N", "newton"], ["μ", "Coefficient of friction", "—", "number"], ["R", "Normal reaction", "N", "newton"]], by("F", [["μ", 1], ["R", 1]]),
+    ["The surfaces are dry and the body is about to slide."], "Friction depends on the surfaces and the normal reaction, not on the area touching.",
+    ["A 40 N box rests on a floor with μ = 0.3. Find the limiting friction.", "F", { "μ": 0.3, R: 40 }], ["A 100 N crate just moves when pushed with 25 N. Find μ.", "0.25", "μ = F ÷ R = 25 ÷ 100 = 0.25.", "μ", { F: 25, R: 100 }, 0.25], physics);
+  j("pendulum", "Mechanics", "Simple harmonic motion", "Period of a simple pendulum", "T = 2π √(l ÷ g)", [["T", "Period", "s", "second"], ["l", "Length", "m", "metre"], ["g", "Acceleration of free fall", "m/s²", "metre per second squared"]], only("T", ["l", "g"], v => { if (v.l <= 0 || v.g <= 0) return { error: "l and g must be more than zero." }; const T = 2 * Math.PI * Math.sqrt(v.l / v.g); return { value: T, unit: "s", steps: ["T = 2π √(l ÷ g)", "T = 2π √(" + format(v.l) + " ÷ " + format(v.g) + ")", "T = " + format(T) + " s"] }; }),
+    ["The swing is small.", "The string is light and doesn't stretch."], "The period depends on length and g, not on the mass of the bob.",
+    ["A pendulum is 0.9 m long. Find its period (g = 10 m/s²).", "T", { l: 0.9, g: 10 }], ["Find the period of a 2.5 m pendulum (g = 10 m/s²).", "about 3.14 s", "T = 2π √0.25 = π ≈ 3.14 s.", "T", { l: 2.5, g: 10 }, 3.14159], physics);
+  j("mechanical-advantage", "Machines", "Mechanical advantage", "Load compared with effort", "M.A. = L ÷ E", [["MA", "Mechanical advantage", "—", "number"], ["L", "Load", "N", "newton"], ["E", "Effort", "N", "newton"]], by("MA", [["L", 1], ["E", -1]]),
+    ["The machine moves at a steady speed."], "A mechanical advantage above 1 means a small effort lifts a larger load. Friction lowers it.",
+    ["An effort of 50 N lifts a 200 N load. Find the mechanical advantage.", "MA", { L: 200, E: 50 }], ["A machine with M.A. 5 lifts 600 N. Find the effort.", "120 N", "E = L ÷ M.A. = 600 ÷ 5 = 120 N.", "E", { MA: 5, L: 600 }, 120], physics);
+  j("machine-efficiency", "Machines", "Efficiency", "Efficiency of a machine", "η = (M.A. ÷ V.R.) × 100%", [["η", "Efficiency", "%", "percent"], ["MA", "Mechanical advantage", "—", "number"], ["VR", "Velocity ratio", "—", "number"]], by("η", [["MA", 1], ["VR", -1]], 100, "100"),
+    ["The velocity ratio is fixed by the shape of the machine."], "Efficiency is useful work out divided by work in. Friction keeps it below 100%.",
+    ["A pulley system has M.A. 3 and V.R. 4. Find its efficiency.", "η", { MA: 3, VR: 4 }], ["A machine of V.R. 5 is 80% efficient. Find its M.A.", "4", "M.A. = η × V.R. ÷ 100 = 80 × 5 ÷ 100 = 4.", "MA", { "η": 80, VR: 5 }, 4], physics);
+  j("elastic-energy", "Energy", "Elastic potential energy", "Energy in a stretched spring", "E = ½ k e²", [["E", "Energy stored", "J", "joule"], ["k", "Force constant", "N/m", "newton per metre"], ["e", "Extension", "m", "metre"]], by("E", [["k", 1], ["e", 2]], 0.5, "½"),
+    ["The spring is within its elastic limit."], "The energy is the area under the force–extension graph.",
+    ["A spring of constant 200 N/m is stretched 0.1 m. Find the energy.", "E", { k: 200, e: 0.1 }], ["A spring stores 4 J at an extension of 0.2 m. Find k.", "200 N/m", "k = 2E ÷ e² = 8 ÷ 0.04 = 200 N/m.", "k", { E: 4, e: 0.2 }, 200], physics);
+  j("liquid-pressure", "Properties of matter", "Pressure in liquids", "Pressure at a depth", "p = ρ g h", [["p", "Pressure", "Pa", "pascal"], ["ρ", "Density", "kg/m³", "kilogram per cubic metre"], ["g", "Gravitational field strength", "m/s²", "metre per second squared"], ["h", "Depth", "m", "metre"]], by("p", [["ρ", 1], ["g", 1], ["h", 1]]),
+    ["The liquid is still.", "Air pressure on the surface isn't included."], "Pressure grows with depth and density and acts equally in all directions.",
+    ["Find the pressure 5 m deep in water (ρ = 1,000 kg/m³, g = 10 m/s²).", "p", { "ρ": 1000, g: 10, h: 5 }], ["At what depth in water is the pressure 200,000 Pa? (g = 10 m/s²)", "20 m", "h = p ÷ (ρ g) = 200,000 ÷ 10,000 = 20 m.", "h", { p: 200000, "ρ": 1000, g: 10 }, 20], physics);
+  j("upthrust", "Properties of matter", "Archimedes' principle", "Upthrust on a body in a fluid", "U = ρ V g", [["U", "Upthrust", "N", "newton"], ["ρ", "Density of the fluid", "kg/m³", "kilogram per cubic metre"], ["V", "Volume of fluid displaced", "m³", "cubic metre"], ["g", "Gravitational field strength", "m/s²", "metre per second squared"]], by("U", [["ρ", 1], ["V", 1], ["g", 1]]),
+    ["Use the density of the fluid, not of the body."], "The upthrust equals the weight of fluid displaced. A body floats when upthrust equals its weight.",
+    ["A 0.02 m³ block is fully under water. Find the upthrust (g = 10 m/s²).", "U", { "ρ": 1000, V: 0.02, g: 10 }], ["A body in water feels an upthrust of 50 N. What volume is under water? (g = 10 m/s²)", "0.005 m³", "V = U ÷ (ρ g) = 50 ÷ 10,000 = 0.005 m³.", "V", { U: 50, "ρ": 1000, g: 10 }, 0.005], physics);
+  j("boyles-law", "Gas laws", "Boyle's law", "Pressure and volume of a gas", "P₁V₁ = P₂V₂", [["P₂", "New pressure", "same as P₁", "pressure"], ["P₁", "First pressure", "any", "pressure"], ["V₁", "First volume", "any", "volume"], ["V₂", "New volume", "same as V₁", "volume"]], by("P₂", [["P₁", 1], ["V₁", 1], ["V₂", -1]]),
+    ["The temperature and amount of gas stay the same.", "Use the same unit on both sides."], "Halving the volume of a gas doubles its pressure.",
+    ["A gas at 100 kPa is squeezed from 6 to 2 litres. Find its new pressure.", "P₂", { "P₁": 100, "V₁": 6, "V₂": 2 }], ["A gas of 400 cm³ at 760 mmHg is taken to 950 mmHg. Find its new volume.", "320 cm³", "V₂ = P₁V₁ ÷ P₂ = 760 × 400 ÷ 950 = 320 cm³.", "V₂", { "P₁": 760, "V₁": 400, "P₂": 950 }, 320], chemistry);
+  j("charles-law", "Gas laws", "Charles's law", "Volume and temperature of a gas", "V₁ ÷ T₁ = V₂ ÷ T₂", [["V₂", "New volume", "same as V₁", "volume"], ["V₁", "First volume", "any", "volume"], ["T₁", "First temperature", "K", "kelvin"], ["T₂", "New temperature", "K", "kelvin"]], by("V₂", [["V₁", 1], ["T₂", 1], ["T₁", -1]]),
+    ["The pressure and amount of gas stay the same.", "Temperatures are in kelvin (K = °C + 273)."], "A gas grows in volume in step with its kelvin temperature.",
+    ["300 cm³ of gas at 27 °C (300 K) is heated to 127 °C (400 K). Find its volume.", "V₂", { "V₁": 300, "T₁": 300, "T₂": 400 }], ["A gas fills 2 dm³ at 300 K. At what temperature does it fill 3 dm³?", "450 K", "T₂ = V₂T₁ ÷ V₁ = 3 × 300 ÷ 2 = 450 K.", "T₂", { "V₁": 2, "T₁": 300, "V₂": 3 }, 450], chemistry);
+  j("general-gas", "Gas laws", "General gas equation", "Pressure, volume and temperature together", "P₁V₁ ÷ T₁ = P₂V₂ ÷ T₂", [["V₂", "New volume", "same as V₁", "volume"], ["P₁", "First pressure", "any", "pressure"], ["V₁", "First volume", "any", "volume"], ["T₁", "First temperature", "K", "kelvin"], ["P₂", "New pressure", "same as P₁", "pressure"], ["T₂", "New temperature", "K", "kelvin"]], by("V₂", [["P₁", 1], ["V₁", 1], ["T₂", 1], ["T₁", -1], ["P₂", -1]]),
+    ["The amount of gas stays the same.", "Temperatures are in kelvin.", "s.t.p. is 273 K and 760 mmHg (about 101,325 Pa)."], "Joins Boyle's, Charles's and the pressure law. It is often used to change a volume to s.t.p.",
+    ["A gas fills 200 cm³ at 300 K and 750 mmHg. Find its volume at 360 K and 900 mmHg.", "V₂", { "P₁": 750, "V₁": 200, "T₁": 300, "P₂": 900, "T₂": 360 }], ["A gas fills 546 cm³ at 546 K and 760 mmHg. Find its volume at s.t.p.", "273 cm³", "V₂ = 760 × 546 × 273 ÷ (546 × 760) = 273 cm³.", "V₂", { "P₁": 760, "V₁": 546, "T₁": 546, "P₂": 760, "T₂": 273 }, 273], chemistry);
+  j("latent-heat", "Heat", "Latent heat", "Heat to melt or boil", "Q = m L", [["Q", "Heat", "J", "joule"], ["m", "Mass", "kg", "kilogram"], ["L", "Specific latent heat", "J/kg", "joule per kilogram"]], by("Q", [["m", 1], ["L", 1]]),
+    ["The temperature doesn't change during melting or boiling."], "Latent heat changes the state of a substance without changing its temperature.",
+    ["Find the heat needed to melt 0.5 kg of ice (L = 336,000 J/kg).", "Q", { m: 0.5, L: 336000 }], ["4,520 J boils away 0.002 kg of water. Find L.", "2,260,000 J/kg", "L = Q ÷ m = 4,520 ÷ 0.002 = 2.26 × 10⁶ J/kg.", "L", { Q: 4520, m: 0.002 }, 2260000], physics);
+  j("linear-expansion", "Heat", "Linear expansion", "Increase in length on heating", "e = α l θ", [["e", "Increase in length", "m", "metre"], ["α", "Linear expansivity", "1/K", "per kelvin"], ["l", "First length", "m", "metre"], ["θ", "Rise in temperature", "K", "kelvin"]], by("e", [["α", 1], ["l", 1], ["θ", 1]]),
+    ["The material is the same throughout."], "Area expansivity is 2α and cubic expansivity is 3α.",
+    ["A 10 m rail (α = 1.2 × 10⁻⁵ /K) warms by 30 K. Find the increase.", "e", { "α": 1.2e-5, l: 10, "θ": 30 }], ["A 2 m rod grows 0.0038 m when heated by 100 K. Find α.", "1.9 × 10⁻⁵ /K", "α = e ÷ (l θ) = 0.0038 ÷ 200 = 1.9 × 10⁻⁵ /K.", "α", { e: 0.0038, l: 2, "θ": 100 }, 1.9e-5], physics);
+  j("echo", "Waves", "Echo", "Distance from an echo", "d = v t ÷ 2", [["d", "Distance to the wall", "m", "metre"], ["v", "Speed of sound", "m/s", "metre per second"], ["t", "Time for the echo", "s", "second"]], by("d", [["v", 1], ["t", 1]], 0.5, "½"),
+    ["Sound goes to the wall and back.", "The air is still."], "Sound travels twice the distance, so divide by two.",
+    ["An echo returns after 2 s (v = 340 m/s). How far is the wall?", "d", { v: 340, t: 2 }], ["A cliff is 510 m away. How long does the echo take? (v = 340 m/s)", "3 s", "t = 2d ÷ v = 1,020 ÷ 340 = 3 s.", "t", { d: 510, v: 340 }, 3], physics);
+  j("snells-law", "Light", "Snell's law", "Refractive index from angles", "n = sin i ÷ sin r", [["n", "Refractive index", "—", "number"], ["i", "Angle of incidence", "°", "degree"], ["r", "Angle of refraction", "°", "degree"]], only("n", ["i", "r"], v => { if (!(v.i > 0 && v.i < 90 && v.r > 0 && v.r < 90)) return { error: "Use angles between 0° and 90°." }; const n = Math.sin(v.i * rad) / Math.sin(v.r * rad); return { value: n, unit: "", steps: ["n = sin i ÷ sin r", "n = sin " + format(v.i) + "° ÷ sin " + format(v.r) + "°", "n = " + format(n)] }; }),
+    ["Light goes from air into the material.", "Angles are measured from the normal."], "Light bends towards the normal when it slows down in a denser material.",
+    ["Light enters glass at 60° and bends to 35°. Find n.", "n", { i: 60, r: 35 }], ["Light goes from air at 45° and bends to 30°. Find n.", "about 1.41", "n = sin 45° ÷ sin 30° = 0.7071 ÷ 0.5 = 1.414.", "n", { i: 45, r: 30 }, 1.41421], physics);
+  j("apparent-depth", "Light", "Real and apparent depth", "Why a pool looks shallow", "n = real depth ÷ apparent depth", [["n", "Refractive index", "—", "number"], ["R", "Real depth", "m", "metre"], ["A", "Apparent depth", "m", "metre"]], by("n", [["R", 1], ["A", -1]]),
+    ["You look straight down from air."], "Light bends away from the normal as it leaves water, so the bottom looks nearer.",
+    ["A pool 4 m deep looks 3 m deep. Find n.", "n", { R: 4, A: 3 }], ["A glass block 6 cm thick has n = 1.5. How thick does it look?", "4 cm", "A = R ÷ n = 6 ÷ 1.5 = 4 cm (use the same unit for both).", "A", { n: 1.5, R: 6 }, 4], physics);
+  j("magnification", "Light", "Linear magnification", "Size of an image", "m = v ÷ u", [["m", "Magnification", "—", "number"], ["v", "Image distance", "cm", "centimetre"], ["u", "Object distance", "cm", "centimetre"]], by("m", [["v", 1], ["u", -1]]),
+    ["Sizes only: signs are left out."], "The same number equals image height divided by object height.",
+    ["An object 10 cm from a lens gives an image 30 cm away. Find m.", "m", { v: 30, u: 10 }], ["An image is 4 times as large as the object, which is 15 cm away. Find v.", "60 cm", "v = m u = 4 × 15 = 60 cm.", "v", { m: 4, u: 15 }, 60], physics);
+  j("resistivity", "Electricity", "Resistivity", "Resistance of a wire", "R = ρ l ÷ A", [["R", "Resistance", "Ω", "ohm"], ["ρ", "Resistivity", "Ω m", "ohm metre"], ["l", "Length", "m", "metre"], ["A", "Area of cross-section", "m²", "square metre"]], by("R", [["ρ", 1], ["l", 1], ["A", -1]]),
+    ["The temperature is steady and the wire is even."], "Long, thin wires resist more than short, thick ones.",
+    ["Find the resistance of 2 m of wire (ρ = 5 × 10⁻⁷ Ω m, A = 1 × 10⁻⁶ m²).", "R", { "ρ": 5e-7, l: 2, A: 1e-6 }], ["A 10 m wire of area 2 × 10⁻⁶ m² has resistance 5 Ω. Find ρ.", "1 × 10⁻⁶ Ω m", "ρ = R A ÷ l = 5 × 2 × 10⁻⁶ ÷ 10 = 1 × 10⁻⁶ Ω m.", "ρ", { R: 5, l: 10, A: 2e-6 }, 1e-6], physics);
+  j("parallel-resistors", "Electricity", "Resistors in parallel", "Two resistors side by side", "1/R = 1/R₁ + 1/R₂", [["R", "Combined resistance", "Ω", "ohm"], ["R₁", "First resistor", "Ω", "ohm"], ["R₂", "Second resistor", "Ω", "ohm"]], only("R", ["R₁", "R₂"], v => { if (v["R₁"] <= 0 || v["R₂"] <= 0) return { error: "Resistances must be more than zero." }; const R = v["R₁"] * v["R₂"] / (v["R₁"] + v["R₂"]); return { value: R, unit: "Ω", steps: ["R = R₁R₂ ÷ (R₁ + R₂)", "R = " + format(v["R₁"]) + " × " + format(v["R₂"]) + " ÷ " + format(v["R₁"] + v["R₂"]), "R = " + format(R) + " Ω"] }; }),
+    ["Only two resistors. For more, join them two at a time."], "The answer is always smaller than the smaller resistor. In series, simply add.",
+    ["Find the resistance of 6 Ω and 3 Ω in parallel.", "R", { "R₁": 6, "R₂": 3 }], ["Find the resistance of 20 Ω and 5 Ω in parallel.", "4 Ω", "R = 20 × 5 ÷ 25 = 4 Ω.", "R", { "R₁": 20, "R₂": 5 }, 4], physics);
+  j("transformer", "Electricity", "Transformer equation", "Voltage and turns", "Eₛ ÷ Eₚ = Nₛ ÷ Nₚ", [["Eₛ", "Secondary voltage", "V", "volt"], ["Eₚ", "Primary voltage", "V", "volt"], ["Nₛ", "Secondary turns", "—", "number"], ["Nₚ", "Primary turns", "—", "number"]], by("Eₛ", [["Eₚ", 1], ["Nₛ", 1], ["Nₚ", -1]]),
+    ["The transformer is ideal and uses a.c."], "More turns on the secondary steps the voltage up and the current down.",
+    ["A 240 V supply feeds 1,000 turns. The secondary has 50 turns. Find its voltage.", "Eₛ", { "Eₚ": 240, "Nₛ": 50, "Nₚ": 1000 }], ["240 V is stepped down to 12 V with 2,000 primary turns. Find the secondary turns.", "100", "Nₛ = Nₚ Eₛ ÷ Eₚ = 2,000 × 12 ÷ 240 = 100.", "Nₛ", { "Eₛ": 12, "Eₚ": 240, "Nₚ": 2000 }, 100], physics);
+  j("capacitance", "Electricity", "Capacitance", "Charge on a capacitor", "Q = C V", [["Q", "Charge", "C", "coulomb"], ["C", "Capacitance", "F", "farad"], ["V", "Voltage", "V", "volt"]], by("Q", [["C", 1], ["V", 1]]),
+    ["The capacitor is fully charged."], "Capacitors in parallel add; in series their reciprocals add, the opposite of resistors.",
+    ["A 2 × 10⁻⁶ F capacitor is charged to 100 V. Find the charge.", "Q", { C: 2e-6, V: 100 }], ["A capacitor holds 0.006 C at 200 V. Find C.", "3 × 10⁻⁵ F", "C = Q ÷ V = 0.006 ÷ 200 = 3 × 10⁻⁵ F (30 μF).", "C", { Q: 0.006, V: 200 }, 3e-5], physics);
+  j("electricity-bill", "Electricity", "Cost of electricity", "Kilowatt-hours to naira", "Cost = P t × rate", [["Cost", "Cost", "₦", "naira"], ["P", "Power", "kW", "kilowatt"], ["t", "Time", "h", "hour"], ["rate", "Price of one kWh", "₦/kWh", "naira per kilowatt-hour"]], by("Cost", [["P", 1], ["t", 1], ["rate", 1]]),
+    ["Power is in kilowatts, so divide watts by 1,000 first."], "One kilowatt-hour is one unit on the meter and equals 3.6 × 10⁶ J.",
+    ["A 2 kW heater runs for 3 hours at ₦50 a unit. Find the cost.", "Cost", { P: 2, t: 3, rate: 50 }], ["A 0.1 kW bulb costs ₦300 to run at ₦60 a unit. For how many hours was it on?", "50 h", "t = Cost ÷ (P × rate) = 300 ÷ 6 = 50 h.", "t", { Cost: 300, P: 0.1, rate: 60 }, 50], physics);
+  j("photon-energy", "Modern physics", "Planck's equation", "Energy of a photon", "E = h f", [["E", "Energy", "J", "joule"], ["h", "Planck constant", "J s", "joule second"], ["f", "Frequency", "Hz", "hertz"]], by("E", [["h", 1], ["f", 1]]),
+    ["h = 6.63 × 10⁻³⁴ J s."], "Light comes in packets called photons. Higher frequency means more energy.",
+    ["Find the energy of a photon of frequency 5 × 10¹⁴ Hz.", "E", { h: 6.63e-34, f: 5e14 }], ["A photon has 1.326 × 10⁻¹⁸ J. Find its frequency.", "2 × 10¹⁵ Hz", "f = E ÷ h = 1.326 × 10⁻¹⁸ ÷ 6.63 × 10⁻³⁴ = 2 × 10¹⁵ Hz.", "f", { E: 1.326e-18, h: 6.63e-34 }, 2e15], physics);
+  j("half-life", "Modern physics", "Radioactive decay", "Amount left after some time", "N = N₀ × (½)^(t ÷ T)", [["N", "Amount left", "same as N₀", "amount"], ["N₀", "First amount", "any", "amount"], ["t", "Time passed", "same as T", "time"], ["T", "Half-life", "any", "time"]], only("N", ["N₀", "t", "T"], v => { if (v.T <= 0 || v.t < 0) return { error: "The half-life must be more than zero." }; const n = v.t / v.T, N = v["N₀"] * Math.pow(0.5, n); return { value: N, unit: "", steps: ["Number of half-lives = t ÷ T = " + format(n), "N = " + format(v["N₀"]) + " × (½)^" + format(n), "N = " + format(N)] }; }),
+    ["Time and half-life use the same unit."], "Half of what remains decays in each half-life, so it is never quite finished.",
+    ["80 g of a source has a half-life of 5 days. How much is left after 15 days?", "N", { "N₀": 80, t: 15, T: 5 }], ["6,400 atoms have a half-life of 2 hours. How many are left after 12 hours?", "100", "12 ÷ 2 = 6 half-lives; 6,400 ÷ 2⁶ = 100.", "N", { "N₀": 6400, t: 12, T: 2 }, 100], physics);
+  j("electrolysis", "Electrochemistry", "Faraday's laws", "Mass set free in electrolysis", "m = M I t ÷ (z F)", [["m", "Mass set free", "g", "gram"], ["M", "Molar mass", "g/mol", "gram per mole"], ["I", "Current", "A", "ampere"], ["t", "Time", "s", "second"], ["z", "Charge on the ion", "—", "number"]], by("m", [["M", 1], ["I", 1], ["t", 1], ["z", -1]], 1 / 96500, "1/F"),
+    ["F = 96,500 C/mol.", "Time is in seconds.", "All the current goes into the reaction."], "The mass set free grows with the charge passed. An ion with a charge of 2 needs twice as many electrons.",
+    ["2 A flows for 965 s through copper(II) sulphate (M = 64, z = 2). Find the mass of copper.", "m", { M: 64, I: 2, t: 965, z: 2 }], ["How long must 5 A flow to set free 10.8 g of silver (M = 108, z = 1)?", "1,930 s", "t = m z F ÷ (M I) = 10.8 × 96,500 ÷ 540 = 1,930 s.", "t", { m: 10.8, M: 108, I: 5, z: 1 }, 1930], chemistry);
+  j("dilution", "Chemistry", "Dilution", "Making a weaker solution", "C₁V₁ = C₂V₂", [["C₂", "New concentration", "mol/dm³", "mole per cubic decimetre"], ["C₁", "First concentration", "mol/dm³", "mole per cubic decimetre"], ["V₁", "First volume", "cm³", "cubic centimetre"], ["V₂", "New volume", "cm³", "cubic centimetre"]], by("C₂", [["C₁", 1], ["V₁", 1], ["V₂", -1]]),
+    ["Only water is added, so the number of moles stays the same."], "Water to add is V₂ − V₁.",
+    ["50 cm³ of 2 mol/dm³ acid is made up to 200 cm³. Find the new concentration.", "C₂", { "C₁": 2, "V₁": 50, "V₂": 200 }], ["To what volume must 25 cm³ of 1 mol/dm³ acid be diluted to give 0.1 mol/dm³?", "250 cm³", "V₂ = C₁V₁ ÷ C₂ = 25 ÷ 0.1 = 250 cm³.", "V₂", { "C₁": 1, "V₁": 25, "C₂": 0.1 }, 250], chemistry);
+  j("titration", "Chemistry", "Titration", "Acid and base at the end point", "CₐVₐ ÷ (C_bV_b) = nₐ ÷ n_b", [["Cₐ", "Acid concentration", "mol/dm³", "mole per cubic decimetre"], ["Vₐ", "Acid volume", "cm³", "cubic centimetre"], ["C_b", "Base concentration", "mol/dm³", "mole per cubic decimetre"], ["V_b", "Base volume", "cm³", "cubic centimetre"], ["nₐ", "Moles of acid in the equation", "—", "number"], ["n_b", "Moles of base in the equation", "—", "number"]], by("Cₐ", [["C_b", 1], ["V_b", 1], ["nₐ", 1], ["Vₐ", -1], ["n_b", -1]]),
+    ["Take nₐ and n_b from the balanced equation."], "For H₂SO₄ + 2NaOH, nₐ is 1 and n_b is 2.",
+    ["20 cm³ of H₂SO₄ neutralizes 25 cm³ of 0.1 mol/dm³ NaOH. Find the acid concentration.", "Cₐ", { "Vₐ": 20, "C_b": 0.1, "V_b": 25, "nₐ": 1, "n_b": 2 }], ["25 cm³ of NaOH needs 20 cm³ of 0.1 mol/dm³ HCl. Find the base concentration.", "0.08 mol/dm³", "C_b = 0.1 × 20 × 1 ÷ (25 × 1) = 0.08 mol/dm³.", "C_b", { "Cₐ": 0.1, "Vₐ": 20, "V_b": 25, "nₐ": 1, "n_b": 1 }, 0.08], chemistry);
+  j("molar-volume", "Chemistry", "Molar volume", "Volume of a gas at s.t.p.", "V = n Vₘ", [["V", "Volume of gas", "dm³", "cubic decimetre"], ["n", "Amount of gas", "mol", "mole"], ["Vₘ", "Molar volume", "dm³/mol", "cubic decimetre per mole"]], by("V", [["n", 1], ["Vₘ", 1]]),
+    ["Vₘ = 22.4 dm³/mol at s.t.p. (273 K, 760 mmHg)."], "One mole of any gas fills 22.4 dm³ at s.t.p.",
+    ["Find the volume of 0.5 mol of oxygen at s.t.p.", "V", { n: 0.5, "Vₘ": 22.4 }], ["How many moles are in 5.6 dm³ of gas at s.t.p.?", "0.25 mol", "n = V ÷ 22.4 = 5.6 ÷ 22.4 = 0.25 mol.", "n", { V: 5.6, "Vₘ": 22.4 }, 0.25], chemistry);
+  j("grahams-law", "Chemistry", "Graham's law", "Comparing how fast gases spread", "r₁ ÷ r₂ = √(M₂ ÷ M₁)", [["ratio", "Rate of gas 1 ÷ rate of gas 2", "—", "number"], ["M₁", "Molar mass of gas 1", "g/mol", "gram per mole"], ["M₂", "Molar mass of gas 2", "g/mol", "gram per mole"]], only("ratio", ["M₁", "M₂"], v => { if (v["M₁"] <= 0 || v["M₂"] <= 0) return { error: "Molar masses must be more than zero." }; const r = Math.sqrt(v["M₂"] / v["M₁"]); return { value: r, unit: "", steps: ["r₁ ÷ r₂ = √(M₂ ÷ M₁)", "r₁ ÷ r₂ = √(" + format(v["M₂"]) + " ÷ " + format(v["M₁"]) + ")", "Gas 1 spreads " + format(r) + " times as fast as gas 2"] }; }),
+    ["Both gases are at the same temperature and pressure."], "Lighter gases spread faster.",
+    ["Compare hydrogen (M = 2) with oxygen (M = 32).", "ratio", { "M₁": 2, "M₂": 32 }], ["Compare methane (M = 16) with sulphur dioxide (M = 64).", "2", "r₁ ÷ r₂ = √(64 ÷ 16) = 2.", "ratio", { "M₁": 16, "M₂": 64 }, 2], chemistry);
+  j("ph", "Chemistry", "pH", "Acidity from hydrogen ions", "pH = −log₁₀[H⁺]", [["pH", "pH", "—", "number"], ["H", "Hydrogen ion concentration [H⁺]", "mol/dm³", "mole per cubic decimetre"], ["pOH", "pOH", "—", "number"]], { ...only("pH", ["H"], v => { if (v.H <= 0) return { error: "[H⁺] must be more than zero." }; const p = -Math.log10(v.H); return { value: p, unit: "", steps: ["pH = −log₁₀[H⁺] = −log₁₀(" + format(v.H) + ")", "pH = " + format(p), "pOH = 14 − pH = " + format(14 - p)] }; }) },
+    ["The solution is at 25 °C, where pH + pOH = 14."], "Each step of 1 in pH is a tenfold change in acidity. Below 7 is acidic; above 7 is alkaline.",
+    ["Find the pH when [H⁺] = 0.001 mol/dm³.", "pH", { H: 0.001 }], ["Find the pH of 0.01 mol/dm³ HCl.", "2", "HCl gives [H⁺] = 10⁻² so pH = 2.", "pH", { H: 0.01 }, 2], chemistry);
+  j("ap-term", "Sequences", "Arithmetic progression", "The nth term of an A.P.", "Tₙ = a + (n − 1)d", [["Tₙ", "nth term", "—", "number"], ["a", "First term", "—", "number"], ["n", "Position", "—", "number"], ["d", "Common difference", "—", "number"]], only("Tₙ", ["a", "n", "d"], v => { const T = v.a + (v.n - 1) * v.d; return { value: T, unit: "", steps: ["Tₙ = a + (n − 1)d", "Tₙ = " + format(v.a) + " + (" + format(v.n) + " − 1) × " + format(v.d), "Tₙ = " + format(T)] }; }),
+    ["The same number is added each time."], "Find d by taking any term from the next one.",
+    ["Find the 10th term of 3, 7, 11, …", "Tₙ", { a: 3, n: 10, d: 4 }], ["Find the 20th term of 50, 47, 44, …", "−7", "T₂₀ = 50 + 19 × (−3) = −7.", "Tₙ", { a: 50, n: 20, d: -3 }, -7], maths);
+  j("ap-sum", "Sequences", "Arithmetic series", "Sum of an A.P.", "Sₙ = n/2 [2a + (n − 1)d]", [["Sₙ", "Sum of n terms", "—", "number"], ["n", "Number of terms", "—", "number"], ["a", "First term", "—", "number"], ["d", "Common difference", "—", "number"]], only("Sₙ", ["n", "a", "d"], v => { const S = v.n / 2 * (2 * v.a + (v.n - 1) * v.d); return { value: S, unit: "", steps: ["Sₙ = n/2 [2a + (n − 1)d]", "Sₙ = " + format(v.n / 2) + " × [" + format(2 * v.a) + " + " + format((v.n - 1) * v.d) + "]", "Sₙ = " + format(S)] }; }),
+    ["The terms form an A.P."], "If you know the last term l, use Sₙ = n(a + l) ÷ 2.",
+    ["Find the sum of the first 10 terms of 2, 5, 8, …", "Sₙ", { n: 10, a: 2, d: 3 }], ["Add the whole numbers from 1 to 100.", "5,050", "S = 50 × (2 + 99) = 5,050.", "Sₙ", { n: 100, a: 1, d: 1 }, 5050], maths);
+  j("gp-term", "Sequences", "Geometric progression", "The nth term of a G.P.", "Tₙ = a rⁿ⁻¹", [["Tₙ", "nth term", "—", "number"], ["a", "First term", "—", "number"], ["r", "Common ratio", "—", "number"], ["n", "Position", "—", "number"]], only("Tₙ", ["a", "r", "n"], v => { const T = v.a * Math.pow(v.r, v.n - 1); return Number.isFinite(T) ? { value: T, unit: "", steps: ["Tₙ = a rⁿ⁻¹", "Tₙ = " + format(v.a) + " × " + format(v.r) + "^" + format(v.n - 1), "Tₙ = " + format(T)] } : { error: "These values don't give a real answer." }; }),
+    ["Each term is multiplied by the same number."], "Find r by dividing any term by the one before it.",
+    ["Find the 6th term of 3, 6, 12, …", "Tₙ", { a: 3, r: 2, n: 6 }], ["Find the 5th term of 81, 27, 9, …", "1", "T₅ = 81 × (1/3)⁴ = 1.", "Tₙ", { a: 81, r: 1 / 3, n: 5 }, 1], maths);
+  j("distance-points", "Coordinate geometry", "Distance formula", "Distance between two points", "d = √[(x₂ − x₁)² + (y₂ − y₁)²]", [["d", "Distance", "—", "units"], ["x₁", "x of point 1", "—", "number"], ["y₁", "y of point 1", "—", "number"], ["x₂", "x of point 2", "—", "number"], ["y₂", "y of point 2", "—", "number"]], only("d", ["x₁", "y₁", "x₂", "y₂"], v => { const x = v["x₂"] - v["x₁"], y = v["y₂"] - v["y₁"], d = Math.hypot(x, y); return { value: d, unit: "", steps: ["d = √[(x₂ − x₁)² + (y₂ − y₁)²]", "d = √[(" + format(x) + ")² + (" + format(y) + ")²]", "d = " + format(d)] }; }),
+    ["Both axes use the same scale."], "This is Pythagoras' theorem on a graph.",
+    ["Find the distance from (1, 2) to (4, 6).", "d", { "x₁": 1, "y₁": 2, "x₂": 4, "y₂": 6 }], ["Find the distance from (−2, 1) to (3, 13).", "13", "d = √(5² + 12²) = 13.", "d", { "x₁": -2, "y₁": 1, "x₂": 3, "y₂": 13 }, 13], maths);
+  j("sphere-volume", "Mensuration", "Volume of a sphere", "Space inside a ball", "V = 4/3 π r³", [["V", "Volume", "cm³", "cubic centimetre"], ["π", "Pi (3.142 or 22/7)", "—", "number"], ["r", "Radius", "cm", "centimetre"]], by("V", [["π", 1], ["r", 3]], 4 / 3, "4/3"),
+    ["The shape is a full sphere. Halve the answer for a hemisphere."], "The surface area of a sphere is 4πr².",
+    ["Find the volume of a ball of radius 3 cm.", "V", { "π": 3.142, r: 3 }], ["Find the volume of a sphere of radius 6 cm.", "about 904.9 cm³ (288π)", "V = 4/3 × 3.142 × 216 = 904.9 cm³.", "V", { "π": 3.142, r: 6 }, 904.896], maths);
+  j("sector-area", "Mensuration", "Sector of a circle", "Area of a slice of a circle", "A = (θ ÷ 360) π r²", [["A", "Area", "cm²", "square centimetre"], ["θ", "Angle at the centre", "°", "degree"], ["r", "Radius", "cm", "centimetre"]], by("A", [["θ", 1], ["r", 2]], Math.PI / 360, "π/360"),
+    ["The angle is in degrees."], "Arc length is (θ ÷ 360) × 2πr.",
+    ["Find the area of a 90° sector of radius 14 cm.", "A", { "θ": 90, r: 14 }], ["Find the area of a 60° sector of radius 6 cm.", "about 18.85 cm² (6π)", "A = 60/360 × π × 36 = 6π ≈ 18.85 cm².", "A", { "θ": 60, r: 6 }, 18.84956], maths);
+  j("demand-elasticity", "Economics", "Price elasticity of demand", "How buyers react to price", "E = %ΔQ ÷ %ΔP", [["E", "Elasticity (size only)", "—", "number"], ["Q", "Change in quantity demanded", "%", "percent"], ["P", "Change in price", "%", "percent"]], by("E", [["Q", 1], ["P", -1]]),
+    ["Only price changes.", "The minus sign is left out."], "Above 1 is elastic, below 1 is inelastic and exactly 1 is unitary.",
+    ["Price rises by 10% and quantity falls by 25%. Find E.", "E", { Q: 25, P: 10 }], ["Demand has E = 0.4. By how much does quantity change if price changes by 20%?", "8%", "%ΔQ = E × %ΔP = 0.4 × 20 = 8%.", "Q", { E: 0.4, P: 20 }, 8], economics);
+  j("straight-line-depreciation", "Accounts", "Straight-line depreciation", "Yearly loss in value of an asset", "D = (C − S) ÷ n", [["D", "Depreciation a year", "₦", "naira"], ["C", "Cost", "₦", "naira"], ["S", "Scrap value", "₦", "naira"], ["n", "Useful life", "years", "years"]], only("D", ["C", "S", "n"], v => { if (v.n <= 0) return { error: "The useful life must be more than zero." }; const D = (v.C - v.S) / v.n; return { value: D, unit: "₦", steps: ["D = (C − S) ÷ n", "D = (" + format(v.C) + " − " + format(v.S) + ") ÷ " + format(v.n), "D = " + format(D) + " a year"] }; }),
+    ["The same amount is charged every year."], "The reducing-balance method charges a fixed percentage of the book value instead.",
+    ["A van costs ₦900,000, lasts 5 years and has scrap value ₦100,000. Find D.", "D", { C: 900000, S: 100000, n: 5 }], ["A machine costs ₦500,000, lasts 8 years and has scrap value ₦20,000. Find D.", "₦60,000", "D = 480,000 ÷ 8 = ₦60,000.", "D", { C: 500000, S: 20000, n: 8 }, 60000], accounts);
 
   L.engineering.topics.push(...topics);
   root.GradePathFormulasMore = topics;

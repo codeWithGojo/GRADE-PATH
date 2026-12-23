@@ -56,3 +56,4 @@ dd.is-covered { color: transparent; background: var(--line); border-radius: 6px;
   .cram article { break-inside: avoid; margin-bottom: 10px; padding: 8px; font-size: 9pt; }
   .cram-formulas dd { font-size: 10pt; }
 }
+.history-notes-link { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0; }

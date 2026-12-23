@@ -137,6 +137,15 @@
   new MutationObserver(visible).observe(page, { attributes: true, attributeFilter: ["hidden"] });
   visible();
 
+  /* Other pages open the notes at a subject (and topic). */
+  function openFrom(slug, topicId = "") {
+    if (!started) { started = true; restore(); }
+    state.view = "notes";
+    window.GP.go("topics");
+    load("index").then(result => { index = result.subjects; return openSubject(slug, topicId); }).catch(error => host.replaceChildren(problem(error, () => openFrom(slug, topicId))));
+  }
+  for (const link of document.querySelectorAll("[data-notes-subject]")) link.addEventListener("click", () => openFrom(link.dataset.notesSubject));
+
   /* ---------- Formula library: formulas and laws under their topics ---------- */
   const formulas = document.getElementById("formulas"), sheet = document.getElementById("formula-sheet"), calculators = document.getElementById("formula-calculators"), tabs = document.getElementById("formula-views");
   let list = null, chosen = "physics", mode = "formulas";
@@ -159,7 +168,7 @@
         h("label", { className: "field sheet-subject" }, "Subject", h("select", { onchange: event => { chosen = event.target.value; drawSheet(); } }, options.map(s => h("option", { value: s.slug, selected: s.slug === chosen }, s.name + " (" + s[want] + ")")))),
         ...sections.map(([title, topics]) => h("section", { className: "sheet-section" }, h("h2", {}, title), h("div", { className: "sheet-grid" }, topics.map(t => h("article", { className: "card" }, h("h3", {}, t.title),
           h("dl", { className: want === "formulas" ? "note-formulas" : "note-laws" }, t[want].map(([a, b]) => h("div", {}, h("dt", {}, a), h("dd", {}, b)))),
-          button("Read the notes", () => { state.view = "notes"; if (!started) { started = true; restore(); } window.GP.go("topics"); load("index").then(result => { index = result.subjects; openSubject(slug, t.id); }).catch(() => {}); }, "quiet")))))),
+          button("Read the notes", () => openFrom(slug, t.id), "quiet")))))),
         h("p", { className: "help" }, "Drafts written by GradePath. A teacher hasn't checked them yet."));
     } catch (error) { sheet.replaceChildren(problem(error, drawSheet)); }
   }
