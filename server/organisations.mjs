@@ -41,10 +41,12 @@ export function createOrganisations(kit, { limits = null } = {}) {
     AND (${held.all_campuses} OR EXISTS (SELECT 1 FROM gradepath.organisation_campus_access a WHERE a.organisation_id = l.organisation_id AND a.user_id = ${user.id} AND a.school_id = l.school_id)) ORDER BY l.campus_name, l.joined_at`);
 
   /* Cross-campus totals. The campus list is checked under the member's own rights first; then only counts and sums are
-     read, for exactly those schools. No student's name or record is returned. */
+     read, for exactly those schools. No student's name or record is returned. Money totals are for
+     the organisation's owner and admins; a viewer gets everything else. */
   async function dashboard(user, orgId) {
     const { list, role } = await inOrg(user, orgId, ANY, async (tx, held) => ({ list: await visible(tx, orgId, user, held), role: held.role }));
-    if (!list.length) return { role, campuses: [], totals: { students: 0, staff: 0, billed: 0, paid: 0, outstanding: 0, attendance: null } };
+    const money = role !== "viewer", seen = ({ billed, paid, outstanding, ...rest }) => money ? { ...rest, billed, paid, outstanding } : rest;
+    if (!list.length) return { role, campuses: [], totals: seen({ students: 0, staff: 0, billed: 0, paid: 0, outstanding: 0, attendance: null }) };
     const ids = list.map(l => l.school_id), since = new Date(now() - 30 * 86_400_000).toISOString().slice(0, 10);
     const found = await tenancy.withContext({ platform: true }, tx => rows(tx, sql`SELECT s.id, s.name, s.status,
         (SELECT count(*)::int FROM gradepath.students x WHERE x.school_id = s.id AND x.status = 'active') AS students,
@@ -57,7 +59,7 @@ export function createOrganisations(kit, { limits = null } = {}) {
     const campuses = list.map(l => { const s = found.find(x => x.id === l.school_id); return { linkId: l.link_id, schoolId: s.id, name: l.campus_name || s.name, school: s.name, status: s.status, students: s.students, staff: s.staff,
       attendance: s.marks ? Math.round(s.present / s.marks * 1000) / 10 : null, billed: num(s.billed), paid: num(s.paid), outstanding: num(s.billed) - num(s.paid), marks: s.marks, present: s.present }; });
     const sum = key => campuses.reduce((n, c) => n + c[key], 0), marks = sum("marks");
-    return { role, campuses: campuses.map(({ marks: _m, present: _p, ...c }) => c), totals: { students: sum("students"), staff: sum("staff"), billed: sum("billed"), paid: sum("paid"), outstanding: sum("outstanding"), attendance: marks ? Math.round(sum("present") / marks * 1000) / 10 : null } };
+    return { role, campuses: campuses.map(({ marks: _m, present: _p, ...c }) => seen(c)), totals: seen({ students: sum("students"), staff: sum("staff"), billed: sum("billed"), paid: sum("paid"), outstanding: sum("outstanding"), attendance: marks ? Math.round(sum("present") / marks * 1000) / 10 : null }) };
   }
 
   /* ---------- joining and leaving ---------- */
@@ -93,7 +95,7 @@ export function createOrganisations(kit, { limits = null } = {}) {
     }), { duplicate: "This school already belongs to an organisation. Leave it first." });
   }
 
-  const forSchool = (user, schoolId) => tenancy.inSchool(user.id, schoolId, ["owner", "admin"], async tx => {
+  const forSchool = (user, schoolId) => tenancy.may(user.id, schoolId, "settings.manage", async tx => {
     const link = await one(tx, sql`SELECT organisation_id, campus_name, joined_at FROM gradepath.organisation_schools WHERE school_id = ${schoolId} AND status = 'active'`);
     return link;
   }).then(async link => ({ link: link ? { campusName: link.campus_name, joinedAt: num(link.joined_at), organisation: (await tenancy.withContext({ platform: true }, tx => one(tx, sql`SELECT name FROM gradepath.organisations WHERE id = ${link.organisation_id}`))).name } : null }));

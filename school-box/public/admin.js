@@ -124,7 +124,10 @@
     $("secret-dialog").showModal();
   }
   $("secret-copy").addEventListener("click", async () => status("secret-status", await copyPin() ? "PIN copied." : "Couldn't copy. Select the PIN and copy it yourself."));
-  $("secret-dialog").addEventListener("close", () => { $("secret-pin").textContent = ""; });
+  // Cleared on the click itself, because the dialog's close event comes a moment later; that event covers the Escape key.
+  const clearPin = () => { $("secret-pin").textContent = ""; };
+  $("secret-dialog").querySelectorAll("[data-close]").forEach(node => node.addEventListener("click", clearPin));
+  $("secret-dialog").addEventListener("close", clearPin);
 
   /* ---- Signing in and moving between screens ---- */
   function signOut(message = "") {

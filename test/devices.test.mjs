@@ -23,7 +23,7 @@ before(async () => {
   devices = createDevices(tenancy, { now: () => clock, newId: () => "dev-" + ++n });
   alpha = await tenancy.createSchool(owner, { name: "Alpha College", slug: "alpha" });
   bravo = await tenancy.createSchool(other, { name: "Bravo Academy", slug: "bravo" });
-  await tenancy.inSchool(owner.id, alpha.id, ["owner"], tx => tx.execute(sql`INSERT INTO gradepath.school_memberships
+  await tenancy.withContext({ schoolId: alpha.id, platform: true }, tx => tx.execute(sql`INSERT INTO gradepath.school_memberships
     VALUES (${alpha.id}, 'u-teacher', 'teacher', 'active', 1, 1)`));
 });
 
@@ -118,7 +118,9 @@ test("a suspended school's box can't upload", async () => {
   await setStatus("suspended");
   await assert.rejects(devices.sync(box.secret, { batchId: ulid(400), results: [] }), error => error.status === 403 && error.reason === "suspended");
   await assert.rejects(tenancy.inSchool(other.id, bravo.id, ["owner"], () => null), { status: 403 }, "a suspended school's staff are locked out too");
-  await assert.rejects(tenancy.withContext({ schoolId: bravo.id }, tx => tx.execute(sql`UPDATE gradepath.schools SET status = 'active' WHERE id = ${bravo.id}`)),
+  const unsigned = await tenancy.withContext({ schoolId: bravo.id }, tx => tx.execute(sql`UPDATE gradepath.schools SET status = 'active' WHERE id = ${bravo.id} RETURNING id`));
+  assert.equal(unsigned.rows.length, 0, "nobody signed in changes nothing");
+  await assert.rejects(tenancy.withContext({ userId: other.id, schoolId: bravo.id }, tx => tx.execute(sql`UPDATE gradepath.schools SET status = 'active' WHERE id = ${bravo.id}`)),
     error => /Only GradePath/.test(error.message + (error.cause?.message ?? "")), "a school can't reactivate itself");
   await setStatus("active");
 });

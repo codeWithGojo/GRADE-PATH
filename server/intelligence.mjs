@@ -1,5 +1,5 @@
 // Phase 7: academic intelligence for one class. Read only; no new tables.
-// Same access as the broadsheet: owner/admin, or the class's form teacher.
+// Same access as the broadsheet: whoever may see results for that class, or its form teacher.
 import { sql } from "drizzle-orm";
 import { AppError } from "./store.mjs";
 import { RULES, atRisk, classTrend, termAverages, topicStats } from "./intelligence-calc.mjs";
@@ -12,10 +12,10 @@ const parse = text => { try { return JSON.parse(text); } catch { return {}; } };
 
 export function createIntelligence(tenancy) {
   async function classInsights(user, schoolId, { classId, termId } = {}) {
-    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles) => {
-      const [klass] = await rows(tx, sql`SELECT id, name, form_teacher_id FROM gradepath.classes WHERE id = ${String(classId || "")}`);
+    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles, access) => {
+      const [klass] = await rows(tx, sql`SELECT id, name, form_teacher_id, campus_id, department_id FROM gradepath.classes WHERE id = ${String(classId || "")}`);
       if (!klass) throw new AppError(404, "Class not found.");
-      if (!roles.some(r => r === "owner" || r === "admin") && klass.form_teacher_id !== user.id) {
+      if (klass.form_teacher_id !== user.id && !access.covers("results.view", klass.campus_id, klass.department_id)) {
         throw new AppError(403, "Only the form teacher or a school admin can see this class's insights.");
       }
 

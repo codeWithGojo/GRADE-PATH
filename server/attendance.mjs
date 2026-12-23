@@ -1,7 +1,7 @@
 // Daily registers for classes and staff, with history, reports and notices to guardians.
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
-import { rows, one, STAFF, guarded, day, lagosDay, isAdmin } from "./school-kit.mjs";
+import { rows, one, STAFF, guarded, day, lagosDay } from "./school-kit.mjs";
 
 const STATUSES = ["present", "absent", "late", "excused"];
 const rate = (present, days) => days ? Math.round(present / days * 1000) / 10 : null;
@@ -82,13 +82,13 @@ export function createAttendance(kit, guardians) {
   });
 
   /* Whole school for one day: which registers are in, and turnout by class. */
-  const summary = (user, schoolId, { date } = {}) => kit.withDuty(user, schoolId, "attendance", async tx => {
+  const summary = (user, schoolId, { date } = {}) => kit.withPermission(user, schoolId, "attendance.manage", async (tx, roles, access) => {
     const on = day(date) || lagosDay(now());
     const term = await kit.needTerm(tx);
     const list = await rows(tx, sql`SELECT c.id, c.name, r.id AS register_id, count(m.student_id)::int AS marked, count(*) FILTER (WHERE m.status IN ('present', 'late'))::int AS present,
         count(*) FILTER (WHERE m.status = 'absent')::int AS absent
       FROM gradepath.classes c LEFT JOIN gradepath.attendance_registers r ON r.class_id = c.id AND r.day = ${on} LEFT JOIN gradepath.attendance_marks m ON m.register_id = r.id
-      WHERE c.status = 'active' AND EXISTS (SELECT 1 FROM gradepath.enrolments e WHERE e.class_id = c.id AND e.session_id = ${term.session_id})
+      WHERE c.status = 'active' AND ${kit.atCampus(sql`c.campus_id`, access.campuses("attendance.manage"))} AND EXISTS (SELECT 1 FROM gradepath.enrolments e WHERE e.class_id = c.id AND e.session_id = ${term.session_id})
       GROUP BY c.id, c.name, r.id ORDER BY c.name`);
     return { date: on, classes: list.map(c => ({ classId: c.id, className: c.name, taken: Boolean(c.register_id), marked: c.marked, present: c.present, absent: c.absent, rate: rate(c.present, c.marked) })) };
   });
@@ -99,12 +99,12 @@ export function createAttendance(kit, guardians) {
     FROM gradepath.school_memberships m JOIN gradepath.users u ON u.id = m.user_id LEFT JOIN gradepath.staff_profiles p ON p.user_id = m.user_id AND p.school_id = m.school_id
     WHERE m.school_id = gradepath.tenant_school() AND m.status = 'active' AND m.role IN ('owner', 'admin', 'teacher')`;
 
-  const staffRegister = (user, schoolId, { date } = {}) => kit.withDuty(user, schoolId, "attendance", async (tx, roles) => {
+  const staffRegister = (user, schoolId, { date } = {}) => kit.withPermission(user, schoolId, "staff_attendance.manage", async (tx, roles, access) => {
     const on = day(date) || lagosDay(now());
     const list = await rows(tx, sql`SELECT s.user_id, s.name, s.job_title, a.status, a.note FROM (${STAFF_LIST}) s
       LEFT JOIN gradepath.staff_attendance a ON a.user_id = s.user_id AND a.day = ${on} AND a.school_id = gradepath.tenant_school() ORDER BY s.name`);
-    // Emails are only for admins; others see the part before the @ when someone has no name on record.
-    const shown = name => isAdmin(roles) ? name : name.replace(/@.*/, "");
+    // Emails are only for people who may see staff records; others see the part before the @ when someone has no name on record.
+    const shown = name => access.can("staff.view") ? name : name.replace(/@.*/, "");
     return { date: on, staff: list.map(s => ({ userId: s.user_id, name: shown(s.name), jobTitle: s.job_title, status: s.status || "", note: s.note || "" })) };
   });
 
@@ -113,7 +113,8 @@ export function createAttendance(kit, guardians) {
     if (on > lagosDay(now())) throw new AppError(400, "You can't mark a register for a future day.");
     const marks = (Array.isArray(input.marks) ? input.marks : []).slice(0, 500);
     if (!marks.length || marks.some(m => !STATUSES.includes(m?.status))) throw new AppError(400, "Mark each person present, absent, late or excused.");
-    return kit.withDuty(user, schoolId, "attendance", tx => guarded(async () => {
+    return kit.withPermission(user, schoolId, "staff_attendance.manage", (tx, roles, access) => guarded(async () => {
+      access.needWide("staff_attendance.manage");
       const ids = new Set((await rows(tx, STAFF_LIST)).map(s => s.user_id));
       if (marks.some(m => !ids.has(String(m.userId)))) throw new AppError(400, "Someone on this register isn't staff here.");
       for (const m of marks) await tx.execute(sql`INSERT INTO gradepath.staff_attendance(school_id, user_id, day, status, note, recorded_by, updated_at)
@@ -124,12 +125,12 @@ export function createAttendance(kit, guardians) {
     }));
   }
 
-  const staffReport = (user, schoolId, { from, to } = {}) => kit.withDuty(user, schoolId, "attendance", async (tx, roles) => {
+  const staffReport = (user, schoolId, { from, to } = {}) => kit.withPermission(user, schoolId, "staff_attendance.manage", async (tx, roles, access) => {
     const until = day(to) || lagosDay(now()), since = day(from) || lagosDay(now() - 29 * 86_400_000);
     const list = await rows(tx, sql`SELECT s.user_id, s.name, count(a.status)::int AS days, ${sql.join(STATUSES.map(x => sql`count(*) FILTER (WHERE a.status = ${x})::int AS ${sql.raw(x)}`), sql`, `)}
       FROM (${STAFF_LIST}) s LEFT JOIN gradepath.staff_attendance a ON a.user_id = s.user_id AND a.school_id = gradepath.tenant_school() AND a.day BETWEEN ${since} AND ${until}
       GROUP BY s.user_id, s.name ORDER BY s.name`);
-    return { from: since, to: until, staff: list.map(s => ({ userId: s.user_id, name: isAdmin(roles) ? s.name : s.name.replace(/@.*/, ""), days: s.days, present: s.present, absent: s.absent, late: s.late, excused: s.excused, rate: rate(s.present + s.late, s.days) })) };
+    return { from: since, to: until, staff: list.map(s => ({ userId: s.user_id, name: access.can("staff.view") ? s.name : s.name.replace(/@.*/, ""), days: s.days, present: s.present, absent: s.absent, late: s.late, excused: s.excused, rate: rate(s.present + s.late, s.days) })) };
   });
 
   /* One student's own history (portal and parents). Called inside an already authorised context. */

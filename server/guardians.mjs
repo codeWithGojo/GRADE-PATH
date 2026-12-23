@@ -22,7 +22,6 @@ const EMAIL = /^[^\s@<>]{1,64}@[^\s@<>]{1,120}\.[a-z]{2,}$/i;
 const hash = token => createHash("sha256").update(token).digest("hex");
 const rows = async (tx, query) => (await tx.execute(query)).rows;
 const one = async (tx, query) => (await tx.execute(query)).rows[0] || null;
-const ADMINS = ["owner", "admin"];
 const STAFF = ["owner", "admin", "teacher"];
 const TERM_NAMES = ["", "First term", "Second term", "Third term"];
 const firstName = name => String(name || "").split(/\s+/)[0] || "Your child";
@@ -55,7 +54,7 @@ export function createGuardians(tenancy, academics, {
   }
 
   async function studentInSchool(tx, studentId) {
-    const student = await one(tx, sql`SELECT id, full_name, status FROM gradepath.students WHERE id = ${String(studentId || "")}`);
+    const student = await one(tx, sql`SELECT id, full_name, status, campus_id FROM gradepath.students WHERE id = ${String(studentId || "")}`);
     if (!student) throw new AppError(404, "Student not found.");
     return student;
   }
@@ -106,14 +105,23 @@ export function createGuardians(tenancy, academics, {
 
   /* ---------- school side ---------- */
 
+  /* Someone who looks after one campus can act on a guardian only if all of that guardian's children are there. */
+  async function needGuardian(tx, access, guardianId) {
+    const campuses = access.campuses("guardians.manage");
+    if (campuses === null) return;
+    const children = await rows(tx, sql`SELECT s.campus_id FROM gradepath.guardian_links l LEFT JOIN gradepath.students s ON s.id = l.student_id WHERE l.guardian_id = ${guardianId} AND l.status <> 'revoked'`);
+    if (!children.length || children.some(c => !campuses.includes(c.campus_id))) throw new AppError(403, "This guardian also has a child at another campus. Ask someone who manages the whole school.");
+  }
+
   async function listGuardians(user, schoolId) {
-    return tenancy.inSchool(user.id, schoolId, ADMINS, async tx => {
+    return tenancy.may(user.id, schoolId, "guardians.manage", async (tx, roles, access) => {
       const guardians = await rows(tx, sql`SELECT id, user_id, full_name, email, phone, status, created_at FROM gradepath.guardians ORDER BY full_name`);
-      const links = await rows(tx, sql`SELECT l.guardian_id, l.student_id, l.relationship, l.status, l.consent_at, l.revoked_at, l.revoke_reason, s.full_name, s.admission_no
+      const links = await rows(tx, sql`SELECT l.guardian_id, l.student_id, l.relationship, l.status, l.consent_at, l.revoked_at, l.revoke_reason, s.full_name, s.admission_no, s.campus_id
         FROM gradepath.guardian_links l JOIN gradepath.students s ON s.id = l.student_id ORDER BY s.full_name`);
       const invites = await rows(tx, sql`SELECT guardian_id, max(expires_at) AS expires_at FROM gradepath.guardian_invites
         WHERE accepted_at IS NULL AND revoked_at IS NULL AND expires_at > ${now()} GROUP BY guardian_id`);
-      return guardians.map(g => ({
+      const campuses = access.campuses("guardians.manage");
+      return guardians.filter(g => campuses === null || links.some(l => l.guardian_id === g.id && campuses.includes(l.campus_id))).map(g => ({
         id: g.id, fullName: g.full_name, email: g.email, phone: g.phone, status: g.status, signedUp: Boolean(g.user_id),
         inviteExpiresAt: Number(invites.find(i => i.guardian_id === g.id)?.expires_at) || null,
         children: links.filter(l => l.guardian_id === g.id).map(l => ({
@@ -136,7 +144,7 @@ export function createGuardians(tenancy, academics, {
     if (!/^[0-9+ ]{0,20}$/.test(phone)) throw new AppError(400, "Phone numbers use digits, spaces and +.");
     if (!children.length) throw new AppError(400, "Choose at least one child for this guardian.");
     for (const child of children) if (!RELATIONSHIPS.includes(child?.relationship)) throw new AppError(400, "Choose how they're related to each child.");
-    return tenancy.inSchool(user.id, schoolId, ADMINS, async tx => {
+    return tenancy.may(user.id, schoolId, "guardians.manage", async (tx, roles, access) => {
       let guardian = await one(tx, sql`SELECT id, user_id, status FROM gradepath.guardians WHERE email = ${email}`);
       const at = now();
       if (!guardian) {
@@ -148,6 +156,7 @@ export function createGuardians(tenancy, academics, {
       }
       for (const child of children) {
         const student = await studentInSchool(tx, child.studentId);
+        access.needAt("guardians.manage", student.campus_id);
         if (student.status !== "active") throw new AppError(400, student.full_name + " is no longer an active student.");
         await tx.execute(sql`INSERT INTO gradepath.guardian_links(school_id, guardian_id, student_id, relationship, created_by, created_at)
           VALUES (${schoolId}, ${guardian.id}, ${student.id}, ${child.relationship}, ${user.id}, ${at})
@@ -176,9 +185,10 @@ export function createGuardians(tenancy, academics, {
   }
 
   async function reinvite(user, schoolId, guardianId) {
-    return tenancy.inSchool(user.id, schoolId, ADMINS, async tx => {
+    return tenancy.may(user.id, schoolId, "guardians.manage", async (tx, roles, access) => {
       const guardian = await one(tx, sql`SELECT id, user_id, status FROM gradepath.guardians WHERE id = ${String(guardianId)}`);
       if (!guardian) throw new AppError(404, "Guardian not found.");
+      await needGuardian(tx, access, guardian.id);
       if (guardian.user_id) throw new AppError(409, "This guardian has already joined. New children wait for their consent on the Parents page.");
       if (guardian.status === "suspended") throw new AppError(409, "This guardian is suspended.");
       const invite = await issueInvite(tx, schoolId, guardian.id, user.id);
@@ -188,9 +198,10 @@ export function createGuardians(tenancy, academics, {
   }
 
   async function setGuardianStatus(user, schoolId, guardianId, status) {
-    return tenancy.inSchool(user.id, schoolId, ADMINS, async tx => {
+    return tenancy.may(user.id, schoolId, "guardians.manage", async (tx, roles, access) => {
       const guardian = await one(tx, sql`SELECT id, user_id, status FROM gradepath.guardians WHERE id = ${String(guardianId)}`);
       if (!guardian) throw new AppError(404, "Guardian not found.");
+      await needGuardian(tx, access, guardian.id);
       const next = status === "suspended" ? "suspended" : guardian.user_id ? "active" : "invited";
       await tx.execute(sql`UPDATE gradepath.guardians SET status = ${next}, updated_at = ${now()} WHERE id = ${guardian.id}`);
       if (next === "suspended") await tx.execute(sql`UPDATE gradepath.guardian_invites SET revoked_at = ${now()} WHERE guardian_id = ${guardian.id} AND accepted_at IS NULL AND revoked_at IS NULL`);
@@ -201,7 +212,8 @@ export function createGuardians(tenancy, academics, {
 
   async function revokeLink(user, schoolId, input = {}) {
     const reason = clean(input.reason, 200);
-    return tenancy.inSchool(user.id, schoolId, ADMINS, async tx => {
+    return tenancy.may(user.id, schoolId, "guardians.manage", async (tx, roles, access) => {
+      access.needAt("guardians.manage", (await studentInSchool(tx, input.studentId)).campus_id);
       const [row] = await rows(tx, sql`UPDATE gradepath.guardian_links SET status = 'revoked', revoked_at = ${now()}, revoked_by = ${user.id}, revoke_reason = ${reason}
         WHERE guardian_id = ${String(input.guardianId || "")} AND student_id = ${String(input.studentId || "")} AND status <> 'revoked' RETURNING guardian_id`);
       if (!row) throw new AppError(404, "That link isn't active.");
@@ -211,9 +223,9 @@ export function createGuardians(tenancy, academics, {
   }
 
   async function accessLog(user, schoolId, { guardianId = "" } = {}) {
-    return tenancy.inSchool(user.id, schoolId, ADMINS, async tx => (await rows(tx, sql`SELECT a.action, a.detail, a.at, g.full_name AS guardian, s.full_name AS student
+    return tenancy.may(user.id, schoolId, "guardians.manage", async (tx, roles, access) => (await rows(tx, sql`SELECT a.action, a.detail, a.at, g.full_name AS guardian, s.full_name AS student
       FROM gradepath.guardian_access_log a JOIN gradepath.guardians g ON g.id = a.guardian_id LEFT JOIN gradepath.students s ON s.id = a.student_id
-      WHERE (${guardianId} = '' OR a.guardian_id = ${guardianId}) ORDER BY a.at DESC LIMIT 200`))
+      WHERE (${guardianId} = '' OR a.guardian_id = ${guardianId}) AND (${access.wide("guardians.manage")} OR s.id IS NOT NULL) ORDER BY a.at DESC LIMIT 200`))
       .map(r => ({ action: r.action, detail: r.detail, at: Number(r.at), guardian: r.guardian, student: r.student })));
   }
 
@@ -221,17 +233,17 @@ export function createGuardians(tenancy, academics, {
   async function postAnnouncement(user, schoolId, input = {}) {
     const title = clean(input.title, 120), body = clean(input.body, 2000), classId = clean(input.classId, 64) || null;
     if (title.length < 2 || body.length < 2) throw new AppError(400, "Write a title and a message.");
-    const result = await tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles) => {
-      const isAdmin = roles.some(r => ADMINS.includes(r));
+    const result = await tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles, access) => {
+      await tenancy.needModule(tx, "parents");
       let students;
       if (classId) {
-        const klass = await one(tx, sql`SELECT id, name, form_teacher_id FROM gradepath.classes WHERE id = ${classId}`);
+        const klass = await one(tx, sql`SELECT id, name, form_teacher_id, campus_id FROM gradepath.classes WHERE id = ${classId}`);
         if (!klass) throw new AppError(404, "Class not found.");
-        if (!isAdmin && klass.form_teacher_id !== user.id) throw new AppError(403, "You can post to your own class only.");
+        if (klass.form_teacher_id !== user.id && !access.covers("announcements.post", klass.campus_id)) throw new AppError(403, "You can post to your own class only.");
         const term = await one(tx, sql`SELECT session_id FROM gradepath.terms WHERE is_current`);
         students = term ? (await rows(tx, sql`SELECT student_id FROM gradepath.enrolments WHERE class_id = ${classId} AND session_id = ${term.session_id}`)).map(r => r.student_id) : [];
       } else {
-        if (!isAdmin) throw new AppError(403, "Only school admins can post to the whole school.");
+        if (!access.wide("announcements.post")) throw new AppError(403, "Only school admins can post to the whole school.");
         students = (await rows(tx, sql`SELECT id FROM gradepath.students WHERE status = 'active'`)).map(r => r.id);
       }
       const id = newId();
@@ -253,10 +265,10 @@ export function createGuardians(tenancy, academics, {
   }
 
   async function withdrawAnnouncement(user, schoolId, id) {
-    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles) => {
-      const row = await one(tx, sql`SELECT id, created_by FROM gradepath.announcements WHERE id = ${String(id)} AND withdrawn_at IS NULL`);
+    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles, access) => {
+      const row = await one(tx, sql`SELECT a.id, a.created_by, c.campus_id FROM gradepath.announcements a LEFT JOIN gradepath.classes c ON c.id = a.class_id WHERE a.id = ${String(id)} AND a.withdrawn_at IS NULL`);
       if (!row) throw new AppError(404, "Announcement not found.");
-      if (row.created_by !== user.id && !roles.some(r => ADMINS.includes(r))) throw new AppError(403, "Only its author or an admin can withdraw it.");
+      if (row.created_by !== user.id && !access.covers("announcements.post", row.campus_id)) throw new AppError(403, "Only its author or an admin can withdraw it.");
       await tx.execute(sql`UPDATE gradepath.announcements SET withdrawn_at = ${now()} WHERE id = ${row.id}`);
       return { withdrawn: true };
     });
@@ -268,9 +280,10 @@ export function createGuardians(tenancy, academics, {
     const title = clean(input.title, 120), body = clean(input.body, 2000);
     if (!kind) throw new AppError(400, "Choose attendance or academic.");
     if (title.length < 2 || body.length < 2) throw new AppError(400, "Write a title and a message.");
-    const result = await tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles) => {
+    const result = await tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles, access) => {
+      await tenancy.needModule(tx, "parents");
       const student = await studentInSchool(tx, input.studentId);
-      if (!roles.some(r => ADMINS.includes(r))) {
+      if (!access.covers("messages.send", student.campus_id)) {
         const mine = await one(tx, sql`SELECT 1 AS ok FROM gradepath.enrolments e JOIN gradepath.terms t ON t.session_id = e.session_id AND t.is_current
           JOIN gradepath.classes c ON c.id = e.class_id WHERE e.student_id = ${student.id} AND c.form_teacher_id = ${user.id}`);
         if (!mine) throw new AppError(403, "Only this student's form teacher or a school admin can send this.");
@@ -287,7 +300,8 @@ export function createGuardians(tenancy, academics, {
 
   /* Called after an admin publishes a class's results: one notice per child per term (repeat publishes add nothing). */
   async function resultsPublished(user, schoolId, { classId, termId }) {
-    const result = await tenancy.inSchool(user.id, schoolId, ADMINS, async tx => {
+    const result = await tenancy.may(user.id, schoolId, "results.publish", async (tx, roles, access) => {
+      if (!(await one(tx, sql`SELECT gradepath.tenant_module('parents') AS ok`)).ok) return { created: 0 };
       const lock = await one(tx, sql`SELECT l.status, c.name AS class_name, t.number, t.session_id, s.name AS session_name
         FROM gradepath.result_locks l JOIN gradepath.classes c ON c.id = l.class_id JOIN gradepath.terms t ON t.id = l.term_id
         JOIN gradepath.academic_sessions s ON s.id = t.session_id WHERE l.class_id = ${classId} AND l.term_id = ${termId}`);
@@ -308,7 +322,7 @@ export function createGuardians(tenancy, academics, {
   async function inviteFor(user, token) {
     const digest = hash(clean(token, 40).toUpperCase());
     const bad = () => new AppError(400, "This code is wrong, used or expired. Ask the school for a new one.");
-    const [invite] = await tenancy.withContext({ userId: user.id, credentialHash: digest }, tx => rows(tx, sql`SELECT id, school_id, guardian_id, expires_at, accepted_at, revoked_at
+    const [invite] = await tenancy.withContext({ userId: user.id, credentialHash: digest, portal: true }, tx => rows(tx, sql`SELECT id, school_id, guardian_id, expires_at, accepted_at, revoked_at
       FROM gradepath.guardian_invites WHERE token_hash = ${digest}`));
     if (!invite || invite.accepted_at || invite.revoked_at || !(Number(invite.expires_at) > now())) throw bad();
     return invite;
@@ -326,7 +340,7 @@ export function createGuardians(tenancy, academics, {
   /* What the code is for, before consenting: the school and the children's names. Nothing else. */
   async function previewInvite(user, input = {}) {
     const invite = await inviteFor(user, input.token);
-    return tenancy.withContext({ userId: user.id, schoolId: invite.school_id }, async tx => {
+    return tenancy.withContext({ userId: user.id, schoolId: invite.school_id, portal: true }, async tx => {
       const guardian = await one(tx, sql`SELECT id, email, status, full_name FROM gradepath.guardians WHERE id = ${invite.guardian_id}`);
       await checkIdentity(tx, user, guardian);
       const school = await one(tx, sql`SELECT name, status FROM gradepath.schools WHERE id = ${invite.school_id}`);
@@ -340,7 +354,7 @@ export function createGuardians(tenancy, academics, {
   async function acceptInvite(user, input = {}) {
     if (input.consent !== true) throw new AppError(400, "Tick the consent box to link your children.");
     const invite = await inviteFor(user, input.token);
-    return tenancy.withContext({ userId: user.id, schoolId: invite.school_id }, async tx => {
+    return tenancy.withContext({ userId: user.id, schoolId: invite.school_id, portal: true }, async tx => {
       const guardian = await one(tx, sql`SELECT id, email, status, user_id FROM gradepath.guardians WHERE id = ${invite.guardian_id}`);
       await checkIdentity(tx, user, guardian);
       if (guardian.user_id && guardian.user_id !== user.id) throw new AppError(409, "This guardian record is already linked to another account. Contact the school.");
@@ -360,7 +374,7 @@ export function createGuardians(tenancy, academics, {
 
   /* The user's guardian rows and links in every school, through their own-row policies only. */
   async function myLinks(userId) {
-    return tenancy.withContext({ userId }, tx => rows(tx, sql`SELECT g.id AS guardian_id, g.school_id, g.status AS guardian_status, g.email_notices,
+    return tenancy.withContext({ userId, portal: true }, tx => rows(tx, sql`SELECT g.id AS guardian_id, g.school_id, g.status AS guardian_status, g.email_notices,
         l.student_id, l.relationship, l.status AS link_status, l.consent_at
       FROM gradepath.guardians g JOIN gradepath.guardian_links l ON l.guardian_id = g.id WHERE g.user_id = ${userId}`));
   }
@@ -375,10 +389,17 @@ export function createGuardians(tenancy, academics, {
     return row;
   }
 
+  const PARENTS_OFF = "This school doesn't use the parent portal at the moment. Contact the school directly.";
+  const portalOn = async tx => (await one(tx, sql`SELECT gradepath.tenant_module('parents') AS ok`)).ok;
+
   async function withChild(user, studentId, work) {
     const link = (await myLinks(user.id)).find(l => l.student_id === String(studentId || "") && l.link_status === "active" && l.guardian_status === "active");
     if (!link) throw new AppError(404, "Child not found.");
-    return tenancy.withContext({ userId: user.id, schoolId: link.school_id }, async tx => work(tx, await authorised(tx, user.id, link.student_id), link.school_id));
+    return tenancy.withContext({ userId: user.id, schoolId: link.school_id, portal: true }, async tx => {
+      const who = await authorised(tx, user.id, link.student_id);
+      if (!await portalOn(tx)) throw new AppError(403, PARENTS_OFF);
+      return work(tx, who, link.school_id);
+    });
   }
 
   async function currentPlace(tx, studentId) {
@@ -393,9 +414,9 @@ export function createGuardians(tenancy, academics, {
     const links = await myLinks(user.id);
     const out = { children: [], pending: [] };
     for (const schoolId of new Set(links.map(l => l.school_id))) {
-      await tenancy.withContext({ userId: user.id, schoolId }, async tx => {
+      await tenancy.withContext({ userId: user.id, schoolId, portal: true }, async tx => {
         const school = await one(tx, sql`SELECT name, status FROM gradepath.schools WHERE id = ${schoolId}`);
-        if (school?.status !== "active") return;
+        if (school?.status !== "active" || !await portalOn(tx)) return;
         for (const link of links.filter(l => l.school_id === schoolId && l.guardian_status === "active")) {
           const student = await one(tx, sql`SELECT full_name, status FROM gradepath.students WHERE id = ${link.student_id}`);
           if (link.link_status === "pending") { out.pending.push({ studentId: link.student_id, fullName: student.full_name, school: school.name, relationship: link.relationship }); continue; }
@@ -458,7 +479,7 @@ export function createGuardians(tenancy, academics, {
     if (!link) throw new AppError(404, "Nothing waiting for that child.");
     const accept = input.accept === true;
     if (accept && input.consent !== true) throw new AppError(400, "Tick the consent box to link this child.");
-    return tenancy.withContext({ userId: user.id, schoolId: link.school_id }, async tx => {
+    return tenancy.withContext({ userId: user.id, schoolId: link.school_id, portal: true }, async tx => {
       if (accept) {
         await tx.execute(sql`UPDATE gradepath.guardian_links SET status = 'active', consent_at = ${now()}, consent_by = ${user.id}, consent_version = ${CONSENT_VERSION}
           WHERE guardian_id = ${link.guardian_id} AND student_id = ${link.student_id} AND status = 'pending'`);
@@ -476,7 +497,7 @@ export function createGuardians(tenancy, academics, {
     const link = (await myLinks(user.id)).find(l => l.student_id === String(studentId || "") && l.link_status === "active");
     if (!link) throw new AppError(404, "Child not found.");
     const reason = clean(input.reason, 200) || "Withdrawn by guardian";
-    return tenancy.withContext({ userId: user.id, schoolId: link.school_id }, async tx => {
+    return tenancy.withContext({ userId: user.id, schoolId: link.school_id, portal: true }, async tx => {
       await tx.execute(sql`UPDATE gradepath.guardian_links SET status = 'revoked', revoked_at = ${now()}, revoked_by = ${user.id}, revoke_reason = ${reason}
         WHERE guardian_id = ${link.guardian_id} AND student_id = ${link.student_id}`);
       await log(tx, { schoolId: link.school_id, guardianId: link.guardian_id, userId: user.id, studentId: link.student_id, action: "consent.withdraw", detail: reason });
@@ -486,7 +507,7 @@ export function createGuardians(tenancy, academics, {
   }
 
   async function notifications(user) {
-    return tenancy.withContext({ userId: user.id }, async tx => {
+    return tenancy.withContext({ userId: user.id, portal: true }, async tx => {
       const list = await rows(tx, sql`SELECT n.id, n.kind, n.title, n.body, n.created_at, n.read_at, n.student_id FROM gradepath.notifications n
         WHERE n.user_id = ${user.id} ORDER BY n.created_at DESC LIMIT 50`);
       return { notifications: list.map(n => ({ id: n.id, kind: n.kind, title: n.title, body: n.body, createdAt: Number(n.created_at), read: Boolean(n.read_at), studentId: n.student_id })),
@@ -496,7 +517,7 @@ export function createGuardians(tenancy, academics, {
 
   async function markRead(user, input = {}) {
     const ids = Array.isArray(input.ids) ? input.ids.slice(0, 100).map(String) : [];
-    return tenancy.withContext({ userId: user.id }, async tx => {
+    return tenancy.withContext({ userId: user.id, portal: true }, async tx => {
       const done = input.all === true
         ? await rows(tx, sql`UPDATE gradepath.notifications SET read_at = ${now()} WHERE user_id = ${user.id} AND read_at IS NULL RETURNING id`)
         : ids.length ? await rows(tx, sql`UPDATE gradepath.notifications SET read_at = ${now()} WHERE user_id = ${user.id} AND read_at IS NULL
@@ -510,7 +531,7 @@ export function createGuardians(tenancy, academics, {
     const on = input.emailNotices === true;
     const schools = new Set((await myLinks(user.id)).map(l => l.school_id));
     for (const schoolId of schools) {
-      await tenancy.withContext({ userId: user.id, schoolId }, tx => tx.execute(sql`UPDATE gradepath.guardians SET email_notices = ${on}, updated_at = ${now()} WHERE user_id = ${user.id}`));
+      await tenancy.withContext({ userId: user.id, schoolId, portal: true }, tx => tx.execute(sql`UPDATE gradepath.guardians SET email_notices = ${on}, updated_at = ${now()} WHERE user_id = ${user.id}`));
     }
     return { emailNotices: on };
   }

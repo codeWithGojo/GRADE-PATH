@@ -100,8 +100,14 @@ ALTER POLICY invoices_read ON invoices USING (tenant_has_duty('finance') OR is_l
 ALTER POLICY fee_payments_read ON fee_payments USING (tenant_has_duty('finance') OR is_linked_student(student_id));
 ALTER POLICY audit_read ON audit_log USING (tenant_platform() OR school_id = tenant_school());
 
+ALTER POLICY announcements_staff_insert ON announcements WITH CHECK (tenant_platform() OR tenant_has_role(ARRAY['owner','admin','teacher']));
+ALTER POLICY announcements_staff_update ON announcements USING (tenant_platform() OR tenant_has_role(ARRAY['owner','admin','teacher'])) WITH CHECK (tenant_platform() OR tenant_has_role(ARRAY['owner','admin','teacher']));
+ALTER POLICY announcements_staff_delete ON announcements USING (tenant_platform() OR tenant_has_role(ARRAY['owner','admin','teacher']));
+DROP POLICY guardians_may_insert ON guardians; DROP POLICY guardians_may_update ON guardians;
+DROP POLICY guardian_links_may_insert ON guardian_links; DROP POLICY guardian_links_may_update ON guardian_links;
+DROP POLICY guardian_invites_may_insert ON guardian_invites;
+
 DROP TRIGGER fee_payments_reversal ON fee_payments;
-DROP TRIGGER schools_status ON schools;
 DROP POLICY campuses_may_insert ON campuses; DROP POLICY campuses_may_update ON campuses;
 DROP POLICY departments_may_insert ON departments; DROP POLICY departments_may_update ON departments;
 DROP POLICY school_modules_may_insert ON school_modules; DROP POLICY school_modules_may_update ON school_modules;
@@ -114,7 +120,7 @@ GRANT UPDATE ON school_invites TO gradepath_app;
 UPDATE school_invites SET revoked_at = (extract(epoch FROM now()) * 1000)::bigint WHERE role_id IS NOT NULL AND accepted_at IS NULL AND revoked_at IS NULL;
 ALTER TABLE school_invites DROP COLUMN role_id, DROP COLUMN campus_id, DROP COLUMN department_id;
 DROP TABLE role_assignments, role_permissions, roles, permissions CASCADE;
-DROP FUNCTION fee_payment_reversal(), school_status_platform_only(), my_invite(text, text, text, text), school_is_new(), is_owner(text), may_teach(text, text), is_form_teacher(text), teaches(text, text),
+DROP FUNCTION fee_payment_reversal(), my_invite(text, text, text, text), school_is_new(), is_owner(text), may_teach(text, text), is_form_teacher(text), teaches(text, text),
   student_campus(text), class_campus(text), tenant_campus_limited(), tenant_campuses(), may_grant(text, text, text), held_covers(text, text, text), tenant_scope(text[]), tenant_wide(text[]), tenant_can(text[]),
   tenant_grants(), held_grants();
 DELETE FROM schema_migrations WHERE version = 15;

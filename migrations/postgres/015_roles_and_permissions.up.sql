@@ -283,6 +283,8 @@ ALTER POLICY files_delete ON school_files USING (
 ALTER POLICY staff_attendance_read ON staff_attendance USING ((SELECT tenant_can('staff_attendance.manage')) OR user_id = tenant_user());
 
 -- Money: its own permissions, by the campus where the bill was raised. Students and linked parents still see their own.
+-- Recording a payment locks its invoice first (SELECT ... FOR UPDATE), which needs this rule to match; changing one still needs finance.invoice.
+ALTER POLICY invoices_role_update ON invoices USING (campus_id = ANY ((SELECT tenant_scope('finance.invoice', 'finance.record'))::text[]));
 ALTER POLICY invoices_read ON invoices USING (campus_id = ANY ((SELECT tenant_scope('finance.view', 'finance.report'))::text[]) OR is_linked_student(student_id));
 ALTER POLICY fee_payments_read ON fee_payments USING (is_linked_student(student_id)
   OR EXISTS (SELECT 1 FROM invoices i WHERE i.id = invoice_id AND i.campus_id = ANY ((SELECT tenant_scope('finance.view', 'finance.report'))::text[])));
@@ -315,6 +317,23 @@ ALTER POLICY staff_profiles_role_delete ON staff_profiles USING (tenant_platform
 -- The activity log is for people trusted with it, not every member.
 ALTER POLICY audit_read ON audit_log USING (tenant_platform() OR (school_id = tenant_school() AND (SELECT tenant_wide('audit.view'))));
 
+-- Announcements: the whole school needs the permission for the whole school; a form teacher can write to their own class.
+ALTER POLICY announcements_staff_insert ON announcements WITH CHECK (tenant_platform() OR (SELECT tenant_wide('announcements.post'))
+  OR class_campus(class_id) = ANY ((SELECT tenant_scope('announcements.post'))::text[]) OR (tenant_module('parents') AND is_form_teacher(class_id)));
+ALTER POLICY announcements_staff_update ON announcements
+  USING (tenant_platform() OR (SELECT tenant_wide('announcements.post')) OR class_campus(class_id) = ANY ((SELECT tenant_scope('announcements.post'))::text[]) OR (created_by = tenant_user() AND tenant_has_role(ARRAY['owner', 'admin', 'teacher'])))
+  WITH CHECK (tenant_platform() OR (SELECT tenant_wide('announcements.post')) OR class_campus(class_id) = ANY ((SELECT tenant_scope('announcements.post'))::text[]) OR (created_by = tenant_user() AND tenant_has_role(ARRAY['owner', 'admin', 'teacher'])));
+ALTER POLICY announcements_staff_delete ON announcements USING (tenant_platform());
+
+-- Guardians: only people who manage them (or register applicants) add or link one. A guardian changes only their own.
+CREATE POLICY guardians_may_insert ON guardians AS RESTRICTIVE FOR INSERT WITH CHECK (tenant_platform() OR (SELECT tenant_can('guardians.manage', 'admissions.manage')));
+CREATE POLICY guardian_links_may_insert ON guardian_links AS RESTRICTIVE FOR INSERT WITH CHECK (tenant_platform() OR student_campus(student_id) = ANY ((SELECT tenant_scope('guardians.manage', 'admissions.manage'))::text[]));
+CREATE POLICY guardian_invites_may_insert ON guardian_invites AS RESTRICTIVE FOR INSERT WITH CHECK (tenant_platform() OR (SELECT tenant_can('guardians.manage', 'admissions.manage')));
+CREATE POLICY guardians_may_update ON guardians AS RESTRICTIVE FOR UPDATE USING (tenant_platform() OR user_id = tenant_user() OR (SELECT tenant_can('guardians.manage'))
+  OR (user_id IS NULL AND EXISTS (SELECT 1 FROM guardian_invites i WHERE i.guardian_id = guardians.id AND i.accepted_by = tenant_user())));
+CREATE POLICY guardian_links_may_update ON guardian_links AS RESTRICTIVE FOR UPDATE USING (tenant_platform() OR student_campus(student_id) = ANY ((SELECT tenant_scope('guardians.manage', 'admissions.manage'))::text[])
+  OR EXISTS (SELECT 1 FROM guardians g WHERE g.id = guardian_id AND g.user_id = tenant_user()));
+
 -- Structure and settings.
 CREATE FUNCTION school_is_new() RETURNS boolean LANGUAGE sql STABLE SET search_path = gradepath, pg_catalog AS $$
   SELECT NOT EXISTS (SELECT 1 FROM school_memberships m WHERE m.school_id = tenant_school())
@@ -332,14 +351,6 @@ BEGIN
     EXECUTE format('CREATE POLICY %I ON %I AS RESTRICTIVE FOR UPDATE USING (%s) WITH CHECK (%s)', r.tbl || '_may_update', r.tbl, r.upd, r.upd);
   END LOOP;
 END $$;
--- Only GradePath suspends or reopens a school.
-CREATE FUNCTION school_status_platform_only() RETURNS trigger LANGUAGE plpgsql SET search_path = gradepath, pg_catalog AS $$
-BEGIN
-  IF NEW.status <> OLD.status AND NOT tenant_platform() THEN RAISE EXCEPTION 'permission denied: school status' USING ERRCODE = '42501'; END IF;
-  RETURN NEW;
-END $$;
-CREATE TRIGGER schools_status BEFORE UPDATE OF status ON schools FOR EACH ROW WHEN (NEW.status IS DISTINCT FROM OLD.status) EXECUTE FUNCTION school_status_platform_only();
-
 -- Roles, and who holds them.
 ALTER TABLE roles ENABLE ROW LEVEL SECURITY; ALTER TABLE roles FORCE ROW LEVEL SECURITY;
 ALTER TABLE role_permissions ENABLE ROW LEVEL SECURITY; ALTER TABLE role_permissions FORCE ROW LEVEL SECURITY;

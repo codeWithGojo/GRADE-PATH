@@ -2,13 +2,19 @@
 // may set or grade work; students hand in from their own account.
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
-import { rows, one, num, text, STAFF, guarded, page, isAdmin } from "./school-kit.mjs";
+import { rows, one, num, text, STAFF, guarded, page } from "./school-kit.mjs";
 
 const MAX_FILES = 3;
 
 export function createCoursework(kit, guardians) {
   const { tenancy, now, newId } = kit;
-  const inSchool = (user, schoolId, work) => tenancy.inSchool(user.id, schoolId, STAFF, work);
+  const inSchool = (user, schoolId, work) => tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles, access) => {
+    await tenancy.needModule(tx, "coursework");
+    return work(tx, roles, access);
+  });
+  /* Every class where this person manages coursework, plus the subjects they teach. */
+  const reachable = (access, a, user) => sql`(${kit.atCampus(sql`c.campus_id`, access.campuses("coursework.manage"))} OR EXISTS (SELECT 1 FROM gradepath.class_subjects cs
+    WHERE cs.class_id = ${a}.class_id AND cs.subject_id = ${a}.subject_id AND cs.teacher_id = ${user.id}))`;
 
   const assignment = a => ({ id: a.id, classId: a.class_id, className: a.class_name, subjectId: a.subject_id, subject: a.subject_name, title: a.title, instructions: a.instructions,
     dueAt: num(a.due_at), maxScore: num(a.max_score), allowLate: a.allow_late, status: a.status, submitted: a.submitted, graded: a.graded, classSize: a.class_size });
@@ -20,7 +26,7 @@ export function createCoursework(kit, guardians) {
     FROM gradepath.assignments a JOIN gradepath.classes c ON c.id = a.class_id JOIN gradepath.subjects s ON s.id = a.subject_id`;
 
   async function needTeaching(tx, classId, subjectId) {
-    if (!(await one(tx, sql`SELECT gradepath.may_write_score(gradepath.tenant_school(), ${classId}, ${subjectId}) AS ok`)).ok) throw new AppError(403, "Only the teacher of that class and subject can do this.");
+    if (!(await one(tx, sql`SELECT gradepath.may_teach(${classId}, ${subjectId}) AS ok`)).ok) throw new AppError(403, "Only the teacher of that class and subject can do this.");
   }
   async function needAssignment(tx, id) {
     const row = await one(tx, sql`${ASSIGNMENTS} WHERE a.id = ${String(id)} AND a.school_id = gradepath.tenant_school()`);
@@ -29,12 +35,12 @@ export function createCoursework(kit, guardians) {
     return row;
   }
 
-  const list = (user, schoolId, query = {}) => inSchool(user, schoolId, async (tx, roles) => {
+  const list = (user, schoolId, query = {}) => inSchool(user, schoolId, async (tx, roles, access) => {
     const { limit, offset } = page(query);
     const classId = clean(query.classId, 64);
     const found = await rows(tx, sql`${ASSIGNMENTS} JOIN gradepath.terms t ON t.id = a.term_id AND t.is_current
       WHERE a.school_id = ${schoolId} AND (${classId} = '' OR a.class_id = ${classId})
-        AND (${isAdmin(roles)} OR EXISTS (SELECT 1 FROM gradepath.class_subjects cs WHERE cs.class_id = a.class_id AND cs.subject_id = a.subject_id AND cs.teacher_id = ${user.id}))
+        AND ${reachable(access, sql`a`, user)}
       ORDER BY a.due_at DESC, a.id LIMIT ${limit} OFFSET ${offset}`);
     const files = await kit.filesFor(tx, "assignment", found.map(a => a.id));
     return { assignments: found.map(a => ({ ...assignment(a), files: files.filter(f => f.owner === a.id) })) };
@@ -136,10 +142,10 @@ export function createCoursework(kit, guardians) {
     const files = await kit.filesFor(tx, "resource", found.map(r => r.id));
     return found.map(r => ({ id: r.id, classId: r.class_id, className: r.class_name, subject: r.subject_name, title: r.title, detail: r.detail, url: r.url, createdAt: num(r.created_at), files: files.filter(f => f.owner === r.id) }));
   }
-  const resources = (user, schoolId, query = {}) => inSchool(user, schoolId, async (tx, roles) => {
+  const resources = (user, schoolId, query = {}) => inSchool(user, schoolId, async (tx, roles, access) => {
     const { limit, offset } = page(query), classId = clean(query.classId, 64);
     return { resources: await withFiles(tx, await rows(tx, sql`${RESOURCES} AND (${classId} = '' OR r.class_id = ${classId})
-      AND (${isAdmin(roles)} OR EXISTS (SELECT 1 FROM gradepath.class_subjects cs WHERE cs.class_id = r.class_id AND cs.subject_id = r.subject_id AND cs.teacher_id = ${user.id}))
+      AND ${reachable(access, sql`r`, user)}
       ORDER BY r.created_at DESC, r.id LIMIT ${limit} OFFSET ${offset}`)) };
   });
 

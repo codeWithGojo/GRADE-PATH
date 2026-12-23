@@ -46,7 +46,8 @@ before(async () => {
   for (const c of [ss1, ss2]) await core.setClassSubjects(owner, school.id, c.id, { subjects: [{ subjectId: mth.id, teacherId: maths.id }, { subjectId: eng.id, teacherId: english.id }] });
   const { students } = await core.addStudents(owner, school.id, { students: [{ admissionNo: "U/1", fullName: "Ada Obi", classId: ss1.id }, { admissionNo: "U/2", fullName: "Bola Ade", classId: ss1.id }] });
   ids = { session: session.id, next: next.id, term: term.id, ss1: ss1.id, ss2: ss2.id, mth: mth.id, eng: eng.id, ada: students[0].id, bola: students[1].id };
-  await f.portal.saveStaff(owner, school.id, bursar.id, { fullName: "Bisi Bursar", jobTitle: "Bursar", duties: ["finance"] });
+  await f.portal.saveStaff(owner, school.id, bursar.id, { fullName: "Bisi Bursar", jobTitle: "Bursar" });
+  await f.access.assign(owner, school.id, { userId: bursar.id, roleId: "bursar" });
   const added = await guardians.addGuardian(owner, school.id, { fullName: "Mrs Obi", email: mum.email, children: [{ studentId: ids.ada, relationship: "mother" }] });
   const { CONSENT_VERSION } = await import("../server/guardians.mjs");
   await guardians.acceptInvite(mum, { token: added.token, consent: true, consentVersion: CONSENT_VERSION });
@@ -224,7 +225,7 @@ test("fees: a bursar bills, records and corrects; totals always add up; other te
   await assert.rejects(f.finance.voidInvoice(bursar, school.id, ada.id, { reason: "Wrong class" }), status(409), "has payments");
   await assert.rejects(raw(bursar, sql`DELETE FROM gradepath.fee_payments`), denied);
   await assert.rejects(raw(bursar, sql`UPDATE gradepath.fee_payments SET amount_kobo = 100`), denied, "amounts can't be rewritten");
-  assert.equal((await raw(maths, sql`SELECT 1 FROM gradepath.invoices`)).length, 0, "teachers without the duty see no fees");
+  assert.equal((await raw(maths, sql`SELECT 1 FROM gradepath.invoices`)).length, 0, "teachers without the role see no fees");
   assert.deepEqual((await raw(mum, sql`SELECT student_id FROM gradepath.invoices`)).map(r => r.student_id), [ids.ada], "a parent sees only their child's invoice");
   const match = await f.finance.reconcile(bursar, school.id, { lines: [{ reference: "ft-1001", amount: "20000" }, { reference: "FT-9", amount: "10" }] });
   assert.deepEqual([match.matched.length, match.unknown.length], [1, 1]);
@@ -237,8 +238,9 @@ test("fees: a bursar bills, records and corrects; totals always add up; other te
   assert.equal((await f.portal.childRecord(mum, ids.ada)).fees.balance, 3_500_000);
   assert.equal((await f.portal.dashboard(bursar, school.id)).fees.paid, 2_000_000);
   assert.equal((await f.portal.dashboard(maths, school.id)).fees, undefined);
-  await f.portal.saveStaff(owner, school.id, bursar.id, { fullName: "Bisi Bursar", duties: ["finance"], employmentStatus: "suspended" });
-  await assert.rejects(f.finance.report(bursar, school.id), status(403), "suspended staff lose their duty at once");
+  await f.portal.saveStaff(owner, school.id, bursar.id, { fullName: "Bisi Bursar", employmentStatus: "suspended" });
+  await assert.rejects(f.finance.report(bursar, school.id), status(403), "suspended staff lose access at once");
+  assert.equal((await raw(bursar, sql`SELECT 1 FROM gradepath.invoices`)).length, 0, "and the database agrees");
 });
 
 test("parents and the form teacher exchange messages; nobody else can read them", async () => {

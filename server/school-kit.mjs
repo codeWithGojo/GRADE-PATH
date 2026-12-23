@@ -1,16 +1,13 @@
-// Shared pieces for the school features: duty checks, dates, numbering, uploads, paging and in-app notices.
+// Shared pieces for the school features: permission checks, dates, numbering, uploads, paging and in-app notices.
 // Every query still runs inside tenancy.withContext, so row-level security applies whatever these helpers do.
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
 
-export const ADMINS = ["owner", "admin"];
 export const STAFF = ["owner", "admin", "teacher"];
-export const DUTIES = ["admissions", "attendance", "timetable", "calendar", "finance"];
 export const TERM_NAMES = ["", "First term", "Second term", "Third term"];
 export const rows = async (tx, query) => (await tx.execute(query)).rows;
 export const one = async (tx, query) => (await tx.execute(query)).rows[0] || null;
-export const isAdmin = roles => roles.some(role => ADMINS.includes(role));
 export const hash = value => createHash("sha256").update(value).digest("hex");
 export const num = value => value === null || value === undefined ? null : Number(value);
 export const text = (value, max) => clean(value, max).replace(/\s+/g, " ").trim();
@@ -21,17 +18,47 @@ export const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,120}\.[a-z]{2,}$/i;
 const errorCode = error => error?.code ?? error?.cause?.code;
 const errorRule = error => error?.constraint ?? error?.cause?.constraint ?? "";
 
+/* Rules about campuses and staff access that any write can meet (migration 014). */
+const STRUCTURE_RULES = {
+  enrolments_same_campus: "That class is at another campus. Transfer the student to that campus first.",
+  classes_campus_fixed: "This class has students, so it can't move to another campus.",
+  staff_owner_stays: "The school's owner can't be suspended or marked as left.",
+  membership_suspended: "This person is suspended or marked as left. Change that in their staff record first.",
+  fee_payments_reversed: "That payment was already reversed."
+};
+
 /* Turns database rule violations into messages people can act on. `rules` maps a constraint name to a message. */
 export async function guarded(work, { duplicate, missing, invalid, rules = {} } = {}) {
   try { return await work(); }
   catch (error) {
-    const code = errorCode(error), rule = rules[errorRule(error)];
+    const code = errorCode(error), name = errorRule(error), rule = rules[name] || STRUCTURE_RULES[name];
     if (code === "23505") throw new AppError(409, rule || duplicate || "That already exists.");
     if (code === "23503") throw new AppError(400, rule || missing || "Something it refers to doesn't exist here.");
     if (["23514", "22P02", "22003", "22007", "22008"].includes(code)) throw new AppError(400, rule || invalid || "Some details aren't valid.");
-    if (code === "42501") throw new AppError(403, "You don't have permission to do that.");
+    if (code === "42501") throw Object.assign(new AppError(403, "You don't have permission to do that."), { cause: error.cause ?? error });
     throw error;
   }
+}
+
+/* Managing someone's staff record or access. The owner manages everyone; nobody else can touch the owner, or another
+   person who manages staff. Someone who runs one campus can only manage people placed there. */
+export async function needRank(tx, schoolId, user, roles, targetId) {
+  if (roles.includes("owner")) return;
+  const target = await one(tx, sql`SELECT coalesce(bool_or(m.role = 'owner'), false) AS owner, coalesce(bool_or(m.role = 'admin'), false)
+      OR EXISTS (SELECT 1 FROM gradepath.role_assignments a JOIN gradepath.role_permissions p ON p.role_id = a.role_id AND p.permission = 'staff.manage'
+        WHERE a.school_id = ${schoolId} AND a.user_id = ${targetId} AND a.revoked_at IS NULL) AS manager
+    FROM gradepath.school_memberships m WHERE m.school_id = ${schoolId} AND m.user_id = ${targetId} AND m.status IN ('active', 'suspended')`);
+  if (target.owner) throw new AppError(403, "Only the owner can change their own record.");
+  if (target.manager && targetId !== user.id) throw new AppError(403, "Only the school owner can change someone who manages staff.");
+}
+export async function needAuthority(tx, schoolId, user, roles, access, targetId) {
+  await needRank(tx, schoolId, user, roles, targetId);
+  const mine = access.campuses("staff.manage");
+  if (mine === null) return;
+  const place = await one(tx, sql`SELECT (SELECT p.campus_id FROM gradepath.staff_profiles p WHERE p.school_id = ${schoolId} AND p.user_id = ${targetId}) AS home,
+    array(SELECT DISTINCT coalesce(a.campus_id, '') FROM gradepath.role_assignments a WHERE a.school_id = ${schoolId} AND a.user_id = ${targetId} AND a.revoked_at IS NULL) AS roles`);
+  const places = [...(place.home ? [place.home] : []), ...place.roles];
+  if (!places.length || places.some(id => !mine.includes(id))) throw new AppError(403, "You can only manage staff who work at your campus.");
 }
 
 /* A real calendar date (2026-02-30 is refused). Blank gives null unless required. */
@@ -91,15 +118,11 @@ export function readUpload(input = {}) {
 const OWNER_COLUMNS = { application: "application_id", assignment: "assignment_id", submission: "submission_id", resource: "resource_id" };
 
 export function createKit(tenancy, { now = () => Date.now(), newId = () => randomUUID() } = {}) {
-  /* Staff of the school who are admins or hold `duty`. The policies in migration 010 enforce the same rule again. */
-  async function withDuty(user, schoolId, duty, work) {
-    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles) => {
-      if (!isAdmin(roles) && !(await one(tx, sql`SELECT gradepath.tenant_has_duty(${duty}) AS ok`)).ok) {
-        throw new AppError(403, "You need the " + duty + " duty for this. Ask a school admin.");
-      }
-      return work(tx, roles);
-    });
-  }
+  /* Staff who hold this permission (or one of these). work(tx, roles, access). Migration 015's policies check again. */
+  const withPermission = (user, schoolId, permission, work) => tenancy.may(user.id, schoolId, permission, work);
+
+  /* SQL: the row is at one of these campuses (null = any), from access.campuses(). */
+  const atCampus = (column, campuses) => campuses === null ? sql`true` : campuses.length ? sql`${column} IN (${inList(campuses)})` : sql`false`;
 
   async function nextNumber(tx, schoolId, name) {
     return (await one(tx, sql`INSERT INTO gradepath.school_counters AS c (school_id, name, value) VALUES (${schoolId}, ${name}, 1)
@@ -156,5 +179,5 @@ export function createKit(tenancy, { now = () => Date.now(), newId = () => rando
   }
 
   const audit = (tx, schoolId, user, action, target = "", detail = {}) => tenancy.audit(tx, { schoolId, actorId: user?.id ?? null, action, target, detail });
-  return { tenancy, now, newId, withDuty, nextNumber, currentTerm, needTerm, saveFile, filesFor, fileContent, notifyStudents, audit, limits: null };
+  return { tenancy, now, newId, withPermission, atCampus, nextNumber, currentTerm, needTerm, saveFile, filesFor, fileContent, notifyStudents, audit, limits: null };
 }
