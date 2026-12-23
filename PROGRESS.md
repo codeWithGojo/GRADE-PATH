@@ -2,7 +2,19 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: GradePath 2.0, Phase 2 foundation (23 Dec 2026)
+## Latest checkpoint: GradePath 2.0, Phase 3a programmes and courses (24 Dec 2026)
+- **Branch:** `feat/phase-3a-programmes`, cut from `feat/phase-2-foundation`. Not merged.
+- **Done:** programmes, levels, courses, credit units, registration, course marks, GPA and CGPA, academic record, and a school's own names for terms and the
+  head. See `docs/PROGRAMMES_AND_COURSES.md`. Also fixed: an account that had entered marks later locked couldn't be deleted.
+- **Database:** migration 016 is tested on PGlite, up and down. **Not rehearsed on Neon, not in production.** It must go in before this code is deployed.
+- **Checked:** lint 217 files, build, 299 site tests, and the school and university screens in a real browser (`scripts/e2e-institutions.mjs`,
+  `scripts/e2e-university.mjs`), down to 360 px in dark theme.
+- **Not checked:** Neon, speed with thousands of students, screen readers. School Box tests weren't run again (no School Box file changed).
+- **Exact next step:** Phase 3b on `feat/phase-3b-results-approval`, cut from this branch: submit, review, approve and publish, for both class results and
+  courses, with the stages set by the school (migration 017). No one can approve their own submission.
+- **Open:** owner decides when to rehearse and apply 016; award classes and grades need checking against a real handbook.
+
+## Earlier checkpoint: GradePath 2.0, Phase 2 foundation (23 Dec 2026)
 - **Branch:** `feat/phase-2-foundation`, cut from `feat/phase-1-erp-audit`. Merged into `main` (`006c0da`) at the owner's request on 23 Dec 2026 and live. To undo: revert that merge commit.
 - **Done:** staff who are suspended or have left are locked out; roles and permissions; campuses, departments and kinds of institution; module
   switches; campus transfers for students and staff; activity log; screens for all of it. Audit findings 1, 2, 5, 8, 9, 10 and 12 are fixed.

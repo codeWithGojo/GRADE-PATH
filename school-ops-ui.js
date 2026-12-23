@@ -243,7 +243,7 @@
     const admin = detail.roles.some(r => ["owner", "admin"].includes(r));
     tabs = K.tabs(host, [{ id: "today", label: "Today", render: renderToday }, on("admissions") && can("admissions.manage") && { id: "admissions", label: "Admissions", render: renderAdmissions }, can("students.edit", "students.move") && { id: "students", label: "Students", render: renderStudents }, on("attendance") && { id: "attendance", label: "Attendance", render: renderAttendance }, on("timetable") && { id: "timetable", label: "Timetable", render: renderTimetable },
       on("calendar") && { id: "calendar", label: "Calendar", render: renderCalendar }, on("coursework") && { id: "assignments", label: "Assignments", render: renderAssignments }, on("finance") && can("finance.view") && { id: "fees", label: "School fees", render: renderFees }, { id: "staff", label: "Staff", render: renderStaff }, on("parents") && { id: "messages", label: "Messages", render: renderMessages },
-      ...window.GradePathSetup.tabs({ school, info, refresh }),
+      ...window.GradePathProgrammes.tabs({ school, info }), ...window.GradePathSetup.tabs({ school, info, refresh }),
       admin && { id: "plan", label: "GradePath plan", render: (panel, reload) => window.GradePathPlans.render(panel, "school", school.id, reload) }, admin && { id: "organisation", label: "Organisation", render: (panel, reload) => window.GradePathPlans.campus(panel, school, reload) }].filter(Boolean), "School work", at);
   }
   document.addEventListener("gradepath-school", event => open(event.detail));

@@ -6,7 +6,6 @@
   "use strict";
   const $ = id => document.getElementById(id);
   if (!$("ac-scheme-section")) return;
-  const TERM_NAMES = ["", "First term", "Second term", "Third term"];
   const node = (tag, text, props = {}) => Object.assign(document.createElement(tag), text === undefined ? {} : { textContent: text }, props);
   const option = (value, text) => node("option", text, { value });
   const button = (text, onClick, className = "secondary") => { const b = node("button", text, { type: "button", className }); b.addEventListener("click", onClick); return b; };
@@ -34,6 +33,14 @@
 
   /* ---------- loading ---------- */
 
+  function drawTerms(overview) {
+    terms = overview.sessions.flatMap(s => s.terms.map(t => ({ id: t.id, name: t.name + ", " + s.name, isCurrent: t.isCurrent })));
+    const keep = $("ac-term").value;
+    $("ac-term").replaceChildren(...terms.map(t => option(t.id, t.name + (t.isCurrent ? " (current)" : ""))));
+    $("ac-term").value = terms.some(t => t.id === keep) ? keep : terms.find(t => t.isCurrent)?.id || terms[0]?.id || "";
+    $("ac-term-field").hidden = !terms.length;
+  }
+
   async function open(next) {
     school = next;
     sheet = null; board = null;
@@ -41,11 +48,7 @@
     $("ac-card").hidden = true;
     const [schemeData, sheetData, overview] = await Promise.all([api(path("/assessment")), api(path("/my-sheets")), api(path("/overview"))]);
     scheme = schemeData; sheets = sheetData.sheets;
-    terms = overview.sessions.flatMap(s => s.terms.map(t => ({ id: t.id, name: TERM_NAMES[t.number] + ", " + s.name, isCurrent: t.isCurrent })));
-    const keep = $("ac-term").value;
-    $("ac-term").replaceChildren(...terms.map(t => option(t.id, t.name + (t.isCurrent ? " (current)" : ""))));
-    $("ac-term").value = terms.some(t => t.id === keep) ? keep : terms.find(t => t.isCurrent)?.id || terms[0]?.id || "";
-    $("ac-term-field").hidden = !terms.length;
+    drawTerms(overview);
     drawScheme();
     drawSheetPicker();
     drawClassPicker();
@@ -58,8 +61,8 @@
     $("ac-scheme-summary").textContent = scheme.components.length
       ? "Each subject is marked out of " + scheme.totalMax + ": " + scheme.components.map(c => c.name + " " + c.maxScore).join(", ") + "." + (ready ? "" : " This must add up to 100 before scores can be entered.")
       : setsScheme() ? "Set how each subject is marked, for example 1st CA 20, 2nd CA 20 and Exam 60." : "Your school hasn't set up how subjects are marked yet.";
-    $("ac-grade-summary").textContent = (scheme.customBands ? "Your school's grades: " : "Grades (GradePath's WAEC-style default): ")
-      + scheme.bands.map(b => b.grade + " from " + b.minScore).join(", ") + ".";
+    $("ac-grade-summary").textContent = (scheme.customBands ? "Your school's grades: " : "Grades (GradePath's usual ones): ")
+      + scheme.bands.map(b => b.grade + " from " + b.minScore + (b.points === null || b.points === undefined ? "" : " (" + b.points + ")")).join(", ") + ".";
     if (!setsScheme()) return;
     $("ac-components").replaceChildren(...scheme.components.map(componentRow));
     if (!scheme.components.length) for (const c of scheme.defaultComponents) $("ac-components").append(componentRow(c));
@@ -86,7 +89,7 @@
     const tr = node("tr");
     const input = (props, value) => { const td = node("td"); td.append(node("input", undefined, { ...props, value: value ?? "" })); return td; };
     tr.append(input({ maxLength: 4, className: "ac-b-grade", ariaLabel: "Grade" }, b.grade), input({ type: "number", min: 0, max: 100, step: 0.01, className: "ac-b-min", ariaLabel: "From score" }, b.minScore),
-      input({ maxLength: 30, className: "ac-b-remark", ariaLabel: "Remark" }, b.remark));
+      input({ type: "number", min: 0, max: 10, step: 0.01, className: "ac-b-points", ariaLabel: "Grade points" }, b.points), input({ maxLength: 30, className: "ac-b-remark", ariaLabel: "Remark" }, b.remark));
     const td = node("td"); td.append(button("Remove", () => tr.remove())); tr.append(td);
     return tr;
   }
@@ -105,12 +108,12 @@
   }, "Assessments saved."));
   $("ac-add-band").addEventListener("click", () => $("ac-bands").tBodies[0].append(bandRow()));
   $("ac-save-bands").addEventListener("click", () => attempt(async () => {
-    const bands = [...$("ac-bands").tBodies[0].rows].map(tr => ({ grade: tr.querySelector(".ac-b-grade").value.trim(), minScore: Number(tr.querySelector(".ac-b-min").value), remark: tr.querySelector(".ac-b-remark").value.trim() }));
+    const bands = [...$("ac-bands").tBodies[0].rows].map(tr => ({ grade: tr.querySelector(".ac-b-grade").value.trim(), minScore: Number(tr.querySelector(".ac-b-min").value), points: tr.querySelector(".ac-b-points").value === "" ? null : Number(tr.querySelector(".ac-b-points").value), remark: tr.querySelector(".ac-b-remark").value.trim() }));
     await api(path("/grading"), "POST", { bands });
     await open(school);
   }, "Grades saved."));
   $("ac-default-bands").addEventListener("click", () => attempt(async () => {
-    if (!window.confirm("Go back to GradePath's WAEC-style grades (A1 from 75 down to F9)?")) return;
+    if (!window.confirm("Go back to GradePath's usual grades for your kind of institution?")) return;
     await api(path("/grading"), "POST", { bands: [] });
     await open(school);
   }, "Using GradePath's default grades."));
@@ -298,13 +301,14 @@
     if (!c.subjects.length) { const tr = node("tr"); tr.append(node("td", "No scores yet this term.", { colSpan: c.components.length + 8 })); body.append(tr); }
     const comments = node("div", undefined, { className: "ac-card-comments" });
     comments.append(node("p", "Form teacher" + (c.formTeacher ? " (" + c.formTeacher + ")" : "") + ": " + (c.comments.formComment || "—")),
-      node("p", "Principal: " + (c.comments.principalComment || "—")));
+      node("p", c.headTitle + ": " + (c.comments.principalComment || "—")));
     const key = node("p", "Grades: " + c.bands.map(b => b.grade + " " + b.minScore + "+" + (b.remark ? " " + b.remark : "")).join(" · "), { className: "help" });
     const wrap = node("div", undefined, { className: "table-wrap" }); wrap.append(table);
     article.replaceChildren(header, facts, wrap, comments, key);
 
     $("ac-form-comment").value = c.comments.formComment;
     $("ac-principal-comment").value = c.comments.principalComment;
+    $("ac-principal-label").textContent = c.headTitle + "'s comment";
     $("ac-principal-field").hidden = !c.canEditPrincipal;
     $("ac-days-open").value = c.comments.daysOpen ?? "";
     $("ac-days-present").value = c.comments.daysPresent ?? "";
@@ -330,5 +334,7 @@
     window.print();
   });
 
+  // A change to the year, terms or their names: only the list of terms is drawn again, so scores being typed stay put.
+  document.addEventListener("gradepath-school-changed", async () => { try { if (school) drawTerms(await api(path("/overview"))); } catch (error) { say(error.message, "error"); } });
   document.addEventListener("gradepath-school", event => { open(event.detail).catch(error => say(error.message, "error")); });
 })();

@@ -8,6 +8,7 @@ import { createCoursework } from "./coursework.mjs";
 import { createSchoolFinance } from "./school-finance.mjs";
 import { createAccess } from "./school-access.mjs";
 import { createPortal } from "./school-portal.mjs";
+import { createProgrammes } from "./programmes.mjs";
 
 const HOUR = 3_600_000;
 const UPLOAD = 2_900_000; // a 2 MB file as base64, plus its details
@@ -21,7 +22,8 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
   const timetable = createTimetable(kit, guardians);
   const coursework = createCoursework(kit, guardians);
   const finance = createSchoolFinance(kit, guardians);
-  const portal = createPortal(kit, { guardians, academics, attendance, timetable, coursework, finance });
+  const programmes = createProgrammes(kit, academics);
+  const portal = createPortal(kit, { guardians, academics, attendance, timetable, coursework, finance, programmes });
 
   const access = createAccess(kit);
 
@@ -37,20 +39,24 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
 
   /* The signed-in student's own record, and the extra pages a linked guardian can open for a child. */
   async function personalRoute({ pathname, method, user, body, limit }) {
-    const student = /^\/api\/student(?:\/([\w-]{1,64})(?:\/(assignments|files|report-cards)\/([\w-]{1,64}))?)?$/.exec(pathname);
+    const student = /^\/api\/student(?:\/([\w-]{1,64})(?:\/(assignments|files|report-cards|courses)(?:\/([\w-]{1,64}))?)?)?$/.exec(pathname);
     if (student) {
       const [, id, area, item] = student;
       if (!id && method === "GET") return portal.mine(user);
       if (id === "link" && !area && method === "POST") { await limit("student-code-" + user.id, 10, HOUR); return portal.linkStudent(user, await body(500)); }
       if (id && !area && method === "GET") return portal.self(user, id);
+      if (area === "courses" && !item && method === "GET") return portal.selfCourses(user, id);
+      if (area === "courses" && !item && method === "POST") { await limit("course-choice-" + user.id, 60, HOUR); return portal.chooseCourses(user, id, await body(5000)); }
+      if (area && !item) return null;
       if (area === "report-cards" && method === "GET") return portal.selfCard(user, id, item);
       if (area === "files" && method === "GET") return portal.selfFile(user, id, item);
       if (area === "assignments" && method === "POST") { await limit("submit-" + user.id, 60, HOUR); return portal.submit(user, id, item, await body(UPLOAD)); }
     }
-    const child = /^\/api\/guardian\/children\/([\w-]{1,64})\/(record|messages|files)(?:\/([\w-]{1,64}))?$/.exec(pathname);
+    const child = /^\/api\/guardian\/children\/([\w-]{1,64})\/(record|messages|files|courses)(?:\/([\w-]{1,64}))?$/.exec(pathname);
     if (child) {
       const [, id, area, item] = child;
       if (area === "record" && !item && method === "GET") return portal.childRecord(user, id);
+      if (area === "courses" && !item && method === "GET") return portal.childCourses(user, id);
       if (area === "files" && item && method === "GET") return portal.childFile(user, id, item);
       if (area === "messages" && !item && method === "GET") return portal.childMessages(user, id);
       if (area === "messages" && !item && method === "POST") { await limit("message-" + user.id, 30, HOUR); return portal.childSend(user, id, await body(5000)); }
@@ -94,6 +100,28 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
       "POST students/:id/transfer": () => write(input => admissions.transfer(user, schoolId, itemId, input)),
       "POST students/:id/code": async () => { await limit("student-code-issue-" + user.id, 500, HOUR); return created(await portal.issueCode(user, schoolId, itemId)); },
       "POST students/:id/unlink": () => portal.unlink(user, schoolId, itemId),
+      // Programmes, courses and course results
+      "GET academic-settings": () => programmes.getSettings(user, schoolId),
+      "POST academic-settings": () => write(input => programmes.saveSettings(user, schoolId, input)),
+      "GET programmes": () => programmes.catalogue(user, schoolId),
+      "POST programmes": async () => created(await write(input => programmes.saveProgramme(user, schoolId, "", input))),
+      "GET programmes/:id": () => programmes.getProgramme(user, schoolId, itemId),
+      "POST programmes/:id": () => write(input => programmes.saveProgramme(user, schoolId, itemId, input)),
+      "POST programmes/:id/courses": () => write(input => programmes.planCourse(user, schoolId, itemId, input)),
+      "POST programmes/:id/students": () => write(input => programmes.place(user, schoolId, itemId, input), 60_000),
+      "POST programmes/:id/advance": () => write(input => programmes.advance(user, schoolId, itemId, input), 60_000),
+      "POST programmes/:id/register": () => write(input => programmes.registerLevel(user, schoolId, itemId, input)),
+      "POST courses": async () => created(await write(input => programmes.saveCourse(user, schoolId, "", input))),
+      "POST courses/:id": () => write(input => programmes.saveCourse(user, schoolId, itemId, input)),
+      "GET offerings": () => programmes.offerings(user, schoolId, q),
+      "POST offerings": async () => created(await write(input => programmes.openOffering(user, schoolId, input))),
+      "GET offerings/:id": () => programmes.sheet(user, schoolId, itemId),
+      "POST offerings/:id": () => write(input => programmes.setLecturer(user, schoolId, itemId, input)),
+      "POST offerings/:id/students": () => write(input => programmes.registerFor(user, schoolId, itemId, input), 60_000),
+      "POST offerings/:id/scores": () => write(input => programmes.saveScores(user, schoolId, itemId, input), 400_000),
+      "POST offerings/:id/status": () => write(input => programmes.setStatus(user, schoolId, itemId, input)),
+      "POST registration": () => write(input => programmes.saveWindow(user, schoolId, input)),
+      "GET transcripts/:id": () => programmes.studentRecord(user, schoolId, itemId),
       // Attendance
       "GET attendance": () => attendance.register(user, schoolId, q),
       "POST attendance": () => write(input => attendance.save(user, schoolId, input), 120_000),
@@ -146,5 +174,5 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
     };
   }
 
-  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, portal, access } };
+  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, portal, access, programmes } };
 }

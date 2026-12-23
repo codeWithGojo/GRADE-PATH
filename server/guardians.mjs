@@ -23,7 +23,6 @@ const hash = token => createHash("sha256").update(token).digest("hex");
 const rows = async (tx, query) => (await tx.execute(query)).rows;
 const one = async (tx, query) => (await tx.execute(query)).rows[0] || null;
 const STAFF = ["owner", "admin", "teacher"];
-const TERM_NAMES = ["", "First term", "Second term", "Third term"];
 const firstName = name => String(name || "").split(/\s+/)[0] || "Your child";
 
 export function createGuardians(tenancy, academics, {
@@ -302,12 +301,12 @@ export function createGuardians(tenancy, academics, {
   async function resultsPublished(user, schoolId, { classId, termId }) {
     const result = await tenancy.may(user.id, schoolId, "results.publish", async (tx, roles, access) => {
       if (!(await one(tx, sql`SELECT gradepath.tenant_module('parents') AS ok`)).ok) return { created: 0 };
-      const lock = await one(tx, sql`SELECT l.status, c.name AS class_name, t.number, t.session_id, s.name AS session_name
+      const lock = await one(tx, sql`SELECT l.status, c.name AS class_name, gradepath.term_name(t.school_id, t.number) AS term_name, t.session_id, s.name AS session_name
         FROM gradepath.result_locks l JOIN gradepath.classes c ON c.id = l.class_id JOIN gradepath.terms t ON t.id = l.term_id
         JOIN gradepath.academic_sessions s ON s.id = t.session_id WHERE l.class_id = ${classId} AND l.term_id = ${termId}`);
       if (lock?.status !== "published") return { created: 0 };
       const students = (await rows(tx, sql`SELECT student_id FROM gradepath.enrolments WHERE class_id = ${classId} AND session_id = ${lock.session_id}`)).map(r => r.student_id);
-      const termName = TERM_NAMES[lock.number] + " " + lock.session_name;
+      const termName = lock.term_name + " " + lock.session_name;
       return notifyGuardiansOf(tx, schoolId, students, {
         kind: "results", title: t => firstName(t.full_name) + "'s " + termName + " report card is ready",
         body: () => "Results for " + lock.class_name + " have been published.", ref: t => "results:" + termId + ":" + t.student_id
@@ -403,7 +402,7 @@ export function createGuardians(tenancy, academics, {
   }
 
   async function currentPlace(tx, studentId) {
-    return one(tx, sql`SELECT t.id AS term_id, t.number, s.name AS session_name, c.name AS class_name, c.id AS class_id FROM gradepath.terms t
+    return one(tx, sql`SELECT t.id AS term_id, gradepath.term_name(t.school_id, t.number) AS term_name, s.name AS session_name, c.name AS class_name, c.id AS class_id FROM gradepath.terms t
       JOIN gradepath.academic_sessions s ON s.id = t.session_id
       LEFT JOIN gradepath.enrolments e ON e.session_id = t.session_id AND e.student_id = ${studentId}
       LEFT JOIN gradepath.classes c ON c.id = e.class_id WHERE t.is_current`);
@@ -423,7 +422,7 @@ export function createGuardians(tenancy, academics, {
           if (link.link_status !== "active") continue;
           const place = await currentPlace(tx, link.student_id);
           out.children.push({ studentId: link.student_id, fullName: student.full_name, school: school.name, left: student.status !== "active",
-            className: place?.class_name || "", term: place ? TERM_NAMES[place.number] + ", " + place.session_name : "" });
+            className: place?.class_name || "", term: place ? place.term_name + ", " + place.session_name : "" });
           await log(tx, { schoolId, guardianId: link.guardian_id, userId: user.id, studentId: link.student_id, action: "view.list" });
         }
       });
@@ -457,7 +456,7 @@ export function createGuardians(tenancy, academics, {
       await log(tx, { schoolId, guardianId: who.guardian_id, userId: user.id, studentId: String(studentId), action: "view.child" });
       return {
         student: { id: String(studentId), fullName: who.full_name, admissionNo: who.admission_no, left: who.student_status !== "active" },
-        school: school.name, className: place?.class_name || "", term: place ? TERM_NAMES[place.number] + ", " + place.session_name : "",
+        school: school.name, className: place?.class_name || "", term: place ? place.term_name + ", " + place.session_name : "",
         terms, exams, announcements: notices
       };
     });

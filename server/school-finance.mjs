@@ -3,7 +3,7 @@
 // GradePath never holds this money. Subscription billing for GradePath itself lives in server/org-billing.mjs.
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
-import { rows, one, num, text, inList, guarded, day, lagosDay, kobo, page, TERM_NAMES } from "./school-kit.mjs";
+import { rows, one, num, text, inList, guarded, day, lagosDay, kobo, page } from "./school-kit.mjs";
 
 const METHODS = ["cash", "transfer", "pos", "cheque", "other"];
 const PAID = sql`coalesce((SELECT sum(p.amount_kobo) FROM gradepath.fee_payments p WHERE p.invoice_id = i.id AND p.reversed_at IS NULL), 0)::bigint`;
@@ -13,13 +13,13 @@ export function createSchoolFinance(kit, guardians) {
   const run = kit.withPermission;
 
   const INVOICES = sql`SELECT i.id, i.number, i.term_id, i.student_id, i.total_kobo, i.due_on::text AS due_on, i.status, i.void_reason, i.issued_at, ${PAID} AS paid_kobo,
-      s.full_name, s.admission_no, c.name AS class_name, t.number AS term_number, a.name AS session_name
+      s.full_name, s.admission_no, c.name AS class_name, gradepath.term_name(t.school_id, t.number) AS term_name, a.name AS session_name
     FROM gradepath.invoices i JOIN gradepath.students s ON s.id = i.student_id JOIN gradepath.terms t ON t.id = i.term_id
     JOIN gradepath.academic_sessions a ON a.id = t.session_id LEFT JOIN gradepath.classes c ON c.id = i.class_id`;
   const invoice = i => {
     const total = num(i.total_kobo), paid = num(i.paid_kobo), today = lagosDay(now());
     return { id: i.id, number: i.number, studentId: i.student_id, fullName: i.full_name, admissionNo: i.admission_no, className: i.class_name || "",
-      term: TERM_NAMES[i.term_number] + ", " + i.session_name, total, paid, balance: total - paid, dueOn: i.due_on, issuedAt: num(i.issued_at), voidReason: i.void_reason,
+      term: i.term_name + ", " + i.session_name, total, paid, balance: total - paid, dueOn: i.due_on, issuedAt: num(i.issued_at), voidReason: i.void_reason,
       status: i.status === "void" ? "void" : paid >= total ? "paid" : i.due_on && i.due_on < today ? "overdue" : paid ? "part-paid" : "unpaid" };
   };
   const PAYMENTS = sql`SELECT p.*, p.paid_on::text AS paid_day, s.full_name, i.number AS invoice_number FROM gradepath.fee_payments p
@@ -83,7 +83,7 @@ export function createSchoolFinance(kit, guardians) {
         await tx.execute(sql`INSERT INTO gradepath.invoice_lines(id, school_id, invoice_id, fee_item_id, name, amount_kobo) VALUES ${sql.join(values, sql`, `)}`);
       }
       const { created } = await guardians.notifyGuardiansOf(tx, schoolId, students, { kind: "fees", title: t => "School fees for " + t.full_name.split(/\s+/)[0],
-        body: () => TERM_NAMES[term.number] + " fees are ready to view." + (dueOn ? " Due by " + dueOn + "." : ""), ref: t => "invoice:" + term.id + ":" + t.student_id });
+        body: () => term.name + " fees are ready to view." + (dueOn ? " Due by " + dueOn + "." : ""), ref: t => "invoice:" + term.id + ":" + t.student_id });
       await kit.audit(tx, schoolId, user, "invoice.issue", classId, { count: students.length, total });
       return { issued: students.length, total, notified: created };
     }, { missing: "Choose a class of this school.", duplicate: "Someone else billed this class just now. Refresh." }));
@@ -190,7 +190,7 @@ export function createSchoolFinance(kit, guardians) {
     const byMethod = await rows(tx, sql`SELECT p.method, count(*)::int AS n, sum(p.amount_kobo)::bigint AS total, sum(p.amount_kobo) FILTER (WHERE p.reconciled_at IS NOT NULL)::bigint AS reconciled
       FROM gradepath.fee_payments p JOIN gradepath.invoices i ON i.id = p.invoice_id WHERE i.term_id = ${term.id} AND p.reversed_at IS NULL GROUP BY p.method ORDER BY p.method`);
     const sum = key => byClass.reduce((total, row) => total + num(row[key]), 0);
-    return { term: TERM_NAMES[term.number] + ", " + term.session_name, billed: sum("billed"), paid: sum("paid"), outstanding: sum("billed") - sum("paid"), overdue: sum("overdue"),
+    return { term: term.name + ", " + term.session_name, billed: sum("billed"), paid: sum("paid"), outstanding: sum("billed") - sum("paid"), overdue: sum("overdue"),
       classes: byClass.map(c => ({ className: c.class_name, campus: c.campus, invoices: c.invoices, billed: num(c.billed), paid: num(c.paid), outstanding: num(c.billed) - num(c.paid) })),
       methods: byMethod.map(m => ({ method: m.method, count: m.n, total: num(m.total), reconciled: num(m.reconciled) || 0 })) };
   });

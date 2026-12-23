@@ -16,7 +16,7 @@
     return [
       can("students.view") && info.campuses.length > 1 && { id: "campuses", label: "Campuses", render: panel => renderCampuses(panel, api) },
       (can("roles.assign") || can("roles.manage")) && { id: "roles", label: "Roles", render: (panel, reload) => renderRoles(panel, reload, api) },
-      (wide("settings.manage") || wide("campuses.manage")) && { id: "setup", label: "School setup", render: panel => renderSetup(panel, api, ctx, open) },
+      (wide("settings.manage") || wide("campuses.manage") || wide("assessment.manage")) && { id: "setup", label: "School setup", render: panel => renderSetup(panel, api, ctx, open) },
       wide("audit.view") && { id: "activity", label: "Activity log", render: panel => renderActivity(panel, api) }
     ];
   }
@@ -71,7 +71,8 @@
     ...heading("Modules", "Switch off what your school doesn't use. Records are kept and come back when you switch it on again. Student records, classes and results are always on."),
     h("ul", { className: "ws-list ws-switches" }, s.modules.map(m => h("li", {}, h("div", {}, h("strong", {}, m.name), " ", tag(m.enabled ? "on" : "off", m.enabled ? undefined : "accent"), h("span", { className: "help" }, m.about)),
       h("button", { type: "button", "aria-label": "Switch " + (m.enabled ? "off " : "on ") + m.name, onclick: event => (!m.enabled || window.confirm("Switch off " + m.name + "? Staff, students and parents stop seeing it straight away. Nothing is deleted.")) && done(() => api("modules/" + m.id, "POST", { enabled: !m.enabled }))(event) }, m.enabled ? "Switch off" : "Switch on")))));
-    if (!s.can.campuses) return;
+    const names = ctx.info.wide.includes("assessment.manage") ? await window.GradePathProgrammes.settingsPart(api, refresh) : [];
+    if (!s.can.campuses) { panel.append(...names); return; }
     const campusFields = c => [{ name: "name", label: "Campus name", value: c?.name, required: true, max: 80 }, { name: "address", label: "Address", value: c?.address, max: 200 }];
     panel.append(...heading("Campuses", open.length > 1 ? "Classes, students and invoices each belong to one campus." : "Your school has one campus, so nothing else changes. Add another only if you run more than one site."),
       h("div", {}, s.campuses.map(c => more(c.name + (c.isDefault ? " · main" : "") + (c.status === "closed" ? " · closed" : ""), form({ submit: "Save campus", keep: true, fields: campusFields(c), onsubmit: v => api("campuses/" + c.id, "POST", { ...v, status: c.status }).then(refresh) }),
@@ -85,10 +86,11 @@
       s.departments.length ? h("div", {}, s.departments.map(d => more(d.name + " · " + d.kind + (parent(d) ? " in " + parent(d) : "") + (d.status === "archived" ? " · archived" : ""), form({ submit: "Save", keep: true, fields: departmentFields(d), onsubmit: v => api("departments/" + d.id, "POST", { ...v, status: d.status }).then(refresh) }),
         button(d.status === "archived" ? "Restore" : "Archive", done(() => api("departments/" + d.id, "POST", { name: d.name, kind: d.kind, parentId: d.parentId, status: d.status === "archived" ? "active" : "archived" })))))) : h("p", { className: "empty" }, "No departments yet."),
       more("Add a department", form({ submit: "Add department", fields: departmentFields(), onsubmit: v => api("departments", "POST", v).then(refresh) })));
+    panel.append(...names);
   }
 
   /* ---------- the activity log ---------- */
-  const ACTIONS = { "role.give": "Gave a role", "role.take": "Took a role away", "role.create": "Created a role", "role.update": "Changed a role", "role.archive": "Archived a role", "module.on": "Switched on a module", "module.off": "Switched off a module",
+  const ACTIONS = { "programme.place": "Put students on a programme", "programme.advance": "Moved students to another level", "programme.courses": "Changed a programme's courses", "course.open": "Started courses for a term", "course.lecturer": "Changed a course's lecturer", "course.register": "Registered students for courses", "course.drop": "Took students off a course", "course.choose": "A student chose their courses", "registration.window": "Set the course registration dates", "transcript.view": "Opened an academic record", "academic_settings.save": "Changed the academic names and rules", "role.give": "Gave a role", "role.take": "Took a role away", "role.create": "Created a role", "role.update": "Changed a role", "role.archive": "Archived a role", "module.on": "Switched on a module", "module.off": "Switched off a module",
     "staff.update": "Saved a staff record", "staff.remove": "Removed a member of staff", "staff.campus_transfer": "Moved a member of staff to another campus", "student.campus_transfer": "Moved a student to another campus", "student.add": "Added students",
     "student.update": "Edited a student", "student.code": "Made a student login code", "student.link": "Linked a student's login", "student.unlink": "Unlinked a student's login", "invite.create": "Invited someone", "invite.accept": "Accepted an invite", "invite.revoke": "Cancelled an invite",
     "payment.record": "Recorded a payment", "payment.reverse": "Reversed a payment", "payments.reconcile": "Matched a bank statement", "invoice.issue": "Sent invoices", "invoice.void": "Cancelled an invoice", "fee.create": "Added a fee", "fee.archive": "Removed a fee",
@@ -96,7 +98,7 @@
   /* Anything without its own wording reads as "Created a term", from "term.create". */
   const VERBS = { create: "Created", update: "Changed", delete: "Deleted", archive: "Archived", add: "Added", set: "Set", save: "Saved", submit: "Received", register: "Registered", publish: "Published", unpublish: "Unpublished", post: "Posted", send: "Sent", suspend: "Suspended", reactivate: "Reactivated", approved: "Approved", rejected: "Rejected", accepted: "Accepted", refused: "Refused" };
   const sentence = action => { const [thing, verb = ""] = action.split("."); return ACTIONS[action] || (VERBS[verb] ? VERBS[verb] + " " + words(thing).toLowerCase() : words(thing) + ": " + words(verb).toLowerCase()); };
-  const AREAS = [["", "Everything"], ["role", "Roles"], ["staff", "Staff"], ["invite", "Invites"], ["student", "Students"], ["scores", "Scores"], ["results", "Results"], ["payment", "Payments"], ["invoice", "Invoices"], ["fee", "Fees"], ["attendance", "Attendance"], ["module", "Modules"], ["campus", "Campuses"], ["device", "School Boxes"], ["guardian", "Parents"]];
+  const AREAS = [["", "Everything"], ["role", "Roles"], ["staff", "Staff"], ["invite", "Invites"], ["student", "Students"], ["scores", "Scores"], ["results", "Results"], ["programme", "Programmes"], ["course", "Courses"], ["payment", "Payments"], ["invoice", "Invoices"], ["fee", "Fees"], ["attendance", "Attendance"], ["module", "Modules"], ["campus", "Campuses"], ["device", "School Boxes"], ["guardian", "Parents"]];
   /* The parts of an entry worth reading: names, reasons and amounts, never internal ids. */
   const detail = d => Object.entries(d).filter(([key, v]) => !/id$|^(from|to|fields|permissions)$/i.test(key) && ["string", "number", "boolean"].includes(typeof v) && v !== "")
     .map(([key, v]) => /^(amount|total)$|kobo$/i.test(key) ? words(key.replace(/_?kobo$/i, "")) + ": " + money(v) : key === "role" && v === "teacher" ? "Role: Staff" : words(key.replace(/([A-Z])/g, " $1").toLowerCase()) + ": " + (v === true ? "yes" : v === false ? "no" : /^(status|kind|method)$/.test(key) ? words(v).toLowerCase() : v)).join(" · ");

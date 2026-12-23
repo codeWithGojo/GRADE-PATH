@@ -7,23 +7,24 @@
 import { randomUUID } from "node:crypto";
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
-import { computeResults, checkBands, DEFAULT_BANDS, DEFAULT_COMPONENTS, ordinal, round2 } from "./results-calc.mjs";
+import { computeResults, checkBands, defaultBands, DEFAULT_COMPONENTS, ordinal, round2 } from "./results-calc.mjs";
 
 const STAFF = ["owner", "admin", "teacher"];
 const errorCode = error => error?.code ?? error?.cause?.code;
 const rows = async (tx, query) => (await tx.execute(query)).rows;
 const one = async (tx, query) => (await tx.execute(query)).rows[0] || null;
-const TERM_NAMES = ["", "First term", "Second term", "Third term"];
 
 export function createAcademics(tenancy, { now = () => Date.now(), newId = () => randomUUID() } = {}) {
   /* ---------- shared lookups ---------- */
 
+  const TERM = sql`SELECT t.id, t.number, gradepath.term_name(t.school_id, t.number) AS name, t.session_id, s.name AS session_name FROM gradepath.terms t JOIN gradepath.academic_sessions s ON s.id = t.session_id`;
+
   async function termFor(tx, termId) {
     const term = termId
-      ? await one(tx, sql`SELECT t.id, t.number, t.session_id, s.name AS session_name FROM gradepath.terms t JOIN gradepath.academic_sessions s ON s.id = t.session_id WHERE t.id = ${String(termId)}`)
-      : await one(tx, sql`SELECT t.id, t.number, t.session_id, s.name AS session_name FROM gradepath.terms t JOIN gradepath.academic_sessions s ON s.id = t.session_id WHERE t.is_current`);
+      ? await one(tx, sql`${TERM} WHERE t.id = ${String(termId)}`)
+      : await one(tx, sql`${TERM} WHERE t.is_current`);
     if (!term) throw new AppError(400, termId ? "Term not found." : "Set the current term first (Year and terms).");
-    return { id: term.id, number: term.number, sessionId: term.session_id, sessionName: term.session_name, name: TERM_NAMES[term.number] + ", " + term.session_name };
+    return { id: term.id, number: term.number, sessionId: term.session_id, sessionName: term.session_name, name: term.name + ", " + term.session_name };
   }
 
   async function classFor(tx, classId) {
@@ -38,9 +39,10 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
   }
 
   async function bandsFor(tx) {
-    const list = (await rows(tx, sql`SELECT grade, min_score, remark FROM gradepath.grading_bands ORDER BY min_score DESC`))
-      .map(row => ({ grade: row.grade, minScore: Number(row.min_score), remark: row.remark }));
-    return { bands: list.length ? list : DEFAULT_BANDS, custom: list.length > 0 };
+    const list = (await rows(tx, sql`SELECT grade, min_score, points, remark FROM gradepath.grading_bands ORDER BY min_score DESC`))
+      .map(row => ({ grade: row.grade, minScore: Number(row.min_score), points: row.points === null ? null : Number(row.points), remark: row.remark }));
+    const kind = (await one(tx, sql`SELECT kind FROM gradepath.schools WHERE id = gradepath.tenant_school()`))?.kind;
+    return { bands: list.length ? list : defaultBands(kind), custom: list.length > 0 };
   }
 
   async function classStudents(tx, classId, sessionId) {
@@ -102,7 +104,7 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
       for (const id of existing.keys()) if (!keep.has(id)) await tx.execute(sql`UPDATE gradepath.assessment_components SET status = 'archived' WHERE id = ${id}`);
       for (const [position, c] of parsed.entries()) {
         if (keep.has(c.id)) {
-          const top = await one(tx, sql`SELECT max(score) AS top FROM gradepath.scores WHERE component_id = ${c.id}`);
+          const top = await one(tx, sql`SELECT greatest((SELECT max(score) FROM gradepath.scores WHERE component_id = ${c.id}), (SELECT max(score) FROM gradepath.course_scores WHERE component_id = ${c.id})) AS top`);
           if (top?.top !== null && top?.top !== undefined && Number(top.top) > c.maxScore) throw new AppError(400, c.name + " already has a score of " + Number(top.top) + "; its maximum can't be lower.");
           await tx.execute(sql`UPDATE gradepath.assessment_components SET name = ${c.name}, max_score = ${c.maxScore}, position = ${position} WHERE id = ${c.id}`);
         } else {
@@ -118,15 +120,17 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
   /* bands: [{ grade, minScore, remark }]; an empty list goes back to GradePath's default. */
   async function setBands(user, schoolId, input = {}) {
     const list = (Array.isArray(input.bands) ? input.bands.slice(0, 15) : []).map(b => ({
-      grade: clean(b?.grade, 4).toUpperCase(), minScore: Number(b?.minScore), remark: clean(b?.remark, 30)
+      grade: clean(b?.grade, 4).toUpperCase(), minScore: Number(b?.minScore), points: b?.points === undefined || b?.points === null || b?.points === "" ? null : Number(b.points), remark: clean(b?.remark, 30)
     }));
     if (list.some(b => !b.grade)) throw new AppError(400, "Every row needs a grade.");
     const problems = list.length ? checkBands(list) : [];
+    if (list.some(b => b.points !== null && !(b.points >= 0 && b.points <= 10 && round2(b.points) === b.points))) problems.push("Grade points are from 0 to 10.");
+    if (list.some(b => b.points !== null) && list.some(b => b.points === null)) problems.push("Give every grade its points, or none of them.");
     if (problems.length) throw new AppError(400, problems.join(" "));
     return tenancy.may(user.id, schoolId, "assessment.manage", async (tx, roles, access) => {
       access.needWide("assessment.manage");
       await tx.execute(sql`DELETE FROM gradepath.grading_bands`);
-      for (const b of list) await tx.execute(sql`INSERT INTO gradepath.grading_bands(school_id, grade, min_score, remark) VALUES (${schoolId}, ${b.grade}, ${b.minScore}, ${b.remark})`);
+      for (const b of list) await tx.execute(sql`INSERT INTO gradepath.grading_bands(school_id, grade, min_score, points, remark) VALUES (${schoolId}, ${b.grade}, ${b.minScore}, ${b.points}, ${b.remark})`);
       await tenancy.audit(tx, { schoolId, actorId: user.id, action: "grading.set", detail: { bands: list.length } });
       return bandsFor(tx);
     });
@@ -336,11 +340,11 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
     const results = await classResults(tx, klass, term);
     const me = results.students.find(p => p.id === student.id);
     if (!me) throw new AppError(404, "This student has no report card for that term.");
-    const school = await one(tx, sql`SELECT name FROM gradepath.schools WHERE id = ${schoolId}`);
+    const school = await one(tx, sql`SELECT s.name, a.head_title FROM gradepath.schools s LEFT JOIN gradepath.academic_settings a ON a.school_id = s.id WHERE s.id = ${schoolId}`);
     const comment = await one(tx, sql`SELECT form_comment, principal_comment, days_open, days_present FROM gradepath.report_comments WHERE term_id = ${term.id} AND student_id = ${student.id}`);
     const formTeacher = klass.formTeacherId ? await one(tx, sql`SELECT display_name FROM gradepath.users WHERE id = ${klass.formTeacherId}`) : null;
     return {
-      school: { name: school.name }, term, class: { id: klass.id, name: klass.name }, classSize: results.classSize,
+      school: { name: school.name }, headTitle: school.head_title || "Principal", term, class: { id: klass.id, name: klass.name }, classSize: results.classSize,
       lock: await lockFor(tx, term.id, klass.id), components: results.components, bands: results.bands,
       student: { id: student.id, admissionNo: student.admission_no, fullName: student.full_name, gender: student.gender },
       subjects: results.subjects.filter(s => me.subjects[s.id]).map(s => ({
@@ -409,5 +413,5 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
     });
   }
 
-  return { scheme, setComponents, setBands, scoreSheet, saveScores, boxExams, importBoxScores, broadsheet, setLock, reportCard, saveComments, mySheets, publishedCardIn };
+  return { scheme, setComponents, setBands, scoreSheet, saveScores, boxExams, importBoxScores, broadsheet, setLock, reportCard, saveComments, mySheets, publishedCardIn, activeComponents, bandsFor };
 }

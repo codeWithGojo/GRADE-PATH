@@ -202,6 +202,12 @@ $$;
 CREATE FUNCTION may_place_on(sid text, pid text) RETURNS boolean LANGUAGE sql STABLE SET search_path = gradepath, pg_catalog AS $$
   SELECT EXISTS (SELECT 1 FROM programmes p WHERE p.id = pid AND p.school_id = tenant_school() AND tenant_covers('courses.register', student_campus(sid), p.department_id))
 $$;
+-- Someone trusted with a student's results sees all of them, whichever department taught the course: a cumulative average
+-- worked out from only some of the courses would be wrong.
+CREATE FUNCTION may_view_transcript(sid text) RETURNS boolean LANGUAGE sql STABLE SET search_path = gradepath, pg_catalog AS $$
+  SELECT tenant_module('programmes') AND (tenant_covers('results.view', student_campus(sid), NULL) OR EXISTS (SELECT 1 FROM student_programmes sp JOIN programmes p ON p.id = sp.programme_id
+    WHERE sp.student_id = sid AND sp.school_id = tenant_school() AND sp.status <> 'withdrawn' AND tenant_covers('results.view', student_campus(sid), p.department_id)))
+$$;
 -- A student choosing their own course: while the window is open, from their own programme.
 CREATE FUNCTION may_self_register(oid text, sid text) RETURNS boolean LANGUAGE sql STABLE SET search_path = gradepath, pg_catalog AS $$
   SELECT tenant_module('programmes') AND is_own_student(sid) AND EXISTS (
@@ -264,7 +270,7 @@ CREATE POLICY course_scores_update ON course_scores FOR UPDATE USING (school_id 
   WITH CHECK (school_id = tenant_school() AND (lectures(offering_id) OR offering_covers(offering_id, 'results.enter')));
 CREATE POLICY course_scores_delete ON course_scores FOR DELETE USING (school_id = tenant_school() AND (lectures(offering_id) OR offering_covers(offering_id, 'results.enter')));
 CREATE POLICY course_results_read ON course_results FOR SELECT USING (tenant_platform() OR (school_id = tenant_school()
-  AND (is_linked_student(student_id) OR lectures(offering_id) OR offering_covers(offering_id, 'results.view', 'results.publish'))));
+  AND (is_linked_student(student_id) OR may_view_transcript(student_id) OR lectures(offering_id) OR offering_covers(offering_id, 'results.view', 'results.publish'))));
 CREATE POLICY course_results_insert ON course_results FOR INSERT WITH CHECK (school_id = tenant_school() AND offering_covers(offering_id, 'results.publish'));
 CREATE POLICY course_results_delete ON course_results FOR DELETE USING (school_id = tenant_school() AND offering_covers(offering_id, 'results.publish'));
 
@@ -274,8 +280,9 @@ BEGIN
   IF (NEW.course_id, NEW.term_id, NEW.campus_id, NEW.school_id) IS DISTINCT FROM (OLD.course_id, OLD.term_id, OLD.campus_id, OLD.school_id) THEN
     RAISE EXCEPTION 'an offering keeps its course, term and campus' USING ERRCODE = '23514', CONSTRAINT = 'course_offerings_fixed';
   END IF;
-  IF NEW.status IS DISTINCT FROM OLD.status AND NOT offering_covers(NEW.id, 'results.publish') THEN
-    RAISE EXCEPTION 'permission denied: locking or publishing results' USING ERRCODE = '42501';
+  IF NEW.status IS DISTINCT FROM OLD.status THEN
+    IF NOT offering_covers(NEW.id, 'results.publish') THEN RAISE EXCEPTION 'permission denied: locking or publishing results' USING ERRCODE = '42501'; END IF;
+    PERFORM pg_advisory_xact_lock(hashtext('offering:' || NEW.id)); -- waits for marks being saved now, and holds back later ones
   END IF;
   IF NEW.lecturer_id IS DISTINCT FROM OLD.lecturer_id AND NEW.lecturer_id IS NOT NULL AND NOT offering_covers(NEW.id, 'programmes.manage') THEN
     RAISE EXCEPTION 'permission denied: choosing a lecturer' USING ERRCODE = '42501';
@@ -288,6 +295,7 @@ CREATE TRIGGER course_offerings_guard BEFORE UPDATE ON course_offerings FOR EACH
 CREATE FUNCTION guard_open_offering() RETURNS trigger LANGUAGE plpgsql SET search_path = gradepath, pg_catalog AS $$
 DECLARE oid text := CASE WHEN TG_OP = 'DELETE' THEN OLD.offering_id ELSE NEW.offering_id END;
 BEGIN
+  PERFORM pg_advisory_xact_lock_shared(hashtext('offering:' || oid));
   IF NOT EXISTS (SELECT 1 FROM course_offerings o WHERE o.id = oid AND o.status = 'open') THEN
     RAISE EXCEPTION 'results for this course are locked' USING ERRCODE = '55000';
   END IF;
@@ -303,6 +311,38 @@ BEGIN
   RETURN CASE WHEN TG_OP = 'DELETE' THEN OLD ELSE NEW END;
 END $$;
 CREATE TRIGGER course_results_follow BEFORE INSERT OR DELETE ON course_results FOR EACH ROW EXECUTE FUNCTION guard_course_result();
+
+-- ---------- 7. closing an account ----------
+-- Deleting an account clears its name from old records. The rules that freeze locked scores and reversed payments also
+-- stopped that, so a teacher whose class was locked could never close their account. Now such a row may change in just
+-- one way: the name of an account that no longer exists becomes empty.
+CREATE FUNCTION only_account_gone(before jsonb, after jsonb, VARIADIC names text[]) RETURNS boolean LANGUAGE sql STABLE SET search_path = gradepath, pg_catalog AS $$
+  SELECT before <> after AND before - names = after - names AND NOT EXISTS (SELECT 1 FROM unnest(names) n WHERE before ->> n IS DISTINCT FROM after ->> n
+    AND (after ->> n IS NOT NULL OR EXISTS (SELECT 1 FROM users u WHERE u.id = before ->> n)))
+$$;
+CREATE OR REPLACE FUNCTION guard_locked_scores() RETURNS trigger LANGUAGE plpgsql SET search_path = gradepath, pg_catalog AS $$
+DECLARE row_term text; row_class text;
+BEGIN
+  IF TG_OP = 'UPDATE' THEN
+    IF only_account_gone(to_jsonb(OLD), to_jsonb(NEW), 'updated_by') THEN RETURN NEW; END IF;
+  END IF;
+  IF TG_OP = 'DELETE' THEN row_term := OLD.term_id; row_class := OLD.class_id;
+  ELSE row_term := NEW.term_id; row_class := NEW.class_id; END IF;
+  IF EXISTS (SELECT 1 FROM result_locks l WHERE l.term_id = row_term AND l.class_id = row_class)
+     OR (TG_OP = 'UPDATE' AND EXISTS (SELECT 1 FROM result_locks l WHERE l.term_id = OLD.term_id AND l.class_id = OLD.class_id)) THEN
+    RAISE EXCEPTION 'Results for this class and term are locked' USING ERRCODE = '55000';
+  END IF;
+  RETURN CASE WHEN TG_OP = 'DELETE' THEN OLD ELSE NEW END;
+END $$;
+CREATE OR REPLACE FUNCTION fee_payment_reversal() RETURNS trigger LANGUAGE plpgsql SET search_path = gradepath, pg_catalog AS $$
+BEGIN
+  IF only_account_gone(to_jsonb(OLD), to_jsonb(NEW), 'recorded_by', 'reversed_by', 'reconciled_by') THEN RETURN NEW; END IF;
+  IF OLD.reversed_at IS NOT NULL THEN RAISE EXCEPTION 'a reversed payment cannot change' USING ERRCODE = '23514', CONSTRAINT = 'fee_payments_reversed'; END IF;
+  IF NEW.reversed_at IS NOT NULL AND NOT EXISTS (SELECT 1 FROM invoices i WHERE i.id = NEW.invoice_id AND i.campus_id = ANY (tenant_scope('finance.reverse'))) THEN
+    RAISE EXCEPTION 'permission denied: reversing a payment' USING ERRCODE = '42501';
+  END IF;
+  RETURN NEW;
+END $$;
 
 INSERT INTO schema_migrations(version) VALUES (16);
 COMMIT;

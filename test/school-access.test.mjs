@@ -64,6 +64,8 @@ before(async () => {
 
 test("each ready-made role can do exactly what it should, and nothing else", async () => {
   const S = school.id;
+  await f.access.setModule(owner, S, "programmes", { enabled: true }); // off by default for a secondary school
+  ids.programme = (await f.programmes.saveProgramme(owner, S, "", { name: "Trades", code: "TRD", levels: ["Stage 1"] })).id;
   /* action: [who may, how]. Every other role must get a 403. The owner may do all of it. */
   const actions = {
     "list every student": [["principal", "vice_principal", "administrator", "registrar", "bursar", "accountant", "secretary"], async u => { if (!(await core.listStudents(u, S)).length) throw Object.assign(new Error("sees none"), { status: 403 }); }],
@@ -93,6 +95,10 @@ test("each ready-made role can do exactly what it should, and nothing else", asy
     "create a role": [[], u => f.access.saveRole(u, S, "", { name: "Mine", permissions: ["students.view"] })],
     "add a campus": [["principal", "administrator"], u => f.access.saveCampus(u, S, "", { name: "Campus " + u.id })],
     "switch a module": [["administrator"], u => f.access.setModule(u, S, "timetable", { enabled: true })],
+    "add a course": [["principal", "vice_principal", "administrator"], u => f.programmes.saveCourse(u, S, "", { code: "C" + ["owner", ...ROLES].indexOf(u.id.slice(2))+ "00", title: "Course", units: 1 })],
+    "put a student on a programme": [["principal", "vice_principal", "administrator", "registrar"], u => f.programmes.place(u, S, ids.programme, { studentIds: [ids.ada], level: "Stage 1" })],
+    "see a student's academic record": [["principal", "vice_principal", "administrator"], u => f.programmes.studentRecord(u, S, ids.ada)],
+    "change academic settings": [["principal", "administrator"], u => f.programmes.saveSettings(u, S, {})],
     "read the activity log": [["principal", "administrator"], u => f.access.activity(u, S)]
   };
   for (const [action, [allowed, work]] of Object.entries(actions)) {

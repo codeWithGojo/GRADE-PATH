@@ -46,7 +46,7 @@
       body.append(tr);
     }
     const comments = node("div", undefined, { className: "ac-card-comments" });
-    comments.append(node("p", "Form teacher" + (c.formTeacher ? " (" + c.formTeacher + ")" : "") + ": " + (c.comments.formComment || "—")), node("p", "Principal: " + (c.comments.principalComment || "—")));
+    comments.append(node("p", "Form teacher" + (c.formTeacher ? " (" + c.formTeacher + ")" : "") + ": " + (c.comments.formComment || "—")), node("p", c.headTitle + ": " + (c.comments.principalComment || "—")));
     const wrap = node("div", undefined, { className: "table-wrap" }); wrap.append(table);
     return [header, facts, wrap, comments, node("p", "Grades: " + c.bands.map(b => b.grade + " " + b.minScore + "+").join(" · "), { className: "help" })];
   }

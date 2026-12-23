@@ -74,6 +74,7 @@
   <script src="practice-centre-ui.js" defer></script>
   <script src="notes-ui.js" defer></script>
   <script src="plans-ui.js" defer></script>
+  <script src="programmes-ui.js" defer></script>
   <script src="school-setup-ui.js" defer></script>
   <script src="school-ops-ui.js" defer></script>
   <script src="student-ui.js" defer></script>
@@ -1270,7 +1271,7 @@
                   <div class="actions"><button id="ac-add-component" type="button">Add assessment</button><button id="ac-default-components" type="button" class="quiet">Use 1st CA 20, 2nd CA 20, Exam 60</button><button id="ac-save-components" type="button" class="primary">Save assessments</button></div>
                   <p class="help">Removing an assessment keeps the marks already typed in, but they stop counting. A maximum can't go below a mark already entered.</p>
                   <h4>Grades</h4>
-                  <div class="table-wrap"><table id="ac-bands"><thead><tr><th>Grade</th><th>From score</th><th>Remark</th><th></th></tr></thead><tbody></tbody></table></div>
+                  <div class="table-wrap"><table id="ac-bands"><thead><tr><th>Grade</th><th>From score</th><th>Grade points</th><th>Remark</th><th></th></tr></thead><tbody></tbody></table></div>
                   <div class="actions"><button id="ac-add-band" type="button">Add grade</button><button id="ac-default-bands" type="button" class="quiet">Use GradePath's default</button><button id="ac-save-bands" type="button" class="primary">Save grades</button></div>
                 </div>
               </details>
@@ -1311,7 +1312,7 @@
                   <form id="ac-comments" class="ac-no-print" novalidate>
                     <div class="fields">
                       <label class="field full">Form teacher's comment <textarea id="ac-form-comment" rows="2" maxlength="400"></textarea></label>
-                      <label class="field full" id="ac-principal-field">Principal's comment <textarea id="ac-principal-comment" rows="2" maxlength="400"></textarea></label>
+                      <label class="field full" id="ac-principal-field"><span id="ac-principal-label">Principal's comment</span> <textarea id="ac-principal-comment" rows="2" maxlength="400"></textarea></label>
                       <label class="field">Days school opened <input id="ac-days-open" type="number" min="0" max="200" step="1"></label>
                       <label class="field">Days present <input id="ac-days-present" type="number" min="0" max="200" step="1"></label>
                     </div>

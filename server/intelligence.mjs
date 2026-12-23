@@ -5,7 +5,6 @@ import { AppError } from "./store.mjs";
 import { RULES, atRisk, classTrend, termAverages, topicStats } from "./intelligence-calc.mjs";
 
 const STAFF = ["owner", "admin", "teacher"];
-const TERM_NAMES = ["", "First term", "Second term", "Third term"];
 const DAY = 86_400_000;
 const rows = async (tx, query) => (await tx.execute(query)).rows;
 const parse = text => { try { return JSON.parse(text); } catch { return {}; } };
@@ -20,13 +19,13 @@ export function createIntelligence(tenancy) {
       }
 
       // Every term, oldest first ("2025/2026" sorts before "2026/2027").
-      const terms = await rows(tx, sql`SELECT t.id, t.number, t.session_id, t.is_current, s.name AS session_name,
+      const terms = await rows(tx, sql`SELECT t.id, t.number, gradepath.term_name(t.school_id, t.number) AS term_name, t.session_id, t.is_current, s.name AS session_name,
           to_char(t.starts_on, 'YYYY-MM-DD') AS starts_on, to_char(t.ends_on, 'YYYY-MM-DD') AS ends_on
         FROM gradepath.terms t JOIN gradepath.academic_sessions s ON s.id = t.session_id ORDER BY s.name, t.number`);
       const index = terms.findIndex(t => termId ? t.id === termId : t.is_current);
       if (index < 0) throw new AppError(400, termId ? "Term not found." : "Set the current term first (Year and terms).");
       const term = terms[index];
-      const upToNow = terms.slice(0, index + 1).map(t => ({ id: t.id, label: t.session_name + " · " + TERM_NAMES[t.number] }));
+      const upToNow = terms.slice(0, index + 1).map(t => ({ id: t.id, label: t.session_name + " · " + t.term_name }));
 
       const students = (await rows(tx, sql`SELECT s.id, s.admission_no, s.full_name FROM gradepath.students s
           JOIN gradepath.enrolments e ON e.student_id = s.id AND e.session_id = ${term.session_id} AND e.class_id = ${klass.id}

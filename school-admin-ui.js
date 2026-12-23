@@ -122,7 +122,6 @@
   /* ---------- School records (Phase 2) ---------- */
 
   const { levels, levelName } = window.GradePathKit;
-  const TERM_NAMES = ["", "First term", "Second term", "Third term"];
   const node = (tag, text, props = {}) => Object.assign(document.createElement(tag), text === undefined ? {} : { textContent: text }, props);
   const option = (value, text) => node("option", text, { value });
   const button = (text, onClick, className = "secondary") => { const b = node("button", text, { type: "button", className }); b.addEventListener("click", onClick); return b; };
@@ -147,17 +146,18 @@
     const teacherOptions = () => [option("", "No one yet"), ...records.staff.map(p => option(p.userId, p.name || p.email || "Staff member"))];
     const subjectName = id => records.subjects.find(s => s.id === id)?.name ?? "?";
 
-    $("sa-term").textContent = records.currentTerm ? "Current term: " + TERM_NAMES[records.currentTerm.number] + ", " + records.currentTerm.sessionName + "."
+    $("sa-term").textContent = records.currentTerm ? "Current term: " + records.currentTerm.name + ", " + records.currentTerm.sessionName + "."
       : calendar ? "No current term yet. Open \"Year and terms\", add the session and its terms, then make one current." : "Your school hasn't set the current term yet.";
 
     // Year and terms
+    for (const o of $("sa-term-number").options) o.textContent = records.termNames[o.value - 1];
     $("sa-term-session").replaceChildren(...records.sessions.map(s => option(s.id, s.name)));
     $("sa-sessions").replaceChildren(...records.sessions.map(s => {
       const item = node("li"); item.append(node("strong", s.name));
       const terms = node("ul");
       for (const term of s.terms) {
-        const row = node("li", TERM_NAMES[term.number] + (term.startsOn ? " · " + term.startsOn + " to " + (term.endsOn || "?") : "") + (term.isCurrent ? " · current" : ""));
-        if (calendar && !term.isCurrent) row.append(" ", button("Make current", () => act(() => api(path("/terms/" + term.id + "/current"), "POST", {}), TERM_NAMES[term.number] + " " + s.name + " is now the current term.")));
+        const row = node("li", term.name + (term.startsOn ? " · " + term.startsOn + " to " + (term.endsOn || "?") : "") + (term.isCurrent ? " · current" : ""));
+        if (calendar && !term.isCurrent) row.append(" ", button("Make current", () => act(() => api(path("/terms/" + term.id + "/current"), "POST", {}), term.name + " " + s.name + " is now the current term.")));
         terms.append(row);
       }
       if (!s.terms.length) terms.append(node("li", "No terms yet."));

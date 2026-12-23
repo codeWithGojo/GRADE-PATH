@@ -71,5 +71,5 @@ too. Each file has a down file, tested in
 ## Known limits
 
 - Calendar, announcements and rooms belong to the whole school, not one campus.
-- Terms are First to Third. Semesters, programmes and courses come in Phase 3a.
+- A role for a faculty doesn't cover the departments inside it.
 - Payroll, expenses and approval steps don't exist yet, so finding 3 (one person can record and reverse a payment) is open until Phase 3.

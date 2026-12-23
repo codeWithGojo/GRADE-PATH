@@ -17,7 +17,7 @@ export function createAccess(kit) {
 
   const settings = (user, schoolId) => tenancy.may(user.id, schoolId, ["settings.manage", "campuses.manage", "roles.assign", "roles.manage", "audit.view"], async (tx, _roles, access) => {
     const school = await one(tx, sql`SELECT name, kind FROM gradepath.schools WHERE id = ${schoolId}`);
-    const off = (await rows(tx, sql`SELECT module FROM gradepath.school_modules WHERE school_id = ${schoolId} AND NOT enabled`)).map(r => r.module);
+    const { off } = await one(tx, sql`SELECT gradepath.tenant_modules_off() AS off`);
     const campuses = await rows(tx, sql`SELECT id, name, address, is_default, status FROM gradepath.campuses WHERE school_id = ${schoolId} ORDER BY is_default DESC, name`);
     const departments = await rows(tx, sql`SELECT id, name, kind, parent_id, status FROM gradepath.departments WHERE school_id = ${schoolId} ORDER BY name`);
     return {

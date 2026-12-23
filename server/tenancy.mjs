@@ -12,7 +12,8 @@ const noAccess = () => new AppError(403, "You don't have access to this school."
 const code = error => error?.code ?? error?.cause?.code;
 // Long enough for a broadsheet or a 500-result School Box batch, short enough that a stuck query frees its connection.
 const STAFF = ["owner", "admin", "teacher"];
-/* Parts a school can switch off (school_modules). Everything else is core. */
+/* Parts a school can switch off (school_modules). Everything else is core. All start on, except programmes, which starts on only for tertiary
+   institutions (gradepath.tenant_module decides). */
 export const MODULES = {
   admissions: { name: "Admissions", about: "The public application form and registering new students." },
   attendance: { name: "Attendance", about: "Class and staff registers." },
@@ -21,6 +22,7 @@ export const MODULES = {
   coursework: { name: "Assignments", about: "Homework, marking and learning resources." },
   finance: { name: "Finance", about: "Fees, invoices, payments and money reports." },
   parents: { name: "Parent portal", about: "Parents see results and records, and get announcements and messages." },
+  programmes: { name: "Programmes and courses", about: "Degree, diploma or course programmes, credit units, course registration and CGPA." },
   exams: { name: "School Box exams", about: "Exams on the school's own computers, and their results." }
 };
 
