@@ -7,7 +7,7 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Done:** study notes, formulas and laws by topic, 22 more history stories, all in School Box too; the assistant searches the notes offline;
   GradePath Student (`school-box/student`); a school's own badge, name and colour. See `docs/STUDENT_APP_AND_BRANDING.md`.
 - **Database:** no migration. `server/devices.mjs` now also sends `brandingUntil` to linked boxes.
-- **Checked:** @@CHECKED@@
+- **Checked:** lint (208 files), build, 276 site tests, 87 School Box tests (the desktop-window test was skipped); the student installer was built here and its self-check passed; notes, a full 180-question mock, joining a box and the school look tried in the running app. The School Box 0.3.2 installer was not built here.
 - **Exact next step:** owner tries it, then says whether to merge to `main` and push tag `school-box-v0.3.2` (publishes both installers).
 - **Open:** no school plan is on sale, so no school can switch branding on yet (prices are the owner's); notes for nine subjects; teacher and historian review;
   the student app holds the same draft questions as School Box, so a school that sets exams from the built-in bank shares them with students who practise.
