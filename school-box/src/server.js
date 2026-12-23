@@ -9,6 +9,7 @@ import { normalLoginId } from "./credentials.js";
 import { sharedPath, questionPack } from "./shared.js";
 import { createAssistant } from "./assistant.js";
 import { createStudy } from "./study.js";
+import { createBrand } from "./brand.js";
 import { createExamService, ExamError, TEMPLATES } from "./exam-service.js";
 import { studentsFromCsv, studentsFromXlsx, questionsFromCsv, questionsFromXlsx } from "./import.js";
 
@@ -22,16 +23,17 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
   const service = createExamService({ ...box, schoolId, clock });
   if (withQuestionPack) service.loadQuestionPack(questionPack());
   const assistant = createAssistant({ service, clock, fetch });
-  const study = createStudy({ service, assistant, clock, siteDir });
+  const brand = createBrand({ service, clock });
+  const study = createStudy({ service, assistant, brand, clock, siteDir });
   const tokens = new Map();   // token -> { studentId, device }
   const staffTokens = new Map(); // token -> { staffId, role, name }
   const failures = new Map(); // LOGINID -> [timestamps]
 
   const app = express();
   app.disable("x-powered-by");
-  /* Small JSON bodies everywhere, except student-list uploads (base64 .xlsx or CSV text). */
+  /* Small JSON bodies everywhere, except uploads (student lists, questions, the school's logo). */
   const small = express.json({ limit: "20kb" }), upload = express.json({ limit: "8mb" });
-  app.use((request, response, next) => (["/api/staff/students/import", "/api/staff/questions/import"].includes(request.path) ? upload : small)(request, response, next));
+  app.use((request, response, next) => (["/api/staff/students/import", "/api/staff/questions/import", "/api/staff/brand"].includes(request.path) ? upload : small)(request, response, next));
   app.use((request, response, next) => {
     response.set({ "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" });
     next();
@@ -195,6 +197,11 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
     assistant.saveSettings(request.body || {}, request.staff.staffId);
     response.json({ ...assistant.status(), state: study.state() });
   });
+  /* The school's own look. Public, because the sign-in page shows it: a name, a colour and a logo, nothing private. */
+  app.get("/api/brand", (request, response) => response.json({ brand: brand.active() }));
+  app.get("/api/staff/brand", staffAuth("admin"), (request, response) => response.json(brand.status()));
+  app.post("/api/staff/brand", staffAuth("admin"), (request, response) => response.json(brand.save(request.body || {}, request.staff.staffId)));
+
   app.get("/api/study", auth, (request, response) => response.json({ state: study.state(), message: study.message(), assistant: assistant.settings().assistant }));
   app.post("/api/study/enter", auth, (request, response) => response.json(study.ticket(request.student.student)));
 
@@ -239,7 +246,7 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
   }
 
   const api = {
-    app, service, box, assistant, study, signOutStaff, systemStatus: null,
+    app, service, box, assistant, study, brand, signOutStaff, systemStatus: null,
     listen(port = 3000, host = "0.0.0.0") {
       beat = setInterval(() => service.heartbeat(), service.HEARTBEAT_MS);
       beat.unref?.();

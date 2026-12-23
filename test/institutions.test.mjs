@@ -82,6 +82,10 @@ test("limits: the free plan stops at its number; a trial raises it, once", async
   await assert.rejects(core.addStudents(schoolA, a, { students: [{ admissionNo: "A3", fullName: "C C" }, { admissionNo: "A4", fullName: "D D" }] }), status(402));
   const seen = await billing.overview(schoolA, "school", a);
   assert.deepEqual(seen.usage.find(u => u.quota === "students"), { quota: "students", label: "Active students", used: 2, limit: 3 });
+  // A school's own logo on School Box lasts as long as its plan. The box learns the date from here.
+  const until = (school, actor) => tenancy.withContext({ userId: actor.id, schoolId: school }, tx => billing.limits.brandingUntil(tx, school));
+  assert.equal(await until(a, schoolA), clock + 14 * 86_400_000, "a trial has no grace days");
+  assert.equal(await until(b, schoolB), null, "no plan, no logo");
   // The limit check borrows platform rights only for its own count.
   await tenancy.withContext({ userId: schoolB.id, schoolId: b }, async tx => { await billing.limits.check(tx, b, "students", 1); assert.equal((await tx.execute(sql`SELECT 1 FROM gradepath.students`)).rows.length, 0); });
 });

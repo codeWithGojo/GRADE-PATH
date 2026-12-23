@@ -25,11 +25,21 @@ function syllabusPacks() {
 export const tutorCore = await import(new URL("server/tutor-core.mjs", sharedDir));
 /* The built website for the Study room: shared/site/ in the packaged box, dist/ (npm run build) in the repo. */
 export const siteDir = () => { const folder = sharedPath(sharedDir === bundled ? "site" : "dist"); return existsSync(folder) ? folder : null; };
-/* What the offline helper searches: the questions and formulas the website already shows. */
+/* The study notes: written into shared/site/notes/ in the packaged box, read from notes/ in the repo. */
+function studyNotes() {
+  if (sharedDir === bundled) {
+    const folder = sharedPath("site/notes");
+    return existsSync(folder) ? readdirSync(folder).filter(name => name.endsWith(".json") && name !== "index.json").map(name => JSON.parse(readFileSync(folder + "/" + name, "utf8"))) : [];
+  }
+  const { slugs, buildNotes } = require(sharedPath("scripts/notes.mjs"));
+  return slugs().map(slug => buildNotes(slug));
+}
+/* What the offline helper searches: the questions, formulas and notes the website already shows. */
 export function studyLibrary() {
   const folder = sharedDir === bundled ? "site/" : "";
   for (const name of ["learn-core.js", "learn-content.js", "formulas-more.js"]) require(sharedPath(folder + name));
-  return { questions: require(sharedPath("bank-content.js")).questions, formulas: globalThis.GradePathLearn.engineering.topics };
+  return { questions: require(sharedPath("bank-content.js")).questions, formulas: globalThis.GradePathLearn.engineering.topics,
+    notes: studyNotes().flatMap(book => book.sections.flatMap(section => section.topics.map(topic => ({ ...topic, subject: book.subject })))) };
 }
 export function questionPack() {
   const base = require(sharedPath("bank-content.js")), packs = syllabusPacks();
