@@ -17,14 +17,17 @@ by the database itself, so two people saving at once can't both succeed.
 
 - Apply, roll back to 9 and apply again on in-process Postgres (PGlite), as a superuser (`test/tenancy.test.mjs`) and as an owner
   that isn't a superuser, as on Neon (`test/migration-owner.test.mjs`). An existing school survives.
-- **Not run on a Neon branch.** The connector only takes typed-in SQL, and using the files needs a connection string, which must
-  not be shown in a session. Do step 2 below before production.
+- **Rehearsed on Neon on 23 Dec 2026** with 013, on `rehearse-010-013-20261223` (`br-late-resonance-bgwb6jaw`), a fresh copy of `production`,
+  as `gradepath_owner`. All four applied without errors and the 2 accounts and 2 sessions were still there. The SQL was entered through the
+  connector, not with `npm run migrate:postgres`. Columns, constraints, indexes, policies, functions, triggers, row security, app grants and
+  starting plans then matched, by fingerprint, a database built from the files (98 tables).
+- **Not tested on Neon:** the `.down.sql` files, `npm run migrate:postgres`, and the running site against the copy.
 
 ## Applying them (owner)
 
 1. In Neon, create a branch from `production` called `pre-010-<date>`. This is the way back.
-2. Rehearse on a disposable branch. `upgrade-verify-20261222` exists for this and holds migrations 1 to 9. In PowerShell, in the
-   repository, set `$env:DATABASE_URL` to that branch's **owner** connection string, then:
+2. Rehearsed on 23 Dec 2026 (above). To rehearse the command itself, use a disposable branch that holds migrations 1 to 9,
+   such as `upgrade-verify-20261222`. In PowerShell, in the repository, set `$env:DATABASE_URL` to that branch's **owner** connection string, then:
    `npm run migrate:postgres -- --dry-run`, which should list 010 to 013, then `npm run migrate:postgres`.
 3. Repeat on `production` in a quiet period. Clear the variable afterwards: `Remove-Item Env:DATABASE_URL`.
 4. Deploy the code. Set `GRADEPATH_SCHOOLS=on` only after the NO-GO items in `NEON_PRODUCTION_READINESS_AUDIT.md` are closed.
