@@ -72,4 +72,4 @@ too. Each file has a down file, tested in
 
 - Calendar, announcements and rooms belong to the whole school, not one campus.
 - A role for a faculty doesn't cover the departments inside it.
-- Payroll, expenses and approval steps don't exist yet, so finding 3 (one person can record and reverse a payment) is open until Phase 3.
+- Results have approval steps (`docs/RESULTS_APPROVAL.md`); payroll and expenses don't exist yet, so finding 3 (one person can record and reverse a payment) is open until Phase 3.

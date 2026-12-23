@@ -10,7 +10,8 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Phase 1: audit and plan | Done | `docs/ERP_AUDIT_AND_PLAN.md` |
 | Phase 2: roles, campuses, departments, modules, activity log | Done, merged and live; migrations 014 and 015 in production since 23 Dec; school accounts still off | `docs/ROLES_AND_CAMPUSES.md` |
 | Phase 3a: programmes, courses, semesters, CGPA, own names | Done on branch `feat/phase-3a-programmes`; migration 016 not in production | `docs/PROGRAMMES_AND_COURSES.md` |
-| Phases 3b to 3e, 4 to 7 | Not started | Section 7 of the audit |
+| Phase 3b: results approval | Done on branch `feat/phase-3b-results-approval`; migration 017 not in production | `docs/RESULTS_APPROVAL.md` |
+| Phases 3c to 3e, 4 to 7 | Not started | Section 7 of the audit |
 
 ## Study notes, School Box 0.3.2, GradePath Student and school branding (branch `feat/study-notes`, merged and live)
 

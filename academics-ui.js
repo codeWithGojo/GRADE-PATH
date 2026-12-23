@@ -11,7 +11,7 @@
   const button = (text, onClick, className = "secondary") => { const b = node("button", text, { type: "button", className }); b.addEventListener("click", onClick); return b; };
   const cell = (tag, text, props) => node(tag, text === null || text === undefined ? "–" : String(text), props);
   const fmt = n => n === null || n === undefined ? "–" : String(Math.round(n * 100) / 100);
-  let school = null, scheme = null, sheets = [], terms = [], sheet = null, board = null;
+  let school = null, scheme = null, sheets = [], terms = [], sheet = null, board = null, approvalSteps = 0;
 
   function say(message, tone = "") { $("sa-status").textContent = message; $("sa-status").dataset.tone = tone; }
   const setsScheme = () => Boolean(school?.wide?.includes("assessment.manage")), publishes = () => Boolean(school?.permissions?.includes("results.publish"));
@@ -34,6 +34,7 @@
   /* ---------- loading ---------- */
 
   function drawTerms(overview) {
+    approvalSteps = overview.approvalSteps;
     terms = overview.sessions.flatMap(s => s.terms.map(t => ({ id: t.id, name: t.name + ", " + s.name, isCurrent: t.isCurrent })));
     const keep = $("ac-term").value;
     $("ac-term").replaceChildren(...terms.map(t => option(t.id, t.name + (t.isCurrent ? " (current)" : ""))));
@@ -137,6 +138,7 @@
     const editable = sheet.canEdit;
     $("ac-sheet-state").textContent = sheet.term.name + " · " + sheet.class.name + " · " + sheet.subject.name + ". "
       + (sheet.lock.status !== "open" ? "Results are " + sheet.lock.status + "; scores can't change until an admin unlocks them."
+        : sheet.approval ? window.GradePathApprovals.stateText(sheet.approval) + ". These scores can't change unless they are sent back."
         : !sheet.components.length || sheet.components.reduce((s, c) => s + c.maxScore, 0) !== 100 ? "Set up the assessments first."
         : editable ? "Type scores and press Save scores. Leave a box empty for no score yet." : "View only.");
     const head = node("tr");
@@ -166,6 +168,7 @@
     });
     $("ac-score-table").tBodies[0].replaceChildren(...(rows.length ? rows : [(() => { const tr = node("tr"); tr.append(node("td", "No students in this class this session.", { colSpan: sheet.components.length + 3 })); return tr; })()]));
     $("ac-save-scores").hidden = !editable;
+    $("ac-submit-scores").hidden = !editable || !approvalSteps || !sheet.students.some(s => Object.keys(s.scores).length);
     $("ac-box").hidden = !editable;
     if (editable) {
       $("ac-box-component").replaceChildren(...sheet.components.map(c => option(c.id, c.name + " (" + c.maxScore + ")")));
@@ -208,6 +211,13 @@
     await loadSheet();
     say("Saved " + saved.saved + " score" + (saved.saved === 1 ? "" : "s") + (saved.cleared ? " and cleared " + saved.cleared : "") + ".", "success");
   }));
+  $("ac-submit-scores").addEventListener("click", () => attempt(async () => {
+    if (document.querySelector("#ac-score-table .ac-score[data-dirty='1']")) throw new Error("Save the scores you typed first.");
+    const sent = await window.GradePathApprovals.submit(body => api(path("/approvals"), "POST", body), { classId: sheet.class.id, subjectId: sheet.subject.id, termId: sheet.term.id }, sheet.subject.name + ", " + sheet.class.name);
+    if (!sent) return;
+    await loadSheet();
+    say("Submitted for approval.", "success");
+  }));
   $("ac-box-import").addEventListener("click", () => attempt(async () => {
     const component = sheet.components.find(c => c.id === $("ac-box-component").value);
     const result = await api(path("/box-exams"), "POST", { classId: sheet.class.id, subjectId: sheet.subject.id, termId: sheet.term.id,
@@ -237,9 +247,10 @@
     board = await api(withTerm(path("/broadsheet"), { classId }));
     const status = board.lock.status;
     $("ac-lock-state").textContent = board.term.name + " · " + board.class.name + " · " + board.classSize + " students. "
-      + (status === "open" ? "Open: teachers can still change scores." : status === "locked" ? "Locked: no score can change." : "Published: locked, and report cards are final.");
+      + (status === "open" ? "Open: teachers can still change scores." : status === "locked" ? "Locked: no score can change." : "Published: locked, and report cards are final.")
+      + (board.unapproved.length ? " Not approved yet: " + board.unapproved.join(", ") + "." : "");
     $("ac-lock").hidden = !publishes() || status !== "open";
-    $("ac-publish").hidden = !publishes() || status === "published";
+    $("ac-publish").hidden = !publishes() || status === "published" || board.unapproved.length > 0;
     $("ac-unlock").hidden = !publishes() || status === "open";
     const head = node("tr");
     head.append(node("th", "Pos."), node("th", "Name"), ...board.subjects.map(s => node("th", s.name)), node("th", "Subjects"), node("th", "Total"), node("th", "Average"), node("th", ""));

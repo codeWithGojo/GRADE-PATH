@@ -42,7 +42,7 @@ later reversed, couldn't delete their account. Rolling back deletes all programm
 
 ## Known limits
 
-- One person with the publish permission can enter and publish marks. Approval steps come in Phase 3b.
+- One person with the publish permission can enter and publish marks, unless the school sets approval steps (`docs/RESULTS_APPROVAL.md`).
 - A role limited to a faculty doesn't cover the departments inside it. Give the role for each department.
 - Only term names and the head's title can be renamed. Other words come in Phase 3e.
 - No prerequisites, no import of past results, and no official transcript number or seal: the printed record is unofficial.

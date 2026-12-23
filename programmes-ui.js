@@ -121,7 +121,8 @@
     const published = o.status === "published";
     if (o.can.view && !o.ready) box.append(h("p", { className: "notice" }, "Set how courses are marked under Assessment and grades (adding up to 100) before entering marks."));
     box.append(table([["Student", s => [s.fullName, h("span", { className: "help ws-block" }, s.admissionNo)]], ...(o.can.view ? o.components.map(c => [c.name + " (" + c.maxScore + ")", s => mark(s, c), { num: 1 }]) : []), o.can.view && ["Total", s => published ? s.result?.total ?? "–" : h("span", { "data-total": s.studentId }, String(sum(s))), { num: 1 }], published && o.can.view && ["Grade", s => s.result?.grade || "–"], published && o.can.view && ["Points", s => s.result?.points ?? "–", { num: 1 }],
-      o.can.register && o.status === "open" && ["", s => [button("Take off", e => window.confirm("Take " + s.fullName + " off " + o.code + "? Any marks stop counting.") && act(line, () => api(base + "/students", "POST", { studentIds: [s.studentId], remove: true }), "Taken off.", e.currentTarget).then(ok => ok && again()), "quiet")]]].filter(Boolean), o.students, { caption: "Students taking " + o.code, empty: "Nobody is registered yet." }));
+      o.can.register && o.status === "open" && !o.approval && ["", s => [button("Take off", e => window.confirm("Take " + s.fullName + " off " + o.code + "? Any marks stop counting.") && act(line, () => api(base + "/students", "POST", { studentIds: [s.studentId], remove: true }), "Taken off.", e.currentTarget).then(ok => ok && again()), "quiet")]]].filter(Boolean), o.students, { caption: "Students taking " + o.code, empty: "Nobody is registered yet." }));
+    if (o.approval) box.append(h("p", { className: "notice" }, window.GradePathApprovals.stateText(o.approval) + ". " + (published ? "" : "Marks and registrations can't change unless they are sent back, under Approvals.")));
     if (inputs.length) box.append(h("div", { className: "actions" }, button("Save marks", e => act(line, async () => {
       const changed = inputs.filter(i => i.value !== i.dataset.saved), bad = inputs.find(i => !i.checkValidity());
       if (bad) { bad.focus(); throw new Error("Check the highlighted mark: it must be from 0 to " + bad.max + "."); }
@@ -129,7 +130,11 @@
       const r = await api(base + "/scores", "POST", { entries: changed.map(i => ({ studentId: i.dataset.student, componentId: i.dataset.component, score: i.value === "" ? null : Number(i.value) })) });
       for (const i of changed) i.dataset.saved = i.value;
       return plural(r.saved, "mark") + " saved" + (r.cleared ? ", " + r.cleared + " cleared" : "") + ".";
-    }, text => text, e.currentTarget), "primary")));
+    }, text => text, e.currentTarget), "primary"),
+      o.needsApproval ? button("Submit for approval", e => act(line, () => {
+        if (inputs.some(i => i.value !== i.dataset.saved)) throw new Error("Save the marks you typed first.");
+        return window.GradePathApprovals.submit(b => api("approvals", "POST", b), { offeringId: o.id }, o.code);
+      }, x => x === true ? "" : "Submitted.", e.currentTarget).then(x => x && x !== true && reload())) : null));
 
     const move = (state, done, ask) => async e => {
       if (inputs.some(i => i.value !== i.dataset.saved)) { line.say("Save the marks you typed first.", "error"); return; }
@@ -138,10 +143,10 @@
       if (state === "published" && blank) { if (!window.confirm(plural(blank, "student has", "students have") + " no marks. Publish anyway and give them 0?")) return; missing = "fail"; }
       if (await act(line, () => api(base + "/status", "POST", { status: state, missing }), done, trigger)) reload();
     };
-    if (o.can.publish) box.append(h("div", { className: "actions" }, o.status !== "published" ? button("Publish results", move("published", "Published.", "Publish " + o.code + "? Students see their results straight away."), o.canEdit ? "" : "primary") : null, o.status === "open" ? button("Lock marks", move("locked", "Locked.")) : null,
+    if (o.can.publish) box.append(h("div", { className: "actions" }, o.status !== "published" && (!o.needsApproval || o.approval?.status === "approved") ? button("Publish results", move("published", "Published.", "Publish " + o.code + "? Students see their results straight away."), o.canEdit ? "" : "primary") : null, o.status === "open" ? button("Lock marks", move("locked", "Locked.")) : null,
       o.status !== "open" ? button("Reopen", move("open", "Reopened.", published ? "Reopen " + o.code + "? Students stop seeing these results until you publish again." : "")) : null));
     if (o.can.manage) box.append(more("Change the lecturer", form({ submit: "Save lecturer", keep: true, fields: [{ name: "lecturerId", label: "Lecturer", type: "select", value: o.lecturerId || "", options: [["", "No one yet"], ...info.staff.map(s => [s.userId, s.name || s.email || "Staff member"])] }], onsubmit: v => api(base, "POST", v).then(reload) })));
-    if (o.can.register && o.status === "open") {
+    if (o.can.register && o.status === "open" && !o.approval) {
       const { students } = await api("students"), left = students.filter(s => !o.students.some(x => x.studentId === s.id));
       if (left.length) box.append(more("Register students", form({ submit: "Register", fields: [{ name: "studentIds", label: "Students", type: "select", multiple: true, required: true, options: left.map(s => [s.id, s.fullName + " · " + s.admissionNo]) }], onsubmit: v => api(base + "/students", "POST", v).then(again) })));
     }

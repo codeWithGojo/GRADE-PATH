@@ -72,13 +72,15 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
       const staff = await tx.execute(sql`SELECT m.user_id, m.role, u.email, u.display_name FROM gradepath.school_memberships m
         JOIN gradepath.users u ON u.id = m.user_id WHERE m.school_id = ${schoolId} AND m.status = 'active' AND m.role IN ('owner','admin','teacher')
         ORDER BY u.email`);
+      const approvals = (await tx.execute(sql`SELECT (SELECT count(*)::int FROM gradepath.approval_stages) AS steps,
+        EXISTS (SELECT 1 FROM gradepath.result_submissions r JOIN gradepath.terms t ON t.id = r.term_id AND t.is_current WHERE r.status IN ('submitted', 'approved')) AS live`)).rows[0];
       const people = new Map();
       for (const row of staff.rows) {
         if (!people.has(row.user_id)) people.set(row.user_id, { userId: row.user_id, email: access.can("staff.view") ? row.email : "", name: row.display_name || "", roles: [] });
         people.get(row.user_id).roles.push(row.role);
       }
       return {
-        roles, permissions: access.keys, wide: access.keys.filter(key => access.wide(key)), kind: school.kind, modulesOff: school.off, termNames: school.term_names, headTitle: school.head_title || "Principal",
+        roles, permissions: access.keys, wide: access.keys.filter(key => access.wide(key)), kind: school.kind, modulesOff: school.off, termNames: school.term_names, approvals: approvals.steps > 0 || approvals.live, approvalSteps: approvals.steps, headTitle: school.head_title || "Principal",
         campuses: campuses.map(c => ({ id: c.id, name: c.name, isDefault: c.is_default, status: c.status })),
         departments: departments.map(d => ({ id: d.id, name: d.name, kind: d.kind, parentId: d.parent_id })),
         currentTerm: current && { ...current, name: school.term_names[current.number - 1] },

@@ -2,7 +2,18 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: GradePath 2.0, Phase 3a programmes and courses (24 Dec 2026)
+## Latest checkpoint: GradePath 2.0, Phase 3b results approval (24 Dec 2026)
+- **Branch:** `feat/phase-3b-results-approval`, cut from `feat/phase-3a-programmes`. Not merged.
+- **Done:** approval steps set by the school, for class results and courses; nobody approves their own marks or two steps; frozen marks; no publishing
+  without approval; an Approvals tab and settings. See `docs/RESULTS_APPROVAL.md`. This closes audit finding 4 for schools that set steps.
+- **Database:** migration 017 is tested on PGlite, up and down. **Not rehearsed on Neon, not in production.** 016 then 017 must go in before this code.
+- **Checked:** lint 221 files, build, 305 site tests, and three browser scripts (`scripts/e2e-approvals.mjs`, `-institutions`, `-university`), down to 360 px in dark theme.
+- **Not checked:** Neon, load, screen readers. School Box tests weren't run again (no School Box file changed).
+- **Exact next step:** Phase 3c finance on `feat/phase-3c-finance`, cut from this branch (migration 018): discounts, scholarships, refunds and reversals that a
+  second person approves, expenses, vendors, other income, budgets, statements.
+- **Open:** owner decides when to rehearse and apply 016 and 017.
+
+## Earlier checkpoint: GradePath 2.0, Phase 3a programmes and courses (24 Dec 2026)
 - **Branch:** `feat/phase-3a-programmes`, cut from `feat/phase-2-foundation`. Not merged.
 - **Done:** programmes, levels, courses, credit units, registration, course marks, GPA and CGPA, academic record, and a school's own names for terms and the
   head. See `docs/PROGRAMMES_AND_COURSES.md`. Also fixed: an account that had entered marks later locked couldn't be deleted.
