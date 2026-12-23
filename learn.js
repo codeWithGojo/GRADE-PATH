@@ -171,8 +171,8 @@
       .map((story, order) => ({ story, order })).sort((a, b) => eraOrder[a.story.era] - eraOrder[b.story.era] || startYear(a.story.period) - startYear(b.story.period) || a.order - b.order).map(entry => entry.story);
     for (const button of byId("history-eras").querySelectorAll("button")) button.setAttribute("aria-pressed", String(button.dataset.era === filters.era));
     for (const group of byId("history-map").querySelectorAll(".map-region")) group.setAttribute("aria-pressed", String(group.dataset.region === filters.region));
-    const where = filters.region ? " in the " + regionById[filters.region].label.toLowerCase() : "";
-    const when = filters.era ? " from " + eraById[filters.era].label.toLowerCase() : "";
+    const where = filters.region ? filters.region === "national" ? " about the whole country" : " in the " + regionById[filters.region].label.toLowerCase() : "";
+    const when = filters.era ? " from “" + eraById[filters.era].label + "”" : "";
     byId("history-count").textContent = shown.length + (shown.length === 1 ? " story" : " stories") + when + where + ".";
     const items = shown.map((story, index) => {
       const item = el("li", undefined, "story");
@@ -340,15 +340,19 @@
     formula.discipline = byId("formula-discipline").value;
     const topics = visibleTopics();
     if (!topics.some(topic => topic.id === formula.topic)) formula.topic = topics[0]?.id || "";
-    byId("formula-list").replaceChildren(...topics.map(topic => {
+    /* Listed under their topic: physics, chemistry, mathematics, the business subjects, then university ones. */
+    const order = ["Mechanics", "Machines", "Energy", "Properties of matter", "Heat", "Gas laws", "Waves", "Light", "Electricity", "Modern physics", "Chemistry", "Electrochemistry", "Algebra", "Sequences", "Coordinate geometry", "Mensuration", "Commercial arithmetic", "Economics", "Accounts"];
+    const rank = name => { const at = order.indexOf(name); return at < 0 ? order.length : at; };
+    const groups = [...new Set(topics.map(topic => topic.discipline))].sort((a, b) => rank(a) - rank(b));
+    byId("formula-list").replaceChildren(...groups.flatMap(name => [el("li", name, "formula-group"), ...topics.filter(topic => topic.discipline === name).map(topic => {
       const item = el("li");
       const button = GP.clickButton("", () => { formula.topic = topic.id; remember("topic", topic.id); renderFormulaIndex(); if (matchMedia("(max-width: 899px)").matches) byId("formula-detail").scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" }); });
       button.className = "formula-pick";
       button.setAttribute("aria-current", String(topic.id === formula.topic));
-      button.append(el("span", topic.display, "formula-pick-eq"), el("span", topic.title, "formula-pick-title"), el("span", E.levels[topic.level] + " · " + topic.discipline, "formula-pick-meta"));
+      button.append(el("span", topic.display, "formula-pick-eq"), el("span", topic.title, "formula-pick-title"), el("span", E.levels[topic.level], "formula-pick-meta"));
       item.append(button);
       return item;
-    }));
+    })]));
     renderFormulaDetail();
   }
 

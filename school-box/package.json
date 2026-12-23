@@ -1,6 +1,6 @@
 {
   "name": "gradepath-school-box",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "description": "GradePath School Box: offline LAN CBT server and admin app for schools and tutorial centres",
   "type": "module",
@@ -16,7 +16,10 @@
     "dist:portable": "npm run copy-shared && electron-builder --win portable --x64",
     "rebuild:native:electron": "electron-rebuild -f -w better-sqlite3",
     "postinstall": "node scripts/check-native.cjs",
-    "release:win": "npm run copy-shared && electron-builder --win nsis --x64 --publish always"
+    "release:win": "npm run copy-shared && electron-builder --win nsis --x64 --publish always",
+    "student": "electron student/main.mjs",
+    "dist:student": "npm run copy-shared && electron-builder --win nsis --x64 --config student/builder.cjs",
+    "release:student": "npm run copy-shared && electron-builder --win nsis --x64 --config student/builder.cjs --publish always"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",

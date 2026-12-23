@@ -15,7 +15,7 @@ const ONLINE_ONLY = new Set(["schools", "parents", "myschool", "apply", "centres
 const POLICY = "default-src 'self'; script-src 'self'; style-src 'self'; worker-src 'self' blob:; frame-src 'self' about:; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 const HOME = "/workspace";
 
-export function createStudy({ service, assistant, clock = () => Date.now(), siteDir = defaultSite() }) {
+export function createStudy({ service, assistant, brand = null, clock = () => Date.now(), siteDir = defaultSite() }) {
   const tickets = new Map(), sessions = new Map();
   const available = Boolean(siteDir && existsSync(join(siteDir, "index.html")));
   const own = name => fileURLToPath(new URL("../public/study/" + name, import.meta.url));
@@ -76,8 +76,8 @@ export function createStudy({ service, assistant, clock = () => Date.now(), site
   const workKey = student => "study-work-" + student.id;
   app.get("/box-session.js", (request, response) => {
     const work = service.setting(workKey(request.student));
-    const session = { id: request.student.id, name: request.student.name, examPort, base: work?.at || 0, work: work?.data || null };
-    response.type("js").send("window.GradePathBox = " + JSON.stringify(session).replace(/</g, "\\u003c") + ";\n" + readFileSync(own("box-study.js"), "utf8"));
+    const session = { id: request.student.id, name: request.student.name, examPort, base: work?.at || 0, work: work?.data || null, brand: brand?.active() || null };
+    response.type("js").send("window.GradePathBox = " + JSON.stringify(session).replace(/</g, "\\u003c") + ";\n" + readFileSync(own("../brand.js"), "utf8") + readFileSync(own("box-study.js"), "utf8"));
   });
   app.get("/api/box/state", (request, response) => response.json({ open: true }));
   /* Everything the site keeps in the browser, saved for this student so any device picks it up. */

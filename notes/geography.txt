@@ -1,0 +1,184 @@
+@ Geography
+## Map work and practical geography
+# Maps
+A map shows part of the earth's surface on a flat sheet, drawn to scale.
+= Topographical map: Shows natural and man-made features.
+= Choropleth map: Uses shading for density. Isoline map: joins places of equal value. Dot map: one dot for a set number.
+* Every map needs a title, scale, key, direction and frame.
+* Isolines: isohyet (rainfall), isotherm (temperature), isobar (pressure), contour (height), isohel (sunshine), isobath (depth).
+* Large-scale maps (1:25,000) show a small area in detail; small-scale maps (1:1,000,000) show a large area with little detail.
+* Close contours mean a steep slope; wide contours mean a gentle one.
+? Mixing isohyet and isotherm.
+# Scale and measurement
+Scale is the ratio of map distance to ground distance.
+$ Representative fraction: map distance / ground distance (same units)
+$ Ground distance: map distance × scale number
+$ Area on the ground: (map area) × (scale number)²
+$ Gradient: vertical interval / horizontal equivalent
+$ Changing scale: new length = old length × (old scale number / new scale number)
+* 1 : 50,000 means 1 cm stands for 0.5 km. 1 : 100,000 means 1 cm stands for 1 km.
+* Large scale (1 : 10,000) shows small areas in detail; small scale (1 : 1,000,000) shows large areas.
+? Calling 1 : 1,000,000 a large scale.
+# Map reading and interpretation
+Contours and signs tell you the shape of the land and how people use it.
+= Contour: Line joining places of equal height.
+= Bearing: Angle measured clockwise from north.
+* Close contours: steep. Wide: gentle. V pointing uphill: valley. V pointing downhill: spur. Circles rising inward: hill. A gap between two high points: col.
+* Drainage patterns: dendritic (tree-like), trellis, radial, rectangular.
+* Settlement: linear, nucleated, dispersed.
+$ Back bearing: bearing ± 180°
+? Mixing up a valley and a spur.
+# Interpretation of statistical data and diagrams
+Graphs and maps make numbers easier to compare.
+$ Pie chart sector: (value / total) × 360°
+$ Mean monthly temperature: (maximum + minimum) / 2
+$ Annual range of temperature: hottest month − coldest month
+* Line graph: change over time. Bar graph: comparison. Pie chart: shares. Flow chart: movement.
+* Bar graph compares amounts; line graph shows change; pie chart shows shares; dot map shows distribution; choropleth map uses shading; flow map shows movement.
+$ Pie chart angle: (value / total) × 360°
+? Drawing rainfall as a line and temperature as bars. The usual way is the reverse.
+# Elementary surveying
+Surveying measures land so it can be drawn as a map.
+* Chain survey: chain or tape, ranging poles, arrows, cross-staff. Good for small open land.
+* Compass survey: prismatic compass to read bearings; used where there are obstacles.
+* Errors come from slack chain, wrong reading, local magnetic attraction and slopes.
+* Prismatic compass measures bearings; chain or tape measures distance; ranging poles mark points; offsets are short distances at right angles to the chain line.
+? Using a compass near iron objects.
+# Geographic Information System
+A GIS stores, studies and displays data linked to places.
+= GIS: A computer system for capturing, storing, analysing and showing data about locations.
+= Remote sensing: Collecting information about the earth from aircraft or satellites.
+= GPS: Satellites that give exact position.
+* Parts: hardware, software, data, people, methods.
+* Vector data: points, lines, polygons. Raster data: grid cells.
+* Uses: planning, farming, disaster work, transport, census.
+* Raster data is stored as grid cells; vector data as points, lines and polygons. Parts of a GIS: hardware, software, data, people and methods.
+? Taking GPS and GIS as the same.
+## Physical geography
+# The earth as a planet
+The earth rotates daily and goes round the sun yearly.
+= Rotation: Spinning on its axis in 24 hours; causes day and night.
+= Revolution: Movement round the sun in 365¼ days; with the tilt it causes seasons.
+$ Longitude and time: 15° = 1 hour; 1° = 4 minutes
+$ Local time: time at known place ± (difference in longitude ÷ 15) hours
+* Going east, add time; going west, subtract.
+* Tilt 23½° from the upright. Tropic of Cancer 23½° N, Capricorn 23½° S.
+* 21 June: sun overhead at Cancer. 22 December: Capricorn. 21 March and 23 September: equator (equinoxes).
+* Order of planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.
+* International Date Line: about 180°. Cross it going west and you lose a day.
+? Subtracting longitudes on opposite sides of Greenwich. Add them.
+# The earth's crust
+The earth has a crust, mantle and core. Rocks form in three ways.
+= Igneous: From cooled magma: granite, basalt.
+= Sedimentary: From layers of deposits: limestone, sandstone, shale, coal.
+= Metamorphic: Changed by heat or pressure: marble (from limestone), slate (from clay or shale), quartzite (from sandstone), gneiss (from granite).
+* Sial: silica and aluminium (continents). Sima: silica and magnesium (ocean floor).
+* Only sedimentary rocks usually hold fossils, coal and oil.
+* Fold mountains: Andes, Himalayas. Block mountains (horsts) and rift valleys: East Africa. Residual: worn-down hills.
+? Calling marble sedimentary.
+# Volcanism and earthquakes
+Magma and sudden movement in the crust build and shake the land.
+= Focus: Where an earthquake starts. Epicentre: the point on the surface above it.
+= Seismograph: Records earthquakes. Richter scale: measures their size.
+* Intrusive: batholith (largest), laccolith (dome), lopolith (saucer), sill (flat), dyke (upright).
+* Extrusive: volcanic cone, crater, caldera, lava plateau.
+* Main belts: around the Pacific ("Ring of Fire") and the Mediterranean–Himalayan belt.
+* Good effects: fertile soil, hot springs, minerals, tourism. In Nigeria: old volcanoes on the Jos and Biu Plateaus.
+? Mixing sill (along the layers) with dyke (across them).
+# Denudation processes in the tropics
+Denudation wears down the land by weathering, mass movement, erosion and transport.
+= Weathering: Breaking of rock where it stands. Erosion: wearing and carrying away.
+= Karst: Limestone scenery shaped by water.
+* Physical weathering: heating and cooling, frost, salt. Chemical: carbonation, oxidation, hydrolysis, solution. Biological: roots, animals.
+* Rivers. Upper course: V-shaped valley, waterfall, gorge. Middle: meanders. Lower: flood plain, levee, ox-bow lake, delta.
+* Limestone: sink hole, cavern, stalactite (hangs down), stalagmite (grows up), pillar.
+* Desert wind: rock pedestal, zeugen, yardang, dunes (barchan is crescent-shaped, seif is long).
+* Coast: cliff, cave, arch, stack; beach, spit, bar, tombolo.
+? Swapping stalactite and stalagmite: the one with "c" hangs from the ceiling.
+# Water bodies
+Oceans, seas, lakes and rivers cover about 71% of the earth and affect climate, trade and food.
+= Salinity: The amount of salt in water, about 35 parts per thousand on average.
+= Tide: Regular rise and fall of the sea caused mainly by the moon.
+* Largest ocean: Pacific; then Atlantic, Indian, Southern, Arctic.
+* Ocean floor: continental shelf, slope, abyssal plain, trench.
+* Warm currents: Gulf Stream, Guinea, Brazil. Cold: Benguela, Canary, Peru, Labrador.
+* Spring tides: new and full moon. Neap tides: first and last quarter.
+* Salinity rises with evaporation and falls with rain, rivers and melting ice.
+? Calling the Guinea current cold.
+# Weather and climate
+Weather is the state of the air now; climate is the average over about 35 years.
+$ Temperature falls with height: about 6.5 °C per 1000 m (0.65 °C per 100 m)
+* Instruments: thermometer, barometer (pressure), rain gauge, hygrometer (humidity), anemometer (wind speed), wind vane (direction), sunshine recorder. They are kept in or near a Stevenson screen.
+* Rain types: convectional (tropics, afternoon), relief (windward side of mountains), frontal or cyclonic.
+* West Africa: south-west monsoon brings rain; north-east trade wind (harmattan) brings dust. They meet at the ITD.
+* Climates: equatorial (hot and wet all year), tropical continental (wet and dry), desert, Mediterranean (winter rain), monsoon, temperate.
+* Winds are bent right in the north and left in the south (Ferrel's law).
+! Ferrel's law: Moving air is deflected to the right in the northern hemisphere and to the left in the southern hemisphere.
+? Calling the leeward side the wet side. It is the rain shadow.
+# Vegetation
+Climate decides most of the world's plant cover.
+* Tropical rainforest: evergreen, layered, buttress roots (Amazon, Congo). Savanna: grass with trees. Desert: cactus, thorns.
+* Mediterranean: olive, vines. Temperate grassland: prairie, steppe, pampas, veld. Coniferous (taiga): pine, spruce. Tundra: moss and lichen.
+* Forests are lost to farming, logging, fire and building.
+* Tropical rainforest: tall evergreen trees in layers with buttress roots. Savanna: grass with scattered trees that shed leaves. Desert: thorny plants with deep roots.
+? Naming mahogany and iroko as softwoods. They are hardwoods.
+# Soils
+Soil is weathered rock with humus, air, water and living things.
+= Soil profile: Layers from top to bedrock: A, B, C, D.
+= Leaching: Washing down of minerals. Laterization: heavy leaching that leaves iron and aluminium.
+* Factors: parent rock, climate, relief, living things, time.
+* Zonal soils (from climate): laterite, podzol, chernozem. Azonal: alluvial. Intrazonal: peat, saline.
+* Chernozem (black earth) is among the most fertile.
+* Laterite is red, leached soil rich in iron. Chernozem is black, fertile grassland soil. Podzol is grey, acidic soil of cool forests.
+? Saying rainforest soil is rich once cleared. It soon loses its nutrients.
+# Environmental resources, interaction, hazards and conservation
+People use resources and must protect them.
+= Renewable: Can be replaced: forest, water, solar. Non-renewable: petroleum, coal.
+= Conservation: Wise use of resources.
+= Afforestation: Planting trees on new land. Reafforestation: replanting cleared land.
+* Hazards: flood, drought, desert encroachment, gully erosion, oil spill, earthquake.
+* Answers: tree belts (north), drains, terraces, laws, public education.
+* Ecosystem: producers, consumers, decomposers.
+* Renewable resources: water, forests, wind, sun. Non-renewable: coal, oil, tin.
+* Hazards in Nigeria: gully erosion (south-east), desert spread (north), floods, oil spills (Niger Delta).
+? Counting forests as non-renewable.
+## Human and regional geography
+# Population
+Population geography studies how many people there are, where and why.
+$ Density: population / area
+$ Natural increase: birth rate − death rate
+$ Growth: natural increase + net migration
+* High density: fertile land, good climate, work. Low: deserts, mountains, thick forest.
+* Dense parts of Nigeria: south-west, south-east, Kano area.
+* Pyramid with a wide base: many children, a developing country. Narrow base: ageing country.
+* Migration: push factors (war, no jobs) and pull factors (jobs, schools).
+? Reading a wide top as high birth rate.
+# Economic and human geography
+People earn a living and settle where the land and markets allow.
+* Farming: shifting cultivation, bush fallowing, plantation, mixed farming, nomadic herding, market gardening.
+* Industry sites: raw materials (heavy goods), market (bread), power (aluminium), labour, transport, government policy.
+* Transport: road (door to door), rail (bulky), water (cheapest), air (fastest), pipeline (oil).
+* Settlement sites: water, defence, trade, minerals, good soil. Functions: administrative, mining, port, market.
+* World trade: developing countries mostly sell raw materials.
+? Placing bakeries near wheat farms. They are close to the market.
+# Nigeria: physical, population and economic geography
+Nigeria lies between about 4° and 14° N and 3° and 15° E.
+* Area about 923,768 km². Neighbours: Benin (west), Niger (north), Chad (north-east), Cameroon (east).
+* Highest point: Chappal Waddi, about 2,419 m. Highlands: Jos Plateau, Mambilla, Adamawa, Udi, Western Uplands.
+* Rivers: Niger and Benue meet at Lokoja; Kaduna, Sokoto, Cross, Ogun, Imo.
+* Rain falls from over 3,000 mm in the Delta to under 500 mm in the far north.
+* Vegetation from the south: mangrove, freshwater swamp, rainforest, Guinea, Sudan and Sahel savanna; montane on high land.
+* Crops: cocoa (Ondo, Osun), groundnut and cotton (north), rubber (Edo, Delta), oil palm (south-east), yam (Benue).
+* Minerals: petroleum (Niger Delta), coal (Enugu), tin and columbite (Jos), iron ore (Itakpe), limestone (Ewekoro, Nkalagu).
+* Power: Kainji, Jebba and Shiroro dams; Egbin (gas). Ports: Apapa, Tin Can, Lekki, Port Harcourt, Onne, Warri, Calabar.
+? Placing tin in Enugu.
+# ECOWAS
+ECOWAS helps West African countries trade and cooperate.
+~ 28 May 1975: Formed by the Treaty of Lagos.
+* Headquarters: Abuja. Aims: free movement of people and goods, common market, peace.
+* Benefits: larger market, visa-free travel for 90 days, shared projects.
+* Problems: many currencies, language, similar products, unrest, border delays.
+* Mali, Burkina Faso and Niger left in January 2025.
+* The Treaty of Lagos was signed on 28 May 1975; the headquarters is in Abuja. Aims: free trade, free movement and a common currency.
+* Problems: many currencies, language groups, political unrest and similar products.
+? Placing the headquarters in Lagos.

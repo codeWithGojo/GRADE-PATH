@@ -75,6 +75,7 @@
     });
     bar.append(who, note, leave);
     document.body.prepend(bar);
+    window.GradePathBrand?.apply(box.brand, { tokens: "site", logos: ".topbar .wordmark, .sidebar .wordmark" });
     const foot = document.querySelector(".workspace-footer span:last-child");
     if (foot) foot.textContent = "Your work is saved on your school's exam server.";
     if (localStorage.getItem(DIRTY)) save();

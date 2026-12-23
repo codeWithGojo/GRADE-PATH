@@ -577,7 +577,7 @@
 
   /* ---- Activity (admins) ---- */
   const ACTIONS = {
-    "study.settings": "Changed the Study room settings",
+    "study.settings": "Changed the Study room settings", "brand.save": "Changed the school logo and colour",
     "exam.create": "Created an exam", "exam.open": "Opened an exam", "exam.pause": "Paused an exam", "exam.resume": "Resumed an exam", "exam.extend": "Added time", "exam.close": "Closed an exam",
     "student.pause": "Paused a student", "student.resume": "Resumed a student", "student.reset-login": "Reset a student's device", "student.reset-pin": "Gave a student a new PIN",
     "students.import": "Added students", "students.roster": "Updated class lists from GradePath", "questions.import": "Imported questions",
@@ -611,7 +611,47 @@
     drawStudy(await api("/study", { room: $("st-room").checked, assistant: $("st-assistant").checked, perDay: Number($("st-limit").value) }));
     return "Saved.";
   }, "Saving…");
+  /* The school's own look (brand.js). Drawn as you choose, saved only with Save. */
+  let logo = "";
+  const chosenBrand = () => ({ name: $("b-name").value, colour: $("b-colour").value, letters: $("b-letters").value, shape: document.querySelector("[name=b-shape]:checked").value, logo });
+  function previewBrand() {
+    const { brand, problem } = window.GradePathBrand.check({ ...chosenBrand(), name: $("b-name").value.trim() || "Your school" });
+    $("b-clear").hidden = !logo;
+    if (problem) return status("brand-status", problem, true);
+    status("brand-status", "");
+    const button = el("span", { className: "brand-sample", textContent: "Start exam" });
+    button.style.setProperty("--sample", window.GradePathBrand.shades(brand.colour, false).accent);
+    $("b-preview").replaceChildren(window.GradePathBrand.badge(brand), el("span", { className: "school-words" }, el("span", { className: "school-name", textContent: brand.name }), el("small", { textContent: "Powered by GradePath" })), button);
+  }
+  function drawBrand(state) {
+    const saved = state.design || { name: state.schoolName, colour: "#c8102e", shape: "tile", letters: "", logo: "" };
+    $("brand-card").hidden = !can("admin");
+    $("b-name").value = saved.name || ""; $("b-colour").value = saved.colour; $("b-letters").value = saved.letters || ""; logo = saved.logo || ""; $("b-logo").value = "";
+    document.querySelector("[name=b-shape][value=" + saved.shape + "]").checked = true;
+    $("b-on").checked = state.design ? state.design.on : true;
+    $("brand-state").textContent = state.showing ? "Showing" : state.design?.on ? "Saved, not showing" : "GradePath's look"; $("brand-state").className = "pill " + (state.showing ? "on" : state.design?.on ? "warn" : "");
+    $("b-plan").textContent = state.entitled ? "Your GradePath plan covers this until " + new Date(state.until).toLocaleDateString("en-NG", { day: "numeric", month: "long", year: "numeric" }) + "."
+      : state.linked ? "You can design it now. Students will see it once your school has an active GradePath plan."
+      : "You can design it now. Students will see it once this computer is linked to your school's GradePath account and the school has an active plan.";
+    if ($("b-name").value) previewBrand(); else $("b-preview").replaceChildren();
+  }
+  for (const id of ["b-name", "b-colour", "b-letters"]) $(id).addEventListener("input", previewBrand);
+  for (const input of document.querySelectorAll("[name=b-shape]")) input.addEventListener("change", previewBrand);
+  $("b-clear").addEventListener("click", () => { logo = ""; $("b-logo").value = ""; previewBrand(); });
+  $("b-logo").addEventListener("change", () => {
+    const file = $("b-logo").files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.addEventListener("load", () => { logo = String(reader.result); previewBrand(); });
+    reader.readAsDataURL(file);
+  });
+  onSubmit("brand-form", "brand-status", async () => {
+    drawBrand(await api("/brand", $("b-on").checked ? chosenBrand() : { on: false }));
+    return "Saved.";
+  }, "Saving…");
   function loadSettings() {
+    $("brand-card").hidden = true;
+    if (can("admin")) api("/brand").then(drawBrand).catch(failed);
     $("study-card").hidden = true; // shown once filled in, so Save can't switch everything off
     if (can("admin")) api("/study").then(drawStudy).catch(failed);
     $("p-user").value = me.loginId || ""; status("pin-status", "");

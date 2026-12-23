@@ -1,0 +1,59 @@
+/* Study notes and the formula and law sheets. Values come from tokens.css. */
+.notes-bar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 20px; }
+.notes-bar .field { flex: 1 1 200px; max-width: 340px; }
+.notes-progress { display: flex; align-items: center; gap: 10px; margin: 12px 0 18px; }
+.notes-progress progress { width: min(220px, 40vw); accent-color: var(--accent); }
+.notes-layout { display: grid; grid-template-columns: minmax(220px, 290px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.notes-list { position: sticky; top: 84px; max-height: calc(100vh - 110px); overflow: auto; display: grid; gap: 18px; overscroll-behavior: contain; }
+.notes-list h2 { font-weight: 600; font-size: var(--text-sm); color: var(--muted); margin: 0 0 6px; }
+.notes-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.notes-list button { width: 100%; display: flex; justify-content: space-between; gap: 8px; padding: 9px 12px; min-height: 40px; text-align: left; font-weight: 500; border-color: transparent; background: transparent; }
+.notes-list button[aria-current="true"] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; }
+.note-tick { color: var(--accent-ink); }
+.note { display: grid; gap: 20px; scroll-margin-top: 84px; }
+.note header { display: grid; gap: 8px; }
+.note header .eyebrow { margin: 0; }
+.note h2:focus { outline: none; }
+.note-summary { font-size: 1.08rem; max-width: 66ch; }
+.note-parts { display: grid; gap: 22px; }
+.note-block { display: grid; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+.note-block h3 { font-size: 1.05rem; }
+.note-block ul { display: grid; gap: 8px; margin: 0; padding-left: 1.2rem; max-width: 72ch; }
+.note dl, .cram dl, .sheet-grid dl { margin: 0; display: grid; gap: 10px; }
+.note dt, .cram dt, .sheet-grid dt { font-weight: 700; }
+.note dd, .cram dd, .sheet-grid dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.note-definitions dl { grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 14px 24px; }
+.note-formulas dl, dl.note-formulas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.note-formulas div, .cram-formulas div { padding: 10px 12px; border-radius: var(--radius); background: var(--accent-soft); }
+.note-formulas dt, .cram-formulas dt { font-weight: 500; font-size: var(--text-sm); color: var(--muted); }
+.note-formulas dd, .cram-formulas dd { font-size: 1.1rem; font-weight: 600; color: var(--ink); }
+.note-dates dl > div { display: grid; grid-template-columns: minmax(90px, 150px) 1fr; gap: 12px; }
+.note-mistakes li::marker { content: "✕  "; color: var(--accent-ink); }
+dd.is-covered { color: transparent; background: var(--line); border-radius: 6px; cursor: pointer; user-select: none; }
+.note-turn { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.note-turn button { white-space: normal; text-align: left; }
+.cram { display: grid; gap: 26px; }
+.cram > section, .sheet-section { display: grid; gap: 12px; }
+.cram-grid, .sheet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 16px; align-items: start; }
+.cram article, .sheet-grid article { display: grid; gap: 12px; }
+.cram ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 5px; font-size: var(--text-sm); }
+#formula-calculators:not([hidden]) { display: grid; gap: var(--space-5); }
+#formula-sheet { display: grid; gap: 28px; }
+.sheet-subject { max-width: 340px; }
+#formula-sheet[hidden] { display: none; }
+.sheet-grid button { justify-self: start; }
+#formula-views { justify-self: start; }
+.formula-group { margin: 14px 0 6px; font-size: var(--text-sm); font-weight: 700; color: var(--muted); }
+#formula-list > .formula-group:first-child { margin-top: 0; }
+@media (max-width: 899px) {
+  .notes-layout { grid-template-columns: minmax(0, 1fr); }
+  .notes-list { position: static; max-height: 260px; padding: 8px; border: 1px solid var(--line); border-radius: var(--radius); }
+}
+@media (max-width: 480px) { .note-dates dl > div { grid-template-columns: 1fr; gap: 0; } }
+@media print {
+  body:has(#topics:not([hidden])) :is(.sidebar, .topbar, .phone-dock, .notes-bar, .notes-progress, .workspace-footer, .page-heading, .actions, .box-bar) { display: none !important; }
+  .cram-grid { display: block; columns: 2; }
+  .cram article { break-inside: avoid; margin-bottom: 10px; padding: 8px; font-size: 9pt; }
+  .cram-formulas dd { font-size: 10pt; }
+}
+.history-notes-link { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0; }

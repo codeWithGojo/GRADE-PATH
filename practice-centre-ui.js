@@ -559,10 +559,11 @@
 
   const linkLine = h("p", { className: "help pc-link" });
   function drawLink() {
-    linkLine.replaceChildren(...(!saved ? ["This device's storage is full, so new practice may not be kept."] : window.GradePathBox ? ["Saved on this device."] : link === "account" ? ["Saved to your account."] : link === "saving" ? ["Saving to your account…"]
+    linkLine.replaceChildren(...(!saved ? ["This device's storage is full, so new practice may not be kept."] : window.GradePathBox ? ["Saved with your other work on your school's exam server."] : window.GradePathApp ? ["Saved on this computer."] : link === "account" ? ["Saved to your account."] : link === "saving" ? ["Saving to your account…"]
       : link === "waiting" ? ["Saved on this device. We'll save it to your account when you're back online."] : signedIn || owner ? ["Saved on this device."] : ["Saved on this device. ", h("a", { href: "#account" }, "Sign in"), " to keep it on all your devices."]));
   }
-  const ITEMS = [["practise", "Practise", practise], ["mistakes", "Mistakes", mistakes], ["bookmarks", "Bookmarks", bookmarks], ["performance", "Performance", performance], ["leaderboard", "Leaderboard", leaderboard], ["quizzes", "Exam quizzes & my questions", () => {}]];
+  const ITEMS = [["practise", "Practise", practise], ["mistakes", "Mistakes", mistakes], ["bookmarks", "Bookmarks", bookmarks], ["performance", "Performance", performance], ["leaderboard", "Leaderboard", leaderboard], ["quizzes", "Exam quizzes & my questions", () => {}]]
+    .filter(([id]) => id !== "leaderboard" || !(window.GradePathBox || window.GradePathApp)); // the leaderboard needs GradePath online
 
   function draw() {
     document.body.classList.toggle("cbt-active", playing && !page.hidden);
@@ -603,6 +604,15 @@
     if (signedIn) syncSoon();
   }).observe(page, { attributes: true, attributeFilter: ["hidden"] });
   Shared?.packIndex?.().catch(() => {});
+
+  /* Study notes send students here with their topic already chosen. */
+  window.GradePathPractice = { async topic(subject, topic) {
+    window.GP.go("practice");
+    if (!playing) { resultId = ""; openTab = "practise"; }
+    try { await Shared?.loadSubjects?.([subject]); } catch { /* the questions already here still work */ }
+    Object.assign(setup, { subject, topic });
+    if (!playing) draw();
+  } };
 
   open(store.getItem(OWNER_KEY) || "");
   draw();

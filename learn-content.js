@@ -16,6 +16,7 @@
   const history = {
     evidenceTypes: {
       archaeology: { label: "Archaeology", detail: "Excavated objects, sites and scientific dating." },
+      material: { label: "Objects and buildings", detail: "Art, tools, railways, walls and other things people made and used." },
       documentary: { label: "Written records", detail: "Chronicles, letters, treaties and government papers written at or near the time." },
       oral: { label: "Oral tradition", detail: "Histories kept and retold by families, guilds and royal courts." },
       interpretation: { label: "Interpretation", detail: "Historians' readings of the evidence, where views can differ." }

@@ -10,6 +10,7 @@
     fetch("/api/download/school-box").then(response => response.ok ? response.json() : Promise.reject()).then(({ version, size, url }) => {
       if (!/^https:\/\/github\.com\/codeWithGojo\/GRADE-PATH\/releases\/download\//.test(url)) return;
       byId("dl-link").href = url;
+      byId("dl-student").href = url.slice(0, url.lastIndexOf("/") + 1) + "GradePath-Student-Setup-" + version + ".exe"; // same release
       /* Features are listed only once the published version has them. */
       const number = text => text.split(".").reduce((total, part) => total * 1000 + Number(part), 0);
       for (const item of document.querySelectorAll("#download [data-from]")) item.hidden = number(version) < number(item.dataset.from);

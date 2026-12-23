@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="landing.css">
   <link rel="stylesheet" href="cbt.css">
   <link rel="stylesheet" href="practice.css">
+  <link rel="stylesheet" href="notes.css">
   <script src="routes.js" defer></script>
   <script src="core.js" defer></script>
   <script src="retention.js" defer></script>
@@ -42,6 +43,7 @@
   <script src="history-study.js" defer></script>
   <script src="history-extra.js" defer></script>
   <script src="history-peoples.js" defer></script>
+  <script src="history-modern.js" defer></script>
   <script src="history-diagrams.js" defer></script>
   <script src="formulas-more.js" defer></script>
   <script src="languages-content.js" defer></script>
@@ -70,6 +72,7 @@
   <script src="platform-ui.js" defer></script>
   <script src="workspace-kit.js" defer></script>
   <script src="practice-centre-ui.js" defer></script>
+  <script src="notes-ui.js" defer></script>
   <script src="plans-ui.js" defer></script>
   <script src="school-ops-ui.js" defer></script>
   <script src="student-ui.js" defer></script>
@@ -272,7 +275,8 @@
         </header>
         <div class="lp-more-grid">
           <a class="lp-more-card" href="#tutor"><strong>AI Study Pal</strong><span>Explains topics using your own notes and shows its sources.</span><span class="lp-pal-status" id="lp-pal-status" data-state="checking"><span class="lp-dot" aria-hidden="true"></span><span id="lp-pal-status-text">Checking whether Study Pal is on…</span></span></a>
-          <a class="lp-more-card" href="#formulas"><strong>Formula library</strong><span>Symbols, units, worked examples and step-by-step calculators.</span></a>
+          <a class="lp-more-card" href="#topics"><strong>Study notes</strong><span>Summaries, definitions, formulas and must-know points for each JAMB topic.</span></a>
+          <a class="lp-more-card" href="#formulas"><strong>Formula library</strong><span>Formulas and laws by topic, with worked examples and calculators.</span></a>
           <a class="lp-more-card" href="#history"><strong>Nigerian History</strong><span>Source-cited stories across five eras. Drafts awaiting historian review.</span></a>
           <a class="lp-more-card" href="#coding"><strong>AI Testing Lab</strong><span>Catch the bugs in software an AI wrote. No coding needed: just think like a tester.</span></a>
           <a class="lp-more-card" href="#calendar"><strong>Study calendar</strong><span>Assessments, exams and revision sessions in one month view.</span></a>
@@ -307,7 +311,7 @@
         <p>A study workspace for Nigerian students. Your study data stays in this browser unless you sign in and choose to sync it.</p>
       </div>
       <nav aria-label="Product"><h2>Product</h2><a href="#overview">Workspace</a><a href="/demo/student">Student demo</a><a href="/demo/parent">Parent demo</a><a href="#schools">For schools</a><a href="#download">Download for Windows</a><a href="#grades" data-enter="university">CGPA calculator</a><a href="#calendar">Study calendar</a><a href="#tutor">AI Study Pal</a></nav>
-      <nav aria-label="Learning"><h2>Learning</h2><a href="#history">Nigerian History</a><a href="#formulas">Formula library</a><a href="#practice">Practice</a><a href="#coding">AI Testing Lab</a></nav>
+      <nav aria-label="Learning"><h2>Learning</h2><a href="#topics">Study notes</a><a href="#history">Nigerian History</a><a href="#formulas">Formula library</a><a href="#practice">Practice</a><a href="#coding">AI Testing Lab</a></nav>
       <nav aria-label="Official exam resources"><h2>Official resources</h2><a href="https://waeconline.org.ng/e-learning/" target="_blank" rel="noopener noreferrer">WAEC e-Learning</a><a href="https://neco.gov.ng/exams/ssce-internal" target="_blank" rel="noopener noreferrer">NECO SSCE</a><a href="https://ibass.jamb.gov.ng/" target="_blank" rel="noopener noreferrer">JAMB IBASS</a></nav>
       <nav aria-label="Account"><h2>Account</h2><a href="#account">Sign in</a><a href="#account" data-create-account>Create an account</a><a href="#account">Export or delete your data</a></nav>
       <p class="lp-footer-base"><span>© GradePath. Developed by Dev Boyz</span><span>Practice content is original. Exam names belong to their bodies.</span></p>
@@ -351,6 +355,7 @@
           </div>
           <div class="nav-group">
             <p class="nav-label">Learn</p>
+            <a href="#topics">Study notes</a>
             <a href="#history">Nigerian History</a>
             <a href="#formulas">Formula library</a>
           </div>
@@ -382,7 +387,7 @@
       <a href="#school" data-mode-only="secondary" hidden>Results</a>
       <a href="#study">Study</a>
       <a href="#practice">Practice</a>
-      <a href="#history">Learn</a>
+      <a href="#topics">Notes</a>
     </nav>
 
     <dialog id="profile-sheet" class="phone-sheet" aria-label="Menu">
@@ -994,6 +999,16 @@
           </div>
         </section>
 
+        <!-- Study notes (content: notes/*.txt → /notes/<subject>.json; rendering: notes-ui.js) -->
+        <section class="page" id="topics" aria-labelledby="topics-heading" hidden>
+          <div class="page-heading">
+            <p class="eyebrow">Learn · JAMB 2027 syllabus</p>
+            <h1 id="topics-heading" tabindex="-1">Study notes</h1>
+            <p>A short summary of each topic, with the definitions, laws, formulas and facts to know by heart. Use the cram sheet the week before your exam.</p>
+          </div>
+          <div id="notes-host"></div>
+        </section>
+
         <!-- Nigerian History (content: learn-content.js → history; rendering: learn.js) -->
         <section class="page learn-page" id="history" aria-labelledby="history-heading" hidden>
           <header class="learn-hero">
@@ -1016,6 +1031,7 @@
             </div>
           </div>
           <div class="evidence-key" id="evidence-key" aria-label="Kinds of evidence"></div>
+          <p class="history-notes-link"><strong>Writing JAMB History or Government?</strong> <button type="button" data-notes-subject="history">Read the History topics</button> <button type="button" data-notes-subject="government">Read the Government topics</button></p>
           <ol class="history-timeline" id="history-timeline" aria-label="Stories in time order"></ol>
           <section class="card languages-card" aria-labelledby="languages-heading">
             <p class="eyebrow">Languages of Nigeria</p>
@@ -1041,10 +1057,13 @@
         <!-- Formula library (content: learn-content.js → engineering; maths: learn-core.js) -->
         <section class="page learn-page" id="formulas" aria-labelledby="formulas-heading" hidden>
           <div class="page-heading">
-            <p class="eyebrow">Learn · Engineering &amp; physics</p>
+            <p class="eyebrow">Learn · Formulas and laws</p>
             <h1 id="formulas-heading" tabindex="-1">Formula library</h1>
-            <p>Principles and formulas for secondary school and university. Each one explains its symbols, units and assumptions, shows a worked example, and lets you solve it with your own numbers.</p>
+            <p>Formulas and laws grouped under their topics, for revision. The calculators explain each symbol, show a worked example and solve it with your own numbers.</p>
           </div>
+          <div class="level-switch" id="formula-views" role="group" aria-label="What to show"></div>
+          <div id="formula-sheet"></div>
+          <div id="formula-calculators" hidden>
           <div class="formula-controls">
             <div class="level-switch" id="formula-levels" role="group" aria-label="Learner level"></div>
             <label class="field">Discipline <select id="formula-discipline"></select></label>
@@ -1052,6 +1071,7 @@
           <div class="formula-layout">
             <nav class="formula-index" aria-label="Formulas"><ul id="formula-list"></ul></nav>
             <article class="card formula-detail" id="formula-detail"></article>
+          </div>
           </div>
         </section>
 
@@ -1077,6 +1097,11 @@
               </section>
             </div>
             <div class="stack">
+              <section class="card" data-from="0.3.2" aria-labelledby="dl-student-title" hidden>
+                <h2 id="dl-student-title">GradePath Student</h2>
+                <p>For a student's own computer. Read the notes, practise and take JAMB mocks with no internet, and join your school's exams on its Wi-Fi.</p>
+                <p><a class="button" id="dl-student" href="https://github.com/codeWithGojo/GRADE-PATH/releases/latest" rel="noopener">Download GradePath Student</a></p>
+              </section>
               <section class="card">
                 <h2>What's inside</h2>
                 <ul class="schools-list">
@@ -1085,6 +1110,7 @@
                   <li data-from="0.3.0" hidden>Results by subject, with marked papers for corrections</li>
                   <li data-from="0.3.0" hidden>A Study room with practice, notes, formulas and history</li>
                   <li data-from="0.3.0" hidden>A study assistant: AI answers when connected, library answers offline</li>
+                  <li data-from="0.3.2" hidden>Study notes for 16 JAMB subjects, with laws, formulas and a cram sheet</li>
                 </ul>
                 <p class="help">Practice questions are GradePath originals. Many are drafts no teacher has reviewed yet, and they are labelled.</p>
               </section>

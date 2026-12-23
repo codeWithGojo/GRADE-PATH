@@ -11,3 +11,7 @@
 @media (prefers-color-scheme: dark) { .locked { background: #151619; color: #ededf0; } .locked a { color: #92bff8; } }
 /* The online site shows a plan here; on the exam server there are none. */
 #ai-mode-status { display: none !important; }
+/* The school's own badge and name, in place of GradePath's logo. */
+.school-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.school-badge { flex: none; width: 38px; height: 38px; object-fit: contain; }
+.school-words { display: grid; min-width: 0; line-height: 1.2; } .school-name { font-weight: 700; } .school-words small { font-size: .72rem; opacity: .75; }

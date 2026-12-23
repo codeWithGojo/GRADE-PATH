@@ -127,7 +127,18 @@ export function createInstitutionBilling(tenancy, payment, fetcher, { mailer = n
       return { limit, used: count };
     });
   }
-  const limits = { check: (tx, schoolId, quota, amount) => check(tx, "school", schoolId, quota, amount), checkCentre: (tx, centreId, quota, amount) => check(tx, "centre", centreId, quota, amount), checkOrganisation: (tx, orgId, quota, amount) => check(tx, "organisation", orgId, quota, amount) };
+  /* Until when a school (or its organisation) may show its own logo on School Box: the end of the paid or trial period plus
+     any grace. null without an active plan. */
+  async function brandingUntil(tx, schoolId) {
+    return elevated(tx, async () => {
+      const link = await one(tx, sql`SELECT organisation_id FROM gradepath.organisation_schools WHERE school_id = ${schoolId} AND status = 'active'`);
+      const plans = [await planInForce(tx, "school", schoolId), link && await planInForce(tx, "organisation", link.organisation_id)];
+      if (plans[0].status.state === "suspended") return null;
+      const ends = plans.filter(p => p?.status.active).map(({ sub }) => sub.periodEnd + (sub.trial || sub.cancelAtEnd ? 0 : graceDays * DAY));
+      return ends.length ? Math.max(...ends) : null;
+    });
+  }
+  const limits = { brandingUntil, check: (tx, schoolId, quota, amount) => check(tx, "school", schoolId, quota, amount), checkCentre: (tx, centreId, quota, amount) => check(tx, "centre", centreId, quota, amount), checkOrganisation: (tx, orgId, quota, amount) => check(tx, "organisation", orgId, quota, amount) };
 
   /* ---------- customer view ---------- */
 

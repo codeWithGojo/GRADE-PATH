@@ -159,7 +159,8 @@
     schools: '<path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-5h4v5M9 11h.01M15 11h.01"/>',
     centres: '<rect x="3" y="4" width="8" height="6" rx="1"/><rect x="13" y="4" width="8" height="6" rx="1"/><rect x="3" y="14" width="8" height="6" rx="1"/><rect x="13" y="14" width="8" height="6" rx="1"/>',
     download: '<path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/>',
-    formulas: '<path d="M14 4h-2.5a2 2 0 0 0-2 1.7L7.5 19a2 2 0 0 1-2 1.7H4M7 10h7M15 13l5 6m0-6-5 6"/>'
+    formulas: '<path d="M14 4h-2.5a2 2 0 0 0-2 1.7L7.5 19a2 2 0 0 1-2 1.7H4M7 10h7M15 13l5 6m0-6-5 6"/>',
+    topics: '<path d="M6 4h9l4 4v12H6zM15 4v4h4M9 12h7M9 16h5"/>',
   };
   document.querySelectorAll(".nav a, .phone-dock a").forEach(anchor => {
     const shape = icons[anchor.hash.slice(1)]; if (!shape) return;

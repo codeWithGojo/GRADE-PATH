@@ -5,7 +5,7 @@ import { runInNewContext } from "node:vm";
 
 const context = { globalThis: {} };
 context.globalThis = context;
-for (const file of ["learn-core.js", "learn-content.js", "history-study.js", "history-extra.js", "history-peoples.js", "history-diagrams.js", "formulas-more.js", "languages-content.js"]) {
+for (const file of ["learn-core.js", "learn-content.js", "history-study.js", "history-extra.js", "history-peoples.js", "history-modern.js", "history-diagrams.js", "formulas-more.js", "languages-content.js"]) {
   runInNewContext(await readFile(new URL("../" + file, import.meta.url), "utf8"), context);
 }
 const { solve, inputsFor, solvers, format } = context.GradePathLearnCore;
@@ -61,7 +61,7 @@ test("every formula topic is complete, calculable and consistent with its worked
     assert.ok(solvers.includes(topic.id), topic.id + " has a solver");
     for (const key of ["title", "display", "principle", "discipline", "explanation"]) assert.ok(topic[key], topic.id + " has " + key);
     assert.ok(topic.symbols.length >= 3 && topic.symbols.every(symbol => symbol.symbol && symbol.name && symbol.unit && symbol.unitName));
-    assert.ok(topic.assumptions.length > 0 && topic.sources.length > 0 && topic.practice.answer && topic.practice.explanation);
+    assert.ok(topic.assumptions.length > 0 && topic.sources.length > 0 && topic.practice.answer && topic.practice.explanation, topic.id + " assumptions, sources and practice");
     assert.ok(["draft", "reviewed"].includes(topic.review.status));
     if (topic.level === "university") assert.ok(topic.derivation?.length >= 3, topic.id + " has a derivation");
     for (const target of topic.solveFor) for (const symbol of inputsFor(topic.id, target, topic.solveFor)) {
@@ -118,7 +118,7 @@ test("draft language courses exist, are labelled as drafts and cover the starter
 test("every history story has full study notes, a draft label and valid era and region", () => {
   const study = context.GradePathHistoryStudy;
   const eras = new Set(history.eras.map(era => era.id)), regions = new Set(history.regions.map(region => region.id));
-  assert.ok(history.stories.length >= 31, "12 original + 8 new + 11 peoples");
+  assert.ok(history.stories.length >= 53, "12 original + 8 new + 11 peoples + 22 more");
   for (const id of ["urhobo", "isoko", "ogoni", "ikwerre"]) assert.ok(history.stories.some(story => story.id === id), id + " story requested by the owner");
   assert.equal(new Set(history.stories.map(story => story.id)).size, history.stories.length, "unique ids");
   for (const story of history.stories) {
@@ -147,7 +147,7 @@ test("history diagrams point at real stories and connect real boxes", () => {
 });
 
 test("the formula library is large, and every practice answer is recomputed by its calculator", () => {
-  assert.ok(engineering.topics.length >= 40, "at least 40 formulas, got " + engineering.topics.length);
+  assert.ok(engineering.topics.length >= 78, "at least 78 formulas, got " + engineering.topics.length);
   const checked = engineering.topics.filter(topic => topic.practice.check);
   assert.ok(checked.length >= 30);
   for (const topic of checked) {

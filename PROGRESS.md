@@ -2,12 +2,22 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: Self-Practice Centre (23 Dec 2026)
-- **Branch:** `feat/self-practice-centre`, pull request 30. Not merged.
+## Latest checkpoint: study notes, student app, school branding (23 Dec 2026)
+- **Branch:** `feat/study-notes`, cut from `main`. Not merged. School Box is set to 0.3.2 but **not tagged or released**.
+- **Done:** study notes, formulas and laws by topic, 22 more history stories, all in School Box too; the assistant searches the notes offline;
+  GradePath Student (`school-box/student`); a school's own badge, name and colour. See `docs/STUDENT_APP_AND_BRANDING.md`.
+- **Database:** no migration. `server/devices.mjs` now also sends `brandingUntil` to linked boxes.
+- **Checked:** lint (208 files), build, 276 site tests, 87 School Box tests (the desktop-window test was skipped); the student installer was built here and its self-check passed; notes, a full 180-question mock, joining a box and the school look tried in the running app. The School Box 0.3.2 installer was not built here.
+- **Exact next step:** owner tries it, then says whether to merge to `main` and push tag `school-box-v0.3.2` (publishes both installers).
+- **Open:** no school plan is on sale, so no school can switch branding on yet (prices are the owner's); notes for nine subjects; teacher and historian review;
+  the student app holds the same draft questions as School Box, so a school that sets exams from the built-in bank shares them with students who practise.
+
+## Earlier checkpoint: Self-Practice Centre (23 Dec 2026)
+- **Branch:** `feat/self-practice-centre`, pull request 30, merged into `main` (`16f9196`) at the owner's request on 23 Dec 2026 and live. To undo: revert that merge commit.
 - **Done:** practice sets, timer, results, mistake notebook, bookmarks, performance, account sync, and an opt-in school and class leaderboard. See `docs/PRACTICE_CENTRE.md`.
 - **Database:** migration 013 is written and tested on in-process Postgres (PGlite) only. Not applied to any Neon database.
 - **Checked:** lint, 272 tests, build; the screens at 375 and 1280 px, light and dark, signed out and signed in, on a local server.
-- **Exact next step:** owner reviews pull request 30 and decides on merging. Then rehearse migrations 010 to 013 on a Neon branch.
+- **Exact next step:** rehearse migrations 010 to 013 on a Neon branch (owner). Start new work on a new branch from `main`.
 - **Open:** when to apply 010 to 013 in production (sync and the leaderboard wait for it); teacher review of the draft questions.
 
 ## Earlier checkpoint: public demo dashboards (22 Dec 2026)

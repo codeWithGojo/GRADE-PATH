@@ -111,3 +111,8 @@ dialog > * + * { margin-top: var(--space-4); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 @media (forced-colors: active) { .pill, .card, button { border: 1px solid; } .bar-fill { forced-color-adjust: none; } }
 @media print { :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #000; --muted: #333; --line: #999; } .card { box-shadow: none; } }
+/* A school's own badge and name (brand.js), in place of GradePath's logo. */
+.school-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.school-badge { flex: none; width: 36px; height: 36px; object-fit: contain; }
+.school-words { display: grid; min-width: 0; line-height: 1.2; } .school-name { overflow: hidden; color: var(--ink); font-weight: 700; text-overflow: ellipsis; }
+.school-words small { font-size: var(--text-xs); font-weight: 500; }

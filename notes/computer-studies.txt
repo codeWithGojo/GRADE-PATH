@@ -1,0 +1,256 @@
+@ Computer Studies
+## Computers and data
+# History of computing
+Counting tools slowly grew into today's computers.
+~ 1642: Pascal's adding machine.
+~ 1801: Jacquard's loom uses punched cards.
+~ 1822: Charles Babbage designs the difference engine; later the analytical engine.
+~ 1890: Hollerith's machine counts the US census.
+~ 1946: ENIAC, a large electronic computer.
+* Babbage: father of the computer. Ada Lovelace: often called the first programmer. Napier: bones and logarithms.
+* Generations: 1st vacuum tubes, 2nd transistors, 3rd integrated circuits, 4th microprocessors, 5th artificial intelligence.
+* Abacus: early counting frame. Slide rule: Oughtred. Leibniz: machine that could multiply. UNIVAC (1951): early computer sold for business. EDVAC: stored-program design linked to von Neumann.
+* Each generation became smaller, faster, cheaper and more reliable.
+? Swapping transistors and integrated circuits.
+# Classification of computing devices
+Computers are grouped by size, purpose and type of data.
+= Analog: Measures changing quantities (speedometer). Digital: counts separate values. Hybrid: both.
+* Size, biggest first: supercomputer, mainframe, minicomputer, microcomputer.
+* Purpose: general-purpose and special-purpose.
+* Microcomputers: desktop, laptop, tablet, smartphone. Special-purpose: ATM, traffic light controller, digital watch.
+* A hospital heart monitor and a petrol pump are examples of hybrid devices.
+? Calling a mainframe the most powerful. The supercomputer is.
+# Overview of computing systems
+A system has hardware, software and people.
+= Hardware: Parts you can touch. Software: programs. Firmware: programs stored in ROM.
+= CPU: Has the control unit, arithmetic and logic unit, and registers.
+= RAM: Temporary memory, lost when power goes. ROM: permanent memory.
+* Input: keyboard, mouse, scanner, microphone. Output: monitor, printer, speaker. Storage: hard disk, SSD, flash drive.
+* System software: operating system, translators, utilities. Application software: word processor, games.
+$ Storage: 8 bits = 1 byte; 1024 bytes = 1 KB; 1024 KB = 1 MB; 1024 MB = 1 GB
+= Bus: Path that carries data between parts. Register: very fast store inside the CPU. Cache: fast memory between CPU and RAM.
+* Machine cycle: fetch, decode, execute, store. CPU speed is measured in hertz (GHz).
+* The operating system manages memory, files, devices and users. Examples: Windows, Linux, macOS, Android.
+? Calling the monitor the CPU.
+# Data and information
+Data are raw facts. Information is data that has been processed.
+$ Binary to denary: 1011₂ = 8 + 0 + 2 + 1 = 11
+$ Hexadecimal digit: 4 binary digits
+* Hex: A 10, B 11, C 12, D 13, E 14, F 15.
+* Logic gates: AND (all 1 gives 1), OR (any 1 gives 1), NOT (reverses), NAND and NOR (opposites of AND and OR), XOR (different gives 1).
+* Good information is accurate, timely, complete and relevant.
+* Data processing steps: collect, prepare, input, process, output, store.
+$ Denary to binary: divide by 2 repeatedly and read the remainders from bottom to top
+$ Octal digit: 3 binary digits
+* Example: 13₁₀ = 1101₂ = 15₈ = D₁₆.
+? Mixing data and information.
+## Using software
+# Word processing package
+Used to type, edit, format and print documents.
+* Examples: Microsoft Word, LibreOffice Writer, Google Docs.
+* Shortcuts: Ctrl+C copy, X cut, V paste, Z undo, S save, P print, B bold, A select all.
+* Mail merge joins one letter to a list of names.
+* Features: insert, delete, find and replace, spelling check, tables, headers and footers, page numbers, mail merge.
+* Justified text is straight at both edges. Portrait is tall; landscape is wide.
+? Mixing Save (same file) with Save As (new name or place).
+# Spreadsheet package
+A spreadsheet arranges data in rows and columns and does calculations by itself when figures change. It is used for results, budgets, payroll and charts.
+= Cell: Where a row and a column meet, such as B3.
+$ Add a range: =SUM(A1:A10)
+$ Average: =AVERAGE(A1:A10)
+$ Decision: =IF(A1>=50,"Pass","Fail")
+* Formulas start with =. $A$1 is absolute and doesn't change when copied; A1 is relative.
+* Columns have letters; rows have numbers.
+= Worksheet: One page of cells. Workbook: a file holding one or more worksheets. Range: a group of cells such as A1:B5.
+$ Count numbers: =COUNT(A1:A10)
+$ Largest and smallest: =MAX(A1:A10), =MIN(A1:A10)
+* Charts: bar and column compare, line shows change, pie shows shares of a whole.
+? Leaving out the equals sign.
+# Database package
+Stores related data so it can be searched.
+= Field: One item, such as surname. Record: all fields for one person. File (table): all records.
+= Primary key: A field that identifies each record uniquely. Foreign key: links to another table.
+* Models: relational, hierarchical, network. Objects: table, query, form, report.
+* Examples: Microsoft Access, MySQL, Oracle.
+= Query: A question asked of a database. Form: screen for entering data. Report: result laid out for printing.
+* Benefits over paper: fast search, less repeated data, sharing, security.
+* A relationship can be one-to-one, one-to-many or many-to-many.
+? Swapping record and field.
+# Graphics package
+A graphics package is used to draw, edit and combine pictures for logos, posters, cards and books.
+* Examples: CorelDRAW, Photoshop, Paint, Illustrator.
+* Vector pictures stay sharp when enlarged; bitmap pictures don't.
+* File types: JPEG, PNG, GIF, BMP.
+= Pixel: The smallest dot of a picture on a screen. Resolution: number of pixels.
+* Tools: pointer, crop, brush, eraser, fill, text, zoom, layers.
+* Screens mix red, green and blue (RGB); printers use cyan, magenta, yellow and black (CMYK).
+? Naming Photoshop as a word processor.
+# Presentation package
+A presentation package makes slides with text, pictures, sound and video to support a talk in class, business or worship.
+* Examples: PowerPoint, Keynote, Google Slides.
+* Transition: change between slides. Animation: movement of things on a slide. F5 starts the show.
+= Slide: One page of a presentation. Template: a ready-made design.
+* Views: normal, slide sorter, notes page, slide show. Esc ends the show.
+* Good slides: few words, large text, clear pictures, one idea each.
+? Mixing transition with animation.
+# Web design package
+Web design packages help people build websites. A website is a set of linked pages, and its first page is the home page.
+* Examples: Dreamweaver, WordPress, FrontPage. Languages: HTML (structure), CSS (look), JavaScript (action).
+$ Basic page: <html><head><title>…</title></head><body>…</body></html>
+* Link tag: a. Picture tag: img. Paragraph: p. Biggest heading: h1.
+= Hyperlink: Text or a picture that opens another page. Web server: computer that stores and sends web pages.
+* A static page shows the same content to everyone; a dynamic page changes with data or the user.
+* To publish a site: buy a domain name, get hosting, upload the files.
+? Calling HTML a programming language. It is a mark-up language.
+## Managing files and machines
+# Concept of computer files
+A file is a named collection of related data.
+* Structure, small to large: bit, byte (character), field, record, file, database.
+* Organization: serial, sequential, indexed sequential, random (direct).
+* Access: serial, sequential, random. Files: master, transaction, reference.
+* Serial files keep records in order of arrival; sequential files keep them in key order.
+* A transaction file is used to update a master file. Payroll suits sequential access; airline booking suits random access.
+? Thinking a tape allows random access. It is sequential.
+# Handling computer files
+Files can be created, opened, saved, renamed, copied, moved and deleted.
+= Backup: A second copy kept in case of loss.
+* Extensions: .docx Word, .xlsx Excel, .pptx PowerPoint, .txt text, .pdf portable document.
+* Security: backup, password, antivirus, access rights. Dangers: overwriting, deletion, corruption.
+* A folder (directory) groups files. A path shows where a file is, such as C:\School\result.xlsx.
+* A deleted file usually goes to the Recycle Bin first. Compressing (zip) makes files smaller.
+? Keeping the backup on the same disk.
+# Booting and shutting down
+Booting is the process by which a computer starts, tests itself and loads the operating system from disk into memory.
+= Cold boot: Starting from off. Warm boot: restarting while on.
+= POST: Power-on self-test.
+* Shut down from the menu so files aren't damaged.
+* Order: power on, POST, BIOS or UEFI finds the boot disk, operating system loads, desktop or login appears.
+* Ctrl+Alt+Del or Restart gives a warm boot.
+* Shutting down properly closes files, saves settings and protects the disk.
+? Swapping cold and warm booting.
+# Computer maintenance
+Maintenance is the regular care that keeps hardware and software working well and helps prevent breakdown and loss of data.
+* Hardware: remove dust, keep dry, use a UPS. Software: update, scan for viruses, clear unused files.
+* Types: preventive and corrective.
+* Tools: soft brush, blower, screwdriver set, lint-free cloth, anti-static strap.
+* If it won't start: check power and cables, listen for beeps, test the RAM and monitor.
+* A UPS gives short-time power when supply fails, so work can be saved.
+? Cleaning a machine while it is on.
+# Computer room management
+A computer room must be clean, cool, safe and well arranged so that people work in comfort and machines last.
+* Needs: air flow, steady power, dust-free floor, safe cables, good chairs, fire extinguisher.
+* Don't eat or drink there. Sit upright with eyes level with the top of the screen.
+= Ergonomics: Fitting the work place to the person to avoid strain.
+* Health risks: eye strain, back pain, wrist pain (RSI). Rest your eyes often.
+* Use a CO₂ or dry powder extinguisher for electrical fires. Lock the room and keep a user log.
+? Using water on an electrical fire.
+## Networks and communication
+# Communication systems and applications of ICT
+ICT sends and handles information over distance.
+* Broadcasting: radio, TV. Telecommunication: phone, satellite. Data networks: internet, GPS.
+* Uses: banking (ATM), e-learning, hospitals, traffic control, elections, e-commerce.
+= ATM: Automated Teller Machine.
+* Direction: simplex (one way, TV), half-duplex (one at a time, walkie-talkie), full-duplex (both at once, phone).
+* GSM: Global System for Mobile communication. GPS: Global Positioning System.
+* Good effects: speed, jobs, access. Bad effects: fraud, addiction, loss of some jobs.
+? Calling TV two-way communication.
+# Networking
+A network joins computers to share data and devices.
+= LAN: Small area. MAN: city. WAN: country or world. PAN: around a person.
+= Protocol: Rules for communication, such as TCP/IP.
+* Shapes: bus, star, ring, mesh, tree. In a star, failure of the hub or switch stops the network.
+* Devices: switch, hub, router (joins networks), modem, bridge, repeater.
+* Star uses a central device; bus uses one main cable; ring passes data round; mesh gives many paths and is most reliable.
+* Client-server has a central server; peer-to-peer gives all computers equal status.
+* Benefits: share files, printers and internet. Risks: viruses, hacking, cost.
+? Placing the internet under LAN. It is a WAN.
+# World Wide Web, internet and e-mail
+The internet is the network; the Web is a service on it.
+= URL: Address of a web page. Browser: program to view pages. HTTP: rules for moving web pages.
+* The Web was invented by Tim Berners-Lee (1989). ARPANET came first (1969).
+* E-mail address: username@domain. Cc: copy. Bcc: hidden copy.
+* Domains: .com, .edu, .gov, .org, .ng.
+= ISP: Internet Service Provider. Search engine: finds pages by keyword, such as Google or Bing.
+* Read a URL: https:// is the protocol, www.jamb.gov.ng is the domain, and the rest is the path.
+* HTTPS is the safe form of HTTP. Uploading sends; downloading receives.
+? Taking the internet and the Web as the same.
+# Cables and connectors
+Wires join computers to power, devices and networks.
+* Network cables: twisted pair (RJ-45), coaxial, fibre-optic (light, fastest).
+* Ports: USB, HDMI and VGA (display), Ethernet, audio jack.
+* Power cable carries electricity; data cable carries signals. Wireless links: Wi-Fi, Bluetooth, infrared.
+* USB is a serial port used for most devices. Older ports: parallel (printer), PS/2 (keyboard and mouse).
+? Using RJ-11 (telephone) for a network. It is RJ-45.
+## Programming
+# Programming languages
+A program is a set of instructions that tells a computer what to do. Languages range from machine code, close to the hardware, to high-level languages, close to English.
+= Machine language: 0s and 1s, run directly. Assembly: short codes (mnemonics).
+= Compiler: Translates the whole program at once. Interpreter: line by line. Assembler: translates assembly.
+* Generations: 1st machine, 2nd assembly, 3rd high-level, 4th query languages (SQL), 5th AI languages (Prolog).
+* Low-level: fast and saves memory, but hard to write and tied to one machine. High-level: easy and portable, but needs translation.
+* Source code is what the programmer writes; object code is the translated form.
+* Good programs are correct, clear, efficient and easy to maintain.
+? Swapping compiler and interpreter.
+# High level languages and BASIC
+High-level languages look more like English and run on many machines.
+* FORTRAN: science. COBOL: business. Pascal: teaching. BASIC: beginners. C, Java, Python: general.
+* BASIC words: LET, INPUT, PRINT, READ and DATA, IF…THEN, FOR…NEXT, GOTO, REM (comment), END.
+$ Loop example: FOR I = 1 TO 5: PRINT I: NEXT I (prints 1 to 5)
+* BASIC operators: * times, / divide, ^ power. Names of text variables end with $.
+$ Average program: 10 INPUT A, B: 20 LET C = (A + B) / 2: 30 PRINT C: 40 END
+$ BASIC square root: SQR(X); whole-number part: INT(X)
+* Numeric variable: A. String variable: N$. Order: brackets, ^, * and /, + and −.
+? Writing x for times.
+# Algorithms, flowcharts and program development
+An algorithm is a list of steps that solves a problem.
+* Flowchart shapes: oval start/stop, parallelogram input/output, rectangle process, diamond decision, circle connector.
+* Development: define the problem, design, code, test and debug, document, maintain.
+* Errors: syntax (grammar), logic (wrong answer), runtime (crash).
+* Building blocks: sequence, selection, repetition.
+= Pseudocode: Program steps written in plain structured words.
+* A good algorithm is clear, ends after a number of steps and gives the right output.
+* Example: to find the larger of A and B – start, input A and B, is A > B? yes print A, no print B, stop.
+? Using a rectangle for a decision.
+# Artificial intelligence
+AI makes machines do tasks that need human thinking.
+= Expert system: A program that gives advice like a specialist; it has a knowledge base and an inference engine.
+= Machine learning: Learning from data.
+* Uses: speech, translation, medical help, fraud checks, games.
+* Concerns: bias, job loss, privacy, wrong answers.
+* Branches: machine learning, robotics, expert systems, natural language processing, computer vision.
+* John McCarthy named the field in 1956. Alan Turing proposed the Turing test.
+? Thinking AI is always right.
+# Fundamentals of robotics
+Robots are machines that sense, decide and act.
+* Parts: sensors, controller, actuators (motors), power supply, body.
+* Uses: factories, surgery, space, bomb disposal, farming.
+* Types: industrial arm, mobile, humanoid, drone, medical.
+* Good: accurate, tireless, safe for dangerous work. Bad: costly, may replace workers, needs skilled care.
+? Swapping sensors (take in) and actuators (move).
+## Computers and society
+# Ethical issues
+Ethics are the rules of right and wrong in using computers. They protect owners, users and the public.
+= Copyright: Right of a creator over a work. Piracy: illegal copying. Plagiarism: passing off someone's work as yours.
+* Don't hack, spread false news, or share private data.
+* Offences: hacking, software piracy, plagiarism, cyberbullying, pornography, identity theft, spreading false news.
+* Respect: use licensed software, name your sources, ask before sharing pictures, keep passwords secret.
+* Nigeria's Cybercrimes Act was passed in 2015.
+? Thinking anything online is free to use.
+# Computer security and cyber risks
+Security protects data, machines and people.
+= Virus: Copies itself by attaching to files. Worm: spreads by itself. Trojan horse: hides in a useful program. Spyware: watches secretly. Ransomware: locks files for money.
+= Phishing: Fake messages that steal details.
+= Firewall: Blocks unwanted network traffic.
+* Protect with antivirus, updates, strong passwords, backups and encryption.
+* Signs of a virus: slow machine, strange messages, missing files, programs opening by themselves.
+* Strong password: long, with mixed letters, numbers and signs, different for each account. Two-factor login adds a second check.
+* Don't open unknown attachments, share a PIN or OTP, or use untrusted flash drives.
+* Other risks: theft, fire, power surge, human error.
+? Saying a firewall removes viruses.
+# Careers in computing
+Computing offers work in design, programming, support, teaching and research. Each career needs its own skills and training.
+* Systems analyst: studies needs and designs systems. Programmer: writes code. Database administrator, network administrator, web designer, computer engineer (hardware), operator, data scientist.
+* Bodies in Nigeria: NCS (Nigeria Computer Society) and CPN (registration council).
+* Software engineer: plans and builds large programs. Cybersecurity analyst: protects systems. Database administrator: looks after stored data. Network administrator: runs the network.
+* Qualities: logical thinking, accuracy, patience, honesty, willingness to keep learning.
+? Swapping analyst and programmer.

@@ -64,7 +64,7 @@
 
   function blankState() {
     return {
-      version: 3, mode: globalThis.GradePathBox ? "secondary" : "university", schoolClass: "SS 3", schoolTarget: 75, schoolTerms: [],
+      version: 3, mode: globalThis.GradePathBox || globalThis.GradePathApp ? "secondary" : "university", schoolClass: "SS 3", schoolTarget: 75, schoolTerms: [],
       scale: 5, points: { ...gradeDefaults[5] }, replace: false, semesters: [],
       weeklyGoal: 120, graduationGoal: null, profiles: [], materials: [], notes: [], tasks: [], questions: [], attempts: [], mistakes: [],
       project: { title: "", milestones: [] }, labDrafts: {}, labPassed: [], assessment: null, exams: {}, selectedExam: "WAEC"

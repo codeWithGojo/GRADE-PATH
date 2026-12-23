@@ -133,9 +133,12 @@ export function createDevices(tenancy, { now = () => Date.now(), newId = () => r
     });
   }
 
+  /* brandingUntil: when the school's plan stops covering its own logo on the box. */
+  const schoolView = async (tx, device) => ({ id: device.schoolId, name: device.schoolName, brandingUntil: await limits?.brandingUntil?.(tx, device.schoolId) ?? null });
+
   async function status(plainSecret) {
     return asDevice(plainSecret, async (tx, device) => ({
-      device: { id: device.id, name: device.name, status: "active" }, school: { id: device.schoolId, name: device.schoolName }
+      device: { id: device.id, name: device.name, status: "active" }, school: await schoolView(tx, device)
     }));
   }
 
@@ -173,7 +176,7 @@ export function createDevices(tenancy, { now = () => Date.now(), newId = () => r
       }
       if (fresh) await tx.update(syncBatches).set(counts).where(eq(syncBatches.id, batchId));
       await tx.update(schoolDevices).set({ lastSyncAt: at }).where(eq(schoolDevices.id, device.id));
-      return { batchId, school: { id: device.schoolId, name: device.schoolName }, counts, results: outcome };
+      return { batchId, school: await schoolView(tx, device), counts, results: outcome };
     });
   }
 
