@@ -20,7 +20,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Item | Status | Where |
 |---|---|---|
 | Practice sets, timer, results, mistakes, bookmarks, performance | Done; works on the device without an account | `docs/PRACTICE_CENTRE.md` |
-| Sync across devices | Done; off in production until migration 013 is applied | `server/practice.mjs` |
+| Sync across devices | Done; tables in production since 23 Dec; not yet tried with a real account | `server/practice.mjs` |
 | School and class leaderboard | Done; also needs school accounts switched on | `server/practice.mjs` |
 | Global leaderboard | Not built, on purpose | `docs/PRACTICE_CENTRE.md` |
 

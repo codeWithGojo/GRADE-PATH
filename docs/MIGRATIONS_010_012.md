@@ -1,6 +1,7 @@
 # Migrations 010 to 012
 
-They only add things. No existing column is changed or removed. **None has been applied to production.**
+They only add things. No existing column is changed or removed. **010 to 013 were applied to production on 23 Dec 2026**, at the owner's
+request, through the Neon connector. The way back is the branch `pre-010-20261223` (`br-raspy-boat-bgedspoz`): keep it.
 
 | File | New tables | Change to existing tables |
 |---|---|---|
@@ -11,7 +12,7 @@ They only add things. No existing column is changed or removed. **None has been 
 School and centre tables force row-level security. Money is stored in kobo. Clashes in timetables and lab bookings are refused
 by the database itself, so two people saving at once can't both succeed.
 
-`013_practice_centre` follows these and adds 7 tables for the Self-Practice Centre (see `PRACTICE_CENTRE.md`). It needs 010 first, and isn't applied to production either.
+`013_practice_centre` follows these and adds 7 tables for the Self-Practice Centre (see `PRACTICE_CENTRE.md`). It needs 010 first.
 
 ## What was tested
 
@@ -21,9 +22,12 @@ by the database itself, so two people saving at once can't both succeed.
   as `gradepath_owner`. All four applied without errors and the 2 accounts and 2 sessions were still there. The SQL was entered through the
   connector, not with `npm run migrate:postgres`. Columns, constraints, indexes, policies, functions, triggers, row security, app grants and
   starting plans then matched, by fingerprint, a database built from the files (98 tables).
+- **Production** then gave the same fingerprints; the accounts were unchanged and the live site answered as before.
 - **Not tested on Neon:** the `.down.sql` files, `npm run migrate:postgres`, and the running site against the copy.
 
 ## Applying them (owner)
+
+Done for 010 to 013. Kept for the next migrations.
 
 1. In Neon, create a branch from `production` called `pre-010-<date>`. This is the way back.
 2. Rehearsed on 23 Dec 2026 (above). To rehearse the command itself, use a disposable branch that holds migrations 1 to 9,

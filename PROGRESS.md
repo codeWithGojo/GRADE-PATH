@@ -7,10 +7,10 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Released:** tag `school-box-v0.3.2` publishes the School Box and GradePath Student installers.
 - **Done:** study notes, formulas and laws by topic, 22 more history stories, all in School Box too; the assistant searches the notes offline;
   GradePath Student (`school-box/student`); a school's own badge, name and colour. See `docs/STUDENT_APP_AND_BRANDING.md`.
-- **Rehearsed (23 Dec):** migrations 010 to 013 on a fresh Neon copy of production; all applied and match the files. Production is still at 9. See `docs/MIGRATIONS_010_012.md`.
+- **Production database (23 Dec):** migrations 010 to 013 rehearsed on a copy, then applied, at the owner's request; both match the files. Backup: Neon branch `pre-010-20261223`. See `docs/MIGRATIONS_010_012.md`.
 - **Database:** no migration. `server/devices.mjs` now also sends `brandingUntil` to linked boxes.
 - **Checked:** lint (208 files), build, 276 site tests, 87 School Box tests (the desktop-window test was skipped); the student installer was built here and its self-check passed; notes, a full 180-question mock, joining a box and the school look tried in the running app. GitHub's Windows tests and installer build passed before the tag; the live pages were checked after the merge.
-- **Exact next step:** owner's yes to apply 010 to 013 to production (make a `pre-010-<date>` branch first). Then notes for the nine subjects without any, on a new branch from `main`.
+- **Exact next step:** owner signs in on two devices and checks practice sync. Then notes for the nine subjects without any, on a new branch from `main`.
 - **Open:** no school plan is on sale, so no school can switch branding on yet (prices are the owner's); notes for nine subjects; teacher and historian review;
   the student app holds the same draft questions as School Box, so a school that sets exams from the built-in bank shares them with students who practise.
 
@@ -19,8 +19,8 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Done:** practice sets, timer, results, mistake notebook, bookmarks, performance, account sync, and an opt-in school and class leaderboard. See `docs/PRACTICE_CENTRE.md`.
 - **Database:** migration 013 is written and tested on in-process Postgres (PGlite) only. Not applied to any Neon database.
 - **Checked:** lint, 272 tests, build; the screens at 375 and 1280 px, light and dark, signed out and signed in, on a local server.
-- **Exact next step:** rehearse migrations 010 to 013 on a Neon branch (owner). Start new work on a new branch from `main`.
-- **Open:** when to apply 010 to 013 in production (sync and the leaderboard wait for it); teacher review of the draft questions.
+- **Exact next step:** (migrations 010 to 013 done 23 Dec.) Start new work on a new branch from `main`.
+- **Open:** teacher review of the draft questions.
 
 ## Earlier checkpoint: public demo dashboards (22 Dec 2026)
 - **Branch:** `feat/demo-dashboards`, cut from `feat/exam-speed-guide` @ `9aaff2e`. Not pushed, not merged.
