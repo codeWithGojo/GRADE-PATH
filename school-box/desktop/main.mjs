@@ -1,4 +1,4 @@
-// GradePath School Box desktop app (Electron). The window is a control panel: start/stop the exam server,
+// School Box Exam Server, GradePath's desktop app (Electron). The window is a control panel: start/stop the exam server,
 // show the address and QR code students use, health, backups, and the staff page. Logic is in src/controller.js.
 import { app, BrowserWindow, dialog, ipcMain, nativeTheme, safeStorage, shell } from "electron";
 import { fileURLToPath } from "node:url";
@@ -21,7 +21,7 @@ const background = () => { const theme = savedTheme(); return BACKGROUND[theme =
 
 /* Shown from launch until the control panel has something to draw. */
 function createSplash() {
-  splash = new BrowserWindow({ width: 440, height: 280, frame: false, resizable: false, center: true, title: "GradePath School Box", backgroundColor: "#14243a",
+  splash = new BrowserWindow({ width: 440, height: 280, frame: false, resizable: false, center: true, title: "School Box Exam Server", backgroundColor: "#14243a",
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true } });
   splash.on("closed", () => { splash = null; });
   splash.loadFile(fileURLToPath(new URL("./splash.html", import.meta.url)));
@@ -29,7 +29,7 @@ function createSplash() {
 
 function createPanel() {
   panel = new BrowserWindow({
-    width: 980, height: 760, minWidth: 720, minHeight: 560, title: "GradePath School Box", backgroundColor: background(), show: false,
+    width: 980, height: 760, minWidth: 720, minHeight: 560, title: "School Box Exam Server", backgroundColor: background(), show: false,
     webPreferences: { preload: fileURLToPath(new URL("./preload.cjs", import.meta.url)), contextIsolation: true, nodeIntegration: false, sandbox: true }
   });
   panel.removeMenu();
@@ -124,7 +124,7 @@ app.whenReady().then(async () => {
   ipcMain.handle("box:open-staff", async () => {
     const { port, running } = controller.status();
     if (!running) throw new Error("Start the exam server first.");
-    const staff = new BrowserWindow({ width: 1200, height: 860, title: "GradePath School Box · Staff", backgroundColor: background(),
+    const staff = new BrowserWindow({ width: 1200, height: 860, title: "School Box Exam Server · Staff", backgroundColor: background(),
       webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true } });
     staff.removeMenu();
     staff.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
@@ -138,7 +138,7 @@ app.whenReady().then(async () => {
   console.error(error);
   if (panel) return; // the control panel shows its own errors
   splash?.close();
-  dialog.showErrorBox("GradePath School Box couldn't start", String(error?.message || error));
+  dialog.showErrorBox("School Box Exam Server couldn't start", String(error?.message || error));
   app.exit(1);
 });
 

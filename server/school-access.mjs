@@ -210,7 +210,7 @@ export function createAccess(kit) {
     const wanted = /^[a-z_]{2,20}$/.test(area) ? area : "";
     return tenancy.mayWide(user.id, schoolId, "audit.view", async tx => {
       const list = await rows(tx, sql`SELECT a.id, a.action, a.target, a.detail, a.at, a.actor_id, coalesce(nullif(p.full_name, ''), nullif(u.display_name, ''), u.email) AS actor,
-          coalesce(nullif(tp.full_name, ''), nullif(tu.display_name, ''), s.full_name, k.name, c.name, g.full_name) AS target_name
+          coalesce(nullif(tp.full_name, ''), nullif(tu.display_name, ''), s.full_name, k.name, c.name, g.full_name, tu.email) AS target_name
         FROM gradepath.audit_log a LEFT JOIN gradepath.users u ON u.id = a.actor_id LEFT JOIN gradepath.staff_profiles p ON p.user_id = a.actor_id AND p.school_id = a.school_id
         LEFT JOIN gradepath.staff_profiles tp ON tp.user_id = a.target AND tp.school_id = a.school_id
         LEFT JOIN gradepath.school_memberships tm ON tm.user_id = a.target AND tm.school_id = a.school_id AND tm.role IN ('owner', 'admin', 'teacher') AND tm.status <> 'removed' LEFT JOIN gradepath.users tu ON tu.id = tm.user_id
@@ -221,7 +221,7 @@ export function createAccess(kit) {
       const seen = new Set(), entries = list.filter(r => !seen.has(r.id) && seen.add(r.id)); // someone can hold two memberships
       const page = entries.slice(0, 50), last = page.at(-1);
       return {
-        entries: page.map(r => ({ id: r.id, action: r.action, actor: r.actor || (r.actor_id ? "Deleted account" : "Public form or School Box"), target: r.target_name || "", detail: JSON.parse(r.detail || "{}"), at: num(r.at) })),
+        entries: page.map(r => ({ id: r.id, action: r.action, actor: r.actor || (r.actor_id ? "Deleted account" : "Public form or School Box"), target: r.target_name || (r.action.startsWith("module.") ? MODULES[r.target]?.name : "") || "", detail: JSON.parse(r.detail || "{}"), at: num(r.at) })),
         next: entries.length > 50 ? num(last.at) + "_" + last.id : ""
       };
     });

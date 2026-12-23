@@ -93,10 +93,13 @@
     "student.update": "Edited a student", "student.code": "Made a student login code", "student.link": "Linked a student's login", "student.unlink": "Unlinked a student's login", "invite.create": "Invited someone", "invite.accept": "Accepted an invite", "invite.revoke": "Cancelled an invite",
     "payment.record": "Recorded a payment", "payment.reverse": "Reversed a payment", "payments.reconcile": "Matched a bank statement", "invoice.issue": "Sent invoices", "invoice.void": "Cancelled an invoice", "fee.create": "Added a fee", "fee.archive": "Removed a fee",
     "scores.save": "Saved scores", "scores.import": "Brought in School Box marks", "assessment.set": "Changed how subjects are marked", "grading.set": "Changed the grades", "attendance.save": "Saved a register", "school.update": "Changed the school's details", "device.issue": "Added a School Box", "device.activate": "Linked a School Box", "device.revoke": "Removed a School Box" };
+  /* Anything without its own wording reads as "Created a term", from "term.create". */
+  const VERBS = { create: "Created", update: "Changed", delete: "Deleted", archive: "Archived", add: "Added", set: "Set", save: "Saved", submit: "Received", register: "Registered", publish: "Published", unpublish: "Unpublished", post: "Posted", send: "Sent", suspend: "Suspended", reactivate: "Reactivated", approved: "Approved", rejected: "Rejected", accepted: "Accepted", refused: "Refused" };
+  const sentence = action => { const [thing, verb = ""] = action.split("."); return ACTIONS[action] || (VERBS[verb] ? VERBS[verb] + " " + words(thing).toLowerCase() : words(thing) + ": " + words(verb).toLowerCase()); };
   const AREAS = [["", "Everything"], ["role", "Roles"], ["staff", "Staff"], ["invite", "Invites"], ["student", "Students"], ["scores", "Scores"], ["results", "Results"], ["payment", "Payments"], ["invoice", "Invoices"], ["fee", "Fees"], ["attendance", "Attendance"], ["module", "Modules"], ["campus", "Campuses"], ["device", "School Boxes"], ["guardian", "Parents"]];
   /* The parts of an entry worth reading: names, reasons and amounts, never internal ids. */
   const detail = d => Object.entries(d).filter(([key, v]) => !/id$|^(from|to|fields|permissions)$/i.test(key) && ["string", "number", "boolean"].includes(typeof v) && v !== "")
-    .map(([key, v]) => /kobo$/i.test(key) ? words(key.replace(/_?kobo$/i, "")) + ": " + money(v) : words(key.replace(/([A-Z])/g, " $1").toLowerCase()) + ": " + v).join(" · ");
+    .map(([key, v]) => /^(amount|total)$|kobo$/i.test(key) ? words(key.replace(/_?kobo$/i, "")) + ": " + money(v) : key === "role" && v === "teacher" ? "Role: Staff" : words(key.replace(/([A-Z])/g, " $1").toLowerCase()) + ": " + (v === true ? "yes" : v === false ? "no" : /^(status|kind|method)$/.test(key) ? words(v).toLowerCase() : v)).join(" · ");
 
   async function renderActivity(panel, api) {
     const line = status(), box = h("div", {}), entries = [];
@@ -107,7 +110,7 @@
       const page = await api("activity?" + new URLSearchParams({ area: pick.value, before: fresh ? "" : next }));
       if (fresh) entries.length = 0;
       entries.push(...page.entries); next = page.next; older.hidden = !next;
-      box.replaceChildren(table([["When", e => when(e.at)], ["Who", e => e.actor], ["What", e => [ACTIONS[e.action] || words(e.action.replace(/[.]/g, " ")), detail(e.detail) ? h("span", { className: "help ws-block" }, detail(e.detail)) : null].filter(Boolean)], ["About", e => e.target || "–"]], entries, { caption: "Activity", empty: "Nothing recorded here yet." }));
+      box.replaceChildren(table([["When", e => when(e.at)], ["Who", e => e.actor], ["What", e => [sentence(e.action), detail(e.detail) ? h("span", { className: "help ws-block" }, detail(e.detail)) : null].filter(Boolean)], ["About", e => e.target || "–"]], entries, { caption: "Activity", empty: "Nothing recorded here yet." }));
     }
     await load(true);
     panel.append(h("p", { className: "help" }, "Who changed what, newest first. Nobody can edit or delete this log, including the school owner."), h("label", { className: "field ws-narrow" }, "Show", pick), line.el, box, older);

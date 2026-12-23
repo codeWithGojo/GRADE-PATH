@@ -26,6 +26,9 @@ in the website's school pages. See decision 1.
 
 ## 3. Findings, most serious first
 
+**Update, 23 Dec 2026:** findings 1, 2, 5, 8, 9, 10 and 12 are fixed and tested on `feat/phase-2-foundation` (not deployed). The tables below are as
+audited, before that work. See `docs/ROLES_AND_CAMPUSES.md`.
+
 | # | Finding | Evidence | Fix in |
 |---|---|---|---|
 | 1 | **High.** Staff marked "left" still open the school, list students and save scores. Admins marked "suspended" still manage it. Only "Remove" ends access. `inSchool` checks membership, not `employment_status`. | Proved | Phase 2, first |
@@ -125,7 +128,7 @@ production **only when the owner says so**.
 
 | Phase | Work | Migrations | Done when |
 |---|---|---|---|
-| 2. Foundation | Fix findings 1, 2, 5, 8, 9, 10, 12. Campuses, departments, roles and permissions, module switches, school audit viewer | 014 roles, 015 campuses and modules | Tests cover cross-school, cross-campus and each default role; left and suspended staff are refused |
+| 2. Foundation | Fix findings 1, 2, 5, 8, 9, 10, 12. Campuses, departments, roles and permissions, module switches, school audit viewer | 014 campuses, departments, staff lock-out; 015 roles, permissions, modules | Tests cover cross-school, cross-campus and each default role; left and suspended staff are refused |
 | 3a. Academic structures | Institution types, faculties, programmes, courses, semesters, credit units, CGPA, custom terminology | 016 | One primary school, one university and one polytechnic can be set up in tests |
 | 3b. Results approval | Submit, review, approve, publish, with stages set by the school | 017 | No one can approve their own submission |
 | 3c. Finance | Discounts, scholarships, refunds, income, expenses, vendors, approvals, budgets, statements | 018 | Every action is audited; the asker can't approve |

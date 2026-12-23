@@ -171,7 +171,7 @@
   function render() {
     $("login").hidden = Boolean(token);
     $("app").hidden = !token;
-    if (!token) { document.title = "Sign in · GradePath School Box"; return; }
+    if (!token) { document.title = "Sign in · School Box Exam Server"; return; }
     $("who").textContent = me.name; $("who-role").textContent = me.role[0].toUpperCase() + me.role.slice(1);
     $("avatar").textContent = me.name.split(/\s+/).map(part => part[0]).slice(0, 2).join("").toUpperCase();
     go();
@@ -188,7 +188,7 @@
     if (view !== "students") clearCards();
     for (const section of document.querySelectorAll(".view")) section.hidden = section.dataset.view !== view;
     $("page-title").textContent = VIEWS[view].title;
-    document.title = VIEWS[view].title + " · GradePath School Box";
+    document.title = VIEWS[view].title + " · School Box Exam Server";
     drawNav();
     if (moved) { window.scrollTo(0, 0); $("page-title").focus({ preventScroll: true }); }
     /* still(): false once the person has moved on, so a slow reply can't draw over another screen. */

@@ -51,8 +51,7 @@
     $("sa-role").hidden = false;
     $("sa-role").textContent = current.status === "active" ? current.roles.map(role => role === "teacher" ? "staff" : role).join(", ") : current.status;
     $("sa-code").hidden = true;
-    records = null;
-    await loadRecords().catch(error => say(error.message, "error"));
+    await loadRecords().catch(error => { records = null; say(error.message, "error"); });
     const boxes = wide("exams.manage") && on("exams");
     show("sa-issue", boxes); show("sa-boxes", on("exams") && Boolean(records));
     document.dispatchEvent(new CustomEvent("gradepath-school", { detail: current }));
@@ -237,7 +236,7 @@
   }
 
   async function loadStudents(activeClasses) {
-    const many = records.campuses.length > 1, campusName = id => records.campuses.find(c => c.id === id)?.name || "";
+    const { campuses } = records, many = campuses.length > 1, campusName = id => campuses.find(c => c.id === id)?.name || "";
     const classId = $("sa-student-filter").value;
     const list = (await api(path("/students" + (classId ? "?classId=" + encodeURIComponent(classId) : "")))).students;
     const rows = list.map(s => {
