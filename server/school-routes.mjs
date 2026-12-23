@@ -9,6 +9,7 @@ import { createSchoolFinance } from "./school-finance.mjs";
 import { createAccess } from "./school-access.mjs";
 import { createPortal } from "./school-portal.mjs";
 import { createProgrammes } from "./programmes.mjs";
+import { createApprovals } from "./approvals.mjs";
 
 const HOUR = 3_600_000;
 const UPLOAD = 2_900_000; // a 2 MB file as base64, plus its details
@@ -22,7 +23,7 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
   const timetable = createTimetable(kit, guardians);
   const coursework = createCoursework(kit, guardians);
   const finance = createSchoolFinance(kit, guardians);
-  const programmes = createProgrammes(kit, academics);
+  const programmes = createProgrammes(kit, academics), approvals = createApprovals(kit, academics);
   const portal = createPortal(kit, { guardians, academics, attendance, timetable, coursework, finance, programmes });
 
   const access = createAccess(kit);
@@ -100,6 +101,14 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
       "POST students/:id/transfer": () => write(input => admissions.transfer(user, schoolId, itemId, input)),
       "POST students/:id/code": async () => { await limit("student-code-issue-" + user.id, 500, HOUR); return created(await portal.issueCode(user, schoolId, itemId)); },
       "POST students/:id/unlink": () => portal.unlink(user, schoolId, itemId),
+      // Results approval
+      "GET approval-stages": () => approvals.getStages(user, schoolId),
+      "POST approval-stages": () => write(input => approvals.saveStages(user, schoolId, input)),
+      "GET approvals": () => approvals.list(user, schoolId, q),
+      "POST approvals": async () => created(await write(input => approvals.submit(user, schoolId, input))),
+      "GET approvals/:id": () => approvals.detail(user, schoolId, itemId),
+      "POST approvals/:id/decision": () => write(input => approvals.decide(user, schoolId, itemId, input)),
+      "POST approvals/:id/withdraw": () => write(() => approvals.withdraw(user, schoolId, itemId)),
       // Programmes, courses and course results
       "GET academic-settings": () => programmes.getSettings(user, schoolId),
       "POST academic-settings": () => write(input => programmes.saveSettings(user, schoolId, input)),
@@ -174,5 +183,5 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
     };
   }
 
-  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, portal, access, programmes } };
+  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, portal, access, programmes, approvals } };
 }

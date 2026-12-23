@@ -8,6 +8,7 @@
 //   students            choose their own courses while registration is open; see only published results
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
+import { APPROVAL_RULES, stagesIn, submissionFor } from "./approvals.mjs";
 import { STAFF, rows, one, text, inList, textArray, guarded, day, lagosDay } from "./school-kit.mjs";
 import { awardFor, defaultAwards, gradeFor, REPEAT_RULES, round2, transcript } from "./results-calc.mjs";
 
@@ -22,7 +23,7 @@ const whole = (value, least, most, message) => {
 };
 /* Nobody can save marks or registrations once a course is locked: the database refuses, whatever the screen shows. */
 const locked = work => work().catch(error => {
-  if ((error?.code ?? error?.cause?.code) === "55000") throw new AppError(409, "Results for this course are locked. Ask for it to be reopened first.");
+  if ((error?.code ?? error?.cause?.code) === "55000") throw new AppError(409, "Results for this course are locked or waiting for approval.");
   throw error;
 });
 
@@ -219,7 +220,7 @@ export function createProgrammes(kit, academics) {
   /* What this person may do with one course this term. */
   const rights = (user, access, o) => {
     const has = key => access.covers(key, o.campus_id, o.department_id), mine = o.lecturer_id === user.id;
-    return { mine, manage: has("programmes.manage"), register: has("courses.register"), enter: mine || has("results.enter"), publish: has("results.publish"), view: mine || has("results.view") || has("results.enter") || has("results.publish") };
+    return { mine, manage: has("programmes.manage"), register: has("courses.register"), enter: mine || has("results.enter"), publish: has("results.publish"), view: mine || has("results.view") || has("results.review") || has("results.approve") || has("results.enter") || has("results.publish") };
   };
 
   const offerings = (user, schoolId, { termId } = {}) => inModule(user, schoolId, async (tx, access) => {
@@ -326,7 +327,7 @@ export function createProgrammes(kit, academics) {
     if (!p.levels.includes(input.level)) throw new AppError(400, "Choose one of this programme's levels.");
     const students = await rows(tx, sql`SELECT s.id, s.campus_id FROM gradepath.student_programmes sp JOIN gradepath.students s ON s.id = sp.student_id AND s.status = 'active' WHERE sp.programme_id = ${p.id} AND sp.status = 'active' AND sp.level = ${input.level} ORDER BY s.id`);
     if (!students.length) throw new AppError(404, "No students at that level yet.");
-    const running = await rows(tx, sql`SELECT o.id, o.campus_id, c.department_id FROM gradepath.programme_courses pc JOIN gradepath.course_offerings o ON o.course_id = pc.course_id AND o.term_id = ${term.id} AND o.status = 'open' JOIN gradepath.courses c ON c.id = o.course_id
+    const running = await rows(tx, sql`SELECT o.id, o.campus_id, c.department_id FROM gradepath.programme_courses pc JOIN gradepath.course_offerings o ON o.course_id = pc.course_id AND o.term_id = ${term.id} AND o.status = 'open' AND NOT gradepath.course_awaiting(o.id) JOIN gradepath.courses c ON c.id = o.course_id
       WHERE pc.programme_id = ${p.id} AND pc.level = ${input.level} AND pc.term_number = ${term.number} AND pc.compulsory`);
     if (!running.length) throw new AppError(409, "None of that level's compulsory courses are running this term yet.");
     let registered = 0;
@@ -344,14 +345,14 @@ export function createProgrammes(kit, academics) {
   const sheet = (user, schoolId, id) => inModule(user, schoolId, async (tx, access) => {
     const o = await needOffering(tx, id), can = rights(user, access, o);
     if (!can.view && !can.register && !can.manage) throw new AppError(403, "You don't teach this course.");
-    const components = await academics.activeComponents(tx);
+    const components = await academics.activeComponents(tx), approval = await submissionFor(tx, { offeringId: o.id });
     const students = await rows(tx, sql`SELECT s.id, s.full_name, s.admission_no, r.total, r.grade, r.points FROM gradepath.course_registrations g JOIN gradepath.students s ON s.id = g.student_id
       LEFT JOIN gradepath.course_results r ON r.offering_id = g.offering_id AND r.student_id = g.student_id WHERE g.offering_id = ${o.id} AND g.dropped_at IS NULL ORDER BY s.full_name`);
     const scores = can.view ? await rows(tx, sql`SELECT student_id, component_id, score FROM gradepath.course_scores WHERE offering_id = ${o.id}`) : [];
     const byStudent = new Map();
     for (const s of scores) (byStudent.get(s.student_id) ?? byStudent.set(s.student_id, {}).get(s.student_id))[s.component_id] = Number(s.score);
     return {
-      ...offering(o), can, components, ready: components.reduce((sum, c) => sum + c.maxScore, 0) === 100, canEdit: can.enter && o.status === "open",
+      ...offering(o), can, components, ready: components.reduce((sum, c) => sum + c.maxScore, 0) === 100, approval, needsApproval: (await stagesIn(tx)).length > 0, canEdit: can.enter && !approval && o.status === "open",
       students: students.map(s => ({ studentId: s.id, fullName: s.full_name, admissionNo: s.admission_no, scores: byStudent.get(s.id) || {}, result: s.total === null ? null : { total: Number(s.total), grade: s.grade, points: Number(s.points) } }))
     };
   });
@@ -393,6 +394,7 @@ export function createProgrammes(kit, academics) {
     const before = (await one(tx, sql`SELECT status FROM gradepath.course_offerings WHERE id = ${o.id} FOR UPDATE`))?.status;
     if (before === status) return { status, students: 0 };
     if (before === "published" && status === "locked") throw new AppError(409, "These results are published. Reopen them first.");
+    if (status === "published" && (await stagesIn(tx)).length && (await submissionFor(tx, { offeringId: o.id }))?.status !== "approved") throw new AppError(409, APPROVAL_RULES.results_not_approved);
     await tx.execute(sql`UPDATE gradepath.course_offerings SET status = ${status}, updated_at = ${now()} WHERE id = ${o.id}`);
     let students = 0;
     if (before === "published") await tx.execute(sql`DELETE FROM gradepath.course_results WHERE offering_id = ${o.id}`);
@@ -455,7 +457,7 @@ export function createProgrammes(kit, academics) {
     const record = await recordOf(tx, studentId), term = await kit.currentTerm(tx), out = { ...shown(record), registration: null };
     if (!term) return out;
     const window = await one(tx, sql`SELECT opens_on::text AS opens, closes_on::text AS closes FROM gradepath.registration_windows WHERE term_id = ${term.id}`), today = lagosDay(now());
-    const running = await rows(tx, sql`SELECT o.id, o.course_id, o.status, c.code, c.title, c.units, (g.student_id IS NOT NULL) AS registered FROM gradepath.course_offerings o JOIN gradepath.courses c ON c.id = o.course_id
+    const running = await rows(tx, sql`SELECT o.id, o.course_id, CASE WHEN o.status = 'open' AND gradepath.course_awaiting(o.id) THEN 'locked' ELSE o.status END AS status, c.code, c.title, c.units, (g.student_id IS NOT NULL) AS registered FROM gradepath.course_offerings o JOIN gradepath.courses c ON c.id = o.course_id
       LEFT JOIN gradepath.course_registrations g ON g.offering_id = o.id AND g.student_id = ${studentId} AND g.dropped_at IS NULL WHERE o.term_id = ${term.id} AND (g.student_id IS NOT NULL OR o.campus_id = gradepath.student_campus(${studentId})) ORDER BY c.code`);
     const levels = record.programme?.levels || [], here = levels.indexOf(record.programme?.level);
     const open = Boolean(choose && record.programme && !record.programme.completed && window && window.opens <= today && today <= window.closes);

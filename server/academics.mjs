@@ -7,6 +7,7 @@
 import { randomUUID } from "node:crypto";
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
+import { APPROVAL_RULES, submissionFor, unapproved } from "./approvals.mjs";
 import { computeResults, checkBands, defaultBands, DEFAULT_COMPONENTS, ordinal, round2 } from "./results-calc.mjs";
 
 const STAFF = ["owner", "admin", "teacher"];
@@ -99,6 +100,8 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
     if (total !== 100) throw new AppError(400, "The assessments must add up to 100 (now " + total + ").");
     return tenancy.may(user.id, schoolId, "assessment.manage", async (tx, roles, access) => {
       access.needWide("assessment.manage");
+      if (await one(tx, sql`SELECT 1 AS ok FROM gradepath.result_submissions r JOIN gradepath.terms t ON t.id = r.term_id AND t.is_current WHERE r.status IN ('submitted', 'approved') LIMIT 1`))
+        throw new AppError(409, "Results were already submitted for approval this term, so the assessments can't change until next term or until they are sent back.");
       const existing = new Map((await rows(tx, sql`SELECT id FROM gradepath.assessment_components WHERE status = 'active'`)).map(r => [r.id, r]));
       const keep = new Set(parsed.filter(c => existing.has(c.id)).map(c => c.id));
       for (const id of existing.keys()) if (!keep.has(id)) await tx.execute(sql`UPDATE gradepath.assessment_components SET status = 'archived' WHERE id = ${id}`);
@@ -149,10 +152,10 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
       const components = await activeComponents(tx);
       const students = await classStudents(tx, klass.id, term.sessionId);
       const entered = await rows(tx, sql`SELECT student_id, component_id, score, source FROM gradepath.scores WHERE term_id = ${term.id} AND subject_id = ${subject.id}`);
-      const lock = await lockFor(tx, term.id, klass.id);
+      const lock = await lockFor(tx, term.id, klass.id), approval = await submissionFor(tx, { termId: term.id, classId: klass.id, subjectId: subject.id });
       return {
-        term, class: { id: klass.id, name: klass.name }, subject: { id: subject.id, name: subject.name }, components, lock,
-        canEdit: can.edit && lock.status === "open" && components.reduce((s, c) => s + c.maxScore, 0) === 100,
+        term, class: { id: klass.id, name: klass.name }, subject: { id: subject.id, name: subject.name }, components, lock, approval,
+        canEdit: can.edit && !approval && lock.status === "open" && components.reduce((s, c) => s + c.maxScore, 0) === 100,
         students: students.map(student => ({
           ...student,
           scores: Object.fromEntries(entered.filter(r => r.student_id === student.id).map(r => [r.component_id, Number(r.score)])),
@@ -175,6 +178,7 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
       if (!(await classSubjects(tx, klass.id)).some(s => s.id === subjectId)) throw new AppError(404, "This class doesn't take that subject.");
       const term = await termFor(tx, input.termId);
       if ((await lockFor(tx, term.id, klass.id)).status !== "open") throw new AppError(409, "Results for " + klass.name + " are locked. Ask an admin to unlock them.");
+      if (await submissionFor(tx, { termId: term.id, classId: klass.id, subjectId })) throw new AppError(409, "These scores were submitted for approval, so they can't change unless they are sent back.");
       const components = new Map((await activeComponents(tx)).map(c => [c.id, c]));
       if ([...components.values()].reduce((s, c) => s + c.maxScore, 0) !== 100) throw new AppError(400, "Set up the assessments (adding up to 100) before entering scores.");
       const enrolled = new Set((await classStudents(tx, klass.id, term.sessionId)).map(s => s.id));
@@ -202,7 +206,7 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
       }
       await tenancy.audit(tx, { schoolId, actorId: user.id, action: "scores.save", target: klass.id + "/" + subjectId, detail: { term: term.id, saved, cleared } });
       return { saved, cleared };
-    }).catch(error => { if (errorCode(error) === "55000") throw new AppError(409, "Results for this class are locked."); throw error; });
+    }).catch(error => { if (errorCode(error) === "55000") throw new AppError(409, "Results for this class are locked or waiting for approval."); throw error; });
   }
 
   /* ---------- School Box results into a component ---------- */
@@ -267,7 +271,7 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
       }
       await tenancy.audit(tx, { schoolId, actorId: user.id, action: "scores.import", target: klass.id + "/" + subjectId, detail: { examId: input.examId, imported, kept, missing } });
       return { imported, kept, missing };
-    }).catch(error => { if (errorCode(error) === "55000") throw new AppError(409, "Results for this class are locked."); throw error; });
+    }).catch(error => { if (errorCode(error) === "55000") throw new AppError(409, "Results for this class are locked or waiting for approval."); throw error; });
   }
 
   /* ---------- results, locks, report cards ---------- */
@@ -290,7 +294,7 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
       const term = await termFor(tx, termId);
       const results = await classResults(tx, klass, term);
       return {
-        term, class: { id: klass.id, name: klass.name }, lock: await lockFor(tx, term.id, klass.id), components: results.components,
+        term, class: { id: klass.id, name: klass.name }, lock: await lockFor(tx, term.id, klass.id), unapproved: await unapproved(tx, term.id, klass.id), components: results.components,
         subjects: results.subjects, classSize: results.classSize,
         students: results.students.map(p => ({ ...p, positionText: p.position ? ordinal(p.position) : "" }))
       };
@@ -305,6 +309,8 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
       const klass = await classFor(tx, input.classId);
       access.needAt("results.publish", klass.campusId);
       const term = await termFor(tx, input.termId);
+      const waiting = status === "published" ? await unapproved(tx, term.id, klass.id) : [];
+      if (waiting.length) throw new AppError(409, "Not approved yet: " + waiting.join(", ") + ".");
       const at = now();
       if (status === "open") await tx.execute(sql`DELETE FROM gradepath.result_locks WHERE term_id = ${term.id} AND class_id = ${klass.id}`);
       else await tx.execute(sql`INSERT INTO gradepath.result_locks(school_id, term_id, class_id, status, locked_by, locked_at, published_at)
@@ -313,7 +319,7 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
           published_at = CASE WHEN EXCLUDED.status = 'published' THEN coalesce(gradepath.result_locks.published_at, EXCLUDED.locked_at) ELSE NULL END`);
       await tenancy.audit(tx, { schoolId, actorId: user.id, action: "results." + status, target: klass.id, detail: { term: term.id } });
       return { ...(await lockFor(tx, term.id, klass.id)), termId: term.id, classId: klass.id };
-    });
+    }).catch(error => { if ((error?.constraint ?? error?.cause?.constraint) === "results_not_approved") throw new AppError(409, APPROVAL_RULES.results_not_approved); throw error; });
   }
 
   async function studentClass(tx, studentId, sessionId) {

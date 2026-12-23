@@ -99,6 +99,7 @@ test("each ready-made role can do exactly what it should, and nothing else", asy
     "put a student on a programme": [["principal", "vice_principal", "administrator", "registrar"], u => f.programmes.place(u, S, ids.programme, { studentIds: [ids.ada], level: "Stage 1" })],
     "see a student's academic record": [["principal", "vice_principal", "administrator"], u => f.programmes.studentRecord(u, S, ids.ada)],
     "change academic settings": [["principal", "administrator"], u => f.programmes.saveSettings(u, S, {})],
+    "set approval steps": [["principal", "administrator"], u => f.approvals.saveStages(u, S, { stages: [] })],
     "read the activity log": [["principal", "administrator"], u => f.access.activity(u, S)]
   };
   for (const [action, [allowed, work]] of Object.entries(actions)) {
