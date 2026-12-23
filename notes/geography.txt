@@ -6,6 +6,8 @@ A map shows part of the earth's surface on a flat sheet, drawn to scale.
 = Choropleth map: Uses shading for density. Isoline map: joins places of equal value. Dot map: one dot for a set number.
 * Every map needs a title, scale, key, direction and frame.
 * Isolines: isohyet (rainfall), isotherm (temperature), isobar (pressure), contour (height), isohel (sunshine), isobath (depth).
+* Large-scale maps (1:25,000) show a small area in detail; small-scale maps (1:1,000,000) show a large area with little detail.
+* Close contours mean a steep slope; wide contours mean a gentle one.
 ? Mixing isohyet and isotherm.
 # Scale and measurement
 Scale is the ratio of map distance to ground distance.
@@ -32,12 +34,15 @@ $ Pie chart sector: (value / total) × 360°
 $ Mean monthly temperature: (maximum + minimum) / 2
 $ Annual range of temperature: hottest month − coldest month
 * Line graph: change over time. Bar graph: comparison. Pie chart: shares. Flow chart: movement.
+* Bar graph compares amounts; line graph shows change; pie chart shows shares; dot map shows distribution; choropleth map uses shading; flow map shows movement.
+$ Pie chart angle: (value / total) × 360°
 ? Drawing rainfall as a line and temperature as bars. The usual way is the reverse.
 # Elementary surveying
 Surveying measures land so it can be drawn as a map.
 * Chain survey: chain or tape, ranging poles, arrows, cross-staff. Good for small open land.
 * Compass survey: prismatic compass to read bearings; used where there are obstacles.
 * Errors come from slack chain, wrong reading, local magnetic attraction and slopes.
+* Prismatic compass measures bearings; chain or tape measures distance; ranging poles mark points; offsets are short distances at right angles to the chain line.
 ? Using a compass near iron objects.
 # Geographic Information System
 A GIS stores, studies and displays data linked to places.
@@ -47,6 +52,7 @@ A GIS stores, studies and displays data linked to places.
 * Parts: hardware, software, data, people, methods.
 * Vector data: points, lines, polygons. Raster data: grid cells.
 * Uses: planning, farming, disaster work, transport, census.
+* Raster data is stored as grid cells; vector data as points, lines and polygons. Parts of a GIS: hardware, software, data, people and methods.
 ? Taking GPS and GIS as the same.
 ## Physical geography
 # The earth as a planet
@@ -90,7 +96,7 @@ Denudation wears down the land by weathering, mass movement, erosion and transpo
 * Coast: cliff, cave, arch, stack; beach, spit, bar, tombolo.
 ? Swapping stalactite and stalagmite: the one with "c" hangs from the ceiling.
 # Water bodies
-Oceans cover about 71% of the earth.
+Oceans, seas, lakes and rivers cover about 71% of the earth and affect climate, trade and food.
 = Salinity: The amount of salt in water, about 35 parts per thousand on average.
 = Tide: Regular rise and fall of the sea caused mainly by the moon.
 * Largest ocean: Pacific; then Atlantic, Indian, Southern, Arctic.
@@ -114,6 +120,7 @@ Climate decides most of the world's plant cover.
 * Tropical rainforest: evergreen, layered, buttress roots (Amazon, Congo). Savanna: grass with trees. Desert: cactus, thorns.
 * Mediterranean: olive, vines. Temperate grassland: prairie, steppe, pampas, veld. Coniferous (taiga): pine, spruce. Tundra: moss and lichen.
 * Forests are lost to farming, logging, fire and building.
+* Tropical rainforest: tall evergreen trees in layers with buttress roots. Savanna: grass with scattered trees that shed leaves. Desert: thorny plants with deep roots.
 ? Naming mahogany and iroko as softwoods. They are hardwoods.
 # Soils
 Soil is weathered rock with humus, air, water and living things.
@@ -122,6 +129,7 @@ Soil is weathered rock with humus, air, water and living things.
 * Factors: parent rock, climate, relief, living things, time.
 * Zonal soils (from climate): laterite, podzol, chernozem. Azonal: alluvial. Intrazonal: peat, saline.
 * Chernozem (black earth) is among the most fertile.
+* Laterite is red, leached soil rich in iron. Chernozem is black, fertile grassland soil. Podzol is grey, acidic soil of cool forests.
 ? Saying rainforest soil is rich once cleared. It soon loses its nutrients.
 # Environmental resources, interaction, hazards and conservation
 People use resources and must protect them.
@@ -131,6 +139,8 @@ People use resources and must protect them.
 * Hazards: flood, drought, desert encroachment, gully erosion, oil spill, earthquake.
 * Answers: tree belts (north), drains, terraces, laws, public education.
 * Ecosystem: producers, consumers, decomposers.
+* Renewable resources: water, forests, wind, sun. Non-renewable: coal, oil, tin.
+* Hazards in Nigeria: gully erosion (south-east), desert spread (north), floods, oil spills (Niger Delta).
 ? Counting forests as non-renewable.
 ## Human and regional geography
 # Population
@@ -169,4 +179,6 @@ ECOWAS helps West African countries trade and cooperate.
 * Benefits: larger market, visa-free travel for 90 days, shared projects.
 * Problems: many currencies, language, similar products, unrest, border delays.
 * Mali, Burkina Faso and Niger left in January 2025.
+* The Treaty of Lagos was signed on 28 May 1975; the headquarters is in Abuja. Aims: free trade, free movement and a common currency.
+* Problems: many currencies, language groups, political unrest and similar products.
 ? Placing the headquarters in Lagos.

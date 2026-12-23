@@ -24,6 +24,8 @@ Accountants must be honest, and several bodies guide them.
 * Qualities: integrity, objectivity, competence, confidentiality, professional behaviour.
 * Nigerian bodies: ICAN (1965), ANAN, CITN (tax), CIBN (banking). FRCN sets reporting standards.
 * World bodies: IASB issues IFRS; ACCA is a professional body.
+* Main principles: integrity, objectivity, competence, confidentiality and professional behaviour.
+* ICAN was set up in 1965 and ANAN has been recognised by law since 1993. The Financial Reporting Council sets reporting standards in Nigeria.
 ? Giving tax practice to ICAN only. CITN is the tax institute.
 # Cash book
 The cash book is both a book of original entry and a ledger account.
@@ -33,6 +35,7 @@ The cash book is both a book of original entry and a ledger account.
 * Discount allowed is an expense (debit side). Discount received is income (credit side).
 * Cash can't have a credit balance; bank can (overdraft).
 $ Imprest refund: amount spent in the period
+* Contra entry: cash paid into or taken from the bank, shown on both sides. Discount allowed is on the debit side; discount received is on the credit side.
 ? Balancing the discount columns. They are only totalled.
 # Bank transactions and reconciliation statements
 The bank statement and the cash book often differ. A reconciliation explains why.
@@ -71,6 +74,7 @@ Stock is valued at the lower of cost and net realizable value.
 $ Weighted average: total cost of stock / total units
 * When prices rise, FIFO gives higher closing stock and higher profit; LIFO gives lower.
 * Closing stock overstated means profit overstated.
+* When prices rise, FIFO gives higher closing stock and profit; LIFO gives lower ones. Stock is valued at the lower of cost and net realisable value.
 ? Using FIFO for issue but valuing stock at the first price.
 # Control accounts and self-balancing ledgers
 Control accounts check the total of the debtors' and creditors' ledgers.
@@ -87,6 +91,8 @@ $ Capital: assets − liabilities
 $ Profit: closing capital + drawings − opening capital − extra capital put in
 $ Mark-up to margin: margin = mark-up / (1 + mark-up)
 * If mark-up is 1/4 of cost, margin is 1/5 of sales.
+* A statement of affairs lists assets and liabilities to find capital at a date.
+* Find credit sales and purchases with control accounts, and cash items from a cash summary.
 ? Subtracting drawings instead of adding them back.
 # Manufacturing accounts
 A manufacturer first works out the cost of making the goods.
@@ -95,6 +101,7 @@ $ Prime cost: direct materials + direct labour + direct expenses
 $ Factory cost: prime cost + factory overhead + opening work in progress − closing work in progress
 * Factory overhead: factory rent, indirect wages, power, machine depreciation.
 * Office salaries go to profit and loss, not manufacturing.
+* Prime cost has direct materials, labour and expenses. Factory overheads include factory rent, power and supervisor's pay. Office costs go to the profit and loss account.
 ? Adding indirect wages to prime cost.
 # Accounts of not-for-profit organisations
 Clubs and societies want to serve members, not make profit.
@@ -111,6 +118,8 @@ $ Subscription income: received + owing at end − owing at start + in advance a
 A shop with departments finds the profit of each.
 * Share expenses fairly: rent by floor space, advertising and discount allowed by sales, wages by number of staff, insurance by value of assets, carriage inwards by purchases.
 * Transfers between departments are sales for one and purchases for the other.
+* Share rent by floor space, advertising by sales, staff costs by number of workers.
+* They show which department makes a profit or loss.
 ? Sharing every expense equally.
 # Branch accounts
 A head office keeps accounts to control its branches.
@@ -118,6 +127,8 @@ A head office keeps accounts to control its branches.
 * Goods may be sent at cost, at cost plus a percentage, or at selling price.
 * Branch stock account shows losses and shortages.
 $ Loading in goods at cost + 25%: invoice price × 25/125
+* Goods may be sent at cost or at selling price. Head office keeps the records for small branches; large ones keep their own.
+$ Mark-up to margin: if mark-up is 1/4, margin is 1/5
 ? Taking 25% of the invoice price to find loading.
 # Joint venture accounts
 Two or more people join for one short business and share the profit.
@@ -125,6 +136,7 @@ Two or more people join for one short business and share the profit.
 = Memorandum joint venture account: Combines both sides to find profit.
 * It ends when the deal is done.
 * Each party credits its own share of profit to the other's joint venture record until settled.
+* A joint venture is a short partnership for one job. Each person records their own dealings; a memorandum joint venture account shows total profit.
 ? Treating it as a permanent partnership.
 # Partnership accounts
 Partners share profit as their agreement says.
@@ -159,4 +171,5 @@ Computers make accounts faster and easier to check.
 * Hardware, software and data are needed. Examples of packages: Sage, QuickBooks, Peachtree, Excel.
 * Good: speed, accuracy, storage, instant reports. Bad: cost, power failure, viruses, fraud, need for training.
 * Protect with passwords, backups and access levels.
+* Packages: Sage, QuickBooks, Tally, Peachtree. Benefits: speed, accuracy, quick reports. Risks: power loss, viruses, fraud, cost of training.
 ? Saying a computer can't give wrong answers. Wrong input gives wrong output.

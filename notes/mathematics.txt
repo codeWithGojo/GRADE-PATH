@@ -88,6 +88,8 @@ $ Inverse: y = k / x
 $ Joint: z = kxy
 $ Partial: y = a + bx
 * Four steps: write the relation, put in k, find k, use it.
+* Method: write the equation with k, put in the given values to find k, then use the full formula.
+* Doubling x doubles y in direct variation, but halves y in inverse variation.
 ? Using one constant in partial variation. It needs two.
 # Inequalities
 Solve an inequality like an equation, with one extra rule about negatives.
@@ -111,6 +113,9 @@ $ Sum to infinity: S = a / (1 − r), only when |r| < 1
 $ Arithmetic mean: (a + b) / 2
 $ Geometric mean: √(ab)
 * Tₙ = Sₙ − Sₙ₋₁.
+* A.P. has a common difference; G.P. has a common ratio. The sum to infinity of a G.P. exists only when |r| < 1.
+$ Arithmetic mean of a and b: (a + b) / 2
+$ Geometric mean of a and b: √(ab)
 ? Using n where the formula needs n − 1.
 # Binary operations
 A binary operation combines two elements by a rule, often written *.
@@ -122,6 +127,7 @@ A binary operation combines two elements by a rule, often written *.
 ! Distributive law: a * (b ∘ c) = (a * b) ∘ (a * c).
 * To find e, solve a * e = a. To find an inverse, solve a * a⁻¹ = e.
 * Find the identity before the inverse.
+* To find the identity e, solve a * e = a. To find the inverse, solve a * a⁻¹ = e.
 ? Taking 0 or 1 as the identity without checking.
 # Matrices and determinants
 A matrix is a rectangular arrangement of numbers in rows and columns.
@@ -246,6 +252,9 @@ $ Acceleration: a = dv/dt = d²s/dt²
 $ Related rates: dA/dt = dA/dr × dr/dt
 * At a turning point dy/dx = 0. d²y/dx² negative means maximum; positive means minimum.
 * The gradient of the normal is −1 divided by the gradient of the tangent.
+* Steps for turning points: find dy/dx, set it to zero, solve, then test with d²y/dx². Negative means maximum; positive means minimum.
+$ Equation of a tangent: y − y₁ = m(x − x₁), where m is dy/dx at the point
+$ Velocity and acceleration: v = ds/dt, a = dv/dt
 ? Stopping at x when the question asks for the maximum value. Put x back into y.
 # Integration
 Integration reverses differentiation and finds areas under curves.
@@ -271,6 +280,7 @@ $ Pie chart angle: (frequency / total) × 360°
 $ Class mark: (lower limit + upper limit) / 2
 * Class boundaries for 10–19 are 9.5 and 19.5.
 * Bar charts have gaps; histograms do not.
+* Histogram bars touch and their area shows frequency; bar chart bars have gaps. The mode of grouped data can be read from a histogram.
 ? Plotting an ogive at class marks. Plot at upper class boundaries.
 # Measures of location
 The mean, median and mode each describe the centre of a set of data.
@@ -307,6 +317,8 @@ $ Round a table: (n − 1)!
 * Arrange, line up, or number plates: permutation. Choose, committee or team: combination.
 * ⁿCᵣ = ⁿCₙ₋ᵣ.
 * "And" means multiply; "or" means add.
+* Order matters in permutation (seats, passwords); it doesn't in combination (committees, teams).
+$ Around a circle: (n − 1)!
 ? Using permutation for a committee.
 # Probability
 Probability measures how likely something is, from 0 (impossible) to 1 (certain).
