@@ -1,11 +1,12 @@
 // HTTP routes for the school features added in migration 010. server.mjs has already checked same-origin for writes and
-// found the signed-in user (null on public routes). Membership, role and duty are checked in each service and in Postgres.
+// found the signed-in user (null on public routes). Membership and permissions are checked in each service and in Postgres.
 import { createKit } from "./school-kit.mjs";
 import { createAdmissions } from "./admissions.mjs";
 import { createAttendance } from "./attendance.mjs";
 import { createTimetable } from "./timetable.mjs";
 import { createCoursework } from "./coursework.mjs";
 import { createSchoolFinance } from "./school-finance.mjs";
+import { createAccess } from "./school-access.mjs";
 import { createPortal } from "./school-portal.mjs";
 
 const HOUR = 3_600_000;
@@ -21,6 +22,8 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
   const coursework = createCoursework(kit, guardians);
   const finance = createSchoolFinance(kit, guardians);
   const portal = createPortal(kit, { guardians, academics, attendance, timetable, coursework, finance });
+
+  const access = createAccess(kit);
 
   /* /api/admissions/:slug and /api/applications/(status|documents). No account needed, so limits are per IP address. */
   async function publicRoute({ pathname, method, ip, body, limit }) {
@@ -61,6 +64,22 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
     const write = async (work, size = 5000) => { await limit("school-write-" + user.id, 900, HOUR); return work(await body(size)); };
     return {
       "GET dashboard": () => portal.dashboard(user, schoolId),
+      // How the school is set up, and who may do what
+      "GET settings": () => access.settings(user, schoolId),
+      "POST settings": () => write(input => access.saveSettings(user, schoolId, input)),
+      "POST modules/:id": () => write(input => access.setModule(user, schoolId, itemId, input)),
+      "POST campuses": async () => created(await write(input => access.saveCampus(user, schoolId, "", input))),
+      "POST campuses/:id": () => write(input => access.saveCampus(user, schoolId, itemId, input)),
+      "GET campus-report": () => access.campusReport(user, schoolId),
+      "POST departments": async () => created(await write(input => access.saveDepartment(user, schoolId, "", input))),
+      "POST departments/:id": () => write(input => access.saveDepartment(user, schoolId, itemId, input)),
+      "GET roles": () => access.roles(user, schoolId),
+      "POST roles": async () => created(await write(input => access.saveRole(user, schoolId, "", input))),
+      "POST roles/:id": () => write(input => access.saveRole(user, schoolId, itemId, input)),
+      "POST role-holders": async () => created(await write(input => access.assign(user, schoolId, input))),
+      "POST role-holders/:id/remove": () => access.revoke(user, schoolId, itemId),
+      "POST staff/:id/transfer": () => write(input => access.transferStaff(user, schoolId, itemId, input)),
+      "GET activity": () => access.activity(user, schoolId, q),
       // Admissions and students
       "GET admissions": () => admissions.getForm(user, schoolId),
       "POST admissions": () => write(input => admissions.saveForm(user, schoolId, input)),
@@ -72,6 +91,7 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
       "GET profiles/:id": () => admissions.profile(user, schoolId, itemId),
       "POST promotions": () => write(input => admissions.promote(user, schoolId, input), 60_000),
       "POST students/:id/move": () => write(input => admissions.move(user, schoolId, itemId, input)),
+      "POST students/:id/transfer": () => write(input => admissions.transfer(user, schoolId, itemId, input)),
       "POST students/:id/code": async () => { await limit("student-code-issue-" + user.id, 500, HOUR); return created(await portal.issueCode(user, schoolId, itemId)); },
       "POST students/:id/unlink": () => portal.unlink(user, schoolId, itemId),
       // Attendance
@@ -126,5 +146,5 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
     };
   }
 
-  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, portal } };
+  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, portal, access } };
 }

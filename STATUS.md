@@ -3,7 +3,15 @@
 Source of truth: "GradePath product roadmap" (Claude Doc). Audited 15 Dec 2026 against `main` @ `3c69a01`; Phase 1 rows updated for branch `feat/phase-1-exam-core`.
 Status words: **Done** (built and tested), **Partial** (some of it exists), **Not started**.
 
-## Study notes, School Box 0.3.2, GradePath Student and school branding (branch `feat/study-notes`, not merged or released)
+## GradePath 2.0 (school ERP and separate Super Admin)
+
+| Item | Status | Where |
+|---|---|---|
+| Phase 1: audit and plan | Done | `docs/ERP_AUDIT_AND_PLAN.md` |
+| Phase 2: roles, campuses, departments, modules, activity log | Done and tested on this branch; migrations 014 and 015 in production since 23 Dec; code not merged | `docs/ROLES_AND_CAMPUSES.md` |
+| Phases 3 to 7 | Not started | Section 7 of the audit |
+
+## Study notes, School Box 0.3.2, GradePath Student and school branding (branch `feat/study-notes`, merged and live)
 
 | Item | Status | Where |
 |---|---|---|
@@ -11,7 +19,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Notes for Arabic, Art, French, Hausa, Home Economics, Igbo, Music, PHE, Yoruba | Not started | |
 | Formula library by topic, 82 calculators, physics and chemistry laws | Done | `formulas-more.js`, `notes-ui.js` |
 | Nigerian History: 53 stories | Done as drafts; needs a historian's review | `history-modern.js` |
-| GradePath Student app for Windows | Done; not released | `docs/STUDENT_APP_AND_BRANDING.md` |
+| GradePath Student app for Windows | Done; released with tag `school-box-v0.3.2` | `docs/STUDENT_APP_AND_BRANDING.md` |
 | School badge, name and colour in School Box and the student app | Done; needs an active plan | `docs/STUDENT_APP_AND_BRANDING.md` |
 | School badge on the website | Not started; needs a production schema change | |
 
@@ -20,7 +28,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Item | Status | Where |
 |---|---|---|
 | Practice sets, timer, results, mistakes, bookmarks, performance | Done; works on the device without an account | `docs/PRACTICE_CENTRE.md` |
-| Sync across devices | Done; off in production until migration 013 is applied | `server/practice.mjs` |
+| Sync across devices | Done; tables in production since 23 Dec; not yet tried with a real account | `server/practice.mjs` |
 | School and class leaderboard | Done; also needs school accounts switched on | `server/practice.mjs` |
 | Global leaderboard | Not built, on purpose | `docs/PRACTICE_CENTRE.md` |
 

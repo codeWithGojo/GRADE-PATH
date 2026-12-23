@@ -8,15 +8,12 @@ import {
   schools, schoolMemberships, academicSessions, terms, classes, subjects, classSubjects, students, enrolments,
   schoolInvites, CLASS_LEVELS
 } from "./tenancy-schema.mjs";
+import { STAFF, guarded, needAuthority } from "./school-kit.mjs";
 
 const hash = value => createHash("sha256").update(value).digest("hex");
-const ADMINS = ["owner", "admin"];
-const STAFF = ["owner", "admin", "teacher"];
 const INVITE_LIFETIME = 7 * 86_400_000;
 const MAX_IMPORT = 2000;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const errorCode = error => error?.code ?? error?.cause?.code;
-const isAdmin = roles => roles.some(role => ADMINS.includes(role));
 
 /* Admission numbers: upper case letters, digits, "/" and "-", 2–20 characters (e.g. "GSS/2025/014"). */
 export const normalAdmission = value => clean(value, 40).toUpperCase().replace(/\s+/g, "");
@@ -27,17 +24,6 @@ const validDate = value => {
 };
 
 export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () => randomUUID(), token = () => randomBytes(24).toString("base64url"), limits = null } = {}) {
-  /* Turns database rule violations into messages a school admin can act on. */
-  async function guarded(work, messages = {}) {
-    try { return await work(); }
-    catch (error) {
-      if (errorCode(error) === "23505") throw new AppError(409, messages.duplicate || "That already exists.");
-      if (errorCode(error) === "23503") throw new AppError(400, messages.missing || "Something it refers to doesn't exist in this school.");
-      if (errorCode(error) === "23514") throw new AppError(400, messages.invalid || "Some details aren't valid.");
-      throw error;
-    }
-  }
-
   async function currentTerm(tx) {
     const [row] = await tx.select({ id: terms.id, number: terms.number, sessionId: terms.sessionId, sessionName: academicSessions.name })
       .from(terms).innerJoin(academicSessions, eq(academicSessions.id, terms.sessionId)).where(eq(terms.isCurrent, true));
@@ -54,19 +40,25 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
     return row.userId;
   }
 
-  /* Class ids this teacher may see: form classes and classes where they teach a subject. Admins: all (null). */
-  async function visibleClassIds(tx, userId, roles) {
-    if (isAdmin(roles)) return null;
+  /* Class ids this person may see: classes they lead or teach, plus every class at the campuses where they hold any role. */
+  async function visibleClassIds(tx, userId, access) {
+    const reach = access.reach();
+    if (reach === null) return null;
+    const placed = reach.length ? await tx.select({ id: classes.id }).from(classes).where(inArray(classes.campusId, reach)) : [];
     const form = await tx.select({ id: classes.id }).from(classes).where(eq(classes.formTeacherId, userId));
     const taught = await tx.select({ id: classSubjects.classId }).from(classSubjects).where(eq(classSubjects.teacherId, userId));
-    return [...new Set([...form, ...taught].map(row => row.id))];
+    return [...new Set([...placed, ...form, ...taught].map(row => row.id))];
   }
 
   /* ---------- Overview ---------- */
 
   async function overview(user, schoolId) {
-    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles) => {
-      const visible = await visibleClassIds(tx, user.id, roles);
+    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles, access) => {
+      const visible = await visibleClassIds(tx, user.id, access);
+      const [school] = (await tx.execute(sql`SELECT kind FROM gradepath.schools WHERE id = ${schoolId}`)).rows;
+      const campuses = (await tx.execute(sql`SELECT id, name, is_default, status FROM gradepath.campuses WHERE school_id = ${schoolId} ORDER BY is_default DESC, name`)).rows;
+      const departments = (await tx.execute(sql`SELECT id, name, kind, parent_id FROM gradepath.departments WHERE school_id = ${schoolId} AND status = 'active' ORDER BY name`)).rows;
+      const off = (await tx.execute(sql`SELECT module FROM gradepath.school_modules WHERE school_id = ${schoolId} AND NOT enabled`)).rows.map(r => r.module);
       const sessions = await tx.select().from(academicSessions).orderBy(asc(academicSessions.name));
       const termRows = await tx.select().from(terms).orderBy(asc(terms.number));
       const current = await currentTerm(tx);
@@ -82,20 +74,22 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
         ORDER BY u.email`);
       const people = new Map();
       for (const row of staff.rows) {
-        if (!people.has(row.user_id)) people.set(row.user_id, { userId: row.user_id, email: isAdmin(roles) ? row.email : "", name: row.display_name || "", roles: [] });
+        if (!people.has(row.user_id)) people.set(row.user_id, { userId: row.user_id, email: access.can("staff.view") ? row.email : "", name: row.display_name || "", roles: [] });
         people.get(row.user_id).roles.push(row.role);
       }
       return {
-        roles,
+        roles, permissions: access.keys, wide: access.keys.filter(key => access.wide(key)), kind: school.kind, modulesOff: off,
+        campuses: campuses.map(c => ({ id: c.id, name: c.name, isDefault: c.is_default, status: c.status })),
+        departments: departments.map(d => ({ id: d.id, name: d.name, kind: d.kind, parentId: d.parent_id })),
         currentTerm: current,
         sessions: sessions.map(s => ({ id: s.id, name: s.name, terms: termRows.filter(t => t.sessionId === s.id)
           .map(t => ({ id: t.id, number: t.number, startsOn: t.startsOn, endsOn: t.endsOn, isCurrent: t.isCurrent })) })),
         classes: classRows.map(c => ({
-          id: c.id, name: c.name, level: c.level, status: c.status, formTeacherId: c.formTeacherId,
+          id: c.id, name: c.name, level: c.level, status: c.status, formTeacherId: c.formTeacherId, campusId: c.campusId, departmentId: c.departmentId,
           students: counts.find(row => row.classId === c.id)?.n ?? 0,
           subjects: links.filter(link => link.classId === c.id).map(link => ({ subjectId: link.subjectId, teacherId: link.teacherId }))
         })),
-        subjects: subjectRows.map(s => ({ id: s.id, name: s.name, code: s.code, status: s.status })),
+        subjects: subjectRows.map(s => ({ id: s.id, name: s.name, code: s.code, status: s.status, departmentId: s.departmentId })),
         staff: [...people.values()]
       };
     });
@@ -107,7 +101,8 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
     const name = clean(input.name, 9);
     const match = /^(\d{4})\/(\d{4})$/.exec(name);
     if (!match || Number(match[2]) !== Number(match[1]) + 1) throw new AppError(400, "Name the session like 2026/2027.");
-    return tenancy.inSchool(user.id, schoolId, ADMINS, tx => guarded(async () => {
+    return tenancy.may(user.id, schoolId, "academics.manage", (tx, roles, access) => guarded(async () => {
+      access.needWide("academics.manage"); // shared by every campus
       const row = { id: newId(), schoolId, name, createdAt: now() };
       await tx.insert(academicSessions).values(row);
       await tenancy.audit(tx, { schoolId, actorId: user.id, action: "session.create", target: row.id, detail: { name } });
@@ -120,7 +115,8 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
     if (![1, 2, 3].includes(number)) throw new AppError(400, "Choose first, second or third term.");
     const startsOn = validDate(input.startsOn), endsOn = validDate(input.endsOn);
     if (startsOn && endsOn && endsOn < startsOn) throw new AppError(400, "The term must end after it starts.");
-    return tenancy.inSchool(user.id, schoolId, ADMINS, tx => guarded(async () => {
+    return tenancy.may(user.id, schoolId, "academics.manage", (tx, roles, access) => guarded(async () => {
+      access.needWide("academics.manage"); // shared by every campus
       const row = { id: newId(), schoolId, sessionId: clean(input.sessionId, 64), number, startsOn, endsOn, createdAt: now() };
       await tx.insert(terms).values(row);
       await tenancy.audit(tx, { schoolId, actorId: user.id, action: "term.create", target: row.id, detail: { number, sessionId: row.sessionId } });
@@ -130,7 +126,8 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
 
   /* Exactly one current term; its session is the one new students are enrolled into. */
   async function setCurrentTerm(user, schoolId, termId) {
-    return tenancy.inSchool(user.id, schoolId, ADMINS, async tx => {
+    return tenancy.may(user.id, schoolId, "academics.manage", async (tx, roles, access) => {
+      access.needWide("academics.manage");
       const [term] = await tx.select().from(terms).where(eq(terms.id, String(termId)));
       if (!term) throw new AppError(404, "Term not found.");
       await tx.update(terms).set({ isCurrent: false }).where(eq(terms.isCurrent, true));
@@ -152,17 +149,18 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
 
   async function addClass(user, schoolId, input = {}) {
     const { name, level } = classInput(input);
-    return tenancy.inSchool(user.id, schoolId, ADMINS, tx => guarded(async () => {
+    return tenancy.may(user.id, schoolId, "academics.manage", (tx, roles, access) => guarded(async () => {
       const at = now();
-      const row = { id: newId(), schoolId, name, level, formTeacherId: await checkStaff(tx, schoolId, input.formTeacherId), createdAt: at, updatedAt: at };
+      const campusId = access.campusFor("academics.manage", clean(input.campusId, 64));
+      const row = { id: newId(), schoolId, name, level, ...(campusId && { campusId }), departmentId: clean(input.departmentId, 64) || null, formTeacherId: await checkStaff(tx, schoolId, input.formTeacherId), createdAt: at, updatedAt: at };
       await tx.insert(classes).values(row);
       await tenancy.audit(tx, { schoolId, actorId: user.id, action: "class.create", target: row.id, detail: { name, level } });
       return { id: row.id, name, level, status: "active", formTeacherId: row.formTeacherId };
-    }, { duplicate: "A class with that name already exists." }));
+    }, { duplicate: "A class with that name already exists at this campus.", missing: "Choose a campus and department of this school." }));
   }
 
   async function updateClass(user, schoolId, classId, input = {}) {
-    return tenancy.inSchool(user.id, schoolId, ADMINS, tx => guarded(async () => {
+    return tenancy.may(user.id, schoolId, "academics.manage", (tx, roles, access) => guarded(async () => {
       const set = { updatedAt: now() };
       if (input.name !== undefined || input.level !== undefined) Object.assign(set, classInput(input));
       if (input.formTeacherId !== undefined) set.formTeacherId = await checkStaff(tx, schoolId, input.formTeacherId);
@@ -170,32 +168,36 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
         if (!["active", "archived"].includes(input.status)) throw new AppError(400, "Unknown class status.");
         set.status = input.status;
       }
+      if (input.campusId) { access.needAt("academics.manage", input.campusId); set.campusId = clean(input.campusId, 64); }
+      if (input.departmentId !== undefined) set.departmentId = clean(input.departmentId, 64) || null;
       const [row] = await tx.update(classes).set(set).where(eq(classes.id, String(classId))).returning();
       if (!row) throw new AppError(404, "Class not found.");
       await tenancy.audit(tx, { schoolId, actorId: user.id, action: "class.update", target: row.id, detail: { ...set, updatedAt: undefined } });
       return { id: row.id, name: row.name, level: row.level, status: row.status, formTeacherId: row.formTeacherId };
-    }, { duplicate: "A class with that name already exists." }));
+    }, { duplicate: "A class with that name already exists at this campus.", missing: "Choose a campus and department of this school." }));
   }
 
   async function addSubject(user, schoolId, input = {}) {
     const name = clean(input.name, 60).replace(/\s+/g, " ");
     const code = clean(input.code, 12).toUpperCase();
     if (name.length < 2) throw new AppError(400, "Name the subject.");
-    return tenancy.inSchool(user.id, schoolId, ADMINS, tx => guarded(async () => {
-      const row = { id: newId(), schoolId, name, code, createdAt: now() };
+    return tenancy.may(user.id, schoolId, "academics.manage", (tx, roles, access) => guarded(async () => {
+      access.needWide("academics.manage"); // shared by every campus
+      const row = { id: newId(), schoolId, name, code, departmentId: clean(input.departmentId, 64) || null, createdAt: now() };
       await tx.insert(subjects).values(row);
       await tenancy.audit(tx, { schoolId, actorId: user.id, action: "subject.create", target: row.id, detail: { name } });
       return { id: row.id, name, code, status: "active" };
-    }, { duplicate: "That subject already exists." }));
+    }, { duplicate: "That subject already exists.", missing: "Choose a department of this school." }));
   }
 
   /* Replaces the subjects a class takes: [{ subjectId, teacherId? }]. */
   async function setClassSubjects(user, schoolId, classId, input = {}) {
     const list = Array.isArray(input.subjects) ? input.subjects.slice(0, 40) : null;
     if (!list) throw new AppError(400, "Send the list of subjects.");
-    return tenancy.inSchool(user.id, schoolId, ADMINS, tx => guarded(async () => {
-      const [klass] = await tx.select({ id: classes.id }).from(classes).where(eq(classes.id, String(classId)));
+    return tenancy.may(user.id, schoolId, "academics.manage", (tx, roles, access) => guarded(async () => {
+      const [klass] = await tx.select({ id: classes.id, campusId: classes.campusId }).from(classes).where(eq(classes.id, String(classId)));
       if (!klass) throw new AppError(404, "Class not found.");
+      access.needAt("academics.manage", klass.campusId);
       const rows = [];
       for (const item of list) {
         rows.push({ schoolId, classId: klass.id, subjectId: clean(item?.subjectId, 64), teacherId: await checkStaff(tx, schoolId, item?.teacherId), createdAt: now() });
@@ -234,19 +236,27 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
       if (seen.has(row.admissionNo)) throw new AppError(400, "Row " + (index + 1) + ": admission number " + row.admissionNo + " appears twice.");
       seen.add(row.admissionNo);
     }
-    return tenancy.inSchool(user.id, schoolId, ADMINS, async tx => {
+    return tenancy.may(user.id, schoolId, "students.create", async (tx, roles, access) => {
       await limits?.check(tx, schoolId, "students", parsed.length);
       const term = await currentTerm(tx);
-      const classRows = await tx.select({ id: classes.id, name: classes.name }).from(classes).where(eq(classes.status, "active"));
-      const byName = new Map(classRows.map(c => [c.name.toLowerCase(), c.id]));
-      const ids = new Set(classRows.map(c => c.id));
+      const mine = access.campuses("students.create"), chosen = clean(input.campusId, 64);
+      if (chosen) access.needAt("students.create", chosen);
+      const classRows = (await tx.select({ id: classes.id, name: classes.name, campusId: classes.campusId }).from(classes).where(eq(classes.status, "active")))
+        .filter(c => (mine === null || mine.includes(c.campusId)) && (!chosen || c.campusId === chosen));
+      const byId = new Map(classRows.map(c => [c.id, c]));
+      const named = name => {
+        const same = classRows.filter(c => c.name.toLowerCase() === name.toLowerCase());
+        if (same.length > 1) throw new AppError(400, "More than one campus has a class called " + name + ". Choose the campus first.");
+        return same[0]?.id;
+      };
       const at = now();
       const created = [];
       for (const [index, row] of parsed.entries()) {
-        const classId = row.classId || (row.className ? byName.get(row.className.toLowerCase()) : "");
-        if ((row.classId || row.className) && !ids.has(classId)) throw new AppError(400, (parsed.length > 1 ? "Row " + (index + 1) + ": " : "") + "class " + (row.className || row.classId) + " isn't a class of this school.");
+        const classId = row.classId || (row.className ? named(row.className) : "");
+        if ((row.classId || row.className) && !byId.has(classId)) throw new AppError(400, (parsed.length > 1 ? "Row " + (index + 1) + ": " : "") + "class " + (row.className || row.classId) + " isn't a class of this school.");
         if (classId && !term) throw new AppError(400, "Set the current term before putting students in classes.");
-        created.push({ student: { id: newId(), schoolId, admissionNo: row.admissionNo, fullName: row.fullName, gender: row.gender, dateOfBirth: row.dateOfBirth, createdAt: at, updatedAt: at }, classId });
+        const campusId = byId.get(classId)?.campusId ?? access.campusFor("students.create", chosen);
+        created.push({ student: { id: newId(), schoolId, ...(campusId && { campusId }), admissionNo: row.admissionNo, fullName: row.fullName, gender: row.gender, dateOfBirth: row.dateOfBirth, createdAt: at, updatedAt: at }, classId });
       }
       await guarded(async () => {
         await tx.insert(students).values(created.map(item => item.student));
@@ -258,12 +268,13 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
     });
   }
 
-  /* Students in the current session (or all, for admins, with classId "none" = not in a class). Teachers: their classes. */
+  /* Students in the current session (or all, for admins, with classId "none" = not in a class). Teachers: their classes. "See every student" adds the rest, by campus. */
   async function listStudents(user, schoolId, { classId = "", status = "active" } = {}) {
-    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles) => {
-      const visible = await visibleClassIds(tx, user.id, roles);
+    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles, access) => {
+      const everyone = access.campuses("students.view"), own = await visibleClassIds(tx, user.id, { reach: () => [] });
+      const full = row => everyone === null || everyone.includes(row.campusId);
       const term = await currentTerm(tx);
-      const rows = (await tx.execute(sql`SELECT s.id, s.admission_no, s.full_name, s.gender, s.date_of_birth, s.status, e.class_id, c.name AS class_name
+      const rows = (await tx.execute(sql`SELECT s.id, s.admission_no, s.full_name, s.gender, s.date_of_birth, s.status, s.campus_id, e.class_id, c.name AS class_name
         FROM gradepath.students s
         LEFT JOIN gradepath.enrolments e ON e.student_id = s.id AND e.session_id = ${term?.sessionId ?? ""}
         LEFT JOIN gradepath.classes c ON c.id = e.class_id
@@ -271,17 +282,18 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
         ORDER BY c.name NULLS FIRST, s.full_name LIMIT 5000`)).rows
         .map(row => ({ id: row.id, admissionNo: row.admission_no, fullName: row.full_name, gender: row.gender,
           dateOfBirth: row.date_of_birth ? String(row.date_of_birth instanceof Date ? row.date_of_birth.toISOString().slice(0, 10) : row.date_of_birth).slice(0, 10) : null,
-          status: row.status, classId: row.class_id, className: row.class_name }));
-      return rows.filter(row => (!visible || visible.includes(row.classId)) && (!classId || (classId === "none" ? !row.classId : row.classId === classId)))
-        .map(row => visible ? { ...row, dateOfBirth: null } : row); // teachers don't need dates of birth
+          status: row.status, campusId: row.campus_id, classId: row.class_id, className: row.class_name }));
+      return rows.filter(row => (full(row) || own.includes(row.classId)) && (!classId || (classId === "none" ? !row.classId : row.classId === classId)))
+        .map(row => full(row) ? row : { ...row, dateOfBirth: null }); // teachers don't need dates of birth
     });
   }
 
   /* Edit details, change status (left / graduated), or move class for the current session (classId "" = none). */
   async function updateStudent(user, schoolId, studentId, input = {}) {
-    return tenancy.inSchool(user.id, schoolId, ADMINS, tx => guarded(async () => {
+    return tenancy.may(user.id, schoolId, "students.edit", (tx, roles, access) => guarded(async () => {
       const [existing] = await tx.select().from(students).where(eq(students.id, String(studentId)));
       if (!existing) throw new AppError(404, "Student not found.");
+      access.needAt("students.edit", existing.campusId);
       const merged = studentInput({ ...existing, ...input });
       const set = { ...merged, updatedAt: now() };
       if (input.status !== undefined) {
@@ -309,25 +321,31 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
     if (!role) throw new AppError(400, "Choose teacher or admin.");
     const plain = token();
     const at = now();
-    return tenancy.inSchool(user.id, schoolId, ADMINS, async (tx, roles) => {
+    const campusId = clean(input.campusId, 64) || null, departmentId = clean(input.departmentId, 64) || null;
+    // Someone invited to one campus without a named role still starts limited to it.
+    const roleId = clean(input.roleId, 64) || (campusId || departmentId ? "teacher" : null);
+    if (role === "admin" && (roleId || campusId || departmentId)) throw new AppError(400, "A school-wide administrator doesn't need another role. To limit them to a campus, invite them as staff with the School Administrator role.");
+    return tenancy.may(user.id, schoolId, "staff.manage", (tx, roles, access) => guarded(async () => {
       if (role === "admin" && !roles.includes("owner")) throw new AppError(403, "Only the school owner can invite admins.");
+      if (!access.covers("staff.manage", campusId, departmentId)) throw new AppError(403, "You can only invite people to your own campus.");
+      if (roleId && !(await tx.execute(sql`SELECT gradepath.may_grant(${roleId}, ${campusId}, ${departmentId}) AS ok`)).rows[0].ok) throw new AppError(403, "You can't give a role that can do more than you can.");
       await limits?.check(tx, schoolId, "staff", 1);
-      const row = { id: newId(), schoolId, email, role, tokenHash: hash(plain), expiresAt: at + INVITE_LIFETIME, createdBy: user.id, createdAt: at };
+      const row = { id: newId(), schoolId, email, role, roleId, campusId, departmentId, tokenHash: hash(plain), expiresAt: at + INVITE_LIFETIME, createdBy: user.id, createdAt: at };
       await tx.insert(schoolInvites).values(row);
-      await tenancy.audit(tx, { schoolId, actorId: user.id, action: "invite.create", target: row.id, detail: { email, role } });
-      return { invite: { id: row.id, email, role, expiresAt: row.expiresAt }, token: plain };
-    });
+      await tenancy.audit(tx, { schoolId, actorId: user.id, action: "invite.create", target: row.id, detail: { email, role, roleId, campusId, departmentId } });
+      return { invite: { id: row.id, email, role, roleId, campusId, departmentId, expiresAt: row.expiresAt }, token: plain };
+    }, { missing: "Choose a role, campus and department of this school." }));
   }
 
   async function listInvites(user, schoolId) {
-    return tenancy.inSchool(user.id, schoolId, ADMINS, tx => tx.select({
-      id: schoolInvites.id, email: schoolInvites.email, role: schoolInvites.role, expiresAt: schoolInvites.expiresAt,
+    return tenancy.may(user.id, schoolId, "staff.manage", tx => tx.select({
+      id: schoolInvites.id, email: schoolInvites.email, role: schoolInvites.role, roleId: schoolInvites.roleId, campusId: schoolInvites.campusId, expiresAt: schoolInvites.expiresAt,
       createdAt: schoolInvites.createdAt, acceptedAt: schoolInvites.acceptedAt, revokedAt: schoolInvites.revokedAt
     }).from(schoolInvites).orderBy(asc(schoolInvites.createdAt)));
   }
 
   async function revokeInvite(user, schoolId, inviteId) {
-    return tenancy.inSchool(user.id, schoolId, ADMINS, async tx => {
+    return tenancy.may(user.id, schoolId, "staff.manage", async tx => {
       const [row] = await tx.update(schoolInvites).set({ revokedAt: now() })
         .where(and(eq(schoolInvites.id, String(inviteId)), isNull(schoolInvites.acceptedAt), isNull(schoolInvites.revokedAt))).returning({ id: schoolInvites.id });
       if (!row) throw new AppError(404, "No open invite with that id.");
@@ -344,7 +362,8 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
     const inviteRow = found[0];
     if (!inviteRow || inviteRow.acceptedAt || inviteRow.revokedAt || !(inviteRow.expiresAt > now())) throw bad();
     if (inviteRow.email !== String(user.email || "").toLowerCase()) throw new AppError(403, "This invite is for " + inviteRow.email + ". Sign in with that email to accept it.");
-    return tenancy.withContext({ userId: user.id, schoolId: inviteRow.schoolId }, async tx => {
+    // The credential stays in context: the policies on memberships and roles accept only what this invite offers.
+    return tenancy.withContext({ userId: user.id, schoolId: inviteRow.schoolId, credentialHash: digest }, tx => guarded(async () => {
       const [school] = await tx.select().from(schools).where(eq(schools.id, inviteRow.schoolId));
       if (school?.status !== "active") throw new AppError(403, "This school's GradePath account is not active.");
       const [claimed] = await tx.update(schoolInvites).set({ acceptedAt: now(), acceptedBy: user.id })
@@ -353,24 +372,30 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
       const at = now();
       await tx.insert(schoolMemberships).values({ schoolId: school.id, userId: user.id, role: inviteRow.role, createdAt: at, updatedAt: at })
         .onConflictDoUpdate({ target: [schoolMemberships.schoolId, schoolMemberships.userId, schoolMemberships.role], set: { status: "active", updatedAt: at } });
+      if (inviteRow.roleId) await tx.execute(sql`INSERT INTO gradepath.role_assignments(id, school_id, user_id, role_id, campus_id, department_id, granted_by, created_at)
+        VALUES (${newId()}, ${school.id}, ${user.id}, ${inviteRow.roleId}, ${inviteRow.campusId}, ${inviteRow.departmentId}, ${inviteRow.createdBy}, ${at}) ON CONFLICT DO NOTHING`);
       await tenancy.audit(tx, { schoolId: school.id, actorId: user.id, action: "invite.accept", target: inviteRow.id, detail: { role: inviteRow.role } });
       return { school: { id: school.id, name: school.name }, role: inviteRow.role };
-    });
+    }));
   }
 
   /* Removes one staff role. Owners can't be removed here; admins can only be removed by the owner. */
   async function removeStaff(user, schoolId, userId, input = {}) {
     const role = input.role === "admin" ? "admin" : "teacher";
-    return tenancy.inSchool(user.id, schoolId, ADMINS, async (tx, roles) => {
+    return tenancy.may(user.id, schoolId, "staff.manage", async (tx, roles, access) => {
       if (role === "admin" && !roles.includes("owner")) throw new AppError(403, "Only the school owner can remove admins.");
+      await needAuthority(tx, schoolId, user, roles, access, String(userId));
       const [row] = await tx.update(schoolMemberships).set({ status: "removed", updatedAt: now() })
-        .where(and(eq(schoolMemberships.schoolId, schoolId), eq(schoolMemberships.userId, String(userId)), eq(schoolMemberships.role, role), eq(schoolMemberships.status, "active")))
+        .where(and(eq(schoolMemberships.schoolId, schoolId), eq(schoolMemberships.userId, String(userId)), eq(schoolMemberships.role, role), inArray(schoolMemberships.status, ["active", "suspended"])))
         .returning({ userId: schoolMemberships.userId });
       if (!row) throw new AppError(404, "That person doesn't hold this role here.");
       if (role === "teacher") {
         await tx.update(classSubjects).set({ teacherId: null }).where(eq(classSubjects.teacherId, row.userId));
         await tx.update(classes).set({ formTeacherId: null }).where(eq(classes.formTeacherId, row.userId));
       }
+      // With no way in left, their extra roles end too, so a later invite starts clean.
+      await tx.execute(sql`UPDATE gradepath.role_assignments a SET revoked_at = ${now()}, revoked_by = ${user.id} WHERE a.school_id = ${schoolId} AND a.user_id = ${row.userId} AND a.revoked_at IS NULL
+        AND NOT EXISTS (SELECT 1 FROM gradepath.school_memberships m WHERE m.school_id = a.school_id AND m.user_id = a.user_id AND m.role IN ('owner', 'admin', 'teacher') AND m.status IN ('active', 'suspended'))`);
       await tenancy.audit(tx, { schoolId, actorId: user.id, action: "staff.remove", target: row.userId, detail: { role } });
       return { userId: row.userId, role, removed: true };
     });

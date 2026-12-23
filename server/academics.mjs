@@ -10,7 +10,6 @@ import { AppError, clean } from "./store.mjs";
 import { computeResults, checkBands, DEFAULT_BANDS, DEFAULT_COMPONENTS, ordinal, round2 } from "./results-calc.mjs";
 
 const STAFF = ["owner", "admin", "teacher"];
-const isAdmin = roles => roles.includes("owner") || roles.includes("admin");
 const errorCode = error => error?.code ?? error?.cause?.code;
 const rows = async (tx, query) => (await tx.execute(query)).rows;
 const one = async (tx, query) => (await tx.execute(query)).rows[0] || null;
@@ -28,9 +27,9 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
   }
 
   async function classFor(tx, classId) {
-    const row = await one(tx, sql`SELECT id, name, level, form_teacher_id FROM gradepath.classes WHERE id = ${String(classId)}`);
+    const row = await one(tx, sql`SELECT id, name, level, form_teacher_id, campus_id, department_id FROM gradepath.classes WHERE id = ${String(classId)}`);
     if (!row) throw new AppError(404, "Class not found.");
-    return { id: row.id, name: row.name, level: row.level, formTeacherId: row.form_teacher_id };
+    return { id: row.id, name: row.name, level: row.level, formTeacherId: row.form_teacher_id, campusId: row.campus_id, departmentId: row.department_id };
   }
 
   async function activeComponents(tx) {
@@ -62,11 +61,17 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
   }
 
   /* What this user may do with a class (and optionally one subject in it). */
-  async function access(tx, userId, roles, klass, subjectId = "") {
-    if (isAdmin(roles)) return { view: true, edit: true, form: true, admin: true };
+  async function rights(tx, userId, access, klass, subjectId = "") {
     const form = klass.formTeacherId === userId;
-    const teaches = subjectId ? Boolean(await one(tx, sql`SELECT 1 AS ok FROM gradepath.class_subjects WHERE class_id = ${klass.id} AND subject_id = ${subjectId} AND teacher_id = ${userId}`)) : false;
-    return { view: form || teaches, edit: teaches, form, admin: false };
+    const subject = subjectId ? await one(tx, sql`SELECT cs.teacher_id, s.department_id FROM gradepath.class_subjects cs JOIN gradepath.subjects s ON s.id = cs.subject_id
+      WHERE cs.class_id = ${klass.id} AND cs.subject_id = ${subjectId}`) : null;
+    const teaches = Boolean(subject) && subject.teacher_id === userId;
+    const enter = access.covers("results.enter", klass.campusId), principal = access.covers("results.comment", klass.campusId);
+    const whole = form || access.covers("results.view", klass.campusId, klass.departmentId); // every subject in the class
+    return {
+      view: whole || teaches || enter || access.covers("results.view", klass.campusId, subject?.department_id || klass.departmentId),
+      edit: teaches || enter, whole, comment: form || principal, principal
+    };
   }
 
   /* ---------- assessment scheme ---------- */
@@ -90,7 +95,8 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
     if (new Set(parsed.map(c => c.name.toLowerCase())).size !== parsed.length) throw new AppError(400, "Two assessments have the same name.");
     const total = parsed.reduce((sum, c) => sum + c.maxScore, 0);
     if (total !== 100) throw new AppError(400, "The assessments must add up to 100 (now " + total + ").");
-    return tenancy.inSchool(user.id, schoolId, ["owner", "admin"], async tx => {
+    return tenancy.may(user.id, schoolId, "assessment.manage", async (tx, roles, access) => {
+      access.needWide("assessment.manage");
       const existing = new Map((await rows(tx, sql`SELECT id FROM gradepath.assessment_components WHERE status = 'active'`)).map(r => [r.id, r]));
       const keep = new Set(parsed.filter(c => existing.has(c.id)).map(c => c.id));
       for (const id of existing.keys()) if (!keep.has(id)) await tx.execute(sql`UPDATE gradepath.assessment_components SET status = 'archived' WHERE id = ${id}`);
@@ -117,7 +123,8 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
     if (list.some(b => !b.grade)) throw new AppError(400, "Every row needs a grade.");
     const problems = list.length ? checkBands(list) : [];
     if (problems.length) throw new AppError(400, problems.join(" "));
-    return tenancy.inSchool(user.id, schoolId, ["owner", "admin"], async tx => {
+    return tenancy.may(user.id, schoolId, "assessment.manage", async (tx, roles, access) => {
+      access.needWide("assessment.manage");
       await tx.execute(sql`DELETE FROM gradepath.grading_bands`);
       for (const b of list) await tx.execute(sql`INSERT INTO gradepath.grading_bands(school_id, grade, min_score, remark) VALUES (${schoolId}, ${b.grade}, ${b.minScore}, ${b.remark})`);
       await tenancy.audit(tx, { schoolId, actorId: user.id, action: "grading.set", detail: { bands: list.length } });
@@ -128,9 +135,9 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
   /* ---------- score entry ---------- */
 
   async function scoreSheet(user, schoolId, { classId, subjectId, termId } = {}) {
-    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles) => {
+    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles, access) => {
       const klass = await classFor(tx, classId);
-      const can = await access(tx, user.id, roles, klass, String(subjectId || ""));
+      const can = await rights(tx, user.id, access, klass, String(subjectId || ""));
       if (!can.view) throw new AppError(403, "You don't teach this subject in this class.");
       const subject = (await classSubjects(tx, klass.id)).find(s => s.id === subjectId);
       if (!subject) throw new AppError(404, "This class doesn't take that subject. Add it under Classes and subjects.");
@@ -156,10 +163,10 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
     const entries = Array.isArray(input.entries) ? input.entries : [];
     if (!entries.length) throw new AppError(400, "No scores to save.");
     if (entries.length > 3000) throw new AppError(400, "Save at most 3,000 scores at a time.");
-    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles) => {
+    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles, access) => {
       const klass = await classFor(tx, input.classId);
       const subjectId = String(input.subjectId || "");
-      const can = await access(tx, user.id, roles, klass, subjectId);
+      const can = await rights(tx, user.id, access, klass, subjectId);
       if (!can.edit) throw new AppError(403, "Only this subject's teacher or a school admin can enter these scores.");
       if (!(await classSubjects(tx, klass.id)).some(s => s.id === subjectId)) throw new AppError(404, "This class doesn't take that subject.");
       const term = await termFor(tx, input.termId);
@@ -198,11 +205,12 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
 
   /* Box exams with results from students in this class (linked to their GradePath record). */
   async function boxExams(user, schoolId, { classId, termId } = {}) {
-    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles) => {
+    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles, access) => {
+      await tenancy.needModule(tx, "exams");
       const klass = await classFor(tx, classId);
-      const can = await access(tx, user.id, roles, klass);
-      const teachesAny = can.admin || Boolean(await one(tx, sql`SELECT 1 AS ok FROM gradepath.class_subjects WHERE class_id = ${klass.id} AND teacher_id = ${user.id}`));
-      if (!teachesAny && !can.form) throw new AppError(403, "You don't teach in this class.");
+      const can = await rights(tx, user.id, access, klass);
+      const teachesAny = can.edit || Boolean(await one(tx, sql`SELECT 1 AS ok FROM gradepath.class_subjects WHERE class_id = ${klass.id} AND teacher_id = ${user.id}`));
+      if (!teachesAny && !can.whole) throw new AppError(403, "You don't teach in this class.");
       const term = await termFor(tx, termId);
       const list = await rows(tx, sql`SELECT r.exam_id, max(r.exam_title) AS title, max(r.template) AS template, count(*)::int AS results, max(r.submitted_at) AS latest,
           max(r.detail) AS sample
@@ -218,10 +226,11 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
   /* Copies each student's latest result for a box exam into one assessment, scaled to its maximum. With examSubject,
      only that subject's part of the paper counts (correct / questions). Manual scores are kept unless overwrite. */
   async function importBoxScores(user, schoolId, input = {}) {
-    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles) => {
+    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles, access) => {
+      await tenancy.needModule(tx, "exams");
       const klass = await classFor(tx, input.classId);
       const subjectId = String(input.subjectId || "");
-      const can = await access(tx, user.id, roles, klass, subjectId);
+      const can = await rights(tx, user.id, access, klass, subjectId);
       if (!can.edit) throw new AppError(403, "Only this subject's teacher or a school admin can bring in these scores.");
       if (!(await classSubjects(tx, klass.id)).some(s => s.id === subjectId)) throw new AppError(404, "This class doesn't take that subject.");
       const term = await termFor(tx, input.termId);
@@ -270,10 +279,10 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
   }
 
   async function broadsheet(user, schoolId, { classId, termId } = {}) {
-    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles) => {
+    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles, access) => {
       const klass = await classFor(tx, classId);
-      const can = await access(tx, user.id, roles, klass);
-      if (!can.form) throw new AppError(403, "Only the form teacher or a school admin can see the whole class's results.");
+      const can = await rights(tx, user.id, access, klass);
+      if (!can.whole) throw new AppError(403, "Only the form teacher or a school admin can see the whole class's results.");
       const term = await termFor(tx, termId);
       const results = await classResults(tx, klass, term);
       return {
@@ -288,8 +297,9 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
   async function setLock(user, schoolId, input = {}) {
     const status = ["locked", "published", "open"].includes(input.status) ? input.status : "";
     if (!status) throw new AppError(400, "Choose lock, publish or unlock.");
-    return tenancy.inSchool(user.id, schoolId, ["owner", "admin"], async tx => {
+    return tenancy.may(user.id, schoolId, "results.publish", async (tx, roles, access) => {
       const klass = await classFor(tx, input.classId);
+      access.needAt("results.publish", klass.campusId);
       const term = await termFor(tx, input.termId);
       const at = now();
       if (status === "open") await tx.execute(sql`DELETE FROM gradepath.result_locks WHERE term_id = ${term.id} AND class_id = ${klass.id}`);
@@ -311,13 +321,13 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
   }
 
   async function reportCard(user, schoolId, { studentId, termId } = {}) {
-    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles) => {
+    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles, access) => {
       const term = await termFor(tx, termId);
       const student = await studentClass(tx, studentId, term.sessionId);
       const klass = await classFor(tx, student.class_id);
-      const can = await access(tx, user.id, roles, klass);
-      if (!can.form) throw new AppError(403, "Only the form teacher or a school admin can open report cards for this class.");
-      return { ...(await cardData(tx, schoolId, student, klass, term)), canEditForm: can.form, canEditPrincipal: can.admin };
+      const can = await rights(tx, user.id, access, klass);
+      if (!can.whole) throw new AppError(403, "Only the form teacher or a school admin can open report cards for this class.");
+      return { ...(await cardData(tx, schoolId, student, klass, term)), canEditForm: can.comment, canEditPrincipal: can.principal };
     });
   }
 
@@ -354,13 +364,13 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
   }
 
   async function saveComments(user, schoolId, input = {}) {
-    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles) => {
+    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles, access) => {
       const term = await termFor(tx, input.termId);
       const student = await studentClass(tx, input.studentId, term.sessionId);
       const klass = await classFor(tx, student.class_id);
-      const can = await access(tx, user.id, roles, klass);
-      if (!can.form) throw new AppError(403, "Only the form teacher or a school admin can write these comments.");
-      if (input.principalComment !== undefined && !can.admin) throw new AppError(403, "Only a school admin can write the principal's comment.");
+      const can = await rights(tx, user.id, access, klass);
+      if (!can.comment) throw new AppError(403, "Only the form teacher or a school admin can write these comments.");
+      if (input.principalComment !== undefined && !can.principal) throw new AppError(403, "Only a school admin can write the principal's comment.");
       const days = value => {
         if (value === undefined) return undefined;
         if (value === null || value === "") return null;
@@ -386,13 +396,15 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
 
   /* What score sheets this user can open in the current term: [{ classId, className, subjectId, subjectName, canEdit }]. */
   async function mySheets(user, schoolId) {
-    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles) => {
-      const list = await rows(tx, sql`SELECT c.id AS class_id, c.name AS class_name, c.form_teacher_id, s.id AS subject_id, s.name AS subject_name, cs.teacher_id
+    return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles, access) => {
+      const list = await rows(tx, sql`SELECT c.id AS class_id, c.name AS class_name, c.form_teacher_id, c.campus_id, coalesce(s.department_id, c.department_id) AS department_id, s.id AS subject_id, s.name AS subject_name, cs.teacher_id
         FROM gradepath.class_subjects cs JOIN gradepath.classes c ON c.id = cs.class_id JOIN gradepath.subjects s ON s.id = cs.subject_id
         WHERE c.status = 'active' ORDER BY c.name, s.name`);
-      return list.filter(r => isAdmin(roles) || r.teacher_id === user.id || r.form_teacher_id === user.id).map(r => ({
+      const edits = r => r.teacher_id === user.id || access.covers("results.enter", r.campus_id);
+      const sees = r => r.form_teacher_id === user.id || edits(r) || access.covers("results.view", r.campus_id, r.department_id);
+      return list.filter(sees).map(r => ({
         classId: r.class_id, className: r.class_name, subjectId: r.subject_id, subjectName: r.subject_name,
-        canEdit: isAdmin(roles) || r.teacher_id === user.id, formTeacher: isAdmin(roles) || r.form_teacher_id === user.id
+        canEdit: edits(r), formTeacher: r.form_teacher_id === user.id || access.covers("results.view", r.campus_id)
       }));
     });
   }

@@ -39,10 +39,11 @@
     link.open = !students.length;
     const show = async s => {
       const base = "/student/" + s.studentId, get = () => api(base), file = id => api(base + "/files/" + id);
+      const first = await get(), on = module => !first.modulesOff.includes(module);
       K.tabs(body, [{ id: "today", label: "Overview", render: async panel => { const r = await get(), due = r.assignments.filter(a => a.open && !a.submission); panel.append(stats([["Class", r.className || "–", r.term], ["Work to hand in", due.length], ["Attendance", percent(r.attendance.rate)]]), ...heading("Due next"), table([["Work", a => a.subject + ": " + a.title], ["Due", a => when(a.dueAt)]], due.sort((a, b) => a.dueAt - b.dueAt).slice(0, 5), { empty: "Nothing to hand in." }), ...heading("Coming up"), parts().eventList(r.calendar)); } },
-        { id: "work", label: "Assignments", render: async (panel, reload) => workPart(panel, await get(), file, (id, v) => api(base + "/assignments/" + id, "POST", v).then(r => { setTimeout(reload, 900); return r; })) }, { id: "timetable", label: "Timetable", render: async panel => timetablePart(panel, await get()) },
+        on("coursework") && { id: "work", label: "Assignments", render: async (panel, reload) => workPart(panel, await get(), file, (id, v) => api(base + "/assignments/" + id, "POST", v).then(r => { setTimeout(reload, 900); return r; })) }, on("timetable") && { id: "timetable", label: "Timetable", render: async panel => timetablePart(panel, await get()) },
         { id: "results", label: "Results", render: async panel => { const r = await get(), card = h("div", {}), line = status(); panel.append(h("p", { className: "help" }, "Only results your school has published appear here."), line.el, table([["Term", t => t.name], ["Class", t => t.className], ["Average", t => Math.round(t.average * 10) / 10, { num: 1 }], ["Position", t => t.positionText ? t.positionText + " of " + t.classSize : "–"], ["", t => button("Report card", e => act(line, async () => card.replaceChildren(reportCard(await api(base + "/report-cards/" + t.termId))), "", e.currentTarget), "quiet")]], r.terms, { caption: "Results", empty: "No published results yet." }), card); } },
-        { id: "attendance", label: "Attendance", render: async panel => attendancePart(panel, await get()) }, { id: "fees", label: "Fees", render: async panel => feesPart(panel, await get()) }], "My school");
+        on("attendance") && { id: "attendance", label: "Attendance", render: async panel => attendancePart(panel, await get()) }, on("finance") && { id: "fees", label: "Fees", render: async panel => feesPart(panel, await get()) }].filter(Boolean), "My school");
     };
     const pick = students.length > 1 ? h("select", { onchange: () => show(students.find(s => s.studentId === pick.value)) }, students.map(s => h("option", { value: s.studentId }, s.school + " · " + s.fullName))) : null;
     mine.replaceChildren(...(students.length ? [pick ? h("label", { className: "field ws-narrow" }, "School", pick) : h("p", {}, h("strong", {}, students[0].fullName), " · " + students[0].school)] : [h("p", { className: "help" }, "When your school uses GradePath, your timetable, assignments, attendance and published results appear here.")]), body, link);
@@ -56,13 +57,18 @@
   if (mine) K.onPage("myschool", loadMine);
 
   /* ---------- a guardian's view of one child (parents-ui.js says which child is open) ---------- */
-  document.addEventListener("gradepath-child", event => {
+  let latestChild = null;
+  document.addEventListener("gradepath-child", async event => {
     const host = $("pp-more"), base = "/guardian/children/" + event.detail;
     if (!host || !event.detail) return;
     let record = null;
     const get = () => record ||= api(base + "/record").catch(error => { record = null; throw error; }), file = id => api(base + "/files/" + id);
-    K.tabs(host, [{ id: "attendance", label: "Attendance", render: async p => attendancePart(p, await get()) }, { id: "work", label: "Assignments", render: async p => workPart(p, await get(), file) }, { id: "fees", label: "School fees", render: async p => feesPart(p, await get()) }, { id: "timetable", label: "Timetable", render: async p => timetablePart(p, await get()) }, { id: "dates", label: "Dates", render: async p => p.append(parts().eventList((await get()).calendar)) },
-      { id: "messages", label: "Messages", render: async (p, reload) => { const { messages } = await api(base + "/messages"); p.append(h("p", { className: "help" }, "Your messages go to the form teacher and school admins. Don't use this for emergencies; call the school."), parts().conversation(messages), form({ submit: "Send", done: "Sent.", fields: [{ name: "body", label: "Message", type: "textarea", required: true, max: 2000, rows: 3, wide: true }], onsubmit: v => api(base + "/messages", "POST", v).then(reload) })); } }], "Child record");
+    latestChild = event.detail;
+    let off = []; try { off = (await get()).modulesOff; } catch { /* the first tab shows the reason */ }
+    if (latestChild !== event.detail) return; // another child was opened meanwhile
+    const on = module => !off.includes(module);
+    K.tabs(host, [on("attendance") && { id: "attendance", label: "Attendance", render: async p => attendancePart(p, await get()) }, on("coursework") && { id: "work", label: "Assignments", render: async p => workPart(p, await get(), file) }, on("finance") && { id: "fees", label: "School fees", render: async p => feesPart(p, await get()) }, on("timetable") && { id: "timetable", label: "Timetable", render: async p => timetablePart(p, await get()) }, on("calendar") && { id: "dates", label: "Dates", render: async p => p.append(parts().eventList((await get()).calendar)) },
+      { id: "messages", label: "Messages", render: async (p, reload) => { const { messages } = await api(base + "/messages"); p.append(h("p", { className: "help" }, "Your messages go to the form teacher and school admins. Don't use this for emergencies; call the school."), parts().conversation(messages), form({ submit: "Send", done: "Sent.", fields: [{ name: "body", label: "Message", type: "textarea", required: true, max: 2000, rows: 3, wide: true }], onsubmit: v => api(base + "/messages", "POST", v).then(reload) })); } }].filter(Boolean), "Child record");
   });
 
   /* ---------- applying to a school ---------- */

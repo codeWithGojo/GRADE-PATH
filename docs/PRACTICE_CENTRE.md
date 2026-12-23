@@ -47,6 +47,6 @@ Without migration 013 these return 503 and the page keeps working on the device.
 
 ## Turning it on in production (owner)
 
-Migrations 010 to 013 aren't applied there. Follow `MIGRATIONS_010_012.md`; the dry run should then list 013 too.
-Account sync needs 013, which needs 010 to 012 first. The leaderboard also needs `GRADEPATH_SCHOOLS=on`.
+Migrations 010 to 013 were applied on 23 Dec 2026, so account sync has its tables. It hasn't been tried with a real signed-in account yet.
+The leaderboard also needs `GRADEPATH_SCHOOLS=on`.
 `013_practice_centre.down.sql` deletes all synced practice; what is on devices stays.

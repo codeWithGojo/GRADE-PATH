@@ -108,14 +108,14 @@
     return h("div", { className: "table-wrap", tabIndex: 0, role: "region", "aria-label": caption || columns[0][0] },
       h("table", { className: "ws-table" }, caption ? h("caption", { className: "sr-only" }, caption) : null,
         h("thead", {}, h("tr", {}, columns.map(([text, , o]) => h("th", { scope: "col", className: o?.num ? "num" : "" }, text)))),
-        h("tbody", {}, list.map(row => h("tr", {}, columns.map(([, cell, o]) => { const value = cell(row); return h("td", { className: o?.num ? "num" : "" }, Array.isArray(value) ? value : [value ?? ""]); }))))));
+        h("tbody", {}, list.map(row => h("tr", {}, columns.map(([, cell, o]) => { const value = cell(row); return h("td", { className: o?.num ? "num" : "" }, Array.isArray(value) ? value : [value === false ? "" : value ?? ""]); }))))));
   }
   const stats = list => h("dl", { className: "ws-stats" }, list.filter(Boolean).map(([label, value, note]) => h("div", {}, h("dt", {}, label), h("dd", {}, String(value)), note ? h("dd", { className: "help" }, note) : null)));
   const more = (summary, ...body) => h("details", { className: "ws-more" }, h("summary", {}, summary), ...body);
   const heading = (text, help) => [h("h3", {}, text), help ? h("p", { className: "help" }, help) : null].filter(Boolean);
 
   /* Tabs that load when opened. items: [{ id, label, render: async (panel, reload) => {} }]. Arrow keys move between tabs. */
-  function tabs(host, items, name) {
+  function tabs(host, items, name, first) {
     const list = h("div", { className: "ws-tabs", role: "tablist", "aria-label": name }), panel = h("div", { className: "ws-panel", role: "tabpanel", tabIndex: -1 });
     let open = null, turn = 0;
     const prefix = "ws-" + name.toLowerCase().replace(/[^a-z]+/g, "-") + "-";
@@ -141,8 +141,8 @@
       if (next) { event.preventDefault(); next.focus(); next.click(); }
     });
     host.replaceChildren(list, panel);
-    show(items[0].id);
-    return { show, reload: () => show(open) };
+    show((items.find(i => i.id === first) || items[0]).id);
+    return { show, reload: () => show(open), current: () => open };
   }
 
   /* A one-time code shown once, with a copy button. */
@@ -165,5 +165,12 @@
   const gate = (error, signIn) => error.status === 401 ? [h("p", { className: "help" }, signIn), h("a", { className: "button primary", href: "#account" }, "Sign in")]
     : [h("p", { className: "notice" }, error.status === 503 ? "This needs a school or centre account, which isn't available on this site. Your study tools work without one." : error.message)];
 
-  window.GradePathKit = { h, api, money, when, date, today, percent, words, tag, button, status, act, form, table, stats, more, heading, tabs, secret, onPage, gate, openFile, fileButtons };
+  /* Class levels, by kind of institution. "OTHER" is always offered. */
+  const LEVELS = [["PRY1", "Primary 1"], ["PRY2", "Primary 2"], ["PRY3", "Primary 3"], ["PRY4", "Primary 4"], ["PRY5", "Primary 5"], ["PRY6", "Primary 6"], ["JSS1", "JSS 1"], ["JSS2", "JSS 2"], ["JSS3", "JSS 3"], ["SS1", "SS 1"], ["SS2", "SS 2"], ["SS3", "SS 3"],
+    ["100L", "100 level"], ["200L", "200 level"], ["300L", "300 level"], ["400L", "400 level"], ["500L", "500 level"], ["600L", "600 level"], ["ND1", "ND 1"], ["ND2", "ND 2"], ["HND1", "HND 1"], ["HND2", "HND 2"], ["NCE1", "NCE 1"], ["NCE2", "NCE 2"], ["NCE3", "NCE 3"], ["OTHER", "Other"]];
+  const LEVELS_OF = { primary: /^PRY/, secondary: /^J?SS/, combined: /^(PRY|J?SS)/, university: /L$/, polytechnic: /^H?ND/, college_of_education: /^NCE/ };
+  const levels = kind => LEVELS.filter(([value]) => value === "OTHER" || (LEVELS_OF[kind] || /./).test(value));
+  const levelName = value => LEVELS.find(([v]) => v === value)?.[1] ?? value;
+
+  window.GradePathKit = { levels, levelName, h, api, money, when, date, today, percent, words, tag, button, status, act, form, table, stats, more, heading, tabs, secret, onPage, gate, openFile, fileButtons };
 })();

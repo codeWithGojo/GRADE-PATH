@@ -2,13 +2,35 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: study notes, student app, school branding (23 Dec 2026)
-- **Branch:** `feat/study-notes`, cut from `main`. Not merged. School Box is set to 0.3.2 but **not tagged or released**.
+## Latest checkpoint: GradePath 2.0, Phase 2 foundation (23 Dec 2026)
+- **Branch:** `feat/phase-2-foundation`, cut from `feat/phase-1-erp-audit`. Not merged, not deployed.
+- **Done:** staff who are suspended or have left are locked out; roles and permissions; campuses, departments and kinds of institution; module
+  switches; campus transfers for students and staff; activity log; screens for all of it. Audit findings 1, 2, 5, 8, 9, 10 and 12 are fixed.
+  See `docs/ROLES_AND_CAMPUSES.md`. The Windows app now shows the name School Box Exam Server (from its next release).
+- **Database:** migrations 014 and 015 are tested on PGlite, up and down, and rehearsed on the Neon copy `rehearse-014-015-20261223`, then **applied to production on 23 Dec** at the owner's request. Backup: Neon branch `pre-014-20261223`.
+  Don't set `GRADEPATH_SCHOOLS` until this branch is deployed: the older live code uses a function that 015 removed.
+- **Checked:** lint 211 files, build, 291 site tests, 87 School Box tests, colour contrast, and every school, student, parent and centre
+  screen in a real browser (`scripts/e2e-institutions.mjs`), also at 375 px in dark theme.
+- **Not checked:** the down files on Neon, speed under load, screen readers, building the Windows installer with its new shortcut name.
+- **Exact next step:** owner decides on merging this branch into `main` (which deploys it). Then Phase 3a on `feat/phase-3-...`: programmes, courses, semesters.
+- **Open:** calendar, announcements and rooms are shared by all campuses; terms are still First to Third (Phase 3a); section 8 of the audit.
+
+## Earlier checkpoint: GradePath 2.0, Phase 1 audit (23 Dec 2026)
+- **Branch:** `feat/phase-1-erp-audit`, cut from `feat/study-notes`. Documents only; no product code or database change.
+- **Done:** audit, findings and phased plan in `docs/ERP_AUDIT_AND_PLAN.md`.
+- **Checked:** lint 208 files, build, 276 site tests; School Box 86 of 87 (one test is timing-sensitive and passes alone; desktop window test not run).
+- **Exact next step:** owner confirms the design in section 6. Then branch `feat/phase-2-foundation`: first stop "left" and "suspended" staff getting in (findings 1 and 5 together), then roles and campuses.
+- **Open:** section 8 of the audit (prices, question reviewer, email key, backups, Vercel project for Super Admin).
+
+## Earlier checkpoint: study notes, student app, school branding (23 Dec 2026)
+- **Branch:** `feat/study-notes`, merged into `main` (`b9ab7f0`) at the owner's request on 23 Dec 2026 and live. To undo: revert that merge commit.
+- **Released:** tag `school-box-v0.3.2` publishes the School Box and GradePath Student installers.
 - **Done:** study notes, formulas and laws by topic, 22 more history stories, all in School Box too; the assistant searches the notes offline;
   GradePath Student (`school-box/student`); a school's own badge, name and colour. See `docs/STUDENT_APP_AND_BRANDING.md`.
+- **Production database (23 Dec):** migrations 010 to 013 rehearsed on a copy, then applied, at the owner's request; both match the files. Backup: Neon branch `pre-010-20261223`. See `docs/MIGRATIONS_010_012.md`.
 - **Database:** no migration. `server/devices.mjs` now also sends `brandingUntil` to linked boxes.
-- **Checked:** lint (208 files), build, 276 site tests, 87 School Box tests (the desktop-window test was skipped); the student installer was built here and its self-check passed; notes, a full 180-question mock, joining a box and the school look tried in the running app. The School Box 0.3.2 installer was not built here.
-- **Exact next step:** owner tries it, then says whether to merge to `main` and push tag `school-box-v0.3.2` (publishes both installers).
+- **Checked:** lint (208 files), build, 276 site tests, 87 School Box tests (the desktop-window test was skipped); the student installer was built here and its self-check passed; notes, a full 180-question mock, joining a box and the school look tried in the running app. GitHub's Windows tests and installer build passed before the tag; the live pages were checked after the merge.
+- **Exact next step:** owner signs in on two devices and checks practice sync. Then notes for the nine subjects without any, on a new branch from `main`.
 - **Open:** no school plan is on sale, so no school can switch branding on yet (prices are the owner's); notes for nine subjects; teacher and historian review;
   the student app holds the same draft questions as School Box, so a school that sets exams from the built-in bank shares them with students who practise.
 
@@ -17,8 +39,8 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Done:** practice sets, timer, results, mistake notebook, bookmarks, performance, account sync, and an opt-in school and class leaderboard. See `docs/PRACTICE_CENTRE.md`.
 - **Database:** migration 013 is written and tested on in-process Postgres (PGlite) only. Not applied to any Neon database.
 - **Checked:** lint, 272 tests, build; the screens at 375 and 1280 px, light and dark, signed out and signed in, on a local server.
-- **Exact next step:** rehearse migrations 010 to 013 on a Neon branch (owner). Start new work on a new branch from `main`.
-- **Open:** when to apply 010 to 013 in production (sync and the leaderboard wait for it); teacher review of the draft questions.
+- **Exact next step:** (migrations 010 to 013 done 23 Dec.) Start new work on a new branch from `main`.
+- **Open:** teacher review of the draft questions.
 
 ## Earlier checkpoint: public demo dashboards (22 Dec 2026)
 - **Branch:** `feat/demo-dashboards`, cut from `feat/exam-speed-guide` @ `9aaff2e`. Not pushed, not merged.

@@ -124,7 +124,10 @@
     $("secret-dialog").showModal();
   }
   $("secret-copy").addEventListener("click", async () => status("secret-status", await copyPin() ? "PIN copied." : "Couldn't copy. Select the PIN and copy it yourself."));
-  $("secret-dialog").addEventListener("close", () => { $("secret-pin").textContent = ""; });
+  // Cleared on the click itself, because the dialog's close event comes a moment later; that event covers the Escape key.
+  const clearPin = () => { $("secret-pin").textContent = ""; };
+  $("secret-dialog").querySelectorAll("[data-close]").forEach(node => node.addEventListener("click", clearPin));
+  $("secret-dialog").addEventListener("close", clearPin);
 
   /* ---- Signing in and moving between screens ---- */
   function signOut(message = "") {
@@ -168,7 +171,7 @@
   function render() {
     $("login").hidden = Boolean(token);
     $("app").hidden = !token;
-    if (!token) { document.title = "Sign in · GradePath School Box"; return; }
+    if (!token) { document.title = "Sign in · School Box Exam Server"; return; }
     $("who").textContent = me.name; $("who-role").textContent = me.role[0].toUpperCase() + me.role.slice(1);
     $("avatar").textContent = me.name.split(/\s+/).map(part => part[0]).slice(0, 2).join("").toUpperCase();
     go();
@@ -185,7 +188,7 @@
     if (view !== "students") clearCards();
     for (const section of document.querySelectorAll(".view")) section.hidden = section.dataset.view !== view;
     $("page-title").textContent = VIEWS[view].title;
-    document.title = VIEWS[view].title + " · GradePath School Box";
+    document.title = VIEWS[view].title + " · School Box Exam Server";
     drawNav();
     if (moved) { window.scrollTo(0, 0); $("page-title").focus({ preventScroll: true }); }
     /* still(): false once the person has moved on, so a slow reply can't draw over another screen. */

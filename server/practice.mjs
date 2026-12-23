@@ -229,7 +229,7 @@ export function createPractice(db, tenancy, { now = () => Date.now(), questions 
     const mine = await tenancy.withContext({ userId: user.id }, tx => rows(tx, sql`SELECT id, school_id FROM gradepath.students WHERE user_id = ${user.id} AND status = 'active' ORDER BY id`));
     const out = [];
     for (const s of mine) {
-      const place = await tenancy.withContext({ userId: user.id, schoolId: s.school_id }, tx => one(tx, sql`SELECT sc.name AS school, sc.status, m.nickname, m.joined_at,
+      const place = await tenancy.withContext({ userId: user.id, schoolId: s.school_id, portal: true }, tx => one(tx, sql`SELECT sc.name AS school, sc.status, m.nickname, m.joined_at,
           (SELECT c.id FROM gradepath.enrolments e JOIN gradepath.terms t ON t.session_id = e.session_id AND t.is_current AND t.school_id = e.school_id JOIN gradepath.classes c ON c.id = e.class_id WHERE e.student_id = ${s.id} LIMIT 1) AS class_id,
           (SELECT c.name FROM gradepath.enrolments e JOIN gradepath.terms t ON t.session_id = e.session_id AND t.is_current AND t.school_id = e.school_id JOIN gradepath.classes c ON c.id = e.class_id WHERE e.student_id = ${s.id} LIMIT 1) AS class_name
         FROM gradepath.schools sc LEFT JOIN gradepath.practice_board_members m ON m.school_id = sc.id AND m.student_id = ${s.id} AND m.user_id = ${user.id} WHERE sc.id = ${s.school_id}`));
@@ -251,7 +251,7 @@ export function createPractice(db, tenancy, { now = () => Date.now(), questions 
     for (const answer of answers) if (!first.has(answer.question_id)) first.set(answer.question_id, answer);
     for (const board of boards) {
       const share = [...first.values()].filter(a => a.submitted_at > board.joinedAt);
-      if (share.length) await tenancy.withContext({ userId: user.id, schoolId: board.schoolId }, tx => tx.execute(sql`INSERT INTO gradepath.practice_board_answers(school_id, student_id, week, question_id, subject, correct, at)
+      if (share.length) await tenancy.withContext({ userId: user.id, schoolId: board.schoolId, portal: true }, tx => tx.execute(sql`INSERT INTO gradepath.practice_board_answers(school_id, student_id, week, question_id, subject, correct, at)
         VALUES ${sql.join(share.map(a => sql`(${board.schoolId}, ${board.studentId}, ${day}, ${a.question_id}, ${a.subject}, ${a.correct}, ${a.submitted_at})`), sql`, `)} ON CONFLICT DO NOTHING`));
     }
   }
@@ -264,7 +264,7 @@ export function createPractice(db, tenancy, { now = () => Date.now(), questions 
     const schools = mine.map(p => ({ studentId: p.studentId, school: p.school, className: p.className, nickname: p.nickname, joined: p.joinedAt !== null }));
     if (!at) return { available: true, week: day, schools };
     const wide = scope === "class" && at.classId ? "class" : "school";
-    const list = (await tenancy.withContext({ userId: user.id, schoolId: at.schoolId }, tx => rows(tx, sql`SELECT m.nickname, m.user_id = ${user.id} AS me, count(b.question_id)::int AS answered, coalesce(sum(b.correct), 0)::int AS correct
+    const list = (await tenancy.withContext({ userId: user.id, schoolId: at.schoolId, portal: true }, tx => rows(tx, sql`SELECT m.nickname, m.user_id = ${user.id} AS me, count(b.question_id)::int AS answered, coalesce(sum(b.correct), 0)::int AS correct
       FROM gradepath.practice_board_members m JOIN gradepath.students s ON s.id = m.student_id AND s.user_id = m.user_id AND s.status = 'active'
       LEFT JOIN gradepath.practice_board_answers b ON b.school_id = m.school_id AND b.student_id = m.student_id AND b.week = ${day}
       WHERE m.school_id = ${at.schoolId} ${wide === "class" ? sql`AND EXISTS (SELECT 1 FROM gradepath.enrolments e JOIN gradepath.terms t ON t.session_id = e.session_id AND t.is_current AND t.school_id = e.school_id WHERE e.student_id = m.student_id AND e.class_id = ${at.classId})` : sql``}
@@ -280,7 +280,7 @@ export function createPractice(db, tenancy, { now = () => Date.now(), questions 
     if (!tenancy) throw new AppError(503, "School leaderboards aren't switched on for this GradePath server yet.");
     const at = (await places(user)).find(p => p.studentId === String(input.studentId || ""));
     if (!at) throw new AppError(404, "Student record not found.");
-    await tenancy.withContext({ userId: user.id, schoolId: at.schoolId }, async tx => {
+    await tenancy.withContext({ userId: user.id, schoolId: at.schoolId, portal: true }, async tx => {
       if (input.join === false) { await tx.execute(sql`DELETE FROM gradepath.practice_board_members WHERE school_id = ${at.schoolId} AND student_id = ${at.studentId} AND user_id = ${user.id}`); return; }
       if (input.join !== true) throw new AppError(400, "Choose whether to join.");
       if (at.joinedAt !== null && input.newName !== true) return;

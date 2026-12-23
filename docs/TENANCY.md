@@ -1,5 +1,8 @@
 # School tenancy (Phase 1)
 
+> Since migration 015, what someone may do inside a school comes from roles and permissions, not from "admin" and duties:
+> see `docs/ROLES_AND_CAMPUSES.md`. The wall between schools described here is unchanged.
+
 Each school's data is walled off by Postgres itself, not only by app code. This page covers how it works and the
 production steps the owner takes before any school feature goes live. Phase 1 adds the foundation only: nothing in
 `server.mjs` calls it yet, so the live site behaves exactly as before.

@@ -32,7 +32,7 @@ export function createAdmissions(kit, guardians) {
 
   async function publicForm(slug) {
     const school = await schoolBySlug(slug);
-    const form = await tenancy.withContext({ schoolId: school.id }, tx => one(tx, sql`SELECT is_open, intro, levels FROM gradepath.admission_forms WHERE school_id = ${school.id}`));
+    const form = await tenancy.withContext({ schoolId: school.id }, tx => one(tx, sql`SELECT is_open AND gradepath.tenant_module('admissions') AS is_open, intro, levels FROM gradepath.admission_forms WHERE school_id = ${school.id}`));
     return { school: school.name, isOpen: Boolean(form?.is_open), intro: form?.is_open ? form.intro : "", levels: form?.is_open ? form.levels : [] };
   }
 
@@ -52,7 +52,7 @@ export function createAdmissions(kit, guardians) {
     if (input.consent !== true) throw new AppError(400, "Tick the box to let the school use these details for the application.");
     const code = secretCode(), reference = "APP-" + secretCode(2).replace("-", "");
     return tenancy.withContext({ schoolId: school.id, credentialHash: hash(code) }, async tx => {
-      const form = await one(tx, sql`SELECT is_open, levels FROM gradepath.admission_forms WHERE school_id = ${school.id}`);
+      const form = await one(tx, sql`SELECT is_open AND gradepath.tenant_module('admissions') AS is_open, levels FROM gradepath.admission_forms WHERE school_id = ${school.id}`);
       if (!form?.is_open) throw new AppError(409, "This school isn't taking applications right now.");
       if (!form.levels.includes(input.level)) throw new AppError(400, "Choose one of the classes on the list.");
       await guarded(() => tx.execute(sql`INSERT INTO gradepath.applications(id, school_id, reference, token_hash, full_name, gender, date_of_birth, level, previous_school,
@@ -97,7 +97,7 @@ export function createAdmissions(kit, guardians) {
 
   /* ---------- school side ---------- */
 
-  const getForm = (user, schoolId) => kit.withDuty(user, schoolId, "admissions", async tx => {
+  const getForm = (user, schoolId) => kit.withPermission(user, schoolId, "admissions.manage", async tx => {
     const form = await one(tx, sql`SELECT is_open, intro, levels, number_prefix FROM gradepath.admission_forms WHERE school_id = ${schoolId}`);
     const school = await one(tx, sql`SELECT slug FROM gradepath.schools WHERE id = ${schoolId}`);
     return { isOpen: form?.is_open ?? false, intro: form?.intro ?? "", levels: form?.levels ?? [], numberPrefix: form?.number_prefix ?? "", slug: school.slug };
@@ -108,7 +108,8 @@ export function createAdmissions(kit, guardians) {
     const prefix = clean(input.numberPrefix, 12).toUpperCase();
     if (!/^[A-Z0-9/-]{0,12}$/.test(prefix)) throw new AppError(400, "The number prefix uses letters, digits, / or -.");
     if (input.isOpen === true && !levels.length) throw new AppError(400, "Choose at least one class level before opening applications.");
-    return kit.withDuty(user, schoolId, "admissions", async tx => {
+    return kit.withPermission(user, schoolId, "admissions.manage", async (tx, roles, access) => {
+      access.needWide("admissions.manage"); // one form for the whole school
       await tx.execute(sql`INSERT INTO gradepath.admission_forms(school_id, is_open, intro, levels, number_prefix, updated_by, updated_at)
         VALUES (${schoolId}, ${input.isOpen === true}, ${clean(input.intro, 1500)}, ${textArray(levels)}, ${prefix}, ${user.id}, ${now()})
         ON CONFLICT (school_id) DO UPDATE SET is_open = excluded.is_open, intro = excluded.intro, levels = excluded.levels,
@@ -118,7 +119,7 @@ export function createAdmissions(kit, guardians) {
     });
   }
 
-  const list = (user, schoolId, query = {}) => kit.withDuty(user, schoolId, "admissions", async tx => {
+  const list = (user, schoolId, query = {}) => kit.withPermission(user, schoolId, "admissions.manage", async tx => {
     const { limit, offset } = page(query);
     const wanted = clean(query.status, 20);
     const search = "%" + clean(query.q, 60).toLowerCase().replace(/[%_\\]/g, "") + "%";
@@ -137,7 +138,7 @@ export function createAdmissions(kit, guardians) {
     }[next];
     if (!from) throw new AppError(400, "Choose reviewing, approve, reject or withdrawn.");
     if (next === "rejected" && note.length < 3) throw new AppError(400, "Give a short reason. The applicant will see it.");
-    return kit.withDuty(user, schoolId, "admissions", async tx => {
+    return kit.withPermission(user, schoolId, "admissions.manage", async tx => {
       const row = await one(tx, sql`UPDATE gradepath.applications SET status = ${next}, decision_note = ${note}, reviewed_by = ${user.id}, reviewed_at = ${now()}, updated_at = ${now()}
         WHERE id = ${String(id)} AND status IN (${inList(from)}) RETURNING ${COLUMNS}`);
       if (!row) throw new AppError(409, "That application has already moved on. Refresh the list.");
@@ -148,7 +149,7 @@ export function createAdmissions(kit, guardians) {
 
   async function verifyDocument(user, schoolId, fileId, input = {}) {
     if (!["accepted", "refused"].includes(input.verified)) throw new AppError(400, "Choose accept or refuse.");
-    return kit.withDuty(user, schoolId, "admissions", async tx => {
+    return kit.withPermission(user, schoolId, "admissions.manage", async tx => {
       const row = await one(tx, sql`UPDATE gradepath.school_files SET verified = ${input.verified}, verified_by = ${user.id}, verified_at = ${now()}
         WHERE id = ${String(fileId)} AND application_id IS NOT NULL RETURNING id, verified`);
       if (!row) throw new AppError(404, "Document not found.");
@@ -169,7 +170,7 @@ export function createAdmissions(kit, guardians) {
 
   /* Approved application to student: number, record, class, guardian. All or nothing. */
   async function register(user, schoolId, id, input = {}) {
-    return kit.withDuty(user, schoolId, "admissions", async tx => {
+    return kit.withPermission(user, schoolId, "admissions.manage", async tx => {
       const app = await one(tx, sql`SELECT ${COLUMNS} FROM gradepath.applications WHERE id = ${String(id)} FOR UPDATE`);
       if (!app) throw new AppError(404, "Application not found.");
       if (app.status !== "approved") throw new AppError(409, "Approve the application first.");
@@ -180,9 +181,10 @@ export function createAdmissions(kit, guardians) {
       const admissionNo = normalAdmission(input.admissionNo) || await newAdmissionNumber(tx, schoolId);
       if (!/^[A-Z0-9/-]{2,20}$/.test(admissionNo)) throw new AppError(400, "Admission numbers use 2–20 letters, digits, / or -.");
       const studentId = newId();
+      const campusId = (classId && (await one(tx, sql`SELECT campus_id FROM gradepath.classes WHERE id = ${classId} AND school_id = ${schoolId}`))?.campus_id) || (await one(tx, sql`SELECT campus_id FROM gradepath.applications WHERE id = ${app.id}`)).campus_id;
       await guarded(async () => {
-        await tx.execute(sql`INSERT INTO gradepath.students(id, school_id, admission_no, full_name, gender, date_of_birth, created_at, updated_at)
-          VALUES (${studentId}, ${schoolId}, ${admissionNo}, ${app.full_name}, ${app.gender}, ${app.dob}, ${now()}, ${now()})`);
+        await tx.execute(sql`INSERT INTO gradepath.students(id, school_id, admission_no, full_name, gender, date_of_birth, campus_id, created_at, updated_at)
+          VALUES (${studentId}, ${schoolId}, ${admissionNo}, ${app.full_name}, ${app.gender}, ${app.dob}, ${campusId}, ${now()}, ${now()})`);
         if (classId) await tx.execute(sql`INSERT INTO gradepath.enrolments(school_id, student_id, session_id, class_id, created_at, updated_at)
           VALUES (${schoolId}, ${studentId}, ${term.session_id}, ${classId}, ${now()}, ${now()})`);
         await tx.execute(sql`INSERT INTO gradepath.student_movements(id, school_id, student_id, kind, to_class_id, session_id, note, actor_id, at)
@@ -196,8 +198,8 @@ export function createAdmissions(kit, guardians) {
     });
   }
 
-  const addMovement = (tx, schoolId, user, m) => tx.execute(sql`INSERT INTO gradepath.student_movements(id, school_id, student_id, kind, from_class_id, to_class_id, session_id, note, actor_id, at)
-    VALUES (${newId()}, ${schoolId}, ${m.studentId}, ${m.kind}, ${m.from ?? null}, ${m.to ?? null}, ${m.sessionId}, ${m.note ?? ""}, ${user.id}, ${now()})`);
+  const addMovement = (tx, schoolId, user, m) => tx.execute(sql`INSERT INTO gradepath.student_movements(id, school_id, student_id, kind, from_class_id, to_class_id, from_campus_id, to_campus_id, session_id, note, actor_id, at)
+    VALUES (${newId()}, ${schoolId}, ${m.studentId}, ${m.kind}, ${m.from ?? null}, ${m.to ?? null}, ${m.fromCampus ?? null}, ${m.toCampus ?? null}, ${m.sessionId}, ${m.note ?? ""}, ${user.id}, ${now()})`);
 
   /* End of session: move chosen students of one class into next session's class, repeat them, or graduate them. */
   async function promote(user, schoolId, input = {}) {
@@ -208,7 +210,7 @@ export function createAdmissions(kit, guardians) {
     const fromSession = clean(input.fromSessionId, 64), fromClass = clean(input.fromClassId, 64);
     const toSession = clean(input.toSessionId, 64), toClass = clean(input.toClassId, 64);
     if (outcome !== "graduated" && (!toSession || !toClass || toSession === fromSession)) throw new AppError(400, "Choose the next session and class.");
-    return kit.withDuty(user, schoolId, "admissions", tx => guarded(async () => {
+    return kit.withPermission(user, schoolId, "students.move", tx => guarded(async () => {
       const found = await rows(tx, sql`SELECT e.student_id FROM gradepath.enrolments e JOIN gradepath.students s ON s.id = e.student_id
         WHERE e.session_id = ${fromSession} AND e.class_id = ${fromClass} AND s.status = 'active' AND e.student_id IN (${inList(ids)})`);
       if (found.length !== ids.length) throw new AppError(400, "Some of those students aren't active members of that class. Refresh and try again.");
@@ -229,7 +231,7 @@ export function createAdmissions(kit, guardians) {
     const kind = input.kind, note = clean(input.note, 300);
     if (!["class_change", "transfer_out", "returned"].includes(kind)) throw new AppError(400, "Choose class change, transfer out or return.");
     if (kind === "transfer_out" && note.length < 3) throw new AppError(400, "Say where the student is going or why they are leaving.");
-    return kit.withDuty(user, schoolId, "admissions", tx => guarded(async () => {
+    return kit.withPermission(user, schoolId, "students.move", tx => guarded(async () => {
       const student = await one(tx, sql`SELECT id, status FROM gradepath.students WHERE id = ${String(studentId)} AND school_id = ${schoolId} FOR UPDATE`);
       if (!student) throw new AppError(404, "Student not found.");
       if (student.status !== (kind === "returned" ? "left" : "active")) throw new AppError(409, "The student's current status doesn't allow that.");
@@ -249,7 +251,30 @@ export function createAdmissions(kit, guardians) {
     }, { missing: "Choose a class of this school." }));
   }
 
-  const profile = (user, schoolId, studentId) => kit.withDuty(user, schoolId, "admissions", async tx => {
+  /* Moves a student to another campus of the same school, into a class there. Their history, results and past bills stay. */
+  async function transfer(user, schoolId, studentId, input = {}) {
+    const campusId = clean(input.campusId, 64), classId = clean(input.classId, 64) || null, note = clean(input.note, 300);
+    if (!campusId) throw new AppError(400, "Choose the campus they are moving to.");
+    return kit.withPermission(user, schoolId, "students.move", (tx, roles, access) => guarded(async () => {
+      const student = await one(tx, sql`SELECT id, status, campus_id FROM gradepath.students WHERE id = ${String(studentId)} AND school_id = ${schoolId} FOR UPDATE`);
+      if (!student) throw new AppError(404, "Student not found.");
+      access.needAt("students.move", student.campus_id); access.needAt("students.move", campusId);
+      if (student.status !== "active") throw new AppError(409, "Only an active student can change campus.");
+      if (student.campus_id === campusId) throw new AppError(400, "They are already at that campus.");
+      if (!await one(tx, sql`SELECT 1 AS ok FROM gradepath.campuses WHERE id = ${campusId} AND status = 'active'`)) throw new AppError(400, "Choose an open campus of this school.");
+      if (classId && !await one(tx, sql`SELECT 1 AS ok FROM gradepath.classes WHERE id = ${classId} AND campus_id = ${campusId} AND status = 'active'`)) throw new AppError(400, "Choose a class at the new campus.");
+      const term = await kit.currentTerm(tx);
+      if (classId && !term) throw new AppError(400, "Set the current term before putting students in classes.");
+      const old = term && await one(tx, sql`DELETE FROM gradepath.enrolments WHERE student_id = ${student.id} AND session_id = ${term.session_id} RETURNING class_id`);
+      await tx.execute(sql`UPDATE gradepath.students SET campus_id = ${campusId}, updated_at = ${now()} WHERE id = ${student.id}`);
+      if (classId) await tx.execute(sql`INSERT INTO gradepath.enrolments(school_id, student_id, session_id, class_id, created_at, updated_at) VALUES (${schoolId}, ${student.id}, ${term.session_id}, ${classId}, ${now()}, ${now()})`);
+      await addMovement(tx, schoolId, user, { studentId: student.id, kind: "campus_transfer", from: old?.class_id, to: classId, fromCampus: student.campus_id, toCampus: campusId, sessionId: term?.session_id ?? null, note });
+      await kit.audit(tx, schoolId, user, "student.campus_transfer", student.id, { from: student.campus_id, to: campusId });
+      return { studentId: student.id, campusId, classId };
+    }));
+  }
+
+  const profile = (user, schoolId, studentId) => kit.withPermission(user, schoolId, "students.view", async tx => {
     const s = await one(tx, sql`SELECT id, admission_no, full_name, gender, date_of_birth::text AS dob, status, user_id FROM gradepath.students
       WHERE id = ${String(studentId)} AND school_id = ${schoolId}`);
     if (!s) throw new AppError(404, "Student not found.");
@@ -262,14 +287,14 @@ export function createAdmissions(kit, guardians) {
     const attendance = await one(tx, sql`SELECT count(*)::int AS days, count(*) FILTER (WHERE m.status IN ('present', 'late'))::int AS present FROM gradepath.attendance_marks m
       JOIN gradepath.attendance_registers r ON r.id = m.register_id JOIN gradepath.terms t ON t.id = r.term_id AND t.is_current WHERE m.student_id = ${s.id}`);
     return {
-      student: { id: s.id, admissionNo: s.admission_no, fullName: s.full_name, gender: s.gender, dateOfBirth: s.dob, status: s.status, hasAccount: Boolean(s.user_id) },
+      student: { id: s.id, admissionNo: s.admission_no, fullName: s.full_name, gender: s.gender, dateOfBirth: s.dob, status: s.status, campusId: s.campus_id, hasAccount: Boolean(s.user_id) },
       classes: places.map(p => ({ className: p.class_name, session: p.session_name })), attendance,
       guardians: adults.map(g => ({ fullName: g.full_name, email: g.email, phone: g.phone, relationship: g.relationship, status: g.status })),
       history: moves.map(m => ({ kind: m.kind, note: m.note, at: num(m.at), from: m.from_name || "", to: m.to_name || "" }))
     };
   });
 
-  const document = (user, schoolId, fileId) => kit.withDuty(user, schoolId, "admissions", tx => kit.fileContent(tx, fileId));
+  const document = (user, schoolId, fileId) => kit.withPermission(user, schoolId, "admissions.manage", tx => kit.fileContent(tx, fileId));
 
-  return { publicForm, apply, status, upload, getForm, saveForm, list, decide, verifyDocument, register, promote, move, profile, document };
+  return { publicForm, apply, status, upload, getForm, saveForm, list, decide, verifyDocument, register, promote, move, transfer, profile, document };
 }

@@ -21,7 +21,7 @@ export const schoolMemberships = gradepath.table("school_memberships", {
   schoolId: text("school_id").notNull(),
   userId: text("user_id").notNull(),
   role: text("role", { enum: SCHOOL_ROLES }).notNull(),
-  status: text("status", { enum: ["invited", "active", "removed"] }).notNull().default("active"),
+  status: text("status", { enum: ["invited", "active", "suspended", "removed"] }).notNull().default("active"),
   createdAt: ms("created_at").notNull(),
   updatedAt: ms("updated_at").notNull()
 }, t => [primaryKey({ columns: [t.schoolId, t.userId, t.role] }), index("school_memberships_user").on(t.userId)]);
@@ -108,7 +108,8 @@ export const syncConflicts = gradepath.table("sync_conflicts", {
 });
 
 /* Phase 2 (migrations/postgres/006_school_core.up.sql). Dates are ISO yyyy-mm-dd strings. */
-export const CLASS_LEVELS = ["PRY1", "PRY2", "PRY3", "PRY4", "PRY5", "PRY6", "JSS1", "JSS2", "JSS3", "SS1", "SS2", "SS3", "OTHER"];
+export const CLASS_LEVELS = ["PRY1", "PRY2", "PRY3", "PRY4", "PRY5", "PRY6", "JSS1", "JSS2", "JSS3", "SS1", "SS2", "SS3",
+  "100L", "200L", "300L", "400L", "500L", "600L", "ND1", "ND2", "HND1", "HND2", "NCE1", "NCE2", "NCE3", "OTHER"];
 
 export const academicSessions = gradepath.table("academic_sessions", {
   id: text("id").primaryKey(),
@@ -134,6 +135,8 @@ export const classes = gradepath.table("classes", {
   name: text("name").notNull(),
   level: text("level", { enum: CLASS_LEVELS }).notNull(),
   formTeacherId: text("form_teacher_id"),
+  campusId: text("campus_id"), // filled in by the database when not given (migration 014)
+  departmentId: text("department_id"),
   status: text("status", { enum: ["active", "archived"] }).notNull().default("active"),
   createdAt: ms("created_at").notNull(),
   updatedAt: ms("updated_at").notNull()
@@ -144,6 +147,7 @@ export const subjects = gradepath.table("subjects", {
   schoolId: text("school_id").notNull(),
   name: text("name").notNull(),
   code: text("code").notNull().default(""),
+  departmentId: text("department_id"),
   status: text("status", { enum: ["active", "archived"] }).notNull().default("active"),
   createdAt: ms("created_at").notNull()
 });
@@ -163,6 +167,7 @@ export const students = gradepath.table("students", {
   fullName: text("full_name").notNull(),
   gender: text("gender").notNull().default(""),
   dateOfBirth: date("date_of_birth"),
+  campusId: text("campus_id"), // filled in by the database when not given
   status: text("status", { enum: ["active", "left", "graduated"] }).notNull().default("active"),
   userId: text("user_id"),
   createdAt: ms("created_at").notNull(),
@@ -183,6 +188,9 @@ export const schoolInvites = gradepath.table("school_invites", {
   schoolId: text("school_id").notNull(),
   email: text("email").notNull(),
   role: text("role", { enum: ["admin", "teacher"] }).notNull(),
+  roleId: text("role_id"), // an extra role to start with, and where it applies (migration 015)
+  campusId: text("campus_id"),
+  departmentId: text("department_id"),
   tokenHash: text("token_hash").notNull(),
   expiresAt: ms("expires_at").notNull(),
   createdBy: text("created_by"),

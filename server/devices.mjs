@@ -2,7 +2,7 @@
 // A box never names its school: the school comes from the code its admin issued, then from the box's secret.
 // Codes and secrets are stored only as SHA-256 digests; the plain values are shown once.
 import { createHash, randomBytes, randomInt, randomUUID } from "node:crypto";
-import { and, desc, eq, isNull, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
 import { schools, schoolDevices, deviceCredentials, syncBatches, examResults, syncConflicts, students } from "./tenancy-schema.mjs";
 
@@ -12,7 +12,6 @@ const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTVWXYZ23456789";
 const CODE_LIFETIME = 24 * 3_600_000;
 export const MAX_BATCH = 200;
 const TEMPLATES = new Set(["jamb", "waec-objective", "term", "weekly", "practice"]);
-const ADMINS = ["owner", "admin"];
 
 function newCode() {
   let code = "";
@@ -56,7 +55,7 @@ export function createDevices(tenancy, { now = () => Date.now(), newId = () => r
     if (!name) throw new AppError(400, "Name the School Box, for example \"ICT lab PC\".");
     const plain = code();
     const at = now();
-    const device = await tenancy.inSchool(user.id, schoolId, ADMINS, async tx => {
+    const device = await tenancy.mayWide(user.id, schoolId, "exams.manage", async tx => {
       await limits?.check(tx, schoolId, "devices", 1);
       const id = newId();
       await tx.insert(schoolDevices).values({ id, schoolId, name, createdBy: user.id, createdAt: at });
@@ -68,7 +67,7 @@ export function createDevices(tenancy, { now = () => Date.now(), newId = () => r
   }
 
   async function list(user, schoolId) {
-    return tenancy.inSchool(user.id, schoolId, ADMINS, tx => tx.select({
+    return tenancy.mayWide(user.id, schoolId, "exams.manage", tx => tx.select({
       id: schoolDevices.id, name: schoolDevices.name, status: schoolDevices.status, appVersion: schoolDevices.appVersion,
       createdAt: schoolDevices.createdAt, activatedAt: schoolDevices.activatedAt, revokedAt: schoolDevices.revokedAt,
       lastSeenAt: schoolDevices.lastSeenAt, lastSyncAt: schoolDevices.lastSyncAt
@@ -77,7 +76,7 @@ export function createDevices(tenancy, { now = () => Date.now(), newId = () => r
 
   /* Stops the box at once: its link code and secret no longer work. Synced results stay. */
   async function revoke(user, schoolId, deviceId) {
-    return tenancy.inSchool(user.id, schoolId, ADMINS, async tx => {
+    return tenancy.mayWide(user.id, schoolId, "exams.manage", async tx => {
       const at = now();
       const [device] = await tx.update(schoolDevices).set({ status: "revoked", revokedAt: at, revokedBy: user.id })
         .where(and(eq(schoolDevices.id, String(deviceId || "")), eq(schoolDevices.schoolId, schoolId), isNull(schoolDevices.revokedAt)))
@@ -183,16 +182,21 @@ export function createDevices(tenancy, { now = () => Date.now(), newId = () => r
   /* School staff: synced results, newest first. */
   async function results(user, schoolId, { limit = 100 } = {}) {
     const take = Math.min(500, Math.max(1, Number.isInteger(limit) ? limit : 100));
-    return tenancy.inSchool(user.id, schoolId, ["owner", "admin", "teacher"], tx => tx.select({
+    return tenancy.inSchool(user.id, schoolId, ["owner", "admin", "teacher"], async (tx, roles, access) => {
+      await tenancy.needModule(tx, "exams");
+      return tx.select({
       id: examResults.id, examId: examResults.examId, examTitle: examResults.examTitle, template: examResults.template,
       studentLoginId: examResults.studentLoginId, studentName: examResults.studentName, className: examResults.className,
       score: examResults.score, maxScore: examResults.maxScore, submittedAt: examResults.submittedAt, deviceId: examResults.deviceId, studentId: examResults.studentId
-    }).from(examResults).orderBy(desc(examResults.submittedAt)).limit(take));
+      }).from(examResults).where(access.can("exams.manage", "results.view") && access.reach() === null ? undefined
+        // Everyone else: results of students they can see. Row-level security limits the inner list by campus.
+        : inArray(examResults.studentId, tx.select({ id: students.id }).from(students))).orderBy(desc(examResults.submittedAt)).limit(take);
+    });
   }
 
   /* School owner/admin: recent uploads and unresolved conflicts. */
   async function history(user, schoolId) {
-    return tenancy.inSchool(user.id, schoolId, ADMINS, async tx => ({
+    return tenancy.mayWide(user.id, schoolId, "exams.manage", async tx => ({
       batches: await tx.select().from(syncBatches).orderBy(desc(syncBatches.receivedAt)).limit(50),
       conflicts: (await tx.select().from(syncConflicts).where(isNull(syncConflicts.resolvedAt)).orderBy(desc(syncConflicts.at)).limit(50))
         .map(({ incoming, ...rest }) => ({ ...rest, incoming: JSON.parse(incoming) }))

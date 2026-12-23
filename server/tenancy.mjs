@@ -1,7 +1,7 @@
 // School tenancy on Postgres. Every school-scoped query runs inside withContext(), which sets transaction-local
 // settings that the row-level security policies in 004_tenancy read. The school id always comes from the server
 // (a membership check or a value the server created), never straight from a request body.
-// Not wired into server.mjs yet (Phase 1 changes nothing users can see); see docs/TENANCY.md.
+// What a member may then do comes from their permissions (migration 015): see may() and accessFrom(). docs/TENANCY.md.
 import { randomUUID } from "node:crypto";
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
@@ -11,6 +11,47 @@ const SLUG = /^[a-z0-9]([a-z0-9-]{1,38}[a-z0-9])$/;
 const noAccess = () => new AppError(403, "You don't have access to this school.");
 const code = error => error?.code ?? error?.cause?.code;
 // Long enough for a broadsheet or a 500-result School Box batch, short enough that a stuck query frees its connection.
+const STAFF = ["owner", "admin", "teacher"];
+/* Parts a school can switch off (school_modules). Everything else is core. */
+export const MODULES = {
+  admissions: { name: "Admissions", about: "The public application form and registering new students." },
+  attendance: { name: "Attendance", about: "Class and staff registers." },
+  timetable: { name: "Timetable", about: "Rooms, periods and lessons." },
+  calendar: { name: "Calendar", about: "Term dates, holidays and events." },
+  coursework: { name: "Assignments", about: "Homework, marking and learning resources." },
+  finance: { name: "Finance", about: "Fees, invoices, payments and money reports." },
+  parents: { name: "Parent portal", about: "Parents see results and records, and get announcements and messages." },
+  exams: { name: "School Box exams", about: "Exams on the school's own computers, and their results." }
+};
+
+/* What a member of staff may do, from the rows of gradepath.tenant_grants(). A null campus or department means all.
+   The policies in migration 015 enforce the same answer again, so a missed check here still can't change a record. */
+export function accessFrom(grants) {
+  const held = keys => grants.filter(g => keys.includes(g.permission));
+  const refuse = () => { throw new AppError(403, "Your role here doesn't include this. Ask the school owner or an administrator."); };
+  const access = {
+    keys: [...new Set(grants.map(g => g.permission))].sort(),
+    can: (...keys) => held(keys).length > 0,
+    /* Campuses reached through any role at all, for lists of names. null = every campus. */
+    reach: () => grants.some(g => !g.campus_id) ? null : [...new Set(grants.map(g => g.campus_id))],
+    wide: (...keys) => held(keys).some(g => !g.campus_id && !g.department_id),
+    /* Every campus (null), or the ones where the permission is held for all departments. */
+    campuses: (...keys) => access.wide(...keys) ? null : [...new Set(held(keys).filter(g => g.campus_id && !g.department_id).map(g => g.campus_id))],
+    covers: (key, campusId, departmentId = null) => held([key]).some(g => (!g.campus_id || g.campus_id === campusId) && (!g.department_id || g.department_id === departmentId)),
+    need: (...keys) => access.can(...keys) || refuse(),
+    needWide: (...keys) => access.wide(...keys) || refuse(),
+    /* The campus for a new record: the one asked for, the only one this person has, or null for the school's default. */
+    campusFor: (key, wanted) => {
+      if (wanted) { access.needAt(key, wanted); return wanted; }
+      const mine = access.campuses(key);
+      if (mine === null) return null;
+      if (mine.length !== 1) throw new AppError(mine.length ? 400 : 403, mine.length ? "Choose a campus." : "Your role here doesn't include this.");
+      return mine[0];
+    },
+    needAt: (key, campusId, departmentId) => access.covers(key, campusId, departmentId) || refuse()
+  };
+  return access;
+}
 const STATEMENT_TIMEOUT = "15s";
 const IDLE_TIMEOUT = "30s";
 
@@ -33,7 +74,7 @@ export function createTenancy(db, { now = () => Date.now(), newId = () => random
     roleChecked = true;
   }
 
-  async function withContext({ userId = "", schoolId = "", platform = false, credentialHash = "", centreId = "", orgId = "" }, work) {
+  async function withContext({ userId = "", schoolId = "", platform = false, credentialHash = "", centreId = "", orgId = "", portal = false }, work) {
     return db.transaction(async tx => {
       await checkRole(tx);
       // Transaction-local only (is_local = true): nothing survives into the next request on a pooled connection.
@@ -42,7 +83,7 @@ export function createTenancy(db, { now = () => Date.now(), newId = () => random
         set_config('app.user_id', ${String(userId)}, true),
         set_config('app.school_id', ${String(schoolId)}, true), set_config('app.platform', ${platform ? "on" : ""}, true),
         set_config('app.credential_hash', ${String(credentialHash)}, true), set_config('app.centre_id', ${String(centreId)}, true),
-        set_config('app.org_id', ${String(orgId)}, true)`);
+        set_config('app.org_id', ${String(orgId)}, true), set_config('app.portal', ${portal ? "on" : ""}, true)`);
       return work(tx);
     });
   }
@@ -86,7 +127,8 @@ export function createTenancy(db, { now = () => Date.now(), newId = () => random
     return [...byId.values()].sort((a, b) => a.name.localeCompare(b.name));
   }
 
-  /* Runs work(tx, roles) inside the school, only if the user holds one of `allowed` there.
+  /* Runs work(tx, roles, access) inside the school, only if the user holds one of `allowed` there.
+     `roles` is the base membership; `access` is what they may do (accessFrom).
      A school that doesn't exist and one the user can't see give the same answer. */
   async function inSchool(userId, schoolId, allowed, work) {
     if (!userId || typeof schoolId !== "string" || !schoolId) throw noAccess();
@@ -98,8 +140,36 @@ export function createTenancy(db, { now = () => Date.now(), newId = () => random
           eq(schoolMemberships.status, "active"), eq(schools.status, "active"), inArray(schoolMemberships.role, wanted))))
         .map(row => row.role);
       if (!held.length) throw noAccess();
-      return work(tx, held);
+      const grants = wanted.some(role => STAFF.includes(role)) ? (await tx.execute(sql`SELECT permission, campus_id, department_id FROM gradepath.tenant_grants()`)).rows : [];
+      return work(tx, held, accessFrom(grants));
+    }).catch(error => {
+      // A row-level security refusal: the database said no to something the app let through.
+      if (code(error) === "42501") throw Object.assign(new AppError(403, "Your role here doesn't include this. Ask the school owner or an administrator."), { cause: error.cause ?? error });
+      throw error;
     });
+  }
+
+  /* Staff who hold at least one of these permissions somewhere in the school. */
+  const may = (userId, schoolId, permission, work) => inSchool(userId, schoolId, STAFF, async (tx, roles, access) => {
+    const wanted = [permission].flat();
+    if (!access.can(...wanted)) {
+      const { rows } = await tx.execute(sql`SELECT module FROM gradepath.permissions WHERE key = ${wanted[0]}`);
+      await needModule(tx, rows[0]?.module ?? "core");
+      access.need(...wanted);
+    }
+    return work(tx, roles, access);
+  });
+
+  /* The same, for things every campus shares: a role limited to one campus or department isn't enough. */
+  const mayWide = (userId, schoolId, permission, work) => may(userId, schoolId, permission, (tx, roles, access) => {
+    access.needWide(...[permission].flat());
+    return work(tx, roles, access);
+  });
+
+  /* Refuses when the school has switched this module off. */
+  async function needModule(tx, module) {
+    const { rows } = await tx.execute(sql`SELECT gradepath.tenant_module(${module}) AS ok`);
+    if (!rows[0].ok) throw new AppError(403, MODULES[module].name + " is switched off for this school.");
   }
 
   /* GradePath staff (users.role = 'admin') acting across schools. Checked in the database, every time. */
@@ -120,5 +190,5 @@ export function createTenancy(db, { now = () => Date.now(), newId = () => random
     UNION ALL SELECT x.name FROM gradepath.organisation_members m JOIN gradepath.organisations x ON x.id = m.organisation_id WHERE m.user_id = ${String(userId)} AND m.role = 'owner' AND m.status = 'active'
       AND NOT EXISTS (SELECT 1 FROM gradepath.organisation_members o WHERE o.organisation_id = m.organisation_id AND o.role = 'owner' AND o.status = 'active' AND o.user_id <> m.user_id)`)).rows.map(r => r.name));
 
-  return { withContext, createSchool, schoolsFor, inSchool, asPlatform, audit, onlyOwnerOf };
+  return { withContext, createSchool, schoolsFor, inSchool, may, mayWide, needModule, asPlatform, audit, onlyOwnerOf };
 }

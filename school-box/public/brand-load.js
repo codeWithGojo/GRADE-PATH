@@ -3,7 +3,7 @@
   "use strict";
   const KEY = "box-brand";
   let shown = "";
-  const show = brand => { const text = JSON.stringify(brand); if (!brand || text === shown) return; shown = text; window.GradePathBrand.apply(brand); document.title = brand.name + " · " + document.title.replace(/^GradePath School Box · /, ""); };
+  const show = brand => { const text = JSON.stringify(brand); if (!brand || text === shown) return; shown = text; window.GradePathBrand.apply(brand); document.title = brand.name + " · " + document.title.replace(/^School Box Exam Server · /, ""); };
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(KEY)); } catch { /* storage blocked */ }
   show(saved); // straight away, so the logo doesn't change while the page loads

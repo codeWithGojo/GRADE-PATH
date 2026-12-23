@@ -2,7 +2,7 @@
 // Clashes (class, teacher or room booked twice) are refused by unique rules in Postgres, so they can't slip through.
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
-import { rows, one, text, STAFF, guarded, day, isAdmin } from "./school-kit.mjs";
+import { rows, one, text, STAFF, guarded, day } from "./school-kit.mjs";
 
 export const WEEKDAYS = ["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const EVENT_KINDS = ["term", "holiday", "exam", "event", "deadline"];
@@ -25,10 +25,11 @@ export function createTimetable(kit, guardians) {
     FROM gradepath.timetable_periods WHERE school_id = gradepath.tenant_school() ORDER BY position`))
     .map(p => ({ id: p.id, position: p.position, label: p.label, starts: p.starts, ends: p.ends, isBreak: p.is_break }));
 
-  const view = (user, schoolId, { termId, classId = "", teacherId = "" } = {}) => tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles) => {
+  const view = (user, schoolId, { termId, classId = "", teacherId = "" } = {}) => tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles, access) => {
+    await tenancy.needModule(tx, "timetable");
     const term = await kit.needTerm(tx, termId);
     const table = await one(tx, sql`SELECT id, status, published_at FROM gradepath.timetables WHERE term_id = ${term.id}`);
-    const canEdit = isAdmin(roles) || (await one(tx, sql`SELECT gradepath.tenant_has_duty('timetable') AS ok`)).ok;
+    const canEdit = access.can("timetable.manage");
     const wanted = teacherId === "me" ? user.id : clean(teacherId, 64);
     // Teachers see drafts only if they edit the timetable.
     const list = table && (canEdit || table.status === "published") ? await rows(tx, sql`${LESSONS} WHERE l.timetable_id = ${table.id}
@@ -41,7 +42,7 @@ export function createTimetable(kit, guardians) {
     const name = text(input.name, 40), capacity = input.capacity === "" || input.capacity == null ? null : Number(input.capacity);
     if (!name) throw new AppError(400, "Name the room.");
     if (capacity !== null && !(Number.isInteger(capacity) && capacity > 0 && capacity <= 5000)) throw new AppError(400, "Room size is a whole number up to 5,000.");
-    return kit.withDuty(user, schoolId, "timetable", tx => guarded(async () => {
+    return kit.withPermission(user, schoolId, "timetable.manage", tx => guarded(async () => {
       const room = await one(tx, sql`INSERT INTO gradepath.rooms(id, school_id, name, capacity, created_at) VALUES (${newId()}, ${schoolId}, ${name}, ${capacity}, ${now()}) RETURNING id, name, capacity, status`);
       await kit.audit(tx, schoolId, user, "room.create", room.id, { name });
       return { room };
@@ -58,7 +59,7 @@ export function createTimetable(kit, guardians) {
       if (!time.test(p.starts) || !time.test(p.ends) || p.ends <= p.starts) throw new AppError(400, p.label + ": enter a start time and a later end time.");
       if (i && p.starts < list[i - 1].ends) throw new AppError(400, p.label + " starts before " + list[i - 1].label + " ends.");
     }
-    return kit.withDuty(user, schoolId, "timetable", tx => guarded(async () => {
+    return kit.withPermission(user, schoolId, "timetable.manage", tx => guarded(async () => {
       const taught = await one(tx, sql`SELECT p.label FROM gradepath.timetable_lessons l JOIN gradepath.timetable_periods p ON p.id = l.period_id
         WHERE p.school_id = ${schoolId} AND p.position IN (${sql.join([0, ...list.filter(p => p.isBreak).map(p => p.position)].map(n => sql`${n}`), sql`, `)}) LIMIT 1`);
       if (taught) throw new AppError(409, "Move the lessons out of " + taught.label + " before making it a break.");
@@ -74,7 +75,7 @@ export function createTimetable(kit, guardians) {
   async function addLesson(user, schoolId, input = {}) {
     const weekday = Number(input.weekday);
     if (!WEEKDAYS[weekday] || !weekday) throw new AppError(400, "Choose a day.");
-    return kit.withDuty(user, schoolId, "timetable", tx => guarded(async () => {
+    return kit.withPermission(user, schoolId, "timetable.manage", tx => guarded(async () => {
       const term = await kit.needTerm(tx, input.termId);
       const { id } = await one(tx, sql`INSERT INTO gradepath.timetables(id, school_id, term_id, created_at, updated_at) VALUES (${newId()}, ${schoolId}, ${term.id}, ${now()}, ${now()})
         ON CONFLICT (school_id, term_id) DO UPDATE SET updated_at = excluded.updated_at RETURNING id`);
@@ -90,7 +91,7 @@ export function createTimetable(kit, guardians) {
     }, { rules: CLASHES, missing: "Choose a class, subject and room of this school." }));
   }
 
-  const removeLesson = (user, schoolId, id) => kit.withDuty(user, schoolId, "timetable", async tx => {
+  const removeLesson = (user, schoolId, id) => kit.withPermission(user, schoolId, "timetable.manage", async tx => {
     if (!await one(tx, sql`DELETE FROM gradepath.timetable_lessons WHERE id = ${String(id)} AND school_id = ${schoolId} RETURNING id`)) throw new AppError(404, "Lesson not found.");
     return { removed: true };
   });
@@ -98,7 +99,8 @@ export function createTimetable(kit, guardians) {
   async function publish(user, schoolId, input = {}) {
     const published = input.status === "published";
     if (!published && input.status !== "draft") throw new AppError(400, "Choose publish or unpublish.");
-    const result = await kit.withDuty(user, schoolId, "timetable", async tx => {
+    const result = await kit.withPermission(user, schoolId, "timetable.manage", async (tx, roles, access) => {
+      access.needWide("timetable.manage"); // one timetable for the whole school
       const term = await kit.needTerm(tx, input.termId);
       const table = await one(tx, sql`SELECT t.id, (SELECT count(*)::int FROM gradepath.timetable_lessons l WHERE l.timetable_id = t.id) AS n FROM gradepath.timetables t WHERE t.term_id = ${term.id}`);
       if (!table?.n) throw new AppError(400, "Add lessons before publishing.");
@@ -130,12 +132,13 @@ export function createTimetable(kit, guardians) {
   const EVENTS = sql`SELECT e.id, e.kind, e.title, e.detail, e.starts_on::text AS starts, e.ends_on::text AS ends, e.audience, e.class_id, c.name AS class_name
     FROM gradepath.calendar_events e LEFT JOIN gradepath.classes c ON c.id = e.class_id WHERE e.school_id = gradepath.tenant_school()`;
 
-  const calendar = (user, schoolId, { from, to } = {}) => tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles) => {
+  const calendar = (user, schoolId, { from, to } = {}) => tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles, access) => {
+    await tenancy.needModule(tx, "calendar");
     const since = day(from) || "1970-01-01", until = day(to) || "9999-12-31";
     const list = await rows(tx, sql`${EVENTS} AND e.ends_on >= ${since} AND e.starts_on <= ${until} ORDER BY e.starts_on, e.title LIMIT 500`);
     const terms = await rows(tx, sql`SELECT t.id, t.number, t.starts_on::text AS starts, t.ends_on::text AS ends, s.name AS session_name FROM gradepath.terms t JOIN gradepath.academic_sessions s ON s.id = t.session_id
       WHERE t.starts_on IS NOT NULL AND t.ends_on IS NOT NULL AND t.ends_on >= ${since} AND t.starts_on <= ${until} ORDER BY t.starts_on`);
-    const canEdit = isAdmin(roles) || (await one(tx, sql`SELECT gradepath.tenant_has_duty('calendar') AS ok`)).ok;
+    const canEdit = access.can("calendar.manage");
     return { canEdit, events: list.map(event), terms: terms.map(t => ({ id: t.id, number: t.number, session: t.session_name, startsOn: t.starts, endsOn: t.ends })) };
   });
 
@@ -149,7 +152,7 @@ export function createTimetable(kit, guardians) {
 
   async function saveEvent(user, schoolId, id, input = {}) {
     const e = eventInput(input);
-    return kit.withDuty(user, schoolId, "calendar", tx => guarded(async () => {
+    return kit.withPermission(user, schoolId, "calendar.manage", tx => guarded(async () => {
       const eventId = id || newId();
       const saved = id ? await one(tx, sql`UPDATE gradepath.calendar_events SET kind = ${e.kind}, title = ${e.title}, detail = ${e.detail}, starts_on = ${e.startsOn}, ends_on = ${e.endsOn},
           audience = ${e.audience}, class_id = ${e.classId}, updated_at = ${now()} WHERE id = ${String(id)} AND school_id = ${schoolId} RETURNING id`)
@@ -161,7 +164,7 @@ export function createTimetable(kit, guardians) {
     }, { missing: "Choose a class of this school." }));
   }
 
-  const removeEvent = (user, schoolId, id) => kit.withDuty(user, schoolId, "calendar", async tx => {
+  const removeEvent = (user, schoolId, id) => kit.withPermission(user, schoolId, "calendar.manage", async tx => {
     const gone = await one(tx, sql`DELETE FROM gradepath.calendar_events WHERE id = ${String(id)} AND school_id = ${schoolId} RETURNING id, title`);
     if (!gone) throw new AppError(404, "Event not found.");
     await kit.audit(tx, schoolId, user, "calendar.delete", gone.id, { title: gone.title });

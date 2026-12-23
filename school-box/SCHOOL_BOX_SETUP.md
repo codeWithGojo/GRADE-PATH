@@ -1,4 +1,4 @@
-# GradePath School Box: setup guide
+# School Box Exam Server: setup guide
 
 School Box runs computer-based tests (CBT) on your school's own network. One Windows computer runs the
 exam server; students use lab PCs, tablets or phones connected to the same Wi-Fi or LAN. **No internet is
@@ -18,7 +18,7 @@ needed during an exam.**
 1. Run **GradePath School Box Setup x.y.z.exe**. Choose the install folder if asked.
    Windows SmartScreen may say "Windows protected your PC" because the app is not yet code-signed:
    click **More info → Run anyway**.
-2. Open **GradePath School Box** from the desktop or Start menu.
+2. Open **School Box Exam Server** (called GradePath School Box up to version 0.3.2) from the desktop or Start menu.
 
 A portable version (zip) is also available: unzip it anywhere and run `GradePath School Box.exe`.
 

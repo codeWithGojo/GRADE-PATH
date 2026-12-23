@@ -12,18 +12,18 @@ Read-only audit of `production` (Postgres 18, eu-central-1), ~12:21 UTC. No prod
 | Restore works | Verified by drill, about 45 s | No |
 | **Backup window** | **6 hours; no snapshots; no schedule** | **Yes** |
 | **Production branch protection** | **Off (plan limit)** | **Yes, or owner accepts the risk** |
-| **Role the live site uses today** | Seen as `gradepath_app` on 21 Dec; **not reconfirmed on 22 Dec** | **Yes, recheck** |
+| Role the live site uses today | Verified 23 Dec: `gradepath_app` | No |
 | **Vercel environment** | Not visible to this connector | **Yes, owner check** |
-| Migrations 010+ from this branch | Not applied to production | Yes, for the new features |
+| Migrations 010 to 013 | Applied 23 Dec 2026; backup branch `pre-010-20261223` | No |
 
 ## What the owner must do
 
 1. Neon console → production branch → Snapshots: set a daily schedule, or raise history retention to at least 7 days. This may cost money.
-2. Sign in on the live site, then in the Neon SQL editor run
+2. Done 23 Dec. To repeat: sign in on the live site, then in the Neon SQL editor run
    `SELECT usename, count(*) FROM pg_stat_activity WHERE datname='gradepath' GROUP BY 1;` and confirm `gradepath_app` appears.
 3. Vercel → Settings → Environment Variables: confirm `DATABASE_URL` uses the pooled host with `sslmode=require`, and that
    `GRADEPATH_SCHOOLS` is unset.
-4. Approve the new migrations. Create a `pre-010-<date>` branch first, then run them in order.
+4. Done 23 Dec: migrations 010 to 013.
 5. Only then set `GRADEPATH_SCHOOLS=on`. To switch off again, unset it and redeploy; the data stays.
 
 ## Other facts

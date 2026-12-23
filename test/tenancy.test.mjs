@@ -137,7 +137,10 @@ test("platform access needs a GradePath admin and then sees every school", async
 });
 
 test("someone in two schools sees both, each with its own role", async () => {
-  await ctx.tenancy.inSchool("u-owner-a", schoolA.id, ["owner"], tx =>
+  // Staff join only by accepting an invite: even the owner can't write a staff membership directly.
+  await assert.rejects(ctx.tenancy.inSchool("u-owner-a", schoolA.id, ["owner"], tx =>
+    tx.insert(schoolMemberships).values({ schoolId: schoolA.id, userId: "u-both", role: "teacher", createdAt: 1, updatedAt: 1 })), { status: 403 });
+  await ctx.tenancy.withContext({ schoolId: schoolA.id, platform: true }, tx =>
     tx.insert(schoolMemberships).values({ schoolId: schoolA.id, userId: "u-both", role: "teacher", createdAt: 1, updatedAt: 1 }));
   await ctx.tenancy.inSchool("u-owner-b", schoolB.id, ["owner"], tx =>
     tx.insert(schoolMemberships).values({ schoolId: schoolB.id, userId: "u-both", role: "parent", createdAt: 1, updatedAt: 1 }));

@@ -62,7 +62,7 @@
   let school = null, students = [];
   const sayStaff = (message, tone = "") => { $("sa-status").textContent = message; $("sa-status").dataset.tone = tone; };
   const spath = suffix => "/schools/" + school.id + suffix;
-  const isAdmin = () => Boolean(school?.roles.some(r => r === "owner" || r === "admin"));
+  const may = key => Boolean(school?.permissions?.includes(key)), parentsOn = () => !school?.modulesOff?.includes("parents");
   const staffDo = async (work, done) => { try { await work(); if (done) sayStaff(done, "success"); } catch (error) { sayStaff(error.message, "error"); } };
 
   function childRow() {
@@ -79,12 +79,14 @@
   async function openSchool(next) {
     school = next;
     $("pg-code").hidden = true;
+    $("pg-news-section").hidden = !parentsOn();
+    if (!parentsOn()) return;
     students = (await api(spath("/students"))).students;
     $("pg-children").replaceChildren(childRow());
     const overview = await api(spath("/overview"));
-    $("pg-audience").replaceChildren(...(isAdmin() ? [option("", "Whole school")] : []), ...overview.classes.filter(c => c.status === "active").map(c => option(c.id, c.name)));
+    $("pg-audience").replaceChildren(...(school.wide?.includes("announcements.post") ? [option("", "Whole school")] : []), ...overview.classes.filter(c => c.status === "active").map(c => option(c.id, c.name)));
     $("pg-notice-student").replaceChildren(option("", "Choose a student"), ...students.map(s => option(s.id, s.fullName + (s.className ? " · " + s.className : ""))));
-    await Promise.all([isAdmin() ? loadGuardians() : null, loadAnnouncements()]);
+    await Promise.all([may("guardians.manage") ? loadGuardians() : null, loadAnnouncements()]);
   }
 
   async function loadGuardians() {
