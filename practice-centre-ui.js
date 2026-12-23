@@ -6,7 +6,9 @@
   const Core = window.GradePathPracticeCore, Bank = window.GradePathBank, Kit = window.GradePathKit, Shared = window.GradePathBankStore;
   const host = document.getElementById("practice-centre"), quizzes = document.getElementById("practice-quizzes"), page = document.getElementById("practice");
   if (!host || !Core || !Kit) return;
-  const { h, button, stats, table, status, when, date, percent } = Kit;
+  const { h, button, stats, table, when, date, percent } = Kit;
+  /* A problem is brought into view: on a phone the button pressed can be a long way from the message. */
+  const status = () => { const line = Kit.status(); return { el: line.el, say(text, tone) { line.say(text, tone); if (tone === "error") line.el.scrollIntoView({ block: "nearest" }); } }; };
   const OWNER_KEY = "gradepath-practice-owner", DAYS_KEY = "gradepath-practice-days";
   const COUNTS = [5, 10, 20, 30, 40], REVIEW_LIMIT = 20;
   const memory = new Map();

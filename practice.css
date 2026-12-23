@@ -1,4 +1,5 @@
 /* Self-Practice Centre (practice-centre-ui.js). Question, option and grid styles come from cbt.css. */
+#practice { grid-template-columns: minmax(0, 1fr); }
 #practice-centre .card > * + * { margin-top: 12px; }
 #practice-centre .card > h2 { margin-bottom: 0; }
 #practice.pc-focus > .page-heading > p { display: none; }
@@ -62,3 +63,8 @@ meter.pc-score::-moz-meter-bar, .pc-meter meter::-moz-meter-bar { background: va
   #practice-centre .ws-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .pc-option { transition: none; } }
+#practice-centre .lib-question { background: var(--surface); }
+#practice-centre .lib-question .is-answer { color: var(--good); }
+#practice-centre .lib-tags .help { font-weight: 400; }
+#practice-centre .ws-stats { margin: 16px 0; }
+#practice-centre .status { scroll-margin: 90px 0 110px; }

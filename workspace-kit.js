@@ -120,9 +120,11 @@
     let open = null, turn = 0;
     const prefix = "ws-" + name.toLowerCase().replace(/[^a-z]+/g, "-") + "-";
     panel.id = prefix + "panel";
+    /* Phones scroll the tab bar sideways: keep the open tab in sight without moving the page. */
+    function reveal(tab) { const bar = list.getBoundingClientRect(), at = tab.getBoundingClientRect(); if (at.left < bar.left || at.right > bar.right) list.scrollLeft += at.left - bar.left - (bar.width - at.width) / 2; }
     async function show(id) {
       open = id; const mine = ++turn;
-      for (const b of list.children) { const on = b.dataset.tab === id; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; }
+      for (const b of list.children) { const on = b.dataset.tab === id; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; if (on) reveal(b); }
       panel.setAttribute("aria-labelledby", prefix + id);
       panel.setAttribute("aria-busy", "true");
       const next = h("div", { className: "ws-stack" });

@@ -3,6 +3,15 @@
 Source of truth: "GradePath product roadmap" (Claude Doc). Audited 15 Dec 2026 against `main` @ `3c69a01`; Phase 1 rows updated for branch `feat/phase-1-exam-core`.
 Status words: **Done** (built and tested), **Partial** (some of it exists), **Not started**.
 
+## Self-Practice Centre (branch `feat/self-practice-centre`, pull request 30, not merged)
+
+| Item | Status | Where |
+|---|---|---|
+| Practice sets, timer, results, mistakes, bookmarks, performance | Done; works on the device without an account | `docs/PRACTICE_CENTRE.md` |
+| Sync across devices | Done; off in production until migration 013 is applied | `server/practice.mjs` |
+| School and class leaderboard | Done; also needs school accounts switched on | `server/practice.mjs` |
+| Global leaderboard | Not built, on purpose | `docs/PRACTICE_CENTRE.md` |
+
 ## Public demo dashboards (branch `feat/demo-dashboards`, not merged)
 
 | Item | Status | Where |
