@@ -3,7 +3,7 @@
 Source of truth: "GradePath product roadmap" (Claude Doc). Audited 15 Dec 2026 against `main` @ `3c69a01`; Phase 1 rows updated for branch `feat/phase-1-exam-core`.
 Status words: **Done** (built and tested), **Partial** (some of it exists), **Not started**.
 
-## Self-Practice Centre (branch `feat/self-practice-centre`, pull request 30, not merged)
+## Self-Practice Centre (branch `feat/self-practice-centre`, pull request 30, merged and live)
 
 | Item | Status | Where |
 |---|---|---|
