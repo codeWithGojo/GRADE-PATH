@@ -234,6 +234,7 @@
     const R = window.GradePathRetention;
     let mocks = [];
     try { mocks = JSON.parse(localStorage.getItem("gradepath-cbt-history") || "[]").map(mock => ({ day: C.localDay(mock.at) })); } catch { /* no history */ }
+    try { mocks.push(...JSON.parse(localStorage.getItem("gradepath-practice-days") || "[]").map(day => ({ day }))); } catch { /* no practice yet */ }
     const days = R.activeDays({ tasks: state.tasks, attempts: state.attempts, mocks });
     const streak = R.streak(days, today);
     byId("hs-streak").textContent = streak.current + (streak.current === 1 ? " day" : " days");

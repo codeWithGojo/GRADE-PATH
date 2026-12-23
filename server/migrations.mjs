@@ -71,7 +71,81 @@ const migrations = [
     CREATE TABLE email_changes (user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
       email TEXT NOT NULL, hash TEXT NOT NULL UNIQUE, expires INTEGER NOT NULL);
   ` },
-  { id: 4, name: "ai_limits", sql: "CREATE TABLE ai_limits (tier TEXT PRIMARY KEY CHECK(tier IN ('free','plus','admin')), allowance INTEGER NOT NULL CHECK(allowance BETWEEN 0 AND 10000));" }
+  { id: 4, name: "ai_limits", sql: "CREATE TABLE ai_limits (tier TEXT PRIMARY KEY CHECK(tier IN ('free','plus','admin')), allowance INTEGER NOT NULL CHECK(allowance BETWEEN 0 AND 10000));" },
+  /* The same practice tables as Postgres migration 013. The school leaderboard needs Postgres. */
+  { id: 6, name: "practice_centre", sql: `
+    CREATE TABLE practice_sessions (
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      id TEXT NOT NULL CHECK (length(id) BETWEEN 8 AND 64),
+      mode TEXT NOT NULL CHECK (mode IN ('set', 'weak', 'bookmarks', 'mistakes', 'retry')),
+      label TEXT NOT NULL CHECK (length(label) <= 120),
+      subject TEXT NOT NULL DEFAULT '',
+      topic TEXT NOT NULL DEFAULT '',
+      difficulty TEXT NOT NULL DEFAULT 'mixed' CHECK (difficulty IN ('mixed', 'easy', 'medium', 'hard')),
+      question_ids TEXT NOT NULL,
+      answers TEXT NOT NULL DEFAULT '{}',
+      current_index INTEGER NOT NULL DEFAULT 0 CHECK (current_index BETWEEN 0 AND 99),
+      started_at INTEGER NOT NULL,
+      ends_at INTEGER,
+      updated_at INTEGER NOT NULL,
+      status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'submitted', 'expired', 'abandoned')),
+      PRIMARY KEY (user_id, id),
+      CHECK (ends_at IS NULL OR ends_at > started_at)
+    );
+    CREATE UNIQUE INDEX practice_sessions_active ON practice_sessions(user_id) WHERE status = 'active';
+
+    CREATE TABLE practice_attempts (
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      id TEXT NOT NULL CHECK (length(id) BETWEEN 8 AND 64),
+      mode TEXT NOT NULL CHECK (mode IN ('set', 'weak', 'bookmarks', 'mistakes', 'retry')),
+      label TEXT NOT NULL CHECK (length(label) <= 120),
+      subject TEXT NOT NULL DEFAULT '',
+      total INTEGER NOT NULL CHECK (total BETWEEN 1 AND 100),
+      answered INTEGER NOT NULL CHECK (answered BETWEEN 0 AND total),
+      correct INTEGER NOT NULL CHECK (correct BETWEEN 0 AND answered),
+      started_at INTEGER NOT NULL,
+      submitted_at INTEGER NOT NULL,
+      duration_ms INTEGER NOT NULL CHECK (duration_ms >= 0),
+      verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0, 1)),
+      ranked INTEGER NOT NULL DEFAULT 0 CHECK (ranked IN (0, 1) AND ranked <= verified),
+      PRIMARY KEY (user_id, id)
+    );
+    CREATE INDEX practice_attempts_recent ON practice_attempts(user_id, submitted_at DESC);
+
+    CREATE TABLE practice_answers (
+      user_id TEXT NOT NULL,
+      attempt_id TEXT NOT NULL,
+      position INTEGER NOT NULL CHECK (position BETWEEN 0 AND 99),
+      question_id TEXT NOT NULL CHECK (length(question_id) <= 100),
+      subject TEXT NOT NULL,
+      topic TEXT NOT NULL,
+      difficulty INTEGER NOT NULL CHECK (difficulty BETWEEN 1 AND 3),
+      given INTEGER CHECK (given BETWEEN 0 AND 9),
+      correct INTEGER NOT NULL CHECK (correct IN (0, 1)),
+      PRIMARY KEY (user_id, attempt_id, position),
+      UNIQUE (user_id, attempt_id, question_id),
+      FOREIGN KEY (user_id, attempt_id) REFERENCES practice_attempts(user_id, id) ON DELETE CASCADE
+    );
+
+    CREATE TABLE practice_bookmarks (
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      question_id TEXT NOT NULL CHECK (length(question_id) <= 100),
+      created_at INTEGER NOT NULL,
+      PRIMARY KEY (user_id, question_id)
+    );
+
+    CREATE TABLE practice_mistakes (
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      question_id TEXT NOT NULL CHECK (length(question_id) <= 100),
+      given INTEGER CHECK (given BETWEEN 0 AND 9),
+      times_wrong INTEGER NOT NULL DEFAULT 1 CHECK (times_wrong > 0),
+      first_at INTEGER NOT NULL,
+      last_at INTEGER NOT NULL,
+      status TEXT NOT NULL DEFAULT 'review' CHECK (status IN ('review', 'understood')),
+      reviewed_at INTEGER,
+      PRIMARY KEY (user_id, question_id)
+    );
+  ` }
 ];
 
 export function migrate(db, list = migrations) {

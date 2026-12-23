@@ -58,5 +58,6 @@ export function postgres(connectionString) {
       client.release();
     }
   }
-  return { prepare, transaction: callback => runTransaction(callback, true), close: () => pool.end(), pool };
+  /* unlocked: one transaction without the shared lock, for work that only touches the signed-in person's own rows. */
+  return { prepare, transaction: callback => runTransaction(callback, true), unlocked: callback => runTransaction(callback, false), close: () => pool.end(), pool };
 }

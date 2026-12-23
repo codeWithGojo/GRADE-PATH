@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="learn.css">
   <link rel="stylesheet" href="landing.css">
   <link rel="stylesheet" href="cbt.css">
+  <link rel="stylesheet" href="practice.css">
   <script src="routes.js" defer></script>
   <script src="core.js" defer></script>
   <script src="retention.js" defer></script>
@@ -35,6 +36,7 @@
   <script src="frequency.js" defer></script>
   <script src="qbank.js" defer></script>
   <script src="cbt.js" defer></script>
+  <script src="practice-centre-core.js" defer></script>
   <script src="learn-core.js" defer></script>
   <script src="learn-content.js" defer></script>
   <script src="history-study.js" defer></script>
@@ -67,6 +69,7 @@
   <script src="insights-ui.js" defer></script>
   <script src="platform-ui.js" defer></script>
   <script src="workspace-kit.js" defer></script>
+  <script src="practice-centre-ui.js" defer></script>
   <script src="plans-ui.js" defer></script>
   <script src="school-ops-ui.js" defer></script>
   <script src="student-ui.js" defer></script>
@@ -865,10 +868,11 @@
 
         <section class="page" id="practice" aria-labelledby="practice-heading" hidden>
           <div class="page-heading"><h1 id="practice-heading" tabindex="-1">Practice</h1><p>Test yourself, check the explanations, and revisit what you missed.</p></div>
-          <div class="split wide-left">
+          <div id="practice-centre" class="ws"></div>
+          <div id="practice-quizzes" class="split wide-left">
             <div class="stack">
               <section class="card">
-                <h2>Question bank</h2>
+                <h2>Exam quizzes and your own questions</h2>
                 <form id="quiz-setup">
                   <div class="fields two">
                     <label class="field full">Question set
@@ -914,10 +918,10 @@
             </div>
             <div class="stack">
               <section class="card">
-                <div class="section-head"><h2>Mistake notebook</h2><button id="review-mistakes" class="quiet" type="button">Review due</button></div>
+                <div class="section-head"><h2>Quiz mistakes to review</h2><button id="review-mistakes" class="quiet" type="button">Review due</button></div>
                 <div id="mistakes" class="list"></div>
               </section>
-              <section class="card"><h2>Recent scores</h2><div id="recent-scores" class="list"></div></section>
+              <section class="card"><h2>Recent quiz scores</h2><div id="recent-scores" class="list"></div></section>
             </div>
           </div>
         </section>
