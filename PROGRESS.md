@@ -2,7 +2,20 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: GradePath 2.0, Phase 3b results approval (24 Dec 2026)
+## Latest checkpoint: GradePath 2.0, Phase 3c school finance (24 Dec 2026)
+- **Branch:** `feat/phase-3c-finance`, cut from `feat/phase-3b-results-approval`. Not merged.
+- **Done:** reversals, refunds, discounts, scholarships and expenses that one person asks for and another approves; other income, vendors, categories,
+  budgets, statement; a Money tab. See `docs/SCHOOL_FINANCE.md`. This closes audit finding 3.
+- **Database:** migration 018 is tested on PGlite, up and down. **Not rehearsed on Neon, not in production.** 016, 017 and 018 must go in before this code.
+- **Checked:** lint 225 files, build, 311 site tests, and four browser scripts (`e2e-finance`, `-approvals`, `-institutions`, `-university`), down to 360 px in dark theme.
+- **Not checked:** Neon, load, screen readers. School Box tests weren't run again (no School Box file changed).
+- **Exact next step:** Phase 3d HR and payroll on `feat/phase-3d-payroll`, cut from this branch (migration 019): leave, workload, salary structures, payroll
+  periods. Only people with the salary permission can read salaries, tested in direct SQL. The bursar role doesn't get it by itself.
+- **Open:** owner decides when to rehearse and apply 016 to 018.
+- **Vercel:** an empty project for the Super Admin app was created on the owner's free (Hobby) account at the owner's request. It has no code, Git link,
+  secrets or database access. Connect it only when Phase 4 is built and tested; its build settings must point to the Super Admin app, not the student site.
+
+## Earlier checkpoint: GradePath 2.0, Phase 3b results approval (24 Dec 2026)
 - **Branch:** `feat/phase-3b-results-approval`, cut from `feat/phase-3a-programmes`. Not merged.
 - **Done:** approval steps set by the school, for class results and courses; nobody approves their own marks or two steps; frozen marks; no publishing
   without approval; an Approvals tab and settings. See `docs/RESULTS_APPROVAL.md`. This closes audit finding 4 for schools that set steps.
