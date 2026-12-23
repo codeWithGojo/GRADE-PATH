@@ -1,0 +1,70 @@
+/* Self-Practice Centre (practice-centre-ui.js). Question, option and grid styles come from cbt.css. */
+#practice { grid-template-columns: minmax(0, 1fr); }
+#practice-centre .card > * + * { margin-top: 12px; }
+#practice-centre .card > h2 { margin-bottom: 0; }
+#practice.pc-focus > .page-heading > p { display: none; }
+.pc-link { margin-top: 18px; }
+.pc-resume { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; border-color: var(--accent); }
+#practice-centre .pc-resume > * { margin-top: 0; }
+.pc-row { display: flex; gap: 8px 14px; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.pc-row:last-child { border-bottom: 0; }
+.pc-row > div { min-width: 0; overflow-wrap: anywhere; }
+.pc-row .help { display: block; }
+.pc-row button { flex: none; }
+.pc-filters { align-items: end; }
+
+/* Player */
+.pc-progress { display: grid; gap: 6px; flex: 1 1 180px; padding-left: 8px; }
+.pc-progress progress { width: 100%; max-width: 340px; height: 6px; accent-color: var(--accent); }
+.pc-count:focus, .pc-title:focus { outline: none; }
+.pc-options { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.pc-options legend { padding: 0; margin-bottom: 14px; font-weight: 450; }
+.pc-option { position: relative; border: 1px solid var(--line-strong); background: var(--surface); cursor: pointer; overflow-wrap: anywhere; transition: border-color var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out); }
+.pc-option:hover { border-color: var(--ink); }
+.pc-option input { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: pointer; }
+.pc-option:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.pc-option:has(input:checked) .cbt-letter { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.pc-option:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.pc-labels { display: inline-flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.pc-under { justify-content: space-between; }
+.pc-player .cbt-foot #pc-submit { margin-left: auto; }
+
+/* Results and lists */
+.pc-score, .pc-meter meter { accent-color: var(--accent); }
+.pc-score { width: 100%; height: 14px; }
+.pc-right { color: var(--good); }
+.pc-wrong { color: var(--bad); }
+.pc-meter { display: inline-flex; gap: 8px; align-items: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#practice-centre .pc-meter meter { width: clamp(56px, 12vw, 110px); }
+meter.pc-score::-webkit-meter-bar, .pc-meter meter::-webkit-meter-bar { background: var(--surface-2); border: 0; border-radius: var(--radius-pill); }
+meter.pc-score::-webkit-meter-optimum-value, .pc-meter meter::-webkit-meter-optimum-value { background: var(--accent); border-radius: var(--radius-pill); }
+meter.pc-score::-moz-meter-bar, .pc-meter meter::-moz-meter-bar { background: var(--accent); }
+
+/* Questions a day */
+.pc-chart { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 2px; border-bottom: 1px solid var(--line-strong); margin-bottom: 26px; }
+.pc-day { position: relative; display: block; min-height: 0; height: 140px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.pc-day:hover { background: var(--surface-2); }
+.pc-bar { position: absolute; inset: 0; display: flex; align-items: end; justify-content: center; }
+.pc-fill { display: block; width: min(24px, 80%); border-radius: 4px 4px 0 0; background: var(--accent); }
+.pc-tick { position: absolute; top: 100%; left: 0; right: 0; padding-top: 4px; text-align: center; font-size: var(--text-xs); font-weight: 400; color: var(--muted); }
+.pc-readout { min-height: 1.6em; }
+
+.pc-dialog { width: min(460px, calc(100vw - 32px)); padding: 22px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-3); }
+.pc-dialog::backdrop { background: rgb(0 0 0 / .5); }
+.pc-dialog h2 { font-size: 1.25rem; margin-bottom: 8px; }
+.pc-dialog .actions { margin-top: 18px; }
+
+@media (max-width: 899px) {
+  .pc-player .cbt-foot #pc-submit { margin-left: 0; }
+  .pc-dialog .actions button { flex: 1 1 100%; }
+}
+@media (max-width: 480px) {
+  .pc-player .cbt-save[data-state="ok"] { display: none; }
+  #practice-centre .ws-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .pc-option { transition: none; } }
+#practice-centre .lib-question { background: var(--surface); }
+#practice-centre .lib-question .is-answer { color: var(--good); }
+#practice-centre .lib-tags .help { font-weight: 400; }
+#practice-centre .ws-stats { margin: 16px 0; }
+#practice-centre .status { scroll-margin: 90px 0 110px; }

@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { AppError, digest, transaction } from "./store.mjs";
+import { exportPractice } from "./practice.mjs";
 
 const lifetime = { verify: 24 * 3_600_000, reset: 30 * 60_000 };
 
@@ -35,12 +36,14 @@ export async function exportAccount(db, user) {
   const benchmark = await db.prepare("SELECT school, programme, level, scale, cgpa FROM benchmarks WHERE user_id=?").get(user.id);
   const tutorUses = (await db.prepare("SELECT COUNT(*) AS total FROM ai_uses WHERE user_id=? AND outcome='completed'").get(user.id)).total;
   const payments = await db.prepare("SELECT reference, mode, paid_at, expires, revoked FROM payments WHERE user_id=? ORDER BY paid_at").all(user.id);
+  const practice = await exportPractice(db, user.id);
   return {
     exportedAt: new Date().toISOString(),
     account: { email: row.email, name: row.display_name, role: row.role, studyProfile: JSON.parse(row.study_profile), emailVerified: Boolean(row.email_verified), created: new Date(row.created).toISOString() },
     workspace: workspace ? { updated: workspace.updated, backup: JSON.parse(workspace.data) } : null,
     benchmark: benchmark ? { ...benchmark, cgpa: benchmark.cgpa / 100 } : null,
     tutor: { completedRequests: tutorUses, note: "Tutor questions and answers are not stored by GradePath." },
+    practice,
     payments: payments.map(item => ({ ...item, revoked: Boolean(item.revoked) }))
   };
 }

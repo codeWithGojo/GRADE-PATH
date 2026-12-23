@@ -34,13 +34,14 @@ import { createChannels } from "./server/digest.mjs";
 import { createSchoolFeatures } from "./server/school-routes.mjs";
 import { createInstitutions, PUBLIC_INSTITUTION, SIGNED_INSTITUTION } from "./server/institution-routes.mjs";
 import { createInstitutionBilling } from "./server/institution-billing.mjs";
+import { createPractice } from "./server/practice.mjs";
 export const staticFiles = new Map([
   ...Routes.routes.map(route => [route.path, "index.html"]),
   ...Routes.demos.map(route => [route.path, "demo.html"]), ["/demo.css", "demo.css"], ["/demo-data.js", "demo-data.js"], ["/demo.js", "demo.js"],
   ["/", "index.html"], ["/index.html", "index.html"], ["/sw.js","sw.js"], ["/surfaces.js","surfaces.js"], ["/pal-mascot.js","pal-mascot.js"], ["/robots.txt", "robots.txt"], ["/sitemap.xml", "sitemap.xml"],
-  ...["tokens", "styles", "surfaces", "learn", "landing", "cbt"].map(name => ["/" + name + ".css", name + ".css"]),
+  ...["tokens", "styles", "surfaces", "learn", "landing", "cbt", "practice"].map(name => ["/" + name + ".css", name + ".css"]),
   ...["routes", "core", "catalog", "learn-core", "learn-content", "history-study", "history-extra", "history-peoples", "history-diagrams", "formulas-more", "languages-content", "learn", "landing", "account-lifecycle-ui", "app", "grades", "study", "exams", "ai-lab", "ai-lab-ui", "online", "school", "project-ideas", "projects", "experience", "appearance",
-    "errors", "bank", "bank-jamb", "bank-content", "qbank", "frequency", "cbt", "cbt-ui", "library-ui", "retention", "quota", "schools", "schools-ui", "school-admin-ui", "academics-ui", "insights-ui", "platform-ui", "parents-ui", "workspace-kit", "school-ops-ui", "plans-ui", "student-ui", "centre-ui"].map(name => ["/" + name + ".js", name + ".js"]),
+    "errors", "bank", "bank-jamb", "bank-content", "qbank", "frequency", "cbt", "cbt-ui", "library-ui", "practice-centre-core", "practice-centre-ui", "retention", "quota", "schools", "schools-ui", "school-admin-ui", "academics-ui", "insights-ui", "platform-ui", "parents-ui", "workspace-kit", "school-ops-ui", "plans-ui", "student-ui", "centre-ui"].map(name => ["/" + name + ".js", name + ".js"]),
   ...["fraunces.woff2", "fraunces-italic.woff2", "inter.woff"].map(name => ["/vendor/fonts/" + name, "vendor/fonts/" + name]), ...["favicon.svg", "favicon.ico", "site.webmanifest", "brand/app-icon.svg", "brand/icon-192.png", "brand/icon-512.png", "brand/icon-maskable-512.png", "brand/apple-touch-icon.png"].map(name => ["/" + name, name]), ["/vendor/pdf.min.mjs", "vendor/pdf.min.mjs"],
   ["/vendor/pdf.worker.min.mjs", "vendor/pdf.worker.min.mjs"]
 ]);
@@ -158,6 +159,7 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
   const schoolCore = tenancy ? createSchoolCore(tenancy, { limits }) : null;
   const features = tenancy ? createSchoolFeatures(tenancy, { guardians, academics, limits }) : null;
   const institutions = tenancy ? createInstitutions(features.kit, plans) : null;
+  const practice = createPractice(db, tenancy);
   const clientIp = request => (config.trustProxy && String(request.headers["x-gradepath-client-ip"] || "").slice(0, 64))
     || request.socket.remoteAddress || "unknown";
 
@@ -477,6 +479,13 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
         json(response, 200, { result: null });
         return;
       }
+    }
+    /* Self-Practice Centre: every route works on the signed-in user's own records only. */
+    if (pathname === "/api/practice" || pathname.startsWith("/api/practice/")) {
+      const result = await practice.route({ pathname, method, user, query: new URL(request.url, "http://localhost").searchParams, body: size => jsonBody(request, size), limit });
+      if (!result) throw new AppError(404, "Page not found.");
+      json(response, 200, result);
+      return;
     }
     if (pathname === "/api/tutor" && method === "POST") {
       await limit("tutor-" + user.id, 8, 60_000);

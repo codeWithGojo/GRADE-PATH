@@ -11,6 +11,8 @@ They only add things. No existing column is changed or removed. **None has been 
 School and centre tables force row-level security. Money is stored in kobo. Clashes in timetables and lab bookings are refused
 by the database itself, so two people saving at once can't both succeed.
 
+`013_practice_centre` follows these and adds 7 tables for the Self-Practice Centre (see `PRACTICE_CENTRE.md`). It needs 010 first, and isn't applied to production either.
+
 ## What was tested
 
 - Apply, roll back to 9 and apply again on in-process Postgres (PGlite), as a superuser (`test/tenancy.test.mjs`) and as an owner
@@ -23,7 +25,7 @@ by the database itself, so two people saving at once can't both succeed.
 1. In Neon, create a branch from `production` called `pre-010-<date>`. This is the way back.
 2. Rehearse on a disposable branch. `upgrade-verify-20261222` exists for this and holds migrations 1 to 9. In PowerShell, in the
    repository, set `$env:DATABASE_URL` to that branch's **owner** connection string, then:
-   `npm run migrate:postgres -- --dry-run`, which should list 010, 011 and 012, then `npm run migrate:postgres`.
+   `npm run migrate:postgres -- --dry-run`, which should list 010 to 013, then `npm run migrate:postgres`.
 3. Repeat on `production` in a quiet period. Clear the variable afterwards: `Remove-Item Env:DATABASE_URL`.
 4. Deploy the code. Set `GRADEPATH_SCHOOLS=on` only after the NO-GO items in `NEON_PRODUCTION_READINESS_AUDIT.md` are closed.
 
