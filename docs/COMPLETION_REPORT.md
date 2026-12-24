@@ -12,10 +12,10 @@ run by a school) wait on branches, and school accounts are switched off on the l
 | Programmes, courses, semesters, CGPA, own names | Yes, school accounts off | Yes |
 | Results approval; school finance with a second person | Yes, school accounts off | Yes |
 | Super Admin as its own app | Yes | Yes |
-| Leave, workload, salaries, payroll | **No**, migration 020 | Yes, on this PC |
-| School Box online, with badge, colour and menu | **No**, migration 021 | Yes, on this PC |
-| JAMB run by a school | **No**, migration 022 | Yes, on this PC |
-| The database refuses outsiders; faster large schools | **No**, migration 023 | Yes, on this PC |
+| Leave, workload, salaries, payroll | **No**, database ready | Yes, on this PC |
+| School Box online, with badge, colour and menu | **No**, database ready | Yes, on this PC |
+| JAMB run by a school | **No**, database ready | Yes, on this PC |
+| The database refuses outsiders; faster large schools | Database rules yes, faster pages no | Yes, on this PC |
 
 ## Partially completed
 
@@ -39,7 +39,7 @@ A global leaderboard (on purpose), and notes for 9 JAMB subjects. Left out becau
 
 ## Blocked, waiting for the owner
 
-- The release: the rehearsal is done. Still to do: the backup, migrations 020 to 023, the merge. See `RELEASE_020_023.md`.
+- The release: the database is done (migrations 020 to 023). Still to do: the merge, which puts the new code live. See `RELEASE_020_023.md`.
 - Prices, a Paystack test run, an email key, an SMS provider, longer database backups, and a teacher to approve questions.
 - Before launch: an authenticator for Super Admin instead of a password alone, and a second Super Admin.
 

@@ -1,6 +1,6 @@
 # Release plan: migrations 020 to 023 and phases 3d, 3e, 5, 6
 
-**Steps 1 and 2 are done (24 Dec 2026); step 3 only in part. Production, `main` and Vercel are untouched.** Each remaining step that touches Neon, `main` or Vercel needs the owner's yes.
+**Steps 1, 2, 4 and 5 are done (24 Dec 2026); step 3 only in part. Production's database is at 023. The new code is not live: `main` and Vercel are untouched.** Each remaining step that touches Neon, `main` or Vercel needs the owner's yes.
 
 | Migration | Adds | Changes existing rows |
 |---|---|---|
@@ -16,17 +16,26 @@
 2. **Rehearse. Done, results below.** On `rehearse-014-015-20261223`, already at version 19: compare it with production, apply 020 to 023 as `gradepath_owner`, compare with a database
    built from the files, run the four down files, then apply again. Check as `gradepath_app`: a stranger reads nothing, a bursar sees no salaries.
 3. **Measure** there (reading done, many people at once not done): a term's bills and payments for 2,000 students, and many people at once.
-4. **Back up:** a new Neon branch from production, `pre-020-<date>`. Check its version (19) and accounts.
-5. **Apply** 020, 021, 022, 023 to production, in that order, each in its own transaction.
+4. **Back up. Done:** `pre-020-20261224` (`br-small-king-bgesog7b`). A new Neon branch from production, `pre-020-<date>`. Check its version (19) and accounts.
+5. **Apply. Done, results below.** 020, 021, 022, 023 to production, in that order, each in its own transaction.
 6. **Merge** `feat/phase-7-release` into `main`. It contains every branch before it. Both Vercel projects build from `main`.
 7. **Check the live site:** home, `/practice`, `/jamb-cbt`, `/school`, `/api/status`; a made-up sign-in is refused; Super Admin signs in and Health says the
    database is at 23; the student and parent Courses pages stop answering 404.
 
 **The database goes first.** The new code needs the new tables.
 
+## Production (24 Dec 2026)
+
+- The backup was compared with production before the change: version 19, 132 tables, the same accounts and row counts. Keep it until the new code has run for a while.
+- 020, 021, 022 and 023 applied in order, each in one transaction, with the rehearsed statements. No errors.
+- All 11 fingerprints match the files: 143 tables. The 2 accounts are unchanged to the last field, with 2 sign-ins and 1 Super Admin as before. There are no schools.
+- Live site: the home, `/practice`, `/jamb-cbt` and `/account` pages, `/api/status` and `/api/announcements` answer in 2 to 3 seconds; a sign-in with a made-up account
+  is refused normally; the Super Admin page opens.
+- Not checked: a real sign-in, Super Admin's Health page (expected to report the version until the new code is live), load.
+
 ## Rehearsal results (24 Dec 2026)
 
-On `rehearse-014-015-20261223` (`br-fancy-water-bgwn5q47`), which is now at 023. Production was only read.
+On `rehearse-014-015-20261223` (`br-fancy-water-bgwn5q47`), which is now at 023. Production was only read during the rehearsal.
 
 - Before: production, the copy and a database built from the files had the same structure.
 - 020, 021, 022 and 023 applied without errors, each in one transaction, as `gradepath_owner`, with a 5 second lock limit.

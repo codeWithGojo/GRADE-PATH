@@ -7,9 +7,10 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Done:** the release plan (`docs/RELEASE_020_023.md`) and the completion report (`docs/COMPLETION_REPORT.md`: 27 of 39 features fully built).
   Today's live code was tested against a database at 023: only school features and version checks fail, so the database can safely go first.
 - **Rehearsed on Neon (24 Dec 2026):** `upgrade-verify-20261222` deleted at the owner's request; 020 to 023 applied to the rehearsal copy, checked, and the way back proved.
-- **Not done, needs the owner:** nothing was changed in production, `main` or Vercel.
+- **In production (24 Dec 2026):** backup `pre-020-20261224`, then 020 to 023 applied and checked. The live code is still `main` `2208447`. Keep `GRADEPATH_SCHOOLS` unset.
+- **Not done, needs the owner:** the merge into `main`, which deploys the site and Super Admin.
 - **Open:** raw SQL can still list a school's memberships, and `users` has no row rules (`docs/RELEASE_020_023.md`). Many people at once on Neon is not measured.
-- **Exact next step:** with the owner's yes, step 4 of the release plan (back up production as `pre-020-<date>`), then step 5 (apply 020 to 023).
+- **Exact next step:** with the owner's yes, step 6 of the release plan (merge `feat/phase-7-release` into `main`), then step 7 (check the live site).
 
 ## Earlier checkpoint: GradePath 2.0, Phase 6 quality (24 Dec 2026)
 - **Branch:** `feat/phase-6-quality`, cut from `feat/phase-5-jamb`. Not merged, not live.
