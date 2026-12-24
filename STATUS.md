@@ -26,7 +26,8 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Phase 14: growth in Super Admin, old values in the activity logs | Built and tested on `feat/phase-14-growth-and-history` (no migration); live since 24 Dec 2026, the school log hidden until school accounts are on |
 | Phase 15: school trends, fees by programme | Built and tested on `feat/phase-15-school-trends` (no migration); live since 24 Dec 2026, hidden until school accounts are on | `docs/TRENDS.md` |
 | Phase 16: staff notifications and choices, arranging Today | Built and tested on `feat/phase-16-staff-choices` (migration 028); live since 24 Dec 2026, hidden until school accounts are on | `docs/STAFF_CHOICES.md` |
-| Phase 17: "under review" step for new schools | Built and tested on `feat/phase-17-school-review` (migration 029, in production); not merged, not live | `docs/SUPER_ADMIN.md` |
+| Phase 17: "under review" step for new schools | Built and tested on `feat/phase-17-school-review` (migration 029); live since 24 Dec 2026 | `docs/SUPER_ADMIN.md` |
+| Phase 18: faster loading on slow connections | Built and tested on `feat/phase-18-faster-loading`; not merged, not live | `docs/PAGE_LOADING.md` |
 | Phase 7: release | Released 24 Dec 2026; a real sign-in is still to be checked | `docs/RELEASE_020_023.md`, `docs/COMPLETION_REPORT.md` |
 
 ## Study notes, School Box 0.3.2, GradePath Student and school branding (branch `feat/study-notes`, merged and live)

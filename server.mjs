@@ -203,12 +203,27 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
     if (staticFiles.has(pathname) && ["GET", "HEAD"].includes(method)) {
       const file = staticFiles.get(pathname);
       let data = await readFile(resolve(root, file));
-      if (file === "sw.js") data = Buffer.from(data.toString("utf8").replace("__BUILD__", localBuild));
+      if (["index.html", "school.html"].includes(file)) data = Buffer.from((await import("./scripts/bundles.mjs")).bundlePage(data.toString("utf8")).html);
+      if (file === "sw.js") {
+        const { bundlePage, bundleWorker } = await import("./scripts/bundles.mjs");
+        data = Buffer.from(bundleWorker(data.toString("utf8"), bundlePage(await readFile(resolve(root, "index.html"), "utf8")).bundles).replace("__BUILD__", localBuild));
+      }
       const type = file.split(".").at(-1);
       response.writeHead(200, {
         "Content-Type": contentTypes[type], "Content-Security-Policy": mainPolicy,
         "Cache-Control": "no-cache", "Content-Length": data.length
       });
+      response.end(method === "HEAD" ? undefined : data);
+      return;
+    }
+    /* The page's scripts and stylesheets, joined as the build joins them. */
+    const bundle = /^\/((?:app|school)-(?:start|tools|reading|styles)\.(?:js|css))$/.exec(pathname)?.[1];
+    if (bundle && !staticFiles.has(pathname) && ["GET", "HEAD"].includes(method)) {
+      const { bundlePage, joinSources } = await import("./scripts/bundles.mjs"), read = name => readFile(resolve(root, name), "utf8");
+      const parts = bundlePage(await read(bundle.startsWith("app-") ? "index.html" : "school.html")).bundles.get(bundle);
+      if (!parts) throw new AppError(404, "Page not found.");
+      const data = Buffer.from(joinSources(bundle, await Promise.all(parts.map(async part => [part, await read(part)]))));
+      response.writeHead(200, { "Content-Type": contentTypes[bundle.split(".").at(-1)], "Content-Security-Policy": mainPolicy, "Cache-Control": "no-cache", "Content-Length": data.length });
       response.end(method === "HEAD" ? undefined : data);
       return;
     }

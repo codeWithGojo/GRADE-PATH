@@ -5,12 +5,21 @@ What it adds and its limits: `docs/SUPER_ADMIN.md`, "Under review".
 1. **Rehearse on a Neon copy. Done 24 Dec 2026**, results below.
 2. **Back up. Done 24 Dec 2026:** `pre-024-20261224` deleted at the owner's request (it held the same 2 accounts and no schools, at version 23); `pre-029-20261224` (`br-lucky-hat-bgobj42j`) made from production just before the update. Its version, accounts and permissions matched production.
 3. **Apply. Done 24 Dec 2026:** `029_school_review.up.sql` to production, in one transaction. Results below. The database steps the live code uses to approve, refuse, send again, suspend and reopen a school work with 029 in place.
-4. **Merge and deploy**, only after step 3: the new code reads the new columns.
-5. **Check** the live sites.
+4. **Merge and deploy. Done 24 Dec 2026** (`main` = `9231cb6`).
+5. **Check. Done 24 Dec 2026**, results below.
 
 Each step needs the owner's yes. **Way back:** put the old code back first, then `029_school_review.down.sql`. Schools under review go back to waiting. No school is lost, opened or refused.
 
-## Production (24 Dec 2026)
+## Live sites (24 Dec 2026)
+
+- On the merged code: 442 site tests, lint, build and 3 browser scripts (Super Admin, school app, pages) passed.
+- GitHub shows both Vercel deployments succeeded. All 96 site files compared match the build (`sw.js` apart from its cache name), and so do the 3 Super Admin files compared.
+- Signed-out visitors are refused the review address on Super Admin and get nowhere with it on the student site. Made-up sign-ins are refused on both.
+- Eight pages open at 360 px with no page errors and nothing too wide. School Box and Super Admin show their sign-in. The new counts and list queries ran read only on production and found no schools.
+- **Speed, measured from this PC on a slow connection:** the home page starts showing after 1.7 s but its scripts are ready only after 14 s. It fetches 72 files, 695 KB in all; the biggest is a 194 KB font. For comparison vercel.com took 45 s to load.
+- Not checked: a real sign-in, and the new step signed in on the live site (no school is waiting).
+
+## Before the merge: production (24 Dec 2026)
 
 - Applied in one transaction that would have cancelled itself unless all 10 fingerprints matched the files at 028 before and at 029 after. They did. 2 accounts, no schools; accounts and permissions unchanged.
 - Live sites, still on the old code: four pages, `/api/status` and `/api/announcements` answer 200; Super Admin answers 200; made-up sign-ins are refused normally on both.

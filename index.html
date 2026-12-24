@@ -18,6 +18,7 @@
   <script src="errors.js"></script>
   <script src="appearance.js"></script>
   <title>CGPA Calculator for Nigerian Universities (5.0 and 4.0) | GradePath</title>
+  <!-- bundle: app-styles -->
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="surfaces.css">
@@ -26,11 +27,27 @@
   <link rel="stylesheet" href="cbt.css">
   <link rel="stylesheet" href="practice.css">
   <link rel="stylesheet" href="notes.css">
+  <!-- /bundle -->
+  <!-- The build joins each group into one file (scripts/bundles.mjs). Groups run in order: what every visitor needs, then practice and school tools, then the long reading, which app.js fetches when a page needs it or when the rest is ready. -->
+  <!-- bundle: app-start high -->
   <script src="routes.js" defer></script>
   <script src="core.js" defer></script>
   <script src="retention.js" defer></script>
   <script src="quota.js" defer></script>
   <script src="catalog.js" defer></script>
+  <script src="account-lifecycle-ui.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="grades.js" defer></script>
+  <script src="study.js" defer></script>
+  <script src="exams.js" defer></script>
+  <script src="online.js" defer></script>
+  <script src="school.js" defer></script>
+  <script src="experience.js" defer></script>
+  <script src="surfaces.js" defer></script>
+  <script src="pal-mascot.js" defer></script>
+  <script src="landing.js" defer></script>
+  <!-- /bundle -->
+  <!-- bundle: app-tools -->
   <script src="bank.js" defer></script>
   <script src="bank-jamb.js" defer></script>
   <script src="bank-content.js" defer></script>
@@ -38,30 +55,10 @@
   <script src="qbank.js" defer></script>
   <script src="cbt.js" defer></script>
   <script src="practice-centre-core.js" defer></script>
-  <script src="learn-core.js" defer></script>
-  <script src="learn-content.js" defer></script>
-  <script src="history-study.js" defer></script>
-  <script src="history-extra.js" defer></script>
-  <script src="history-peoples.js" defer></script>
-  <script src="history-modern.js" defer></script>
-  <script src="history-diagrams.js" defer></script>
-  <script src="formulas-more.js" defer></script>
-  <script src="languages-content.js" defer></script>
-  <script src="account-lifecycle-ui.js" defer></script>
-  <script src="app.js" defer></script>
-  <script src="grades.js" defer></script>
-  <script src="study.js" defer></script>
-  <script src="exams.js" defer></script>
   <script src="ai-lab.js" defer></script>
   <script src="ai-lab-ui.js" defer></script>
-  <script src="online.js" defer></script>
-  <script src="school.js" defer></script>
   <script src="project-ideas.js" defer></script>
   <script src="projects.js" defer></script>
-  <script src="experience.js" defer></script>
-  <script src="surfaces.js" defer></script>
-  <script src="pal-mascot.js" defer></script>
-  <script src="learn.js" defer></script>
   <script src="cbt-ui.js" defer></script>
   <script src="library-ui.js" defer></script>
   <script src="schools.js" defer></script>
@@ -81,7 +78,19 @@
   <script src="student-ui.js" defer></script>
   <script src="centre-ui.js" defer></script>
   <script src="parents-ui.js" defer></script>
-  <script src="landing.js" defer></script>
+  <!-- /bundle -->
+  <!-- bundle: app-reading later -->
+  <script src="learn-core.js" defer></script>
+  <script src="learn-content.js" defer></script>
+  <script src="history-study.js" defer></script>
+  <script src="history-extra.js" defer></script>
+  <script src="history-peoples.js" defer></script>
+  <script src="history-modern.js" defer></script>
+  <script src="history-diagrams.js" defer></script>
+  <script src="formulas-more.js" defer></script>
+  <script src="languages-content.js" defer></script>
+  <script src="learn.js" defer></script>
+  <!-- /bundle -->
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -1032,7 +1041,7 @@
             <div class="era-picker" id="history-eras" role="group" aria-label="Filter by era"></div>
             <div class="history-filter-row">
               <label class="field">Region <select id="history-region"></select></label>
-              <p id="history-count" role="status"></p>
+              <p id="history-count" role="status">Loading the stories…</p>
             </div>
           </div>
           <div class="evidence-key" id="evidence-key" aria-label="Kinds of evidence"></div>
@@ -1075,7 +1084,7 @@
           </div>
           <div class="formula-layout">
             <nav class="formula-index" aria-label="Formulas"><ul id="formula-list"></ul></nav>
-            <article class="card formula-detail" id="formula-detail"></article>
+            <article class="card formula-detail" id="formula-detail"><p>Loading the calculators…</p></article>
           </div>
           </div>
         </section>

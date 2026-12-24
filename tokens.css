@@ -4,7 +4,7 @@
 
 @font-face { font-family: "Fraunces"; src: url("vendor/fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Fraunces"; src: url("vendor/fonts/fraunces-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
-@font-face { font-family: "Inter"; src: url("vendor/fonts/inter.woff") format("woff"); font-weight: 100 900; font-display: swap; }
+/* Inter, the text font, is added by appearance.js: it is the biggest file, so a first visit fetches it after the page works. */
 
 :root {
   /* Type */
