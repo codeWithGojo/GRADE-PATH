@@ -4,7 +4,7 @@ import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
 import { MODULES } from "./tenancy.mjs";
 import { rows, one, num, text, inList, guarded, needAuthority, needRank } from "./school-kit.mjs";
-import { changes, nameChanges, readChanges } from "./history.mjs";
+import { changes, isOwnAction, nameChanges, readChanges } from "./history.mjs";
 
 export const KINDS = { primary: "Primary school", secondary: "Secondary school", combined: "Primary and secondary", university: "University", polytechnic: "Polytechnic", college_of_education: "College of education", other: "Other institution" };
 const DEPARTMENT_KINDS = ["faculty", "department", "unit"];
@@ -231,8 +231,9 @@ export function createAccess(kit) {
       const page = entries.slice(0, 50), last = page.at(-1);
       // Old and new marks need the right to see results as well as the log.
       const read = (await nameChanges(tx, schoolId, page.map(r => { const e = readChanges(r.action, JSON.parse(r.detail || "{}")); return access.wide("results.view") ? e : { ...e, marks: [] }; })));
+      // A school sees that GradePath acted, not which of its staff.
       return {
-        entries: page.map((r, i) => ({ id: r.id, action: r.action, actor: r.actor || (r.actor_id ? "Deleted account" : "Public form or School Box"), target: r.target_name || (r.action.startsWith("module.") ? MODULES[r.target]?.name : "") || "", detail: read[i].facts, changed: read[i].changed, marks: read[i].marks, at: num(r.at) })),
+        entries: page.map((r, i) => ({ id: r.id, action: r.action, actor: isOwnAction(r.action) ? "GradePath" : r.actor || (r.actor_id ? "Deleted account" : "Public form or School Box"), target: r.target_name || (r.action.startsWith("module.") ? MODULES[r.target]?.name : "") || "", detail: read[i].facts, changed: read[i].changed, marks: read[i].marks, at: num(r.at) })),
         next: entries.length > 50 ? num(last.at) + "_" + last.id : ""
       };
     });

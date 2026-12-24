@@ -1,6 +1,6 @@
 # Staff notifications, and arranging Today
 
-Built on `feat/phase-16-staff-choices`. Needs migration 028 (`docs/RELEASE_028.md`), in production since 24 Dec 2026. Not merged, not live.
+Built on `feat/phase-16-staff-choices`. Needs migration 028 (`docs/RELEASE_028.md`), in production since 24 Dec 2026. Live since 24 Dec 2026, hidden until school accounts are on.
 
 ## What it does
 

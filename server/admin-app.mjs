@@ -59,6 +59,7 @@ export function createAdminApp(config, { database, core, fetcher = globalThis.fe
     "GET overview": ["overview", p => office.overview(p)], "GET growth": ["growth", p => office.growth(p)],
     "GET schools": ["schools", (p, id, q) => office.schools(p, q)], "GET schools/:id": ["schools", (p, id) => office.school(p, id)],
     "POST schools/:id/decision": ["decide", (p, id, q, input) => office.decide(p, id, input)],
+    "POST schools/:id/review": ["decide", (p, id, q, input) => office.review(p, id, input)],
     "POST schools/:id/status": ["decide", (p, id, q, input) => platform.setStatus(p, id, input), true],
     "POST schools/:id/modules": ["billing", (p, id, q, input) => office.setModule(p, id, input)],
     "GET centres": ["centres", (p, id, q) => centres.listForReview(p, q)], "POST centres/:id": ["centres", (p, id, q, input) => centres.review(p, id, input), true],

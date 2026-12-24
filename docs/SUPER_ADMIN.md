@@ -28,7 +28,7 @@ The database refuses to remove the last Super Admin or to let anyone change thei
 |---|---|
 | Overview | What is waiting, and totals |
 | Growth | Twelve months of new accounts, use, who came back and quiet schools (`docs/GROWTH_AND_HISTORY.md`) |
-| Schools | Search, filter, profile; approve or refuse with a reason; suspend; modules for one school |
+| Schools | Search, filter, profile; put your name on a new school while you check it; approve or refuse with a reason; suspend; modules for one school |
 | CBT centres | The review that used to be on the student site |
 | Support | Tickets people write from Your account, Help. Staff notes are hidden from them by the database |
 | Accounts | Search; suspend with a reason; sign out everywhere; send a reset link (needs email). Opening an account is recorded |
@@ -42,6 +42,13 @@ It shows counts and account details. It doesn't show results, student records, m
 
 **New schools wait.** The database sets a new school to waiting whatever the app sends. The owner can correct a refused school and send it again.
 Schools that already exist aren't changed.
+
+**Under review** (migration 029, `docs/RELEASE_029.md`; not live yet). Anyone who can approve schools can start a review, which puts their name on the school.
+Until they finish, only they can approve or refuse it. They can put it back, or someone else can take it over; both are recorded. If the
+checker's account is deleted, anyone can pick it up. Starting a review isn't required: a waiting school can still be decided at once.
+The owner sees that the school is being checked, not by whom, and gets no email about it. There is no private note while checking: a note goes
+with the decision, and the owner sees it. A school's own activity log says "GradePath" for what GradePath's staff did, not their names.
+Undoing 029 puts schools under review back to waiting.
 
 **Modules in plans.** Every plan includes every module until you untick one. A choice for one school wins over its plan. A module left out is
 closed by the database, and its records are kept. JAMB practice isn't a module, so no plan can remove it.
