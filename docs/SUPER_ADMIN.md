@@ -57,6 +57,8 @@ Order matters: **migrations 016 to 019 go in before this code is deployed.** The
 1. Apply the migrations (rehearse on a copy and back up first).
 2. In the separate Vercel project, set Root Directory to `admin` and keep "Include files outside the root directory" on. `admin/vercel.json` does the rest.
    Done 24 Dec 2026: project `gradepath-super-admin` (scope `favour12`), linked to `codeWithGojo/GRADE-PATH`, production branch `main`.
+   Vercel made the first build (`a13b97e`, the same code as `main`) production, at `https://project-wwpz7.vercel.app`. With no settings it answers
+   "Super Admin isn't set up yet." to every request and has no database connection.
 3. Add these settings to that project only, for **Production** only, so preview builds never reach the real database. Then redeploy:
 
 | Setting | Value |
@@ -88,4 +90,4 @@ If the only Super Admin loses both phone and recovery codes, someone with the da
 `test/super-admin.test.mjs` tries every route as an owner, teacher, parent and student, with four kinds of cookie; every route at each level; and direct SQL
 against schools, tickets, staff and modules. `scripts/e2e-super-admin.mjs` drives the real pages, down to 360 px in dark theme.
 
-**Not checked:** a real Vercel deployment, the app running against Neon (the migration was rehearsed there, `docs/MIGRATIONS_016_019.md`), load, screen readers, a real authenticator app (codes match the published test values).
+**Not checked:** signing in on the real Vercel deployment (its pages, security headers and refusal without settings are checked), the app running against Neon (the migration was rehearsed there, `docs/MIGRATIONS_016_019.md`), load, screen readers, a real authenticator app (codes match the published test values).
