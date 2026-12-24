@@ -67,20 +67,14 @@
   <script src="schools.js" defer></script>
   <script src="schools-ui.js" defer></script>
   <script src="workspace-kit.js" defer></script>
-  <script src="school-admin-ui.js" defer></script>
-  <script src="academics-ui.js" defer></script>
-  <script src="insights-ui.js" defer></script>
+  <script src="school-brand.js" defer></script>
+  <script src="school-parts.js" defer></script>
   <script src="platform-ui.js" defer></script>
   <script src="practice-centre-ui.js" defer></script>
   <script src="notes-ui.js" defer></script>
   <script src="plans-ui.js" defer></script>
-  <script src="finance-ui.js" defer></script>
-  <script src="people-ui.js" defer></script>
   <script src="support-ui.js" defer></script>
-  <script src="approvals-ui.js" defer></script>
   <script src="programmes-ui.js" defer></script>
-  <script src="school-setup-ui.js" defer></script>
-  <script src="school-ops-ui.js" defer></script>
   <script src="student-ui.js" defer></script>
   <script src="centre-ui.js" defer></script>
   <script src="parents-ui.js" defer></script>
@@ -1130,10 +1124,10 @@
         </section>
         <section class="page" id="schools" aria-labelledby="schools-heading" hidden>
           <div class="page-heading"><p class="eyebrow">GradePath School Box</p><h1 id="schools-heading" tabindex="-1">For schools and tutorial centres</h1><p>Run JAMB-style CBT mocks on your own Wi-Fi or computer lab, with no internet needed during the exam, and get results the same day.</p></div>
-          <!-- Daily school work. Filled by school-ops-ui.js for staff of the open school. -->
-          <section class="card ws" id="school-ops" aria-labelledby="school-ops-title" hidden>
-            <h2 id="school-ops-title">Run your school</h2>
-            <div id="school-ops-body"></div>
+          <section class="card" id="school-app" aria-labelledby="school-app-title">
+            <h2 id="school-app-title">Run your school online</h2>
+            <p>Records, attendance, results, fees, staff and messages to parents, each seen only by the people you choose.</p>
+            <div class="actions"><a class="button primary" href="/school">Open School Box online</a></div>
           </section>
           <p class="notice"><strong>School Box is ready to try.</strong> <a href="#download">Download it for Windows</a>, or book a free SS3 mock day and we'll help you run it. Nothing below is for sale yet, and there is no charge for a mock day.</p>
           <div class="split wide-left">
@@ -1186,241 +1180,6 @@
             <div class="table-wrap"><table id="pf-table"><thead><tr><th>School</th><th>Owner</th><th>Students</th><th>Staff</th><th>Boxes</th><th>Last sync</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div>
             <p id="pf-status" class="status" role="status" aria-live="polite"></p>
             <div id="platform-more" class="ws"></div>
-          </section>
-          <!-- School accounts (Phase 1/3). Filled by school-admin-ui.js; needs a GradePath account and the hosted database. -->
-          <section class="card" id="school-admin" aria-labelledby="school-admin-title">
-            <div class="section-head"><h2 id="school-admin-title">Your school on GradePath</h2><span class="tag" id="sa-role" hidden></span></div>
-            <p id="sa-intro" class="help">Sign in to set up your school, link School Boxes and see results uploaded from them.</p>
-            <a class="button" id="sa-signin" href="#account" hidden>Sign in</a>
-            <div id="sa-waiting" class="notice" hidden></div>
-            <form id="sa-create" hidden novalidate>
-              <div class="fields">
-                <label class="field">School name <input id="sa-name" maxlength="120" autocomplete="organization" required></label>
-                <label class="field">Short address (letters, numbers, hyphens) <input id="sa-slug" maxlength="40" pattern="[a-z0-9\-]{3,40}" spellcheck="false" required></label>
-                <label class="field">Phone number <input id="sa-phone" type="tel" maxlength="20" autocomplete="tel"></label>
-                <label class="field">Town and state <input id="sa-place" maxlength="120"></label>
-                <label class="field ws-wide">About the school <textarea id="sa-about" rows="3" maxlength="400"></textarea></label>
-              </div>
-              <p class="help">GradePath may check these details before your school opens.</p>
-              <button class="primary" type="submit" id="sa-create-go">Create school</button>
-            </form>
-            <label class="field" id="sa-pick-field" hidden>School <select id="sa-pick"></select></label>
-            <form id="sa-join" class="inline-form" hidden novalidate>
-              <label class="field">Got an invite code from your school? <input id="sa-join-code" maxlength="64" autocomplete="off" spellcheck="false" required></label>
-              <button type="submit">Join school</button>
-            </form>
-            <div id="sa-school" hidden>
-              <p id="sa-term" class="help"></p>
-              <details class="sa-section" id="sa-year">
-                <summary>Year and terms</summary>
-                <div data-needs-all="academics.manage" hidden>
-                  <form id="sa-session-form" class="inline-form" novalidate>
-                    <label class="field">New session <input id="sa-session-name" placeholder="2026/2027" maxlength="9" required></label>
-                    <button type="submit">Add session</button>
-                  </form>
-                  <form id="sa-term-form" class="inline-form" novalidate>
-                    <label class="field">Session <select id="sa-term-session" required></select></label>
-                    <label class="field">Term <select id="sa-term-number"><option value="1">First</option><option value="2">Second</option><option value="3">Third</option></select></label>
-                    <label class="field">Starts <input id="sa-term-start" type="date"></label>
-                    <label class="field">Ends <input id="sa-term-end" type="date"></label>
-                    <button type="submit">Add term</button>
-                  </form>
-                </div>
-                <ul id="sa-sessions" class="list"></ul>
-              </details>
-              <details class="sa-section" id="sa-classes-section">
-                <summary>Classes and subjects</summary>
-                <div data-needs="academics.manage" hidden>
-                  <form id="sa-class-form" class="inline-form" novalidate>
-                    <label class="field">Class name <input id="sa-class-name" maxlength="40" placeholder="SS2 Gold" required></label>
-                    <label class="field">Level <select id="sa-class-level" required></select></label>
-                    <label class="field" id="sa-class-campus-field" hidden>Campus <select id="sa-class-campus"></select></label>
-                    <label class="field" id="sa-class-department-field" hidden>Department <select id="sa-class-department"></select></label>
-                    <label class="field">Form teacher <select id="sa-class-teacher"></select></label>
-                    <button type="submit">Add class</button>
-                  </form>
-                  <form id="sa-subject-form" class="inline-form" data-needs-all="academics.manage" novalidate>
-                    <label class="field">Subject <input id="sa-subject-name" maxlength="60" placeholder="Mathematics" required></label>
-                    <label class="field">Short code (optional) <input id="sa-subject-code" maxlength="12" placeholder="MTH"></label>
-                    <label class="field" id="sa-subject-department-field" hidden>Department <select id="sa-subject-department"></select></label>
-                    <button type="submit">Add subject</button>
-                  </form>
-                </div>
-                <ul id="sa-class-list" class="list"></ul>
-              </details>
-              <details class="sa-section" id="sa-students-section">
-                <summary>Students</summary>
-                <label class="field">Show <select id="sa-student-filter"></select></label>
-                <div data-needs="students.create" hidden>
-                  <label class="field" id="sa-student-campus-field" hidden>Campus for new students <select id="sa-student-campus"></select></label>
-                  <form id="sa-student-form" class="inline-form" novalidate>
-                    <label class="field">Admission no. <input id="sa-student-adm" maxlength="20" placeholder="GSS/2026/014" required></label>
-                    <label class="field">Full name <input id="sa-student-name" maxlength="80" required></label>
-                    <label class="field">Gender <select id="sa-student-gender"><option value="">–</option><option value="F">F</option><option value="M">M</option></select></label>
-                    <label class="field">Class <select id="sa-student-class"></select></label>
-                    <button type="submit">Add student</button>
-                  </form>
-                  <form id="sa-bulk-form" novalidate>
-                    <label class="field">Or paste a list, one student per line: admission no, full name, class (gender optional, 4th)
-                      <textarea id="sa-bulk" rows="4" spellcheck="false" placeholder="GSS/2026/001, Ada Obi, SS1 Blue, F"></textarea></label>
-                    <button type="submit">Add these students</button>
-                    <p class="help">Nothing is saved if any line has a problem; the message says which line. Copy columns from Excel and separate them with commas or tabs.</p>
-                  </form>
-                </div>
-                <div class="table-wrap"><table id="sa-student-table"><thead><tr><th>Admission no.</th><th>Name</th><th>Class</th><th></th></tr></thead><tbody></tbody></table></div>
-              </details>
-              <label class="field" id="ac-term-field" hidden>Term for scores and results <select id="ac-term"></select></label>
-              <details class="sa-section" id="ac-scheme-section">
-                <summary>Assessment and grading</summary>
-                <p id="ac-scheme-summary" class="help"></p>
-                <p id="ac-grade-summary" class="help"></p>
-                <div class="ac-admin">
-                  <h4>How each subject is marked</h4>
-                  <div id="ac-components"></div>
-                  <p id="ac-component-total" class="status"></p>
-                  <div class="actions"><button id="ac-add-component" type="button">Add assessment</button><button id="ac-default-components" type="button" class="quiet">Use 1st CA 20, 2nd CA 20, Exam 60</button><button id="ac-save-components" type="button" class="primary">Save assessments</button></div>
-                  <p class="help">Removing an assessment keeps the marks already typed in, but they stop counting. A maximum can't go below a mark already entered.</p>
-                  <h4>Grades</h4>
-                  <div class="table-wrap"><table id="ac-bands"><thead><tr><th>Grade</th><th>From score</th><th>Grade points</th><th>Remark</th><th></th></tr></thead><tbody></tbody></table></div>
-                  <div class="actions"><button id="ac-add-band" type="button">Add grade</button><button id="ac-default-bands" type="button" class="quiet">Use GradePath's default</button><button id="ac-save-bands" type="button" class="primary">Save grades</button></div>
-                </div>
-              </details>
-              <details class="sa-section" id="ac-scores-section">
-                <summary>Score entry</summary>
-                <label class="field">Class and subject <select id="ac-sheet"></select></label>
-                <p id="ac-sheet-help" class="help"></p>
-                <div id="ac-sheet-area" hidden>
-                  <p id="ac-sheet-state" class="help"></p>
-                  <div class="table-wrap"><table id="ac-score-table" class="ac-score-table"><thead></thead><tbody></tbody></table></div>
-                  <div class="actions"><button id="ac-save-scores" type="button" class="primary">Save scores</button><button id="ac-submit-scores" type="button" hidden>Submit for approval</button></div>
-                  <details id="ac-box" class="ac-box" hidden>
-                    <summary>Bring in marks from a School Box exam</summary>
-                    <p class="help">Uses each student's latest result, scaled to the assessment's maximum (for example 15 of 20 questions right in a 20-mark CA gives 15). Only students linked to their GradePath record are included.</p>
-                    <div class="inline-form">
-                      <label class="field">Exam <select id="ac-box-exam"></select></label>
-                      <label class="field">Part of the paper <select id="ac-box-subject"></select></label>
-                      <label class="field">Counts towards <select id="ac-box-component"></select></label>
-                    </div>
-                    <label class="sa-pick-row"><input id="ac-box-overwrite" type="checkbox"> Replace marks that were typed in by hand</label>
-                    <div class="actions"><button id="ac-box-import" type="button" class="primary">Bring in marks</button></div>
-                  </details>
-                </div>
-              </details>
-              <details class="sa-section" id="ac-results-section">
-                <summary>Results and report cards</summary>
-                <label class="field">Class <select id="ac-result-class"></select></label>
-                <p id="ac-results-help" class="help"></p>
-                <div id="ac-board-area" hidden>
-                  <p id="ac-lock-state" class="help"></p>
-                  <div class="actions"><button id="ac-lock" type="button" hidden>Lock results</button><button id="ac-publish" type="button" class="primary" hidden>Publish results</button><button id="ac-unlock" type="button" class="quiet" hidden>Unlock</button></div>
-                  <div class="table-wrap"><table id="ac-broadsheet" class="ac-broadsheet"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
-                  <p class="help">Positions share on a tie (two students on the same average are both 1st; the next is 3rd). A subject counts once any of its marks is entered.</p>
-                </div>
-                <section id="ac-card" class="ac-card" aria-label="Report card" hidden>
-                  <div class="actions ac-no-print"><button id="ac-card-print" type="button" class="primary">Print report card</button><button id="ac-card-close" type="button" class="quiet">Close</button></div>
-                  <article id="ac-card-body"></article>
-                  <form id="ac-comments" class="ac-no-print" novalidate>
-                    <div class="fields">
-                      <label class="field full">Form teacher's comment <textarea id="ac-form-comment" rows="2" maxlength="400"></textarea></label>
-                      <label class="field full" id="ac-principal-field"><span id="ac-principal-label">Principal's comment</span> <textarea id="ac-principal-comment" rows="2" maxlength="400"></textarea></label>
-                      <label class="field">Days school opened <input id="ac-days-open" type="number" min="0" max="200" step="1"></label>
-                      <label class="field">Days present <input id="ac-days-present" type="number" min="0" max="200" step="1"></label>
-                    </div>
-                    <button type="submit">Save comments</button>
-                  </form>
-                </section>
-              </details>
-              <details class="sa-section" id="in-section">
-                <summary>Class insights</summary>
-                <label class="field">Class <select id="in-class"></select></label>
-                <p id="in-help" class="help"></p>
-                <div id="in-area" hidden>
-                  <p id="in-state" class="help"></p>
-                  <h4>Students who need attention</h4>
-                  <p id="in-risk-help" class="help"></p>
-                  <div class="table-wrap"><table id="in-risk"><thead><tr><th>Name</th><th>Average</th><th>Change</th><th>Why</th></tr></thead><tbody></tbody></table></div>
-                  <h4>Weak topics</h4>
-                  <p id="in-topic-help" class="help"></p>
-                  <div class="table-wrap"><table id="in-topics"><thead><tr><th>Subject</th><th>Topic</th><th>Correct</th><th>Students</th></tr></thead><tbody></tbody></table></div>
-                  <h4>Class trend</h4>
-                  <p class="help">How the students now in this class have averaged, term by term.</p>
-                  <div class="table-wrap"><table id="in-trend"><thead><tr><th>Term</th><th>Average</th><th>Change</th><th>Students</th></tr></thead><tbody></tbody></table></div>
-                </div>
-              </details>
-              <details class="sa-section" id="pg-guardians-section" data-needs="guardians.manage" data-module="parents" hidden>
-                <summary>Parents and guardians</summary>
-                <p class="help">Add a parent with the email they'll sign in with and choose their children. GradePath gives you a one-time code to hand to them (on paper, by phone or by your own email). They need the code, that email and their own consent; an admission number alone never gives access.</p>
-                <form id="pg-add" novalidate>
-                  <div class="fields">
-                    <label class="field">Full name <input id="pg-name" maxlength="80" required></label>
-                    <label class="field">Email <input id="pg-email" type="email" maxlength="120" required></label>
-                    <label class="field">Phone (optional) <input id="pg-phone" maxlength="20" inputmode="tel"></label>
-                  </div>
-                  <div id="pg-children"></div>
-                  <div class="actions"><button id="pg-add-child" type="button">Add another child</button><button type="submit" class="primary">Add guardian</button></div>
-                </form>
-                <p id="pg-code" class="notice" hidden></p>
-                <ul id="pg-list" class="list"></ul>
-                <details id="pg-log-section">
-                  <summary>Who viewed what (guardian access log)</summary>
-                  <div class="table-wrap"><table id="pg-log"><thead><tr><th>When</th><th>Guardian</th><th>Child</th><th>What</th></tr></thead><tbody></tbody></table></div>
-                </details>
-              </details>
-              <details class="sa-section" id="pg-news-section">
-                <summary>Announcements and notices to parents</summary>
-                <form id="pg-announce" novalidate>
-                  <div class="fields">
-                    <label class="field">To <select id="pg-audience"></select></label>
-                    <label class="field full">Title <input id="pg-title" maxlength="120" required></label>
-                    <label class="field full">Message <textarea id="pg-body" rows="3" maxlength="2000" required></textarea></label>
-                  </div>
-                  <button type="submit" class="primary">Post announcement</button>
-                  <p class="help">People trusted with announcements can post to the whole school; form teachers to their own class. Parents see it on their Parents page and get an email saying there's news (not the message itself).</p>
-                </form>
-                <ul id="pg-announcements" class="list"></ul>
-                <h4>Notice about one student</h4>
-                <form id="pg-notice" novalidate>
-                  <div class="fields">
-                    <label class="field">Student <select id="pg-notice-student"></select></label>
-                    <label class="field">Kind <select id="pg-notice-kind"><option value="attendance">Attendance</option><option value="academic">Academic</option></select></label>
-                    <label class="field full">Title <input id="pg-notice-title" maxlength="120" required></label>
-                    <label class="field full">Message <textarea id="pg-notice-body" rows="2" maxlength="2000" required></textarea></label>
-                  </div>
-                  <button type="submit">Send to their guardians</button>
-                  <p class="help">Goes only to guardians with an active, consented link. Form teachers can send for their own class.</p>
-                </form>
-              </details>
-              <details class="sa-section" id="sa-staff-section" data-needs="staff.manage" hidden>
-                <summary>Staff</summary>
-                <form id="sa-invite-form" class="inline-form" novalidate>
-                  <label class="field">Email <input id="sa-invite-email" type="email" maxlength="120" required></label>
-                  <label class="field">Role <select id="sa-invite-role"></select></label>
-                  <label class="field" id="sa-invite-campus-field" hidden>Campus <select id="sa-invite-campus"></select></label>
-                  <button type="submit">Invite</button>
-                </form>
-                <p id="sa-invite-code" class="notice" hidden></p>
-                <ul id="sa-staff" class="list"></ul>
-                <ul id="sa-invites" class="list"></ul>
-              </details>
-              <div id="sa-boxes">
-              <h3>School Boxes</h3>
-              <p class="help">Each exam computer running School Box gets its own link code. Type the code into the box's <em>GradePath cloud</em> section. A code works once and expires after 24 hours.</p>
-              <form id="sa-issue" class="inline-form" novalidate>
-                <label class="field">Name for this box <input id="sa-device-name" maxlength="60" placeholder="ICT lab PC" required></label>
-                <button class="primary" type="submit">Add a School Box</button>
-              </form>
-              <p id="sa-code" class="notice" hidden></p>
-              <ul id="sa-devices" class="list"></ul>
-              <h3>Latest results from School Boxes</h3>
-              <div class="table-wrap"><table id="sa-results"><thead><tr><th>Student</th><th>Class</th><th>Exam</th><th>Score</th><th>Submitted</th></tr></thead><tbody></tbody></table></div>
-              <p id="sa-sync" class="help"></p>
-              </div>
-            </div>
-            <p id="sa-status" class="status" role="status" aria-live="polite"></p>
-          </section>
-          <section class="card ws" id="organisations" aria-labelledby="organisations-title">
-            <h2 id="organisations-title">Groups of schools</h2>
-            <div id="organisations-body"></div>
           </section>
         </section>
 

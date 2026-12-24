@@ -561,6 +561,7 @@ meter::-moz-meter-bar { background: var(--accent); }
 .ws-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
 .ws-row .field { flex: 1 1 180px; max-width: 320px; }
 .ws-narrow { max-width: 320px; }
+.ws-crest:empty { display: none; } .ws-crest { display: flex; align-items: center; gap: 12px; } .ws-crest .school-badge { width: 44px; height: 44px; object-fit: contain; flex: none; }
 .pay-lines { display: grid; gap: 10px; }
 .pay-line { display: grid; grid-template-columns: minmax(110px, .7fr) minmax(0, 1.4fr) minmax(110px, 1fr) auto; gap: 8px; align-items: center; max-width: 720px; }
 .pay-line > * { min-width: 0; width: 100%; }

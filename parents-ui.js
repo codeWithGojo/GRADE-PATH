@@ -1,11 +1,11 @@
-/* Phase 6 pages. (1) On For schools: admins manage parents and guardians (add with children, one-time codes, suspend,
+/* Phase 6 pages. (1) In School Box online: admins manage parents and guardians (add with children, one-time codes, suspend,
    unlink, access log); staff post announcements and send a notice about one student. (2) The Parents page: a guardian
    redeems a school's code with explicit consent, confirms or declines later links, reads notifications, and sees each
    child's published results, report cards, School Box tests and announcements. The server checks everything. */
 (function () {
   "use strict";
   const $ = id => document.getElementById(id);
-  if (!$("parents") || !$("pg-guardians-section")) return;
+  if (!$("parents") && !$("pg-guardians-section")) return;
   const node = (tag, text, props = {}) => Object.assign(document.createElement(tag), text === undefined ? {} : { textContent: text }, props);
   const option = (value, text) => node("option", text, { value });
   const button = (text, onClick, className = "secondary") => { const b = node("button", text, { type: "button", className }); b.addEventListener("click", onClick); return b; };
@@ -132,6 +132,7 @@
     }));
   }
 
+  if ($("pg-guardians-section")) {
   $("pg-add-child").addEventListener("click", () => $("pg-children").append(childRow()));
   $("pg-add").addEventListener("submit", event => {
     event.preventDefault();
@@ -171,9 +172,11 @@
     });
   });
   document.addEventListener("gradepath-school", event => { if (event.detail) openSchool(event.detail).catch(error => sayStaff(error.message, "error")); });
+  }
 
   /* ================= Parents page ================= */
 
+  if (!$("parents")) return;
   let loaded = false, pendingCode = "", openChild = null;
   const say = (message, tone = "") => { $("pp-status").textContent = message; $("pp-status").dataset.tone = tone; };
   const act = async (work, done) => { try { await work(); if (done) say(done, "success"); } catch (error) { say(error.message, "error"); } };

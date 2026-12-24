@@ -1,4 +1,4 @@
-/* Staff leave and workload, and salaries and payroll, on the For schools page. Only people with a salary permission get the Payroll
+/* Staff leave and workload, and salaries and payroll, in School Box online. Only people with a salary permission get the Payroll
    tab; everyone else sees their own payslips. The server and the database decide everything again. */
 (function () {
   "use strict";
@@ -69,7 +69,7 @@
   }
   function payslip(p, school) {
     const box = h("section", { className: "ws-box ac-card", "aria-label": "Payslip for " + p.title }), rows = [...p.lines.map(l => ({ name: l.name, amount: l.kind === "earning" ? l.amount : -l.amount })), { name: "Take-home pay", amount: p.net, total: true }];
-    box.append(h("h3", {}, school.name), h("p", {}, "Payslip · " + p.title), h("p", {}, [p.name, p.staffNo, p.jobTitle].filter(Boolean).join(" · ") + (p.paidOn ? " · paid " + date(p.paidOn) : "")),
+    box.append(window.GradePathShell.badge() || "", h("h3", {}, school.name), h("p", {}, "Payslip · " + p.title), h("p", {}, [p.name, p.staffNo, p.jobTitle].filter(Boolean).join(" · ") + (p.paidOn ? " · paid " + date(p.paidOn) : "")),
       table([["", r => r.total ? h("strong", {}, r.name) : r.name], ["Amount", r => r.total ? h("strong", {}, money(r.amount)) : money(r.amount), { num: 1 }]], rows, { caption: "Payslip lines" }), p.note ? h("p", {}, p.note) : "", h("div", { className: "actions ac-no-print" }, button("Print or save as PDF", () => K.printOnly(box))));
     return box;
   }

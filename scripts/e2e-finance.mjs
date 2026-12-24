@@ -12,8 +12,8 @@ try {
   const { class: klass } = await post(at + "classes", { name: "SS1 A", level: "SS1" });
   await post(at + "students", { students: [{ admissionNo: "A/1", fullName: "Ada Obi", classId: klass.id }, { admissionNo: "A/2", fullName: "Bola Ade", classId: klass.id }] }); await post(at + "fees", { name: "Tuition", amount: "50000" });
 
-  const pause = async (page, ms = 500) => { await page.waitForTimeout(ms); await settle(page); }, staff = async (who, options) => { const page = await open(who, "/for-schools", options); await page.locator("#school-ops").waitFor(); await settle(page); return page; };
-  const names = page => page.locator("#school-ops [role=tab]").allTextContents();
+  const pause = async (page, ms = 500) => { await page.waitForTimeout(ms); await settle(page); }, staff = async (who, options) => { const page = await open(who, "/school", options); await page.locator("#school-ops").waitFor(); await settle(page); return page; };
+  const names = page => page.locator("#sb-nav a").allTextContents();
   const b = await staff(bursar), bb = b.locator("#school-ops"), o = await staff(owner), ob = o.locator("#school-ops");
   await tab(b, "Money"); await tidy(b, "Money, empty"); let d = await openMore(b, "Categories"); await send(d, "Add the usual expense categories"); await pause(b); d = await openMore(b, "Categories"); await send(d, "Add the usual income categories"); await pause(b); step("a bursar sets the usual categories");
   d = await openMore(b, "Give a scholarship"); await b.waitForFunction(() => document.querySelectorAll("#ws-scholars option").length === 2); await d.getByLabel(/^Student/).fill("Bola Ade (A/2)"); await d.getByLabel("Scholarship name").fill("Merit award"); await d.getByLabel("Percent off the fees").fill("50"); await d.getByLabel("Why?").fill("Best result in JSS3"); await send(d, "Ask for approval"); await pause(b, 1500);

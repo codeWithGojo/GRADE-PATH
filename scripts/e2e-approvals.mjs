@@ -13,7 +13,7 @@ try {
   await post(at + "classes/" + klass.id + "/subjects", { subjects: [{ subjectId: subject.id, teacherId: teacher.id }] });
   await post(at + "students", { students: [{ admissionNo: "A/1", fullName: "Ada Obi", classId: klass.id }, { admissionNo: "A/2", fullName: "Bola Ade", classId: klass.id }] }); await post(at + "assessment", { components: [{ name: "CA", maxScore: 40 }, { name: "Exam", maxScore: 60 }] });
 
-  const pause = async page => { await page.waitForTimeout(500); await settle(page); }, staff = async who => { const page = await open(who, "/for-schools"); await page.locator("#school-ops").waitFor(); await settle(page); return page; };
+  const pause = async page => { await page.waitForTimeout(500); await settle(page); }, staff = async who => { const page = await open(who, "/school"); await page.locator("#school-ops").waitFor(); await settle(page); return page; };
   const s = await staff(owner), work = s.locator("#school-ops"); assert.equal(await s.getByRole("tab", { name: "Approvals" }).count(), 0);
   await tab(s, "School setup"); await send(work, "Use two steps: head of department, then principal"); await pause(s); assert.match(await work.innerText(), /Results go through these steps/); await tidy(s, "Setup"); await shot(s, "approval-setup"); step("the school switches on two approval steps");
 
@@ -39,6 +39,6 @@ try {
 
   /* A small school that never switched it on */
   const small = (await post("/schools", { name: "Hilltop Primary", slug: "hilltop" }, primaryHead)).school; assert.ok(small); const x = await staff(primaryHead); assert.equal(await x.getByRole("tab", { name: "Approvals" }).count(), 0); step("a school without steps sees none of it");
-  const m = await open(principal, "/for-schools", { viewport: { width: 360, height: 780 }, colorScheme: "dark" }); await m.locator("#school-ops").waitFor(); await settle(m); await tab(m, "Approvals"); await m.locator("#school-ops").getByRole("button", { name: "Open" }).first().click(); await pause(m); await overflow(m, "phone approvals"); await tidy(m, "phone approvals"); await shot(m, "approval-phone"); step("360 px wide in dark theme");
+  const m = await open(principal, "/school", { viewport: { width: 360, height: 780 }, colorScheme: "dark" }); await m.locator("#school-ops").waitFor(); await settle(m); await tab(m, "Approvals"); await m.locator("#school-ops").getByRole("button", { name: "Open" }).first().click(); await pause(m); await overflow(m, "phone approvals"); await tidy(m, "phone approvals"); await shot(m, "approval-phone"); step("360 px wide in dark theme");
 } catch (error) { problems.push(error.stack); }
 await finish("All approval screens passed.");

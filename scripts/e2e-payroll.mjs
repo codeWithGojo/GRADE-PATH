@@ -11,8 +11,8 @@ try {
   const { school } = await post("/schools", { name: "Unity College", slug: "unity" }), at = "/schools/" + school.id + "/";
   for (const [who, email, roleId] of [[officer, "officer", "payroll_officer"], [principal, "principal", "principal"], [teacher, "teacher", undefined]]) { const { token } = await post(at + "invites", { email: "e2e-" + email + "@example.com", role: "teacher", roleId }); await post("/invites/accept", { token }, who); }
   await post(at + "directory/" + teacher.id, { fullName: "Ada Obi", jobTitle: "Mathematics teacher", staffNo: "T-014" });
-  const pause = async (page, ms = 600) => { await page.waitForTimeout(ms); await settle(page); }, staff = async (who, options) => { const page = await open(who, "/for-schools", options); await page.locator("#school-ops").waitFor(); await settle(page); return page; };
-  const names = page => page.locator("#school-ops [role=tab]").allTextContents(), box = page => page.locator("#school-ops .ws-panel > .ws-stack > div > .ws-box");
+  const pause = async (page, ms = 600) => { await page.waitForTimeout(ms); await settle(page); }, staff = async (who, options) => { const page = await open(who, "/school", options); await page.locator("#school-ops").waitFor(); await settle(page); return page; };
+  const names = page => page.locator("#sb-nav a").allTextContents(), box = page => page.locator("#school-ops .ws-panel > .ws-stack > div > .ws-box");
 
   const o = await staff(owner), ob = o.locator("#school-ops"); await tab(o, "Leave"); let d = await openMore(o, "Kinds of leave"); await send(d, "Add the usual kinds"); await pause(o);
   const t = await staff(teacher), tb = t.locator("#school-ops"); assert.ok(!(await names(t)).includes("Payroll")); await tab(t, "Leave"); assert.match(await tb.innerText(), /Annual leave left/);

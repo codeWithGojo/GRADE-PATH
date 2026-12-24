@@ -1,4 +1,4 @@
-/* Phase 7 on the For schools page: weak topics, students who need attention and the class trend. Read only; the server
+/* Phase 7 in School Box online: weak topics, students who need attention and the class trend. Read only; the server
    decides who may see a class. school-admin-ui.js announces the open school with a "gradepath-school" event. */
 (function () {
   "use strict";

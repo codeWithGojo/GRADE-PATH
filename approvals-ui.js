@@ -1,4 +1,4 @@
-/* Results approval: the Approvals tab on the For schools page and the approval steps under School setup. A teacher submits
+/* Results approval: the Approvals tab in School Box online and the approval steps under School setup. A teacher submits
    from here, from Score entry or from a course; each step is approved by a different person. The server checks everything again. */
 (function () {
   "use strict";

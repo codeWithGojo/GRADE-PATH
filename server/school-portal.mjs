@@ -6,7 +6,7 @@ import { rows, one, num, text, hash, STAFF, guarded, day, lagosDay, secretCode, 
 const EMPLOYMENT = ["active", "on_leave", "suspended", "left"];
 const CODE_DAYS = 14;
 
-export function createPortal(kit, { guardians, academics, attendance, timetable, coursework, finance, programmes }) {
+export function createPortal(kit, { look, guardians, academics, attendance, timetable, coursework, finance, programmes }) {
   const { tenancy, now, newId } = kit;
 
   /* ---------- staff records ---------- */
@@ -87,6 +87,11 @@ export function createPortal(kit, { guardians, academics, attendance, timetable,
       if (on("attendance")) out.registersDue = (await rows(tx, sql`SELECT c.id, c.name FROM gradepath.classes c WHERE c.school_id = ${schoolId} AND c.form_teacher_id = ${user.id} AND c.status = 'active'
         AND NOT EXISTS (SELECT 1 FROM gradepath.attendance_registers r WHERE r.class_id = c.id AND r.day = ${today}) ORDER BY c.name`)).map(c => ({ classId: c.id, className: c.name }));
     }
+    /* What waits for this person. Row security already limits each table to what they may see and decide. */
+    out.waiting = {};
+    if (on("hr") && access.can("leave.manage")) out.waiting.leave = (await one(tx, sql`SELECT count(*)::int AS n FROM gradepath.leave_requests WHERE school_id = ${schoolId} AND status = 'pending' AND user_id <> ${user.id}`)).n;
+    if (on("payroll") && access.wide("salary.approve")) out.waiting.payroll = (await one(tx, sql`SELECT count(*)::int AS n FROM gradepath.payroll_runs WHERE school_id = ${schoolId} AND status = 'submitted' AND submitted_by IS DISTINCT FROM ${user.id}`)).n;
+    if (on("parents")) out.waiting.messages = (await one(tx, sql`SELECT count(DISTINCT (student_id, guardian_id))::int AS n FROM gradepath.guardian_messages WHERE school_id = ${schoolId} AND NOT from_school AND read_at IS NULL`)).n;
     return out;
   });
 
@@ -188,7 +193,7 @@ export function createPortal(kit, { guardians, academics, attendance, timetable,
     }
     return { students: list };
   }
-  const self = (user, studentId) => withSelf(user, studentId, async (tx, s) => ({ student: { id: s.id, fullName: s.fullName }, school: s.school, ...await record(tx, s.id), terms: await publishedTerms(tx, s.id, s.schoolId) }));
+  const self = (user, studentId) => withSelf(user, studentId, async (tx, s) => ({ student: { id: s.id, fullName: s.fullName }, school: s.school, look: await look.forStudents(tx, s.schoolId), ...await record(tx, s.id), terms: await publishedTerms(tx, s.id, s.schoolId) }));
   const selfCard = (user, studentId, termId) => withSelf(user, studentId, async (tx, s) => {
     const card = await academics.publishedCardIn(tx, s.schoolId, s.id, String(termId || ""));
     if (!card) throw new AppError(404, "This report card isn't published yet.");

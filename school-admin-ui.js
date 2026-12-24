@@ -1,4 +1,4 @@
-/* "Your school on GradePath" card on the For schools page: create a school, link School Boxes with one-time
+/* School records in School Box online: create a school, link School Boxes with one-time
    codes, revoke them, and see uploaded results. Everything is checked on the server (membership and role in
    Postgres with row-level security); this page only shows what the server returns. */
 (function () {
@@ -29,19 +29,17 @@
     try {
       schools = (await api("/schools")).schools;
     } catch (error) {
-      show("sa-signin", error.status === 401);
       show("sa-create", false); show("sa-school", false);
-      $("sa-intro").textContent = error.status === 401 ? "Sign in to set up your school, link School Boxes and see results uploaded from them."
+      $("sa-intro").textContent = error.status === 401 ? "Sign in to open your school."
         : error.status === 503 ? "School accounts aren't switched on for this GradePath server yet." : error.message;
       return;
     }
     loaded = true;
-    show("sa-signin", false);
     show("sa-join", true);
     show("sa-create", schools.length === 0);
     $("sa-intro").textContent = schools.length ? "Manage your school's records, staff, School Boxes and results." : "Create your school. You'll be its owner and can invite staff. If your school already uses GradePath, ask its admin for an invite code instead.";
     $("sa-pick").replaceChildren(...schools.map(school => Object.assign(document.createElement("option"), { value: school.id, textContent: school.name })));
-    show("sa-pick-field", schools.length > 1);
+    show("sa-pick-field", schools.length > 1); if (!schools.length) window.GradePathShell.waiting();
     current = schools.find(school => school.id === current?.id) || schools[0] || null;
     if (current) { $("sa-pick").value = current.id; await openSchool(); }
   }
@@ -316,7 +314,7 @@
       const role = $("sa-invite-role").value, admin = role === "admin";
       const { token } = await api(path("/invites"), "POST", { email, role: admin ? "admin" : "teacher", ...(admin ? {} : { roleId: role, campusId: $("sa-invite-campus").value }) });
       $("sa-invite-code").hidden = false;
-      $("sa-invite-code").replaceChildren("Send this to " + email + ": sign in to GradePath with that email, open For schools, and enter the invite code ",
+      $("sa-invite-code").replaceChildren("Send this to " + email + ": open " + location.origin + "/school, sign in with that email, choose Join a school and enter the code ",
         node("strong", token), ". It works once, for that email only, within 7 days. It won't be shown again.");
       $("sa-invite-email").value = "";
       await loadRecords();
@@ -336,10 +334,6 @@
 
   document.addEventListener("gradepath-school-changed", () => loadRecords().catch(error => say(error.message, "error")));
 
-  /* Load when the For schools page opens, and again after signing in or out. */
-  const ready = () => { if (!$("schools").hidden && !loaded) load().catch(error => say(error.message, "error")); };
-  window.addEventListener("hashchange", () => setTimeout(ready));
-  window.addEventListener("gradepath-session", () => { loaded = false; ready(); });
-  new MutationObserver(ready).observe($("schools"), { attributes: true, attributeFilter: ["hidden"] });
-  ready();
+  /* Load once school-start.js knows who is signed in, and again after signing in or out. */
+  window.addEventListener("gradepath-session", event => { loaded = false; if (event.detail?.account) load().catch(error => say(error.message, "error")); });
 })();

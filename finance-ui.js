@@ -1,4 +1,4 @@
-/* The Money tab on the For schools page: what needs a second person, the statement, expenses, other income and budgets,
+/* The Money tab in School Box online: what needs a second person, the statement, expenses, other income and budgets,
    and the parts of an invoice that ask for a refund, a reversal or a discount. The server and database decide everything again. */
 (function () {
   "use strict";

@@ -35,11 +35,12 @@
   async function loadMine() {
     let students;
     try { ({ students } = await api("/student")); } catch (error) { mine.replaceChildren(...K.gate(error, "Sign in to see your classes, work and results from your school.")); return; }
-    const body = h("div", {}), link = more(students.length ? "Link another school record" : "Link your school record", h("p", { className: "help" }, "Ask your school for a login code. It works once."), form({ submit: "Link my record", done: r => "Linked to " + r.school + ".", fields: [{ name: "code", label: "Code from your school", required: true, max: 23, placeholder: "ABCDE-FGHJK-MNPQR-STUVW" }], onsubmit: v => api("/student/link", "POST", v).then(r => { setTimeout(loadMine, 800); return r; }) }));
+    const body = h("div", {}), crest = h("div", { className: "ws-crest" }), link = more(students.length ? "Link another school record" : "Link your school record", h("p", { className: "help" }, "Ask your school for a login code. It works once."), form({ submit: "Link my record", done: r => "Linked to " + r.school + ".", fields: [{ name: "code", label: "Code from your school", required: true, max: 23, placeholder: "ABCDE-FGHJK-MNPQR-STUVW" }], onsubmit: v => api("/student/link", "POST", v).then(r => { setTimeout(loadMine, 800); return r; }) }));
     link.open = !students.length;
     const show = async s => {
       const base = "/student/" + s.studentId, get = () => api(base), file = id => api(base + "/files/" + id);
       const first = await get(), on = module => !first.modulesOff.includes(module);
+      crest.replaceChildren(...(first.look ? [window.GradePathBrand.badge(first.look), h("strong", {}, first.school)] : []));
       K.tabs(body, [{ id: "today", label: "Overview", render: async panel => { const r = await get(), due = r.assignments.filter(a => a.open && !a.submission); panel.append(stats([["Class", r.className || "–", r.term], ["Work to hand in", due.length], ["Attendance", percent(r.attendance.rate)]]), ...heading("Due next"), table([["Work", a => a.subject + ": " + a.title], ["Due", a => when(a.dueAt)]], due.sort((a, b) => a.dueAt - b.dueAt).slice(0, 5), { empty: "Nothing to hand in." }), ...heading("Coming up"), parts().eventList(r.calendar)); } },
         on("coursework") && { id: "work", label: "Assignments", render: async (panel, reload) => workPart(panel, await get(), file, (id, v) => api(base + "/assignments/" + id, "POST", v).then(r => { setTimeout(reload, 900); return r; })) }, on("timetable") && { id: "timetable", label: "Timetable", render: async panel => timetablePart(panel, await get()) },
         on("programmes") && { id: "courses", label: "Courses", render: async (panel, reload) => window.GradePathProgrammes.studentPart(panel, await api(base + "/courses"), ids => api(base + "/courses", "POST", { offeringIds: ids }), reload) },
@@ -47,7 +48,7 @@
         on("attendance") && { id: "attendance", label: "Attendance", render: async panel => attendancePart(panel, await get()) }, on("finance") && { id: "fees", label: "Fees", render: async panel => feesPart(panel, await get()) }].filter(Boolean), "My school");
     };
     const pick = students.length > 1 ? h("select", { onchange: () => show(students.find(s => s.studentId === pick.value)) }, students.map(s => h("option", { value: s.studentId }, s.school + " · " + s.fullName))) : null;
-    mine.replaceChildren(...(students.length ? [pick ? h("label", { className: "field ws-narrow" }, "School", pick) : h("p", {}, h("strong", {}, students[0].fullName), " · " + students[0].school)] : [h("p", { className: "help" }, "When your school uses GradePath, your timetable, assignments, attendance and published results appear here.")]), body, link);
+    mine.replaceChildren(...(students.length ? [crest, pick ? h("label", { className: "field ws-narrow" }, "School", pick) : h("p", {}, h("strong", {}, students[0].fullName), " · " + students[0].school)] : [h("p", { className: "help" }, "When your school uses GradePath, your timetable, assignments, attendance and published results appear here.")]), body, link);
     if (students.length) show(students[0]);
   }
   function reportCard(c) {

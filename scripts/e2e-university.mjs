@@ -13,7 +13,7 @@ try {
   await post(at + "students", { students: [{ admissionNo: "U/1", fullName: "Ada Obi" }, { admissionNo: "U/2", fullName: "Bola Ade" }] });
   const { token } = await post(at + "invites", { email: "e2e-lecturer@example.com", role: "teacher" }); await post("/invites/accept", { token }, lecturer);
 
-  const s = await open(vc, "/for-schools"), work = s.locator("#school-ops"); await work.waitFor(); await settle(s);
+  const s = await open(vc, "/school"), work = s.locator("#school-ops"); await work.waitFor(); await settle(s);
   const pause = async (page = s) => { await page.waitForTimeout(500); await settle(page); };
   assert.match(await s.locator("#sa-term").innerText(), /First semester/); step("a university sees semesters, not terms");
   await tab(s, "School setup"); await work.getByLabel("Title of the head").fill("Vice-Chancellor"); await work.getByLabel("Second part of the year").fill("Rain semester"); await work.getByLabel("First part of the year").fill("Harmattan semester"); await work.getByLabel("Third part of the year").fill("Long vacation");
@@ -39,7 +39,7 @@ try {
 
   /* The lecturer marks */
   await post(at + "assessment", { components: [{ name: "CA", maxScore: 30 }, { name: "Exam", maxScore: 70 }] });
-  const l = await open(lecturer, "/for-schools"); await l.locator("#school-ops").waitFor(); await settle(l); await tab(l, "Courses"); assert.match(await l.locator("#school-ops").innerText(), /Courses you teach/);
+  const l = await open(lecturer, "/school"); await l.locator("#school-ops").waitFor(); await settle(l); await tab(l, "Courses"); assert.match(await l.locator("#school-ops").innerText(), /Courses you teach/);
   await row(l, "CSC 101").getByRole("button", { name: "Open" }).click(); await pause(l); const sheet = l.locator("#school-ops .ws-box"); await sheet.getByLabel("CA for Ada Obi").fill("25"); await sheet.getByLabel("Exam for Ada Obi").fill("50"); assert.match(await sheet.innerText(), /75/); await send(sheet, "Save marks"); assert.match(await sheet.innerText(), /2 marks saved/);
   assert.equal(await sheet.getByRole("button", { name: "Publish results" }).count(), 0); await tidy(l, "Lecturer"); await shot(l, "uni-marks"); step("the lecturer enters marks and can't publish them");
 
@@ -58,9 +58,9 @@ try {
 
   /* A primary school never meets any of it */
   const primary = (await post("/schools", { name: "Hilltop Primary", slug: "hilltop" }, head)).school; await post("/schools/" + primary.id + "/settings", { name: "Hilltop Primary", kind: "primary" }, head);
-  const h = await open(head, "/for-schools"); await h.locator("#school-ops").waitFor(); await settle(h); const names = (await h.locator("#school-ops [role=tab]").allInnerTexts()).join(", "); assert.doesNotMatch(names, /Programmes|Courses/); assert.match(names, /School setup/); step("a primary school sees no programmes or courses");
+  const h = await open(head, "/school"); await h.locator("#school-ops").waitFor(); await settle(h); const names = (await h.locator("#sb-nav a").allInnerTexts()).join(", "); assert.doesNotMatch(names, /Programmes|Courses/); assert.match(names, /School setup/); step("a primary school sees no programmes or courses");
 
-  for (const [who, path, name, tabs] of [[vc, "/for-schools", "phone-uni", ["Programmes", "Courses", "School setup"]], [ada, "/my-school", "phone-student", ["Courses"]]]) {
+  for (const [who, path, name, tabs] of [[vc, "/school", "phone-uni", ["Programmes", "Courses", "School setup"]], [ada, "/my-school", "phone-student", ["Courses"]]]) {
     const m = await open(who, path, { viewport: { width: 360, height: 780 }, colorScheme: "dark" }); await m.waitForTimeout(900); await settle(m);
     for (const t of tabs) { await tab(m, t); await tidy(m, name + " " + t); await overflow(m, name + " " + t); await shot(m, "uni-" + name + "-" + t.replace(/ /g, "-")); }
   }

@@ -8,7 +8,7 @@ import { MODULES } from "./tenancy.mjs";
 import { issueToken } from "./account.mjs";
 
 const DAY = 86_400_000;
-export const SCHEMA_VERSION = 20;
+export const SCHEMA_VERSION = 21;
 /* Everything the owner can switch here. The student site reads each one; a key that nothing reads doesn't belong in this list. */
 export const SETTINGS = {
   "schools.approval": { name: "Check new schools first", about: "A new school waits until someone here approves it. Off, it opens at once." },

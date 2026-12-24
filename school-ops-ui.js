@@ -1,11 +1,11 @@
-/* "Run your school" on the For schools page: today, admissions, students, attendance, timetable, calendar, assignments,
+/* The school's daily work in School Box online: today, admissions, students, attendance, timetable, calendar, assignments,
    fees, staff, messages and the school's GradePath plan. Tabs follow what the person's roles allow and the modules the school uses; the server decides. */
 (function () {
   "use strict";
   const K = window.GradePathKit, host = document.getElementById("school-ops-body");
   if (!K || !host) return;
   const { h, money, when, date, today, percent, words, tag, button, status, act, form, table, stats, more, heading } = K;
-  const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], MARKS = ["present", "absent", "late", "excused"];
+  const { DAYS, grid, eventList, conversation } = window.GradePathSchoolParts, MARKS = ["present", "absent", "late", "excused"];
   const TONES = { overdue: "accent", absent: "accent", rejected: "accent" };
   let school = null, info = null;
   const api = (path, method, data) => K.api("/schools/" + school.id + "/" + path, method, data);
@@ -23,17 +23,20 @@
 
   /* ---------- today ---------- */
   async function renderToday(panel) {
-    const d = await api("dashboard");
-    panel.append(h("p", { className: "help" }, date(d.today) + (d.term ? " · " + d.term : " · Set the current term under Records to use attendance, timetables and fees.")), stats([
+    const mayApprove = info.approvals && can("results.review", "results.approve"), [d, sent] = await Promise.all([api("dashboard"), mayApprove ? api("approvals").catch(() => null) : null]), w = d.waiting, one = (n, single, many) => n === 1 ? single : many;
+    const todo = [[d.registersDue?.length, "attendance", one(d.registersDue?.length, "register to take", "registers to take"), d.registersDue?.map(c => c.className).join(", ")], [d.toMark, "assignments", one(d.toMark, "piece of work to mark", "pieces of work to mark")], [sent?.items.filter(i => i.can.approve).length, "approvals", "results to approve"],
+      [on("admissions") && d.admissions?.waiting, "admissions", one(d.admissions?.waiting, "application to decide", "applications to decide")], [w.leave, "leave", one(w.leave, "leave request to decide", "leave requests to decide")], [w.payroll, "payroll", "payroll to approve"], [w.messages, "messages", one(w.messages, "parent waiting for a reply", "parents waiting for a reply")]].filter(([n]) => n);
+    panel.append(h("p", { className: "help" }, date(d.today) + (d.term ? " · " + d.term : " · Set the current term under Year and terms to use attendance, timetables and fees.")), stats([
       d.school && ["Students", d.school.students], d.school && ["Classes", d.school.classes], d.school?.staff !== undefined && ["Staff", d.school.staff],
       d.admissions && ["Applications waiting", d.admissions.waiting, d.admissions.approved + " approved, not registered"],
       d.attendance && ["Registers today", d.attendance.registers, d.attendance.marked ? Math.round(d.attendance.present / d.attendance.marked * 100) + "% present" : "None marked yet"],
       d.fees && ["Fees paid this term", money(d.fees.paid), money(d.fees.outstanding) + " outstanding"], d.toMark !== undefined && ["Work to mark", d.toMark]]));
-    if (d.registersDue?.length) panel.append(h("p", { className: "notice" }, "Register still to take: " + d.registersDue.map(c => c.className).join(", ") + "."));
+    const first = info.wide.includes("academics.manage") ? [[!info.sessions.length || !info.currentTerm, "terms", "Add the school year and set the current term"], [!info.classes.length, "classes", "Add classes and subjects"], [d.school && !d.school.students, "roll", "Add your students"], [d.school?.staff === 1 && can("staff.manage"), "invites", "Invite your staff"]].filter(([due]) => due) : [];
+    if (first.length) panel.append(...heading("Finish setting up"), h("ul", { className: "ws-list" }, first.map(([, page, text]) => h("li", {}, h("a", { href: "#" + page }, text)))));
+    panel.append(...heading("Waiting for you"), todo.length ? h("ul", { className: "sb-todo" }, todo.map(([n, page, text, note]) => h("li", {}, h("a", { href: "#" + page }, h("b", {}, String(n)), h("span", {}, h("strong", {}, text), note ? h("span", { className: "help ws-block" }, note) : null))))) : h("p", { className: "empty" }, "Nothing is waiting for you."));
     if (d.lessons) panel.append(...heading("Your lessons today"), table([["Time", l => l.starts + "–" + l.ends], ["Class", l => l.className], ["Subject", l => l.subject], ["Room", l => l.room || "–"]], d.lessons, { empty: "No lessons for you today." }));
     panel.append(...heading("Coming up"), eventList(d.events));
   }
-  const eventList = events => events.length ? h("ul", { className: "ws-list" }, events.map(e => h("li", {}, h("strong", {}, e.title), " ", tag(e.kind), h("span", { className: "help" }, date(e.startsOn) + (e.endsOn !== e.startsOn ? " to " + date(e.endsOn) : "") + (e.className ? " · " + e.className : ""))))) : h("p", { className: "empty" }, "No dates coming up.");
 
   /* ---------- admissions ---------- */
   async function renderAdmissions(panel, reload) {
@@ -75,7 +78,7 @@
       { name: "studentIds", label: "Students", type: "select", multiple: true, required: true, options: students.map(s => [s.id, s.fullName]), value: students.map(s => s.id) },
       { name: "outcome", label: "Outcome", type: "select", options: [["promoted", "Promoted"], ["repeated", "Repeating"], ["graduated", "Graduated"]] },
       { name: "toSessionId", label: "Next session", type: "select", options: others.map(s => [s.id, s.name]) }, { name: "toClassId", label: "Next class", type: "select", options: classOptions() }],
-      onsubmit: v => api("promotions", "POST", { ...v, fromSessionId: info.currentTerm.sessionId, fromClassId: classId }) }) : h("p", { className: "help" }, "Add the next session under Records first.")));
+      onsubmit: v => api("promotions", "POST", { ...v, fromSessionId: info.currentTerm.sessionId, fromClassId: classId }) }) : h("p", { className: "help" }, "Add the next session under Year and terms first.")));
   }
   function studentProfile(p, reload, line) {
     const s = p.student;
@@ -125,10 +128,6 @@
   }
 
   /* ---------- timetable and calendar ---------- */
-  function grid(periods, lessons, cell) {
-    const last = Math.max(5, ...lessons.map(l => l.weekday));
-    return table([["Period", p => h("span", {}, p.label, h("span", { className: "help ws-block" }, p.starts + "–" + p.ends))], ...DAYS.slice(0, last).map((d, i) => [d, p => p.isBreak ? h("span", { className: "help" }, "Break") : lessons.filter(l => l.weekday === i + 1 && l.periodId === p.id).map(cell)])], periods, { caption: "Timetable", empty: "No school day set up yet." });
-  }
   async function renderTimetable(panel, reload) {
     const staffOnly = !can("timetable.manage"), line = status();
     const classId = chosen.timetable ?? (staffOnly ? "" : classes()[0]?.id || "");
@@ -189,7 +188,7 @@
   }
   function invoiceView({ school: name, invoice: i, lines, payments }, reload) {
     const line = status(), box = h("section", { className: "ws-box ac-card", "aria-label": "Invoice " + i.number }), extra = h("div", { className: "ac-no-print" }), key = crypto.randomUUID();
-    box.append(h("h3", {}, name), h("p", {}, "Invoice " + i.number + " · " + i.fullName + " (" + i.admissionNo + ")" + (i.className ? " · " + i.className : "") + " · " + i.term + (i.dueOn ? " · due " + date(i.dueOn) : "")),
+    box.append(window.GradePathShell.badge() || "", h("h3", {}, name), h("p", {}, "Invoice " + i.number + " · " + i.fullName + " (" + i.admissionNo + ")" + (i.className ? " · " + i.className : "") + " · " + i.term + (i.dueOn ? " · due " + date(i.dueOn) : "")),
       table([["Item", l => l.name], ["Amount", l => money(l.amount), { num: 1 }]], [...lines, { name: "Total", amount: i.total }, { name: "Paid", amount: i.paid }, { name: "Balance", amount: i.balance }], { caption: "Invoice lines" }),
       h("h4", {}, "Payments and receipts"), table([["Receipt", p => p.receipt], ["Date", p => date(p.paidOn)], ["How", p => words(p.method) + (p.reference ? " · " + p.reference : "")], ["Amount", p => money(p.amount), { num: 1 }], ["", p => window.GradePathFinance.paymentActions(p, { can, api, line, box: extra, reload })]], payments, { caption: "Payments", empty: "No payments yet." }),
       h("div", { className: "actions ac-no-print" }, button("Print", () => K.printOnly(box)), can("finance.invoice") && i.status !== "void" && !i.paid ? button("Cancel invoice", e => { const reason = window.prompt("Why is this invoice being cancelled?"); if (reason) act(line, () => api("invoices/" + i.id + "/void", "POST", { reason }), "Cancelled.", e.currentTarget).then(ok => ok && reload()); }) : null), line.el, extra);
@@ -202,7 +201,7 @@
   async function renderStaff(panel, reload) {
     const d = await api("directory"), line = status(), given = d.canAssign ? (await api("roles")).roles.filter(r => r.mayGive) : [];
     const where = a => [a.campus, a.department].filter(Boolean).join(", ") || "whole school";
-    panel.append(h("p", { className: "help" }, d.canEdit ? "Invite staff under Your school below. Roles decide what each person can do: a bursar, for example, gets School fees." : "People who work here."), line.el);
+    panel.append(h("p", { className: "help" }, d.canEdit ? "Add people under Invite staff. Roles decide what each person can do: a bursar, for example, gets School fees." : "People who work here."), line.el);
     const access = p => {
       if (!p.access || p.roles.includes("owner")) return [];
       const act2 = (work, done) => event => act(line, work, done, event.currentTarget).then(ok => ok && reload());
@@ -224,9 +223,6 @@
     const open = async t => { const { messages } = await api("messages/" + t.studentId + "?guardianId=" + t.guardianId); view.replaceChildren(h("section", { className: "ws-box", "aria-label": "Messages about " + t.student }, h("h3", {}, t.guardian + " about " + t.student), conversation(messages), form({ submit: "Send reply", done: "Sent.", fields: [{ name: "body", label: "Reply", type: "textarea", required: true, max: 2000, wide: true, rows: 3 }], onsubmit: v => api("messages/" + t.studentId, "POST", { ...v, guardianId: t.guardianId }).then(() => open(t)) }))); };
     panel.append(h("p", { className: "help" }, "Messages from parents. Form teachers see their own class; people who message parents for the school see all."), line.el, table([["From", t => t.guardian], ["About", t => t.student], ["Last message", t => when(t.lastAt)], ["", t => [t.unread ? tag(t.unread + " new", "accent") : null, button("Open", e => act(line, () => open(t), "", e.currentTarget), "quiet")].filter(Boolean)]], threads, { caption: "Conversations", empty: "No messages yet." }), view);
   }
-  const conversation = messages => messages.length ? h("ol", { className: "ws-chat" }, messages.map(m => h("li", { className: m.fromSchool ? "school" : "" }, h("span", { className: "help" }, m.sender + " · " + when(m.createdAt)), h("p", {}, m.body)))) : h("p", { className: "empty" }, "No messages yet.");
-
-  window.GradePathSchoolParts = { grid, eventList, conversation };
 
   let tabs = null;
   /* After a change to the setup, everything on the page that depends on it loads again and the same tab stays open. */
@@ -234,7 +230,8 @@
 
   async function open(detail, at) {
     const card = document.getElementById("school-ops");
-    if (!detail || detail.status !== "active" || !detail.roles.some(r => ["owner", "admin", "teacher"].includes(r))) { card.hidden = true; return; }
+    if (!detail || detail.status !== "active" || !detail.roles.some(r => ["owner", "admin", "teacher"].includes(r))) { card.hidden = true; window.GradePathShell.waiting(); return; }
+    await window.GradePathShell.loadLook(detail);
     school = detail; for (const key of Object.keys(chosen)) delete chosen[key];
     card.hidden = false;
     let dash;
@@ -242,10 +239,10 @@
     catch (error) { host.replaceChildren(h("p", { className: "notice" }, error.message)); return; }
     info.registersDue = dash.registersDue;
     const admin = detail.roles.some(r => ["owner", "admin"].includes(r));
-    tabs = K.tabs(host, [{ id: "today", label: "Today", render: renderToday }, on("admissions") && can("admissions.manage") && { id: "admissions", label: "Admissions", render: renderAdmissions }, can("students.edit", "students.move") && { id: "students", label: "Students", render: renderStudents }, on("attendance") && { id: "attendance", label: "Attendance", render: renderAttendance }, on("timetable") && { id: "timetable", label: "Timetable", render: renderTimetable },
+    tabs = window.GradePathShell.menu(host, [{ id: "today", label: "Today", render: renderToday }, on("admissions") && can("admissions.manage") && { id: "admissions", label: "Admissions", render: renderAdmissions }, can("students.edit", "students.move") && { id: "students", label: "Students", render: renderStudents }, on("attendance") && { id: "attendance", label: "Attendance", render: renderAttendance }, on("timetable") && { id: "timetable", label: "Timetable", render: renderTimetable },
       on("calendar") && { id: "calendar", label: "Calendar", render: renderCalendar }, on("coursework") && { id: "assignments", label: "Assignments", render: renderAssignments }, on("finance") && can("finance.view") && { id: "fees", label: "School fees", render: renderFees }, ...window.GradePathFinance.tabs({ school, info }), { id: "staff", label: "Staff", render: renderStaff }, ...window.GradePathPeople.tabs({ school, info }), on("parents") && { id: "messages", label: "Messages", render: renderMessages },
       ...window.GradePathApprovals.tabs({ school, info }), ...window.GradePathProgrammes.tabs({ school, info }), ...window.GradePathSetup.tabs({ school, info, refresh }),
-      admin && { id: "plan", label: "GradePath plan", render: (panel, reload) => window.GradePathPlans.render(panel, "school", school.id, reload) }, admin && { id: "organisation", label: "Organisation", render: (panel, reload) => window.GradePathPlans.campus(panel, school, reload) }].filter(Boolean), "School work", at);
+      admin && { id: "plan", label: "GradePath plan", render: (panel, reload) => window.GradePathPlans.render(panel, "school", school.id, reload) }, admin && { id: "organisation", label: "Organisation", render: (panel, reload) => window.GradePathPlans.campus(panel, school, reload) }].filter(Boolean), school, at);
   }
   document.addEventListener("gradepath-school", event => open(event.detail));
 })();

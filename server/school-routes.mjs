@@ -13,6 +13,7 @@ import { createProgrammes } from "./programmes.mjs";
 import { createApprovals } from "./approvals.mjs";
 import { createLeave } from "./leave.mjs";
 import { createPayroll } from "./payroll.mjs";
+import { createLook } from "./look.mjs";
 
 const HOUR = 3_600_000;
 const UPLOAD = 2_900_000; // a 2 MB file as base64, plus its details
@@ -28,7 +29,7 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
   const leave = createLeave(kit), payroll = createPayroll(kit);
   const office = createFinanceOffice(kit, { salariesPaid: payroll.paidOut }), finance = createSchoolFinance(kit, guardians, office.ask);
   const programmes = createProgrammes(kit, academics), approvals = createApprovals(kit, academics);
-  const portal = createPortal(kit, { guardians, academics, attendance, timetable, coursework, finance, programmes });
+  const look = createLook(kit), portal = createPortal(kit, { look, guardians, academics, attendance, timetable, coursework, finance, programmes });
 
   const access = createAccess(kit);
 
@@ -76,6 +77,9 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
     return {
       "GET dashboard": () => portal.dashboard(user, schoolId),
       // How the school is set up, and who may do what
+      "GET look": () => look.get(user, schoolId),
+      "POST look": () => write(input => look.save(user, schoolId, input), 160_000),
+      "POST menu": () => write(input => look.saveMenu(user, schoolId, input)),
       "GET settings": () => access.settings(user, schoolId),
       "POST settings": () => write(input => access.saveSettings(user, schoolId, input)),
       "POST modules/:id": () => write(input => access.setModule(user, schoolId, itemId, input)),
