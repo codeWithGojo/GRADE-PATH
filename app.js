@@ -407,6 +407,10 @@
   }
   onPage(current => { if (["history", "formulas"].includes(current)) loadReading(); });
   window.addEventListener("load", () => setTimeout(loadReading, 1500));
+  /* The practice and school tools come in one file after this one. If it was lost on the way, say so. */
+  document.addEventListener("DOMContentLoaded", () => {
+    if (!window.GradePathKit) notify("Some tools didn't load. Your saved work is safe. Check your connection, then refresh this page.");
+  });
   state.mode = Routes.modeFor(opened()) || state.mode; // not saved until they change something: a visitor only followed a link
   onChange(renderOverview);
   route();

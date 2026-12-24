@@ -2,7 +2,14 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: "under review" for new schools (24 Dec 2026)
+## Latest checkpoint: faster loading on slow connections (24 Dec 2026)
+- **Branch:** `feat/phase-18-faster-loading`, cut from `feat/phase-17-school-review`. Not merged, not live. No database change.
+- **Done:** the build joins the pages' scripts and styles into a few files; history and formula calculators, and the text font on a first visit, wait until the page works. Details, measurements and limits: `docs/PAGE_LOADING.md`.
+- **Checked:** 446 site tests (4 new), lint, build, all 17 browser scripts, the built site's 23 pages, and opening it offline. After a last message for lost downloads, 10 related tests and the search, pages and school app scripts were run again. School Box: only the 8 study room and student app tests. **Not checked:** a real phone, or the live site.
+- **Exact next step:** with the owner's yes, merge into `main`, run the checks on the merged code, push, check both live sites and measure the home page again.
+- **Open question:** merge and go live?
+
+## Earlier checkpoint: "under review" for new schools (24 Dec 2026)
 - **Branch:** `feat/phase-17-school-review`, cut from `feat/phase-16-staff-choices`. Merged (`main` = `9231cb6`) and live since 24 Dec 2026. Needs migration 029, in production since 24 Dec 2026 after a rehearsal and the backup `pre-029-20261224` (`docs/RELEASE_029.md`).
 - **Done:** in Super Admin, someone can put their name on a new school while checking it, put it back, or take it over from someone else; nobody else can decide meanwhile. The owner sees that it is being checked. Details and limits: `docs/SUPER_ADMIN.md`.
 - **Found and fixed on the way:** a school's own activity log showed the email of the GradePath person who approved it; it now says "GradePath". On a school sent in again, last time's decision looked like the current one.
