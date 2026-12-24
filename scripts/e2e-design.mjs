@@ -51,4 +51,13 @@ for (const path of ["/", ...routes.map(r => r.path)]) {
   await overflow(phone, path + " by touch");
 }
 assert.deepEqual(low, []); step("every button, field and link to a page is at least 48 px tall under a finger");
+for (const [who, view] of [[phone, "phone"], [page, "computer"]]) {
+  await who.goto(base + "/workspace"); if (view === "computer") await who.setViewportSize({ width: 1280, height: 800 });
+  for (const name of ["Secondary", "University"]) {
+    const choice = who.locator(".mode-tabs").getByRole("tab", { name, exact: true }); await choice.click(); await who.waitForTimeout(900);
+    const [c, h] = [await choice.boundingBox(), await who.locator(".mode-tabs .t-tabs-pill").boundingBox()];
+    for (const k of ["x", "y", "width", "height"]) assert.ok(Math.abs(c[k] - h[k]) <= 1.5, `${view}, ${name}: the highlight's ${k} is ${h[k]}, the button's ${c[k]}`);
+  }
+}
+step("the study path highlight covers the chosen button on a phone and a computer");
 await finish("The shared design behaviour works.");

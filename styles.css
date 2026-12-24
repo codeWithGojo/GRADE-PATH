@@ -131,9 +131,9 @@ legend { font-weight: 600; font-size: var(--text-sm); padding: 0 4px; }
 .t-tab { position: relative; z-index: 1; appearance: none; border: 0; background: transparent; height: 34px; min-height: 0; padding: 4px 12px; color: var(--chrome-muted); border-radius: var(--radius-pill); cursor: pointer; transition: color var(--dur-2) var(--ease-out); }
 .t-tab:hover { border: 0; color: var(--chrome-ink); }
 .t-tab[aria-selected="true"] { color: #fff; }
-.t-tabs-pill { position: absolute; z-index: 0; top: 3px; left: 0; height: 34px; width: 0; background: var(--accent); border-radius: var(--radius-pill); pointer-events: none; transition: transform var(--dur-3) var(--ease-spring), width var(--dur-3) var(--ease-spring), background-color var(--dur-2); will-change: transform, width; }
+.t-tabs-pill { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: 0; background: var(--accent); border-radius: var(--radius-pill); pointer-events: none; transition: transform var(--dur-3) var(--ease-spring), width var(--dur-3) var(--ease-spring), background-color var(--dur-2); will-change: transform, width; }
 .mode-tabs { width: 100%; }
-.mode-tabs .t-tab, .mode-tabs .t-tabs-pill { height: 40px; }
+.mode-tabs .t-tab { height: 40px; }
 .mode-tabs .t-tab { flex: 1; font-size: var(--text-sm); font-weight: 600; padding-inline: 8px; }
 
 .nav { display: grid; gap: var(--space-5); margin-top: var(--space-5); }
@@ -201,7 +201,7 @@ legend { font-weight: 600; font-size: var(--text-sm); padding: 0 4px; }
   .mode-control { margin-top: 8px; }
   .mode-caption { display: none; }
   .mode-tabs { max-width: 420px; }
-  .mode-tabs .t-tab, .mode-tabs .t-tabs-pill { height: 36px; }
+  .mode-tabs .t-tab { height: 36px; }
   .enhanced-nav .menu-panel { display: none; }
   .nav { gap: var(--space-4); margin-top: var(--space-3); }
   .nav-group { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }

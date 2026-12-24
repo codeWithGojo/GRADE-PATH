@@ -5,10 +5,19 @@ What it adds and its limits: `docs/DOCUMENT_CENTRE.md`, `docs/SEARCH.md`, `docs/
 1. **Rehearse on a Neon copy. Done 24 Dec 2026**, results below.
 2. **Back up. Done 24 Dec 2026:** `pre-014-20261223` deleted at the owner's request; `pre-026-20261224` (`br-holy-poetry-bgzhglow`) made from production just before the update. Its version, accounts and permissions matched production.
 3. **Apply. Done 24 Dec 2026**, results below.
-4. **Merge and deploy** `feat/phase-12-global-search`, which holds phases 11 and 12.
-5. **Check** the live sites.
+4. **Merge and deploy. Done 24 Dec 2026:** `main` = `28bfd57`; both Vercel deployments succeeded.
+5. **Check** the live sites. **Done**, results below.
 
 Each step needs the owner's yes. **Way back:** `026_documents.down.sql`. It deletes every issued document and template, and nothing else.
+
+## Live sites after the merge (24 Dec 2026)
+
+- Before the push, on the merged code: 405 tests, lint, build and all 14 browser scripts passed.
+- 83 of 84 live files match the build here. The other is `sw.js`, which differs only in its cache name.
+- Search opens a study note; seven pages fit a 360 px phone; School Box and Super Admin open on sign-in; made-up sign-ins are refused; the Document Centre and search addresses ask for sign-in; no page errors; a visited page opens offline.
+- **Once, minutes after the deployment, the Search button stayed hidden** for 20 seconds. It showed in the next 14 fresh loads. The cause was not found; a shared file failing to arrive would do it, since search steps aside on purpose then.
+- **Fault found:** on phones the red University/Secondary highlight was 36 px tall in a 48 px button. Fixed on `fix/phone-switch-highlight` with a check that fails on the old code; not live yet.
+- Not checked: a real sign-in, and Health showing 26.
 
 ## Production (24 Dec 2026)
 
