@@ -30,6 +30,11 @@
     "read-excel-file": "^9.3.28",
     "ulid": "^3.0.2"
   },
+  "overrides": {
+    "electron-updater": {
+      "semver": "^7.8.6"
+    }
+  },
   "devDependencies": {
     "@electron/rebuild": "^4.0.2",
     "drizzle-kit": "^0.31.11",
