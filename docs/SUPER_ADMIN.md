@@ -56,7 +56,8 @@ Order matters: **migrations 016 to 019 go in before this code is deployed.** The
 
 1. Apply the migrations (rehearse on a copy and back up first).
 2. In the separate Vercel project, set Root Directory to `admin` and keep "Include files outside the root directory" on. `admin/vercel.json` does the rest.
-3. Add these settings to that project only:
+   Done 24 Dec 2026: project `gradepath-super-admin` (scope `favour12`), linked to `codeWithGojo/GRADE-PATH`, production branch `main`.
+3. Add these settings to that project only, for **Production** only, so preview builds never reach the real database. Then redeploy:
 
 | Setting | Value |
 |---|---|
