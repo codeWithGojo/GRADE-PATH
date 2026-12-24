@@ -18,6 +18,12 @@ schools (25 students, 6 staff, 10 invoices) from the last rehearsal. Production 
   nothing of this school. A new school sent as open is saved as waiting.
 - The four down files brought back production's current structure exactly and kept the sample records. That run was cancelled, so the copy is at 019.
 
+## Today's live code on the new database
+
+The migrations go in before the code, so the code on `main` was tested against a database at 019 (PGlite): 283 of 291 tests pass with school approval off.
+The other 8 concern schools only: a new school waits for approval, which that code can't handle; one person can no longer reverse a payment or lower a bill
+alone; and one test counts migrations. Accounts, practice and everything else students use pass. **So keep `GRADEPATH_SCHOOLS` unset until the new code is live.**
+
 ## Found, not caused by these migrations
 
 The database lets anyone whose session names a school read its `students` rows; it doesn't check membership itself. The server does, before it names the
