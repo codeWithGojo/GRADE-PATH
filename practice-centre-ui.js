@@ -287,7 +287,7 @@
     const store_ = h("span", { className: "cbt-save" }), body = h("div", { className: "cbt-question" }), grid = h("div", { className: "cbt-grid", role: "group", "aria-label": "Questions" });
     const total = state.session.questionIds.length;
     const move = step => { keep({ ...state, session: Core.moveSession(state.session, state.session.current + step) }, { send: false }); saveSession(); paint(); count.focus(); };
-    const back = button("Previous", () => move(-1)), next = button("Next", () => move(1)), done = button("Submit", askSubmit, "primary");
+    const back = button("Previous", () => move(-1)), next = button("Next", () => move(1)), done = button("Submit", askSubmit);
     done.id = "pc-submit";
 
     function paint(fresh = true) {
@@ -296,7 +296,7 @@
       bar.value = answered;
       bar.title = answered + " of " + total + " answered";
       store_.textContent = saved ? "Saved" : "Not saved: this device's storage is full"; store_.dataset.state = saved ? "ok" : "error";
-      back.disabled = at === 0; next.disabled = at === total - 1;
+      const last = at === total - 1; back.disabled = at === 0; next.disabled = last; next.classList.toggle("primary", !last); done.classList.toggle("primary", last); // the main button is the next step
       grid.replaceChildren(...session.questionIds.map((id, i) => {
         const has = Object.hasOwn(session.answers, id);
         const cell = button(String(i + 1), () => move(i - state.session.current), (has ? "answered " : "") + (i === at ? "current" : ""));

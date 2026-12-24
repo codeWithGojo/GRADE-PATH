@@ -172,7 +172,7 @@ legend { font-weight: 600; font-size: var(--text-sm); padding: 0 4px; }
 .page-heading { display: grid; gap: 12px; padding-bottom: var(--space-4); border-bottom: 1px solid var(--line); margin-bottom: var(--space-1); }
 .page-heading h1 { font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.4rem); line-height: 1.04; }
 .page-heading p { max-width: var(--measure); color: var(--muted); font-size: 1rem; }
-.page-heading .eyebrow { margin: 0; }
+.page-heading .eyebrow { margin: 0; font-size: var(--text-xs); }
 .workspace-footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 var(--gutter); padding: 24px 0; border-top: 1px solid var(--line); font-size: var(--text-xs); color: var(--muted); }
 .scroll-progress { position: fixed; z-index: 50; top: 0; left: 0; height: 2px; width: 100%; transform: scaleX(0); transform-origin: left; background: var(--accent); pointer-events: none; }
 .back-top { position: fixed; z-index: 20; right: 20px; bottom: 18px; gap: 8px; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-2); }
@@ -483,8 +483,8 @@ meter::-moz-meter-bar { background: var(--accent); }
 
 /* "Your school on GradePath" card (school-admin-ui.js). */
 #school-admin { margin-top: 16px; }
-#school-admin .inline-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 12px 0; }
-#school-admin .inline-form .field { flex: 1 1 160px; margin: 0; }
+.inline-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 12px 0; }
+.inline-form .field { flex: 1 1 160px; margin: 0; }
 #school-admin .sa-section { border-top: 1px solid var(--line, rgba(127,127,127,.25)); padding: 12px 0; }
 #school-admin .sa-section > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 #school-admin .list li { padding: 8px 0; border-bottom: 1px solid var(--line, rgba(127,127,127,.18)); list-style: none; }
@@ -545,8 +545,8 @@ meter::-moz-meter-bar { background: var(--accent); }
 .ws-skeleton i:first-child { width: 40%; height: 24px; } .ws-skeleton i:nth-child(3n) { width: 85%; }
 @media (prefers-reduced-motion: no-preference) { .ws-skeleton i { animation: ws-wait 1.2s ease-in-out infinite alternate; } @keyframes ws-wait { to { opacity: .45; } } }
 .ws-sort { min-height: 32px; padding: 0; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; gap: 4px; } .ws-sort:hover { color: var(--ink); text-decoration: underline; }
-.ws-sort::after { content: "↕"; opacity: .55; } [aria-sort="ascending"] > .ws-sort::after { content: "↑"; opacity: 1; } [aria-sort="descending"] > .ws-sort::after { content: "↓"; opacity: 1; }
-.field-error { color: var(--bad); font-size: var(--text-sm); font-weight: 500; } .field-error::before { content: "! "; font-weight: 600; } .field [aria-invalid="true"] { border-color: var(--bad); }
+.ws-sort::after { content: "↕"; content: "↕" / ""; opacity: .55; } [aria-sort="ascending"] > .ws-sort::after { content: "↑"; content: "↑" / ""; opacity: 1; } [aria-sort="descending"] > .ws-sort::after { content: "↓"; content: "↓" / ""; opacity: 1; }
+.field-error { color: var(--bad); font-size: var(--text-sm); font-weight: 500; } .field-error::before { content: "! "; content: "! " / ""; font-weight: 600; } .field [aria-invalid="true"] { border-color: var(--bad); }
 .ws-form.ws-filter { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end; } .ws-filter .ws-fields { display: contents; } .ws-filter .field { flex: 1 1 200px; max-width: 320px; } .ws-filter .actions { margin: 0; } .ws-filter .status:not(:empty) { flex-basis: 100%; margin: 0; }
 @media (min-width: 900px) and (hover: hover) {
   .ws .table-wrap:has(> .ws-table) { max-height: min(76dvh, 860px); overflow: auto; }
@@ -689,6 +689,10 @@ body:has(:is(#exam, #myschool):not([hidden]) .exam-live .cbt-question) :is(.work
 .shell { --font-display: var(--font-body); }
 strong, b, th { font-weight: 600; }
 .help, .secondary, .ws p, .notice p { max-width: 75ch; }
+/* The study site's menu: search on its own line under the name, in the menu's colours. */
+.sidebar .find-button { min-height: 44px; color: var(--chrome-ink); background: transparent; border-color: var(--chrome-line); } .sidebar .find-button:hover { background: var(--chrome-2); border-color: var(--chrome-muted); }
+@media (min-width: 900px) { .sidebar-top { flex-wrap: wrap; } .sidebar .find-button { flex: 1 0 100%; } }
+#pp-main { display: grid; gap: 16px; } #pp-main[hidden] { display: none; } #pp-main > * { margin: 0; } #pp-main > h2, #pp-main > .section-head { margin-top: 16px; } #pp-pending:empty { display: none; }
 /* One height for every one-line field, so labels in a row line up. */
 .field :is(select:not([multiple]), input:not([type="file"], [type="checkbox"], [type="radio"], [type="range"], [type="color"])) { height: 48px; padding-block: 8px; }
 #ac-bands { table-layout: fixed; } #ac-bands input { width: 100%; min-width: 0; }
