@@ -39,7 +39,7 @@ Rules:
 | Role | Used for | Attributes |
 |---|---|---|
 | `gradepath_owner` | Migrations only (owns all tables) | Neon-created: BYPASSRLS, CREATEROLE, CREATEDB. Never in the app's `DATABASE_URL`. |
-| `gradepath_app` | The running app (Vercel) | Created by migration 009: NOLOGIN until the owner sets a password, NOSUPERUSER, NOBYPASSRLS, NOCREATEDB, NOCREATEROLE, NOREPLICATION, NOINHERIT, member of no role. |
+| `gradepath_app` | The running app (Vercel) | Created by migration 009: The owner set its password and turned login on the same day, NOSUPERUSER, NOBYPASSRLS, NOCREATEDB, NOCREATEROLE, NOREPLICATION, NOINHERIT, member of no role. |
 | `gradepath_admin` | The Super Admin app only | Created 24 Dec 2026 on production, by SQL, not by a migration. NOLOGIN until the owner sets a password, NOSUPERUSER, NOBYPASSRLS, NOCREATEDB, NOCREATEROLE, NOREPLICATION. Member of `gradepath_app` only (INHERIT TRUE, SET FALSE), so it gets the same table permissions and the same row-level security, now and after later migrations. |
 
 `gradepath_admin` was made with `CREATE ROLE gradepath_admin NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION INHERIT;`

@@ -58,7 +58,7 @@ Order matters: **migrations 016 to 019 go in before this code is deployed.** The
 2. In the separate Vercel project, set Root Directory to `admin` and keep "Include files outside the root directory" on. `admin/vercel.json` does the rest.
    Done 24 Dec 2026: project `gradepath-super-admin` (scope `favour12`), linked to `codeWithGojo/GRADE-PATH`, production branch `main`.
    Vercel made the first build (`a13b97e`, the same code as `main`) production, at `https://project-wwpz7.vercel.app`. With no settings it answers
-   "Super Admin isn't set up yet." to every request and has no database connection.
+   "Super Admin isn't set up yet." to every request and has no database connection. Redeployed with all five settings the same day: sign-in now reaches the database.
 3. Add these settings to that project only, for **Production** only, so preview builds never reach the real database. Then redeploy:
 
 | Setting | Value |

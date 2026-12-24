@@ -12,7 +12,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Phase 3a: programmes, courses, semesters, CGPA, own names | Done, merged and live since 24 Dec (migration 016); school accounts still off | `docs/PROGRAMMES_AND_COURSES.md` |
 | Phase 3b: results approval | Done, merged and live since 24 Dec (migration 017); school accounts still off | `docs/RESULTS_APPROVAL.md` |
 | Phase 3c: school finance | Done, merged and live since 24 Dec (migration 018); school accounts still off | `docs/SCHOOL_FINANCE.md` |
-| Phase 4: Super Admin as a separate app | Done and merged 24 Dec (migration 019); the separate app is deployed but locked until its settings are added | `docs/SUPER_ADMIN.md` |
+| Phase 4: Super Admin as a separate app | Done and merged 24 Dec (migration 019); the separate app is live with its settings (24 Dec), waiting for the first Super Admin to sign in | `docs/SUPER_ADMIN.md` |
 | Phases 3d, 3e, 5 to 7 | Not started | Section 7 of the audit |
 
 ## Study notes, School Box 0.3.2, GradePath Student and school branding (branch `feat/study-notes`, merged and live)
