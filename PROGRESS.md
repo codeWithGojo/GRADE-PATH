@@ -2,7 +2,14 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: GradePath 2.0, Phase 6 quality (24 Dec 2026)
+## Latest checkpoint: GradePath 2.0, Phase 7 release, prepared only (24 Dec 2026)
+- **Branch:** `feat/phase-7-release`, cut from `feat/phase-6-quality`. It holds every branch since 3d. Documents only on top of Phase 6.
+- **Done:** the release plan (`docs/RELEASE_020_023.md`) and the completion report (`docs/COMPLETION_REPORT.md`: 27 of 39 features fully built).
+  Today's live code was tested against a database at 023: only school features and version checks fail, so the database can safely go first.
+- **Not done, needs the owner:** nothing was changed on Neon, `main` or Vercel.
+- **Exact next step:** ask the owner to free one Neon branch (suggested `upgrade-verify-20261222`), then step 2 of the release plan, the rehearsal.
+
+## Earlier checkpoint: GradePath 2.0, Phase 6 quality (24 Dec 2026)
 - **Branch:** `feat/phase-6-quality`, cut from `feat/phase-5-jamb`. Not merged, not live.
 - **Done:** the database itself refuses anyone who doesn't belong to a school (finding 13, migration 023); a permanent test over every school table and role;
   a load check with 2,000 students, and the slow pages fixed; accessibility checks; School Box's updater dependency (finding 11). See `docs/QUALITY_REPORT.md`.
