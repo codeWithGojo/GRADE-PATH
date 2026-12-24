@@ -63,11 +63,11 @@ Order matters: **migrations 016 to 019 go in before this code is deployed.** The
 
 | Setting | Value |
 |---|---|
-| `DATABASE_URL` | The same restricted `gradepath_app` connection as the student site |
-| `GRADEPATH_ADMIN_URL` | This app's own https address |
+| `DATABASE_URL` | Its own restricted login, `gradepath_admin`, on the production pooled host (`docs/NEON_PRODUCTION_SETUP.md`). The student site's value is locked in Vercel and can't be copied |
+| `GRADEPATH_ADMIN_URL` | This app's own https address. Added 24 Dec 2026 |
 | `GRADEPATH_ADMIN_KEY` | 32 random bytes in base64url. It locks the authenticator secrets; if it is lost, everyone must set up again |
 | `GRADEPATH_ADMIN_SETUP_CODE` | At least 16 random characters, for the first sign-in only. Remove it afterwards |
-| `PUBLIC_URL` | The student site's address, for the health check and reset links |
+| `PUBLIC_URL` | The student site's address, for the health check and reset links. Added 24 Dec 2026 |
 | `RESEND_API_KEY`, `MAIL_FROM` | Optional; the same as the student site |
 | `PAYSTACK_SECRET_KEY` | Optional; test key only |
 
