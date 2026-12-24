@@ -3,20 +3,20 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: search, the noticed issues, and one design everywhere (24 Dec 2026)
-- **Branch:** `feat/phase-12-global-search`, cut from `feat/phase-11-document-centre`. Pushed, not merged. No database change of its own, but it needs migration 026, which is in production since 24 Dec 2026.
+- **Branch:** `feat/phase-12-global-search`, cut from `feat/phase-11-document-centre`. Merged and live since 24 Dec 2026. No database change of its own, but it needs migration 026, which is in production since 24 Dec 2026.
 - **Done:** search (`docs/SEARCH.md`). Billing 2,000 students takes 14 s instead of 50 s. Parents are told when a document is shared. Page names in help text match the menu.
   The owner's design list and seven pictures applied to School Box online, teacher, student and parent pages: rules and what is not done in `docs/DESIGN.md`.
 - **Found and fixed on the way:** choosing another class threw away typed scores without asking; the answer to Save showed out of sight on long pages; the search script crashed when the shared code didn't arrive on a weak network;
   sort arrows were read aloud by screen readers.
 - **Checked:** 405 site tests, 87 School Box tests (1 skipped: it needs a display), lint, build, all 14 browser scripts (`e2e-design.mjs` is new). `e2e-pages` failed once in the last full round, for the weak-network reason above; it passes since the fix.
-- **Rehearsed (24 Dec 2026):** 026 on the Neon copy, all good; then applied to production after the backup `pre-026-20261224` (`docs/RELEASE_026.md`). The live sites still run the old code and work.
+- **Rehearsed (24 Dec 2026):** 026 on the Neon copy, all good; then applied to production after the backup `pre-026-20261224` (`docs/RELEASE_026.md`). The live sites run the new code and were checked.
 - **Not checked:** search with 20,000 rows; the design with real users.
-- **Exact next step:** the owner looks at the new design. Then, with the owner's yes, merge phases 11 and 12 and check the live sites.
+- **Exact next step:** the owner looks at the new design. Phases 11 and 12 are live since 24 Dec 2026 (`main` = `28bfd57`). Then, with the owner's yes, merge `fix/phone-switch-highlight` (current branch) and check it on a phone.
   After that, the next gap in `docs/MASTER_PROMPT_AUDIT.md` is bulk import and export.
-- **Open question:** may phases 11 and 12 be merged and go live?
+- **Open question:** may the phone highlight fix (`fix/phone-switch-highlight`) go live?
 
 ## Earlier checkpoint: Document Centre built (24 Dec 2026)
-- **Branch:** `feat/phase-11-document-centre`, cut from `feat/phase-10-approval-centre`. Pushed, not merged. The code needs migration 026; production is at 025.
+- **Branch:** `feat/phase-11-document-centre`, cut from `feat/phase-10-approval-centre`. Merged and live since 24 Dec 2026; migration 026 is in production.
 - **Done:** letters, certificates, transcripts and fee statements made from the school's records, with templates, numbers, versions, withdrawing and sharing with students, parents and staff.
   Details and limits: `docs/DOCUMENT_CENTRE.md`.
 - **Found and fixed before release:** the live site's gateway didn't know the new student and parent addresses, so shared documents would have failed there; hidden parts of the page printed as an extra blank sheet.
