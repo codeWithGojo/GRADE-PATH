@@ -78,7 +78,7 @@ body.sb { background: var(--bg); }
   .sb-cards td:empty { display: none; }
   .sb-cards td:last-child { padding-top: 12px; }
 }
-.ws-panel > .field + .ws-stats { margin-top: 24px; }
+.ws .field + .ws-stats { margin-top: 24px; }
 /* Trends: the same bar charts as Growth in Super Admin (admin/admin.css). */
 .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; margin: 24px 0; }
 .chart { padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; } .chart h3 { margin: 0; font-size: 1rem; } .bars-now { margin: 4px 0 12px; color: var(--muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
