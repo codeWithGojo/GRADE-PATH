@@ -3,13 +3,13 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: import and export built (24 Dec 2026)
-- **Branch:** `feat/phase-13-import-export`, cut from `fix/phone-switch-highlight` (whose code is live). Not merged, not live. Needs migration 027, in production since 24 Dec 2026 after a rehearsal and the backup `pre-027-20261224` (`docs/RELEASE_027.md`).
+- **Branch:** `feat/phase-13-import-export`, cut from `fix/phone-switch-highlight`. Merged (`main` = `9ce421c`) and live since 24 Dec 2026, hidden until school accounts are on. Needs migration 027, in production since 24 Dec 2026 after a rehearsal and the backup `pre-027-20261224` (`docs/RELEASE_027.md`).
 - **Done:** students and staff from Excel or CSV with a preview, problems by row, and safe updates; staff invites carry the person's record; downloads by role in Excel or CSV, or all in one file. It replaces the paste box on Students.
   Details and limits: `docs/IMPORT_EXPORT.md`.
 - **Checked:** 420 site tests (15 new), 87 School Box tests (1 skipped: it needs a display), lint, build, all 15 browser scripts (`e2e-import.mjs` is new), the undo of 027. **Not checked:** the files in Excel itself (it would not run unattended here).
-- **Exact next step:** with the owner's yes, merge into `main`, then check both deployments and the live sites.
-- **Open question:** merge and go live?
-- **Waiting for the owner:** a real sign-in on both sites, and that Super Admin's Health shows 26; opening a downloaded file in Excel once.
+- **Exact next step:** with the owner's yes, the next gap in `docs/MASTER_PROMPT_AUDIT.md` on a new branch: Super Admin growth figures, and what a value was before in the activity log.
+- **Open question:** build the Super Admin gaps next?
+- **Waiting for the owner:** a real sign-in on both sites, and that Super Admin's Health shows 27; opening a downloaded file in Excel once.
 
 ## Earlier checkpoint: search, the noticed issues, and one design everywhere (24 Dec 2026)
 - **Branch:** `feat/phase-12-global-search`, cut from `feat/phase-11-document-centre`. Merged and live since 24 Dec 2026. No database change of its own, but it needs migration 026, which is in production since 24 Dec 2026.
