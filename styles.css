@@ -560,10 +560,10 @@ meter::-moz-meter-bar { background: var(--accent); }
 .ws-stats dd.help { font-size: var(--text-sm); font-weight: 400; }
 .ws .table-wrap { overflow-x: auto; max-width: 100%; }
 .ws-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
-.ws-table th, .ws-table td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); }
+.ws-table th, .ws-table td { text-align: left; vertical-align: middle; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); }
 .ws-table th { color: var(--muted); font-weight: 600; white-space: nowrap; }
 .ws-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ws-table td button { margin: 0 8px 8px 0; }
+.ws-table td button { margin: 0 8px 0 0; }
 .ws-table meter { width: 110px; }
 .ws-table select, .ws-table input { min-width: 130px; }
 .ws-block { display: block; }
@@ -575,6 +575,16 @@ meter::-moz-meter-bar { background: var(--accent); }
 .ws-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; }
 .ws-row .field { flex: 1 1 180px; max-width: 320px; }
 .ws-narrow { max-width: 320px; }
+/* Forms use the width of a PC: fields side by side, never stretched across the page. */
+.ws-form { max-width: 800px; } .ws-fields { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; } .ws-stack > .field, #sa-school > .field, #sa-school .sa-section > .field { max-width: 320px; }
+.ws-stack > .status:empty { margin-top: 0; } .ws-stack > .status:empty:first-child + * { margin-top: 0; }
+/* Boxes inside tables look and feel like every other field. */
+:is(.ws-table, #school-admin table) :is(select, input:not([type="checkbox"], [type="radio"])) { min-height: 44px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink); }
+.ws-choose { display: inline-flex; min-width: 0; margin: 0; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: clip; }
+.ws-choose label { position: relative; flex: 1 1 auto; cursor: pointer; } .ws-choose label + label { border-left: 1px solid var(--line-strong); } .ws-choose input { position: absolute; inset: 0; width: 100% !important; height: 100% !important; margin: 0; opacity: 0; cursor: pointer; }
+.ws-choose span { display: grid; place-items: center; min-height: 44px; padding: 0 12px; font-weight: 500; } .ws-choose label:hover span { background: var(--surface-2); }
+.ws-choose input:checked + span { background: var(--accent); color: var(--on-accent); font-weight: 600; } .ws-choose input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: -4px; } .ws-choose input:checked:focus-visible + span { outline-color: var(--on-accent); }
+@media (max-width: 640px) { .ws-choose { display: flex; } .ws-choose span { min-height: 48px; padding: 0 4px; } .ws-save { position: sticky; bottom: 0; z-index: 2; padding: 12px 0; background: var(--surface); border-top: 1px solid var(--line); } .ws-save button { flex: 1 1 auto; } }
 .ws-crest:empty { display: none; } .ws-crest { display: flex; align-items: center; gap: 12px; } .ws-crest .school-badge { width: 44px; height: 44px; object-fit: contain; flex: none; }
 .pay-lines { display: grid; gap: 12px; }
 .pay-line { display: grid; grid-template-columns: minmax(110px, .7fr) minmax(0, 1.4fr) minmax(110px, 1fr) auto; gap: 8px; align-items: center; max-width: 720px; }
@@ -665,7 +675,7 @@ body:has(:is(#exam, #myschool):not([hidden]) .exam-live .cbt-question) :is(.work
 .find-button { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; } .find-button[hidden] { display: none; }
 .find-button kbd { font: inherit; font-size: var(--text-xs); opacity: .75; }
 .sb-rail .find-button { width: 100%; margin-bottom: 16px; }
-@media (max-width: 899px) { .find-button kbd { display: none; } .sb-rail { grid-template-columns: minmax(0, 1fr) auto auto; } .sb-rail .find-button { width: auto; margin: 0; } }
+@media (max-width: 899px) { .find-button kbd { display: none; } .sb-rail .find-button { width: auto; margin: 0; } }
 .finder { width: min(640px, calc(100vw - 24px)); max-height: min(640px, 84dvh); margin: 8dvh auto auto; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-2); }
 .finder[open] { display: flex; flex-direction: column; gap: 8px; } .finder::backdrop { background: rgb(5 5 6 / .5); }
 .finder-top { display: flex; gap: 8px; } .finder-top input { flex: 1; min-width: 0; min-height: 48px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); font-size: 1rem; }
@@ -679,8 +689,12 @@ body:has(:is(#exam, #myschool):not([hidden]) .exam-live .cbt-question) :is(.work
 .shell { --font-display: var(--font-body); }
 strong, b, th { font-weight: 600; }
 .help, .secondary, .ws p, .notice p { max-width: 75ch; }
+/* One height for every one-line field, so labels in a row line up. */
+.field :is(select:not([multiple]), input:not([type="file"], [type="checkbox"], [type="radio"], [type="range"], [type="color"])) { height: 48px; padding-block: 8px; }
+#ac-bands { table-layout: fixed; } #ac-bands input { width: 100%; min-width: 0; }
+.sa-section > .ws-more:first-of-type { border-top: 0; padding-top: 0; } #sa-school > .field + .sa-section { margin-top: 8px; }
+@media (max-width: 640px) { .ws-save { flex-wrap: nowrap; } .ws-save button { padding-inline: 8px; } .sb-cards td > input { width: 100%; } .sb-cards td:last-child:has(> input) { padding-top: 4px; } #ac-bands { min-width: 480px; } }
 /* Fingers need more room than a mouse. */
 @media (pointer: coarse) {
   button, .button, .field input, .field select, .ws-check, .check, summary, .ws-list a, .text-button { min-height: 48px; }
-  .ws-table td button { margin: 0 8px 8px 0; }
 }

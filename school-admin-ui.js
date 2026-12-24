@@ -262,6 +262,7 @@
     const { campuses } = records, many = campuses.length > 1, campusName = id => campuses.find(c => c.id === id)?.name || "";
     const classId = $("sa-student-filter").value;
     const list = (await api(path("/students" + (classId ? "?classId=" + encodeURIComponent(classId) : "")))).students;
+    if (!list.length && !classId) $("sa-student-add").open = true; // a new school starts by adding people
     const row = s => {
       const tr = node("tr"); tr.dataset.record = s.id;
       tr.append(node("td", s.admissionNo), node("td", s.fullName + (s.gender ? " (" + s.gender + ")" : "")));
@@ -274,7 +275,7 @@
         classCell.append(move);
         actions.append(button("Left school", () => {
           if (window.confirm(s.fullName + " has left the school? Their records stay; they no longer appear in class lists.")) act(() => api(path("/students/" + s.id), "POST", { status: "left" }), s.fullName + " marked as left.");
-        }));
+        }, "quiet"));
       } else classCell.append(s.className || "–");
       tr.append(classCell, actions);
       return tr;

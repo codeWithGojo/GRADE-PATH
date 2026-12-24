@@ -95,15 +95,17 @@
   }
 
   /* ---------- attendance ---------- */
+  /* One tap a person: the choices are buttons, not a menu to open for each name. */
   function markTable(list, label) {
-    const inputs = [];
-    const el = table([["Name", r => r.fullName || r.name], ["Mark", r => {
-      const select = h("select", { "aria-label": "Mark for " + (r.fullName || r.name) }, ["", ...MARKS].map(m => h("option", { value: m, selected: m === r.status }, m ? words(m) : "Not marked")));
-      const note = h("input", { type: "text", maxLength: 120, value: r.note || "", "aria-label": "Note for " + (r.fullName || r.name) });
-      inputs.push({ id: r.studentId || r.userId, select, note }); r._note = note;
-      return select;
-    }], ["Note", r => r._note]], list, { caption: label, empty: "Nobody to mark." });
-    return { el, inputs, fill: () => inputs.forEach(i => { if (!i.select.value) i.select.value = "present"; }), read: key => inputs.filter(i => i.select.value).map(i => ({ [key]: i.id, status: i.select.value, note: i.note.value })) };
+    const inputs = [], group = "marks-" + label.replace(/\W+/g, "-");
+    const cells = list.map((r, n) => {
+      const name = r.fullName || r.name, radios = MARKS.map(m => h("input", { type: "radio", name: group + "-" + n, value: m, checked: m === r.status }));
+      const note = h("input", { type: "text", maxLength: 120, value: r.note || "", placeholder: "Note", "aria-label": "Note for " + name });
+      inputs.push({ id: r.studentId || r.userId, radios, note, get mark() { return radios.find(x => x.checked)?.value || ""; } });
+      return { name, choose: h("fieldset", { className: "ws-choose" }, h("legend", { className: "sr-only" }, "Mark for " + name), radios.map((x, i) => h("label", {}, x, h("span", {}, words(MARKS[i]))))), note };
+    });
+    const el = h("div", { className: "sb-cards", oninput: () => { el.dataset.unsaved = "true"; } }, table([["Name", c => h("strong", {}, c.name)], ["Mark", c => c.choose], ["Note", c => c.note]], cells, { caption: label, empty: "Nobody to mark." }));
+    return { el, inputs, saved: () => delete el.dataset.unsaved, fill: () => inputs.forEach(i => { if (!i.mark) { i.radios[MARKS.indexOf("present")].checked = true; el.dataset.unsaved = "true"; } }), read: key => inputs.filter(i => i.mark).map(i => ({ [key]: i.id, status: i.mark, note: i.note.value })) };
   }
   async function renderAttendance(panel, reload) {
     const all = can("attendance.manage"), staffToo = can("staff_attendance.manage"), line = status();
@@ -114,8 +116,8 @@
       const sheet = await api("attendance?classId=" + classId + "&date=" + on).catch(error => { panel.append(h("p", { className: "notice" }, error.message)); return null; });
       if (sheet) {
         const marks = markTable(sheet.students, "Register for " + sheet.className);
-        panel.append(h("p", { className: "help" }, sheet.taken ? "Saved " + when(sheet.savedAt) + ". Save again to correct it." : "Not taken yet. Guardians are told about an absence once."), marks.el, h("div", { className: "actions" }, button("Mark the rest present", marks.fill),
-          button("Save register", e => act(line, () => api("attendance", "POST", { classId, date: on, marks: marks.read("studentId") }), r => r.saved + " saved, " + r.absent + " absent" + (r.notified ? ", " + r.notified + " guardians told." : "."), e.currentTarget), "primary")));
+        panel.append(h("p", { className: "help" }, sheet.taken ? "Saved " + when(sheet.savedAt) + ". Save again to correct it." : "Not taken yet. Guardians are told about an absence once."), marks.el, h("div", { className: "actions ws-save" }, button("Mark the rest present", marks.fill),
+          button("Save register", e => act(line, () => api("attendance", "POST", { classId, date: on, marks: marks.read("studentId") }).then(x => { marks.saved(); return x; }), r => r.saved + " saved, " + r.absent + " absent" + (r.notified ? ", " + r.notified + " guardians told." : "."), e.currentTarget), "primary")));
         const report = await api("attendance-report?classId=" + classId);
         panel.append(more("This term's record", table([["Name", s => s.fullName], ["Days", s => s.days, { num: 1 }], ["Present", s => s.present, { num: 1 }], ["Absent", s => s.absent, { num: 1 }], ["Late", s => s.late, { num: 1 }], ["Rate", s => percent(s.rate), { num: 1 }]], report.students)));
       }
@@ -126,7 +128,7 @@
     }
     if (staffToo) {
       const staff = await api("staff-attendance?date=" + on), marks = markTable(staff.staff, "Staff register");
-      panel.append(more("Staff register", marks.el, h("div", { className: "actions" }, button("Mark the rest present", marks.fill), button("Save staff register", e => act(line, () => api("staff-attendance", "POST", { date: on, marks: marks.read("userId") }), r => r.saved + " saved.", e.currentTarget), "primary"))));
+      panel.append(more("Staff register", marks.el, h("div", { className: "actions" }, button("Mark the rest present", marks.fill), button("Save staff register", e => act(line, () => api("staff-attendance", "POST", { date: on, marks: marks.read("userId") }).then(x => { marks.saved(); return x; }), r => r.saved + " saved.", e.currentTarget), "primary"))));
     }
   }
 
