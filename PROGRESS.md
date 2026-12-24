@@ -3,12 +3,12 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: "under review" for new schools (24 Dec 2026)
-- **Branch:** `feat/phase-17-school-review`, cut from `feat/phase-16-staff-choices`. Not merged, not live. Needs migration 029, rehearsed on the Neon copy on 24 Dec 2026 (`docs/RELEASE_029.md`), not in production. Merge only after 029 is in production: the new code reads its columns.
+- **Branch:** `feat/phase-17-school-review`, cut from `feat/phase-16-staff-choices`. Not merged, not live. Needs migration 029, in production since 24 Dec 2026 after a rehearsal and the backup `pre-029-20261224` (`docs/RELEASE_029.md`). Merge only after 029 is in production: the new code reads its columns.
 - **Done:** in Super Admin, someone can put their name on a new school while checking it, put it back, or take it over from someone else; nobody else can decide meanwhile. The owner sees that it is being checked. Details and limits: `docs/SUPER_ADMIN.md`.
 - **Found and fixed on the way:** a school's own activity log showed the email of the GradePath person who approved it; it now says "GradePath". On a school sent in again, last time's decision looked like the current one.
 - **Checked:** 442 site tests (1 new, 2 extended), lint, build, all 17 browser scripts, the undo of 029. After two last wording fixes, only the Super Admin, design and asset tests and the Super Admin and school app scripts were run again. **Not checked:** the app against the Neon copy; School Box desktop tests weren't run, as nothing there changed.
-- **Exact next step:** with the owner's yes, delete `pre-024-20261224`, back up production as `pre-029-20261224`, apply 029 to production (`docs/RELEASE_029.md`). Then ask again before merging.
-- **Open question:** delete that old backup, make a new one and apply 029?
+- **Exact next step:** with the owner's yes, merge into `main`, run the checks on the merged code, push, and check both live sites.
+- **Open question:** merge and go live?
 
 ## Earlier checkpoint: staff notifications and arranging Today (24 Dec 2026)
 - **Branch:** `feat/phase-16-staff-choices`, cut from `feat/phase-15-school-trends`. Merged (`main` = `e9d93fe`) and live since 24 Dec 2026, hidden until school accounts are on. Needs migration 028, in production since 24 Dec 2026 after a rehearsal and the backup `pre-028-20261224` (`docs/RELEASE_028.md`).
