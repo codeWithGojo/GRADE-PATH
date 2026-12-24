@@ -2,7 +2,15 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: growth figures, and old values in the logs (24 Dec 2026)
+## Latest checkpoint: school trends, and fees by programme (24 Dec 2026)
+- **Branch:** `feat/phase-15-school-trends`, cut from `feat/phase-14-growth-and-history`. Not merged, not live. No database change.
+- **Done:** a Trends page in School Box (attendance, published averages, fees and student numbers, term by term, against the same term last year); fees by programme there and on School fees. Super Admin's bar chart moved into `workspace-kit.js`, so both use one. Details and limits: `docs/TRENDS.md`.
+- **Found and fixed on the way:** looking up each invoice's programme one at a time took 8 s of the page's 11 s with 12,000 invoices; the page now takes about 4 s.
+- **Checked:** RESULTS_HERE
+- **Exact next step:** with the owner's yes, merge into `main` and check both live sites. After that, gap 8 in `docs/MASTER_PROMPT_AUDIT.md`: staff choose which notifications they get.
+- **Open question:** merge and go live?
+
+## Earlier checkpoint: growth figures, and old values in the logs (24 Dec 2026)
 - **Branch:** `feat/phase-14-growth-and-history`, cut from `feat/phase-13-import-export`. Merged (`main` = `db167b5`) and live since 24 Dec 2026. No database change.
 - **Done:** a Growth page in Super Admin (joined, used, came back, quiet schools); both activity logs say what a value was before, including changed marks. Super Admin never gets a school's values. Details and limits: `docs/GROWTH_AND_HISTORY.md`.
 - **Found and fixed on the way:** the school log showed an internal code for the term and nothing under About for scores; growth took 7.6 s with 300,000 records (now about 2.5 s).
