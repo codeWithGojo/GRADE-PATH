@@ -3,15 +3,16 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: school accounting built (24 Dec 2026)
-- **Branch:** `feat/phase-9-accounting`, cut from `feat/phase-8-membership-privacy`. Pushed, not merged. Production is still at 024.
+- **Branch:** `feat/phase-9-accounting`, cut from `feat/phase-8-membership-privacy`. Pushed, not merged. The production database is at 025; the live sites still run the old code.
 - **Done:** migration 025, `server/accounting.mjs`, `accounting-ui.js`: books that write themselves from the school's money records, journals with a second person,
   four statements, closing and reopening. Optional module, off until the owner opens the books. New role: Bookkeeper. Details and limits: `docs/ACCOUNTING.md`.
 - **Checked:** 372 site tests, lint, build, all 10 browser scripts, the undo. Billing 400 students took 6.6 s before the books opened and 7.1 s after.
 - **Rehearsed on Neon (24 Dec 2026):** 025 applied to `rehearse-014-015-20261223`, checked, undo proved (`docs/RELEASE_025.md`).
 - **Two people at once:** 5 races on the Neon copy, all correct (`docs/RELEASE_025.md`). **Not checked:** the site itself on Neon with 025.
+- **In production (24 Dec 2026):** `pre-009-20261221` deleted at the owner's request, backup `pre-025-20261224` made, 025 applied and checked (`docs/RELEASE_025.md`).
 - **Trap handled:** in SQL, a missing value compared with a list is neither true nor false; journals between two school-made accounts were refused until that was covered.
 - **Seen, not changed:** billing is one student at a time, so 2,000 students in one go takes about 28 s here, with or without accounting.
-- **Exact next step:** with the owner's yes, delete one old backup branch (they choose), back up production, apply 025, compare fingerprints. Then merge, with its own yes.
+- **Exact next step:** with the owner's yes, merge `feat/phase-9-accounting` into `main`, then check both deployments.
 
 ## Earlier checkpoint: memberships and accounts made private (24 Dec 2026)
 - **Branch:** `feat/phase-8-membership-privacy`, cut from `feat/phase-7-release`. Merged into `main` and live.

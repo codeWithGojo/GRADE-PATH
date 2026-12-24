@@ -3,15 +3,23 @@
 What it adds and its limits: `docs/ACCOUNTING.md`.
 
 1. **Rehearse on a Neon copy. Done 24 Dec 2026.**
-2. **Back up production.** Neon is at its 10-branch limit, so an old backup has to go first. The owner chooses which. Never `rehearse-010-013-20261223`.
-3. **Apply 025 to production,** in one transaction, then compare fingerprints with the list below.
+2. **Back up. Done 24 Dec 2026:** `pre-009-20261221` deleted at the owner's request; `pre-025-20261224` (`br-flat-wind-bgpa9q0w`) made from production just before the update.
+3. **Apply. Done 24 Dec 2026**, results below.
 4. **Merge and deploy.** Database first; either order works (each site version was tested against the other database version).
 
 Each step needs the owner's yes. **Way back:** `025_accounting.down.sql`. It deletes the books, journals and closed periods only.
 
+## Production (24 Dec 2026)
+
+- Before: all 10 fingerprints matched the files at 024. Applied in one transaction, no errors. After: all 11 match the files at 025.
+- 2 accounts, no schools, no books, as before.
+- As the app's own login, read only: no books or entries are visible, and a made-up user sees no accounts.
+- Live sites, still on the old code: the website's main pages, `/api/status` and `/api/announcements` answer; Super Admin opens on its sign-in. Made-up sign-ins are refused normally on both.
+- Not checked: a real sign-in, and the backup's contents (Neon reports it ready). Until the merge, Super Admin's Health page expects 24 and finds 25.
+
 ## Rehearsal results (24 Dec 2026)
 
-On `rehearse-014-015-20261223` (`br-fancy-water-bgwn5q47`), now at 025. Production was only read, and stays at 024.
+On `rehearse-014-015-20261223` (`br-fancy-water-bgwn5q47`), now at 025. Production was only read during the rehearsal.
 
 - Before: production, the copy and the files had the same 10 fingerprints. After: all 11 (the new one covers the view) match the files at 025.
 - As the app's own login, an owner opened the books over existing bills. The books agreed with the records, then and after a payment, other income,
