@@ -24,7 +24,7 @@ Branch `feat/phase-6-quality`. Everything here ran on the owner's PC with an in-
 **Failed before this phase (finding 13):** a stranger could read 67 tables in raw SQL if their session named the school, and add rows to 10. No page or API allowed
 it, because the server checks first. Migration 023 makes the database refuse as well.
 
-Fixed on a branch by migration 024 (not in production yet), except the part about staff: anyone whose session names a school can list who belongs to it (IDs and roles) in raw SQL, and the `users` table has no row rules. Any member of staff can still read setup tables, class lists and marks in raw SQL. The server is what narrows a teacher to their own classes there.
+Fixed by migration 024 (in production since 24 Dec 2026), except the part about staff: anyone whose session names a school can list who belongs to it (IDs and roles) in raw SQL, and the `users` table has no row rules. Any member of staff can still read setup tables, class lists and marks in raw SQL. The server is what narrows a teacher to their own classes there.
 
 ## Speed with a large school
 

@@ -27,7 +27,7 @@ Library, transport, hostel, clinic and welfare are "may include", so they are no
 - **Met (18):** 1 to 9, 14 (students only), 15 to 21 and 24. Item 22 was tightened today by migration 024. All were tested on this PC; real schools haven't used them.
 - **Not met:** 10 and 11 (double entry and full financial statements).
 - **Partly:** 12 (approvals work, but in separate pages), 13 (some documents only), 25 (deployed and checked, except a real sign-in).
-- **22 and 23:** met on this PC and in the database rules up to 023 in production. 024 is not in production yet.
+- **22 and 23:** met on this PC, and the database rules up to 024 are in production.
 
 ## Where the prompt and the project differ
 

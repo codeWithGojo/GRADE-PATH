@@ -11,8 +11,8 @@
 
 ## Order
 
-1. **Make room. Done:** `upgrade-verify-20261222` was deleted at the owner's request. It held only an older copy of the same 2 accounts. Never delete `rehearse-010-013-20261223`,
-   `pre-010-20261223`, `pre-014-20261223` or `pre-016-20261224`.
+1. **Make room. Done:** `upgrade-verify-20261222` was deleted at the owner's request. It held only an older copy of the same 2 accounts. (`pre-010-20261223` was later deleted, at the owner's request, for the 024 backup.) Never delete `rehearse-010-013-20261223`,
+   `pre-014-20261223` or `pre-016-20261224`.
 2. **Rehearse. Done, results below.** On `rehearse-014-015-20261223`, already at version 19: compare it with production, apply 020 to 023 as `gradepath_owner`, compare with a database
    built from the files, run the four down files, then apply again. Check as `gradepath_app`: a stranger reads nothing, a bursar sees no salaries.
 3. **Measure** there (reading done, many people at once not done): a term's bills and payments for 2,000 students, and many people at once.
