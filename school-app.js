@@ -51,10 +51,12 @@
     for (const part of ["school-ops", "school-admin", "organisations", "join-school", "help-desk"]) $(part).classList.toggle("sb-off", part !== id);
   }
   async function show(id, { focus = false } = {}) {
-    const item = find(id) || find("today") || items.find(shown), mine = ++turn;
+    const item = find(id) || find("today") || items.find(shown);
     if (!item) return;
+    if (open && item.id !== open && K.unsaved() && !window.confirm("What you typed on this page isn't saved. Leave without saving it?")) { history.replaceState(null, "", "#" + open); return; }
+    const mine = ++turn, moved = item.id !== open;
     open = item.id; drawMenu(); closeMenu();
-    $("sb-title").textContent = item.label; document.title = item.label + " | " + (school?.name || "School Box");
+    $("sb-title").textContent = item.label; $("sb-crumb").textContent = item.group && item.group !== "Home" ? item.group : ""; document.title = item.label + " | " + (school?.name || "School Box");
     if (location.hash.slice(1) !== open) history.replaceState(null, "", "#" + open);
     if (item.in) {
       const part = $(item.in), record = part.classList.contains("sa-section");
@@ -66,6 +68,7 @@
       }
     } else {
       only("school-ops"); panel.setAttribute("aria-busy", "true");
+      const wait = moved && setTimeout(() => { if (mine === turn) panel.replaceChildren(K.skeleton()); }, 150);
       const next = h("div", { className: "ws-stack" });
       next.append = (...parts) => Element.prototype.append.apply(next, parts.flat().filter(Boolean)); // skip parts a role doesn't see
       try { await item.render(next, () => show(item.id)); }
@@ -73,6 +76,7 @@
         const term = /current term/i.test(error.message) && find("terms"); // a new school hasn't set one yet: say where
         next.replaceChildren(...(term ? [h("p", { className: "notice" }, "This page needs a current term. ", h("a", { href: "#terms" }, "Open Year and terms"), " to add the school year and choose one.")] : [h("p", { className: "status", role: "alert", "data-tone": "error" }, error.message), button("Try again", () => show(item.id))]));
       }
+      clearTimeout(wait);
       if (mine !== turn) return; // a later page was opened while this one loaded
       panel.replaceChildren(next); panel.removeAttribute("aria-busy");
     }

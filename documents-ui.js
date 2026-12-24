@@ -66,7 +66,7 @@
     const query = () => "issued-documents?" + new URLSearchParams({ q: chosen.q || "", kind: chosen.kind || "", offset: chosen.offset || 0 }), first = await api(query()), detail = h("div", { className: "ws-stack" }), show = async id => { detail.replaceChildren(...await one(id, api, show, refresh)); };
     const list = h("div", { className: "ws-stack" }), line = status(), templates = first.templates.filter(t => t.status === "active");
     const draw = data => list.replaceChildren(h("div", { className: "sb-cards" }, table([["Document", d => [h("strong", {}, d.title), small(d.number + " · " + KIND[d.kind])]], ["For", d => d.recipient], ["Issued", d => [date(d.issuedAt), small("by " + d.issuedBy)]], ["", d => d.status !== "issued" ? tag(d.status, "accent") : d.shared ? tag("shared") : ""],
-      ["", d => button("Open", e => act(line, () => show(d.id), "", e.currentTarget).then(ok => ok && detail.scrollIntoView({ block: "nearest" })), "quiet")]], data.documents, { caption: "Issued documents", empty: chosen.q || chosen.kind ? "Nothing matches." : "Nothing issued yet." })),
+      ["", d => button("Open", e => act(line, () => show(d.id), "", e.currentTarget).then(ok => ok && detail.scrollIntoView({ block: "nearest" })), "quiet")]], data.documents, { sort: true, caption: "Issued documents", empty: chosen.q || chosen.kind ? "Nothing matches." : "Nothing issued yet." })),
       h("div", { className: "actions" }, [chosen.offset > 0 && button("Newer", () => turn(Math.max(0, chosen.offset - 50))), data.next !== null && button("Older", () => turn(data.next))].filter(Boolean)));
     const refresh = async () => { draw(await api(query())); return true; }, turn = offset => { chosen.offset = offset; return act(line, refresh, ""); };
     const w = window.GradePathShell?.wanted("documents"); if (w) { await show(w.id); detail.dataset.record = w.id; }
@@ -78,7 +78,7 @@
       if ([...pick.options].some(o => o.value && o.value === chosen.what)) { pick.value = chosen.what; body.replaceChildren(...await issueForm(chosen.what, templates, api, info, detail, show, refresh)); }
     } else if (can.students || can.staff) panel.append(h("p", { className: "notice" }, can.manage ? "Add a template below to issue your first letter or certificate." : "There are no letter or certificate templates yet. Ask someone who writes them, such as the principal."));
     if (can.students || can.staff || first.documents.length || info.permissions.includes("finance.view")) {
-      const search = form({ submit: "Search", keep: true, done: "", fields: [{ name: "q", label: "Name, number or title", value: chosen.q || "", max: 60 }, { name: "kind", label: "Kind", type: "select", value: chosen.kind || "", options: [["", "Every kind"], ...Object.entries(KIND)] }], onsubmit: v => { Object.assign(chosen, v, { offset: 0 }); return refresh(); } });
+      const search = form({ submit: "Search", filter: true, keep: true, done: "", fields: [{ name: "q", label: "Name, number or title", value: chosen.q || "", max: 60 }, { name: "kind", label: "Kind", type: "select", value: chosen.kind || "", options: [["", "Every kind"], ...Object.entries(KIND)] }], onsubmit: v => { Object.assign(chosen, v, { offset: 0 }); return refresh(); } });
       panel.append(...heading("Issued documents"), search, line.el, list, detail); draw(first);
     } else panel.append(line.el, detail);
     if (can.manage) templatesPart(panel, first, api, reload);
