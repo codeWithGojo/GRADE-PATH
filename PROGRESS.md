@@ -3,7 +3,7 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: search, the noticed issues, and one design everywhere (24 Dec 2026)
-- **Branch:** `feat/phase-12-global-search`, cut from `feat/phase-11-document-centre`. Pushed, not merged. No database change of its own, but it needs migration 026, which is in production since 24 Dec 2026.
+- **Branch:** `feat/phase-12-global-search`, cut from `feat/phase-11-document-centre`. Merged and live since 24 Dec 2026. No database change of its own, but it needs migration 026, which is in production since 24 Dec 2026.
 - **Done:** search (`docs/SEARCH.md`). Billing 2,000 students takes 14 s instead of 50 s. Parents are told when a document is shared. Page names in help text match the menu.
   The owner's design list and seven pictures applied to School Box online, teacher, student and parent pages: rules and what is not done in `docs/DESIGN.md`.
 - **Found and fixed on the way:** choosing another class threw away typed scores without asking; the answer to Save showed out of sight on long pages; the search script crashed when the shared code didn't arrive on a weak network;
@@ -16,7 +16,7 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Open question:** may the phone highlight fix (`fix/phone-switch-highlight`) go live?
 
 ## Earlier checkpoint: Document Centre built (24 Dec 2026)
-- **Branch:** `feat/phase-11-document-centre`, cut from `feat/phase-10-approval-centre`. Pushed, not merged. The code needs migration 026; production is at 025.
+- **Branch:** `feat/phase-11-document-centre`, cut from `feat/phase-10-approval-centre`. Merged and live since 24 Dec 2026; migration 026 is in production.
 - **Done:** letters, certificates, transcripts and fee statements made from the school's records, with templates, numbers, versions, withdrawing and sharing with students, parents and staff.
   Details and limits: `docs/DOCUMENT_CENTRE.md`.
 - **Found and fixed before release:** the live site's gateway didn't know the new student and parent addresses, so shared documents would have failed there; hidden parts of the page printed as an extra blank sheet.
