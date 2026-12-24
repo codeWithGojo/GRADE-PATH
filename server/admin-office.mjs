@@ -10,7 +10,7 @@ import { createGrowth } from "./growth.mjs";
 import { changes, isOwnAction, ownAction, readChanges, withoutValues } from "./history.mjs";
 
 const DAY = 86_400_000;
-export const SCHEMA_VERSION = 28;
+export const SCHEMA_VERSION = 29;
 /* Everything the owner can switch here. The student site reads each one; a key that nothing reads doesn't belong in this list. */
 export const SETTINGS = {
   "schools.approval": { name: "Check new schools first", about: "A new school waits until someone here approves it. Off, it opens at once." },
@@ -24,7 +24,7 @@ export function createOffice(tenancy, { mailer, siteUrl = "", fetcher = globalTh
   const log = (tx, user, action, target, detail = {}, schoolId = null) => tenancy.audit(tx, { schoolId, actorId: user.id, action, target, detail });
 
   const overview = user => as(user, async tx => {
-    const s = await one(tx, sql`SELECT (SELECT count(*)::int FROM gradepath.schools WHERE status = 'pending') AS waiting, (SELECT count(*)::int FROM gradepath.schools WHERE status = 'active') AS schools,
+    const s = await one(tx, sql`SELECT (SELECT count(*)::int FROM gradepath.schools WHERE status = 'pending') AS waiting, (SELECT count(*)::int FROM gradepath.schools WHERE status = 'reviewing') AS reviewing, (SELECT count(*)::int FROM gradepath.schools WHERE status = 'reviewing' AND checking_by = ${user.id}) AS mine, (SELECT count(*)::int FROM gradepath.schools WHERE status = 'active') AS schools,
       (SELECT count(*)::int FROM gradepath.schools WHERE status = 'suspended') AS suspended, (SELECT count(*)::int FROM gradepath.students WHERE status = 'active') AS students,
       (SELECT count(*)::int FROM gradepath.users) AS users, (SELECT count(*)::int FROM gradepath.users WHERE created > ${now() - 30 * DAY}) AS joined, (SELECT count(*)::int FROM gradepath.support_tickets WHERE status = 'open') AS tickets,
       (SELECT count(*)::int FROM gradepath.support_tickets WHERE status = 'open' AND priority = 'urgent') AS urgent, (SELECT count(*)::int FROM gradepath.centres WHERE status = 'pending') AS centres,
@@ -36,15 +36,15 @@ export function createOffice(tenancy, { mailer, siteUrl = "", fetcher = globalTh
   /* ---------- schools ---------- */
   const schools = (user, query = {}) => as(user, async tx => {
     const { limit, offset } = page(query), status = clean(query.status, 12), kind = clean(query.kind, 30), q = like(query.q);
-    const list = await rows(tx, sql`SELECT s.id, s.name, s.slug, s.kind, s.place, s.status, s.created_at, s.submitted_at, o.email AS owner, count(*) OVER ()::int AS total,
+    const list = await rows(tx, sql`SELECT s.id, s.name, s.slug, s.kind, s.place, s.status, s.created_at, s.submitted_at, c.email AS checker, o.email AS owner, count(*) OVER ()::int AS total,
         (SELECT count(*)::int FROM gradepath.students st WHERE st.school_id = s.id AND st.status = 'active') AS students
-      FROM gradepath.schools s LEFT JOIN LATERAL (SELECT u.email FROM gradepath.school_memberships m JOIN gradepath.users u ON u.id = m.user_id WHERE m.school_id = s.id AND m.role = 'owner' AND m.status = 'active' ORDER BY m.created_at LIMIT 1) o ON true
+      FROM gradepath.schools s LEFT JOIN gradepath.users c ON c.id = s.checking_by LEFT JOIN LATERAL (SELECT u.email FROM gradepath.school_memberships m JOIN gradepath.users u ON u.id = m.user_id WHERE m.school_id = s.id AND m.role = 'owner' AND m.status = 'active' ORDER BY m.created_at LIMIT 1) o ON true
       WHERE (${status} = '' OR s.status = ${status}) AND (${kind} = '' OR s.kind = ${kind}) AND (s.name ILIKE ${q} OR s.slug ILIKE ${q} OR s.place ILIKE ${q} OR o.email ILIKE ${q})
-      ORDER BY (s.status = 'pending') DESC, s.created_at DESC, s.id LIMIT ${limit} OFFSET ${offset}`);
-    return { total: list[0]?.total ?? 0, schools: list.map(s => ({ id: s.id, name: s.name, slug: s.slug, kind: s.kind, place: s.place, status: s.status, owner: s.owner || "", students: s.students, createdAt: num(s.created_at), submittedAt: num(s.submitted_at) })) };
+      ORDER BY (s.status = 'pending') DESC, (s.status = 'reviewing') DESC, s.created_at DESC, s.id LIMIT ${limit} OFFSET ${offset}`);
+    return { total: list[0]?.total ?? 0, schools: list.map(s => ({ id: s.id, name: s.name, slug: s.slug, kind: s.kind, place: s.place, status: s.status, checker: s.checker || "", owner: s.owner || "", students: s.students, createdAt: num(s.created_at), submittedAt: num(s.submitted_at) })) };
   });
   const school = (user, id) => as(user, async tx => {
-    const s = await one(tx, sql`SELECT s.*, r.email AS reviewer FROM gradepath.schools s LEFT JOIN gradepath.users r ON r.id = s.reviewed_by WHERE s.id = ${String(id)}`);
+    const s = await one(tx, sql`SELECT s.*, r.email AS reviewer, c.email AS checker FROM gradepath.schools s LEFT JOIN gradepath.users r ON r.id = s.reviewed_by LEFT JOIN gradepath.users c ON c.id = s.checking_by WHERE s.id = ${String(id)}`);
     if (!s) throw new AppError(404, "School not found.");
     const n = await one(tx, sql`SELECT (SELECT count(*)::int FROM gradepath.students WHERE school_id = ${s.id} AND status = 'active') AS students, (SELECT count(DISTINCT user_id)::int FROM gradepath.school_memberships WHERE school_id = ${s.id} AND status = 'active' AND role IN ('owner', 'admin', 'teacher')) AS staff,
       (SELECT count(*)::int FROM gradepath.campuses WHERE school_id = ${s.id} AND status = 'active') AS campuses, (SELECT count(*)::int FROM gradepath.classes WHERE school_id = ${s.id}) AS classes,
@@ -55,18 +55,44 @@ export function createOffice(tenancy, { mailer, siteUrl = "", fetcher = globalTh
     // tenant_module answers for the school in context; platform rights stay on.
     await tx.execute(sql`SELECT set_config('app.school_id', ${s.id}, true)`);
     const modules = await rows(tx, sql`SELECT m AS module, gradepath.tenant_module(m) AS on, gradepath.tenant_entitled(m) AS included, (SELECT allowed FROM gradepath.school_entitlements e WHERE e.school_id = ${s.id} AND e.module = m) AS own FROM unnest(ARRAY[${sql.join(Object.keys(MODULES).map(m => sql`${m}`), sql`, `)}]::text[]) m`);
-    return { school: { id: s.id, name: s.name, slug: s.slug, kind: s.kind, status: s.status, phone: s.contact_phone, place: s.place, about: s.about, reviewNote: s.review_note, reviewedAt: num(s.reviewed_at), reviewer: s.reviewer || "", createdAt: num(s.created_at), submittedAt: num(s.submitted_at),
+    return { school: { id: s.id, name: s.name, slug: s.slug, kind: s.kind, status: s.status, phone: s.contact_phone, place: s.place, about: s.about, reviewNote: s.review_note, reviewedAt: num(s.reviewed_at), reviewer: s.reviewer || "", review: s.status === "reviewing" ? { by: s.checker || "", mine: s.checking_by === user.id, since: num(s.checking_at) } : null, createdAt: num(s.created_at), submittedAt: num(s.submitted_at),
       students: n.students, staff: n.staff, campuses: n.campuses, classes: n.classes, boxes: n.boxes, lastSyncAt: num(n.synced), lastUsedAt: num(n.used), plan: n.plan || "" },
       people: people.map(p => ({ id: p.id, email: p.email, name: p.display_name, role: p.role })),
       modules: modules.map(m => ({ key: m.module, name: MODULES[m.module].name, about: MODULES[m.module].about, on: m.on, included: m.included, own: m.own })) };
   });
-  /* Approve or refuse a school that is waiting. The owner is told either way, and can correct a refused one. */
+  /* A school being checked, locked so two people can't act on it at once. */
+  const checked = (tx, id) => one(tx, sql`SELECT s.id, s.status, s.checking_by, (SELECT u.email FROM gradepath.users u WHERE u.id = s.checking_by) AS checker FROM gradepath.schools s WHERE s.id = ${String(id)} FOR UPDATE OF s`);
+  const byOther = (s, user) => s.status === "reviewing" && s.checking_by !== null && s.checking_by !== user.id;
+  /* Puts one person's name on a school while they check it, so nobody does the same work or decides behind their back.
+     Another person can take it over; that is recorded. */
+  const review = (user, id, input = {}) => as(user, async tx => {
+    if (!["start", "take_over", "put_back"].includes(input.step)) throw new AppError(400, "Choose what to do with the review.");
+    const s = await checked(tx, id);
+    if (!s) throw new AppError(404, "School not found.");
+    if (!["pending", "reviewing"].includes(s.status)) throw new AppError(409, "This school isn't waiting for a decision. Refresh the page.");
+    if (input.step === "put_back") {
+      if (s.status !== "reviewing" || s.checking_by !== user.id) throw new AppError(409, "You aren't checking this school. Refresh the page.");
+      await tx.execute(sql`UPDATE gradepath.schools SET status = 'pending', checking_by = NULL, checking_at = NULL, updated_at = ${now()} WHERE id = ${s.id}`);
+      await log(tx, user, "school.review_end", s.id, {}, s.id);
+      return { status: "pending" };
+    }
+    if (input.step === "start" && byOther(s, user)) throw new AppError(409, s.checker + " is already checking this school. Refresh the page.");
+    if (s.checking_by !== user.id) {
+      const taken = byOther(s, user);
+      await tx.execute(sql`UPDATE gradepath.schools SET status = 'reviewing', checking_by = ${user.id}, checking_at = ${now()}, updated_at = ${now()} WHERE id = ${s.id}`);
+      await log(tx, user, taken ? "school.review_taken" : "school.review_start", s.id, {}, s.id);
+    }
+    return { status: "reviewing" };
+  });
+  /* Approve or refuse a school that is waiting, or that this person is checking. The owner is told either way, and can correct a refused one. */
   const decide = async (user, id, input = {}) => {
     const approve = input.decision === "approve", note = clean(input.note, 400);
     if (!approve && input.decision !== "reject") throw new AppError(400, "Choose approve or refuse.");
     if (!approve && note.length < 3) throw new AppError(400, "Give a reason. The school's owner will see it.");
     const result = await as(user, async tx => {
-      const s = await one(tx, sql`UPDATE gradepath.schools SET status = ${approve ? "active" : "rejected"}, review_note = ${note}, reviewed_at = ${now()}, reviewed_by = ${user.id}, updated_at = ${now()} WHERE id = ${String(id)} AND status = 'pending' RETURNING id, name, status`);
+      const held = await checked(tx, id);
+      if (held && byOther(held, user)) throw new AppError(409, held.checker + " is checking this school. Take the review over first if they can't finish it.");
+      const s = await one(tx, sql`UPDATE gradepath.schools SET status = ${approve ? "active" : "rejected"}, checking_by = NULL, checking_at = NULL, review_note = ${note}, reviewed_at = ${now()}, reviewed_by = ${user.id}, updated_at = ${now()} WHERE id = ${String(id)} AND status IN ('pending', 'reviewing') RETURNING id, name, status`);
       if (!s) throw new AppError(409, "This school isn't waiting for a decision. Refresh the list.");
       await log(tx, user, approve ? "school.approve" : "school.refuse", s.id, { note }, s.id);
       const owners = await rows(tx, sql`SELECT u.email FROM gradepath.school_memberships m JOIN gradepath.users u ON u.id = m.user_id WHERE m.school_id = ${s.id} AND m.role = 'owner' AND m.status = 'active'`);
@@ -208,5 +234,5 @@ export function createOffice(tenancy, { mailer, siteUrl = "", fetcher = globalTh
     return { tier: input.tier, allowance: input.allowance };
   });
 
-  return { overview, growth: createGrowth(tenancy, { now }), allowances, saveAllowance, schools, school, decide, setModule, planModules, planParts, users, person, suspendUser, signOutUser, sendReset, announcements, announce, withdraw, activity, health, settings, saveSetting, moduleNames: Object.fromEntries(Object.entries(MODULES).map(([k, m]) => [k, m.name])) };
+  return { overview, growth: createGrowth(tenancy, { now }), allowances, saveAllowance, schools, school, decide, review, setModule, planModules, planParts, users, person, suspendUser, signOutUser, sendReset, announcements, announce, withdraw, activity, health, settings, saveSetting, moduleNames: Object.fromEntries(Object.entries(MODULES).map(([k, m]) => [k, m.name])) };
 }

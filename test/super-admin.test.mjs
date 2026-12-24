@@ -188,6 +188,43 @@ test("a new school waits, can't be opened by its owner even by direct SQL, and c
   assert.equal((await office("settings", boss, { key: "schools.approval", on: true })).status, 200);
 });
 
+test("one person checks a new school at a time; others can take over, and its owner sees only that it's being checked", async () => {
+  const person = users["teacher@school.example"], made = (await portal("schools", person, { name: "Review College", slug: "review" })).data.school, at = "schools/" + made.id;
+  const review = (who, step) => office(at + "/review", who, { step }), decide = (who, body) => office(at + "/decision", who, body), seen = async who => (await office(at, who)).data.school;
+  assert.equal((await review(money, "start")).status, 403, "the Billing level can't review");
+  assert.equal((await office(at + "/review", person, { step: "start" })).status, 401);
+  assert.equal((await review(helper, "finish")).status, 400); assert.equal((await office("schools/made-up/review", helper, { step: "start" })).status, 404);
+  assert.equal((await review(helper, "put_back")).status, 409, "nothing to put back yet");
+  const both = await Promise.all([review(helper, "start"), review(boss, "start")]); assert.deepEqual(both.map(r => r.status).sort(), [200, 409], "two people starting together: one wins");
+  const [first, other] = both[0].status === 200 ? [helper, boss] : [boss, helper];
+  assert.equal((await review(first, "start")).status, 200, "starting twice changes nothing");
+  assert.deepEqual([(await seen(first)).review.mine, (await seen(other)).review.mine, (await seen(other)).review.by], [true, false, first.email]);
+  assert.deepEqual((await office("schools?status=reviewing", other)).data.schools.map(s => [s.name, s.checker]), [["Review College", first.email]]);
+  assert.deepEqual([(await office("overview", first)).data, (await office("overview", other)).data].map(o => [o.waiting, o.reviewing, o.mine]), [[0, 1, 1], [0, 1, 0]]);
+  // Its owner sees that it's being checked, never by whom, and can't move it on, even by direct SQL.
+  const own = (await portal("schools", person)).data; assert.equal(own.schools.find(s => s.id === made.id).status, "reviewing"); assert.ok(!JSON.stringify(own).includes(first.email) && !JSON.stringify(own).includes(first.id));
+  assert.ok((await portal(at + "/overview", person)).status >= 400, "a school under review can't be used"); assert.equal((await portal(at + "/reapply", person, { name: "Renamed" })).status, 409);
+  const asOwner = sql => pg.transaction(async tx => { await tx.query("SELECT set_config('app.user_id', $1, true), set_config('app.school_id', $2, true)", [person.id, made.id]); return tx.query(sql); });
+  for (const set of ["status = 'active', checking_by = NULL, checking_at = NULL", "status = 'pending', checking_by = NULL, checking_at = NULL", "checking_at = 5", "checking_by = '" + person.id + "'"]) await assert.rejects(asOwner("UPDATE gradepath.schools SET " + set), /Only GradePath/, set);
+  // Nobody else decides behind the checker's back.
+  for (const body of [{ decision: "approve" }, { decision: "reject", note: "Not yet" }]) { const r = await decide(other, body); assert.equal(r.status, 409); assert.ok(r.data.error.includes(first.email)); }
+  assert.equal((await review(other, "put_back")).status, 409); assert.equal((await office(at + "/status", boss, { status: "suspended", reason: "x" })).status, 409);
+  assert.equal((await review(other, "take_over")).status, 200); assert.equal((await decide(first, { decision: "approve" })).status, 409, "the first person no longer holds it");
+  assert.equal((await review(other, "put_back")).status, 200); assert.equal((await seen(other)).status, "pending"); assert.equal((await seen(other)).review, null);
+  // If the checker's account is deleted, the school isn't stuck.
+  assert.equal((await review(first, "start")).status, 200); await owner("UPDATE gradepath.schools SET checking_by = NULL WHERE id = $1", [made.id]);
+  assert.deepEqual((await seen(other)).review.by, ""); assert.equal((await review(other, "start")).status, 200);
+  assert.equal((await decide(other, { decision: "reject", note: "Add a phone number" })).status, 200);
+  const [row] = await owner("SELECT status, checking_by, checking_at, reviewed_by FROM gradepath.schools WHERE id = $1", [made.id]); assert.deepEqual(row, { status: "rejected", checking_by: null, checking_at: null, reviewed_by: other.id });
+  assert.equal((await review(other, "start")).status, 409, "a refused school isn't waiting");
+  assert.equal((await portal(at + "/reapply", person, { name: "Review College", phone: "0803 111 2222" })).data.school.status, "pending");
+  assert.equal((await review(first, "start")).status, 200); assert.equal((await decide(first, { decision: "approve" })).status, 200); assert.equal((await portal(at + "/overview", person)).status, 200);
+  // The school's own log says GradePath did it; GradePath's log says who.
+  const log = await portal(at + "/activity", person); assert.equal(log.status, 200, JSON.stringify(log.data));
+  const ours = log.data.entries.filter(e => /^school\.(review|approve|refuse)/.test(e.action)); assert.equal(ours.length, 8); assert.ok(ours.every(e => e.actor === "GradePath")); assert.ok(!JSON.stringify(log.data).includes("@gp.example"));
+  assert.ok((await office("activity?area=school", boss)).data.entries.some(e => e.action === "school.review_taken" && e.by === other.email));
+});
+
 test("plans and per-school choices decide which modules a school has; JAMB practice never depends on them", async () => {
   const school = users.school, who = users["owner@school.example"], off = async () => (await portal("schools/" + school.id + "/overview", who)).data.modulesOff;
   assert.ok(!(await off()).includes("finance"));
@@ -267,7 +304,7 @@ test("everything done here is recorded, health tells the truth, and every read p
   assert.equal((await office("activity", helper)).status, 403);
   const health = (await office("health", boss)).data.checks, state = Object.fromEntries(health.map(c => [c.name, c.state]));
   assert.equal(state["Database version"], "ok"); assert.equal(state.Email, "off"); assert.equal(state["Student site"], "off");
-  const o = (await office("overview", boss)).data; assert.equal(o.schools, 3); assert.equal(o.users, 9);
+  const o = (await office("overview", boss)).data; assert.equal(o.schools, 4); assert.equal(o.users, 9);
   for (const path of ["growth", "schools", "schools/" + users.school.id, "centres", "users", "users/" + boss.id, "tickets", "announcements", "plans", "customers", "revenue", "settings", "allowances", "staff"]) { const r = await office(path, boss); assert.equal(r.status, 200, path + " " + r.data.error); }
   assert.ok(!JSON.stringify((await office("staff", boss)).data).match(/totp|secret|hash/));
 });

@@ -47,7 +47,7 @@
   /* A school GradePath hasn't opened: say why, and let the owner correct a refused one. */
   function notOpen(school) {
     const refused = school.status === "rejected", owner = school.roles.includes("owner"), box = $("sa-waiting");
-    const text = { pending: "GradePath is checking " + school.name + ". You can use it as soon as it's approved. You don't need to do anything.", suspended: school.name + " is suspended. Write to GradePath from Your account, Help.", closed: school.name + " is closed.",
+    const text = { pending: school.name + " is waiting for GradePath to check it. You can use it as soon as it's approved. You don't need to do anything.", reviewing: "GradePath is checking " + school.name + " now. We may get in touch with you. You can use it as soon as it's approved.", suspended: school.name + " is suspended. Write to GradePath from Your account, Help.", closed: school.name + " is closed.",
       rejected: "GradePath couldn't open " + school.name + " yet." + (owner ? " Correct the details below and send them again." : "") };
     box.replaceChildren(Object.assign(document.createElement("p"), { textContent: text[school.status] || "This school isn't open." }));
     if (refused && school.reviewNote) box.append(Object.assign(document.createElement("p"), { textContent: "Reason: " + school.reviewNote }));
@@ -61,7 +61,7 @@
     show("sa-waiting", false); if (schools.length) show("sa-create", false);
     if (current.status !== "active") {
       show("sa-school", false); records = null;
-      $("sa-role").hidden = false; $("sa-role").textContent = { pending: "waiting for approval", rejected: "needs changes" }[current.status] || current.status;
+      $("sa-role").hidden = false; $("sa-role").textContent = { pending: "waiting for approval", reviewing: "being checked", rejected: "needs changes" }[current.status] || current.status;
       document.dispatchEvent(new CustomEvent("gradepath-school", { detail: null }));
       notOpen(current);
       return;

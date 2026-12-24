@@ -32,7 +32,7 @@ export function markChanges(before, after, names) {
 }
 
 /* What GradePath's own staff do to a school, centre or account, as opposed to what a school does itself. */
-const OWN_AREAS = ["platform", "account", "support"], OWN = ["school.approve", "school.refuse", "school.suspend", "school.reactivate", "school.entitlement", "billing.plan", "billing.plan_modules", "billing.suspend", "billing.unsuspend",
+const OWN_AREAS = ["platform", "account", "support"], OWN = ["school.approve", "school.refuse", "school.review_start", "school.review_taken", "school.review_end", "school.suspend", "school.reactivate", "school.entitlement", "billing.plan", "billing.plan_modules", "billing.suspend", "billing.unsuspend",
   "announcement.publish", "announcement.withdraw", "centre.approved", "centre.rejected", "centre.suspended"];
 export const isOwnAction = action => OWN_AREAS.includes(action.split(".")[0]) || OWN.includes(action);
 export const ownAction = column => sql`(split_part(${column}, '.', 1) IN (${inList(OWN_AREAS)}) OR ${column} IN (${inList(OWN)}))`;

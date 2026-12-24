@@ -11,7 +11,7 @@ export const schools = gradepath.table("schools", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),
   slug: text("slug").notNull().unique(),
-  status: text("status", { enum: ["active", "suspended", "closed"] }).notNull().default("active"),
+  status: text("status", { enum: ["pending", "reviewing", "active", "rejected", "suspended", "closed"] }).notNull().default("active"),
   createdBy: text("created_by"),
   createdAt: ms("created_at").notNull(),
   updatedAt: ms("updated_at").notNull()
