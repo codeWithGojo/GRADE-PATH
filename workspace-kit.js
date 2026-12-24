@@ -172,5 +172,12 @@
   const levels = kind => LEVELS.filter(([value]) => value === "OTHER" || (LEVELS_OF[kind] || /./).test(value));
   const levelName = value => LEVELS.find(([v]) => v === value)?.[1] ?? value;
 
-  window.GradePathKit = { levels, levelName, h, api, money, when, date, today, percent, words, tag, button, status, act, form, table, stats, more, heading, tabs, secret, onPage, gate, openFile, fileButtons };
+  /* Prints one part of the page and leaves the rest off the paper. */
+  function printOnly(box) {
+    box.classList.add("ac-print-target"); document.body.classList.add("ac-printing");
+    window.addEventListener("afterprint", () => { document.body.classList.remove("ac-printing"); box.classList.remove("ac-print-target"); }, { once: true });
+    window.print();
+  }
+
+  window.GradePathKit = { printOnly, levels, levelName, h, api, money, when, date, today, percent, words, tag, button, status, act, form, table, stats, more, heading, tabs, secret, onPage, gate, openFile, fileButtons };
 })();

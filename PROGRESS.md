@@ -2,7 +2,16 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: GradePath 2.0, Phase 4 Super Admin (24 Dec 2026)
+## Latest checkpoint: GradePath 2.0, Phase 3d staff and payroll (24 Dec 2026)
+- **Branch:** `feat/phase-3d-payroll`. Not merged, not live.
+- **Done:** staff leave, teaching workload, salaries, payroll and payslips; a Payroll Officer role; two optional modules. See `docs/STAFF_AND_PAYROLL.md`.
+- **Database:** migration 020 is tested on PGlite, up and down. **Not in production and not rehearsed on Neon.** It must go in before this code. The Neon project is at
+  its 10-branch limit, so one old branch has to be freed before a backup (ask the owner).
+- **Checked:** lint 241 files, build, 337 site tests, `e2e-payroll` and `e2e-finance`. **Not checked:** Neon, load, screen readers.
+- **Overnight, at the owner's request ("build all and don't stop till you are done"):** the remaining phases follow, each on its own branch cut from the one before.
+- **Exact next step:** Phase 3e, the School Box online app, on `feat/phase-3e-school-app`.
+
+## Earlier checkpoint: GradePath 2.0, Phase 4 Super Admin (24 Dec 2026)
 - **Branch:** `feat/phase-4-super-admin`, cut from `feat/phase-3c-finance`. **Merged into `main` (`ae4d9de`) with 3a to 3c and live on 24 Dec** at the owner's request. The separate Super Admin app is not deployed. Built before 3d at the owner's request.
 - **Done:** Super Admin as its own program (`admin/`, `npm run super-admin`) with its own cookie, authenticator codes, short sessions and three staff levels;
   school approval; support tickets; account suspension; announcements; modules by plan or school; health; activity log; settings. The old admin cards and

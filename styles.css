@@ -561,6 +561,10 @@ meter::-moz-meter-bar { background: var(--accent); }
 .ws-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
 .ws-row .field { flex: 1 1 180px; max-width: 320px; }
 .ws-narrow { max-width: 320px; }
+.pay-lines { display: grid; gap: 10px; }
+.pay-line { display: grid; grid-template-columns: minmax(110px, .7fr) minmax(0, 1.4fr) minmax(110px, 1fr) auto; gap: 8px; align-items: center; max-width: 720px; }
+.pay-line > * { min-width: 0; width: 100%; }
+@media (max-width: 560px) { .pay-line { grid-template-columns: 1fr 1fr; padding-bottom: 10px; border-bottom: 1px solid var(--line); } }
 .ws-wide { grid-column: 1 / -1; }
 .ws-check { display: flex; gap: 8px; align-items: center; min-height: 44px; }
 .ws-check input { width: 20px; height: 20px; flex: none; }
