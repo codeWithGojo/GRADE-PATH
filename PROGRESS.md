@@ -3,11 +3,12 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: design pass, Settings, school management in School Box, Super Admin app (25 Dec 2026)
-- **Branch:** `feat/phase-21-design-and-settings`, cut from `feat/phase-20-practice-school`. Committed, not pushed (Vercel's deployment limit), not merged, not live, not released. No database change.
+- **Branch:** `feat/phase-21-design-and-settings`, cut from `feat/phase-20-practice-school`. Merged with phase 20 (`main` = `d1eab52`) and live since 25 Dec 2026; tag `school-box-v0.3.4` released the same day. No database change.
 - **Fault in 0.3.3, fixed here:** the offline study helper in School Box and GradePath Student gives no answers. Phase 18 joined the site's scripts and the helper still looked for them by name; a list added for search tripped it too. `school-box/scripts/check-shared.mjs` now asks the packaged copy a question, and the build stops if it can't answer.
 - **Done:** spacing and wording on every screen, a Settings button in both apps, School management inside School Box for Windows, a Super Admin app for Windows, version 0.3.4. Details, checks and limits: `docs/DESIGN_PASS.md`, `docs/WINDOWS_APPS.md`.
-- **Exact next step:** with the owner's yes, merge into `main`, push once, tag `school-box-v0.3.4`, and check both. Vercel refuses deployments until about 22:10 UTC on 25 Dec 2026; the Windows release doesn't use Vercel.
-- **Open question:** release 0.3.4 now to repair the study helper?
+- **After release:** 451 site and 91 Windows tests and 17 browser scripts passed before the merge, whose code is the same. Live: 25 site files and 3 Super Admin files match, 6 pages at 390 and 1280 px with no errors, Settings keeps a choice, `/school` says accounts aren't open. Installed 0.3.3 copies find 0.3.4 for both apps. The release build asks the packaged helper a question before it packages. **Not checked:** the published installers themselves, a real sign-in.
+- **Exact next step:** nothing that can be built without the owner (`docs/MASTER_PROMPT_AUDIT.md`). Push this note with the next piece of work, to save a Vercel deployment.
+- **Open question:** none.
 
 ## Earlier checkpoint: a practice school, and the position students see (24 Dec 2026)
 - **Branch:** `feat/phase-20-practice-school`, cut from `feat/phase-19-windows-0.3.3`. Committed, not pushed (Vercel's deployment limit), not merged, not live. No database change.
