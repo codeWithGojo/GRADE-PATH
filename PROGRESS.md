@@ -2,7 +2,15 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: import and export built (24 Dec 2026)
+## Latest checkpoint: growth figures, and old values in the logs (24 Dec 2026)
+- **Branch:** `feat/phase-14-growth-and-history`, cut from `feat/phase-13-import-export`. Not merged, not live. No database change.
+- **Done:** a Growth page in Super Admin (joined, used, came back, quiet schools); both activity logs say what a value was before, including changed marks. Super Admin never gets a school's values. Details and limits: `docs/GROWTH_AND_HISTORY.md`.
+- **Found and fixed on the way:** the school log showed an internal code for the term and nothing under About for scores; growth took 7.6 s with 300,000 records (now about 2.5 s).
+- **Checked:** 429 site tests (9 new), lint, build, all 15 browser scripts. Three (`e2e-pages`, `e2e-payroll`, `e2e-institutions`) timed out loading pages while a speed test was using the PC, and passed when run again without it. **Not checked:** speed on Neon; School Box tests weren't run, as nothing there changed.
+- **Exact next step:** with the owner's yes, merge into `main` and check both live sites. After that, gap 7 in `docs/MASTER_PROMPT_AUDIT.md`: school trends over time, and fees by programme.
+- **Open question:** merge and go live?
+
+## Earlier checkpoint: import and export built (24 Dec 2026)
 - **Branch:** `feat/phase-13-import-export`, cut from `fix/phone-switch-highlight`. Merged (`main` = `9ce421c`) and live since 24 Dec 2026, hidden until school accounts are on. Needs migration 027, in production since 24 Dec 2026 after a rehearsal and the backup `pre-027-20261224` (`docs/RELEASE_027.md`).
 - **Done:** students and staff from Excel or CSV with a preview, problems by row, and safe updates; staff invites carry the person's record; downloads by role in Excel or CSV, or all in one file. It replaces the paste box on Students.
   Details and limits: `docs/IMPORT_EXPORT.md`.

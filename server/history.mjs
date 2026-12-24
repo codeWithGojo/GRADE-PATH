@@ -52,8 +52,17 @@ const blank = value => Object.fromEntries(Object.keys(value).map(k => [k, null])
 /* Super Admin sees that a school changed something and which part, never the values: those belong to the school. */
 export const withoutValues = entry => ({ facts: entry.facts, changed: entry.changed.map(c => ({ name: c.name })), marks: [] });
 
+/* Entries about scores and results keep the term's id; people read its name. */
+async function nameTerms(tx, schoolId, entries) {
+  const ids = [...new Set(entries.map(e => e.facts.term).filter(t => typeof t === "string" && t))];
+  if (!ids.length) return entries;
+  const names = new Map((await rows(tx, sql`SELECT t.id, gradepath.term_name(t.school_id, t.number) || ', ' || s.name AS name FROM gradepath.terms t JOIN gradepath.academic_sessions s ON s.id = t.session_id WHERE t.school_id = ${schoolId} AND t.id IN (${inList(ids)})`)).map(t => [t.id, t.name]));
+  return entries.map(e => names.has(e.facts.term) ? { ...e, facts: { ...e.facts, term: names.get(e.facts.term) } } : e);
+}
+
 /* Turns the ids inside a school's changes into names, for someone who may read that school's log. */
-export async function nameChanges(tx, schoolId, entries) {
+export async function nameChanges(tx, schoolId, list) {
+  const entries = await nameTerms(tx, schoolId, list);
   const ids = [...new Set(entries.flatMap(e => [...e.changed.filter(c => /Id$/.test(c.name)).flatMap(c => [c.from, c.to]), ...e.marks.map(m => m[0])]).filter(v => typeof v === "string" && v))];
   if (!ids.length) return entries.map(e => ({ ...e, marks: [] }));
   const found = await rows(tx, sql`SELECT id, name FROM gradepath.campuses WHERE school_id = ${schoolId} AND id IN (${inList(ids)}) UNION ALL SELECT id, name FROM gradepath.departments WHERE school_id = ${schoolId} AND id IN (${inList(ids)})

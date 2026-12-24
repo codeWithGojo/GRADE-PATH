@@ -27,6 +27,7 @@ The database refuses to remove the last Super Admin or to let anyone change thei
 | Page | Notes |
 |---|---|
 | Overview | What is waiting, and totals |
+| Growth | Twelve months of new accounts, use, who came back and quiet schools (`docs/GROWTH_AND_HISTORY.md`) |
 | Schools | Search, filter, profile; approve or refuse with a reason; suspend; modules for one school |
 | CBT centres | The review that used to be on the student site |
 | Support | Tickets people write from Your account, Help. Staff notes are hidden from them by the database |
@@ -34,7 +35,7 @@ The database refuses to remove the last Super Admin or to let anyone change thei
 | Plans and income | Prices, limits, trials, and which modules a plan includes |
 | Announcements | Up to 90 days, for everyone or school staff; shown on the student site |
 | Health | Student site, database, database version, email, payments, School Boxes, late tickets |
-| Activity | Every recorded change. Nobody can edit it |
+| Activity | Every recorded change, with old and new values for changes made here. A school's own values are never shown. Nobody can edit it |
 | Settings | Check new schools first; new accounts; support messages; Study Pal allowances |
 
 It shows counts and account details. It doesn't show results, student records, messages between schools and parents, or salaries.

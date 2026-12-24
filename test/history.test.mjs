@@ -101,7 +101,7 @@ test("a changed mark is on record with its old value, and only for people who ma
   const parts = (await academics.overview?.(owner, school.id))?.components ?? (await tenancy.withContext({ userId: owner.id, schoolId: school.id }, async tx => (await tx.execute(sql`SELECT id, name FROM gradepath.assessment_components WHERE status = 'active' ORDER BY position`)).rows));
   const [first, exam] = parts, save = (score, componentId = first.id) => academics.saveScores(owner, school.id, { classId: ids.gold, subjectId: ids.maths, entries: [{ studentId: ids.ada, componentId, score }] });
   await save(12); assert.equal((await latest("scores.save")).marks.length, 0);
-  NOW += 1000; await save(25); const entry = await latest("scores.save"); assert.deepEqual(entry.marks, [{ student: "Ada Obi-Eze", item: "Test", from: 12, to: 25 }]); assert.equal(entry.detail.marksChanged, 1);
+  NOW += 1000; await save(25); const entry = await latest("scores.save"); assert.deepEqual(entry.marks, [{ student: "Ada Obi-Eze", item: "Test", from: 12, to: 25 }]); assert.equal(entry.detail.marksChanged, 1); assert.match(entry.detail.term, /2026\/2027/); assert.equal(entry.target, "SS1 Gold, Mathematics");
   NOW += 1000; await save(""); assert.deepEqual((await latest("scores.save")).marks, [{ student: "Ada Obi-Eze", item: "Test", from: 25, to: null }]);
   NOW += 1000; await save(40, exam.id); await save(40, exam.id); assert.equal((await latest("scores.save")).marks.length, 0);
   const seen = (await f.access.activity(watcher, school.id, {})).entries.filter(e => e.action === "scores.save"); assert.ok(seen.length >= 4); assert.ok(seen.every(e => e.marks.length === 0)); assert.ok(seen.some(e => e.detail.marksChanged === 1));

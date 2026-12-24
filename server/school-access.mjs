@@ -219,11 +219,11 @@ export function createAccess(kit) {
     const wanted = /^[a-z_]{2,20}$/.test(area) ? area : "";
     return tenancy.mayWide(user.id, schoolId, "audit.view", async (tx, _roles, access) => {
       const list = await rows(tx, sql`SELECT a.id, a.action, a.target, a.detail, a.at, a.actor_id, coalesce(nullif(p.full_name, ''), nullif(u.display_name, ''), u.email) AS actor,
-          coalesce(nullif(tp.full_name, ''), nullif(tu.display_name, ''), s.full_name, k.name, c.name, g.full_name, tu.email) AS target_name
+          coalesce(nullif(tp.full_name, ''), nullif(tu.display_name, ''), s.full_name, k.name || coalesce(', ' || sb.name, ''), c.name, g.full_name, tu.email) AS target_name
         FROM gradepath.audit_log a LEFT JOIN gradepath.users u ON u.id = a.actor_id LEFT JOIN gradepath.staff_profiles p ON p.user_id = a.actor_id AND p.school_id = a.school_id
         LEFT JOIN gradepath.staff_profiles tp ON tp.user_id = a.target AND tp.school_id = a.school_id
         LEFT JOIN gradepath.school_memberships tm ON tm.user_id = a.target AND tm.school_id = a.school_id AND tm.role IN ('owner', 'admin', 'teacher') AND tm.status <> 'removed' LEFT JOIN gradepath.users tu ON tu.id = tm.user_id
-        LEFT JOIN gradepath.students s ON s.id = a.target AND s.school_id = a.school_id LEFT JOIN gradepath.classes k ON k.id = a.target AND k.school_id = a.school_id
+        LEFT JOIN gradepath.students s ON s.id = a.target AND s.school_id = a.school_id LEFT JOIN gradepath.classes k ON k.id = split_part(a.target, '/', 1) AND k.school_id = a.school_id LEFT JOIN gradepath.subjects sb ON sb.id = split_part(a.target, '/', 2) AND sb.school_id = a.school_id
         LEFT JOIN gradepath.campuses c ON c.id = a.target AND c.school_id = a.school_id LEFT JOIN gradepath.guardians g ON g.id = a.target AND g.school_id = a.school_id
         WHERE a.school_id = ${schoolId} ${at ? sql`AND (a.at, a.id) < (${at}::bigint, ${id})` : sql``} ${wanted ? sql`AND split_part(a.action, '.', 1) = ${wanted}` : sql``} ${person ? sql`AND a.actor_id = ${clean(person, 64)}` : sql``}
         ORDER BY a.at DESC, a.id DESC LIMIT 101`);
