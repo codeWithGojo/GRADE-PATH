@@ -1,0 +1,35 @@
+# The new master prompt against what exists (24 Dec 2026)
+
+The prompt asks for an audit first, then only what is missing. Most of it is built and live. Statuses come from the code: "Missing" means a search of the server,
+the pages and the migrations found nothing. School features are live but switched off (`GRADEPATH_SCHOOLS`).
+
+## Missing or partly built, in the order I suggest
+
+| # | Prompt | Gap | Status |
+|---|---|---|---|
+| 1 | 6.5 | **Double-entry accounting**: chart of accounts, ledger, journals that must balance, trial balance, income statement, balance sheet, cash flow, payables, closing a period. Today there is an income and spending statement, budgets, approvals and reversals, but no ledger | Missing |
+| 2 | 8 | **Approval Centre**: one place for results, money, leave and payroll. Each has its own working approval page today. Student requests have none | Partly |
+| 3 | 9 | **Document Centre**: transcripts, letters, certificates, templates and versions. Report cards, receipts and payslips exist | Partly |
+| 4 | 10 | **Global search** across what a person may see | Missing |
+| 5 | 5.3 | **Import and export**: students can be added in bulk (2,000 at a time). No Excel, no staff import, no bulk update, no whole-school export | Partly |
+| 6 | 12.7, 12.8 | Growth, use and retention over time in Super Admin; the value before a change in the activity log | Partly |
+| 7 | 5.4, 6.1 | School trends over time; fees by programme | Partly |
+| 8 | 10, 11 | Notification choices for staff (guardians have one); rearranging Today | Partly |
+| 9 | 12.3 | An "under review" step for new schools (pending, active, rejected, suspended and closed exist) | Partly |
+| 10 | 12.4, 14 | Basic, Professional and Enterprise: the machinery works; prices are the owner's | Blocked |
+| 11 | 13.2 | Questions: 2,528 written, 0 approved by a teacher | Blocked |
+| 12 | 10 | Email key, SMS provider, longer backups | Blocked |
+
+Library, transport, hostel, clinic and welfare are "may include", so they are not planned.
+
+## The 25 acceptance tests
+
+- **Met (18):** 1 to 9, 14 (students only), 15 to 21 and 24. Item 22 was tightened today by migration 024. All were tested on this PC; real schools haven't used them.
+- **Not met:** 10 and 11 (double entry and full financial statements).
+- **Partly:** 12 (approvals work, but in separate pages), 13 (some documents only), 25 (deployed and checked, except a real sign-in).
+- **22 and 23:** met on this PC and in the database rules up to 023 in production. 024 is not in production yet.
+
+## Where the prompt and the project differ
+
+- "Do not introduce AI functionality": nothing new is added. The existing Study Pal stays, because the prompt also says to keep student features.
+- The prompt puts accounting in its Phase 3. The project's phases 1 to 7 are finished, so the missing parts become phases 9 onwards, one branch each.

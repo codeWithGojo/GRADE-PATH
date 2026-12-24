@@ -2,7 +2,21 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: GradePath 2.0, Phase 7 released (24 Dec 2026)
+## Latest checkpoint: memberships and accounts made private (24 Dec 2026)
+- **Branch:** `feat/phase-8-membership-privacy`, cut from `feat/phase-7-release`. Pushed, not merged, not live.
+- **Done:** migration 024. Only staff of a school can list who works there. An account is visible to its owner, to people of the same school, centre or organisation, to GradePath
+  staff, and to sign-in itself; nobody changes accounts from inside a school. Outsiders can no longer add themselves to a school as a parent or student in raw SQL.
+- **Traps handled:** hiding members would have made every school look new, so any outsider could have become its owner; and a hidden account would have looked deleted, which unlocks
+  locked marks. Small lookups answer those two questions truthfully. Neon's owner isn't a superuser, so `SET app.platform` can't be written on a function there: they switch and restore inside.
+- **Fixed on the way (already live before today):** when a lost connection returned, My school and similar pages redrew themselves and closed a mock being written. Answers were kept.
+- **Checked:** 361 site tests, lint, build, all 9 browser scripts, the undo, the 2,000-student load check, and 100,000 accounts (lookups 1 to 14 ms, before under 1).
+  **Not checked:** Neon, the School Box Windows app (not touched).
+- **Limits:** staff of one school can still read each other's whole account row in raw SQL, password hash included, because sign-in uses the same database login.
+- **New master prompt compared with the code:** `docs/MASTER_PROMPT_AUDIT.md`. The largest gap is double-entry accounting.
+- **Open:** apply 024 on Neon (rehearse, back up, apply; the code works with or without it, only Super Admin's version check differs), then merge. The connection fix needs the merge alone.
+- **Exact next step:** with the owner's yes, rehearse 024 on the Neon copy.
+
+## Earlier checkpoint: GradePath 2.0, Phase 7 released (24 Dec 2026)
 - **Branch:** `feat/phase-7-release`, cut from `feat/phase-6-quality`. It holds every branch since 3d. Documents only on top of Phase 6.
 - **Done:** the release plan (`docs/RELEASE_020_023.md`) and the completion report (`docs/COMPLETION_REPORT.md`: 27 of 39 features fully built).
   Today's live code was tested against a database at 023: only school features and version checks fail, so the database can safely go first.
