@@ -69,6 +69,7 @@
       ["", d => button("Open", e => act(line, () => show(d.id), "", e.currentTarget).then(ok => ok && detail.scrollIntoView({ block: "nearest" })), "quiet")]], data.documents, { caption: "Issued documents", empty: chosen.q || chosen.kind ? "Nothing matches." : "Nothing issued yet." })),
       h("div", { className: "actions" }, [chosen.offset > 0 && button("Newer", () => turn(Math.max(0, chosen.offset - 50))), data.next !== null && button("Older", () => turn(data.next))].filter(Boolean)));
     const refresh = async () => { draw(await api(query())); return true; }, turn = offset => { chosen.offset = offset; return act(line, refresh, ""); };
+    const w = window.GradePathShell?.wanted("documents"); if (w) { await show(w.id); detail.dataset.record = w.id; }
     const can = first.can, choices = [can.students && ["For students", templates.filter(t => t.about === "student")], can.staff && ["For staff", templates.filter(t => t.about === "staff")]].filter(x => x && x[1].length), records = [can.transcripts && ["transcript", "Academic transcript"], can.statements && ["statement", "Statement of account"]].filter(Boolean);
 
     if (choices.length || records.length) {

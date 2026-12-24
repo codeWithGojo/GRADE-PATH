@@ -193,7 +193,7 @@
     for (const id of ["sa-class-department", "sa-subject-department"]) { show(id + "-field", records.departments.length > 0); $(id).replaceChildren(option("", "None"), ...records.departments.map(d => option(d.id, d.name))); }
     $("sa-class-teacher").replaceChildren(...teacherOptions());
     $("sa-class-list").replaceChildren(...records.classes.map(c => {
-      const item = node("li"); item.append(node("strong", className(c)), " · " + levelName(c.level) + " · " + c.students + " students · form teacher: " + staffName(c.formTeacherId) + (c.status === "archived" ? " · archived" : ""));
+      const item = node("li"); item.dataset.record = c.id; item.append(node("strong", className(c)), " · " + levelName(c.level) + " · " + c.students + " students · form teacher: " + staffName(c.formTeacherId) + (c.status === "archived" ? " · archived" : ""));
       const subjectsLine = node("p", c.subjects.length ? "Subjects: " + c.subjects.map(link => subjectName(link.subjectId) + (link.teacherId ? " (" + staffName(link.teacherId) + ")" : "")).join(", ") : "No subjects yet.", { className: "help" });
       item.append(subjectsLine);
       if (academics) {
@@ -263,7 +263,7 @@
     const classId = $("sa-student-filter").value;
     const list = (await api(path("/students" + (classId ? "?classId=" + encodeURIComponent(classId) : "")))).students;
     const row = s => {
-      const tr = node("tr");
+      const tr = node("tr"); tr.dataset.record = s.id;
       tr.append(node("td", s.admissionNo), node("td", s.fullName + (s.gender ? " (" + s.gender + ")" : "")));
       const classCell = node("td"), actions = node("td");
       if (many) classCell.append(node("span", campusName(s.campusId), { className: "help" }), " ");

@@ -18,6 +18,7 @@ import { createAccounting } from "./accounting.mjs";
 import { createLook } from "./look.mjs";
 import { createDocuments } from "./documents.mjs";
 import { createJamb } from "./jamb.mjs";
+import { createSearch } from "./search.mjs";
 
 const HOUR = 3_600_000;
 const UPLOAD = 2_900_000; // a 2 MB file as base64, plus its details
@@ -36,7 +37,7 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
   const centre = createApprovalCentre(kit, { results: approvals, money: office, leave, payroll, journals: accounting });
   const look = createLook(kit), jamb = createJamb(kit), documents = createDocuments(kit, { academics, programmes, finance, look }), portal = createPortal(kit, { look, jamb, documents, guardians, academics, attendance, timetable, coursework, finance, programmes, centre });
 
-  const access = createAccess(kit);
+  const access = createAccess(kit), finder = createSearch(kit, { documents });
 
   /* /api/admissions/:slug and /api/applications/(status|documents). No account needed, so limits are per IP address. */
   async function publicRoute({ pathname, method, ip, body, limit }) {
@@ -85,6 +86,7 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
     const write = async (work, size = 5000) => { await limit("school-write-" + user.id, 900, HOUR); return work(await body(size)); };
     return {
       "GET dashboard": () => portal.dashboard(user, schoolId),
+      "POST search": async () => { await limit("school-search-" + user.id, 3000, HOUR); return finder.search(user, schoolId, await body(500)); },
       // How the school is set up, and who may do what
       "GET look": () => look.get(user, schoolId),
       "POST look": () => write(input => look.save(user, schoolId, input), 160_000),
@@ -272,5 +274,5 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
     };
   }
 
-  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, office, portal, access, programmes, approvals, centre, leave, payroll, jamb, accounting, documents } };
+  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, office, portal, access, programmes, approvals, centre, leave, payroll, jamb, accounting, documents, finder } };
 }

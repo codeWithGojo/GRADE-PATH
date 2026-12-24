@@ -53,12 +53,14 @@ export const buildIndex = () => ({ subjects: slugs().map(slug => {
 }) });
 
 /* The file behind /notes/<name>.json, or null. */
-export const notesFile = name => name === "index" ? buildIndex() : slugs().includes(name) ? buildNotes(name) : null;
+/* Every topic's name, for Ctrl+K. */
+const buildTopics = () => ({ topics: slugs().flatMap(slug => { const notes = buildNotes(slug); return topicsOf(notes).map(t => ({ id: t.id, title: t.title, slug, subject: notes.subject })); }) });
+export const notesFile = name => name === "index" ? buildIndex() : name === "topics" ? buildTopics() : slugs().includes(name) ? buildNotes(name) : null;
 
 export function writeNotes(target) {
   mkdirSync(target, { recursive: true });
   const index = buildIndex();
-  writeFileSync(join(target, "index.json"), JSON.stringify(index));
+  writeFileSync(join(target, "index.json"), JSON.stringify(index)); writeFileSync(join(target, "topics.json"), JSON.stringify(buildTopics()));
   for (const s of index.subjects) writeFileSync(join(target, s.slug + ".json"), JSON.stringify(buildNotes(s.slug)));
   return index.subjects.reduce((n, s) => n + s.topics, 0);
 }

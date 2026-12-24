@@ -40,6 +40,7 @@
   }
 
   async function renderProgrammes(panel, reload, api, info) {
+    const sought = window.GradePathShell.wanted("programmes"); if (sought) chosen.programme = sought.id;
     const data = await api("programmes"), detail = h("div", {}), line = status(), live = data.programmes.filter(p => p.status === "active"), courses = data.courses.filter(c => c.status === "active");
     const show = async id => { chosen.programme = id; detail.replaceChildren(...await programme(await api("programmes/" + id), () => show(id), reload, api, info, courses)); };
     const open = p => button("Open", e => act(line, () => show(p.id), "", e.currentTarget).then(() => detail.scrollIntoView({ block: "nearest" })), "quiet");
@@ -47,7 +48,7 @@
       table([["Programme", p => [h("strong", {}, p.name), p.award ? " " + p.award : "", h("span", { className: "help ws-block" }, [p.code, departmentName(info, p.departmentId), p.levels.join(", ")].filter(Boolean).join(" · "))]], ["Students", p => p.students, { num: 1 }], ["", p => [open(p)]]], live, { caption: "Programmes", empty: "No programmes yet." }), detail);
     if (data.can.manage) panel.append(more("Add a programme", programmeForm(info, null, v => api("programmes", "POST", v).then(p => { chosen.programme = p.id; return reload(); }))));
     panel.append(...heading("Courses", "Every course your institution teaches. Changing a course's units doesn't change results already published."),
-      table([["Code", c => h("strong", {}, c.code)], ["Title", c => c.title], ["Units", c => c.units, { num: 1 }], ["Department", c => departmentName(info, c.departmentId) || "–"]], courses, { caption: "Courses", empty: "No courses yet." }));
+      table([["Code", c => h("strong", {}, c.code)], ["Title", c => c.title], ["Units", c => c.units, { num: 1 }], ["Department", c => departmentName(info, c.departmentId) || "–"]], courses, { record: c => c.id, caption: "Courses", empty: "No courses yet." }));
     if (data.can.manage) {
       panel.append(more("Add a course", courseForm(info, null, v => api("courses", "POST", v).then(reload))));
       const mine = data.courses.filter(c => c.canManage), box = h("div", {});
@@ -98,13 +99,15 @@
     const opens = o => o.can.view || o.can.register || o.can.manage, columns = [["Course", o => [h("strong", {}, o.code), " " + o.title, many.length > 1 ? h("span", { className: "help ws-block" }, o.campus) : ""]], ["Units", o => o.units, { num: 1 }], ["Lecturer", o => o.lecturer || "–"], ["Students", o => o.students ?? "–", { num: 1 }], ["Results", o => tag(o.status === "open" ? "not published" : o.status, o.status === "published" ? "accent" : undefined)],
       ["", o => opens(o) ? [button("Open", e => act(line, () => show(o.id), "", e.currentTarget).then(() => sheet.scrollIntoView({ block: "nearest" })), "quiet")] : ""]];
     panel.append(h("label", { className: "field ws-narrow" }, "Term", pick), h("p", { className: "help" }, data.window ? "Students can choose their courses from " + date(data.window.opensOn) + " to " + date(data.window.closesOn) + "." : "Students can't choose their own courses this term yet."), line.el,
-      mine.length ? [...heading("Courses you teach"), table(columns, mine, { caption: "Courses you teach" }), ...heading("All courses this term")] : null, table(columns, data.offerings, { caption: "Courses this term", empty: "No courses are running this term yet." }), sheet);
+      mine.length ? [...heading("Courses you teach"), table(columns, mine, { caption: "Courses you teach" }), ...heading("All courses this term")] : null, table(columns, data.offerings, { record: o => o.id, caption: "Courses this term", empty: "No courses are running this term yet." }), sheet);
     if (info.wide.includes("courses.register")) panel.append(more("When students can register", form({ submit: "Save dates", keep: true, fields: [{ name: "opensOn", label: "Opens", type: "date", required: true, value: data.window?.opensOn }, { name: "closesOn", label: "Closes", type: "date", required: true, value: data.window?.closesOn }], onsubmit: v => api("registration", "POST", { ...v, termId: chosen.term }).then(reload) })));
     if (manage) {
       const campus = many.length > 1 ? [{ name: "campusId", label: "Campus", type: "select", options: many.map(c => [c.id, c.name]) }] : [], { courses } = await api("programmes");
       panel.append(more("Start courses this term", h("p", { className: "help" }, "Starts every course your programmes take in this part of the year and that isn't running yet."), form({ submit: "Start all planned courses", keep: true, done: r => r.opened ? plural(r.opened, "course") + " started." : "Every planned course is already running.", fields: campus, onsubmit: async v => { const r = await api("offerings", "POST", { ...v, planned: true, termId: chosen.term }); if (r.opened) setTimeout(reload, 900); return r; } }),
         form({ submit: "Start one course", fields: [{ name: "courseId", label: "Course", type: "select", options: courses.filter(c => c.status === "active" && c.canManage).map(c => [c.id, c.code + " " + c.title]) }, { name: "lecturerId", label: "Lecturer", type: "select", options: staff }, ...campus], onsubmit: v => api("offerings", "POST", { ...v, termId: chosen.term }).then(o => { chosen.course = o.id; return reload(); }) })));
     }
+    const sought = window.GradePathShell.wanted("courses");
+    if (sought) { const o = data.offerings.find(x => x.courseId === sought.id); if (!o) line.say(sought.title + " isn't running this term."); else if (opens(o)) chosen.course = o.id; }
     if (data.offerings.some(o => o.id === chosen.course && opens(o))) await show(chosen.course);
   }
 

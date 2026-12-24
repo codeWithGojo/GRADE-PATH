@@ -646,3 +646,16 @@ body:has(:is(#exam, #myschool):not([hidden]) .exam-live .cbt-question) :is(.work
   .gp-paper :is(tr, .gp-paper-sign) { break-inside: avoid; }
   .gp-paper h4 { break-after: avoid; }
 }
+
+/* Search box (finder.js) */
+.find-button { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; } .find-button[hidden] { display: none; }
+.find-button kbd { font: inherit; font-size: .75rem; opacity: .75; }
+.sb-rail .find-button { width: 100%; margin-bottom: 16px; }
+@media (max-width: 899px) { .find-button kbd { display: none; } .sb-rail { grid-template-columns: minmax(0, 1fr) auto auto; } .sb-rail .find-button { width: auto; margin: 0; } }
+.finder { width: min(640px, calc(100vw - 24px)); max-height: min(640px, 84dvh); margin: 8dvh auto auto; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-2); }
+.finder[open] { display: flex; flex-direction: column; gap: 8px; } .finder::backdrop { background: rgb(5 5 6 / .5); }
+.finder-top { display: flex; gap: 8px; } .finder-top input { flex: 1; min-width: 0; min-height: 48px; font-size: 1rem; }
+#finder-list { overflow-y: auto; min-height: 0; } .finder-group { margin: 8px 8px 4px; font-size: .8125rem; font-weight: 600; color: var(--muted); }
+#finder-list [role=option] { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; min-height: 48px; padding: 8px; border-radius: 8px; cursor: pointer; }
+#finder-list [aria-selected=true] { background: var(--surface-2); box-shadow: inset 3px 0 0 var(--accent); }
+.finder p { margin-block: 4px; } @media (hover: none) { .finder-keys { display: none; } }

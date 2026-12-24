@@ -144,6 +144,7 @@
     window.GP.go("topics");
     load("index").then(result => { index = result.subjects; return openSubject(slug, topicId); }).catch(error => host.replaceChildren(problem(error, () => openFrom(slug, topicId))));
   }
+  window.GradePathNotes = { open: openFrom };
   for (const link of document.querySelectorAll("[data-notes-subject]")) link.addEventListener("click", () => openFrom(link.dataset.notesSubject));
 
   /* ---------- Formula library: formulas and laws under their topics ---------- */

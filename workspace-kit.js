@@ -109,13 +109,13 @@
     return Object.assign(el, { inputs, line });
   }
 
-  /* columns: [heading, row => text or node, { num: true }] */
-  function table(columns, list, { empty = "Nothing here yet.", caption } = {}) {
+  /* columns: [heading, row => text or node, { num: true }]. record(row) names each row, so search can show it. */
+  function table(columns, list, { empty = "Nothing here yet.", caption, record } = {}) {
     if (!list.length) return h("p", { className: "empty" }, empty);
     return h("div", { className: "table-wrap", tabIndex: 0, role: "region", "aria-label": caption || columns[0][0] },
       h("table", { className: "ws-table" }, caption ? h("caption", { className: "sr-only" }, caption) : null,
         h("thead", {}, h("tr", {}, columns.map(([text, , o]) => h("th", { scope: "col", className: o?.num ? "num" : "" }, text)))),
-        h("tbody", {}, list.map(row => h("tr", {}, columns.map(([, cell, o]) => { const value = cell(row); return h("td", { className: o?.num ? "num" : "" }, Array.isArray(value) ? value : [value === false ? "" : value ?? ""]); }))))));
+        h("tbody", {}, list.map(row => h("tr", { "data-record": record?.(row) }, columns.map(([, cell, o]) => { const value = cell(row); return h("td", { className: o?.num ? "num" : "" }, Array.isArray(value) ? value : [value === false ? "" : value ?? ""]); }))))));
   }
   const stats = list => h("dl", { className: "ws-stats" }, list.filter(Boolean).map(([label, value, note]) => h("div", {}, h("dt", {}, label), h("dd", {}, String(value)), note ? h("dd", { className: "help" }, note) : null)));
   const more = (summary, ...body) => h("details", { className: "ws-more" }, h("summary", {}, summary), ...body);

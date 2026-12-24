@@ -238,13 +238,18 @@ export function createDocuments(kit, { academics, programmes, finance, look }) {
 
   const brand = (tx, schoolId) => look.brandOf(tx, schoolId);
 
-  const overview = (user, schoolId, q = {}) => inCentre(user, schoolId, async (tx, _roles, access) => {
-    const { limit, offset } = page(q), like = "%" + text(q.q, 60).replace(/[\\%_]/g, "\\$&") + "%", kind = [...KINDS, "transcript", "statement"].includes(q.kind) ? q.kind : "", person = clean(q.personId, 64);
-    // Row security leaves only what this person may see. Naming the kinds keeps out what they see only as a parent or about themselves.
+  // Row security leaves only what this person may see. Naming the kinds keeps out what they see only as a parent or about themselves.
+  async function listed(tx, schoolId, access, where, limit, offset = 0) {
     const seen = [access.can("documents.issue") && sql`(d.about = 'student' AND d.kind IN ('letter', 'certificate'))`, access.can("documents.issue") && access.can("results.view") && sql`d.kind = 'transcript'`,
       access.can("finance.view") && sql`d.kind = 'statement'`, access.can("documents.staff") && access.can("staff.view") && sql`d.about = 'staff'`].filter(Boolean);
-    const list = seen.length ? await rows(tx, sql`${VIEW} FROM gradepath.documents d WHERE d.school_id = ${schoolId} AND (${sql.join(seen, sql` OR `)}) ${kind ? sql`AND d.kind = ${kind}` : sql``} ${person ? sql`AND (d.student_id = ${person} OR d.user_id = ${person})` : sql``}
-      ${like.length > 2 ? sql`AND (d.recipient ILIKE ${like} OR d.number ILIKE ${like} OR d.title ILIKE ${like})` : sql``} ORDER BY d.issued_at DESC, d.id DESC LIMIT ${limit + 1} OFFSET ${offset}`) : [];
+    return seen.length ? rows(tx, sql`${VIEW} FROM gradepath.documents d WHERE d.school_id = ${schoolId} AND (${sql.join(seen, sql` OR `)}) ${where} ORDER BY d.issued_at DESC, d.id DESC LIMIT ${limit} OFFSET ${offset}`) : [];
+  }
+  /* For the school's search: every word must be in the name, the number or the title. */
+  const find = async (tx, schoolId, access, { words, limit }) => (await listed(tx, schoolId, access, sql.join(words.map(w => { const like = "%" + w.replace(/[\\%_]/g, "\\$&") + "%"; return sql`AND (d.recipient ILIKE ${like} OR d.number ILIKE ${like} OR d.title ILIKE ${like})`; }), sql` `), limit)).map(summary);
+
+  const overview = (user, schoolId, q = {}) => inCentre(user, schoolId, async (tx, _roles, access) => {
+    const { limit, offset } = page(q), like = "%" + text(q.q, 60).replace(/[\\%_]/g, "\\$&") + "%", kind = [...KINDS, "transcript", "statement"].includes(q.kind) ? q.kind : "", person = clean(q.personId, 64);
+    const list = await listed(tx, schoolId, access, sql`${kind ? sql`AND d.kind = ${kind}` : sql``} ${person ? sql`AND (d.student_id = ${person} OR d.user_id = ${person})` : sql``} ${like.length > 2 ? sql`AND (d.recipient ILIKE ${like} OR d.number ILIKE ${like} OR d.title ILIKE ${like})` : sql``}`, limit + 1, offset);
     const templates = access.can("documents.issue", "documents.staff", "documents.manage") ? await rows(tx, sql`${TEMPLATES} ORDER BY t.about DESC, t.kind DESC, lower(t.name)`) : [];
     return {
       documents: list.slice(0, limit).map(summary), next: list.length > limit ? offset + limit : null,
@@ -292,5 +297,5 @@ export function createDocuments(kit, { academics, programmes, finance, look }) {
   }
   const own = (user, schoolId, id) => tenancy.inSchool(user.id, schoolId, STAFF, tx => shared(tx, schoolId, { userId: user.id }, id));
 
-  return { overview, people, get, issue, withdraw, replace, share, saveTemplate, setTemplate, templateHistory, shared, own };
+  return { overview, find, people, get, issue, withdraw, replace, share, saveTemplate, setTemplate, templateHistory, shared, own };
 }

@@ -160,5 +160,23 @@
   }
   $("sb-edit").addEventListener("click", () => show("my-menu", { focus: true }));
 
-  window.GradePathShell = { menu, waiting, loadLook, badge, paint };
+  /* ---------- search (Ctrl+K) ---------- */
+  /* The record someone picked. Its page takes it once with wanted(page); anything marked data-record is then brought into view. */
+  let sought = null;
+  const wanted = page => { if (sought?.page !== page) return null; const it = sought; sought = null; return it; };
+  async function openRecord(it) {
+    sought = it; await show(it.page, { focus: true }); sought = null;
+    if (it.page === "roll" && it.find) { const filter = $("sa-student-filter"), box = $("sa-student-find"); box.value = it.find; if (filter.value) { filter.value = ""; filter.dispatchEvent(new Event("change")); } else box.dispatchEvent(new Event("input")); }
+    for (let i = 0; i < 20; i++) {
+      const el = [...document.querySelectorAll("[data-record]")].find(e => e.dataset.record === it.id && e.getClientRects().length);
+      if (el) { if (el.localName === "details") el.open = true; el.tabIndex = -1; el.focus({ preventScroll: true }); el.scrollIntoView({ block: "start" }); return; }
+      await new Promise(done => setTimeout(done, 100));
+    }
+  }
+  const KINDS = { student: "Students", staff: "Staff", guardian: "Parents and guardians", application: "Applications", class: "Classes", programme: "Programmes", course: "Courses", invoice: "Invoices and receipts", document: "Documents" };
+  window.GradePathFinder({ name: "Search School Box", placeholder: "Name, number or page", hint: "Pick a page, or type a name, admission number, invoice or document number.", openers: [$("sb-find")], ready: () => items.length > 0 && !$("sb-app").hidden,
+    pages: () => items.filter(shown).map(i => ({ title: i.label, about: i.group, open: () => show(i.id, { focus: true }) })),
+    records: async q => school ? (await api("search", "POST", { q })).groups.map(g => ({ name: KINDS[g.kind] || g.kind, more: g.more, results: g.results.filter(r => find(r.page)).map(r => ({ ...r, open: () => openRecord(r) })) })) : [] });
+
+  window.GradePathShell = { wanted, menu, waiting, loadLook, badge, paint };
 })();

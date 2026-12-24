@@ -15,7 +15,9 @@
   const className = c => c.name + (info.campuses.length > 1 ? " · " + (info.campuses.find(x => x.id === c.campusId)?.name || "") : "");
   const subjectName = id => info.subjects.find(s => s.id === id)?.name || "Subject";
   const pickClass = (label, value, onchange, first) => { const el = h("select", { onchange: () => onchange(el.value) }, classOptions(first).map(([v, t]) => h("option", { value: v, selected: v === value }, t))); return h("label", { className: "field" }, label, el); };
-  const chosen = {};
+  /* A record someone picked in the search opens once with its page. */
+  const named = (id, el) => { el.dataset.record = id; return el; };
+  const chosen = {}, wanted = (page, open) => { const w = window.GradePathShell.wanted(page); return w ? open(w) : undefined; };
   const can = (...keys) => keys.some(key => info.permissions.includes(key)), on = module => !info.modulesOff.includes(module);
   const openCampuses = () => info.campuses.filter(c => c.status === "active"), manyCampuses = () => openCampuses().length > 1;
   const campusOptions = first => [...(first ? [["", first]] : []), ...openCampuses().map(c => [c.id, c.name])];
@@ -40,7 +42,8 @@
 
   /* ---------- admissions ---------- */
   async function renderAdmissions(panel, reload) {
-    const filter = chosen.applications || "", [setup, list] = await Promise.all([api("admissions"), api("applications?limit=100" + (filter ? "&status=" + filter : ""))]);
+    wanted("admissions", w => { chosen.applications = ""; chosen.applicant = w.find; });
+    const filter = chosen.applications || "", who = chosen.applicant || "", [setup, list] = await Promise.all([api("admissions"), api("applications?limit=100" + (filter ? "&status=" + filter : "") + (who ? "&q=" + encodeURIComponent(who) : ""))]);
     const link = location.origin + "/apply?school=" + setup.slug, line = status();
     panel.append(h("p", { className: "help" }, setup.isOpen ? "Families can apply at " : "Applications are closed. When open, families apply at ", h("a", { href: link }, link)));
     panel.append(more("Admission form settings", form({ submit: "Save settings", keep: true, fields: [
@@ -50,18 +53,18 @@
       { name: "intro", label: "Message to families", type: "textarea", value: setup.intro, max: 1000, wide: true }],
       onsubmit: v => api("admissions", "POST", { ...v, levels: v.levels.split(",").map(x => x.trim()).filter(Boolean) }).then(reload) })));
     const choose = h("select", { onchange: () => { chosen.applications = choose.value; reload(); } }, [["", "All"], ...["submitted", "reviewing", "approved", "rejected", "registered"].map(s => [s, words(s) + " (" + (list.counts[s] || 0) + ")"])].map(([v, t]) => h("option", { value: v, selected: v === filter }, t)));
-    panel.append(h("label", { className: "field ws-narrow" }, "Show", choose), line.el);
+    panel.append(h("label", { className: "field ws-narrow" }, "Show", choose), who && h("p", { className: "help" }, "Showing only " + who + ". ", button("Show all applications", () => { chosen.applicant = ""; reload(); }, "quiet")), line.el);
     if (!list.applications.length) panel.append(h("p", { className: "empty" }, "No applications here."));
     for (const a of list.applications) {
       const decide = (body, done) => event => act(line, () => api("applications/" + a.id, "POST", body), done, event.currentTarget).then(ok => ok && reload());
       const note = h("input", { type: "text", maxLength: 500, "aria-label": "Note to " + a.guardianName, placeholder: "Note to the family (needed to reject)" });
-      panel.append(more(a.fullName + " · " + a.level + " · " + words(a.status),
+      panel.append(named(a.id, more(a.fullName + " · " + a.level + " · " + words(a.status),
         table([["Detail", r => r[0]], ["", r => r[1]]], [["Reference", a.reference], ["Date of birth", date(a.dateOfBirth)], ["Previous school", a.previousSchool || "–"], ["Guardian", a.guardianName + " (" + a.relationship + ")"], ["Contact", a.guardianEmail + " · " + a.guardianPhone], ["Sent", when(a.createdAt)]], { caption: "Application details" }),
         a.documents.length ? table([["Document", d => d.label || d.name], ["Check", d => tag(d.verified)], ["", d => [button("Download", e => act(line, async () => K.openFile(await api("documents/" + d.id)), "Downloaded.", e.currentTarget), "quiet"),
           ...["accepted", "refused"].filter(v => v !== d.verified).map(v => button(v === "accepted" ? "Accept" : "Refuse", e => act(line, () => api("documents/" + d.id, "POST", { verified: v }), "Saved.", e.currentTarget).then(ok => ok && reload()), "quiet"))]]], a.documents, { caption: "Documents" }) : h("p", { className: "help" }, "No documents uploaded."),
         ["submitted", "reviewing"].includes(a.status) ? h("div", { className: "actions" }, note, a.status === "submitted" ? button("Start review", decide({ status: "reviewing" }, "Under review.")) : null, button("Approve", e => decide({ status: "approved", note: note.value }, "Approved.")(e), "primary"), button("Reject", e => decide({ status: "rejected", note: note.value }, "Rejected.")(e))) : null,
         a.status === "approved" ? form({ submit: "Register student", fields: [{ name: "classId", label: "Class", type: "select", options: classOptions("No class yet") }, { name: "admissionNo", label: "Admission number", max: 30, hint: "Leave blank to use the next number" }],
-          done: r => r.student.fullName + " registered as " + r.student.admissionNo + ".", onsubmit: async v => { const r = await api("applications/" + a.id + "/register", "POST", v); if (r.guardian?.invite?.token) panel.prepend(K.secret("Guardian code for " + a.guardianName, r.guardian.invite.token, "Give this to the guardian. They enter it on the Parents page to see " + r.student.fullName + "'s records. It is shown once.")); return r; } }) : null));
+          done: r => r.student.fullName + " registered as " + r.student.admissionNo + ".", onsubmit: async v => { const r = await api("applications/" + a.id + "/register", "POST", v); if (r.guardian?.invite?.token) panel.prepend(K.secret("Guardian code for " + a.guardianName, r.guardian.invite.token, "Give this to the guardian. They enter it on the Parents page to see " + r.student.fullName + "'s records. It is shown once.")); return r; } }) : null)));
     }
   }
 
@@ -70,7 +73,7 @@
     const classId = chosen.students ?? classes()[0]?.id ?? "", line = status();
     const { students } = await api("students" + (classId ? "?classId=" + classId : ""));
     panel.append(h("p", { className: "help" }, "Add or import students under Records above. Here you can open a profile, give a student their own login code, and record promotions and transfers."), pickClass("Class", classId, v => { chosen.students = v; reload(); }, "Every student"), line.el);
-    const profile = h("div", {});
+    const profile = h("div", {}); await wanted("students", async w => { profile.replaceChildren(...studentProfile(await api("profiles/" + w.id), reload, line)); profile.dataset.record = w.id; });
     panel.append(table([["Name", s => s.fullName], ["Number", s => s.admissionNo], ["", s => [button("Open", e => act(line, async () => { profile.replaceChildren(...studentProfile(await api("profiles/" + s.id), reload, line)); profile.scrollIntoView({ block: "nearest" }); }, "", e.currentTarget), "quiet"),
       button("Login code", e => act(line, async () => { const c = await api("students/" + s.id + "/code", "POST"); profile.replaceChildren(K.secret("Login code for " + c.fullName, c.code, "The student signs in to GradePath, opens My school and enters this code. It works once, until " + date(c.expiresAt) + ".")); }, "Code ready below.", e.currentTarget), "quiet")]]], students, { caption: "Students", empty: "No students in this class." }), profile);
     const others = info.sessions.filter(s => s.id !== info.currentTerm?.sessionId), mine = classes().find(c => c.id === classId);
@@ -176,7 +179,7 @@
 
   /* ---------- fees ---------- */
   async function renderFees(panel, reload) {
-    const classId = chosen.fees || "", line = status(), detail = h("div", {});
+    const classId = chosen.fees || "", line = status(), detail = h("div", {}); await wanted("fees", async w => { detail.replaceChildren(invoiceView(await api("invoices/" + w.id), reload)); detail.dataset.record = w.id; });
     const [report, fees, invoices] = await Promise.all([can("finance.report") ? api("fee-report") : null, api("fees"), api("invoices?limit=100" + (classId ? "&classId=" + classId : ""))]);
     panel.append(h("p", { className: "help" }, "Your school's own fees for this term. GradePath doesn't collect this money; you record what families pay you."), report && stats([["Billed", money(report.billed)], ["Paid", money(report.paid)], ["Outstanding", money(report.outstanding)], ["Overdue", money(report.overdue)]]),
       pickClass("Invoices for", classId, v => { chosen.fees = v; reload(); }, "Every class"), line.el,
@@ -211,9 +214,9 @@
           ...(info.departments.length ? [{ name: "departmentId", label: "Department", type: "select", options: departmentOptions("Every department") }] : []), { name: "thisSession", label: "Only for this school session", type: "checkbox" }], onsubmit: v => api("role-holders", "POST", { ...v, userId: p.userId }).then(r => { reload(); return r; }) }) : null,
         d.canEdit && !p.locked && manyCampuses() && p.campusId ? more("Move " + p.name + " to another campus", h("p", { className: "help" }, "Their roles at " + (info.campuses.find(c => c.id === p.campusId)?.name || "this campus") + " move with them. Their classes there need a new teacher."), form({ submit: "Move", done: "Moved.", fields: [{ name: "campusId", label: "New campus", type: "select", options: campusOptions().filter(([id]) => id !== p.campusId) }], onsubmit: v => api("staff/" + p.userId + "/transfer", "POST", v).then(() => refresh()) })) : null].filter(Boolean);
     };
-    for (const p of d.staff) panel.append(more(p.name + (p.jobTitle ? " · " + p.jobTitle : "") + " · " + job(p) + (p.locked ? " · locked out" : ""), p.formClasses.length ? h("p", {}, "Form teacher of " + p.formClasses.join(", ")) : null, h("p", { className: "help" }, p.teaches.length ? "Teaches " + p.teaches.join("; ") : "No subjects assigned."),
+    for (const p of d.staff) panel.append(named(p.userId, more(p.name + (p.jobTitle ? " · " + p.jobTitle : "") + " · " + job(p) + (p.locked ? " · locked out" : ""), p.formClasses.length ? h("p", {}, "Form teacher of " + p.formClasses.join(", ")) : null, h("p", { className: "help" }, p.teaches.length ? "Teaches " + p.teaches.join("; ") : "No subjects assigned."),
       d.canEdit ? form({ submit: "Save record", keep: true, fields: [{ name: "fullName", label: "Full name", value: p.fullName, required: true, max: 80 }, { name: "jobTitle", label: "Job title", value: p.jobTitle, max: 60 }, { name: "staffNo", label: "Staff number", value: p.staffNo, max: 20 }, { name: "phone", label: "Phone", type: "tel", value: p.phone, max: 20 }, { name: "qualification", label: "Qualification", value: p.qualification, max: 120 }, { name: "startedOn", label: "Started", type: "date", value: p.startedOn || "" }, { name: "employmentStatus", label: "Employment", type: "select", value: p.employmentStatus, options: ["active", "on_leave", "suspended", "left"].map(s => [s, words(s)]), hint: "Suspended or left locks them out straight away" },
-        ...(manyCampuses() ? [{ name: "campusId", label: "Home campus", type: "select", value: p.campusId || "", options: campusOptions("Whole school") }] : []), ...(info.departments.length ? [{ name: "departmentId", label: "Department", type: "select", value: p.departmentId || "", options: departmentOptions("None") }] : [])], onsubmit: v => api("directory/" + p.userId, "POST", { campusId: p.campusId, departmentId: p.departmentId, ...v }).then(r => { reload(); return r; }) }) : null, ...access(p)));
+        ...(manyCampuses() ? [{ name: "campusId", label: "Home campus", type: "select", value: p.campusId || "", options: campusOptions("Whole school") }] : []), ...(info.departments.length ? [{ name: "departmentId", label: "Department", type: "select", value: p.departmentId || "", options: departmentOptions("None") }] : [])], onsubmit: v => api("directory/" + p.userId, "POST", { campusId: p.campusId, departmentId: p.departmentId, ...v }).then(r => { reload(); return r; }) }) : null, ...access(p))));
   }
   /* Owner and administrator come first, then the roles they hold. Everyone else is simply staff. */
   const job = p => [...p.roles.filter(r => r !== "teacher").map(r => r === "admin" ? "Administrator" : words(r)), ...new Set((p.access || []).map(a => a.name))].join(", ") || "Staff";

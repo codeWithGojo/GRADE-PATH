@@ -2,7 +2,18 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: Document Centre built (24 Dec 2026)
+## Latest checkpoint: search built, paused at the usage limit (24 Dec 2026)
+- **Branch:** `feat/phase-12-global-search`, cut from `feat/phase-11-document-centre` (not merged either). No database change of its own, but it needs migration 026, like phase 11.
+- **Done:** Ctrl+K in School Box online (pages, students, staff, guardians, applications, classes, programmes, courses, invoices and receipts, documents) and in GradePath Student (pages and study-note topics).
+  `server/search.mjs`, `finder.js`, `test/search.test.mjs`, `scripts/e2e-search.mjs`. It is off during a mock or exam. People without staff access find colleagues by sign-in name, because the database keeps staff files private.
+- **Checked:** 400 site tests, build, lint before the last small fixes, `scripts/e2e-search.mjs`. **Not checked:** the other 12 browser scripts since this change, speed with 20,000 rows, opening results other than a student in a browser.
+- **Exact next step:** run lint and all browser scripts; time search with 20,000 rows; write `docs/SEARCH.md`; give the search field the same border as other fields; update `docs/MASTER_PROMPT_AUDIT.md`.
+- **Then, asked for by the owner:** (1) noticed issues: slow billing for big schools, no notice to parents when a document is shared, "under Records" wording on Student profiles, wide filters in Document Centre;
+  (2) apply the owner's design list (basics, layout, usability, feedback, mobile, PC, accessibility) and the seven pictures to School Box, teacher, student and parent pages: spacing 4/8/16/24/48, one typeface with 2 or 3 weights,
+  neutral base with one accent (keep GradePath red or the school's colour), softer shadows, one radius family, icons only for recognition, everything on a grid. Not started.
+- **Open question:** 026 has not been rehearsed on Neon; the owner has not said yes.
+
+## Earlier checkpoint: Document Centre built (24 Dec 2026)
 - **Branch:** `feat/phase-11-document-centre`, cut from `feat/phase-10-approval-centre`. Pushed, not merged. The code needs migration 026; production is at 025.
 - **Done:** letters, certificates, transcripts and fee statements made from the school's records, with templates, numbers, versions, withdrawing and sharing with students, parents and staff.
   Details and limits: `docs/DOCUMENT_CENTRE.md`.

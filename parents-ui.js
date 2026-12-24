@@ -92,7 +92,7 @@
   async function loadGuardians() {
     const list = (await api(spath("/guardians"))).guardians;
     $("pg-list").replaceChildren(...list.map(g => {
-      const item = node("li");
+      const item = node("li"); item.dataset.record = g.id;
       item.append(node("strong", g.fullName), " · " + g.email + (g.phone ? " · " + g.phone : "") + " · "
         + (g.status === "suspended" ? "suspended" : g.signedUp ? "joined" : g.inviteExpiresAt ? "code valid until " + day(g.inviteExpiresAt) : "code expired"));
       const kids = node("ul");
