@@ -43,7 +43,7 @@ It shows counts and account details. It doesn't show results, student records, m
 **New schools wait.** The database sets a new school to waiting whatever the app sends. The owner can correct a refused school and send it again.
 Schools that already exist aren't changed.
 
-**Under review** (migration 029, `docs/RELEASE_029.md`; not live yet). Anyone who can approve schools can start a review, which puts their name on the school.
+**Under review** (migration 029, `docs/RELEASE_029.md`; live since 24 Dec 2026). Anyone who can approve schools can start a review, which puts their name on the school.
 Until they finish, only they can approve or refuse it. They can put it back, or someone else can take it over; both are recorded. If the
 checker's account is deleted, anyone can pick it up. Starting a review isn't required: a waiting school can still be decided at once.
 The owner sees that the school is being checked, not by whom, and gets no email about it. There is no private note while checking: a note goes
