@@ -16,7 +16,7 @@ Each step needs the owner's yes. **Way back:** `026_documents.down.sql`. It dele
 - 83 of 84 live files match the build here. The other is `sw.js`, which differs only in its cache name.
 - Search opens a study note; seven pages fit a 360 px phone; School Box and Super Admin open on sign-in; made-up sign-ins are refused; the Document Centre and search addresses ask for sign-in; no page errors; a visited page opens offline.
 - **Once, minutes after the deployment, the Search button stayed hidden** for 20 seconds. It showed in the next 14 fresh loads. The cause was not found; a shared file failing to arrive would do it, since search steps aside on purpose then.
-- **Fault found:** on phones the red University/Secondary highlight was 36 px tall in a 48 px button. Fixed on `fix/phone-switch-highlight` with a check that fails on the old code; not live yet.
+- **Fault found:** on phones the red University/Secondary highlight was 36 px tall in a 48 px button. Fixed on `fix/phone-switch-highlight` with a check that fails on the old code; live since 24 Dec 2026 (`main` = `d36e566`), where the highlight and button now measure the same on a phone and a computer. Search showed on all 11 loads after that deployment.
 - Not checked: a real sign-in, and Health showing 26.
 
 ## Production (24 Dec 2026)

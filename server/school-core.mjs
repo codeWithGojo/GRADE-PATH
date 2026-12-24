@@ -11,7 +11,7 @@ import {
 import { STAFF, guarded, needAuthority } from "./school-kit.mjs";
 
 const hash = value => createHash("sha256").update(value).digest("hex");
-const INVITE_LIFETIME = 7 * 86_400_000;
+export const INVITE_LIFETIME = 7 * 86_400_000;
 const MAX_IMPORT = 2000;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -22,6 +22,19 @@ const validDate = value => {
   if (!DATE.test(value) || Number.isNaN(Date.parse(value))) throw new AppError(400, "Use dates like 2026-09-14.");
   return value;
 };
+
+export function studentInput(input, index = null) {
+  const where = index === null ? "" : "Row " + (index + 1) + ": ";
+  const admissionNo = normalAdmission(input.admissionNo);
+  const fullName = clean(input.fullName, 80).replace(/\s+/g, " ");
+  const gender = String(input.gender || "").toUpperCase().slice(0, 1);
+  if (!/^[A-Z0-9/-]{2,20}$/.test(admissionNo)) throw new AppError(400, where + "admission numbers use 2–20 letters, digits, / or -.");
+  if (fullName.length < 2) throw new AppError(400, where + "enter the student's full name.");
+  if (!["", "F", "M"].includes(gender)) throw new AppError(400, where + "gender is F, M or blank.");
+  let dateOfBirth = null;
+  try { dateOfBirth = validDate(input.dateOfBirth); } catch { throw new AppError(400, where + "use dates like 2011-03-25."); }
+  return { admissionNo, fullName, gender, dateOfBirth };
+}
 
 export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () => randomUUID(), token = () => randomBytes(24).toString("base64url"), limits = null } = {}) {
   async function currentTerm(tx) {
@@ -213,19 +226,6 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
 
   /* ---------- Students and enrolment ---------- */
 
-  function studentInput(input, index = null) {
-    const where = index === null ? "" : "Row " + (index + 1) + ": ";
-    const admissionNo = normalAdmission(input.admissionNo);
-    const fullName = clean(input.fullName, 80).replace(/\s+/g, " ");
-    const gender = String(input.gender || "").toUpperCase().slice(0, 1);
-    if (!/^[A-Z0-9/-]{2,20}$/.test(admissionNo)) throw new AppError(400, where + "admission numbers use 2–20 letters, digits, / or -.");
-    if (fullName.length < 2) throw new AppError(400, where + "enter the student's full name.");
-    if (!["", "F", "M"].includes(gender)) throw new AppError(400, where + "gender is F, M or blank.");
-    let dateOfBirth = null;
-    try { dateOfBirth = validDate(input.dateOfBirth); } catch { throw new AppError(400, where + "use dates like 2011-03-25."); }
-    return { admissionNo, fullName, gender, dateOfBirth };
-  }
-
   /* Adds students and enrols them in the current session. rows: [{ admissionNo, fullName, gender?, dateOfBirth?,
      classId? | className? }]. All-or-nothing, so a sheet with a mistake changes nothing. */
   async function addStudents(user, schoolId, input = {}) {
@@ -342,7 +342,7 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
   async function listInvites(user, schoolId) {
     return tenancy.may(user.id, schoolId, "staff.manage", tx => tx.select({
       id: schoolInvites.id, email: schoolInvites.email, role: schoolInvites.role, roleId: schoolInvites.roleId, campusId: schoolInvites.campusId, expiresAt: schoolInvites.expiresAt,
-      createdAt: schoolInvites.createdAt, acceptedAt: schoolInvites.acceptedAt, revokedAt: schoolInvites.revokedAt
+      name: sql`coalesce(${schoolInvites.details} ->> 'full_name', '')`, createdAt: schoolInvites.createdAt, acceptedAt: schoolInvites.acceptedAt, revokedAt: schoolInvites.revokedAt
     }).from(schoolInvites).orderBy(asc(schoolInvites.createdAt)));
   }
 
@@ -376,6 +376,10 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
         .onConflictDoUpdate({ target: [schoolMemberships.schoolId, schoolMemberships.userId, schoolMemberships.role], set: { status: "active", updatedAt: at } });
       if (inviteRow.roleId) await tx.execute(sql`INSERT INTO gradepath.role_assignments(id, school_id, user_id, role_id, campus_id, department_id, granted_by, created_at)
         VALUES (${newId()}, ${school.id}, ${user.id}, ${inviteRow.roleId}, ${inviteRow.campusId}, ${inviteRow.departmentId}, ${inviteRow.createdBy}, ${at}) ON CONFLICT DO NOTHING`);
+      // The staff record that came with the invite (migration 027). A record from an earlier stay is kept, and a staff number someone else now has is left out.
+      const d = inviteRow.details ?? {};
+      if (Object.keys(d).length) for (const staffNo of new Set([d.staff_no ?? "", ""])) await tx.execute(sql`INSERT INTO gradepath.staff_profiles(school_id, user_id, full_name, staff_no, job_title, phone, qualification, started_on, campus_id, department_id, created_at, updated_at)
+        VALUES (${school.id}, ${user.id}, ${d.full_name ?? ""}, ${staffNo}, ${d.job_title ?? ""}, ${d.phone ?? ""}, ${d.qualification ?? ""}, ${d.started_on ?? null}, ${inviteRow.campusId}, ${inviteRow.departmentId}, ${at}, ${at}) ON CONFLICT DO NOTHING`);
       await tenancy.audit(tx, { schoolId: school.id, actorId: user.id, action: "invite.accept", target: inviteRow.id, detail: { role: inviteRow.role } });
       return { school: { id: school.id, name: school.name }, role: inviteRow.role };
     }));

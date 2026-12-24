@@ -11,7 +11,7 @@ the pages and the migrations found nothing. School features are live but switche
 | 2 | 8 | **Approval Centre**: one place for results, money, leave, payroll and journals. Students still can't send requests | Live since 24 Dec 2026, school accounts off (`docs/APPROVAL_CENTRE.md`) |
 | 3 | 9 | **Document Centre**: transcripts, letters, certificates, templates and versions. Report cards, receipts and payslips keep their own pages | Built and tested on its branch, not live; needs migration 026 (`docs/DOCUMENT_CENTRE.md`) |
 | 4 | 10 | **Global search** across what a person may see | Built and tested on its branch, not live; needs migration 026 (`docs/SEARCH.md`) |
-| 5 | 5.3 | **Import and export**: students can be added in bulk (2,000 at a time). No Excel, no staff import, no bulk update, no whole-school export | Partly |
+| 5 | 5.3 | **Import and export**: students and staff from Excel or CSV with a preview, duplicate checks, an error report and safe updates; downloads by role, or everything in one file (`docs/IMPORT_EXPORT.md`). Built on `feat/phase-13-import-export`, not live. No import of classes, scores, fees or parents | Built, not live |
 | 6 | 12.7, 12.8 | Growth, use and retention over time in Super Admin; the value before a change in the activity log | Partly |
 | 7 | 5.4, 6.1 | School trends over time; fees by programme | Partly |
 | 8 | 10, 11 | Notification choices for staff (guardians have one); rearranging Today | Partly |

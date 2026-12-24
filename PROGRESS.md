@@ -2,7 +2,16 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: search, the noticed issues, and one design everywhere (24 Dec 2026)
+## Latest checkpoint: import and export built (24 Dec 2026)
+- **Branch:** `feat/phase-13-import-export`, cut from `fix/phone-switch-highlight` (whose code is live). Not merged, not live. Needs migration 027, in production since 24 Dec 2026 after a rehearsal and the backup `pre-027-20261224` (`docs/RELEASE_027.md`).
+- **Done:** students and staff from Excel or CSV with a preview, problems by row, and safe updates; staff invites carry the person's record; downloads by role in Excel or CSV, or all in one file. It replaces the paste box on Students.
+  Details and limits: `docs/IMPORT_EXPORT.md`.
+- **Checked:** 420 site tests (15 new), 87 School Box tests (1 skipped: it needs a display), lint, build, all 15 browser scripts (`e2e-import.mjs` is new), the undo of 027. **Not checked:** the files in Excel itself (it would not run unattended here).
+- **Exact next step:** with the owner's yes, merge into `main`, then check both deployments and the live sites.
+- **Open question:** merge and go live?
+- **Waiting for the owner:** a real sign-in on both sites, and that Super Admin's Health shows 26; opening a downloaded file in Excel once.
+
+## Earlier checkpoint: search, the noticed issues, and one design everywhere (24 Dec 2026)
 - **Branch:** `feat/phase-12-global-search`, cut from `feat/phase-11-document-centre`. Merged and live since 24 Dec 2026. No database change of its own, but it needs migration 026, which is in production since 24 Dec 2026.
 - **Done:** search (`docs/SEARCH.md`). Billing 2,000 students takes 14 s instead of 50 s. Parents are told when a document is shared. Page names in help text match the menu.
   The owner's design list and seven pictures applied to School Box online, teacher, student and parent pages: rules and what is not done in `docs/DESIGN.md`.
@@ -11,9 +20,9 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Checked:** 405 site tests, 87 School Box tests (1 skipped: it needs a display), lint, build, all 14 browser scripts (`e2e-design.mjs` is new). `e2e-pages` failed once in the last full round, for the weak-network reason above; it passes since the fix.
 - **Rehearsed (24 Dec 2026):** 026 on the Neon copy, all good; then applied to production after the backup `pre-026-20261224` (`docs/RELEASE_026.md`). The live sites run the new code and were checked.
 - **Not checked:** search with 20,000 rows; the design with real users.
-- **Exact next step:** the owner looks at the new design. Phases 11 and 12 are live since 24 Dec 2026 (`main` = `28bfd57`). Then, with the owner's yes, merge `fix/phone-switch-highlight` (current branch) and check it on a phone.
+- **Exact next step:** the owner looks at the new design. Phases 11 and 12 are live since 24 Dec 2026 (`main` = `28bfd57`). The phone highlight fix is live too (`main` = `d36e566`). Current branch: `fix/phone-switch-highlight`, which adds only these notes. Next, with the owner's yes: bulk import and export (CSV and Excel) on a new branch.
   After that, the next gap in `docs/MASTER_PROMPT_AUDIT.md` is bulk import and export.
-- **Open question:** may the phone highlight fix (`fix/phone-switch-highlight`) go live?
+- **Open question:** should bulk import and export be built next?
 
 ## Earlier checkpoint: Document Centre built (24 Dec 2026)
 - **Branch:** `feat/phase-11-document-centre`, cut from `feat/phase-10-approval-centre`. Merged and live since 24 Dec 2026; migration 026 is in production.

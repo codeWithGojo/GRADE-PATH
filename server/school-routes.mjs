@@ -19,6 +19,7 @@ import { createLook } from "./look.mjs";
 import { createDocuments } from "./documents.mjs";
 import { createJamb } from "./jamb.mjs";
 import { createSearch } from "./search.mjs";
+import { createBulk } from "./bulk.mjs";
 
 const HOUR = 3_600_000;
 const UPLOAD = 2_900_000; // a 2 MB file as base64, plus its details
@@ -37,7 +38,7 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
   const centre = createApprovalCentre(kit, { results: approvals, money: office, leave, payroll, journals: accounting });
   const look = createLook(kit), jamb = createJamb(kit), documents = createDocuments(kit, { academics, programmes, finance, look, guardians }), portal = createPortal(kit, { look, jamb, documents, guardians, academics, attendance, timetable, coursework, finance, programmes, centre });
 
-  const access = createAccess(kit), finder = createSearch(kit, { documents });
+  const access = createAccess(kit), finder = createSearch(kit, { documents }), bulk = createBulk(kit);
 
   /* /api/admissions/:slug and /api/applications/(status|documents). No account needed, so limits are per IP address. */
   async function publicRoute({ pathname, method, ip, body, limit }) {
@@ -87,6 +88,11 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
     return {
       "GET dashboard": () => portal.dashboard(user, schoolId),
       "POST search": async () => { await limit("school-search-" + user.id, 3000, HOUR); return finder.search(user, schoolId, await body(500)); },
+      // Import and export
+      "GET import-export": () => bulk.choices(user, schoolId),
+      "POST import-students": async () => { await limit("import-" + user.id, 120, HOUR); return bulk.students(user, schoolId, await body(1_500_000)); },
+      "POST import-staff": async () => { await limit("import-" + user.id, 120, HOUR); return bulk.staff(user, schoolId, await body(600_000)); },
+      "GET downloads/:id": async () => { await limit("download-" + user.id, 600, HOUR); return bulk.download(user, schoolId, itemId, q); },
       // How the school is set up, and who may do what
       "GET look": () => look.get(user, schoolId),
       "POST look": () => write(input => look.save(user, schoolId, input), 160_000),
@@ -274,5 +280,5 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
     };
   }
 
-  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, office, portal, access, programmes, approvals, centre, leave, payroll, jamb, accounting, documents, finder } };
+  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, office, portal, access, programmes, approvals, centre, leave, payroll, jamb, accounting, documents, finder, bulk } };
 }

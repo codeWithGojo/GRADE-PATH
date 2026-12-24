@@ -1,6 +1,6 @@
 // Drizzle definitions for the tenancy tables (migrations/postgres/004_tenancy.up.sql is the source of truth for
 // the database; keep the two in step). Times are epoch milliseconds, ids are text, as in the rest of GradePath.
-import { pgSchema, text, bigint, integer, boolean, date, primaryKey, index } from "drizzle-orm/pg-core";
+import { pgSchema, text, bigint, integer, boolean, date, jsonb, primaryKey, index } from "drizzle-orm/pg-core";
 
 const gradepath = pgSchema("gradepath");
 const ms = name => bigint(name, { mode: "number" });
@@ -191,6 +191,7 @@ export const schoolInvites = gradepath.table("school_invites", {
   roleId: text("role_id"), // an extra role to start with, and where it applies (migration 015)
   campusId: text("campus_id"),
   departmentId: text("department_id"),
+  details: jsonb("details").notNull().default({}), // the staff record to fill in when they join (migration 027)
   tokenHash: text("token_hash").notNull(),
   expiresAt: ms("expires_at").notNull(),
   createdBy: text("created_by"),
