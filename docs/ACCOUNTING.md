@@ -51,8 +51,7 @@ written twice; a journal approved by the person who asked; opening or closing wi
 - Reversals count on the day they were approved, so the older statement under Money can differ between two periods.
 - An owner who works alone can't approve their own journals.
 - Statements are not audited accounts. An accountant should review them before a school relies on them.
-- Not tested yet: several people recording money at the same moment. The locks for that are written, but neither this PC's test database nor
-  the Neon rehearsal could run two at once (`docs/RELEASE_025.md`).
+- Two people at once was tested on a Neon copy (`docs/RELEASE_025.md`). Not tested yet: the site itself on Neon with this update.
 
 ## Undoing it
 

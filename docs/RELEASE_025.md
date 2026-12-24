@@ -2,7 +2,7 @@
 
 What it adds and its limits: `docs/ACCOUNTING.md`.
 
-1. **Rehearse on a Neon copy. Done 24 Dec 2026,** except two people at once (below).
+1. **Rehearse on a Neon copy. Done 24 Dec 2026.**
 2. **Back up production.** Neon is at its 10-branch limit, so an old backup has to go first. The owner chooses which. Never `rehearse-010-013-20261223`.
 3. **Apply 025 to production,** in one transaction, then compare fingerprints with the list below.
 4. **Merge and deploy.** Database first; either order works (each site version was tested against the other database version).
@@ -22,10 +22,28 @@ On `rehearse-014-015-20261223` (`br-fancy-water-bgwn5q47`), now at 025. Producti
 - Speed: 2,000 bills written into the books in 1.2 s, the self-check over them 4 ms, one payment 6 ms.
 - The undo restored 024 exactly, money records unchanged. That run was cancelled, so the copy stays at 025.
 
-**Not tested:** two people recording at the same moment (the Neon connector runs one request at a time; it needs a second, signed-in SQL page),
-and the site itself running against Neon with 025.
+### Two people at once
 
-**Left on the copy:** made-up records in the made-up school "Rehearsal Two" (6 students, 4 bills, 2 payments, open books; ids start `rh2-`).
+Two real connections: Neon's SQL page held one change unfinished while the connector made the other.
+
+| Unfinished | Meanwhile | Result |
+|---|---|---|
+| a payment | another payment | went straight through |
+| a payment | the owner closes the period | the close waited 39 s; the payment counted inside the closed period |
+| the owner closing the period | a payment dated in that period | waited 34 s; counted on the first open day, real date kept |
+| a payment | the owner opens the books | the opening waited 29 s; the payment counted once |
+| approving a journal | the same journal approved again | waited 19 s; the second changed nothing; one entry |
+
+After each race in "Rehearsal Two" the books agreed with the records.
+
+**A mismatch, explained.** In "Rehearsal One" the self-check shows fees owed of -100,000 kobo in the books and 49,900,000 in the records. Its 10 old
+test bills were put in by hand with a total and no fee lines, and the books read the lines. The site can't make such a bill (it refuses when there are
+no fees), but the database wouldn't stop one: it only checks a bill's total when lines are added. Production has no bills. The self-check caught it.
+
+**Not tested:** the site itself running against Neon with 025; opening the books and the same journal are each raced once, not under load.
+
+**Left on the copy:** made-up records. "Rehearsal Two": 6 students, 4 bills, 5 payments, 1 journal, open books (ids start `rh2-`).
+"Rehearsal One": 1 payment and open books (`rh1-c1`).
 
 ## Fingerprints at 025
 
