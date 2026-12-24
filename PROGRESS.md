@@ -9,12 +9,12 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
   routes on the student site are off. See `docs/SUPER_ADMIN.md`. This closes audit findings 6 and 7.
 - **Also fixed:** the Vercel gateway dropped everything after `?`, so on the live site the practice leaderboard ignores its filters until this is merged;
   the school address field's rule was invalid; two scholarships approved in the same moment could be applied in either order.
-- **Database:** migration 019 is tested on PGlite, up and down. **Not rehearsed on Neon, not in production.** 016 to 019 must go in before this code: sign-in on the
+- **Database:** 016 to 019 were rehearsed on a Neon copy, up and down, on 24 Dec (`docs/MIGRATIONS_016_019.md`). **Not in production.** 016 to 019 must go in before this code: sign-in on the
   student site reads a column that 019 adds.
 - **Checked:** lint 236 files, both builds, 328 site tests, and five browser scripts (`e2e-super-admin`, `-finance`, `-approvals`, `-institutions`, `-university`). **Not checked:** Neon, a real Vercel deployment, load, screen readers. School Box tests weren't run again (no School Box file changed).
 - **Exact next step:** Phase 3d HR and payroll on `feat/phase-3d-payroll`, cut from this branch (migration 020): leave, workload, salary structures, payroll
   periods. Only people with the salary permission can read salaries, tested in direct SQL. The bursar role doesn't get it by itself.
-- **Open:** owner decides when to rehearse and apply 016 to 019, and when to connect the empty Vercel project (`gradepath-super-admin`).
+- **Open:** Neon is at its 10-branch limit, so the owner must choose a branch to delete before a backup can be made and 016 to 019 applied. Also when to connect the empty Vercel project (`gradepath-super-admin`).
 
 ## Earlier checkpoint: GradePath 2.0, Phase 3c school finance (24 Dec 2026)
 - **Branch:** `feat/phase-3c-finance`, cut from `feat/phase-3b-results-approval`. Not merged.

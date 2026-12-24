@@ -31,7 +31,7 @@ The database enforces who may do what as well as the server (row security on all
 
 ## Migration 016
 
-Tested on PGlite, up and down. **Not rehearsed on Neon and not applied to production.** Apply it before deploying this code: terms and modules
+Tested on PGlite, up and down. Rehearsed on Neon (`docs/MIGRATIONS_016_019.md`). **Not applied to production.** Apply it before deploying this code: terms and modules
 now read from functions it creates. It also fixes an older fault: someone who had entered marks that were later locked, or recorded a payment
 later reversed, couldn't delete their account. Rolling back deletes all programme and course records.
 

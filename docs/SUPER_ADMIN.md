@@ -87,4 +87,4 @@ If the only Super Admin loses both phone and recovery codes, someone with the da
 `test/super-admin.test.mjs` tries every route as an owner, teacher, parent and student, with four kinds of cookie; every route at each level; and direct SQL
 against schools, tickets, staff and modules. `scripts/e2e-super-admin.mjs` drives the real pages, down to 360 px in dark theme.
 
-**Not checked:** a real Vercel deployment, Neon, load, screen readers, a real authenticator app (codes match the published test values).
+**Not checked:** a real Vercel deployment, the app running against Neon (the migration was rehearsed there, `docs/MIGRATIONS_016_019.md`), load, screen readers, a real authenticator app (codes match the published test values).

@@ -43,6 +43,7 @@ audited, before that work. See `docs/ROLES_AND_CAMPUSES.md`.
 | 10 | **Low.** The database lets any member of a school read its whole audit log. No page or API does so, and schools have no way to view their own log. | Proved | Phase 2 |
 | 11 | **Low.** School Box's updater depends on `semver`, which has a known slow-input weakness (moderate). The site's packages have none. | `npm audit` | Phase 6 |
 | 12 | **Low.** One School Box test (`staff page shell`) can fail when the PC is busy: it reads the PIN box before the browser has cleared it. | Reproduced once; 4 of 4 alone | Phase 2 |
+| 13 | **Low.** The database lets anyone whose session names a school read its student list; only the server checks membership. No page or API gets past that check. Found in the 24 Dec rehearsal. | Proved in SQL | Phase 6 |
 
 Checks that held: another school's owner was refused by the app and saw 0 rows by direct SQL; a removed teacher was refused; a teacher without the
 finance duty was refused fees; a school owner was refused the platform view.
