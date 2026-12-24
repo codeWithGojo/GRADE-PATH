@@ -94,3 +94,4 @@ body.sb { background: var(--bg); }
 .sb-notices li { padding: 12px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .sb-notices p { margin: 4px 0 0; }
 .sb-notices li > div { display: flex; gap: 8px; align-items: baseline; } .sb-notices .sb-new a, .sb-notices .sb-new div > span:last-child { font-weight: 600; }
 .sb-arrange li { display: flex; gap: 16px; align-items: center; justify-content: space-between; } .sb-moves { display: flex; gap: 8px; }
+.sb-notices .tag { flex: none; } .ws .actions ~ .sb-notices { margin-top: 16px; } .ws .ws-list + .ws-stats { margin-top: 24px; }
