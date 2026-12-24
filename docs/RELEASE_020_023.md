@@ -1,6 +1,6 @@
 # Release plan: migrations 020 to 023 and phases 3d, 3e, 5, 6
 
-**Steps 1, 2, 4 and 5 are done (24 Dec 2026); step 3 only in part. Production's database is at 023. The new code is not live: `main` and Vercel are untouched.** Each remaining step that touches Neon, `main` or Vercel needs the owner's yes.
+**Released 24 Dec 2026: the database is at 023 and `main` `59c6250` is live. Step 3 is done only in part, and step 7 without a real sign-in.** Each further step that touches Neon, `main` or Vercel needs the owner's yes.
 
 | Migration | Adds | Changes existing rows |
 |---|---|---|
@@ -23,6 +23,16 @@
    database is at 23; the student and parent Courses pages stop answering 404.
 
 **The database goes first.** The new code needs the new tables.
+
+## Code live (24 Dec 2026)
+
+- `main` `59c6250` has the same files as the tested branch: 355 site tests, lint and build pass on it.
+- Vercel reports both deployments complete. 86 of 87 top-level site files match a local build; `sw.js` differs only in its cache name. Super Admin's script and styles match.
+- Home, practice, JAMB, account, school and Super Admin pages open. In Chromium the offline worker installs and takes control. It can't install in the Claude
+  app's built-in browser, which is a limit of that browser.
+- A made-up sign-in is refused; Super Admin, school and student data ask for a sign-in, and the two Courses addresses no longer answer 404.
+- Not checked: a real sign-in, Super Admin's Health page, Vercel's server logs (the connection reaches another account), load.
+- To go back: promote the previous deployment (`2208447`) in Vercel.
 
 ## Production (24 Dec 2026)
 

@@ -1,8 +1,8 @@
 # GradePath 2.0: where it stands (24 Dec 2026)
 
 **69% of the brief is fully built: 27 of the 39 features listed in `ERP_AUDIT_AND_PLAN.md`. The other 12 are partly built, and none is untouched.** It counts
-features, not effort, and a partly built one counts as nothing. Built and tested on this PC is not the same as live: three of the 27 (payroll, the online badge, JAMB
-run by a school) wait on branches, and school accounts are switched off on the live site.
+features, not effort, and a partly built one counts as nothing. All 27 are on the live site,
+but school accounts are switched off there, so schools can't use theirs yet.
 
 ## Completed
 
@@ -12,10 +12,10 @@ run by a school) wait on branches, and school accounts are switched off on the l
 | Programmes, courses, semesters, CGPA, own names | Yes, school accounts off | Yes |
 | Results approval; school finance with a second person | Yes, school accounts off | Yes |
 | Super Admin as its own app | Yes | Yes |
-| Leave, workload, salaries, payroll | **No**, database ready | Yes, on this PC |
-| School Box online, with badge, colour and menu | **No**, database ready | Yes, on this PC |
-| JAMB run by a school | **No**, database ready | Yes, on this PC |
-| The database refuses outsiders; faster large schools | Database rules yes, faster pages no | Yes, on this PC |
+| Leave, workload, salaries, payroll | Yes, school accounts off | Yes, on this PC |
+| School Box online, with badge, colour and menu | Yes, school accounts off | Yes, on this PC |
+| JAMB run by a school | Yes, school accounts off | Yes, on this PC |
+| The database refuses outsiders; faster large schools | Yes | Yes, on this PC |
 
 ## Partially completed
 
@@ -39,11 +39,10 @@ A global leaderboard (on purpose), and notes for 9 JAMB subjects. Left out becau
 
 ## Blocked, waiting for the owner
 
-- The release: the database is done (migrations 020 to 023). Still to do: the merge, which puts the new code live. See `RELEASE_020_023.md`.
 - Prices, a Paystack test run, an email key, an SMS provider, longer database backups, and a teacher to approve questions.
 - Before launch: an authenticator for Super Admin instead of a password alone, and a second Super Admin.
 
 ## Tested and verified, and what isn't
 
-Results and failures are in `QUALITY_REPORT.md`. **Not verified:** the new code of 3d, 3e, 5 and 6 on Neon or Vercel (its migrations were rehearsed on a Neon copy), how many people the live site can carry, Paystack
+Results and failures are in `QUALITY_REPORT.md`. **Not verified:** school features on the live site, how many people the live site can carry, Paystack
 with real test keys, email, a screen reader, a real phone, and printing.

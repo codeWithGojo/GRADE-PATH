@@ -57,4 +57,4 @@ requests a second because it has one database connection and shares its processo
 - The student table on a phone scrolls sideways to reach "Left school".
 - Four moderate `npm audit` warnings remain in build tools, which aren't shipped. What schools install has none (finding 11).
 - Occasional 25 second stalls opening the live site from the owner's PC were seen earlier. Not reproduced here, cause unknown.
-- Online JAMB mocks have 76 to 86 questions, not 180, until a teacher approves more.
+- Online JAMB mocks have about 67 to 86 questions, depending on the subjects, not 180, until a teacher approves more.

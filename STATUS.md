@@ -13,11 +13,11 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Phase 3b: results approval | Done, merged and live since 24 Dec (migration 017); school accounts still off | `docs/RESULTS_APPROVAL.md` |
 | Phase 3c: school finance | Done, merged and live since 24 Dec (migration 018); school accounts still off | `docs/SCHOOL_FINANCE.md` |
 | Phase 4: Super Admin as a separate app | Done and merged 24 Dec (migration 019); the separate app is live with its settings (24 Dec), the owner signs in with a password alone until launch | `docs/SUPER_ADMIN.md` |
-| Phase 3d: leave, workload, salaries, payroll | Built and tested on its branch; not merged; migration 020 not in production | `docs/STAFF_AND_PAYROLL.md` |
-| Phase 3e: School Box online app | Built and tested on its branch; not merged; migration 021 not in production | `docs/SCHOOL_BOX_ONLINE.md` |
-| Phase 5: JAMB run by a school | Built and tested on its branch; not merged; migration 022 not in production; online mocks are short of questions | `docs/JAMB_SCHOOLS.md` |
-| Phase 6: isolation, load, phones, accessibility | Done on its branch; not merged; migrations 020 to 023 in production since 24 Dec 2026 | `docs/QUALITY_REPORT.md` |
-| Phase 7: release | Database done; the merge waits for the owner | `docs/RELEASE_020_023.md`, `docs/COMPLETION_REPORT.md` |
+| Phase 3d: leave, workload, salaries, payroll | Live since 24 Dec 2026, with migration 020; school accounts off | `docs/STAFF_AND_PAYROLL.md` |
+| Phase 3e: School Box online app | Live since 24 Dec 2026, with migration 021; school accounts off | `docs/SCHOOL_BOX_ONLINE.md` |
+| Phase 5: JAMB run by a school | Live since 24 Dec 2026, with migration 022; school accounts off; online mocks are short of questions | `docs/JAMB_SCHOOLS.md` |
+| Phase 6: isolation, load, phones, accessibility | Live since 24 Dec 2026, with migrations 020 to 023 | `docs/QUALITY_REPORT.md` |
+| Phase 7: release | Released 24 Dec 2026; a real sign-in is still to be checked | `docs/RELEASE_020_023.md`, `docs/COMPLETION_REPORT.md` |
 
 ## Study notes, School Box 0.3.2, GradePath Student and school branding (branch `feat/study-notes`, merged and live)
 
