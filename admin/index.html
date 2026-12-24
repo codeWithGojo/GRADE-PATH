@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <title>GradePath Super Admin</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/workspace-kit.js" defer></script>
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <section id="gate" aria-labelledby="gate-title" hidden>
+    <div class="gate-box">
+      <p class="mark">GradePath <span>Super Admin</span></p>
+      <h1 id="gate-title" tabindex="-1">Sign in</h1>
+      <div id="gate-body"></div>
+      <p class="help">For the people who run GradePath. Students, parents and schools sign in on the GradePath site.</p>
+    </div>
+  </section>
+  <div id="office" hidden>
+    <header class="rail">
+      <p class="mark">GradePath <span>Super Admin</span></p>
+      <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Super Admin"></nav>
+      <div class="rail-foot"><p id="who"></p><button id="sign-out" type="button" class="quiet">Sign out</button></div>
+    </header>
+    <main id="main" tabindex="-1"><h1 id="title" tabindex="-1"></h1><div id="view" class="ws"></div></main>
+  </div>
+  <dialog id="confirm" aria-labelledby="confirm-title"><h2 id="confirm-title">Confirm it's you</h2><p class="help">This action needs your password and a new code from your authenticator app. It covers the next 15 minutes.</p><div id="confirm-body"></div></dialog>
+  <noscript><p class="notice">Super Admin needs JavaScript.</p></noscript>
+</body>
+</html>

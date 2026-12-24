@@ -60,7 +60,7 @@ They keep the site's red, black and warm white tokens and share one toolkit, `wo
 - **Actions report back** beside the button, and a button can't be pressed twice while it works.
 - **One-time codes** appear once, in large mono type, with Copy.
 - **During an exam** the menu, tutor and page heading are hidden. Only the question, clock, save state and question grid remain.
-- `node scripts/e2e-institutions.mjs <folder>` runs every screen and takes the pictures.
+- `node scripts/e2e-institutions.mjs <folder>` and `node scripts/e2e-university.mjs <folder>` run every screen and take the pictures.
 
 ## Logo
 

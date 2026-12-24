@@ -12,6 +12,7 @@ import { createSchoolFeatures } from "../server/school-routes.mjs";
 import { migratedDatabase } from "./helpers/pglite.mjs";
 
 const REVIEWED = {
+  "admin-auth.mjs": [1, "Super Admin sign-in and staff list: ids come from the password check or the session, and staff changes check for a Super Admin again"],
   "admissions.mjs": [1, "the public form: the id and name of one active school, from its address"],
   "centres.mjs": [5, "a centre invite; the public page and booking of an approved centre; the exam behind a booking code"],
   "guardians.mjs": [2, "sending waiting emails: the email says something is ready, never the content"],

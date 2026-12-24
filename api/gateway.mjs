@@ -1,16 +1,24 @@
 const paths = new Set([
   "status", "register", "login", "logout", "workspace", "benchmark",
   "account/email", "account/email/confirm", "account/study-profile", "admin/allowance", "account/profile", "password/forgot", "password/reset", "account", "account/verify", "account/verify/request", "account/export",
-  "tutor", "client-error", "download/school-box", "billing/start", "billing/verify", "billing/manage", "webhooks/paystack"
+  "support", "announcements", "tutor", "client-error", "download/school-box", "billing/start", "billing/verify", "billing/manage", "webhooks/paystack"
 ]);
 /* School and School Box routes carry ids, so they are matched by shape rather than listed. */
 const schoolPaths = /^(schools(\/[\w-]{1,64}\/[a-z-]{3,20}(\/[\w-]{1,64}(\/[a-z-]{3,20})?)?)?|platform\/schools(\/[\w-]{1,64}\/status)?|device\/(register|status|sync|roster|tutor)|invites\/accept|guardian\/(preview|accept|preferences|children(\/[\w-]{1,64}(\/(respond|withdraw|report-cards(\/[\w-]{1,64})?))?)?)|guardian\/children\/[\w-]{1,64}\/(record|messages|files\/[\w-]{1,64})|student(\/[\w-]{1,64}(\/(assignments|files|report-cards)\/[\w-]{1,64})?)?|admissions\/[a-z0-9-]{3,40}|applications\/(status|documents)|centre-page\/[a-z0-9-]{3,40}|exam\/(view|start|save)|centres(\/[\w-]{1,64}(\/[a-z-]{3,20}(\/[\w-]{1,64}(\/[a-z-]{3,20})?)?)?)?|(centre|organisation)-invites\/accept|organisations(\/[\w-]{1,64}\/[a-z-]{3,20}(\/[\w-]{1,64}\/remove)?)?|school-organisation\/[\w-]{1,64}(\/(join|leave))?|plan\/(school|organisation|centre)\/[\w-]{1,64}(\/(trial|checkout|verify|change|invoices)(\/[\w-]{1,64})?)?|platform\/(centres|plans|customers|revenue|reminders)(\/[\w-]{1,64})?|notifications(\/read)?)$/;
 const practicePaths = /^practice(\/(sync|leaderboard|sessions(\/[\w-]{8,64}(\/submit)?)?))?$/;
-const known = path => paths.has(path) || schoolPaths.test(path) || practicePaths.test(path);
+const supportPaths = /^support\/[\w-]{1,64}$/;
+const known = path => paths.has(path) || supportPaths.test(path) || schoolPaths.test(path) || practicePaths.test(path);
 const unavailable = { online: false, aiConfigured: false, billingMode: "", account: null };
 
 function json(data, status = 200) {
   return Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
+}
+
+/* The rewrite in vercel.json adds ?service=…; everything else in the query belongs to the request. */
+function queryOf(url) {
+  const query = new URLSearchParams(url.searchParams);
+  query.delete("service");
+  return query.size ? "?" + query : "";
 }
 
 export async function forward(request, environment = process.env, send = fetch) {
@@ -34,7 +42,7 @@ export async function forward(request, environment = process.env, send = fetch) 
     if (client) headers.set("x-gradepath-client-ip", client);
     const body = ["GET", "HEAD"].includes(request.method) ? undefined : await request.arrayBuffer();
     if (body && body.byteLength > 3_500_000) return json({ error: "This request is too large." }, 413);
-    const result = await send(new URL("/api/" + path, upstream), {
+    const result = await send(new URL("/api/" + path + queryOf(url), upstream), {
       method: request.method, headers, body, redirect: "error", signal: AbortSignal.timeout(39_000)
     });
     const output = new Headers({ "Cache-Control": "no-store", "Content-Type": "application/json; charset=utf-8" });
@@ -68,7 +76,7 @@ export default async function gateway(req, res) {
       config.payment.institutions &&= config.payment.mode === "test" && process.env.GRADEPATH_ENABLE_HOSTED_CHECKOUT === "true";
       application = createApp(config);
     }
-    req.url = "/api/" + path;
+    req.url = "/api/" + path + queryOf(url);
     req.headers["x-gradepath-client-ip"] = String(req.headers["x-vercel-forwarded-for"] || req.socket.remoteAddress || "").split(",")[0].trim();
     application.server.emit("request", req, res);
     return;

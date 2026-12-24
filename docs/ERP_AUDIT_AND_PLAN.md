@@ -36,13 +36,14 @@ audited, before that work. See `docs/ROLES_AND_CAMPUSES.md`.
 | 3 | **High.** One person can record a payment and reverse it alone. No approval step or second person anywhere in finance. | Proved | Phase 3 |
 | 4 | **High.** An admin can publish results, and reopen published ones, with no review. There is no submit, HOD or approve stage. | Proved | Phase 3 |
 | 5 | **Medium.** An admin can overwrite the owner's staff record, including setting it to "suspended". Harmless today only because of finding 1. **Fix both together**, or an admin could lock the owner out. | Proved | Phase 2 |
-| 6 | **Medium.** Super Admin uses the same page, sign-in and 14-day session as students. No second factor and no password check before sensitive actions. One `admin` role covers everything. | Read | Phase 4 |
-| 7 | **Medium.** Anyone signed in can create a school and it's active at once. CBT centres do have a review step. | Proved | Phase 4 |
+| 6 | **Medium.** Super Admin uses the same page, sign-in and 14-day session as students. No second factor and no password check before sensitive actions. One `admin` role covers everything. | Read | Fixed in Phase 4 (branch) |
+| 7 | **Medium.** Anyone signed in can create a school and it's active at once. CBT centres do have a review step. | Proved | Fixed in Phase 4 (branch) |
 | 8 | **Medium.** Every organisation member, including a "viewer", sees fee totals. | Proved | Phase 2 |
 | 9 | **Medium.** The platform flag turns off all row-level limits for a transaction, and eight server files use it. Each use needs its own review and a test. | Read | Phase 2 |
 | 10 | **Low.** The database lets any member of a school read its whole audit log. No page or API does so, and schools have no way to view their own log. | Proved | Phase 2 |
 | 11 | **Low.** School Box's updater depends on `semver`, which has a known slow-input weakness (moderate). The site's packages have none. | `npm audit` | Phase 6 |
 | 12 | **Low.** One School Box test (`staff page shell`) can fail when the PC is busy: it reads the PIN box before the browser has cleared it. | Reproduced once; 4 of 4 alone | Phase 2 |
+| 13 | **Low.** The database lets anyone whose session names a school read its student list; only the server checks membership. No page or API gets past that check. Found in the 24 Dec rehearsal. | Proved in SQL | Phase 6 |
 
 Checks that held: another school's owner was refused by the app and saw 0 rows by direct SQL; a removed teacher was refused; a teacher without the
 finance duty was refused fees; a school owner was refused the platform view.
@@ -132,12 +133,12 @@ production **only when the owner says so**.
 | 3a. Academic structures | Institution types, faculties, programmes, courses, semesters, credit units, CGPA, custom terminology | 016 | One primary school, one university and one polytechnic can be set up in tests |
 | 3b. Results approval | Submit, review, approve, publish, with stages set by the school | 017 | No one can approve their own submission |
 | 3c. Finance | Discounts, scholarships, refunds, income, expenses, vendors, approvals, budgets, statements | 018 | Every action is audited; the asker can't approve |
-| 3d. HR and payroll | Leave, workload, salary structures, payroll periods | 019 | Only people with the salary permission can read salaries, tested by direct SQL |
+| 3d. HR and payroll | Leave, workload, salary structures, payroll periods | 020 | Only people with the salary permission can read salaries, tested by direct SQL |
 | 3e. School Box online app | New shell, dashboards, configurable navigation, branding | none | Works from 360 px to desktop |
-| 4. Super Admin | Separate app; onboarding, directory, support, users, health, announcements, configuration, entitlements | 020 onboarding and support, 021 configuration | A school role can't reach any Super Admin route |
-| 5. JAMB | School enrolment, mock schedule, class comparison. Existing practice unchanged | 022 | Existing JAMB tests still pass |
+| 4. Super Admin | Separate app; onboarding, directory, support, users, health, announcements, configuration, entitlements | 019 (built before 3d at the owner's request) | A school role can't reach any Super Admin route |
+| 5. JAMB | School enrolment, mock schedule, class comparison. Existing practice unchanged | 021 | Existing JAMB tests still pass |
 | 6. Quality | Load, phone, accessibility, permission matrix, isolation, the updater dependency | none | Results written down, failures included |
-| 7. Release | Rehearse, back up, apply, deploy, verify | 014 to 022 | Checked on the live site |
+| 7. Release | Rehearse, back up, apply, deploy, verify | 014 to 021 | Checked on the live site |
 
 ## 8. What only the owner can supply
 

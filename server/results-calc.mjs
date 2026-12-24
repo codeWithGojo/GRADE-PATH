@@ -97,3 +97,55 @@ export function computeResults({ components, subjects, students, scores, bands =
   for (const person of people) person.position = overall.get(person) ?? null;
   return { subjects: subjectStats, students: people, classSize: people.length };
 }
+
+/* ---------- grade points and cumulative averages ---------- */
+
+const POINT_BANDS = [
+  { grade: "A", minScore: 70, points: 5, remark: "Excellent" }, { grade: "B", minScore: 60, points: 4, remark: "Very good" },
+  { grade: "C", minScore: 50, points: 3, remark: "Good" }, { grade: "D", minScore: 45, points: 2, remark: "Fair" },
+  { grade: "E", minScore: 40, points: 1, remark: "Pass" }, { grade: "F", minScore: 0, points: 0, remark: "Fail" }
+];
+const POLYTECHNIC_BANDS = [
+  { grade: "A", minScore: 75, points: 4, remark: "Excellent" }, { grade: "AB", minScore: 70, points: 3.5, remark: "Very good" },
+  { grade: "B", minScore: 65, points: 3.25, remark: "Good" }, { grade: "BC", minScore: 60, points: 3, remark: "Good" },
+  { grade: "C", minScore: 55, points: 2.75, remark: "Fair" }, { grade: "CD", minScore: 50, points: 2.5, remark: "Fair" },
+  { grade: "D", minScore: 45, points: 2.25, remark: "Pass" }, { grade: "E", minScore: 40, points: 2, remark: "Pass" },
+  { grade: "F", minScore: 0, points: 0, remark: "Fail" }
+];
+/* Starting points only: a school can change its grades, points and award classes to match its own handbook. */
+export const defaultBands = kind => kind === "polytechnic" ? POLYTECHNIC_BANDS : ["university", "college_of_education"].includes(kind) ? POINT_BANDS : DEFAULT_BANDS;
+export const defaultAwards = kind => kind === "polytechnic"
+  ? [{ name: "Distinction", min: 3.5 }, { name: "Upper credit", min: 3 }, { name: "Lower credit", min: 2.5 }, { name: "Pass", min: 2 }]
+  : kind === "college_of_education" ? [{ name: "Distinction", min: 4.5 }, { name: "Credit", min: 3.5 }, { name: "Merit", min: 2.4 }, { name: "Pass", min: 1.5 }]
+  : [{ name: "First class", min: 4.5 }, { name: "Second class upper", min: 3.5 }, { name: "Second class lower", min: 2.4 }, { name: "Third class", min: 1.5 }, { name: "Pass", min: 1 }];
+export const REPEAT_RULES = ["all", "latest", "best"];
+
+const average = list => {
+  const units = list.reduce((sum, r) => sum + r.units, 0), earned = list.reduce((sum, r) => sum + r.units * r.points, 0);
+  return { units, points: round2(earned), gpa: units ? round2(earned / units) : null };
+};
+
+/**
+ * results: [{ courseId, termId, units, points, ... }] in the order the terms were taken. A grade worth 0 points is a fail.
+ * repeatRule: which attempts at a repeated course count towards the cumulative average: all, the latest, or the best.
+ * Returns { terms: [{ termId, results, units, points, gpa, cgpa, passedUnits }], units, points, cgpa, passedUnits, passed: [courseId] }.
+ */
+export function transcript(results, repeatRule = "all") {
+  const counted = upTo => {
+    if (repeatRule === "all") return upTo;
+    const kept = new Map();
+    for (const r of upTo) { const before = kept.get(r.courseId); if (!before || repeatRule === "latest" || r.points > before.points) kept.set(r.courseId, r); }
+    return [...kept.values()];
+  };
+  const passed = list => new Map(list.filter(r => r.points > 0).map(r => [r.courseId, r.units]));
+  const units = map => [...map.values()].reduce((sum, u) => sum + u, 0);
+  const terms = [], soFar = [];
+  for (const id of new Set(results.map(r => r.termId))) {
+    const here = results.filter(r => r.termId === id);
+    soFar.push(...here);
+    terms.push({ termId: id, results: here, ...average(here), cgpa: average(counted(soFar)).gpa, passedUnits: units(passed(here)) });
+  }
+  const all = average(counted(soFar)), done = passed(soFar);
+  return { terms, units: all.units, points: all.points, cgpa: all.gpa, passedUnits: units(done), passed: [...done.keys()] };
+}
+export const awardFor = (cgpa, awards) => cgpa === null ? "" : [...awards].sort((a, b) => b.min - a.min).find(a => cgpa >= a.min)?.name ?? "";

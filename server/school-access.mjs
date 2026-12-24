@@ -17,7 +17,7 @@ export function createAccess(kit) {
 
   const settings = (user, schoolId) => tenancy.may(user.id, schoolId, ["settings.manage", "campuses.manage", "roles.assign", "roles.manage", "audit.view"], async (tx, _roles, access) => {
     const school = await one(tx, sql`SELECT name, kind FROM gradepath.schools WHERE id = ${schoolId}`);
-    const off = (await rows(tx, sql`SELECT module FROM gradepath.school_modules WHERE school_id = ${schoolId} AND NOT enabled`)).map(r => r.module);
+    const { off } = await one(tx, sql`SELECT gradepath.tenant_modules_off() AS off`);
     const campuses = await rows(tx, sql`SELECT id, name, address, is_default, status FROM gradepath.campuses WHERE school_id = ${schoolId} ORDER BY is_default DESC, name`);
     const departments = await rows(tx, sql`SELECT id, name, kind, parent_id, status FROM gradepath.departments WHERE school_id = ${schoolId} ORDER BY name`);
     return {
@@ -239,7 +239,7 @@ export function createAccess(kit) {
         (SELECT count(*)::int FROM gradepath.attendance_marks m JOIN gradepath.attendance_registers r ON r.id = m.register_id JOIN gradepath.classes k ON k.id = r.class_id WHERE k.campus_id = c.id AND r.day >= ${since}::date) AS marks,
         (SELECT count(*)::int FROM gradepath.attendance_marks m JOIN gradepath.attendance_registers r ON r.id = m.register_id JOIN gradepath.classes k ON k.id = r.class_id WHERE k.campus_id = c.id AND r.day >= ${since}::date AND m.status IN ('present', 'late')) AS present,
         CASE WHEN ${money} THEN (SELECT coalesce(sum(i.total_kobo), 0)::bigint FROM gradepath.invoices i JOIN gradepath.terms t ON t.id = i.term_id AND t.is_current WHERE i.campus_id = c.id AND i.status = 'open') END AS billed,
-        CASE WHEN ${money} THEN (SELECT coalesce(sum(p.amount_kobo), 0)::bigint FROM gradepath.fee_payments p JOIN gradepath.invoices i ON i.id = p.invoice_id JOIN gradepath.terms t ON t.id = i.term_id AND t.is_current WHERE i.campus_id = c.id AND i.status = 'open' AND p.reversed_at IS NULL) END AS paid
+        CASE WHEN ${money} THEN (SELECT coalesce(sum(gradepath.payment_kept(p.id, p.amount_kobo)), 0)::bigint FROM gradepath.fee_payments p JOIN gradepath.invoices i ON i.id = p.invoice_id JOIN gradepath.terms t ON t.id = i.term_id AND t.is_current WHERE i.campus_id = c.id AND i.status = 'open' AND p.reversed_at IS NULL) END AS paid
       FROM gradepath.campuses c WHERE c.school_id = ${schoolId} AND ${seen} ORDER BY c.is_default DESC, c.name`);
     const rate = (present, marks) => marks ? Math.round(present / marks * 1000) / 10 : null;
     const fees = r => r.money ? { billed: num(r.billed), paid: num(r.paid), outstanding: num(r.billed) - num(r.paid) } : null;

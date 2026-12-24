@@ -55,10 +55,10 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
   async function overview(user, schoolId) {
     return tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles, access) => {
       const visible = await visibleClassIds(tx, user.id, access);
-      const [school] = (await tx.execute(sql`SELECT kind FROM gradepath.schools WHERE id = ${schoolId}`)).rows;
+      const [school] = (await tx.execute(sql`SELECT kind, gradepath.tenant_modules_off() AS off, (SELECT head_title FROM gradepath.academic_settings WHERE school_id = ${schoolId}) AS head_title,
+        array(SELECT gradepath.term_name(${schoolId}, n) FROM generate_series(1, 3) n) AS term_names FROM gradepath.schools WHERE id = ${schoolId}`)).rows;
       const campuses = (await tx.execute(sql`SELECT id, name, is_default, status FROM gradepath.campuses WHERE school_id = ${schoolId} ORDER BY is_default DESC, name`)).rows;
       const departments = (await tx.execute(sql`SELECT id, name, kind, parent_id FROM gradepath.departments WHERE school_id = ${schoolId} AND status = 'active' ORDER BY name`)).rows;
-      const off = (await tx.execute(sql`SELECT module FROM gradepath.school_modules WHERE school_id = ${schoolId} AND NOT enabled`)).rows.map(r => r.module);
       const sessions = await tx.select().from(academicSessions).orderBy(asc(academicSessions.name));
       const termRows = await tx.select().from(terms).orderBy(asc(terms.number));
       const current = await currentTerm(tx);
@@ -72,18 +72,20 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
       const staff = await tx.execute(sql`SELECT m.user_id, m.role, u.email, u.display_name FROM gradepath.school_memberships m
         JOIN gradepath.users u ON u.id = m.user_id WHERE m.school_id = ${schoolId} AND m.status = 'active' AND m.role IN ('owner','admin','teacher')
         ORDER BY u.email`);
+      const approvals = (await tx.execute(sql`SELECT (SELECT count(*)::int FROM gradepath.approval_stages) AS steps,
+        EXISTS (SELECT 1 FROM gradepath.result_submissions r JOIN gradepath.terms t ON t.id = r.term_id AND t.is_current WHERE r.status IN ('submitted', 'approved')) AS live`)).rows[0];
       const people = new Map();
       for (const row of staff.rows) {
         if (!people.has(row.user_id)) people.set(row.user_id, { userId: row.user_id, email: access.can("staff.view") ? row.email : "", name: row.display_name || "", roles: [] });
         people.get(row.user_id).roles.push(row.role);
       }
       return {
-        roles, permissions: access.keys, wide: access.keys.filter(key => access.wide(key)), kind: school.kind, modulesOff: off,
+        roles, permissions: access.keys, wide: access.keys.filter(key => access.wide(key)), kind: school.kind, modulesOff: school.off, termNames: school.term_names, approvals: approvals.steps > 0 || approvals.live, approvalSteps: approvals.steps, headTitle: school.head_title || "Principal",
         campuses: campuses.map(c => ({ id: c.id, name: c.name, isDefault: c.is_default, status: c.status })),
         departments: departments.map(d => ({ id: d.id, name: d.name, kind: d.kind, parentId: d.parent_id })),
-        currentTerm: current,
+        currentTerm: current && { ...current, name: school.term_names[current.number - 1] },
         sessions: sessions.map(s => ({ id: s.id, name: s.name, terms: termRows.filter(t => t.sessionId === s.id)
-          .map(t => ({ id: t.id, number: t.number, startsOn: t.startsOn, endsOn: t.endsOn, isCurrent: t.isCurrent })) })),
+          .map(t => ({ id: t.id, number: t.number, name: school.term_names[t.number - 1], startsOn: t.startsOn, endsOn: t.endsOn, isCurrent: t.isCurrent })) })),
         classes: classRows.map(c => ({
           id: c.id, name: c.name, level: c.level, status: c.status, formTeacherId: c.formTeacherId, campusId: c.campusId, departmentId: c.departmentId,
           students: counts.find(row => row.classId === c.id)?.n ?? 0,

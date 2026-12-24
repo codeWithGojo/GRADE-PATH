@@ -29,6 +29,7 @@ import { createSchoolCore } from "./server/school-core.mjs";
 import { createAcademics } from "./server/academics.mjs";
 import { createIntelligence } from "./server/intelligence.mjs";
 import { createPlatform } from "./server/platform.mjs";
+import { createSupport } from "./server/support.mjs";
 import { createGuardians } from "./server/guardians.mjs";
 import { createChannels } from "./server/digest.mjs";
 import { createSchoolFeatures } from "./server/school-routes.mjs";
@@ -41,7 +42,7 @@ export const staticFiles = new Map([
   ["/", "index.html"], ["/index.html", "index.html"], ["/sw.js","sw.js"], ["/surfaces.js","surfaces.js"], ["/pal-mascot.js","pal-mascot.js"], ["/robots.txt", "robots.txt"], ["/sitemap.xml", "sitemap.xml"],
   ...["tokens", "styles", "surfaces", "learn", "landing", "cbt", "practice", "notes"].map(name => ["/" + name + ".css", name + ".css"]),
   ...["routes", "core", "catalog", "learn-core", "learn-content", "history-study", "history-extra", "history-peoples", "history-modern", "history-diagrams", "formulas-more", "languages-content", "learn", "landing", "account-lifecycle-ui", "app", "grades", "study", "exams", "ai-lab", "ai-lab-ui", "online", "school", "project-ideas", "projects", "experience", "appearance",
-    "errors", "bank", "bank-jamb", "bank-content", "qbank", "frequency", "cbt", "cbt-ui", "library-ui", "practice-centre-core", "practice-centre-ui", "notes-ui", "retention", "quota", "schools", "schools-ui", "school-admin-ui", "academics-ui", "insights-ui", "platform-ui", "parents-ui", "workspace-kit", "school-setup-ui", "school-ops-ui", "plans-ui", "student-ui", "centre-ui"].map(name => ["/" + name + ".js", name + ".js"]),
+    "errors", "bank", "bank-jamb", "bank-content", "qbank", "frequency", "cbt", "cbt-ui", "library-ui", "practice-centre-core", "practice-centre-ui", "notes-ui", "retention", "quota", "schools", "schools-ui", "school-admin-ui", "academics-ui", "insights-ui", "platform-ui", "parents-ui", "workspace-kit", "finance-ui", "support-ui", "approvals-ui", "programmes-ui", "school-setup-ui", "school-ops-ui", "plans-ui", "student-ui", "centre-ui"].map(name => ["/" + name + ".js", name + ".js"]),
   ...["fraunces.woff2", "fraunces-italic.woff2", "inter.woff"].map(name => ["/vendor/fonts/" + name, "vendor/fonts/" + name]), ...["favicon.svg", "favicon.ico", "site.webmanifest", "brand/app-icon.svg", "brand/icon-192.png", "brand/icon-512.png", "brand/icon-maskable-512.png", "brand/apple-touch-icon.png"].map(name => ["/" + name, name]), ["/vendor/pdf.min.mjs", "vendor/pdf.min.mjs"],
   ["/vendor/pdf.worker.min.mjs", "vendor/pdf.worker.min.mjs"]
 ]);
@@ -132,6 +133,9 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
   const db = config.databaseUrl ? postgres(config.databaseUrl) : createDatabase(config.database);
   /* School features (Phase 1+) need Postgres row-level security; tests inject a PGlite-backed tenancy. */
   const tenancy = options.tenancy ?? (config.databaseUrl && config.schools ? createTenancyFromPool(db.pool) : null);
+  /* Help, announcements and the sign-up switch are for everyone, with or without school accounts. */
+  const helpTenancy = tenancy ?? (config.databaseUrl ? createTenancyFromPool(db.pool) : null);
+  const support = helpTenancy ? createSupport(helpTenancy) : null;
   const academics = tenancy ? createAcademics(tenancy) : null;
   const intelligence = tenancy ? createIntelligence(tenancy) : null;
   const platform = tenancy ? createPlatform(tenancy) : null;
@@ -181,7 +185,7 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
     const allowance = user ? await tutor.allowance(user.id) : null;
     return {
       online: true, workspaceBackup: true, mailConfigured: mailer.enabled, aiConfigured: Boolean(config.ai.key), billingMode: config.payment.enabled ? config.payment.mode : "", billingPlans: config.payment.enabled ? config.payment.plans.map(({ key, amount, interval }) => ({ key, amount, interval })) : [],
-      inviteRequired: Boolean(config.inviteCode),
+      inviteRequired: Boolean(config.inviteCode), helpOpen: Boolean(support), siteAdmin: Boolean(config.siteAdmin),
       account: user ? {
         id: user.id, email: user.email, name: profile.display_name, role: profile.role, studyProfile: JSON.parse(profile.study_profile), emailVerified: Boolean(profile.email_verified),
         billing: allowance.access,
@@ -294,6 +298,10 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       json(response, 200, await serviceStatus(user));
       return;
     }
+    if (pathname === "/api/announcements" && method === "GET") {
+      json(response, 200, support ? await support.announcements(user?.id) : { announcements: [] });
+      return;
+    }
     if (["/api/register", "/api/login"].includes(pathname) && method === "POST") {
       const register = pathname === "/api/register";
       const ip = clientIp(request);
@@ -308,6 +316,7 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
           throw new AppError(403, "Enter the invite code for this workspace.");
         }
       }
+      if (register && support && !await support.signupsOpen()) throw new AppError(403, "GradePath isn't taking new accounts right now. Please try again later.");
       const signedIn = register ? await createUser(db, email, password) : await verifyUser(db, email, password);
       if (register && mailer.enabled) await sendLink(signedIn, "verify", origin).catch(() => {});
       if (user) await clearSession(db, request, origin.startsWith("https:"));
@@ -356,6 +365,17 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       return;
     }
     if (!user) throw new AppError(401, "Sign in to use this feature.");
+    /* Audit finding 6: GradePath's own tools aren't on the student site unless this server says so. */
+    if (/^\/api\/(platform|admin)(\/|$)/.test(pathname) && !config.siteAdmin) throw new AppError(404, "Page not found.");
+    const ticket = /^\/api\/support(?:\/([\w-]{1,64}))?$/.exec(pathname);
+    if (ticket && ["GET", "POST"].includes(method)) {
+      if (!support) throw new AppError(503, "Support messages aren't switched on for this GradePath server yet.");
+      if (method === "GET") { json(response, 200, ticket[1] ? await support.read(user, ticket[1]) : await support.list(user)); return; }
+      await limit("support-" + user.id, 20, 3_600_000);
+      const input = await jsonBody(request, 20_000);
+      json(response, ticket[1] ? 200 : 201, ticket[1] ? await support.reply(user, ticket[1], input) : await support.create(user, input));
+      return;
+    }
     if (pathname === "/api/account/verify/request" && method === "POST") {
       await limit("verify-request-" + user.id, 3, 3_600_000);
       if (!mailer.enabled) throw new AppError(503, "Verification email is not set up yet.");
@@ -513,7 +533,7 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       if (method === "GET") { json(response, 200, { schools: await tenancy.schoolsFor(user.id) }); return; }
       if (method === "POST") {
         await limit("school-create-" + user.id, 5, 3_600_000);
-        json(response, 201, { school: await tenancy.createSchool(user, await jsonBody(request, 1000)) });
+        json(response, 201, { school: await tenancy.createSchool(user, await jsonBody(request, 4000)) });
         return;
       }
     }
@@ -543,7 +563,7 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       json(response, 200, await schoolCore.acceptInvite(user, await jsonBody(request, 500)));
       return;
     }
-    if (/^\/api\/(student($|\/)|guardian\/children\/[\w-]+\/(record|messages|files))/.test(pathname)) {
+    if (/^\/api\/(student($|\/)|guardian\/children\/[\w-]+\/(record|messages|files|courses))/.test(pathname)) {
       needSchools();
       const result = await features.personalRoute({ pathname, method, user, body: size => jsonBody(request, size), limit });
       if (!result) throw new AppError(404, "Page not found.");
@@ -582,6 +602,7 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
         "GET devices": async () => ({ devices: await devices.list(user, schoolId) }),
         "POST devices": async () => { await limit("device-issue-" + user.id, 20, 3_600_000); return [201, await devices.issue(user, schoolId, await body(1000))]; },
         "POST devices/:id/revoke": async () => ({ device: await devices.revoke(user, schoolId, itemId) }),
+        "POST reapply": async () => { await limit("school-create-" + user.id, 5, 3_600_000); return { school: await tenancy.reapply(user, schoolId, await body(4000)) }; },
         "GET results": async () => ({ results: await devices.results(user, schoolId) }),
         "GET sync-history": () => devices.history(user, schoolId),
         "GET overview": () => schoolCore.overview(user, schoolId),

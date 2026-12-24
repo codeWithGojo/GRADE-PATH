@@ -74,6 +74,10 @@
   <script src="practice-centre-ui.js" defer></script>
   <script src="notes-ui.js" defer></script>
   <script src="plans-ui.js" defer></script>
+  <script src="finance-ui.js" defer></script>
+  <script src="support-ui.js" defer></script>
+  <script src="approvals-ui.js" defer></script>
+  <script src="programmes-ui.js" defer></script>
   <script src="school-setup-ui.js" defer></script>
   <script src="school-ops-ui.js" defer></script>
   <script src="student-ui.js" defer></script>
@@ -404,6 +408,7 @@
       </div>
       <div class="body">
         <p id="global-status" class="notice" role="status" hidden></p>
+        <div id="site-announcements" role="region" aria-label="Announcements from GradePath" hidden></div>
 
         <!-- Overview -->
         <section class="page" id="overview" aria-labelledby="overview-heading">
@@ -1186,12 +1191,17 @@
             <div class="section-head"><h2 id="school-admin-title">Your school on GradePath</h2><span class="tag" id="sa-role" hidden></span></div>
             <p id="sa-intro" class="help">Sign in to set up your school, link School Boxes and see results uploaded from them.</p>
             <a class="button" id="sa-signin" href="#account" hidden>Sign in</a>
+            <div id="sa-waiting" class="notice" hidden></div>
             <form id="sa-create" hidden novalidate>
               <div class="fields">
                 <label class="field">School name <input id="sa-name" maxlength="120" autocomplete="organization" required></label>
-                <label class="field">Short address (letters, numbers, hyphens) <input id="sa-slug" maxlength="40" pattern="[a-z0-9-]{3,40}" spellcheck="false" required></label>
+                <label class="field">Short address (letters, numbers, hyphens) <input id="sa-slug" maxlength="40" pattern="[a-z0-9\-]{3,40}" spellcheck="false" required></label>
+                <label class="field">Phone number <input id="sa-phone" type="tel" maxlength="20" autocomplete="tel"></label>
+                <label class="field">Town and state <input id="sa-place" maxlength="120"></label>
+                <label class="field ws-wide">About the school <textarea id="sa-about" rows="3" maxlength="400"></textarea></label>
               </div>
-              <button class="primary" type="submit">Create school</button>
+              <p class="help">GradePath may check these details before your school opens.</p>
+              <button class="primary" type="submit" id="sa-create-go">Create school</button>
             </form>
             <label class="field" id="sa-pick-field" hidden>School <select id="sa-pick"></select></label>
             <form id="sa-join" class="inline-form" hidden novalidate>
@@ -1270,7 +1280,7 @@
                   <div class="actions"><button id="ac-add-component" type="button">Add assessment</button><button id="ac-default-components" type="button" class="quiet">Use 1st CA 20, 2nd CA 20, Exam 60</button><button id="ac-save-components" type="button" class="primary">Save assessments</button></div>
                   <p class="help">Removing an assessment keeps the marks already typed in, but they stop counting. A maximum can't go below a mark already entered.</p>
                   <h4>Grades</h4>
-                  <div class="table-wrap"><table id="ac-bands"><thead><tr><th>Grade</th><th>From score</th><th>Remark</th><th></th></tr></thead><tbody></tbody></table></div>
+                  <div class="table-wrap"><table id="ac-bands"><thead><tr><th>Grade</th><th>From score</th><th>Grade points</th><th>Remark</th><th></th></tr></thead><tbody></tbody></table></div>
                   <div class="actions"><button id="ac-add-band" type="button">Add grade</button><button id="ac-default-bands" type="button" class="quiet">Use GradePath's default</button><button id="ac-save-bands" type="button" class="primary">Save grades</button></div>
                 </div>
               </details>
@@ -1281,7 +1291,7 @@
                 <div id="ac-sheet-area" hidden>
                   <p id="ac-sheet-state" class="help"></p>
                   <div class="table-wrap"><table id="ac-score-table" class="ac-score-table"><thead></thead><tbody></tbody></table></div>
-                  <div class="actions"><button id="ac-save-scores" type="button" class="primary">Save scores</button></div>
+                  <div class="actions"><button id="ac-save-scores" type="button" class="primary">Save scores</button><button id="ac-submit-scores" type="button" hidden>Submit for approval</button></div>
                   <details id="ac-box" class="ac-box" hidden>
                     <summary>Bring in marks from a School Box exam</summary>
                     <p class="help">Uses each student's latest result, scaled to the assessment's maximum (for example 15 of 20 questions right in a 20-mark CA gives 15). Only students linked to their GradePath record are included.</p>
@@ -1311,7 +1321,7 @@
                   <form id="ac-comments" class="ac-no-print" novalidate>
                     <div class="fields">
                       <label class="field full">Form teacher's comment <textarea id="ac-form-comment" rows="2" maxlength="400"></textarea></label>
-                      <label class="field full" id="ac-principal-field">Principal's comment <textarea id="ac-principal-comment" rows="2" maxlength="400"></textarea></label>
+                      <label class="field full" id="ac-principal-field"><span id="ac-principal-label">Principal's comment</span> <textarea id="ac-principal-comment" rows="2" maxlength="400"></textarea></label>
                       <label class="field">Days school opened <input id="ac-days-open" type="number" min="0" max="200" step="1"></label>
                       <label class="field">Days present <input id="ac-days-present" type="number" min="0" max="200" step="1"></label>
                     </div>
@@ -1518,6 +1528,11 @@
                 </div>
                 <button id="sign-out" type="button" hidden>Sign out</button>
                 <p id="account-status" class="status" role="status"></p>
+              </section>
+              <section class="card" id="help-desk" aria-labelledby="help-title" hidden>
+                <h2 id="help-title">Help</h2>
+                <p class="help">Write to the people who run GradePath. You'll see the reply here.</p>
+                <div id="help-body" class="ws"></div>
               </section>
               <section class="card benchmark-card" data-mode-only="university">
                 <div class="section-head"><h2>Peer benchmark</h2><span class="tag">Opt-in</span></div>

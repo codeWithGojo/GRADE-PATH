@@ -64,7 +64,7 @@
 
   function session(detail) {
     const account = detail?.account;
-    const next = account?.role === "admin" ? account.id : null;
+    const next = detail?.siteAdmin && account?.role === "admin" ? account.id : null;
     if (next === adminId) return;
     adminId = next;
     schools = [];

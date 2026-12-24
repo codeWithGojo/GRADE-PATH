@@ -95,7 +95,7 @@
   const admin = document.getElementById("platform-more");
   let adminId = null;
   window.addEventListener("gradepath-session", event => {
-    const next = event.detail?.account?.role === "admin" ? event.detail.account.id : null;
+    const next = event.detail?.siteAdmin && event.detail.account?.role === "admin" ? event.detail.account.id : null;
     if (!admin || next === adminId) return;
     adminId = next; admin.replaceChildren();
     if (next) K.tabs(admin, [{ id: "revenue", label: "Revenue", render: revenue }, { id: "customers", label: "Customers", render: customers }, { id: "plans", label: "Plans and prices", render: plans }, { id: "centres", label: "CBT centres", render: centres }], "GradePath admin");

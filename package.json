@@ -14,6 +14,7 @@
     "lint": "node scripts/lint.mjs",
     "qbank": "node scripts/qbank/report.mjs",
     "smoke": "node scripts/smoke-pages.cjs",
+    "super-admin": "node scripts/super-admin.mjs",
     "migrate:postgres": "node scripts/migrate-postgres.mjs"
   },
   "dependencies": {

@@ -39,8 +39,10 @@ async function migrated() {
 const open = [];
 after(() => Promise.all(open.filter(pg => !pg.closed).map(pg => pg.close())));
 
-export async function migratedDatabase({ users = [], admins = [], appRole = true } = {}) {
+export async function migratedDatabase({ users = [], admins = [], appRole = true, approval = false } = {}) {
   const pg = await migrated();
+  // New schools wait for GradePath in production. Most tests are about what comes after, so they start open.
+  if (!approval) await pg.query("UPDATE gradepath.platform_settings SET value = 'false' WHERE key = 'schools.approval'");
   for (const id of users) await addUser(pg, id);
   for (const id of admins) await pg.query("UPDATE gradepath.users SET role = 'admin' WHERE id = $1", [id]);
   if (appRole) {

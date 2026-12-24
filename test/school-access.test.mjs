@@ -64,6 +64,8 @@ before(async () => {
 
 test("each ready-made role can do exactly what it should, and nothing else", async () => {
   const S = school.id;
+  await f.access.setModule(owner, S, "programmes", { enabled: true }); // off by default for a secondary school
+  ids.programme = (await f.programmes.saveProgramme(owner, S, "", { name: "Trades", code: "TRD", levels: ["Stage 1"] })).id;
   /* action: [who may, how]. Every other role must get a 403. The owner may do all of it. */
   const actions = {
     "list every student": [["principal", "vice_principal", "administrator", "registrar", "bursar", "accountant", "secretary"], async u => { if (!(await core.listStudents(u, S)).length) throw Object.assign(new Error("sees none"), { status: 403 }); }],
@@ -88,11 +90,22 @@ test("each ready-made role can do exactly what it should, and nothing else", asy
     "see money totals": [["bursar", "accountant"], u => f.finance.report(u, S)],
     "set a fee": [["bursar"], u => f.finance.addItem(u, S, { name: "Fee " + u.id, amount: "100" })],
     "record a payment": [["bursar", "accountant"], u => f.finance.pay(u, S, ids.invoices[ids.ada], { amount: "10", method: "cash", requestKey: "key-" + u.id })],
+    "set a category": [["bursar"], u => f.office.addCategories(u, S, { kind: "expense", names: ["Category " + u.id] })],
+    "add a vendor": [["bursar", "accountant"], u => f.office.saveVendor(u, S, "", { name: "Vendor " + u.id })],
+    "see what money was asked for": [["bursar", "accountant"], u => f.office.requests(u, S, {})],
+    "ask for a scholarship": [["bursar"], u => f.office.request(u, S, { kind: "scholarship", studentId: ids.ada, title: "Merit", percent: 1, reason: "Top of the class" })],
+    "see the money statement": [["bursar", "accountant"], u => f.office.statement(u, S)],
+    "see budgets": [["bursar", "accountant"], u => f.office.budgets(u, S)],
     "invite staff": [["principal", "administrator"], u => core.invite(u, S, { email: "new-" + u.id + "@example.com", role: "teacher" })],
     "see roles": [["principal", "administrator"], u => f.access.roles(u, S)],
     "create a role": [[], u => f.access.saveRole(u, S, "", { name: "Mine", permissions: ["students.view"] })],
     "add a campus": [["principal", "administrator"], u => f.access.saveCampus(u, S, "", { name: "Campus " + u.id })],
     "switch a module": [["administrator"], u => f.access.setModule(u, S, "timetable", { enabled: true })],
+    "add a course": [["principal", "vice_principal", "administrator"], u => f.programmes.saveCourse(u, S, "", { code: "C" + ["owner", ...ROLES].indexOf(u.id.slice(2))+ "00", title: "Course", units: 1 })],
+    "put a student on a programme": [["principal", "vice_principal", "administrator", "registrar"], u => f.programmes.place(u, S, ids.programme, { studentIds: [ids.ada], level: "Stage 1" })],
+    "see a student's academic record": [["principal", "vice_principal", "administrator"], u => f.programmes.studentRecord(u, S, ids.ada)],
+    "change academic settings": [["principal", "administrator"], u => f.programmes.saveSettings(u, S, {})],
+    "set approval steps": [["principal", "administrator"], u => f.approvals.saveStages(u, S, { stages: [] })],
     "read the activity log": [["principal", "administrator"], u => f.access.activity(u, S)]
   };
   for (const [action, [allowed, work]] of Object.entries(actions)) {
@@ -104,11 +117,15 @@ test("each ready-made role can do exactly what it should, and nothing else", asy
   }
 });
 
-test("an accountant records payments but can't reverse them; a bursar can, and a reversal is final", async () => {
+test("an accountant records payments but can't reverse them; a bursar and one other person can, and a reversal is final", async () => {
   const { payment } = await f.finance.pay(staff.accountant, school.id, ids.invoices[ids.nneka], { amount: "50", method: "cash", requestKey: "acct-0001" });
-  await refused(f.finance.reverse(staff.accountant, school.id, payment.id, { reason: "Mistake" }), "accountant reversing");
+  const reversal = { kind: "reversal", paymentId: payment.id, reason: "Mistake" };
+  await refused(f.office.request(staff.accountant, school.id, reversal), "accountant asking for a reversal");
   await assert.rejects(raw(staff.accountant, sql`UPDATE gradepath.fee_payments SET reversed_at = 1, reversed_by = ${staff.accountant.id}, reverse_reason = 'x' WHERE id = ${payment.id}`), blocked);
-  await f.finance.reverse(staff.bursar, school.id, payment.id, { reason: "Mistake" });
+  await assert.rejects(raw(staff.bursar, sql`UPDATE gradepath.fee_payments SET reversed_at = 1, reversed_by = ${staff.bursar.id}, reverse_reason = 'x' WHERE id = ${payment.id}`), blocked, "not even a bursar, alone");
+  const { request } = await f.office.request(staff.bursar, school.id, reversal);
+  await refused(f.office.decide(staff.bursar, school.id, request.id, { decision: "approve" }), "approving their own request");
+  await f.office.decide(owner, school.id, request.id, { decision: "approve" });
   await assert.rejects(raw(staff.bursar, sql`UPDATE gradepath.fee_payments SET reversed_at = NULL WHERE id = ${payment.id}`));
 });
 

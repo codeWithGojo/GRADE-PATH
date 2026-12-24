@@ -94,7 +94,7 @@ test("accounts, opt-in benchmarks, metered tutoring, and verified subscription r
     assert.equal((await request("/api/workspace", "PUT", { owner: "wrong", base: null, backup: snapshot.backup })).code, 409);
     assert.equal((await request("/api/workspace", "PUT", { backup: snapshot.backup })).code, 409);
     assert.equal((await request("/api/account/profile", "PUT", { name: "Learner", role: "admin" })).data.account.role, "student");
-    assert.equal((await request("/api/admin/allowance", "PUT", { tier: "free", allowance: 9 })).code, 403);
+    assert.equal((await request("/api/admin/allowance", "PUT", { tier: "free", allowance: 9 })).code, 404);
     const cohort = { school: "Example University", programme: "Computing", level: "200", scale: 5, cgpa: 4.6,
       points: [5, 4, 3, 2, 1, 0], replace: false };
     assert.equal((await request("/api/benchmark", "PUT", cohort)).code, 400);

@@ -1,0 +1,236 @@
+/* GradePath Super Admin screens. The server decides what each person may open (server/admin-app.mjs); this file only draws it. */
+(function () {
+  "use strict";
+  const K = window.GradePathKit, { h, money, when, date, words, tag, button, status, table, stats, more, heading, secret } = K;
+  const $ = id => document.getElementById(id), view = $("view");
+  const LEVEL = { super: "Super Admin", support: "Support", billing: "Billing" }, TONE = { active: "good", approved: "good", pending: "warn", rejected: "bad", suspended: "bad", open: "warn", answered: "good", showing: "good", grace: "warn", ok: "good", problem: "bad" };
+  const EVERY = { free: "", weekly: "a week", monthly: "a month", annual: "a year" };
+  const chip = value => tag(value, TONE[value]), place = value => tag({ pending: "Waiting", active: "Open", approved: "Open", rejected: "Refused" }[value] || value, TONE[value]);
+  let me = null, turn = 0;
+  const can = part => Boolean(me?.parts.includes(part));
+
+  /* ---------- requests: ask for the password and code again when the server wants them ---------- */
+  function askAgain() {
+    return new Promise((resolve, reject) => {
+      const box = $("confirm"); let done = false;
+      const f = K.form({ submit: "Confirm", done: "", fields: [{ name: "password", label: "Password", type: "password", required: true }, { name: "code", label: "Code from your app", required: true, max: 40 }], onsubmit: async v => { await K.api("/confirm", "POST", v); done = true; box.close(); resolve(); } });
+      f.inputs.password.autocomplete = "current-password"; f.inputs.code.autocomplete = "one-time-code"; f.inputs.code.inputMode = "numeric";
+      f.querySelector(".actions").append(button("Cancel", () => box.close(), "quiet"));
+      box.onclose = () => { if (!done) reject(new Error("Nothing was changed.")); };
+      $("confirm-body").replaceChildren(f); box.showModal(); f.inputs.password.focus();
+    });
+  }
+  async function api(path, method, data) {
+    try { return await K.api(path, method, data); }
+    catch (error) {
+      if (error.status === 401) { me = null; gate("Your session ended. Sign in again."); throw error; }
+      if (!error.confirm) throw error;
+      await askAgain();
+      return K.api(path, method, data);
+    }
+  }
+  const post = (path, data = {}) => api(path, "POST", data);
+  const act = (line, work, done, event) => K.act(line, work, done, event?.currentTarget);
+  const form = (fields, submit, onsubmit, extra = {}) => K.form({ fields, submit, onsubmit, ...extra });
+  const facts = list => h("dl", { className: "facts" }, list.filter(Boolean).map(([k, v]) => h("div", {}, h("dt", {}, k), h("dd", {}, v instanceof Node ? v : String(v || "–")))));
+  const go = (path, text) => h("a", { href: "#" + path }, text);
+  const back = (path, text) => h("p", {}, go(path, "← " + text));
+
+  /* ---------- signing in ---------- */
+  function gate(note = "") {
+    $("office").hidden = true; $("gate").hidden = false; $("gate-title").textContent = "Sign in";
+    let first = false;
+    const draw = () => {
+      const f = form([{ name: "email", label: "Email", type: "email", required: true }, { name: "password", label: "Password", type: "password", required: true },
+        first ? { name: "setup", label: "Setup code", required: true, max: 80, hint: "The one-time code you were given." } : { name: "code", label: "Code from your authenticator app", required: true, max: 40, hint: "Lost your phone? Type a recovery code here." }], first ? "Set up my sign-in" : "Sign in",
+        async v => { const r = await K.api("/login", "POST", v); if (r.stage === "setup") enrol(r); else await start(); }, { keep: true, done: "" });
+      f.inputs.email.autocomplete = "username"; f.inputs.password.autocomplete = "current-password"; if (f.inputs.code) { f.inputs.code.autocomplete = "one-time-code"; f.inputs.code.inputMode = "text"; }
+      if (note) { f.line.say(note); note = ""; }
+      $("gate-body").replaceChildren(f, button(first ? "I already have an authenticator" : "First time here? Use a setup code", () => { first = !first; draw(); }, "quiet"));
+    };
+    draw();
+  }
+  function enrol(r) {
+    $("gate-title").textContent = "Add your authenticator";
+    const f = form([{ name: "code", label: "The 6-digit code it shows now", required: true, max: 10 }], "Finish", async v => recovery((await K.api("/setup", "POST", v)).recoveryCodes), { keep: true, done: "" });
+    f.inputs.code.autocomplete = "one-time-code"; f.inputs.code.inputMode = "numeric";
+    $("gate-body").replaceChildren(h("ol", {}, h("li", {}, "Open an authenticator app on your phone, such as Google Authenticator or Microsoft Authenticator."), h("li", {}, "Add an account by typing a setup key. Use this key, time based:", h("code", { className: "key" }, r.secret.match(/.{1,4}/g).join(" "))), h("li", {}, "Type the code the app shows.")),
+      h("p", {}, h("a", { href: r.uri }, "On this phone? Open your authenticator")), f);
+    $("gate-title").focus();
+  }
+  function recovery(codes) {
+    $("gate-title").textContent = "Keep these recovery codes";
+    const line = status();
+    $("gate-body").replaceChildren(h("p", {}, "Each one signs you in once if you lose your phone. They won't be shown again. Keep them somewhere private, away from your password."), h("ul", { className: "codes" }, codes.map(c => h("li", {}, c))),
+      h("div", { className: "actions" }, button("Copy", e => act(line, () => navigator.clipboard.writeText(codes.join("\n")), "Copied.", e)), button("I've saved them", () => start(), "primary")), line.el);
+    $("gate-title").focus();
+  }
+
+  /* ---------- pages ---------- */
+  const PAGES = [["overview", "Overview", "overview", overview], ["schools", "Schools", "schools", schools], ["centres", "CBT centres", "centres", centres], ["support", "Support", "support", tickets], ["users", "Accounts", "users", users], ["billing", "Plans and income", "billing", billing],
+    ["announcements", "Announcements", "announcements", announcements], ["health", "Health", "health", health], ["activity", "Activity", "activity", activity], ["staff", "Staff", "staff", staff], ["settings", "Settings", "settings", settings]];
+  async function route() {
+    if (!me) return;
+    const [name, id = ""] = decodeURIComponent(location.hash.slice(1)).split("/"), page = PAGES.find(p => p[0] === name && can(p[2])) || PAGES[0], mine = ++turn;
+    for (const a of $("nav").children) { if (a.dataset.page === page[0]) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
+    document.querySelector(".rail").classList.remove("open"); $("menu").setAttribute("aria-expanded", "false");
+    title(page[1]); view.setAttribute("aria-busy", "true");
+    const next = h("div", { className: "ws-stack" });
+    next.append = (...parts) => Element.prototype.append.apply(next, parts.flat().filter(Boolean));
+    try { await page[3](next, id, route); }
+    catch (error) { if (!me) return; next.replaceChildren(h("p", { className: "status", role: "alert", "data-tone": "error" }, error.message), button("Try again", route)); }
+    if (mine !== turn) return;
+    view.replaceChildren(next); view.removeAttribute("aria-busy");
+  }
+  const title = text => { $("title").textContent = text; document.title = text + " | GradePath Super Admin"; };
+
+  async function overview(box) {
+    const o = await api("/overview"), waiting = [
+      can("decide") && o.waiting && [o.waiting + (o.waiting === 1 ? " school is" : " schools are") + " waiting to be checked", "schools/pending", "Check"],
+      can("centres") && o.centres && [o.centres + (o.centres === 1 ? " CBT centre is" : " CBT centres are") + " waiting to be checked", "centres", "Check"],
+      can("support") && o.tickets && [o.tickets + (o.tickets === 1 ? " person is" : " people are") + " waiting for a reply" + (o.urgent ? ", " + o.urgent + " urgent" : ""), "support", "Answer"]].filter(Boolean);
+    const top = Math.max(1, ...o.months.map(m => m.n));
+    box.append(h("h2", {}, "Needs someone"), waiting.length ? h("ul", { className: "queue" }, waiting.map(([text, path, go_]) => h("li", {}, h("div", {}, text), go(path, go_)))) : h("p", { className: "empty" }, "Nothing is waiting."),
+      ...heading("GradePath today"), stats([["Schools open", o.schools, o.suspended ? o.suspended + " suspended" : ""], ["Students in schools", o.students.toLocaleString("en-NG")], ["Accounts", o.users.toLocaleString("en-NG"), o.joined + " new in 30 days"], ["School Boxes linked", o.boxes]]),
+      ...heading("New accounts by month"), table([["Month", m => m.month], ["New accounts", m => m.n, { num: 1 }], ["", m => h("meter", { min: 0, max: top, value: m.n, "aria-label": m.month + ": " + m.n })]], o.months, { empty: "No new accounts in six months." }));
+  }
+
+  /* A searchable, paged list. `load` gets { q, status, offset }. */
+  function browse(box, { label, states, first = "", load, columns, empty, size = 25 }) {
+    const q = h("input", { type: "search", maxLength: 60 }), pick = h("select", {}, states.map(([v, t]) => h("option", { value: v, selected: v === first }, t))), list = h("div"), line = status(); let offset = 0, n = 0, timer;
+    const run = async () => { const mine = ++n; try { const r = await load(new URLSearchParams({ q: q.value.trim(), status: pick.value, limit: size, offset })); if (mine !== n) return; line.say("");
+      list.replaceChildren(table(columns, r.list, { empty, caption: label }), h("div", { className: "actions" }, h("span", { className: "help" }, r.total ? offset + 1 + " to " + (offset + r.list.length) + " of " + r.total : ""), offset ? button("Earlier", () => { offset -= size; run(); }) : "", offset + size < r.total ? button("Next", () => { offset += size; run(); }) : "")); } catch (e) { line.say(e.message, "error"); } };
+    q.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { offset = 0; run(); }, 250); }); pick.addEventListener("change", () => { offset = 0; run(); });
+    box.append(h("div", { className: "filters" }, h("label", { className: "field" }, "Search", q), h("label", { className: "field" }, "Show", pick)), line.el, list);
+    return run();
+  }
+
+  async function schools(box, id, reload) {
+    if (id && id !== "pending") return school(box, id, reload);
+    await browse(box, { label: "Schools", first: id, states: [["", "All schools"], ["pending", "Waiting to be checked"], ["active", "Open"], ["rejected", "Refused"], ["suspended", "Suspended"], ["closed", "Closed"]], empty: "No school matches.", load: async p => { const r = await api("/schools?" + p); return { total: r.total, list: r.schools }; },
+      columns: [["School", s => go("schools/" + s.id, s.name)], ["Status", s => place(s.status)], ["Kind", s => words(s.kind)], ["Place", s => s.place || "–"], ["Owner", s => s.owner || "–"], ["Students", s => s.students, { num: 1 }], ["Joined", s => date(s.createdAt)]] });
+  }
+  async function school(box, id, reload) {
+    const { school: s, people, modules } = await api("/schools/" + id), line = status(); title(s.name);
+    box.append(back("schools", "Schools"), h("p", {}, place(s.status)));
+    if (s.status === "pending" && can("decide")) box.append(h("div", { className: "ws-box" }, h("h3", {}, "Check this school"), h("p", { className: "help" }, "Call the number, or look the school up, before you approve it. Its owner sees your reason if you refuse."),
+      form([{ name: "note", label: "Note or reason", type: "textarea", rows: 2, max: 400, wide: true }], "Approve", async v => { await post("/schools/" + id + "/decision", { decision: "approve", note: v.note }); reload(); }, { done: "" })));
+    const f = box.querySelector("form"); if (f) f.querySelector(".actions").append(button("Refuse", e => act(f.line, async () => { await post("/schools/" + id + "/decision", { decision: "reject", note: f.inputs.note.value }); reload(); }, "", e), "danger"));
+    box.append(h("div", { className: "ws-box" }, facts([["Kind", words(s.kind)], ["Address on GradePath", s.slug], ["Phone", s.phone], ["Place", s.place], ["About", s.about], ["Sent in", when(s.submittedAt || s.createdAt)], s.reviewedAt && ["Decided", when(s.reviewedAt) + " by " + (s.reviewer || "someone who has left")], s.reviewNote && ["Note", s.reviewNote], ["Plan", s.plan]])),
+      stats([["Students", s.students], ["Staff", s.staff], ["Campuses", s.campuses], ["Classes", s.classes], ["School Boxes", s.boxes, s.lastSyncAt ? "Last upload " + date(s.lastSyncAt) : ""]]),
+      ...heading("Who runs it"), table([["Email", p => can("users") ? go("users/" + p.id, p.email) : p.email], ["Name", p => p.name || "–"], ["Role", p => words(p.role)]], people));
+    if (can("billing")) box.append(...heading("Modules", "What the plan includes, unless you choose otherwise for this school. JAMB practice is never part of this."), table([["Module", m => m.name], ["Now", m => tag(m.on ? "On" : m.included ? "Off, the school's choice" : "Not in plan", m.on ? "good" : "")], ["For this school", m => { const pick = h("select", { "aria-label": m.name + " for this school" }, [["", "Follow the plan"], ["true", "Always include"], ["false", "Leave out"]].map(([v, t]) => h("option", { value: v, selected: String(m.own ?? "") === v }, t)));
+      pick.addEventListener("change", () => act(line, async () => { await post("/schools/" + id + "/modules", { module: m.key, allowed: pick.value === "" ? null : pick.value === "true" }); reload(); }, "Saved.")); return pick; }]], modules), line.el);
+    if (can("decide") && ["active", "suspended"].includes(s.status)) { const off = s.status === "suspended";
+      box.append(...heading(off ? "Reopen this school" : "Suspend this school", off ? "Its staff, parents and School Boxes get back in." : "Its staff, parents and School Boxes lose access until someone here reopens it. Nothing is deleted."),
+        form(off ? [] : [{ name: "reason", label: "Reason", required: true, max: 200 }], off ? "Reopen" : "Suspend", async v => { await post("/schools/" + id + "/status", { status: off ? "active" : "suspended", reason: v.reason || "" }); reload(); }, { done: "" })); }
+  }
+
+  async function centres(box, id, reload) {
+    await browse(box, { label: "CBT centres", states: [["", "All centres"], ["pending", "Waiting to be checked"], ["approved", "Open"], ["suspended", "Suspended"], ["rejected", "Refused"]], empty: "No centre matches.", load: async p => { const r = await api("/centres?" + p), at = Number(p.get("offset")), q = p.get("q").toLowerCase(), list = r.centres.filter(c => (c.name + " " + c.ownerEmail).toLowerCase().includes(q)); return { total: at + list.length + (r.centres.length === 25 ? 1 : 0), list }; },
+      columns: [["Centre", c => c.name], ["Status", c => place(c.status)], ["Owner", c => c.ownerEmail || "–"], ["Labs", c => c.labs, { num: 1 }], ["Bookings", c => c.bookings, { num: 1 }], ["", c => more("Decide", decide(c, reload))]] });
+  }
+  function decide(c, reload) {
+    const options = { pending: [["approved", "Approve"], ["rejected", "Refuse"]], approved: [["suspended", "Suspend"]], suspended: [["approved", "Reopen"]] }[c.status];
+    return options ? form([{ name: "status", label: "Decision", type: "select", options }, { name: "note", label: "Reason, which the centre sees", max: 500 }], "Save", async v => { await post("/centres/" + c.id, v); reload(); }, { done: "" }) : h("p", { className: "help" }, "Nothing to decide.");
+  }
+
+  async function tickets(box, id, reload) {
+    if (id) return ticket(box, id, reload);
+    await browse(box, { label: "Support messages", first: "open", states: [["open", "Waiting for us"], ["answered", "Answered"], ["closed", "Closed"], ["", "All"]], empty: "Nobody is waiting.", load: async p => { const r = await api("/tickets?" + p); return { total: r.total, list: r.tickets }; },
+      columns: [["Number", t => go("support/" + t.id, t.number)], ["Subject", t => t.subject], ["Status", t => [chip(t.status), " ", t.priority === "urgent" ? tag("Urgent", "bad") : ""]], ["From", t => t.email], ["School", t => t.school || "–"], ["With", t => t.assigned || "Nobody yet"], ["Updated", t => when(t.updatedAt)]] });
+  }
+  async function ticket(box, id, reload) {
+    const { ticket: t, messages, staff: team } = await api("/tickets/" + id); title(t.subject);
+    box.append(back("support", "Support"), h("p", {}, t.number, " ", chip(t.status), " ", t.priority === "urgent" ? tag("Urgent", "bad") : ""),
+      h("div", { className: "ws-box" }, facts([["From", can("users") ? go("users/" + t.userId, t.email) : t.email], ["About", t.topicName], ["School", t.schoolId ? go("schools/" + t.schoolId, t.school) : "–"], ["Sent", when(t.createdAt)]])),
+      h("ul", { className: "ws-chat" }, messages.map(m => h("li", { className: m.internal ? "staff internal" : m.staff ? "staff" : "" }, h("strong", {}, m.staff ? m.by || "GradePath" : t.name || t.email), " ", h("span", { className: "help" }, when(m.at) + (m.internal ? " · Staff note, not shown to them" : "")), h("p", {}, m.body)))),
+      form([{ name: "message", label: "Reply", type: "textarea", max: 4000, wide: true }, { name: "assignedTo", label: "With", type: "select", value: t.assignedTo, options: [["", "Nobody yet"], ...team.map(s => [s.id, s.email])] }, { name: "priority", label: "Priority", type: "select", value: t.priority, options: [["normal", "Normal"], ["urgent", "Urgent"]] }, { name: "status", label: "Afterwards", type: "select", options: [["", "Mark answered if I reply"], ["open", "Keep open"], ["closed", "Close it"]] }, { name: "internal", label: "Staff note only: don't show it to them", type: "checkbox" }], "Save", async v => { await post("/tickets/" + id, v); reload(); }, { done: "" }));
+  }
+
+  async function users(box, id, reload) {
+    if (id) return person(box, id, reload);
+    await browse(box, { label: "Accounts", states: [["", "All accounts"], ["suspended", "Suspended"], ["active", "Not suspended"]], empty: "No account matches.", load: async p => { const r = await api("/users?" + p); return { total: r.total, list: r.users }; },
+      columns: [["Email", u => go("users/" + u.id, u.email)], ["Name", u => u.name || "–"], ["", u => [u.suspended ? tag("Suspended", "bad") : "", u.staff ? tag("GradePath staff", "good") : ""]], ["Email checked", u => u.verified ? "Yes" : "No"], ["Schools", u => u.schools, { num: 1 }], ["Joined", u => date(u.createdAt)]] });
+  }
+  async function person(box, id, reload) {
+    const { user: u, schools: list, tickets: asked } = await api("/users/" + id), line = status(); title(u.name || u.email);
+    box.append(back("users", "Accounts"), h("div", { className: "ws-box" }, facts([["Email", u.email + (u.verified ? "" : " (not checked)")], ["Joined", date(u.createdAt)], ["Signed in on", u.sessions + (u.sessions === 1 ? " device" : " devices")], u.suspendedAt && ["Suspended", when(u.suspendedAt) + ". " + u.suspendReason]])),
+      h("p", { className: "help" }, "Study records, results and messages aren't shown here. Opening this page is recorded."),
+      h("div", { className: "actions" }, button("Sign out everywhere", e => act(line, () => post("/users/" + id + "/sign-out"), r => "Signed out on " + r.signedOut + (r.signedOut === 1 ? " device." : " devices."), e)), u.canEmail ? button("Email a password reset link", e => act(line, () => post("/users/" + id + "/reset"), "Sent.", e)) : h("span", { className: "help" }, "Reset links need email to be set up.")), line.el,
+      ...heading("Schools"), table([["School", s => go("schools/" + s.id, s.name)], ["Role", s => words(s.role)], ["Status", s => words(s.status)]], list, { empty: "Not in a school." }),
+      ...(can("support") ? [...heading("Support messages"), table([["Number", t => go("support/" + t.id, t.number)], ["Subject", t => t.subject], ["Status", t => chip(t.status)]], asked, { empty: "None." })] : []));
+    if (!u.staff) box.append(...heading(u.suspendedAt ? "Give this account back" : "Suspend this account", u.suspendedAt ? "They can sign in again." : "They're signed out and can't sign in. Nothing is deleted. They see your reason."), form(u.suspendedAt ? [] : [{ name: "reason", label: "Reason", required: true, max: 200 }], u.suspendedAt ? "Give back" : "Suspend", async v => { await post("/users/" + id + "/suspend", { suspended: !u.suspendedAt, reason: v.reason }); reload(); }, { done: "" }));
+  }
+
+  async function billing(box) {
+    const host = h("div"); box.append(host);
+    K.tabs(host, [{ id: "revenue", label: "Income", render: revenue }, { id: "customers", label: "Customers", render: customers }, { id: "plans", label: "Plans", render: plans }], "Plans and income");
+  }
+  async function revenue(panel) {
+    const r = await api("/revenue"), line = status(), top = Math.max(1, ...r.trend.map(t => t.amount));
+    panel.append(r.test ? h("p", { className: "notice" }, "Test mode: these are test payments, not real income.") : "", h("p", { className: "help" }, "Payments checked with Paystack, less refunds. Schools, organisations and centres only; student Plus plans aren't counted here."), stats([["Net income", money(r.net), r.refunded ? money(r.refunded) + " refunded" : ""], ...Object.entries(r.subscriptions).filter(([, v]) => typeof v === "number").map(([k, v]) => [words(k), v])]),
+      ...heading("By month"), table([["Month", t => t.month], ["Income", t => money(t.amount), { num: 1 }], ["", t => h("meter", { min: 0, max: top, value: Math.max(0, t.amount), "aria-label": t.month + ": " + money(t.amount) })]], r.trend, { empty: "No payments yet." }),
+      h("div", { className: "actions" }, button("Send renewal reminders now", e => act(line, () => post("/reminders"), x => x.sent + " sent.", e))), line.el);
+  }
+  async function customers(panel, reload) {
+    const { customers: list } = await api("/customers?limit=100"), line = status();
+    panel.append(line.el, table([["Customer", c => c.name], ["Type", c => words(c.category)], ["Plan", c => c.plan], ["State", c => chip(c.state)], ["Until", c => date(c.periodEnd) || "–"], ["", c => c.state === "suspended" ? button("Give plan back", e => act(line, async () => { await post("/customers/" + c.id, { suspended: false }); reload(); }, "", e))
+      : more("Suspend plan", form([{ name: "reason", label: "Reason, which they see", required: true, max: 200 }], "Suspend", async v => { await post("/customers/" + c.id, { suspended: true, reason: v.reason }); reload(); }, { done: "" }))]], list, { empty: "No customers yet." }));
+  }
+  async function plans(panel, reload) {
+    const { plans: list, quotas, modules } = await api("/plans");
+    const fields = (p, category, interval) => [{ name: "name", label: "Name", value: p.name, required: true, max: 60 }, ...(interval === "free" ? [] : [{ name: "amount", label: "Price in naira" + (EVERY[interval] ? ", " + EVERY[interval] : ""), type: "number", min: 0, step: "0.01", value: p.amount ? p.amount / 100 : "" }, { name: "trialDays", label: "Free trial, days", type: "number", min: 0, max: 90, value: p.trialDays || 0 }]),
+      ...Object.entries(quotas[category]).map(([key, label]) => ({ name: "limit-" + key, label: label + " limit", type: "number", min: 0, value: p.limits?.[key] ?? "", hint: "Blank means no limit" })), { name: "description", label: "Description", type: "textarea", rows: 2, max: 300, value: p.description, wide: true }, ...(interval === "free" ? [] : [{ name: "onSale", label: "On sale: customers can choose it", type: "checkbox", value: p.onSale }])];
+    const pack = (v, category, extra = {}) => ({ ...extra, name: v.name, amount: v.amount, trialDays: v.trialDays, description: v.description, onSale: v.onSale, limits: Object.fromEntries(Object.keys(quotas[category]).map(k => [k, v["limit-" + k]])) });
+    panel.append(h("p", { className: "help" }, "Limits apply as soon as you save. Nothing is deleted when a customer is over a limit; they just can't add more."));
+    for (const p of list) panel.append(more(words(p.category) + ": " + p.name + (p.interval === "free" ? "" : ", ") + (p.interval === "free" ? "" : p.amount ? money(p.amount) + " " + EVERY[p.interval] : "no price set") + (p.onSale ? ", on sale" : ""), form(fields(p, p.category, p.interval), "Save plan", async v => { await post("/plans/" + p.code, pack(v, p.category)); reload(); }, { done: "" }),
+      ...(p.modulesOff ? [...heading("Modules this plan includes", "Untick a module to leave it out for every customer on this plan."), form(Object.entries(modules).map(([key, label]) => ({ name: key, label, type: "checkbox", value: !p.modulesOff.includes(key) })), "Save modules", async v => { await post("/plans/" + p.code + "/modules", { modulesOff: Object.keys(modules).filter(m => !v[m]) }); reload(); }, { done: "" })] : [])));
+    panel.append(more("Add a plan", form([{ name: "code", label: "Short code", required: true, max: 40, hint: "Letters, numbers and hyphens, such as school-term" }, { name: "category", label: "For", type: "select", options: Object.keys(quotas).map(c => [c, words(c)]) }, { name: "interval", label: "Paid", type: "select", options: [["monthly", "Every month"], ["annual", "Every year"], ["weekly", "Every week"]] }, { name: "name", label: "Name", required: true, max: 60 }], "Add plan", async v => { await post("/plans/" + v.code.trim().toLowerCase(), { name: v.name, category: v.category, interval: v.interval }); reload(); }, { done: "" }), h("p", { className: "help" }, "It starts without a price and off sale. Set those next.")));
+  }
+
+  async function announcements(box, id, reload) {
+    const { announcements: list } = await api("/announcements"), line = status(), local = ms => new Date(ms - new Date(ms).getTimezoneOffset() * 60_000).toISOString().slice(0, 16), now = Date.now();
+    box.append(h("div", { className: "ws-box" }, h("h3", {}, "New announcement"), form([{ name: "title", label: "Title", required: true, max: 100, wide: true }, { name: "body", label: "Message", type: "textarea", rows: 3, required: true, max: 600, wide: true }, { name: "audience", label: "Who sees it", type: "select", options: [["everyone", "Everyone on GradePath"], ["schools", "School staff only"]] }, { name: "tone", label: "Kind", type: "select", options: [["info", "Information"], ["warning", "Warning"]] }, { name: "startsAt", label: "Starts", type: "datetime-local", value: local(now), required: true }, { name: "endsAt", label: "Ends", type: "datetime-local", value: local(now + 86_400_000), required: true }], "Publish", async v => { await post("/announcements", v); reload(); }, { done: "" })),
+      ...heading("Earlier"), line.el, table([["Title", a => a.title], ["State", a => chip(a.state)], ["For", a => a.audience === "schools" ? "School staff" : "Everyone"], ["Shows", a => when(a.startsAt) + " to " + when(a.endsAt)], ["By", a => a.by || "–"], ["", a => ["showing", "scheduled"].includes(a.state) ? button("Take down", e => act(line, async () => { await post("/announcements/" + a.id + "/withdraw"); reload(); }, "", e)) : ""]], list, { empty: "No announcements yet." }));
+  }
+  async function health(box, id, reload) {
+    const { checks, at } = await api("/health"), bad = checks.filter(c => c.state === "problem").length;
+    box.append(h("p", {}, bad ? bad + (bad === 1 ? " thing needs" : " things need") + " attention." : "Nothing needs attention."), table([["Check", c => c.name], ["State", c => tag({ ok: "Working", problem: "Look at this", off: "Not set up" }[c.state], TONE[c.state])], ["Detail", c => c.text]], checks), h("div", { className: "actions" }, button("Check again", reload), h("span", { className: "help" }, "Checked " + when(at))));
+  }
+  const ACTIONS = { "school.approve": "Approved a school", "school.refuse": "Refused a school", "school.reapply": "Sent a school again", "platform.login": "Signed in to Super Admin", "platform.login_failed": "Failed to sign in to Super Admin", "platform.enrol": "Set up an authenticator", "platform.recovery_code": "Used a recovery code", "platform.staff_add": "Added a staff member", "platform.staff_remove": "Removed a staff member", "platform.staff_level": "Changed a staff level", "platform.staff_reset": "Reset someone's sign-in", "platform.setting": "Changed a setting", "platform.allowance": "Changed a Study Pal allowance", "account.view": "Opened an account", "account.suspend": "Suspended an account", "account.unsuspend": "Gave an account back", "account.sign_out": "Signed someone out", "account.reset_link": "Sent a reset link", "support.reply": "Replied to a ticket", "support.note": "Added a staff note", "support.update": "Updated a ticket", "billing.plan": "Changed a plan", "billing.plan_modules": "Changed a plan's modules", "school.entitlement": "Changed a school's modules", "announcement.publish": "Published an announcement", "announcement.withdraw": "Took down an announcement" };
+  async function activity(box) {
+    const q = h("input", { type: "search", maxLength: 60 }), area = h("select", {}, [["", "Everything"], ["platform", "Super Admin"], ["school", "Schools"], ["account", "Accounts"], ["support", "Support"], ["billing", "Plans and payments"], ["finance", "School money"], ["announcement", "Announcements"]].map(([v, t]) => h("option", { value: v }, t))), list = h("div"), line = status(); let entries = [], next = null, timer, n = 0;
+    const run = async fresh => { const mine = ++n; try { const r = await api("/activity?" + new URLSearchParams({ q: q.value.trim(), area: area.value, ...(fresh ? {} : { before: next }) })); if (mine !== n) return; entries = fresh ? r.entries : [...entries, ...r.entries]; next = r.next; line.say("");
+      list.replaceChildren(table([["When", e => when(e.at)], ["What", e => ACTIONS[e.action] || words(e.action.replace(/\./g, " "))], ["Who", e => e.by || "GradePath"], ["School", e => e.school || "–"], ["Detail", e => Object.entries(e.detail).map(([k, v]) => words(k) + ": " + (v && typeof v === "object" ? JSON.stringify(v) : v)).join(", ").slice(0, 160)]], entries, { empty: "Nothing matches.", caption: "Activity" }), next ? h("div", { className: "actions" }, button("Show older", () => run(false))) : ""); } catch (e) { line.say(e.message, "error"); } };
+    q.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => run(true), 250); }); area.addEventListener("change", () => run(true));
+    box.append(h("p", { className: "help" }, "Every change here and in schools is kept. Nobody can edit or delete this list."), h("div", { className: "filters" }, h("label", { className: "field" }, "Email or school", q), h("label", { className: "field" }, "About", area)), line.el, list);
+    await run(true);
+  }
+  async function staff(box, id, reload) {
+    const { staff: list } = await api("/staff"), line = status(), shown = h("div"), levels = Object.entries(LEVEL);
+    const code = r => shown.replaceChildren(secret("Setup code", r.setupCode, "Give this to them privately. It works once, with their own password, until " + when(r.expiresAt) + ". It won't be shown again."));
+    box.append(h("p", { className: "help" }, "Super Admins can do everything. Support looks after schools, centres, accounts, messages and announcements. Billing looks after plans, customers and modules."), line.el, shown, table([["Email", s => s.email], ["Can do", s => s.me ? LEVEL[s.level] + " (you)" : h("select", { "aria-label": "Level for " + s.email, onchange: e => act(line, async () => { await post("/staff/" + s.id, { level: e.target.value }); }, "Saved.").then(ok => ok === undefined && reload()) }, levels.map(([v, t]) => h("option", { value: v, selected: v === s.level }, t)))], ["Sign-in", s => s.ready ? tag("Ready", "good") : tag("Not set up yet", "warn")], ["Last here", s => when(s.seenAt) || "–"],
+      ["", s => s.me ? "" : [button("New setup code", e => act(line, async () => { code(await post("/staff/" + s.id, { action: "reset" })); }, "Their old codes and sessions have ended.", e)), " ", button("Remove", e => act(line, async () => { await post("/staff/" + s.id, { action: "remove" }); reload(); }, "", e), "danger")]]], list),
+      h("div", { className: "ws-box" }, h("h3", {}, "Add someone"), form([{ name: "email", label: "Their GradePath email", type: "email", required: true, hint: "They need a GradePath account first." }, { name: "level", label: "Can do", type: "select", options: levels.slice(1).concat([levels[0]]) }], "Add", async v => { const r = await post("/staff", v); await reload(); $("view").querySelector(".ws-stack > div").replaceChildren(secret("Setup code for " + v.email, r.setupCode, "Give this to them privately. It works once, with their own password, until " + when(r.expiresAt) + ". It won't be shown again.")); }, { done: "" })));
+  }
+  async function settings(box) {
+    const [{ settings: list }, { allowances }] = await Promise.all([api("/settings"), api("/allowances")]), line = status();
+    box.append(line.el, h("ul", { className: "queue" }, list.map(s => { const tick = h("input", { type: "checkbox", checked: s.on, onchange: async () => { const ok = await act(line, () => post("/settings", { key: s.key, on: tick.checked }), s.name + (tick.checked ? " is on." : " is off.")); if (ok === undefined) tick.checked = !tick.checked; } }); return h("li", {}, h("div", {}, h("strong", {}, s.name), h("p", { className: "help" }, s.about)), h("label", { className: "ws-check" }, tick, " On")); })),
+      ...heading("Study Pal questions", "How many answered questions each kind of account gets."), ...allowances.map(a => form([{ name: "allowance", label: a.name, type: "number", min: 0, max: 10000, value: a.allowance, required: true }], "Save", v => post("/allowances", { tier: a.tier, allowance: Number(v.allowance) }), { keep: true })));
+  }
+
+  /* ---------- start ---------- */
+  async function start() {
+    try { me = (await K.api("/me")).me; } catch (error) { gate(error.message); return; }
+    if (!me) { gate(); return; }
+    $("gate").hidden = true; $("gate-body").replaceChildren(); $("office").hidden = false;
+    $("who").textContent = me.email + " · " + LEVEL[me.level];
+    $("nav").replaceChildren(...PAGES.filter(p => can(p[2])).map(([id, name]) => h("a", { href: "#" + id, "data-page": id }, name)));
+    await route();
+  }
+  window.addEventListener("hashchange", () => { if (me) route().then(() => { $("title").focus(); window.scrollTo(0, 0); }); });
+  $("menu").addEventListener("click", () => { const open = document.querySelector(".rail").classList.toggle("open"); $("menu").setAttribute("aria-expanded", String(open)); });
+  $("sign-out").addEventListener("click", async () => { try { await K.api("/logout", "POST", {}); } catch { /* the session had already ended */ } me = null; location.hash = ""; view.replaceChildren(); gate("You're signed out."); });
+  start();
+})();

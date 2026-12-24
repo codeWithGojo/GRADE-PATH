@@ -19,6 +19,7 @@ async function freshDatabase({ appRole = true } = {}) {
     await pg.query("INSERT INTO gradepath.users(id, email, salt, password_hash, created) VALUES ($1, $2, 's', 'h', 0)", [id, email]);
   }
   await pg.query("UPDATE gradepath.users SET role = 'admin' WHERE id = 'u-staff'");
+  await pg.query("UPDATE gradepath.platform_settings SET value = 'false' WHERE key = 'schools.approval'"); // schools open at once here; test/super-admin.test.mjs covers approval
   if (appRole) {
     // What production must use: a plain role, no superuser, no BYPASSRLS (docs/TENANCY.md).
     // The role and its grants come from migration 009, exactly as in production.

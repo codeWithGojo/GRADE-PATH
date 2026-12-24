@@ -34,6 +34,7 @@ export function createPlatform(tenancy, { now = () => Date.now() } = {}) {
       const [school] = await rows(tx, sql`SELECT id, status FROM gradepath.schools WHERE id = ${String(schoolId)} FOR UPDATE`);
       if (!school) throw new AppError(404, "School not found.");
       if (school.status === "closed") throw new AppError(409, "This school is closed.");
+      if (!["active", "suspended"].includes(school.status)) throw new AppError(409, "This school is waiting for approval. Approve or refuse it instead.");
       if (school.status !== status) {
         await tx.execute(sql`UPDATE gradepath.schools SET status = ${status}, updated_at = ${now()} WHERE id = ${school.id}`);
         await tenancy.audit(tx, { schoolId: school.id, actorId: user.id, action: status === "active" ? "school.reactivate" : "school.suspend", target: school.id, detail: { reason } });

@@ -2,17 +2,69 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: GradePath 2.0, Phase 2 foundation (23 Dec 2026)
-- **Branch:** `feat/phase-2-foundation`, cut from `feat/phase-1-erp-audit`. Not merged, not deployed.
+## Latest checkpoint: GradePath 2.0, Phase 4 Super Admin (24 Dec 2026)
+- **Branch:** `feat/phase-4-super-admin`, cut from `feat/phase-3c-finance`. Not merged, not deployed. Built before 3d at the owner's request.
+- **Done:** Super Admin as its own program (`admin/`, `npm run super-admin`) with its own cookie, authenticator codes, short sessions and three staff levels;
+  school approval; support tickets; account suspension; announcements; modules by plan or school; health; activity log; settings. The old admin cards and
+  routes on the student site are off. See `docs/SUPER_ADMIN.md`. This closes audit findings 6 and 7.
+- **Also fixed:** the Vercel gateway dropped everything after `?`, so on the live site the practice leaderboard ignores its filters until this is merged;
+  the school address field's rule was invalid; two scholarships approved in the same moment could be applied in either order.
+- **Database:** 016 to 019 were rehearsed on a Neon copy, up and down, on 24 Dec (`docs/MIGRATIONS_016_019.md`). **In production since 24 Dec**, backup branch `pre-016-20261224`. They had to go in before this code: sign-in on the
+  student site reads a column that 019 adds.
+- **Checked:** lint 236 files, both builds, 328 site tests, and five browser scripts (`e2e-super-admin`, `-finance`, `-approvals`, `-institutions`, `-university`). **Not checked:** Neon, a real Vercel deployment, load, screen readers. School Box tests weren't run again (no School Box file changed).
+- **Exact next step:** Phase 3d HR and payroll on `feat/phase-3d-payroll`, cut from this branch (migration 020): leave, workload, salary structures, payroll
+  periods. Only people with the salary permission can read salaries, tested in direct SQL. The bursar role doesn't get it by itself.
+- **Open:** owner decides when to merge and deploy this branch (the database is ready), and when to connect the empty Vercel project (`gradepath-super-admin`).
+
+## Earlier checkpoint: GradePath 2.0, Phase 3c school finance (24 Dec 2026)
+- **Branch:** `feat/phase-3c-finance`, cut from `feat/phase-3b-results-approval`. Not merged.
+- **Done:** reversals, refunds, discounts, scholarships and expenses that one person asks for and another approves; other income, vendors, categories,
+  budgets, statement; a Money tab. See `docs/SCHOOL_FINANCE.md`. This closes audit finding 3.
+- **Database:** migration 018 is tested on PGlite, up and down. **Applied to production on 24 Dec** (`docs/MIGRATIONS_016_019.md`). 016, 017 and 018 must go in before this code.
+- **Checked:** lint 225 files, build, 311 site tests, and four browser scripts (`e2e-finance`, `-approvals`, `-institutions`, `-university`), down to 360 px in dark theme.
+- **Not checked:** Neon, load, screen readers. School Box tests weren't run again (no School Box file changed).
+- **Exact next step:** Phase 3d HR and payroll on `feat/phase-3d-payroll`, cut from this branch (migration 019): leave, workload, salary structures, payroll
+  periods. Only people with the salary permission can read salaries, tested in direct SQL. The bursar role doesn't get it by itself.
+- **Open:** owner decides when to rehearse and apply 016 to 018.
+- **Vercel:** an empty project for the Super Admin app was created on the owner's free (Hobby) account at the owner's request. It has no code, Git link,
+  secrets or database access. Connect it only when Phase 4 is built and tested; its build settings must point to the Super Admin app, not the student site.
+
+## Earlier checkpoint: GradePath 2.0, Phase 3b results approval (24 Dec 2026)
+- **Branch:** `feat/phase-3b-results-approval`, cut from `feat/phase-3a-programmes`. Not merged.
+- **Done:** approval steps set by the school, for class results and courses; nobody approves their own marks or two steps; frozen marks; no publishing
+  without approval; an Approvals tab and settings. See `docs/RESULTS_APPROVAL.md`. This closes audit finding 4 for schools that set steps.
+- **Database:** migration 017 is tested on PGlite, up and down. **Applied to production on 24 Dec** (`docs/MIGRATIONS_016_019.md`). 016 then 017 must go in before this code.
+- **Checked:** lint 221 files, build, 305 site tests, and three browser scripts (`scripts/e2e-approvals.mjs`, `-institutions`, `-university`), down to 360 px in dark theme.
+- **Not checked:** Neon, load, screen readers. School Box tests weren't run again (no School Box file changed).
+- **Exact next step:** Phase 3c finance on `feat/phase-3c-finance`, cut from this branch (migration 018): discounts, scholarships, refunds and reversals that a
+  second person approves, expenses, vendors, other income, budgets, statements.
+- **Open:** owner decides when to rehearse and apply 016 and 017.
+
+## Earlier checkpoint: GradePath 2.0, Phase 3a programmes and courses (24 Dec 2026)
+- **Branch:** `feat/phase-3a-programmes`, cut from `feat/phase-2-foundation`. Not merged.
+- **Done:** programmes, levels, courses, credit units, registration, course marks, GPA and CGPA, academic record, and a school's own names for terms and the
+  head. See `docs/PROGRAMMES_AND_COURSES.md`. Also fixed: an account that had entered marks later locked couldn't be deleted.
+- **Database:** migration 016 is tested on PGlite, up and down. **Applied to production on 24 Dec** (`docs/MIGRATIONS_016_019.md`). It must go in before this code is deployed.
+- **Checked:** lint 217 files, build, 299 site tests, and the school and university screens in a real browser (`scripts/e2e-institutions.mjs`,
+  `scripts/e2e-university.mjs`), down to 360 px in dark theme.
+- **Not checked:** Neon, speed with thousands of students, screen readers. School Box tests weren't run again (no School Box file changed).
+- **Exact next step:** Phase 3b on `feat/phase-3b-results-approval`, cut from this branch: submit, review, approve and publish, for both class results and
+  courses, with the stages set by the school (migration 017). No one can approve their own submission.
+- **Open:** owner decides when to rehearse and apply 016; award classes and grades need checking against a real handbook.
+
+## Earlier checkpoint: GradePath 2.0, Phase 2 foundation (23 Dec 2026)
+- **Branch:** `feat/phase-2-foundation`, cut from `feat/phase-1-erp-audit`. Merged into `main` (`006c0da`) at the owner's request on 23 Dec 2026 and live. To undo: revert that merge commit.
 - **Done:** staff who are suspended or have left are locked out; roles and permissions; campuses, departments and kinds of institution; module
   switches; campus transfers for students and staff; activity log; screens for all of it. Audit findings 1, 2, 5, 8, 9, 10 and 12 are fixed.
   See `docs/ROLES_AND_CAMPUSES.md`. The Windows app now shows the name School Box Exam Server (from its next release).
 - **Database:** migrations 014 and 015 are tested on PGlite, up and down, and rehearsed on the Neon copy `rehearse-014-015-20261223`, then **applied to production on 23 Dec** at the owner's request. Backup: Neon branch `pre-014-20261223`.
-  Don't set `GRADEPATH_SCHOOLS` until this branch is deployed: the older live code uses a function that 015 removed.
+  Code from before the merge uses a function that 015 removed, so after a revert keep `GRADEPATH_SCHOOLS` unset.
 - **Checked:** lint 211 files, build, 291 site tests, 87 School Box tests, colour contrast, and every school, student, parent and centre
   screen in a real browser (`scripts/e2e-institutions.mjs`), also at 375 px in dark theme.
 - **Not checked:** the down files on Neon, speed under load, screen readers, building the Windows installer with its new shortcut name.
-- **Exact next step:** owner decides on merging this branch into `main` (which deploys it). Then Phase 3a on `feat/phase-3-...`: programmes, courses, semesters.
+- **Exact next step:** owner signs in once on the live site. Then Phase 3a on `feat/phase-3-...`: programmes, courses, semesters.
+- **Open:** full page loads of the live site sometimes stalled (over 9 s, no error) in a test browser on the owner's PC right after the merge: 2 of 4, while
+  nextjs.org loaded 4 of 4 and all 56 scripts downloaded in about 1 s each with curl. Not known whether it began before the merge; the merge added 1 script and 25 KB of 994 KB.
 - **Open:** calendar, announcements and rooms are shared by all campuses; terms are still First to Third (Phase 3a); section 8 of the audit.
 
 ## Earlier checkpoint: GradePath 2.0, Phase 1 audit (23 Dec 2026)
@@ -128,7 +180,7 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
   DATABASE_PERFORMANCE; TENANCY.md and STATUS.md updated.
 - **Neon:** `staging` (br-polished-snow-bgq3b7m5) has migrations 1-9, seeded `stg-*` test schools (1,250 students, 37,500
   scores) and a staging-only grant (gradepath_app TO gradepath_owner, SET only) for testing. All RLS attack checks passed
-  there as gradepath_app. Restore drill branch `restore-test-20261221` (safe to delete). 
+  there as gradepath_app. Restore drill branch `restore-test-20261221` (deleted 24 Dec). 
 - **Last checks:** lint 137 OK, npm test 168/168, build 62 files 17 pages.
 - **Production rollout (owner approved, 21 Dec ~04:15 UTC):** backup branch `pre-009-20261221` (br-rapid-cake-bgpeaoug), then 004-009
   applied to `production` one transaction each; verified: migrations 1-9, 26 tables forced RLS, 85/39 policies, data unchanged.

@@ -1,12 +1,12 @@
 // Staff directory and records, dashboards for each role, student accounts, and what a student or parent may see and do.
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
-import { rows, one, num, text, hash, STAFF, TERM_NAMES, guarded, day, lagosDay, secretCode, normalCode, needAuthority } from "./school-kit.mjs";
+import { rows, one, num, text, hash, STAFF, guarded, day, lagosDay, secretCode, normalCode, needAuthority } from "./school-kit.mjs";
 
 const EMPLOYMENT = ["active", "on_leave", "suspended", "left"];
 const CODE_DAYS = 14;
 
-export function createPortal(kit, { guardians, academics, attendance, timetable, coursework, finance }) {
+export function createPortal(kit, { guardians, academics, attendance, timetable, coursework, finance, programmes }) {
   const { tenancy, now, newId } = kit;
 
   /* ---------- staff records ---------- */
@@ -64,7 +64,7 @@ export function createPortal(kit, { guardians, academics, attendance, timetable,
   const dashboard = (user, schoolId) => tenancy.inSchool(user.id, schoolId, STAFF, async (tx, roles, access) => {
     const today = lagosDay(now()), term = await kit.currentTerm(tx), on = await modules(tx);
     const at = (column, ...keys) => kit.atCampus(column, access.campuses(...keys));
-    const out = { roles, permissions: access.keys, today, term: term ? TERM_NAMES[term.number] + ", " + term.session_name : "", events: on("calendar") ? (await timetable.upcoming(tx, today)).slice(0, 5) : [] };
+    const out = { roles, permissions: access.keys, today, term: term ? term.name + ", " + term.session_name : "", events: on("calendar") ? (await timetable.upcoming(tx, today)).slice(0, 5) : [] };
     if (access.can("students.view")) out.school = await one(tx, sql`SELECT (SELECT count(*)::int FROM gradepath.students s WHERE s.school_id = ${schoolId} AND s.status = 'active' AND ${at(sql`s.campus_id`, "students.view")}) AS students,
       (SELECT count(*)::int FROM gradepath.classes c WHERE c.school_id = ${schoolId} AND c.status = 'active' AND ${at(sql`c.campus_id`, "students.view")}) AS classes`);
     if (out.school && access.wide("staff.view")) out.school.staff = (await one(tx, sql`SELECT count(DISTINCT user_id)::int AS n FROM gradepath.school_memberships WHERE school_id = ${schoolId} AND status = 'active' AND role IN ('owner', 'admin', 'teacher')`)).n;
@@ -72,7 +72,7 @@ export function createPortal(kit, { guardians, academics, attendance, timetable,
     if (access.can("attendance.manage") && term) out.attendance = await one(tx, sql`SELECT count(DISTINCT r.id)::int AS registers, count(m.student_id)::int AS marked, count(*) FILTER (WHERE m.status IN ('present', 'late'))::int AS present
       FROM gradepath.attendance_registers r JOIN gradepath.classes c ON c.id = r.class_id LEFT JOIN gradepath.attendance_marks m ON m.register_id = r.id WHERE r.school_id = ${schoolId} AND r.day = ${today} AND ${at(sql`c.campus_id`, "attendance.manage")}`);
     if (access.can("finance.report") && term) {
-      const money = await one(tx, sql`SELECT coalesce(sum(i.total_kobo), 0)::bigint AS billed, coalesce(sum((SELECT sum(p.amount_kobo) FROM gradepath.fee_payments p WHERE p.invoice_id = i.id AND p.reversed_at IS NULL)), 0)::bigint AS paid
+      const money = await one(tx, sql`SELECT coalesce(sum(i.total_kobo), 0)::bigint AS billed, coalesce(sum((SELECT sum(gradepath.payment_kept(p.id, p.amount_kobo)) FROM gradepath.fee_payments p WHERE p.invoice_id = i.id AND p.reversed_at IS NULL)), 0)::bigint AS paid
         FROM gradepath.invoices i WHERE i.term_id = ${term.id} AND i.status = 'open' AND ${at(sql`i.campus_id`, "finance.report")}`);
       out.fees = { billed: num(money.billed), paid: num(money.paid), outstanding: num(money.billed) - num(money.paid) };
     }
@@ -92,7 +92,7 @@ export function createPortal(kit, { guardians, academics, attendance, timetable,
 
   /* on("finance"): has the school left this module switched on? */
   async function modules(tx) {
-    const off = (await rows(tx, sql`SELECT module FROM gradepath.school_modules WHERE school_id = gradepath.tenant_school() AND NOT enabled`)).map(r => r.module);
+    const { off } = await one(tx, sql`SELECT gradepath.tenant_modules_off() AS off`);
     return Object.assign(module => !off.includes(module), { off });
   }
 
@@ -153,7 +153,7 @@ export function createPortal(kit, { guardians, academics, attendance, timetable,
   }
 
   async function place(tx, studentId) {
-    return one(tx, sql`SELECT c.id AS class_id, c.name AS class_name, t.number, s.name AS session_name FROM gradepath.terms t JOIN gradepath.academic_sessions s ON s.id = t.session_id
+    return one(tx, sql`SELECT c.id AS class_id, c.name AS class_name, gradepath.term_name(t.school_id, t.number) AS term_name, s.name AS session_name FROM gradepath.terms t JOIN gradepath.academic_sessions s ON s.id = t.session_id
       LEFT JOIN gradepath.enrolments e ON e.session_id = t.session_id AND e.student_id = ${studentId} LEFT JOIN gradepath.classes c ON c.id = e.class_id WHERE t.is_current AND t.school_id = gradepath.tenant_school()`);
   }
 
@@ -163,7 +163,7 @@ export function createPortal(kit, { guardians, academics, attendance, timetable,
     const on = await modules(tx), none = { days: 0, present: 0, absent: 0, late: 0, excused: 0, rate: null, recent: [] };
     const work = on("coursework") ? await coursework.forStudent(tx, studentId, at?.class_id) : { assignments: [], resources: [] };
     return {
-      className: at?.class_name || "", term: at ? TERM_NAMES[at.number] + ", " + at.session_name : "", modulesOff: on.off,
+      className: at?.class_name || "", term: at ? at.term_name + ", " + at.session_name : "", modulesOff: on.off,
       attendance: on("attendance") ? await attendance.forStudent(tx, studentId) : none, timetable: on("timetable") ? await timetable.forClass(tx, at?.class_id) : { periods: [], lessons: [] }, ...work,
       calendar: on("calendar") ? await timetable.upcoming(tx, lagosDay(now())) : [], fees: on("finance") ? await finance.forStudent(tx, studentId) : { invoices: [], balance: 0 }
     };
@@ -194,12 +194,15 @@ export function createPortal(kit, { guardians, academics, attendance, timetable,
     if (!card) throw new AppError(404, "This report card isn't published yet.");
     return { ...card, subjects: card.subjects.map(({ highest, lowest, ...subject }) => subject) };
   });
+  const selfCourses = (user, studentId) => withSelf(user, studentId, (tx, s) => programmes.forStudent(tx, s.id, { choose: true }));
+  const chooseCourses = (user, studentId, input) => withSelf(user, studentId, (tx, s) => programmes.choose(tx, s.schoolId, user.id, s.id, input));
   const submit = (user, studentId, assignmentId, input) => withSelf(user, studentId, async (tx, s) => { await tenancy.needModule(tx, "coursework"); return coursework.submit(tx, s.schoolId, user.id, s.id, (await place(tx, s.id))?.class_id, assignmentId, input); });
   const selfFile = (user, studentId, fileId) => withSelf(user, studentId, tx => kit.fileContent(tx, fileId));
 
   /* ---------- guardians ---------- */
 
   const childRecord = (user, studentId) => guardians.withChild(user, studentId, tx => record(tx, String(studentId)));
+  const childCourses = (user, studentId) => guardians.withChild(user, studentId, tx => programmes.forStudent(tx, String(studentId)));
   const childFile = (user, studentId, fileId) => guardians.withChild(user, studentId, tx => kit.fileContent(tx, fileId));
 
   const message = m => ({ id: m.id, fromSchool: m.from_school, sender: m.from_school ? m.staff_name || "School" : m.guardian_name, body: m.body, createdAt: num(m.created_at), read: Boolean(m.read_at) });
@@ -257,5 +260,5 @@ export function createPortal(kit, { guardians, academics, attendance, timetable,
     return result;
   }
 
-  return { directory, saveStaff, dashboard, issueCode, unlink, linkStudent, mine, self, selfCard, submit, selfFile, childRecord, childFile, childMessages, childSend, inbox, thread, reply };
+  return { directory, saveStaff, dashboard, issueCode, unlink, linkStudent, mine, self, selfCard, submit, selfFile, selfCourses, chooseCourses, childRecord, childCourses, childFile, childMessages, childSend, inbox, thread, reply };
 }

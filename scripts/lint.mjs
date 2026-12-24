@@ -1,7 +1,7 @@
 // Syntax check for every first-party JavaScript file (the repo has no bundler or linter dependency).
 import { readdir } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
-const roots = [".", "server", "api", "scripts", "scripts/qbank", "test", "school-box/src", "school-box/test"];
+const roots = [".", "server", "api", "scripts", "scripts/qbank", "test", "admin", "admin/api", "school-box/src", "school-box/test"];
 let failed = 0, checked = 0;
 for (const dir of roots) {
   for (const name of await readdir(new URL("../" + dir + "/", import.meta.url))) {

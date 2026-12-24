@@ -40,5 +40,5 @@ export function logEvent(level, event, fields = {}, out = console) {
 /* Server failures: the error type and where it was thrown, never request bodies or messages with user data. */
 export function serverFailure(error, request, pathname) {
   const frame = String(error?.stack || "").split("\n").find(line => line.includes("/server")) || "";
-  return { method: request.method, path: pathname.slice(0, 120), error: error?.code || error?.name || "Error", at_frame: redact(frame.trim(), 200) };
+  return { method: request.method, path: pathname.slice(0, 120), error: error?.code || error?.cause?.code || error?.name || "Error", at_frame: redact(frame.trim(), 200) };
 }

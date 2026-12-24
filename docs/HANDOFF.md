@@ -11,7 +11,7 @@ The "GradePath product roadmap" Claude Doc is the source of truth for what to bu
 - **Database:** Neon project `gradepath` (Postgres 18, eu-central-1), database `gradepath`, schema `gradepath`.
   - Branches: `production` (live, migrations 1–9), `staging` (migrations 1–9 plus `stg-*` test schools),
     `main` (old default, not live), `pre-009-20261221` (rollback point, keep until schools are live),
-    `restore-test-20261221` (safe to delete).
+    `restore-test-20261221` (deleted 24 Dec 2026).
   - The live site connects as **`gradepath_app`**, a restricted role that row-level security applies to.
     Migrations run as `gradepath_owner`. Never point the app at the owner role.
 - **School features** (schools, classes, scores, report cards, parents, School Box sync) are built and merged

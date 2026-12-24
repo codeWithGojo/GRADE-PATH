@@ -23,11 +23,11 @@
     } catch { throw Object.assign(new Error("No connection. Check your internet and try again."), { status: 0 }); }
     let result = {};
     try { result = await response.json(); } catch { /* not JSON */ }
-    if (!response.ok) throw Object.assign(new Error(result.error || "GradePath couldn't complete that."), { status: response.status });
+    if (!response.ok) throw Object.assign(new Error(result.error || "GradePath couldn't complete that."), { status: response.status, confirm: result.confirm === true });
     return result;
   }
 
-  const money = kobo => "₦" + (Number(kobo || 0) / 100).toLocaleString("en-NG", { minimumFractionDigits: kobo % 100 ? 2 : 0, maximumFractionDigits: 2 });
+  const money = kobo => (kobo < 0 ? "−" : "") + "₦" + (Math.abs(Number(kobo || 0)) / 100).toLocaleString("en-NG", { minimumFractionDigits: kobo % 100 ? 2 : 0, maximumFractionDigits: 2 });
   const when = ms => ms ? new Date(ms).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" }) : "";
   const date = value => value ? new Date(typeof value === "string" ? value + "T12:00:00" : value).toLocaleDateString("en-NG", { dateStyle: "medium" }) : "";
   const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 10); };

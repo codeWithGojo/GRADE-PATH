@@ -46,7 +46,7 @@
       body.append(tr);
     }
     const comments = node("div", undefined, { className: "ac-card-comments" });
-    comments.append(node("p", "Form teacher" + (c.formTeacher ? " (" + c.formTeacher + ")" : "") + ": " + (c.comments.formComment || "—")), node("p", "Principal: " + (c.comments.principalComment || "—")));
+    comments.append(node("p", "Form teacher" + (c.formTeacher ? " (" + c.formTeacher + ")" : "") + ": " + (c.comments.formComment || "—")), node("p", c.headTitle + ": " + (c.comments.principalComment || "—")));
     const wrap = node("div", undefined, { className: "table-wrap" }); wrap.append(table);
     return [header, facts, wrap, comments, node("p", "Grades: " + c.bands.map(b => b.grade + " " + b.minScore + "+").join(" · "), { className: "help" })];
   }
@@ -170,7 +170,7 @@
       sayStaff(sent.guardians ? "Sent to " + sent.guardians + " guardian" + (sent.guardians === 1 ? "" : "s") + "." : "This student has no linked guardians yet, so nobody was notified.", sent.guardians ? "success" : "error");
     });
   });
-  document.addEventListener("gradepath-school", event => { openSchool(event.detail).catch(error => sayStaff(error.message, "error")); });
+  document.addEventListener("gradepath-school", event => { if (event.detail) openSchool(event.detail).catch(error => sayStaff(error.message, "error")); });
 
   /* ================= Parents page ================= */
 

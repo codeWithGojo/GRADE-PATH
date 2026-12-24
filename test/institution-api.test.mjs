@@ -12,7 +12,7 @@ before(async () => {
   const database = await migratedDatabase();
   pg = database.pg;
   const config = settings({});
-  config.database = ":memory:";
+  config.database = ":memory:"; config.siteAdmin = true; // the old admin routes, kept behind GRADEPATH_SITE_ADMIN
   ({ server } = createApp(config, undefined, { tenancy: createTenancy(database.db) }));
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
   base = "http://127.0.0.1:" + server.address().port;

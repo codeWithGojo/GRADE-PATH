@@ -95,10 +95,11 @@ export async function createUser(db, email, password) {
 }
 
 export async function verifyUser(db, email, password) {
-  const user = await db.prepare("SELECT id, email, salt, password_hash FROM users WHERE email = ?").get(email);
+  const user = await db.prepare("SELECT id, email, salt, password_hash, suspended_at, suspend_reason FROM users WHERE email = ?").get(email);
   if (!user) decoyHash ??= (await hashPassword("gradepath-decoy")).hash;
   const ok = await checkPassword(password, user?.salt ?? "", user?.password_hash ?? decoyHash);
   if (!ok || !user) throw new AppError(401, "Email or password is incorrect.");
+  if (user.suspended_at) throw new AppError(403, "GradePath has suspended this account." + (user.suspend_reason ? " Reason: " + user.suspend_reason : "") + " Contact GradePath if you think this is wrong.");
   if (needsRehash(user.password_hash)) {
     // Upgrade the stored hash now that we hold the correct password. Only if it is still the row we checked.
     const fresh = await hashPassword(password);
@@ -141,7 +142,7 @@ export async function userFromSession(db, request) {
   if (!token) return null;
   return await db.prepare(`
     SELECT users.id, users.email FROM sessions JOIN users ON users.id = sessions.user_id
-    WHERE sessions.hash = ? AND sessions.expires > ?
+    WHERE sessions.hash = ? AND sessions.expires > ? AND users.suspended_at IS NULL
   `).get(digest(token), Date.now()) ?? null;
 }
 

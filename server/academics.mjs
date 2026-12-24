@@ -7,23 +7,25 @@
 import { randomUUID } from "node:crypto";
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
-import { computeResults, checkBands, DEFAULT_BANDS, DEFAULT_COMPONENTS, ordinal, round2 } from "./results-calc.mjs";
+import { APPROVAL_RULES, submissionFor, unapproved } from "./approvals.mjs";
+import { computeResults, checkBands, defaultBands, DEFAULT_COMPONENTS, ordinal, round2 } from "./results-calc.mjs";
 
 const STAFF = ["owner", "admin", "teacher"];
 const errorCode = error => error?.code ?? error?.cause?.code;
 const rows = async (tx, query) => (await tx.execute(query)).rows;
 const one = async (tx, query) => (await tx.execute(query)).rows[0] || null;
-const TERM_NAMES = ["", "First term", "Second term", "Third term"];
 
 export function createAcademics(tenancy, { now = () => Date.now(), newId = () => randomUUID() } = {}) {
   /* ---------- shared lookups ---------- */
 
+  const TERM = sql`SELECT t.id, t.number, gradepath.term_name(t.school_id, t.number) AS name, t.session_id, s.name AS session_name FROM gradepath.terms t JOIN gradepath.academic_sessions s ON s.id = t.session_id`;
+
   async function termFor(tx, termId) {
     const term = termId
-      ? await one(tx, sql`SELECT t.id, t.number, t.session_id, s.name AS session_name FROM gradepath.terms t JOIN gradepath.academic_sessions s ON s.id = t.session_id WHERE t.id = ${String(termId)}`)
-      : await one(tx, sql`SELECT t.id, t.number, t.session_id, s.name AS session_name FROM gradepath.terms t JOIN gradepath.academic_sessions s ON s.id = t.session_id WHERE t.is_current`);
+      ? await one(tx, sql`${TERM} WHERE t.id = ${String(termId)}`)
+      : await one(tx, sql`${TERM} WHERE t.is_current`);
     if (!term) throw new AppError(400, termId ? "Term not found." : "Set the current term first (Year and terms).");
-    return { id: term.id, number: term.number, sessionId: term.session_id, sessionName: term.session_name, name: TERM_NAMES[term.number] + ", " + term.session_name };
+    return { id: term.id, number: term.number, sessionId: term.session_id, sessionName: term.session_name, name: term.name + ", " + term.session_name };
   }
 
   async function classFor(tx, classId) {
@@ -38,9 +40,10 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
   }
 
   async function bandsFor(tx) {
-    const list = (await rows(tx, sql`SELECT grade, min_score, remark FROM gradepath.grading_bands ORDER BY min_score DESC`))
-      .map(row => ({ grade: row.grade, minScore: Number(row.min_score), remark: row.remark }));
-    return { bands: list.length ? list : DEFAULT_BANDS, custom: list.length > 0 };
+    const list = (await rows(tx, sql`SELECT grade, min_score, points, remark FROM gradepath.grading_bands ORDER BY min_score DESC`))
+      .map(row => ({ grade: row.grade, minScore: Number(row.min_score), points: row.points === null ? null : Number(row.points), remark: row.remark }));
+    const kind = (await one(tx, sql`SELECT kind FROM gradepath.schools WHERE id = gradepath.tenant_school()`))?.kind;
+    return { bands: list.length ? list : defaultBands(kind), custom: list.length > 0 };
   }
 
   async function classStudents(tx, classId, sessionId) {
@@ -97,12 +100,14 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
     if (total !== 100) throw new AppError(400, "The assessments must add up to 100 (now " + total + ").");
     return tenancy.may(user.id, schoolId, "assessment.manage", async (tx, roles, access) => {
       access.needWide("assessment.manage");
+      if (await one(tx, sql`SELECT 1 AS ok FROM gradepath.result_submissions r JOIN gradepath.terms t ON t.id = r.term_id AND t.is_current WHERE r.status IN ('submitted', 'approved') LIMIT 1`))
+        throw new AppError(409, "Results were already submitted for approval this term, so the assessments can't change until next term or until they are sent back.");
       const existing = new Map((await rows(tx, sql`SELECT id FROM gradepath.assessment_components WHERE status = 'active'`)).map(r => [r.id, r]));
       const keep = new Set(parsed.filter(c => existing.has(c.id)).map(c => c.id));
       for (const id of existing.keys()) if (!keep.has(id)) await tx.execute(sql`UPDATE gradepath.assessment_components SET status = 'archived' WHERE id = ${id}`);
       for (const [position, c] of parsed.entries()) {
         if (keep.has(c.id)) {
-          const top = await one(tx, sql`SELECT max(score) AS top FROM gradepath.scores WHERE component_id = ${c.id}`);
+          const top = await one(tx, sql`SELECT greatest((SELECT max(score) FROM gradepath.scores WHERE component_id = ${c.id}), (SELECT max(score) FROM gradepath.course_scores WHERE component_id = ${c.id})) AS top`);
           if (top?.top !== null && top?.top !== undefined && Number(top.top) > c.maxScore) throw new AppError(400, c.name + " already has a score of " + Number(top.top) + "; its maximum can't be lower.");
           await tx.execute(sql`UPDATE gradepath.assessment_components SET name = ${c.name}, max_score = ${c.maxScore}, position = ${position} WHERE id = ${c.id}`);
         } else {
@@ -118,15 +123,17 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
   /* bands: [{ grade, minScore, remark }]; an empty list goes back to GradePath's default. */
   async function setBands(user, schoolId, input = {}) {
     const list = (Array.isArray(input.bands) ? input.bands.slice(0, 15) : []).map(b => ({
-      grade: clean(b?.grade, 4).toUpperCase(), minScore: Number(b?.minScore), remark: clean(b?.remark, 30)
+      grade: clean(b?.grade, 4).toUpperCase(), minScore: Number(b?.minScore), points: b?.points === undefined || b?.points === null || b?.points === "" ? null : Number(b.points), remark: clean(b?.remark, 30)
     }));
     if (list.some(b => !b.grade)) throw new AppError(400, "Every row needs a grade.");
     const problems = list.length ? checkBands(list) : [];
+    if (list.some(b => b.points !== null && !(b.points >= 0 && b.points <= 10 && round2(b.points) === b.points))) problems.push("Grade points are from 0 to 10.");
+    if (list.some(b => b.points !== null) && list.some(b => b.points === null)) problems.push("Give every grade its points, or none of them.");
     if (problems.length) throw new AppError(400, problems.join(" "));
     return tenancy.may(user.id, schoolId, "assessment.manage", async (tx, roles, access) => {
       access.needWide("assessment.manage");
       await tx.execute(sql`DELETE FROM gradepath.grading_bands`);
-      for (const b of list) await tx.execute(sql`INSERT INTO gradepath.grading_bands(school_id, grade, min_score, remark) VALUES (${schoolId}, ${b.grade}, ${b.minScore}, ${b.remark})`);
+      for (const b of list) await tx.execute(sql`INSERT INTO gradepath.grading_bands(school_id, grade, min_score, points, remark) VALUES (${schoolId}, ${b.grade}, ${b.minScore}, ${b.points}, ${b.remark})`);
       await tenancy.audit(tx, { schoolId, actorId: user.id, action: "grading.set", detail: { bands: list.length } });
       return bandsFor(tx);
     });
@@ -145,10 +152,10 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
       const components = await activeComponents(tx);
       const students = await classStudents(tx, klass.id, term.sessionId);
       const entered = await rows(tx, sql`SELECT student_id, component_id, score, source FROM gradepath.scores WHERE term_id = ${term.id} AND subject_id = ${subject.id}`);
-      const lock = await lockFor(tx, term.id, klass.id);
+      const lock = await lockFor(tx, term.id, klass.id), approval = await submissionFor(tx, { termId: term.id, classId: klass.id, subjectId: subject.id });
       return {
-        term, class: { id: klass.id, name: klass.name }, subject: { id: subject.id, name: subject.name }, components, lock,
-        canEdit: can.edit && lock.status === "open" && components.reduce((s, c) => s + c.maxScore, 0) === 100,
+        term, class: { id: klass.id, name: klass.name }, subject: { id: subject.id, name: subject.name }, components, lock, approval,
+        canEdit: can.edit && !approval && lock.status === "open" && components.reduce((s, c) => s + c.maxScore, 0) === 100,
         students: students.map(student => ({
           ...student,
           scores: Object.fromEntries(entered.filter(r => r.student_id === student.id).map(r => [r.component_id, Number(r.score)])),
@@ -171,6 +178,7 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
       if (!(await classSubjects(tx, klass.id)).some(s => s.id === subjectId)) throw new AppError(404, "This class doesn't take that subject.");
       const term = await termFor(tx, input.termId);
       if ((await lockFor(tx, term.id, klass.id)).status !== "open") throw new AppError(409, "Results for " + klass.name + " are locked. Ask an admin to unlock them.");
+      if (await submissionFor(tx, { termId: term.id, classId: klass.id, subjectId })) throw new AppError(409, "These scores were submitted for approval, so they can't change unless they are sent back.");
       const components = new Map((await activeComponents(tx)).map(c => [c.id, c]));
       if ([...components.values()].reduce((s, c) => s + c.maxScore, 0) !== 100) throw new AppError(400, "Set up the assessments (adding up to 100) before entering scores.");
       const enrolled = new Set((await classStudents(tx, klass.id, term.sessionId)).map(s => s.id));
@@ -198,7 +206,7 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
       }
       await tenancy.audit(tx, { schoolId, actorId: user.id, action: "scores.save", target: klass.id + "/" + subjectId, detail: { term: term.id, saved, cleared } });
       return { saved, cleared };
-    }).catch(error => { if (errorCode(error) === "55000") throw new AppError(409, "Results for this class are locked."); throw error; });
+    }).catch(error => { if (errorCode(error) === "55000") throw new AppError(409, "Results for this class are locked or waiting for approval."); throw error; });
   }
 
   /* ---------- School Box results into a component ---------- */
@@ -263,7 +271,7 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
       }
       await tenancy.audit(tx, { schoolId, actorId: user.id, action: "scores.import", target: klass.id + "/" + subjectId, detail: { examId: input.examId, imported, kept, missing } });
       return { imported, kept, missing };
-    }).catch(error => { if (errorCode(error) === "55000") throw new AppError(409, "Results for this class are locked."); throw error; });
+    }).catch(error => { if (errorCode(error) === "55000") throw new AppError(409, "Results for this class are locked or waiting for approval."); throw error; });
   }
 
   /* ---------- results, locks, report cards ---------- */
@@ -286,7 +294,7 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
       const term = await termFor(tx, termId);
       const results = await classResults(tx, klass, term);
       return {
-        term, class: { id: klass.id, name: klass.name }, lock: await lockFor(tx, term.id, klass.id), components: results.components,
+        term, class: { id: klass.id, name: klass.name }, lock: await lockFor(tx, term.id, klass.id), unapproved: await unapproved(tx, term.id, klass.id), components: results.components,
         subjects: results.subjects, classSize: results.classSize,
         students: results.students.map(p => ({ ...p, positionText: p.position ? ordinal(p.position) : "" }))
       };
@@ -301,6 +309,8 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
       const klass = await classFor(tx, input.classId);
       access.needAt("results.publish", klass.campusId);
       const term = await termFor(tx, input.termId);
+      const waiting = status === "published" ? await unapproved(tx, term.id, klass.id) : [];
+      if (waiting.length) throw new AppError(409, "Not approved yet: " + waiting.join(", ") + ".");
       const at = now();
       if (status === "open") await tx.execute(sql`DELETE FROM gradepath.result_locks WHERE term_id = ${term.id} AND class_id = ${klass.id}`);
       else await tx.execute(sql`INSERT INTO gradepath.result_locks(school_id, term_id, class_id, status, locked_by, locked_at, published_at)
@@ -309,7 +319,7 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
           published_at = CASE WHEN EXCLUDED.status = 'published' THEN coalesce(gradepath.result_locks.published_at, EXCLUDED.locked_at) ELSE NULL END`);
       await tenancy.audit(tx, { schoolId, actorId: user.id, action: "results." + status, target: klass.id, detail: { term: term.id } });
       return { ...(await lockFor(tx, term.id, klass.id)), termId: term.id, classId: klass.id };
-    });
+    }).catch(error => { if ((error?.constraint ?? error?.cause?.constraint) === "results_not_approved") throw new AppError(409, APPROVAL_RULES.results_not_approved); throw error; });
   }
 
   async function studentClass(tx, studentId, sessionId) {
@@ -336,11 +346,11 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
     const results = await classResults(tx, klass, term);
     const me = results.students.find(p => p.id === student.id);
     if (!me) throw new AppError(404, "This student has no report card for that term.");
-    const school = await one(tx, sql`SELECT name FROM gradepath.schools WHERE id = ${schoolId}`);
+    const school = await one(tx, sql`SELECT s.name, a.head_title FROM gradepath.schools s LEFT JOIN gradepath.academic_settings a ON a.school_id = s.id WHERE s.id = ${schoolId}`);
     const comment = await one(tx, sql`SELECT form_comment, principal_comment, days_open, days_present FROM gradepath.report_comments WHERE term_id = ${term.id} AND student_id = ${student.id}`);
     const formTeacher = klass.formTeacherId ? await one(tx, sql`SELECT display_name FROM gradepath.users WHERE id = ${klass.formTeacherId}`) : null;
     return {
-      school: { name: school.name }, term, class: { id: klass.id, name: klass.name }, classSize: results.classSize,
+      school: { name: school.name }, headTitle: school.head_title || "Principal", term, class: { id: klass.id, name: klass.name }, classSize: results.classSize,
       lock: await lockFor(tx, term.id, klass.id), components: results.components, bands: results.bands,
       student: { id: student.id, admissionNo: student.admission_no, fullName: student.full_name, gender: student.gender },
       subjects: results.subjects.filter(s => me.subjects[s.id]).map(s => ({
@@ -409,5 +419,5 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
     });
   }
 
-  return { scheme, setComponents, setBands, scoreSheet, saveScores, boxExams, importBoxScores, broadsheet, setLock, reportCard, saveComments, mySheets, publishedCardIn };
+  return { scheme, setComponents, setBands, scoreSheet, saveScores, boxExams, importBoxScores, broadsheet, setLock, reportCard, saveComments, mySheets, publishedCardIn, activeComponents, bandsFor };
 }

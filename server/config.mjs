@@ -36,6 +36,8 @@ export function settings(env = process.env) {
     /* School accounts and School Box sync. Off until the owner has applied migrations 004+005 and switched
        DATABASE_URL to the restricted gradepath_app role (docs/TENANCY.md, docs/PHASE_3_SCHOOL_BOX_SYNC.md). */
     schools: env.GRADEPATH_SCHOOLS === "on",
+    /* GradePath's own admin screens on the student site. Off: they live in the separate Super Admin app (docs/SUPER_ADMIN.md). */
+    siteAdmin: env.GRADEPATH_SITE_ADMIN === "on",
     inviteCode: env.SIGNUP_INVITE_CODE || "",
     ai: {
       key: env.OPENAI_API_KEY?.trim() || "", model: env.OPENAI_MODEL || "gpt-4.1-mini",

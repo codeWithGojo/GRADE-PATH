@@ -210,7 +210,10 @@ test("fees: a bursar bills, records and corrects; totals always add up; other te
   await f.finance.addItem(bursar, school.id, { name: "Tuition", amount: "50,000" });
   await f.finance.addItem(bursar, school.id, { name: "Lab fee", amount: "5000", classId: ids.ss1 });
   await assert.rejects(f.finance.addItem(maths, school.id, { name: "Sneaky", amount: "1" }), status(403));
-  assert.deepEqual({ ...(await f.finance.issue(bursar, school.id, { classId: ids.ss1, studentIds: [ids.bola], discount: "5000", discountName: "Sibling" })), notified: 0 }, { issued: 1, total: 5_000_000, notified: 0 });
+  assert.deepEqual({ ...(await f.finance.issue(bursar, school.id, { classId: ids.ss1, studentIds: [ids.bola], discount: "5000", discountName: "Sibling" })), notified: 0 }, { issued: 1, total: 5_500_000, notified: 0, discountWaiting: true });
+  const [discount] = (await f.office.requests(bursar, school.id)).requests; assert.equal(discount.kind, "discount");
+  await assert.rejects(f.office.decide(bursar, school.id, discount.id, { decision: "approve" }), status(403), "the asker can't approve it");
+  await f.office.decide(owner, school.id, discount.id, { decision: "approve" });
   assert.equal((await f.finance.issue(bursar, school.id, { classId: ids.ss1, dueOn: "2026-10-30" })).issued, 2, "the already billed student is skipped");
   await assert.rejects(f.finance.issue(bursar, school.id, { classId: ids.ss1 }), status(409));
   const { invoices, total } = await f.finance.invoices(bursar, school.id, {});
@@ -231,8 +234,10 @@ test("fees: a bursar bills, records and corrects; totals always add up; other te
   assert.deepEqual([match.matched.length, match.unknown.length], [1, 1]);
   const report = await f.finance.report(bursar, school.id);
   assert.deepEqual([report.billed, report.paid, report.outstanding], [16_000_000, 2_000_000, 14_000_000]);
-  await f.finance.reverse(bursar, school.id, first.payment.id, { reason: "Bounced" });
-  await assert.rejects(f.finance.reverse(bursar, school.id, first.payment.id, { reason: "Again" }), status(409));
+  const bounced = (await f.office.request(bursar, school.id, { kind: "reversal", paymentId: first.payment.id, reason: "Bounced" })).request;
+  await assert.rejects(f.office.request(bursar, school.id, { kind: "reversal", paymentId: first.payment.id, reason: "Again" }), status(409));
+  assert.equal((await f.finance.report(bursar, school.id)).paid, 2_000_000, "nothing changes until someone else approves");
+  await f.office.decide(owner, school.id, bounced.id, { decision: "approve" });
   assert.equal((await f.finance.report(bursar, school.id)).paid, 0);
   await f.finance.pay(bursar, school.id, ada.id, { ...pay, requestKey: "form-0004" }); // the reference is free again after a reversal
   assert.equal((await f.portal.childRecord(mum, ids.ada)).fees.balance, 3_500_000);

@@ -19,11 +19,13 @@ Verified against the live project on 20–21 Dec 2026 (read-only on production).
 
 | Branch | Id | Purpose | State |
 |---|---|---|---|
-| `production` | `br-summer-voice-bglnf5nw` | Live site | Migrations 1–9 (004–009 applied 21 Dec 2026). Not protected. |
+| `production` | `br-summer-voice-bglnf5nw` | Live site | Migrations 1–19 (016–019 applied 24 Dec 2026). Not protected. |
 | `pre-009-20261221` | `br-rapid-cake-bgpeaoug` | Rollback point taken just before 004–009 | Production as of 21 Dec 2026 ~04:12 UTC. Keep until schools are live. |
 | `main` | `br-fragrant-shadow-bgmy1fqr` | Project default / root | Migrations 1–3. Parent of `production`. |
 | `staging` | `br-polished-snow-bgq3b7m5` | Rehearsal of production changes | Copy of production + migrations 4–9 + seeded test schools (`stg-*`). |
-| `restore-test-20261221` | `br-solitary-resonance-bgmyno32` | Point-in-time restore drill | Production as of 2026-12-21T00:00Z. Safe to delete. |
+| `pre-016-20261224` | `br-red-tree-bgykj0c4` | Rollback point taken just before 016–019 | Production at version 15, 24 Dec 2026. Keep. |
+
+The restore drill branch `restore-test-20261221` was deleted on 24 Dec 2026 to make room (limit: 10 branches).
 
 Rules:
 - Local development and automated tests never use Neon: they use SQLite (`npm run dev`) and PGlite (`npm test`).

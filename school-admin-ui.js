@@ -46,7 +46,28 @@
     if (current) { $("sa-pick").value = current.id; await openSchool(); }
   }
 
+  /* A school GradePath hasn't opened: say why, and let the owner correct a refused one. */
+  function notOpen(school) {
+    const refused = school.status === "rejected", owner = school.roles.includes("owner"), box = $("sa-waiting");
+    const text = { pending: "GradePath is checking " + school.name + ". You can use it as soon as it's approved. You don't need to do anything.", suspended: school.name + " is suspended. Write to GradePath from Your account, Help.", closed: school.name + " is closed.",
+      rejected: "GradePath couldn't open " + school.name + " yet." + (owner ? " Correct the details below and send them again." : "") };
+    box.replaceChildren(Object.assign(document.createElement("p"), { textContent: text[school.status] || "This school isn't open." }));
+    if (refused && school.reviewNote) box.append(Object.assign(document.createElement("p"), { textContent: "Reason: " + school.reviewNote }));
+    show("sa-waiting", true);
+    if (refused && owner) for (const [id, value] of [["sa-name", school.name], ["sa-slug", school.slug], ["sa-phone", school.phone], ["sa-place", school.place], ["sa-about", school.about]]) $(id).value = value || "";
+    $("sa-slug").disabled = refused; $("sa-create-go").textContent = refused ? "Send again" : "Create school";
+    show("sa-create", refused && owner);
+  }
+
   async function openSchool() {
+    show("sa-waiting", false); if (schools.length) show("sa-create", false);
+    if (current.status !== "active") {
+      show("sa-school", false); records = null;
+      $("sa-role").hidden = false; $("sa-role").textContent = { pending: "waiting for approval", rejected: "needs changes" }[current.status] || current.status;
+      document.dispatchEvent(new CustomEvent("gradepath-school", { detail: null }));
+      notOpen(current);
+      return;
+    }
     show("sa-school", true);
     $("sa-role").hidden = false;
     $("sa-role").textContent = current.status === "active" ? current.roles.map(role => role === "teacher" ? "staff" : role).join(", ") : current.status;
@@ -94,9 +115,10 @@
   $("sa-create").addEventListener("submit", async event => {
     event.preventDefault();
     try {
-      const { school } = await api("/schools", "POST", { name: $("sa-name").value.trim(), slug: $("sa-slug").value.trim().toLowerCase() });
+      const details = { name: $("sa-name").value.trim(), slug: $("sa-slug").value.trim().toLowerCase(), phone: $("sa-phone").value.trim(), place: $("sa-place").value.trim(), about: $("sa-about").value.trim() };
+      const again = current?.status === "rejected", { school } = await api(again ? "/schools/" + current.id + "/reapply" : "/schools", "POST", details);
       current = school;
-      say(school.name + " is set up.", "success");
+      say(school.status === "pending" ? "Sent. GradePath will check " + details.name + " before it opens." : details.name + " is set up.", "success");
       await load();
     } catch (error) { say(error.message, "error"); }
   });
@@ -122,7 +144,6 @@
   /* ---------- School records (Phase 2) ---------- */
 
   const { levels, levelName } = window.GradePathKit;
-  const TERM_NAMES = ["", "First term", "Second term", "Third term"];
   const node = (tag, text, props = {}) => Object.assign(document.createElement(tag), text === undefined ? {} : { textContent: text }, props);
   const option = (value, text) => node("option", text, { value });
   const button = (text, onClick, className = "secondary") => { const b = node("button", text, { type: "button", className }); b.addEventListener("click", onClick); return b; };
@@ -147,17 +168,18 @@
     const teacherOptions = () => [option("", "No one yet"), ...records.staff.map(p => option(p.userId, p.name || p.email || "Staff member"))];
     const subjectName = id => records.subjects.find(s => s.id === id)?.name ?? "?";
 
-    $("sa-term").textContent = records.currentTerm ? "Current term: " + TERM_NAMES[records.currentTerm.number] + ", " + records.currentTerm.sessionName + "."
+    $("sa-term").textContent = records.currentTerm ? "Current term: " + records.currentTerm.name + ", " + records.currentTerm.sessionName + "."
       : calendar ? "No current term yet. Open \"Year and terms\", add the session and its terms, then make one current." : "Your school hasn't set the current term yet.";
 
     // Year and terms
+    for (const o of $("sa-term-number").options) o.textContent = records.termNames[o.value - 1];
     $("sa-term-session").replaceChildren(...records.sessions.map(s => option(s.id, s.name)));
     $("sa-sessions").replaceChildren(...records.sessions.map(s => {
       const item = node("li"); item.append(node("strong", s.name));
       const terms = node("ul");
       for (const term of s.terms) {
-        const row = node("li", TERM_NAMES[term.number] + (term.startsOn ? " · " + term.startsOn + " to " + (term.endsOn || "?") : "") + (term.isCurrent ? " · current" : ""));
-        if (calendar && !term.isCurrent) row.append(" ", button("Make current", () => act(() => api(path("/terms/" + term.id + "/current"), "POST", {}), TERM_NAMES[term.number] + " " + s.name + " is now the current term.")));
+        const row = node("li", term.name + (term.startsOn ? " · " + term.startsOn + " to " + (term.endsOn || "?") : "") + (term.isCurrent ? " · current" : ""));
+        if (calendar && !term.isCurrent) row.append(" ", button("Make current", () => act(() => api(path("/terms/" + term.id + "/current"), "POST", {}), term.name + " " + s.name + " is now the current term.")));
         terms.append(row);
       }
       if (!s.terms.length) terms.append(node("li", "No terms yet."));

@@ -5,7 +5,6 @@ import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
 
 export const STAFF = ["owner", "admin", "teacher"];
-export const TERM_NAMES = ["", "First term", "Second term", "Third term"];
 export const rows = async (tx, query) => (await tx.execute(query)).rows;
 export const one = async (tx, query) => (await tx.execute(query)).rows[0] || null;
 export const hash = value => createHash("sha256").update(value).digest("hex");
@@ -129,7 +128,7 @@ export function createKit(tenancy, { now = () => Date.now(), newId = () => rando
       ON CONFLICT (school_id, name) DO UPDATE SET value = c.value + 1 RETURNING value`)).value;
   }
 
-  const TERM = sql`SELECT t.id, t.number, t.session_id, t.starts_on::text AS starts_on, t.ends_on::text AS ends_on, s.name AS session_name
+  const TERM = sql`SELECT t.id, t.number, gradepath.term_name(t.school_id, t.number) AS name, t.session_id, t.starts_on::text AS starts_on, t.ends_on::text AS ends_on, s.name AS session_name
     FROM gradepath.terms t JOIN gradepath.academic_sessions s ON s.id = t.session_id WHERE t.school_id = gradepath.tenant_school()`;
   const currentTerm = tx => one(tx, sql`${TERM} AND t.is_current`);
   async function needTerm(tx, termId = "") {

@@ -61,5 +61,5 @@
   $("ac-term").addEventListener("change", () => load().catch(fail));
   // Reload on opening the section, so marks saved a moment ago are counted.
   $("in-section").addEventListener("toggle", () => { if ($("in-section").open) load().catch(fail); });
-  document.addEventListener("gradepath-school", event => { open(event.detail).catch(fail); });
+  document.addEventListener("gradepath-school", event => { if (event.detail) open(event.detail).catch(fail); });
 })();
