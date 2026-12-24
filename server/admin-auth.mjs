@@ -48,11 +48,14 @@ export function createVault(key) {
 }
 
 const active = (tx, userId) => one(tx, sql`SELECT s.*, u.email FROM gradepath.platform_staff s JOIN gradepath.users u ON u.id = s.user_id WHERE s.user_id = ${userId} AND s.status = 'active' AND u.suspended_at IS NULL`);
+/* Someone may work once their phone is set up. The accounts named in GRADEPATH_ADMIN_PASSWORD_ONLY may work before that,
+   on their password alone. It is for building, not for launch. Once they add a phone, its codes are needed again. */
+const readyWith = passwordOnly => staff => Boolean(staff && (staff.enrolled_at || passwordOnly.includes(staff.email.toLowerCase())));
 /* Used by tenancy.asPlatform in the Super Admin app: the staff list decides, not the student site's admin flag. */
-export const isStaff = async (tx, userId) => Boolean((await active(tx, userId))?.enrolled_at);
+export const staffCheck = (passwordOnly = []) => async (tx, userId) => readyWith(passwordOnly)(await active(tx, userId));
 
-export function createAdminAuth(tenancy, { key, setupCode = "", now = () => Date.now() }) {
-  const vault = createVault(key);
+export function createAdminAuth(tenancy, { key, setupCode = "", passwordOnly = [], now = () => Date.now() }) {
+  const vault = createVault(key), ready = readyWith(passwordOnly);
   if (setupCode && setupCode.length < 16) throw new Error("GRADEPATH_ADMIN_SETUP_CODE needs at least 16 characters.");
   const platform = (work, userId = "") => tenancy.withContext({ userId, platform: true }, work);
   const wrong = () => new AppError(401, "Those details are incorrect. Check your email, password and code.");
@@ -112,6 +115,7 @@ export function createAdminAuth(tenancy, { key, setupCode = "", now = () => Date
         return { token: await open(tx, userId, "full"), stage: "full" };
       }
       const typed = clean(input.setup, 80);
+      if (!typed && ready(staff)) { await log(tx, userId, "platform.login", { passwordOnly: true }); return { token: await open(tx, userId, "full"), stage: "full" }; }
       const theirs = staff.setup_hash && num(staff.setup_expires) > now() && same(staff.setup_hash, digest(normalCode(typed)));
       // The very first Super Admin proves they run the server: the code comes from its settings.
       const first = setupCode && same(setupCode, typed) && !await one(tx, sql`SELECT 1 AS ok FROM gradepath.platform_staff WHERE enrolled_at IS NOT NULL LIMIT 1`);
@@ -133,9 +137,9 @@ export function createAdminAuth(tenancy, { key, setupCode = "", now = () => Date
     return platform(async tx => {
       const s = await one(tx, sql`SELECT * FROM gradepath.platform_sessions WHERE hash = ${hash} AND stage = ${stage} AND expires_at > ${at} AND seen_at > ${at - RULES.idle}`);
       const staff = s && await active(tx, s.user_id);
-      if (!staff || (stage === "full") !== Boolean(staff.enrolled_at)) return null;
+      if (!staff || (stage === "full" ? !ready(staff) : staff.enrolled_at)) return null;
       if (at - num(s.seen_at) > MINUTE) await tx.execute(sql`UPDATE gradepath.platform_sessions SET seen_at = ${at} WHERE hash = ${hash}`);
-      return { id: s.user_id, email: staff.email, level: staff.level, hash, confirmed: at - num(s.confirmed_at) < RULES.confirm, expiresAt: num(s.expires_at) };
+      return { id: s.user_id, email: staff.email, level: staff.level, phone: Boolean(staff.enrolled_at), hash, confirmed: at - num(s.confirmed_at) < RULES.confirm, expiresAt: num(s.expires_at) };
     });
   }
 
@@ -163,7 +167,7 @@ export function createAdminAuth(tenancy, { key, setupCode = "", now = () => Date
   async function confirm(person, input = {}) {
     await limit("confirm-" + person.id, 8, 10 * MINUTE);
     if (await passwordFor(person.email, input.password) !== person.id) throw new AppError(400, "That password or code is incorrect.");
-    const ok = await platform(async tx => await useCode(tx, await active(tx, person.id), input.code) && Boolean(await one(tx, sql`UPDATE gradepath.platform_sessions SET confirmed_at = ${now()} WHERE hash = ${person.hash} RETURNING hash`)), person.id);
+    const ok = await platform(async tx => { const staff = await active(tx, person.id); return (staff?.enrolled_at ? await useCode(tx, staff, input.code) : ready(staff)) && Boolean(await one(tx, sql`UPDATE gradepath.platform_sessions SET confirmed_at = ${now()} WHERE hash = ${person.hash} RETURNING hash`)); }, person.id);
     if (!ok) throw new AppError(400, "That password or code is incorrect. Each code works once, so wait for a new one.");
     return { confirmed: true };
   }
@@ -175,7 +179,7 @@ export function createAdminAuth(tenancy, { key, setupCode = "", now = () => Date
   /* The route has checked the level already; this checks it again in the same transaction as the change. */
   const asSuper = (person, work) => platform(async tx => {
     const staff = await active(tx, person.id);
-    if (!staff?.enrolled_at || staff.level !== "super") throw new AppError(403, "Only a Super Admin can do this.");
+    if (!ready(staff) || staff.level !== "super") throw new AppError(403, "Only a Super Admin can do this.");
     return work(tx);
   }, person.id);
   const list = person => asSuper(person, async tx => ({ staff: (await rows(tx, sql`SELECT s.*, u.email, u.display_name, (SELECT max(seen_at) FROM gradepath.platform_sessions p WHERE p.user_id = s.user_id AND p.stage = 'full') AS seen

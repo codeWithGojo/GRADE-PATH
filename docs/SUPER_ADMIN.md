@@ -56,15 +56,19 @@ Order matters: **migrations 016 to 019 go in before this code is deployed.** The
 
 1. Apply the migrations (rehearse on a copy and back up first).
 2. In the separate Vercel project, set Root Directory to `admin` and keep "Include files outside the root directory" on. `admin/vercel.json` does the rest.
-3. Add these settings to that project only:
+   Done 24 Dec 2026: project `gradepath-super-admin` (scope `favour12`), linked to `codeWithGojo/GRADE-PATH`, production branch `main`.
+   Vercel made the first build (`a13b97e`, the same code as `main`) production, at `https://project-wwpz7.vercel.app`. With no settings it answers
+   "Super Admin isn't set up yet." to every request and has no database connection. Redeployed with all five settings the same day: sign-in now reaches the database.
+3. Add these settings to that project only, for **Production** only, so preview builds never reach the real database. Then redeploy:
 
 | Setting | Value |
 |---|---|
-| `DATABASE_URL` | The same restricted `gradepath_app` connection as the student site |
-| `GRADEPATH_ADMIN_URL` | This app's own https address |
+| `DATABASE_URL` | Its own restricted login, `gradepath_admin`, on the production pooled host (`docs/NEON_PRODUCTION_SETUP.md`). The student site's value is locked in Vercel and can't be copied |
+| `GRADEPATH_ADMIN_URL` | This app's own https address. Added 24 Dec 2026 |
 | `GRADEPATH_ADMIN_KEY` | 32 random bytes in base64url. It locks the authenticator secrets; if it is lost, everyone must set up again |
 | `GRADEPATH_ADMIN_SETUP_CODE` | At least 16 random characters, for the first sign-in only. Remove it afterwards |
-| `PUBLIC_URL` | The student site's address, for the health check and reset links |
+| `GRADEPATH_ADMIN_PASSWORD_ONLY` | Optional, **for building only**. The email of a staff account that may sign in with its password alone until it adds a phone. Leave it out to need phone codes from everyone. **Remove it before launch** |
+| `PUBLIC_URL` | The student site's address, for the health check and reset links. Added 24 Dec 2026 |
 | `RESEND_API_KEY`, `MAIL_FROM` | Optional; the same as the student site |
 | `PAYSTACK_SECRET_KEY` | Optional; test key only |
 
@@ -87,4 +91,4 @@ If the only Super Admin loses both phone and recovery codes, someone with the da
 `test/super-admin.test.mjs` tries every route as an owner, teacher, parent and student, with four kinds of cookie; every route at each level; and direct SQL
 against schools, tickets, staff and modules. `scripts/e2e-super-admin.mjs` drives the real pages, down to 360 px in dark theme.
 
-**Not checked:** a real Vercel deployment, the app running against Neon (the migration was rehearsed there, `docs/MIGRATIONS_016_019.md`), load, screen readers, a real authenticator app (codes match the published test values).
+**Not checked:** signing in on the real Vercel deployment (its pages, security headers and refusal without settings are checked), the app running against Neon (the migration was rehearsed there, `docs/MIGRATIONS_016_019.md`), load, screen readers, a real authenticator app (codes match the published test values).

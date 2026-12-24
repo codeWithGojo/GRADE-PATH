@@ -292,3 +292,33 @@ test("the hosted app says it isn't set up, without details, until its settings a
   try { const r = await call(base, "/api/gateway?service=me"); assert.equal(r.status, 503); assert.deepEqual(r.data, { error: "Super Admin isn't set up yet." }); assert.match(logged[0], /admin_settings/); }
   finally { console.error = log; Object.assign(process.env, saved); server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); }
 });
+
+test("password-only sign-in works for the named account alone, and ends when it adds a phone or the setting goes", async () => {
+  clock += 20 * 60_000;
+  const email = "other@school.example", now = at();
+  await owner("INSERT INTO gradepath.platform_staff(user_id, level, created_at, updated_at) VALUES ($1, 'super', 0, 0), ($2, 'support', 0, 0)", [users[email].id, users["parent@home.example"].id]);
+  assert.deepEqual(adminSettings({}).passwordOnly, [], "off unless it is set"); assert.deepEqual(adminSettings({ GRADEPATH_ADMIN_PASSWORD_ONLY: "yes" }).passwordOnly, [], "it must name an account");
+  const key = randomBytes(32).toString("base64url"), core = createDatabase(":memory:");
+  const make = async only => { const app = createAdminApp({ ...adminSettings({ GRADEPATH_ADMIN_KEY: key, GRADEPATH_ADMIN_SETUP_CODE: SETUP, GRADEPATH_ADMIN_PASSWORD_ONLY: only }) }, { database: db, core, now: at }); return { app, base: await listen(app.server) }; };
+  const open = await make("Other@School.example, pupil@home.example, " + boss.email), strict = await make("");
+  const post = (base, path, body, cookie) => call(base, "/api/" + path, { method: "POST", body, cookie }), get = (base, path, cookie) => call(base, "/api/" + path, { cookie });
+  try {
+    assert.equal((await post(strict.base, "login", { email, password: PASSWORD })).status, 401, "off: the password alone is refused");
+    assert.equal((await post(open.base, "login", { email, password: "not the password" })).status, 401);
+    assert.equal((await post(open.base, "login", { email: "pupil@home.example", password: PASSWORD })).status, 401, "named, but not staff");
+    assert.equal((await post(open.base, "login", { email: "parent@home.example", password: PASSWORD })).status, 401, "staff, but not named");
+    assert.equal((await post(open.base, "login", { email: boss.email, password: PASSWORD })).status, 401, "named, but already uses a phone");
+    const s = await post(open.base, "login", { email, password: PASSWORD, code: "" });
+    assert.equal(s.status, 200, JSON.stringify(s.data)); assert.equal(s.data.stage, "full");
+    assert.equal((await get(open.base, "me", s.cookie)).data.me.phone, false);
+    assert.equal((await get(open.base, "overview", s.cookie)).status, 200); assert.equal((await get(open.base, "staff", s.cookie)).status, 200);
+    assert.equal((await get(strict.base, "overview", s.cookie)).status, 401, "taking the setting away ends the session");
+    clock += 16 * 60_000;
+    assert.equal((await post(open.base, "staff", { email: "helper@gp.example", level: "support" }, s.cookie)).data.confirm, true, "sensitive actions still ask");
+    assert.equal((await post(open.base, "confirm", { password: "wrong password!" }, s.cookie)).status, 400);
+    assert.equal((await post(open.base, "confirm", { password: PASSWORD }, s.cookie)).status, 200);
+    await owner("UPDATE gradepath.platform_staff SET enrolled_at = $2, totp_secret = $3 WHERE user_id = $1", [users[email].id, now, createVault(key).seal(randomBytes(20), users[email].id)]);
+    assert.equal((await post(open.base, "login", { email, password: PASSWORD })).status, 401, "once a phone is added its codes are needed");
+    assert.equal((await post(open.base, "confirm", { password: PASSWORD }, s.cookie)).status, 400);
+  } finally { for (const x of [open, strict]) { x.app.server.closeAllConnections(); x.app.server.close(); } }
+});

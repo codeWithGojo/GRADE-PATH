@@ -39,7 +39,13 @@ Rules:
 | Role | Used for | Attributes |
 |---|---|---|
 | `gradepath_owner` | Migrations only (owns all tables) | Neon-created: BYPASSRLS, CREATEROLE, CREATEDB. Never in the app's `DATABASE_URL`. |
-| `gradepath_app` | The running app (Vercel) | Created by migration 009: NOLOGIN until the owner sets a password, NOSUPERUSER, NOBYPASSRLS, NOCREATEDB, NOCREATEROLE, NOREPLICATION, NOINHERIT, member of no role. |
+| `gradepath_app` | The running app (Vercel) | Created by migration 009: The owner set its password and turned login on the same day, NOSUPERUSER, NOBYPASSRLS, NOCREATEDB, NOCREATEROLE, NOREPLICATION, NOINHERIT, member of no role. |
+| `gradepath_admin` | The Super Admin app only | Created 24 Dec 2026 on production, by SQL, not by a migration. NOLOGIN until the owner sets a password, NOSUPERUSER, NOBYPASSRLS, NOCREATEDB, NOCREATEROLE, NOREPLICATION. Member of `gradepath_app` only (INHERIT TRUE, SET FALSE), so it gets the same table permissions and the same row-level security, now and after later migrations. |
+
+`gradepath_admin` was made with `CREATE ROLE gradepath_admin NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION INHERIT;`
+and `GRANT gradepath_app TO gradepath_admin WITH INHERIT TRUE, SET FALSE;`, after a rolled-back test on the rehearsal copy: no rows
+without a context, no other school's students, admin screens' reads and writes work, and deleting staff, creating a table, turning off
+row-level security and becoming `gradepath_app` are all refused. To switch it off: `ALTER ROLE gradepath_admin NOLOGIN;` (the student site is unaffected).
 
 Create `gradepath_app` by migration (SQL), **not** in the Neon console: console/API-created roles join
 `neon_superuser`, which can bypass RLS; the app refuses to start as such a role (`server/tenancy.mjs` `checkRole`).
