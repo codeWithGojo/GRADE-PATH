@@ -2,7 +2,15 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: faster loading on slow connections (24 Dec 2026)
+## Latest checkpoint: School Box and GradePath Student 0.3.3 (24 Dec 2026)
+- **Branch:** `feat/phase-19-windows-0.3.3`. Merged (`main` = `cc399b0`); tag `school-box-v0.3.3`, published 24 Dec 2026. Only the version changed; the release brings the installed apps up to date with `main`.
+- **Checked:** all School Box tests, and the desktop window test that is normally skipped. The startup test ran out of its 15 s once with three groups running together, then passed alone three times and with its group. Both apps were packaged here and opened; the Study room was tried with the real site. GitHub's release run passed. The real updater on 0.3.2 finds 0.3.3 for each app, and 0.3.3 finds nothing newer.
+- **Not checked:** installing the published files, or an installed 0.3.2 updating itself.
+- **Vercel:** both deployments of `cc399b0` were refused ("Deployment rate limited, retry in 24 hours"). The sites stay on `e881aab`, which has the same website code. Every pushed branch also uses up deployments, so push less often.
+- **Exact next step:** push this commit once the limit has passed (after about 22:10 UTC on 25 Dec 2026). Then nothing that can be built without the owner (`docs/MASTER_PROMPT_AUDIT.md`).
+- **Open question:** none.
+
+## Earlier checkpoint: faster loading on slow connections (24 Dec 2026)
 - **Branch:** `feat/phase-18-faster-loading`, cut from `feat/phase-17-school-review`. Merged (`main` = `e881aab`) and live since 24 Dec 2026. No database change.
 - **Done:** the build joins the pages' scripts and styles into a few files; history and formula calculators, and the text font on a first visit, wait until the page works. Details, measurements and limits: `docs/PAGE_LOADING.md`.
 - **Checked:** 446 site tests (4 new), lint, build, all 17 browser scripts, the built site's 23 pages, and opening it offline. After a last message for lost downloads, 10 related tests and the search, pages and school app scripts were run again. School Box: only the 8 study room and student app tests. The live site was checked and timed after release. **Not checked:** a real phone, a real sign-in.
