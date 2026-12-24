@@ -87,3 +87,10 @@ body.sb { background: var(--bg); }
 .bar-fill { display: block; width: min(100%, 24px); background: var(--accent); border-radius: 4px 4px 0 0; } .bar-fill[hidden] { display: none; } .bar[data-now] .bar-fill { background: none; border: 2px solid var(--accent); border-bottom: 0; }
 .bars-ends { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; color: var(--muted); font-size: var(--text-sm); }
 @media (forced-colors: active) { .bar-fill { background: CanvasText; } }
+
+/* notifications and arranging Today */
+.sb-count { margin-left: auto; min-width: 24px; padding: 0 8px; border-radius: 12px; background: var(--ink); color: var(--bg); font-size: var(--text-sm); font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+.sb-notices { display: grid; padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--line); }
+.sb-notices li { padding: 12px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .sb-notices p { margin: 4px 0 0; }
+.sb-notices li > div { display: flex; gap: 8px; align-items: baseline; } .sb-notices .sb-new a, .sb-notices .sb-new div > span:last-child { font-weight: 600; }
+.sb-arrange li { display: flex; gap: 16px; align-items: center; justify-content: space-between; } .sb-moves { display: flex; gap: 8px; }

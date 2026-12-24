@@ -23,6 +23,7 @@ const hash = token => createHash("sha256").update(token).digest("hex");
 const rows = async (tx, query) => (await tx.execute(query)).rows;
 const one = async (tx, query) => (await tx.execute(query)).rows[0] || null;
 const STAFF = ["owner", "admin", "teacher"];
+const STAFF_EMAIL = { approval: "Something is waiting for your decision", decision: "There is an answer to something you asked for", message: "A parent sent you a message" };
 const firstName = name => String(name || "").split(/\s+/)[0] || "Your child";
 
 export function createGuardians(tenancy, academics, {
@@ -83,12 +84,21 @@ export function createGuardians(tenancy, academics, {
   /* Emails waiting notifications (oldest first, at most `limit`). The email says something is ready, never the marks. */
   async function deliverPending({ limit = 100 } = {}) {
     if (!channels.email?.enabled) return { sent: 0, failed: 0 };
-    const waiting = await tenancy.withContext({ platform: true }, tx => rows(tx, sql`SELECT n.id, n.title, n.kind, u.email, sc.name AS school_name
+    // Staff get an email only for the kinds they asked for, and only while they work there.
+    await tenancy.withContext({ platform: true }, tx => tx.execute(sql`UPDATE gradepath.notifications n SET email_status = 'off' WHERE n.email_status = 'pending' AND n.ref LIKE 'staff:%'
+      AND NOT EXISTS (SELECT 1 FROM gradepath.staff_choices c JOIN gradepath.school_memberships m ON m.school_id = c.school_id AND m.user_id = c.user_id AND m.status = 'active' AND m.role IN ('owner', 'admin', 'teacher')
+        WHERE c.school_id = n.school_id AND c.user_id = n.user_id AND n.kind = ANY (c.emails))`));
+    const waiting = await tenancy.withContext({ platform: true }, tx => rows(tx, sql`SELECT n.id, n.title, n.kind, n.ref LIKE 'staff:%' AS staff, u.email, sc.name AS school_name
       FROM gradepath.notifications n JOIN gradepath.users u ON u.id = n.user_id JOIN gradepath.schools sc ON sc.id = n.school_id
       WHERE n.email_status = 'pending' AND n.email_attempts < 3 ORDER BY n.created_at LIMIT ${Math.min(500, Math.max(1, limit))}`));
     let sent = 0, failed = 0;
     for (const item of waiting) {
-      const ok = await channels.email.send({
+      const site = publicOrigin || "https://gradepath-theta.vercel.app";
+      // A staff email never names the person, the amount or the reason: those stay behind the sign-in.
+      const ok = await channels.email.send(item.staff ? {
+        to: item.email, subject: STAFF_EMAIL[item.kind] + " at " + item.school_name,
+        text: STAFF_EMAIL[item.kind] + " at " + item.school_name + ". Sign in to School Box to see it: " + site + "/school#notices\n\nYou asked for these emails. You can turn them off on the Notifications page."
+      } : {
         to: item.email, subject: item.title,
         text: item.title + "\n\n" + (item.kind === "announcement" ? "A new announcement from " : "An update from ") + item.school_name
           + ". Sign in to GradePath to see it: " + (publicOrigin || "https://gradepath-theta.vercel.app") + "/#parents\n\n"
@@ -505,10 +515,11 @@ export function createGuardians(tenancy, academics, {
     });
   }
 
+  /* The Parents page. What someone gets as a member of staff is in School Box (server/notices.mjs). */
   async function notifications(user) {
     return tenancy.withContext({ userId: user.id, portal: true }, async tx => {
       const list = await rows(tx, sql`SELECT n.id, n.kind, n.title, n.body, n.created_at, n.read_at, n.student_id FROM gradepath.notifications n
-        WHERE n.user_id = ${user.id} ORDER BY n.created_at DESC LIMIT 50`);
+        WHERE n.user_id = ${user.id} AND n.ref NOT LIKE 'staff:%' ORDER BY n.created_at DESC LIMIT 50`);
       return { notifications: list.map(n => ({ id: n.id, kind: n.kind, title: n.title, body: n.body, createdAt: Number(n.created_at), read: Boolean(n.read_at), studentId: n.student_id })),
         unread: list.filter(n => !n.read_at).length };
     });
@@ -518,7 +529,7 @@ export function createGuardians(tenancy, academics, {
     const ids = Array.isArray(input.ids) ? input.ids.slice(0, 100).map(String) : [];
     return tenancy.withContext({ userId: user.id, portal: true }, async tx => {
       const done = input.all === true
-        ? await rows(tx, sql`UPDATE gradepath.notifications SET read_at = ${now()} WHERE user_id = ${user.id} AND read_at IS NULL RETURNING id`)
+        ? await rows(tx, sql`UPDATE gradepath.notifications SET read_at = ${now()} WHERE user_id = ${user.id} AND read_at IS NULL AND ref NOT LIKE 'staff:%' RETURNING id`)
         : ids.length ? await rows(tx, sql`UPDATE gradepath.notifications SET read_at = ${now()} WHERE user_id = ${user.id} AND read_at IS NULL
             AND id IN (${sql.join(ids.map(id => sql`${id}`), sql`, `)}) RETURNING id`) : [];
       return { marked: done.length };
@@ -539,6 +550,6 @@ export function createGuardians(tenancy, academics, {
     linkFromApplication, notifyGuardiansOf, deliverPending, withChild,
     listGuardians, addGuardian, reinvite, setGuardianStatus, revokeLink, accessLog, postAnnouncement, listAnnouncements, withdrawAnnouncement,
     sendNotice, resultsPublished, previewInvite, acceptInvite, children, child, childReportCard, respondToLink, withdrawConsent,
-    notifications, markRead, setPreferences
+    notifications, markRead, setPreferences, emailReady: () => Boolean(channels.email?.enabled)
   };
 }

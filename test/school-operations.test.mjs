@@ -210,7 +210,7 @@ test("fees: a bursar bills, records and corrects; totals always add up; other te
   await f.finance.addItem(bursar, school.id, { name: "Tuition", amount: "50,000" });
   await f.finance.addItem(bursar, school.id, { name: "Lab fee", amount: "5000", classId: ids.ss1 });
   await assert.rejects(f.finance.addItem(maths, school.id, { name: "Sneaky", amount: "1" }), status(403));
-  assert.deepEqual({ ...(await f.finance.issue(bursar, school.id, { classId: ids.ss1, studentIds: [ids.bola], discount: "5000", discountName: "Sibling" })), notified: 0 }, { issued: 1, total: 5_500_000, notified: 0, discountWaiting: true });
+  assert.deepEqual({ ...(await f.finance.issue(bursar, school.id, { classId: ids.ss1, studentIds: [ids.bola], discount: "5000", discountName: "Sibling" })), notified: 0, discountId: "" }, { discountId: "", issued: 1, total: 5_500_000, notified: 0, discountWaiting: true });
   const [discount] = (await f.office.requests(bursar, school.id)).requests; assert.equal(discount.kind, "discount");
   await assert.rejects(f.office.decide(bursar, school.id, discount.id, { decision: "approve" }), status(403), "the asker can't approve it");
   await f.office.decide(owner, school.id, discount.id, { decision: "approve" });

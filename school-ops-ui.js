@@ -24,20 +24,24 @@
   const departmentOptions = first => [["", first], ...info.departments.map(d => [d.id, d.name])];
 
   /* ---------- today ---------- */
-  async function renderToday(panel) {
+  async function renderToday(panel, reload) {
     const d = await api("dashboard"), w = d.waiting, one = (n, single, many) => n === 1 ? single : many;
     const todo = [[d.registersDue?.length, "attendance", one(d.registersDue?.length, "register to take", "registers to take"), d.registersDue?.map(c => c.className).join(", ")], [d.toMark, "assignments", one(d.toMark, "piece of work to mark", "pieces of work to mark")], [w.results, "approvals", "results to approve"], [w.money, "approvals", one(w.money, "payment request to approve", "payment requests to approve")],
       [on("admissions") && d.admissions?.waiting, "admissions", one(d.admissions?.waiting, "application to decide", "applications to decide")], [w.leave, "approvals", one(w.leave, "leave request to decide", "leave requests to decide")], [w.payroll, "approvals", "payroll to approve"], [w.journals, "approvals", one(w.journals, "journal to approve", "journals to approve")], [w.messages, "messages", one(w.messages, "parent waiting for a reply", "parents waiting for a reply")]].filter(([n]) => n);
-    panel.append(h("p", { className: "help" }, date(d.today) + (d.term ? " · " + d.term : " · Set the current term under Year and terms to use attendance, timetables and fees.")), stats([
+    window.GradePathShell.count("notices", d.unread);
+    panel.append(h("p", { className: "help" }, date(d.today) + (d.term ? " · " + d.term : " · Set the current term under Year and terms to use attendance, timetables and fees."), d.unread ? [" · ", h("a", { href: "#notices" }, d.unread + one(d.unread, " new notification", " new notifications"))] : null));
+    const numbers = () => stats([
       d.school && ["Students", d.school.students], d.school && ["Classes", d.school.classes], d.school?.staff !== undefined && ["Staff", d.school.staff],
       d.admissions && ["Applications waiting", d.admissions.waiting, d.admissions.approved + " approved, not registered"],
       d.attendance && ["Registers today", d.attendance.registers, d.attendance.marked ? Math.round(d.attendance.present / d.attendance.marked * 100) + "% present" : "None marked yet"],
-      d.fees && ["Fees paid this term", money(d.fees.paid), money(d.fees.outstanding) + " outstanding"], d.toMark !== undefined && ["Work to mark", d.toMark]]));
+      d.fees && ["Fees paid this term", money(d.fees.paid), money(d.fees.outstanding) + " outstanding"], d.toMark !== undefined && ["Work to mark", d.toMark]]);
     const first = info.wide.includes("academics.manage") ? [[!info.sessions.length || !info.currentTerm, "terms", "Add the school year and set the current term"], [!info.classes.length, "classes", "Add classes and subjects"], [d.school && !d.school.students, "roll", "Add your students"], [d.school?.staff === 1 && can("staff.manage"), "invites", "Invite your staff"]].filter(([due]) => due) : [];
     if (first.length) panel.append(...heading("Finish setting up"), h("ul", { className: "ws-list" }, first.map(([, page, text]) => h("li", {}, h("a", { href: "#" + page }, text)))));
-    panel.append(...heading("Waiting for you"), todo.length ? h("ul", { className: "sb-todo" }, todo.map(([n, page, text, note]) => h("li", {}, h("a", { href: "#" + page }, h("b", {}, String(n)), h("span", {}, h("strong", {}, text), note ? h("span", { className: "help ws-block" }, note) : null))))) : h("p", { className: "empty" }, "Nothing is waiting for you."));
-    if (d.lessons) panel.append(...heading("Your lessons today"), table([["Time", l => l.starts + "–" + l.ends], ["Class", l => l.className], ["Subject", l => l.subject], ["Room", l => l.room || "–"]], d.lessons, { empty: "No lessons for you today." }));
-    panel.append(...heading("Coming up"), eventList(d.events));
+    const waiting = () => [...heading("Waiting for you"), todo.length ? h("ul", { className: "sb-todo" }, todo.map(([n, page, text, note]) => h("li", {}, h("a", { href: "#" + page }, h("b", {}, String(n)), h("span", {}, h("strong", {}, text), note ? h("span", { className: "help ws-block" }, note) : null))))) : h("p", { className: "empty" }, "Nothing is waiting for you.")];
+    const lessons = () => [...heading("Your lessons today"), table([["Time", l => l.starts + "–" + l.ends], ["Class", l => l.className], ["Subject", l => l.subject], ["Room", l => l.room || "–"]], d.lessons, { empty: "No lessons for you today." })];
+    const parts = { numbers, waiting, ...(d.lessons && { lessons }), ...(on("calendar") && { events: () => [...heading("Coming up"), eventList(d.events)] }) };
+    for (const part of d.layout.order) if (parts[part] && !d.layout.hidden.includes(part)) panel.append(parts[part]());
+    panel.append(window.GradePathNotices.arrange({ api, layout: d.layout, there: Object.keys(parts), reload }));
   }
 
   /* ---------- admissions ---------- */
@@ -246,7 +250,7 @@
     const admin = detail.roles.some(r => ["owner", "admin"].includes(r));
     tabs = window.GradePathShell.menu(host, [{ id: "today", label: "Today", render: renderToday }, on("admissions") && can("admissions.manage") && { id: "admissions", label: "Admissions", render: renderAdmissions }, can("students.edit", "students.move") && { id: "students", label: "Students", render: renderStudents }, on("attendance") && { id: "attendance", label: "Attendance", render: renderAttendance }, on("timetable") && { id: "timetable", label: "Timetable", render: renderTimetable },
       on("calendar") && { id: "calendar", label: "Calendar", render: renderCalendar }, on("coursework") && { id: "assignments", label: "Assignments", render: renderAssignments }, on("finance") && can("finance.view") && { id: "fees", label: "School fees", render: renderFees }, ...window.GradePathFinance.tabs({ school, info }), ...window.GradePathAccounting.tabs({ school, info }), { id: "staff", label: "Staff", render: renderStaff }, ...window.GradePathPeople.tabs({ school, info }), on("parents") && { id: "messages", label: "Messages", render: renderMessages },
-      ...window.GradePathApprovals.tabs({ school, info }), ...window.GradePathProgrammes.tabs({ school, info }), ...window.GradePathDocuments.tabs({ school, info }), ...window.GradePathImport.tabs({ school, info }), ...window.GradePathJamb.tabs({ school, info }), ...window.GradePathTrends.tabs({ school, info }), ...window.GradePathSetup.tabs({ school, info, refresh }),
+      ...window.GradePathApprovals.tabs({ school, info }), ...window.GradePathProgrammes.tabs({ school, info }), ...window.GradePathDocuments.tabs({ school, info }), ...window.GradePathImport.tabs({ school, info }), ...window.GradePathJamb.tabs({ school, info }), ...window.GradePathTrends.tabs({ school, info }), ...window.GradePathNotices.tabs({ school, info }), ...window.GradePathSetup.tabs({ school, info, refresh }),
       admin && { id: "plan", label: "GradePath plan", render: (panel, reload) => window.GradePathPlans.render(panel, "school", school.id, reload) }, admin && { id: "organisation", label: "Organisation", render: (panel, reload) => window.GradePathPlans.campus(panel, school, reload) }].filter(Boolean), school, at);
   }
   document.addEventListener("gradepath-school", event => open(event.detail));
