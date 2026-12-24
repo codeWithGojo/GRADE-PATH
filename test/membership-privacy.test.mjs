@@ -71,7 +71,7 @@ test("a locked record can't be changed by pretending its author's account is gon
 });
 
 test("the lookups leave the session as they found it", async () => {
-  const [row] = await ask(at("teacher-a"), sql`SELECT gradepath.works_here() AS works, (SELECT count(*)::int FROM gradepath.people_here()) AS people, gradepath.school_is_new() AS new, gradepath.account_exists('owner-b') AS there, coalesce(current_setting('app.platform', true), '') AS platform`);
-  assert.deepEqual(row, { works: true, people: 6, new: false, there: true, platform: "" });
+  const [row] = await ask(at("teacher-a"), sql`SELECT gradepath.works_here() AS works, (SELECT count(*)::int FROM gradepath.staff_here()) AS staff, (SELECT count(*)::int FROM gradepath.people_here()) AS people, gradepath.school_is_new() AS new, gradepath.account_exists('owner-b') AS there, coalesce(current_setting('app.platform', true), '') AS platform`);
+  assert.deepEqual(row, { works: true, staff: 3, people: 3, new: false, there: true, platform: "" });
   assert.deepEqual((await ask(at("teacher-a"), sql`WITH x AS (SELECT gradepath.works_here()) SELECT DISTINCT school_id FROM gradepath.school_memberships, x`)).map(r => r.school_id), ["a"]);
 });

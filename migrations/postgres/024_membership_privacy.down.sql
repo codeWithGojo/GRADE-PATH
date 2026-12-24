@@ -27,6 +27,7 @@ CREATE OR REPLACE FUNCTION only_account_gone(before jsonb, after jsonb, VARIADIC
     AND (after ->> n IS NOT NULL OR EXISTS (SELECT 1 FROM users u WHERE u.id = before ->> n)))
 $$;
 DROP FUNCTION people_here();
+DROP FUNCTION staff_here();
 DROP FUNCTION account_exists(text);
 DROP FUNCTION works_here();
 DELETE FROM schema_migrations WHERE version = 24;

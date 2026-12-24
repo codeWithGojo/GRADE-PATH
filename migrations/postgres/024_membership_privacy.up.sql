@@ -48,25 +48,30 @@ CREATE OR REPLACE FUNCTION only_account_gone(before jsonb, after jsonb, VARIADIC
     AND (after ->> n IS NOT NULL OR account_exists(before ->> n)))
 $$;
 
--- The accounts someone may see because of the school, centre or organisation in context. Former staff stay: their names are on old records.
+-- The accounts someone may see because of the school, centre or organisation in context, besides the school's staff. Former staff count: their names are on old records.
+-- Staff first and by themselves: nearly every name looked up is one of theirs, and then the longer list is never built.
+CREATE FUNCTION staff_here() RETURNS SETOF text LANGUAGE plpgsql STABLE ROWS 100 SET search_path = gradepath, pg_catalog AS $$
+DECLARE was text := coalesce(current_setting('app.platform', true), ''); me text := tenant_user(); sid text := tenant_school();
+BEGIN
+  IF me IS NULL OR sid IS NULL THEN RETURN; END IF;
+  PERFORM set_config('app.platform', 'on', true);
+  IF works_here() OR EXISTS (SELECT 1 FROM guardians g WHERE g.school_id = sid AND g.user_id = me AND g.status = 'active') OR EXISTS (SELECT 1 FROM students s WHERE s.school_id = sid AND s.user_id = me) THEN
+    RETURN QUERY SELECT m.user_id FROM school_memberships m WHERE m.school_id = sid AND m.role IN ('owner', 'admin', 'teacher');
+  END IF;
+  PERFORM set_config('app.platform', was, true);
+END $$;
 CREATE FUNCTION people_here() RETURNS SETOF text LANGUAGE plpgsql STABLE ROWS 500 SET search_path = gradepath, pg_catalog AS $$
-DECLARE was text := coalesce(current_setting('app.platform', true), ''); me text := tenant_user(); sid text := tenant_school(); cid text := tenant_centre(); oid text := tenant_org(); staff boolean := false;
+DECLARE was text := coalesce(current_setting('app.platform', true), ''); me text := tenant_user(); sid text := tenant_school(); cid text := tenant_centre(); oid text := tenant_org();
 BEGIN
   IF me IS NULL THEN RETURN; END IF;
   PERFORM set_config('app.platform', 'on', true);
-  IF sid IS NOT NULL THEN
-    staff := works_here();
-    IF staff OR EXISTS (SELECT 1 FROM guardians g WHERE g.school_id = sid AND g.user_id = me AND g.status = 'active') OR EXISTS (SELECT 1 FROM students s WHERE s.school_id = sid AND s.user_id = me) THEN
-      RETURN QUERY SELECT m.user_id FROM school_memberships m WHERE m.school_id = sid AND m.role IN ('owner', 'admin', 'teacher');
-    END IF;
-    IF staff THEN
-      RETURN QUERY SELECT g.user_id FROM guardians g WHERE g.school_id = sid AND g.user_id IS NOT NULL;
-      RETURN QUERY SELECT s.user_id FROM students s WHERE s.school_id = sid AND s.user_id IS NOT NULL;
-      -- GradePath staff and the school group's people, only where the activity log names them.
-      RETURN QUERY SELECT p.user_id FROM platform_staff p WHERE EXISTS (SELECT 1 FROM audit_log a WHERE a.school_id = sid AND a.actor_id = p.user_id);
-      RETURN QUERY SELECT o.user_id FROM organisation_schools l JOIN organisation_members o ON o.organisation_id = l.organisation_id
-        WHERE l.school_id = sid AND EXISTS (SELECT 1 FROM audit_log a WHERE a.school_id = sid AND a.actor_id = o.user_id);
-    END IF;
+  IF sid IS NOT NULL AND works_here() THEN
+    RETURN QUERY SELECT g.user_id FROM guardians g WHERE g.school_id = sid AND g.user_id IS NOT NULL;
+    RETURN QUERY SELECT s.user_id FROM students s WHERE s.school_id = sid AND s.user_id IS NOT NULL;
+    -- GradePath staff and the school group's people, only where the activity log names them.
+    RETURN QUERY SELECT p.user_id FROM platform_staff p WHERE EXISTS (SELECT 1 FROM audit_log a WHERE a.school_id = sid AND a.actor_id = p.user_id);
+    RETURN QUERY SELECT o.user_id FROM organisation_schools l JOIN organisation_members o ON o.organisation_id = l.organisation_id
+      WHERE l.school_id = sid AND EXISTS (SELECT 1 FROM audit_log a WHERE a.school_id = sid AND a.actor_id = o.user_id);
   END IF;
   IF cid IS NOT NULL AND EXISTS (SELECT 1 FROM centre_members m WHERE m.centre_id = cid AND m.user_id = me AND m.status = 'active') THEN
     RETURN QUERY SELECT m.user_id FROM centre_members m WHERE m.centre_id = cid;
@@ -96,7 +101,7 @@ CREATE FUNCTION account_service() RETURNS boolean LANGUAGE sql STABLE AS $$
 $$;
 ALTER TABLE users ENABLE ROW LEVEL SECURITY;
 ALTER TABLE users FORCE ROW LEVEL SECURITY;
-CREATE POLICY users_read ON users FOR SELECT USING (tenant_platform() OR account_service() OR id = tenant_user() OR id IN (SELECT people_here()));
+CREATE POLICY users_read ON users FOR SELECT USING (tenant_platform() OR account_service() OR id = tenant_user() OR id IN (SELECT staff_here()) OR id IN (SELECT people_here()));
 CREATE POLICY users_insert ON users FOR INSERT WITH CHECK (tenant_platform() OR account_service());
 CREATE POLICY users_update ON users FOR UPDATE USING (tenant_platform() OR account_service()) WITH CHECK (tenant_platform() OR account_service());
 CREATE POLICY users_delete ON users FOR DELETE USING (tenant_platform() OR account_service());
