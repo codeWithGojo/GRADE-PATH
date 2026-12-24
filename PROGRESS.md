@@ -6,7 +6,7 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Branch:** `feat/phase-15-school-trends`, cut from `feat/phase-14-growth-and-history`. Not merged, not live. No database change.
 - **Done:** a Trends page in School Box (attendance, published averages, fees and student numbers, term by term, against the same term last year); fees by programme there and on School fees. Super Admin's bar chart moved into `workspace-kit.js`, so both use one. Details and limits: `docs/TRENDS.md`.
 - **Found and fixed on the way:** looking up each invoice's programme one at a time took 8 s of the page's 11 s with 12,000 invoices; the page now takes about 4 s.
-- **Checked:** RESULTS_HERE
+- **Checked:** 435 site tests (6 new), lint, build, all 16 browser scripts (`e2e-trends.mjs` is new). **Not checked:** speed with 12 full terms, or on Neon; School Box desktop tests weren't run, as nothing there changed.
 - **Exact next step:** with the owner's yes, merge into `main` and check both live sites. After that, gap 8 in `docs/MASTER_PROMPT_AUDIT.md`: staff choose which notifications they get.
 - **Open question:** merge and go live?
 
