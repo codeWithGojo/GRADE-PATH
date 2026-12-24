@@ -11,6 +11,7 @@ import { createAccess } from "./school-access.mjs";
 import { createPortal } from "./school-portal.mjs";
 import { createProgrammes } from "./programmes.mjs";
 import { createApprovals } from "./approvals.mjs";
+import { createApprovalCentre } from "./approval-centre.mjs";
 import { createLeave } from "./leave.mjs";
 import { createPayroll } from "./payroll.mjs";
 import { createAccounting } from "./accounting.mjs";
@@ -31,7 +32,8 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
   const leave = createLeave(kit), payroll = createPayroll(kit), accounting = createAccounting(kit);
   const office = createFinanceOffice(kit, { salariesPaid: payroll.paidOut }), finance = createSchoolFinance(kit, guardians, office.ask);
   const programmes = createProgrammes(kit, academics), approvals = createApprovals(kit, academics);
-  const look = createLook(kit), jamb = createJamb(kit), portal = createPortal(kit, { look, jamb, guardians, academics, attendance, timetable, coursework, finance, programmes });
+  const centre = createApprovalCentre(kit, { results: approvals, money: office, leave, payroll, journals: accounting });
+  const look = createLook(kit), jamb = createJamb(kit), portal = createPortal(kit, { look, jamb, guardians, academics, attendance, timetable, coursework, finance, programmes, centre });
 
   const access = createAccess(kit);
 
@@ -113,6 +115,8 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
       "POST students/:id/transfer": () => write(input => admissions.transfer(user, schoolId, itemId, input)),
       "POST students/:id/code": async () => { await limit("student-code-issue-" + user.id, 500, HOUR); return created(await portal.issueCode(user, schoolId, itemId)); },
       "POST students/:id/unlink": () => portal.unlink(user, schoolId, itemId),
+      // Everything waiting for this person. Decisions go to each part's own route below.
+      "GET approval-centre": () => centre.overview(user, schoolId),
       // Results approval
       "GET approval-stages": () => approvals.getStages(user, schoolId),
       "POST approval-stages": () => write(input => approvals.saveStages(user, schoolId, input)),
@@ -250,5 +254,5 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
     };
   }
 
-  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, office, portal, access, programmes, approvals, leave, payroll, jamb, accounting } };
+  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, office, portal, access, programmes, approvals, centre, leave, payroll, jamb, accounting } };
 }

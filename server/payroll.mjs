@@ -59,6 +59,11 @@ export function createPayroll(kit) {
   const runRow = r => ({ id: r.id, kind: r.kind, name: r.name, period: r.period, status: r.status, people: r.people, gross: num(r.gross), deductions: num(r.deductions), net: num(r.net), madeBy: r.maker || "A former member of staff", sentBy: r.submitted_at ? r.sender || "A former member of staff" : "", sentAt: num(r.submitted_at),
     approvedBy: r.decided_at ? r.approver || "A former member of staff" : "", approvedAt: num(r.decided_at), note: r.note, paidOn: r.paid_on, method: r.method, reference: r.reference });
 
+  /* Payrolls this person can approve now, or sent and still wait. Whoever changed a payslip on one can't approve it. */
+  const pending = async (tx, user, access) => !access.wide(...SEE) ? [] : (await rows(tx, sql`SELECT y.*, EXISTS (SELECT 1 FROM gradepath.payslips p WHERE p.run_id = y.id AND p.updated_by = ${user.id}) AS edited FROM (${RUNS}) y WHERE y.status = 'submitted' ORDER BY y.submitted_at, y.id LIMIT 100`))
+    .map(r => { const { id, name, kind, people, net, sentBy, sentAt } = runRow(r); return { id, title: name, extra: kind === "extra", people, amount: net, askedBy: sentBy, askedAt: sentAt, mine: r.submitted_by === user.id, can: { approve: can(access).approve && !r.edited && ![r.created_by, r.submitted_by].includes(user.id) } }; })
+    .filter(r => r.mine || r.can.approve);
+
   const overview = (user, schoolId) => run(user, schoolId, SEE, async (tx, roles, access) => {
     const today = lagosDay(now()), staff = await people(tx, today);
     return { today, can: can(access), structures: (await rows(tx, sql`SELECT id, name, lines FROM gradepath.salary_structures WHERE status = 'active' ORDER BY name`)).map(s => ({ ...s, ...sums(s.lines) })),
@@ -162,7 +167,9 @@ export function createPayroll(kit) {
       } }[what]();
     return run(user, schoolId, permission, tx => kept(async () => {
       const r = await needRun(tx, id);
-      await tx.execute(sql`UPDATE gradepath.payroll_runs SET ${set} WHERE id = ${r.id}`);
+      // It may have been sent back, changed and sent again since the page was opened: approving always means the figures that were on the screen.
+      if (what === "approve" && input.sentAt !== undefined && Number(input.sentAt) !== num(r.submitted_at)) throw new AppError(409, RULES.payroll_moved_on);
+      if (!await one(tx, sql`UPDATE gradepath.payroll_runs SET ${set} WHERE id = ${r.id} AND submitted_at IS NOT DISTINCT FROM ${r.submitted_at} RETURNING id`)) throw new AppError(409, RULES.payroll_moved_on);
       await kit.audit(tx, schoolId, user, "payroll." + what, r.id, { name: r.name, people: r.people });
       return { run: runRow(await needRun(tx, r.id)) };
     }));
@@ -181,5 +188,5 @@ export function createPayroll(kit) {
     return num(list.n);
   }
 
-  return { overview, saveStructure, archiveStructure, history, setSalary, create, get, setSlip, step, mine, paidOut };
+  return { overview, pending, saveStructure, archiveStructure, history, setSalary, create, get, setSlip, step, mine, paidOut };
 }

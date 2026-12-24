@@ -7,8 +7,8 @@ the pages and the migrations found nothing. School features are live but switche
 
 | # | Prompt | Gap | Status |
 |---|---|---|---|
-| 1 | 6.5 | **Double-entry accounting**: chart of accounts, ledger, journals that must balance, trial balance, income statement, balance sheet, cash flow, payables, closing a period | Built and tested on `feat/phase-9-accounting`, not live (`docs/ACCOUNTING.md`) |
-| 2 | 8 | **Approval Centre**: one place for results, money, leave and payroll. Each has its own working approval page today. Student requests have none | Partly |
+| 1 | 6.5 | **Double-entry accounting**: chart of accounts, ledger, journals that must balance, trial balance, income statement, balance sheet, cash flow, payables, closing a period | Live since 24 Dec 2026, school accounts off (`docs/ACCOUNTING.md`) |
+| 2 | 8 | **Approval Centre**: one place for results, money, leave, payroll and journals. Students still can't send requests | Built and tested on `feat/phase-10-approval-centre`, not live (`docs/APPROVAL_CENTRE.md`) |
 | 3 | 9 | **Document Centre**: transcripts, letters, certificates, templates and versions. Report cards, receipts and payslips exist | Partly |
 | 4 | 10 | **Global search** across what a person may see | Missing |
 | 5 | 5.3 | **Import and export**: students can be added in bulk (2,000 at a time). No Excel, no staff import, no bulk update, no whole-school export | Partly |
@@ -25,8 +25,9 @@ Library, transport, hostel, clinic and welfare are "may include", so they are no
 ## The 25 acceptance tests
 
 - **Met (18):** 1 to 9, 14 (students only), 15 to 21 and 24. Item 22 was tightened today by migration 024. All were tested on this PC; real schools haven't used them.
-- **Built, not live:** 10 and 11 (double entry and full financial statements), on `feat/phase-9-accounting`.
-- **Partly:** 12 (approvals work, but in separate pages), 13 (some documents only), 25 (deployed and checked, except a real sign-in).
+- **Live, school accounts off:** 10 and 11 (double entry and full financial statements).
+- **Built, not live:** 12 (approvals in one place), on `feat/phase-10-approval-centre`.
+- **Partly:** 13 (some documents only), 25 (deployed and checked, except a real sign-in).
 - **22 and 23:** met on this PC, and the database rules up to 024 are in production.
 
 ## Where the prompt and the project differ
