@@ -10,6 +10,7 @@ import { createFinanceOffice } from "./finance-office.mjs";
 import { createAccess } from "./school-access.mjs";
 import { createPortal } from "./school-portal.mjs";
 import { createProgrammes } from "./programmes.mjs";
+import { createTrends } from "./trends.mjs";
 import { createApprovals } from "./approvals.mjs";
 import { createApprovalCentre } from "./approval-centre.mjs";
 import { createLeave } from "./leave.mjs";
@@ -36,7 +37,7 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
   const office = createFinanceOffice(kit, { salariesPaid: payroll.paidOut }), finance = createSchoolFinance(kit, guardians, office.ask);
   const programmes = createProgrammes(kit, academics), approvals = createApprovals(kit, academics);
   const centre = createApprovalCentre(kit, { results: approvals, money: office, leave, payroll, journals: accounting });
-  const look = createLook(kit), jamb = createJamb(kit), documents = createDocuments(kit, { academics, programmes, finance, look, guardians }), portal = createPortal(kit, { look, jamb, documents, guardians, academics, attendance, timetable, coursework, finance, programmes, centre });
+  const trends = createTrends(kit), look = createLook(kit), jamb = createJamb(kit), documents = createDocuments(kit, { academics, programmes, finance, look, guardians }), portal = createPortal(kit, { look, jamb, documents, guardians, academics, attendance, timetable, coursework, finance, programmes, centre });
 
   const access = createAccess(kit), finder = createSearch(kit, { documents }), bulk = createBulk(kit);
 
@@ -103,6 +104,7 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
       "POST campuses": async () => created(await write(input => access.saveCampus(user, schoolId, "", input))),
       "POST campuses/:id": () => write(input => access.saveCampus(user, schoolId, itemId, input)),
       "GET campus-report": () => access.campusReport(user, schoolId),
+      "GET trends": () => trends.overTime(user, schoolId, q),
       "POST departments": async () => created(await write(input => access.saveDepartment(user, schoolId, "", input))),
       "POST departments/:id": () => write(input => access.saveDepartment(user, schoolId, itemId, input)),
       "GET roles": () => access.roles(user, schoolId),
@@ -280,5 +282,5 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
     };
   }
 
-  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, office, portal, access, programmes, approvals, centre, leave, payroll, jamb, accounting, documents, finder, bulk, look } };
+  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, office, portal, access, programmes, approvals, centre, leave, payroll, jamb, accounting, documents, finder, bulk, look, trends } };
 }

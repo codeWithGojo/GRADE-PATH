@@ -1,6 +1,6 @@
 # Growth figures, and what a value was before
 
-Built on `feat/phase-14-growth-and-history`. No database change: both use records already kept.
+Live since 24 Dec 2026 (`main` = `db167b5`). No database change: both use records already kept.
 
 ## Growth (Super Admin, Super Admin level only)
 
@@ -36,3 +36,10 @@ Built on `feat/phase-14-growth-and-history`. No database change: both use record
 ## Checks
 
 `test/history.test.mjs` (9 tests), `scripts/e2e-super-admin.mjs` (charts by keyboard, the table, a 360 px phone), `scripts/e2e-approvals.mjs` (a changed mark in the log).
+
+## Live sites after the merge (24 Dec 2026)
+
+- Both Vercel deployments succeeded. Super Admin's three files and 93 of 94 student-site files match the build; the other is `sw.js`, which differs only in its cache name.
+- Growth, activity and the school log refuse a signed-out visitor. Eight pages open and fit a 360 px phone, with no page errors.
+- A close copy of the main growth count ran on the production database, read only, as the app's own login: 2 accounts and no recorded use yet, so the page will show mostly zeros.
+- Not checked: the Growth and Activity pages while signed in on the live site.

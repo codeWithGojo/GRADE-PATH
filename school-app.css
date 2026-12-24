@@ -78,3 +78,12 @@ body.sb { background: var(--bg); }
   .sb-cards td:empty { display: none; }
   .sb-cards td:last-child { padding-top: 12px; }
 }
+.ws .field + .ws-stats { margin-top: 24px; }
+/* Trends: the same bar charts as Growth in Super Admin (admin/admin.css). */
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; margin: 24px 0; }
+.chart { padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; } .chart h3 { margin: 0; font-size: 1rem; } .bars-now { margin: 4px 0 12px; color: var(--muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; height: 132px; border-bottom: 1px solid var(--line-strong); }
+.bar { display: flex; align-items: flex-end; justify-content: center; min-height: 0; height: 100%; padding: 0; border: 0; border-radius: 4px 4px 0 0; background: none; } .bar:hover { background: var(--surface-2); }
+.bar-fill { display: block; width: min(100%, 24px); background: var(--accent); border-radius: 4px 4px 0 0; } .bar-fill[hidden] { display: none; } .bar[data-now] .bar-fill { background: none; border: 2px solid var(--accent); border-bottom: 0; }
+.bars-ends { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; color: var(--muted); font-size: var(--text-sm); }
+@media (forced-colors: active) { .bar-fill { background: CanvasText; } }

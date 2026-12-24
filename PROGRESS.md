@@ -2,13 +2,21 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: growth figures, and old values in the logs (24 Dec 2026)
-- **Branch:** `feat/phase-14-growth-and-history`, cut from `feat/phase-13-import-export`. Not merged, not live. No database change.
+## Latest checkpoint: school trends, and fees by programme (24 Dec 2026)
+- **Branch:** `feat/phase-15-school-trends`, cut from `feat/phase-14-growth-and-history`. Not merged, not live. No database change.
+- **Done:** a Trends page in School Box (attendance, published averages, fees and student numbers, term by term, against the same term last year); fees by programme there and on School fees. Super Admin's bar chart moved into `workspace-kit.js`, so both use one. Details and limits: `docs/TRENDS.md`.
+- **Found and fixed on the way:** looking up each invoice's programme one at a time took 8 s of the page's 11 s with 12,000 invoices; the page now takes about 4 s.
+- **Checked:** 435 site tests (6 new), lint, build, all 16 browser scripts (`e2e-trends.mjs` is new). **Not checked:** speed with 12 full terms, or on Neon; School Box desktop tests weren't run, as nothing there changed.
+- **Exact next step:** with the owner's yes, merge into `main` and check both live sites. After that, gap 8 in `docs/MASTER_PROMPT_AUDIT.md`: staff choose which notifications they get.
+- **Open question:** merge and go live?
+
+## Earlier checkpoint: growth figures, and old values in the logs (24 Dec 2026)
+- **Branch:** `feat/phase-14-growth-and-history`, cut from `feat/phase-13-import-export`. Merged (`main` = `db167b5`) and live since 24 Dec 2026. No database change.
 - **Done:** a Growth page in Super Admin (joined, used, came back, quiet schools); both activity logs say what a value was before, including changed marks. Super Admin never gets a school's values. Details and limits: `docs/GROWTH_AND_HISTORY.md`.
 - **Found and fixed on the way:** the school log showed an internal code for the term and nothing under About for scores; growth took 7.6 s with 300,000 records (now about 2.5 s).
 - **Checked:** 429 site tests (9 new), lint, build, all 15 browser scripts. Three (`e2e-pages`, `e2e-payroll`, `e2e-institutions`) timed out loading pages while a speed test was using the PC, and passed when run again without it. **Not checked:** speed on Neon; School Box tests weren't run, as nothing there changed.
-- **Exact next step:** with the owner's yes, merge into `main` and check both live sites. After that, gap 7 in `docs/MASTER_PROMPT_AUDIT.md`: school trends over time, and fees by programme.
-- **Open question:** merge and go live?
+- **Exact next step:** with the owner's yes, gap 7 in `docs/MASTER_PROMPT_AUDIT.md` on a new branch: school trends over time, and fees by programme.
+- **Open question:** build school trends and fees by programme next?
 
 ## Earlier checkpoint: import and export built (24 Dec 2026)
 - **Branch:** `feat/phase-13-import-export`, cut from `fix/phone-switch-highlight`. Merged (`main` = `9ce421c`) and live since 24 Dec 2026, hidden until school accounts are on. Needs migration 027, in production since 24 Dec 2026 after a rehearsal and the backup `pre-027-20261224` (`docs/RELEASE_027.md`).
