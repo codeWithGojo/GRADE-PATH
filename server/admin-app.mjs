@@ -56,7 +56,7 @@ export function createAdminApp(config, { database, core, fetcher = globalThis.fe
 
   /* "METHOD path": [part, handler, needs the password and code again]. Anything missing here is a 404. */
   const ROUTES = {
-    "GET overview": ["overview", p => office.overview(p)],
+    "GET overview": ["overview", p => office.overview(p)], "GET growth": ["growth", p => office.growth(p)],
     "GET schools": ["schools", (p, id, q) => office.schools(p, q)], "GET schools/:id": ["schools", (p, id) => office.school(p, id)],
     "POST schools/:id/decision": ["decide", (p, id, q, input) => office.decide(p, id, input)],
     "POST schools/:id/status": ["decide", (p, id, q, input) => platform.setStatus(p, id, input), true],
@@ -93,7 +93,7 @@ export function createAdminApp(config, { database, core, fetcher = globalThis.fe
   const cookieName = secure => secure ? "__Host-gp_admin" : "gp_admin";
   const cookie = (token, secure) => cookieName(secure) + "=" + token + "; Path=/; HttpOnly; SameSite=Strict; Max-Age=" + (token ? 8 * 3600 : 0) + (secure ? "; Secure" : "");
   const tokenOf = request => (request.headers.cookie || "").split(";").map(c => c.trim()).find(c => /^(__Host-)?gp_admin=/.test(c))?.split("=")[1] || "";
-  const me = p => ({ email: p.email, level: p.level, phone: p.phone, parts: ["overview", "schools", "decide", "users", "support", "announcements", "centres", "billing", "activity", "health", "settings", "staff"].filter(part => allowed(p, part)), expiresAt: p.expiresAt });
+  const me = p => ({ email: p.email, level: p.level, phone: p.phone, parts: ["overview", "growth", "schools", "decide", "users", "support", "announcements", "centres", "billing", "activity", "health", "settings", "staff"].filter(part => allowed(p, part)), expiresAt: p.expiresAt });
 
   async function handle(request, response) {
     for (const [name, value] of Object.entries(ADMIN_HEADERS)) response.setHeader(name, value);

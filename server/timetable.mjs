@@ -3,6 +3,7 @@
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
 import { rows, one, text, STAFF, guarded, day } from "./school-kit.mjs";
+import { changes } from "./history.mjs";
 
 export const WEEKDAYS = ["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const EVENT_KINDS = ["term", "holiday", "exam", "event", "deadline"];
@@ -153,13 +154,14 @@ export function createTimetable(kit, guardians) {
   async function saveEvent(user, schoolId, id, input = {}) {
     const e = eventInput(input);
     return kit.withPermission(user, schoolId, "calendar.manage", tx => guarded(async () => {
-      const eventId = id || newId();
+      const eventId = id || newId(), shown = v => (({ kind, title, startsOn, endsOn, audience, classId }) => ({ kind, title, startsOn, endsOn, audience, classId }))(v);
+      const before = id ? await one(tx, sql`SELECT kind, title, starts_on::text AS "startsOn", ends_on::text AS "endsOn", audience, class_id AS "classId" FROM gradepath.calendar_events WHERE id = ${String(id)} AND school_id = ${schoolId} FOR UPDATE`) : null;
       const saved = id ? await one(tx, sql`UPDATE gradepath.calendar_events SET kind = ${e.kind}, title = ${e.title}, detail = ${e.detail}, starts_on = ${e.startsOn}, ends_on = ${e.endsOn},
           audience = ${e.audience}, class_id = ${e.classId}, updated_at = ${now()} WHERE id = ${String(id)} AND school_id = ${schoolId} RETURNING id`)
         : await one(tx, sql`INSERT INTO gradepath.calendar_events(id, school_id, kind, title, detail, starts_on, ends_on, audience, class_id, created_by, created_at, updated_at)
           VALUES (${eventId}, ${schoolId}, ${e.kind}, ${e.title}, ${e.detail}, ${e.startsOn}, ${e.endsOn}, ${e.audience}, ${e.classId}, ${user.id}, ${now()}, ${now()}) RETURNING id`);
       if (!saved) throw new AppError(404, "Event not found.");
-      await kit.audit(tx, schoolId, user, id ? "calendar.update" : "calendar.create", eventId, { title: e.title });
+      await kit.audit(tx, schoolId, user, id ? "calendar.update" : "calendar.create", eventId, { title: e.title, ...changes(before, shown(e)) });
       return { event: event(await one(tx, sql`${EVENTS} AND e.id = ${eventId}`)) };
     }, { missing: "Choose a class of this school." }));
   }

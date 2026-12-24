@@ -2,6 +2,7 @@
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
 import { rows, one, num, text, hash, STAFF, guarded, day, lagosDay, secretCode, normalCode, needAuthority } from "./school-kit.mjs";
+import { changes } from "./history.mjs";
 
 const EMPLOYMENT = ["active", "on_leave", "suspended", "left"];
 const CODE_DAYS = 14;
@@ -49,11 +50,14 @@ export function createPortal(kit, { look, jamb, documents, guardians, academics,
       await needAuthority(tx, schoolId, user, roles, access, target);
       if (target === user.id && ["suspended", "left"].includes(status)) throw new AppError(400, "You can't suspend yourself or mark yourself as left.");
       if (!access.covers("staff.manage", campusId, departmentId)) throw new AppError(403, "Choose a campus you manage for this person.");
+      const next = { fullName: text(input.fullName, 80), staffNo: clean(input.staffNo, 20).toUpperCase(), jobTitle: text(input.jobTitle, 60), phone, qualification: text(input.qualification, 120), status, startedOn: started, campusId, departmentId };
+      const before = await one(tx, sql`SELECT full_name AS "fullName", staff_no AS "staffNo", job_title AS "jobTitle", phone, qualification, employment_status AS status, started_on::text AS "startedOn", campus_id AS "campusId", department_id AS "departmentId"
+        FROM gradepath.staff_profiles WHERE school_id = ${schoolId} AND user_id = ${target} FOR UPDATE`);
       await tx.execute(sql`INSERT INTO gradepath.staff_profiles(school_id, user_id, staff_no, full_name, job_title, phone, qualification, employment_status, started_on, campus_id, department_id, created_at, updated_at)
         VALUES (${schoolId}, ${target}, ${clean(input.staffNo, 20).toUpperCase()}, ${text(input.fullName, 80)}, ${text(input.jobTitle, 60)}, ${phone}, ${text(input.qualification, 120)}, ${status}, ${started}, ${campusId}, ${departmentId}, ${now()}, ${now()})
         ON CONFLICT (school_id, user_id) DO UPDATE SET staff_no = excluded.staff_no, full_name = excluded.full_name, job_title = excluded.job_title, phone = excluded.phone, qualification = excluded.qualification,
           employment_status = excluded.employment_status, started_on = excluded.started_on, campus_id = excluded.campus_id, department_id = excluded.department_id, updated_at = excluded.updated_at`);
-      await kit.audit(tx, schoolId, user, "staff.update", target, { status, campusId });
+      await kit.audit(tx, schoolId, user, "staff.update", target, { status, ...changes(before, next, { quiet: ["fullName", "phone", "qualification"] }) });
       return { userId: target, employmentStatus: status, campusId, departmentId };
     }, { duplicate: "Another staff member already has that staff number.", missing: "Choose a campus and department of this school." }));
   }

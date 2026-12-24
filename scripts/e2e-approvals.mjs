@@ -28,6 +28,8 @@ try {
   await openIt(h, hb); assert.match(await hb.innerText(), /Waiting for you/); assert.match(await hb.locator(".ws-box").innerText(), /76/); await tidy(h, "Approvals"); await shot(h, "approval-review");
   let d = await openMore(h, "Send back to be corrected"); await d.getByLabel("What needs correcting?").fill("Bola has no marks."); await send(d, "Send back"); await pause(h); step("sent back with a reason");
   await t.reload(); await tb.waitFor(); await settle(t); await tab(t, "Approval Centre"); assert.match(await tb.innerText(), /Bola has no marks/); await post(at + "scores", { classId: klass.id, subjectId: subject.id, entries: [{ studentId: (await call(at + "students", { cookie: owner.cookie })).data.students.find(x => x.fullName === "Bola Ade").id, componentId: (await call(at + "assessment", { cookie: owner.cookie })).data.components[1].id, score: 40 }] }, teacher);
+  { const ada = (await call(at + "students", { cookie: owner.cookie })).data.students.find(x => x.fullName === "Ada Obi").id, ca = (await call(at + "assessment", { cookie: owner.cookie })).data.components.find(c => c.name === "CA").id;
+    await post(at + "scores", { classId: klass.id, subjectId: subject.id, entries: [{ studentId: ada, componentId: ca, score: 33 }] }); }
   await tb.getByRole("button", { name: "Submit for approval" }).click(); await pause(t); assert.match(await tb.innerText(), /Waiting for Head/);
   await openIt(h, hb); await send(hb.locator(".ws-box"), "Approve"); await pause(h); assert.match(await hb.innerText(), /Waiting for Principal/); step("the head of department approves");
 
@@ -36,6 +38,7 @@ try {
   await openIt(p, pb); await send(pb.locator(".ws-box"), "Approve"); await pause(p); assert.match(await pb.innerText(), /Approved/);
   await tab(p, "Results and report cards"); await results.locator("#ac-result-class").selectOption(""); await results.locator("#ac-result-class").selectOption({ label: "SS1 A" }); await p.locator("#ac-publish").waitFor(); await p.locator("#ac-publish").click(); await p.waitForFunction(() => /Published/.test(document.getElementById("ac-lock-state").textContent)); await shot(p, "approval-published"); step("the principal approves and publishes");
   await tab(s, "Activity log"); assert.match(await work.innerText(), /Submitted results for approval/); assert.match(await work.innerText(), /Sent results back/);
+  await work.getByText("See the changed marks").click(); assert.match(await work.innerText(), /Ada Obi, CA: was 31, now 33/); assert.match(await work.innerText(), /Assessments: was .*now CA 40, Exam 60/); await shot(s, "activity-before-and-after"); step("the activity log shows a changed mark, before and after");
 
   /* A small school that never switched it on */
   const small = (await post("/schools", { name: "Hilltop Primary", slug: "hilltop" }, primaryHead)).school; assert.ok(small); const x = await staff(primaryHead); await tab(x, "Approval Centre"); assert.doesNotMatch(await x.locator("#school-ops").innerText(), /Results this term|Submit for approval/); step("a school without steps sees nothing about results");

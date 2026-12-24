@@ -5,7 +5,7 @@
   "use strict";
   const K = window.GradePathKit;
   if (!K) return;
-  const { h, money, when, percent, words, tag, button, status, act, form, table, stats, more, heading } = K;
+  const { h, money, when, date, percent, words, tag, button, status, act, form, table, stats, more, heading } = K;
   const DEPARTMENT_KINDS = [["department", "Department"], ["faculty", "Faculty or school"], ["unit", "Unit"]];
 
   /* Every tab gets { school, info, refresh }. refresh() loads the school again and comes back to the same tab. */
@@ -103,6 +103,16 @@
   const detail = d => Object.entries(d).filter(([key, v]) => !/id$|^(from|to|fields|permissions)$/i.test(key) && ["string", "number", "boolean"].includes(typeof v) && v !== "")
     .map(([key, v]) => /^(amount|total)$|kobo$/i.test(key) ? words(key.replace(/_?kobo$/i, "")) + ": " + money(v) : key === "role" && v === "teacher" ? "Role: Staff" : words(key.replace(/([A-Z])/g, " $1").toLowerCase()) + ": " + (v === true ? "yes" : v === false ? "no" : /^(status|kind|method)$/.test(key) ? words(v).toLowerCase() : v)).join(" · ");
 
+  /* What an edit changed: "Class: was SS1 Gold, now SS2 Gold". Personal details are kept by name only. */
+  const said = (name, v) => v === true ? "yes" : v === false ? "no" : v === "" || v === null ? "nothing" : /^(amount|total)$/.test(name) && typeof v === "number" ? money(v) : /At$/.test(name) && typeof v === "number" ? when(v) : /^\d{4}-\d\d-\d\d$/.test(v) ? date(v) : /^(status|kind|repeatRule|audience|shape)$/.test(name) ? words(v).toLowerCase() : String(v);
+  const changed = e => {
+    const known = e.changed.filter(c => "from" in c), hidden = e.changed.filter(c => !("from" in c)).map(c => words(c.name.replace(/([A-Z])/g, " $1")).toLowerCase());
+    const part = c => (c.name ? (/ teacherId$|[a-z]teacher$| teacher$/.test(c.name) ? c.name : words(c.name.replace(/([A-Z])/g, " $1").toLowerCase())) + ": was " : "Was ") + said(c.name, c.from) + ", now " + said(c.name, c.to);
+    const marks = e.marks.map(m => h("li", {}, m.student + ", " + m.item + ": was " + m.from + ", now " + (m.to === null ? "empty" : m.to))), left = (e.detail.marksChanged || 0) - marks.length;
+    return [...known.map(c => h("span", { className: "ws-block" }, part(c))), hidden.length ? h("span", { className: "ws-block" }, "Also changed: " + hidden.join(", ")) : null,
+      marks.length ? more("See the changed marks", h("ul", {}, marks, left > 0 ? h("li", {}, "and " + left + " more") : null)) : null].filter(Boolean);
+  };
+
   async function renderActivity(panel, api) {
     const line = status(), box = h("div", {}), entries = [];
     let next = "";
@@ -112,10 +122,10 @@
       const page = await api("activity?" + new URLSearchParams({ area: pick.value, before: fresh ? "" : next }));
       if (fresh) entries.length = 0;
       entries.push(...page.entries); next = page.next; older.hidden = !next;
-      box.replaceChildren(table([["When", e => when(e.at)], ["Who", e => e.actor], ["What", e => [sentence(e.action), detail(e.detail) ? h("span", { className: "help ws-block" }, detail(e.detail)) : null].filter(Boolean)], ["About", e => e.target || "–"]], entries, { caption: "Activity", empty: "Nothing recorded here yet." }));
+      box.replaceChildren(table([["When", e => when(e.at)], ["Who", e => e.actor], ["What", e => [sentence(e.action), detail(e.detail) ? h("span", { className: "help ws-block" }, detail(e.detail)) : null, ...changed(e)].filter(Boolean)], ["About", e => e.target || "–"]], entries, { caption: "Activity", empty: "Nothing recorded here yet." }));
     }
     await load(true);
-    panel.append(h("p", { className: "help" }, "Who changed what, newest first. Nobody can edit or delete this log, including the school owner."), h("label", { className: "field ws-narrow" }, "Show", pick), line.el, box, older);
+    panel.append(h("p", { className: "help" }, "Who changed what, newest first, and what it was before. Nobody can edit or delete this log, including the school owner."), h("label", { className: "field ws-narrow" }, "Show", pick), line.el, box, older);
   }
 
   window.GradePathSetup = { tabs };

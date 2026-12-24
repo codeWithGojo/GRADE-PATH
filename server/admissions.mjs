@@ -3,6 +3,7 @@
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
 import { rows, one, hash, num, text, inList, textArray, EMAIL, guarded, day, lagosDay, page, secretCode, normalCode } from "./school-kit.mjs";
+import { changes } from "./history.mjs";
 import { normalAdmission } from "./school-core.mjs";
 import { CLASS_LEVELS } from "./tenancy-schema.mjs";
 
@@ -110,11 +111,12 @@ export function createAdmissions(kit, guardians) {
     if (input.isOpen === true && !levels.length) throw new AppError(400, "Choose at least one class level before opening applications.");
     return kit.withPermission(user, schoolId, "admissions.manage", async (tx, roles, access) => {
       access.needWide("admissions.manage"); // one form for the whole school
+      const before = await one(tx, sql`SELECT is_open AS open, intro, levels, number_prefix AS "numberPrefix" FROM gradepath.admission_forms WHERE school_id = ${schoolId} FOR UPDATE`);
       await tx.execute(sql`INSERT INTO gradepath.admission_forms(school_id, is_open, intro, levels, number_prefix, updated_by, updated_at)
         VALUES (${schoolId}, ${input.isOpen === true}, ${clean(input.intro, 1500)}, ${textArray(levels)}, ${prefix}, ${user.id}, ${now()})
         ON CONFLICT (school_id) DO UPDATE SET is_open = excluded.is_open, intro = excluded.intro, levels = excluded.levels,
           number_prefix = excluded.number_prefix, updated_by = excluded.updated_by, updated_at = excluded.updated_at`);
-      await kit.audit(tx, schoolId, user, "admissions.form", schoolId, { isOpen: input.isOpen === true });
+      await kit.audit(tx, schoolId, user, "admissions.form", schoolId, { isOpen: input.isOpen === true, ...changes(before, { open: input.isOpen === true, intro: clean(input.intro, 1500), levels, numberPrefix: prefix }) });
       return { isOpen: input.isOpen === true, levels, numberPrefix: prefix };
     });
   }

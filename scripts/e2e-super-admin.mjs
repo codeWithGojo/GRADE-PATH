@@ -97,11 +97,21 @@ try {
   for (const name of ["Overview", "Schools", "CBT centres", "Health", "Activity", "Settings"]) { await visit(page, name); await shot(page, "admin-" + name.toLowerCase().replace(/ /g, "-")); }
   await page.getByLabel("On").first().uncheck(); await page.getByText("Check new schools first is off.").waitFor(); step("every page opens, and a setting is changed");
 
+  // Made-up people in this throwaway database, spread over the year, so the growth page has something to draw.
+  await pg.exec("RESET ROLE");
+  for (let i = 0; i < 60; i++) { const joined = Date.now() - (i % 11) * 30.4 * 86_400_000 - 3_600_000, id = "grow-" + i; await addUser(pg, id, id + "@grow.example"); await pg.query("UPDATE gradepath.users SET created = $2 WHERE id = $1", [id, joined]);
+    for (let n = 0; n <= i % 4; n++) { const at = joined + n * 30.4 * 86_400_000; if (at < Date.now()) await pg.query("INSERT INTO gradepath.practice_attempts(user_id, id, mode, label, total, answered, correct, started_at, submitted_at, duration_ms) VALUES ($1, $2, 'set', 'x', 10, 5, 3, $3, $3, 1)", [id, "attempt-" + n, Math.round(at)]); } }
+  await pg.exec("SET ROLE gradepath_app");
+  await visit(page, "Growth"); const chart = page.getByRole("group", { name: "New accounts by month" }); assert.equal(await chart.getByRole("button").count(), 12);
+  await chart.getByRole("button").last().focus(); await page.keyboard.press("ArrowLeft"); const spot = await chart.getByRole("button").nth(10).getAttribute("aria-label"); assert.equal(await page.evaluate(() => document.activeElement.getAttribute("aria-label")), spot); assert.equal(await page.locator(".bars-now").first().textContent(), spot);
+  await page.getByText("See every number").click(); assert.equal(await page.getByRole("region", { name: "Growth by month" }).locator("tbody tr").count(), 12); await page.getByText("No open school has gone quiet.").waitFor(); await shot(page, "admin-growth"); step("growth shows twelve months, works from the keyboard, and lists every number");
+  await visit(page, "Activity"); await page.getByText(/Was on, now off/).first().waitFor(); await shot(page, "admin-activity-changes"); step("the activity log says what a setting was before");
+
   const phone = await open(adminBase, { viewport: { width: 360, height: 740 }, colorScheme: "dark" }); await shot(phone, "admin-phone-sign-in"); await phone.getByLabel("Email").fill("boss@gp.example"); await phone.getByLabel("Password").fill(PASSWORD); await phone.getByLabel(/Code/).fill(next(secret)); await phone.getByRole("button", { name: "Sign in", exact: true }).click(); await phone.locator("#office").waitFor(); await settled(phone);
-  for (const name of ["Overview", "Schools", "CBT centres", "Support", "Accounts", "Plans and income", "Announcements", "Health", "Activity", "Staff", "Settings"]) {
+  for (const name of ["Overview", "Growth", "Schools", "CBT centres", "Support", "Accounts", "Plans and income", "Announcements", "Health", "Activity", "Staff", "Settings"]) {
     await phone.getByRole("button", { name: "Menu" }).click(); await visit(phone, name);
     const wide = await phone.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (wide > 1) problems.push(name + " is " + wide + "px too wide on a phone");
-    if (["Overview", "Schools", "Staff"].includes(name)) await shot(phone, "admin-phone-" + name.toLowerCase());
+    if (["Overview", "Growth", "Schools", "Staff"].includes(name)) await shot(phone, "admin-phone-" + name.toLowerCase());
   }
   step("every page fits a 360 px phone in dark mode");
   await phone.getByRole("button", { name: "Menu" }).click(); await phone.getByRole("button", { name: "Sign out" }).click(); await phone.getByText("You're signed out.").waitFor(); step("signing out closes it");

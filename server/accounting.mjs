@@ -4,6 +4,7 @@
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
 import { rows, one, num, text, guarded, day, lagosDay, page, staffName as NAME } from "./school-kit.mjs";
+import { changes } from "./history.mjs";
 
 const SEE = ["ledger.view", "ledger.post", "ledger.approve"];
 const TYPES = ["asset", "liability", "equity", "income", "expense"], FIRST_CODE = { asset: 1200, liability: 2200, equity: 3100, income: 4500, expense: 5500 };
@@ -126,9 +127,10 @@ export function createAccounting(kit) {
     return run(user, schoolId, "ledger.post", tx => kept(async () => {
       await needBook(tx);
       if (id) {
+        const before = await one(tx, sql`SELECT name, status FROM gradepath.ledger_accounts WHERE id = ${String(id)} AND school_id = ${schoolId} FOR UPDATE`);
         const row = await one(tx, sql`UPDATE gradepath.ledger_accounts SET name = ${name}, status = ${input.archived ? "archived" : "active"} WHERE id = ${String(id)} AND school_id = ${schoolId} AND system IS NULL AND category_id IS NULL RETURNING code`);
         if (!row) throw new AppError(404, "That account can't be changed.");
-        await kit.audit(tx, schoolId, user, "ledger.account", String(id), { code: row.code, name, ...(input.archived && { archived: true }) });
+        await kit.audit(tx, schoolId, user, "ledger.account", String(id), { code: row.code, name, ...changes(before, { name, status: input.archived ? "archived" : "active" }) });
         return { id: String(id), code: row.code, name };
       }
       const key = newId(), number = code || (await one(tx, sql`SELECT gradepath.ledger_free_code(${schoolId}, ${FIRST_CODE[type]}::integer) AS code`)).code;

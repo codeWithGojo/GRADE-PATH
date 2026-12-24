@@ -5,6 +5,7 @@
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
 import { guarded, inList, num, one, rows, STAFF, text } from "./school-kit.mjs";
+import { changes } from "./history.mjs";
 import { gradeFor, round2 } from "./results-calc.mjs";
 
 export const APPROVAL_RULES = {
@@ -48,9 +49,10 @@ export function createApprovals(kit, academics) {
     if (stages.some(s => s.name.length < 2 || !["results.review", "results.approve"].includes(s.permission))) throw new AppError(400, "Give every step a name and choose who can approve it.");
     if (new Set(stages.map(s => s.name.toLowerCase())).size !== stages.length) throw new AppError(400, "Two steps have the same name.");
     return tenancy.mayWide(user.id, schoolId, "assessment.manage", async tx => {
+      const before = (await rows(tx, sql`SELECT name FROM gradepath.approval_stages WHERE school_id = ${schoolId} ORDER BY position`)).map(s => s.name);
       await tx.execute(sql`DELETE FROM gradepath.approval_stages WHERE school_id = ${schoolId}`);
       for (const [i, s] of stages.entries()) await tx.execute(sql`INSERT INTO gradepath.approval_stages(school_id, position, name, permission) VALUES (${schoolId}, ${i + 1}, ${s.name}, ${s.permission})`);
-      await kit.audit(tx, schoolId, user, "approval.stages", schoolId, { stages: stages.map(s => s.name).join(", ") });
+      await kit.audit(tx, schoolId, user, "approval.stages", schoolId, changes({ steps: before }, { steps: stages.map(s => s.name) }));
       return { stages };
     });
   }
