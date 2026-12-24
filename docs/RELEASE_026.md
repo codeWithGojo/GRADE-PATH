@@ -3,16 +3,24 @@
 What it adds and its limits: `docs/DOCUMENT_CENTRE.md`, `docs/SEARCH.md`, `docs/DESIGN.md`.
 
 1. **Rehearse on a Neon copy. Done 24 Dec 2026**, results below.
-2. **Back up.** The branch limit (10) is full, so an old backup has to go first. The oldest is `pre-014-20261223`.
-3. **Apply** to production.
+2. **Back up. Done 24 Dec 2026:** `pre-014-20261223` deleted at the owner's request; `pre-026-20261224` (`br-holy-poetry-bgzhglow`) made from production just before the update. Its version, accounts and permissions matched production.
+3. **Apply. Done 24 Dec 2026**, results below.
 4. **Merge and deploy** `feat/phase-12-global-search`, which holds phases 11 and 12.
 5. **Check** the live sites.
 
 Each step needs the owner's yes. **Way back:** `026_documents.down.sql`. It deletes every issued document and template, and nothing else.
 
+## Production (24 Dec 2026)
+
+- Applied in one transaction, no errors. All 11 fingerprints match the files at 026.
+- 2 accounts, no schools, no documents. The accounts and the old permissions are unchanged.
+- As the app's own login, read only: a made-up user sees no documents, templates or accounts, and may not issue anything.
+- Live sites, still on the old code: 7 pages, `/api/status` and `/api/announcements` answer 200; Super Admin opens on its sign-in. Made-up sign-ins are refused normally on both.
+- Not checked: a real sign-in. Until the merge, Super Admin's Health page expects 25 and the database is at 26.
+
 ## Rehearsal results (24 Dec 2026)
 
-On `rehearse-014-015-20261223` (`br-fancy-water-bgwn5q47`), now at 026. Production was only read; it is still at 025.
+On `rehearse-014-015-20261223` (`br-fancy-water-bgwn5q47`), now at 026. Production was only read during the rehearsal.
 
 - Before: production, the copy and the files had the same 11 fingerprints. After: all 11 match the files at 026. Accounts, students, bills, payments and old permissions were unchanged.
 - As the app's own login: an owner issued, shared, replaced and withdrew documents, and a bursar issued a fee statement.
