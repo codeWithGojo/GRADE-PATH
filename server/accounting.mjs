@@ -90,6 +90,10 @@ export function createAccounting(kit) {
       checks: checks.map(c => ({ name: c.name, books: num(c.books), records: num(c.records), ok: num(c.books) === num(c.records) })), bills: bills.map(x => ({ id: x.source_id, memo: x.memo || "Bill", since: x.since, owed: num(x.owed) })) };
   });
 
+  /* Journals this person can approve now, or asked for and still wait. */
+  const pending = async (tx, user, access) => !access.wide(...SEE) ? [] : (await rows(tx, sql`${JOURNALS} WHERE j.school_id = gradepath.tenant_school() AND j.status = 'pending' ORDER BY j.requested_at, j.id LIMIT 200`))
+    .map(j => ({ ...shape(j, user, may(access)), mine: j.requested_by === user.id })).filter(j => j.mine || j.can.approve);
+
   async function open(user, schoolId, input = {}) {
     const startsOn = day(input.startsOn, { required: true, name: "first day" }), cash = naira(input.cash, "cash in hand"), bank = naira(input.bank, "bank balance");
     if (startsOn > today() || startsOn < "2000-01-01") throw new AppError(400, "Choose a first day that isn't in the future.");
@@ -238,5 +242,5 @@ export function createAccounting(kit) {
     return { kind, school, startsOn: b.starts_on, closedThrough: b.closed_through, ...await REPORTS[kind](tx, b, query) };
   });
 
-  return { overview, open, close, saveAccount, askJournal, decideJournal, cancelJournal, entries, account, report };
+  return { overview, pending, open, close, saveAccount, askJournal, decideJournal, cancelJournal, entries, account, report };
 }

@@ -47,6 +47,14 @@ export function createLeave(kit) {
       awayToday: requests.filter(r => !r.mine && r.status === "approved" && r.startsOn <= today && r.endsOn >= today).length, can: { manage: access.can("leave.manage"), setTypes: access.wide("leave.manage") } };
   });
 
+  /* Leave this person can decide on now, or asked for and still waits. leftNow: days that person has left this year. */
+  async function pending(tx, user, access) {
+    const year = lagosDay(now()).slice(0, 4), list = (await rows(tx, sql`${LIST} WHERE r.school_id = gradepath.tenant_school() AND r.status = 'pending' ORDER BY r.requested_at, r.id LIMIT 500`)).map(r => ({ r, item: shape(r, user, access) })).filter(({ item }) => item.mine || item.can.decide);
+    const used = list.length ? await usedIn(tx, year, [...new Set(list.map(({ r }) => r.user_id))]) : [];
+    return list.map(({ r, item: { can, who, ...item } }) => ({ ...item, title: who, askedBy: who, can: { approve: can.decide, cancel: can.cancel },
+      ...(r.days_a_year !== null && r.starts_on.slice(0, 4) === year && { leftNow: r.days_a_year - (used.find(u => u.user_id === r.user_id && u.type_id === r.type_id)?.taken ?? 0) }) }));
+  }
+
   async function ask(user, schoolId, input = {}) {
     const startsOn = day(input.startsOn, { required: true, name: "first day" }), endsOn = day(input.endsOn, { name: "last day" }) || startsOn, today = lagosDay(now());
     if (endsOn < startsOn) throw new AppError(400, "The last day is before the first day.");
@@ -115,5 +123,5 @@ export function createLeave(kit) {
     return { term: term ? term.name + ", " + term.session_name : "", all: access.can("workload.view"), hasTimetable: lessons.length > 0, staff };
   });
 
-  return { overview, ask, decide, cancel, addTypes, archiveType, workload };
+  return { overview, pending, ask, decide, cancel, addTypes, archiveType, workload };
 }

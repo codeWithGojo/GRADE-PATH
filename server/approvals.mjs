@@ -85,17 +85,29 @@ export function createApprovals(kit, academics) {
     const items = (await rows(tx, sql`${LIST(user)} WHERE r.term_id = ${term.id} AND r.status <> 'withdrawn' AND (r.status <> 'returned' OR NOT EXISTS (SELECT 1 FROM gradepath.result_submissions n
         WHERE n.term_id = r.term_id AND n.class_id IS NOT DISTINCT FROM r.class_id AND n.subject_id IS NOT DISTINCT FROM r.subject_id AND n.offering_id IS NOT DISTINCT FROM r.offering_id AND n.status <> 'withdrawn' AND (n.submitted_at, n.id) > (r.submitted_at, r.id)))
       ORDER BY r.updated_at DESC, r.id LIMIT 500`)).map(r => shape(r, user, access));
+    // Read once and kept: the row rules on submissions cost too much to check again for every class and subject.
+    const live = sql`WITH live AS MATERIALIZED (SELECT class_id, subject_id, offering_id FROM gradepath.result_submissions WHERE term_id = ${term.id} AND status IN ${LIVE})`;
     const ready = !stages.length ? [] : [
-      ...(await rows(tx, sql`SELECT c.id AS class_id, c.name AS class_name, c.campus_id, s.id AS subject_id, s.name, cs.teacher_id FROM gradepath.class_subjects cs JOIN gradepath.classes c ON c.id = cs.class_id AND c.status = 'active' JOIN gradepath.subjects s ON s.id = cs.subject_id
+      ...(await rows(tx, sql`${live} SELECT c.id AS class_id, c.name AS class_name, c.campus_id, s.id AS subject_id, s.name, cs.teacher_id FROM gradepath.class_subjects cs JOIN gradepath.classes c ON c.id = cs.class_id AND c.status = 'active' JOIN gradepath.subjects s ON s.id = cs.subject_id
         WHERE EXISTS (SELECT 1 FROM gradepath.scores x WHERE x.term_id = ${term.id} AND x.class_id = c.id AND x.subject_id = s.id) AND NOT EXISTS (SELECT 1 FROM gradepath.result_locks l WHERE l.term_id = ${term.id} AND l.class_id = c.id)
-          AND NOT EXISTS (SELECT 1 FROM gradepath.result_submissions r WHERE r.term_id = ${term.id} AND r.class_id = c.id AND r.subject_id = s.id AND r.status IN ${LIVE}) ORDER BY c.name, s.name`))
+          AND NOT EXISTS (SELECT 1 FROM live r WHERE r.class_id = c.id AND r.subject_id = s.id) ORDER BY c.name, s.name`))
         .filter(r => r.teacher_id === user.id || access.covers("results.enter", r.campus_id)).map(r => ({ kind: "subject", classId: r.class_id, subjectId: r.subject_id, name: r.name, className: r.class_name })),
-      ...(await rows(tx, sql`SELECT o.id, o.campus_id, o.lecturer_id, c.code, c.title, c.department_id FROM gradepath.course_offerings o JOIN gradepath.courses c ON c.id = o.course_id WHERE o.term_id = ${term.id} AND o.status = 'open' AND gradepath.tenant_module('programmes')
-          AND EXISTS (SELECT 1 FROM gradepath.course_scores x WHERE x.offering_id = o.id) AND NOT EXISTS (SELECT 1 FROM gradepath.result_submissions r WHERE r.offering_id = o.id AND r.status IN ${LIVE}) ORDER BY c.code`))
+      ...(await rows(tx, sql`${live} SELECT o.id, o.campus_id, o.lecturer_id, c.code, c.title, c.department_id FROM gradepath.course_offerings o JOIN gradepath.courses c ON c.id = o.course_id WHERE o.term_id = ${term.id} AND o.status = 'open' AND gradepath.tenant_module('programmes')
+          AND EXISTS (SELECT 1 FROM gradepath.course_scores x WHERE x.offering_id = o.id) AND NOT EXISTS (SELECT 1 FROM live r WHERE r.offering_id = o.id) ORDER BY c.code`))
         .filter(o => o.lecturer_id === user.id || access.covers("results.enter", o.campus_id, o.department_id)).map(o => ({ kind: "course", offeringId: o.id, name: o.code, title: o.title, className: "" }))
     ];
     return { term: { id: term.id, name: term.name + ", " + term.session_name }, stages, items, ready };
   });
+
+  /* Submissions of any term that this person can approve now, or sent in and still wait for someone. */
+  async function pending(tx, user, access) {
+    const held = ["results.review", "results.approve"].filter(key => access.can(key));
+    return (await rows(tx, sql`SELECT y.*, gradepath.term_name(t.school_id, t.number) || ', ' || n.name AS term FROM (${LIST(user)} WHERE r.status = 'submitted' AND (r.submitted_by = ${user.id}${held.length ? sql` OR r.stages -> r.step ->> 'permission' IN (${inList(held)})` : sql``})) y
+        JOIN gradepath.terms t ON t.id = y.term_id JOIN gradepath.academic_sessions n ON n.id = t.session_id ORDER BY y.submitted_at, y.id LIMIT 500`)).map(r => {
+      const { id, step, steps, waitingFor, name, title, className, submittedBy, submittedAt, can } = shape(r, user, access);
+      return { id, title: name + (className ? ", " + className : title ? " " + title : ""), about: r.term, stage: waitingFor, step, steps, askedBy: submittedBy, askedAt: submittedAt, mine: r.submitted_by === user.id, can };
+    }).filter(i => i.mine || i.can.approve);
+  }
 
   /* Everyone's marks for one submission's subject or course: [{ id, fullName, admissionNo, scores, total }]. */
   async function marksOf(tx, r, components) {
@@ -180,5 +192,5 @@ export function createApprovals(kit, academics) {
     return { ok: true };
   }));
 
-  return { getStages, saveStages, list, detail, submit, decide, withdraw };
+  return { getStages, saveStages, list, pending, detail, submit, decide, withdraw };
 }

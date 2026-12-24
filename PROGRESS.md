@@ -2,7 +2,16 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: links open the right page (24 Dec 2026)
+## Latest checkpoint: Approval Centre built (24 Dec 2026)
+- **Branch:** `feat/phase-10-approval-centre`, cut from `fix/mode-links` (whose code is live). Pushed, not merged, not live. No database change.
+- **Done:** one page with everything waiting for a person (results, money, leave, payroll, journals), what they asked for, and their latest decisions; Today counts the same things,
+  now with money requests. It replaces the Approvals page; each part's own page still works. Details and limits: `docs/APPROVAL_CENTRE.md`.
+- **Found and fixed:** the results list took 8 s with 300 subjects waiting (now 1.4 s), because the row rules on submissions were checked again for every class and subject.
+- **Checked:** 382 site tests, lint, build, all 11 browser scripts (one is new).
+- **Exact next step:** with the owner's yes, merge into `main` and check it live. Then the Document Centre (`docs/MASTER_PROMPT_AUDIT.md`) on a new branch.
+- **Waiting for the owner:** a real sign-in on both sites, and that Super Admin's Health shows 25.
+
+## Earlier checkpoint: links open the right page (24 Dec 2026)
 - **Branch:** `fix/mode-links`, cut from `feat/phase-9-accounting` (whose code is live). Merged into `main` (`7310203`) and live. No database change.
 - **Done:** `/exam-prep` and `/school-results` open in Secondary mode, `/cgpa-calculator` and `/final-year-projects` in University mode, whatever was chosen before. Which page
   belongs to which mode is now in `routes.js` only. Following a link saves nothing for a new visitor; the mode buttons work as before.

@@ -101,6 +101,10 @@ export function createFinanceOffice(kit, { salariesPaid = async () => null } = {
     return { requests: list.map(r => shape(r, user, access)), total: list[0]?.found ?? 0, waiting };
   });
 
+  /* Requests this person can approve now, or asked for and still wait. */
+  const pending = async (tx, user, access) => (await rows(tx, sql`SELECT y.* FROM (${LIST}) y WHERE y.status = 'pending' AND (y.requested_by = ${user.id} OR ${access.can("finance.approve")}) ORDER BY y.requested_at, y.id LIMIT 500`))
+    .map(r => ({ ...shape(r, user, access), mine: r.requested_by === user.id })).filter(r => r.mine || r.can.approve);
+
   const decide = (user, schoolId, id, input = {}) => run(user, schoolId, "finance.approve", (tx, roles, access) => kept(async () => {
     const status = { approve: "approved", reject: "rejected" }[input.decision], note = clean(input.note, 400);
     if (!status) throw new AppError(400, "Choose approve or reject.");
@@ -247,5 +251,5 @@ export function createFinanceOffice(kit, { salariesPaid = async () => null } = {
     }));
   }
 
-  return { ask, request, requests, decide, cancel, markPaid, endScholarship, setup, addCategories, archiveCategory, saveVendor, income, addIncome, statement, budgets, budget, saveBudget };
+  return { ask, request, requests, pending, decide, cancel, markPaid, endScholarship, setup, addCategories, archiveCategory, saveVendor, income, addIncome, statement, budgets, budget, saveBudget };
 }
