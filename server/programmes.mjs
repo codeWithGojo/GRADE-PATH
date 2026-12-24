@@ -488,5 +488,5 @@ export function createProgrammes(kit, academics) {
     return { units, belowMinimum: mine.minUnits !== null && units < mine.minUnits ? mine.minUnits : null };
   }));
 
-  return { getSettings, saveSettings, catalogue, saveProgramme, getProgramme, planCourse, saveCourse, place, advance, registerLevel, offerings, openOffering, setLecturer, saveWindow, registerFor, sheet, saveScores, setStatus, studentRecord, forStudent, choose };
+  return { getSettings, saveSettings, catalogue, saveProgramme, getProgramme, planCourse, saveCourse, place, advance, registerLevel, offerings, openOffering, setLecturer, saveWindow, registerFor, sheet, saveScores, setStatus, studentRecord, recordFor: recordOf, forStudent, choose };
 }

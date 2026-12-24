@@ -110,7 +110,7 @@
   }
   async function customers(panel, reload) {
     const { customers: list } = await api("/platform/customers?limit=100"), line = status();
-    panel.append(line.el, table([["Customer", c => c.name], ["Type", c => words(c.category)], ["Plan", c => c.plan], ["State", c => tag(STATES[c.state])], ["Until", c => date(c.periodEnd) || "–"], ["", c => button(c.state === "suspended" ? "Lift suspension" : "Suspend plan", e => { const on = c.state !== "suspended", reason = on ? window.prompt("Reason (the customer sees this)") : ""; if (!on || reason) act(line, () => api("/platform/customers/" + c.id, "POST", { suspended: on, reason }), "Saved.", e.currentTarget).then(ok => ok && reload()); }, "quiet")]], list, { caption: "Customers", empty: "Nobody has opened a plan yet." }));
+    panel.append(line.el, table([["Customer", c => c.name], ["Type", c => words(c.category)], ["Plan", c => c.plan], ["State", c => tag(STATES[c.state])], ["Until", c => date(c.periodEnd) || "–"], ["", c => button(c.state === "suspended" ? "Lift suspension" : "Suspend plan", e => { const on = c.state !== "suspended", reason = on ? window.prompt("Reason (the customer sees this)") : ""; if (!on || reason) act(line, () => api("/platform/customers/" + c.id, "POST", { suspended: on, reason }), "Saved.", e.currentTarget).then(ok => ok && reload()); }, "quiet")]], list, { sort: true, caption: "Customers", empty: "Nobody has opened a plan yet." }));
   }
   async function plans(panel, reload) {
     const { plans: list, quotas } = await api("/platform/plans");

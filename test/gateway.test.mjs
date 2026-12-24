@@ -52,7 +52,7 @@ test("every page the server answers under a school, a student and a guardian get
   for (const [, path] of read("server/institution-routes.mjs").matchAll(/"(?:GET|POST) ([a-z-]+(?:\/:id)?(?:\/[a-z-]+)?)":/g)) if (!/^(join|leave|trial|checkout|verify|change|invoices)/.test(path)) paths.add("centres/c-1/" + path.replace(":id", "i-1"));
   const areas = (source, start) => new RegExp(start + ".*?\\(([a-z|-]+)\\)\\(\\?:").exec(source)[1].split("|"), routes = read("server/school-routes.mjs");
   const mine = areas(routes, "const student = "), child = areas(routes, "const child = ");
-  assert.deepEqual(mine, ["assignments", "files", "report-cards", "courses", "jamb"]); assert.deepEqual(child, ["record", "messages", "files", "courses"]);
+  assert.deepEqual(mine, ["assignments", "files", "report-cards", "courses", "jamb", "documents"]); assert.deepEqual(child, ["record", "messages", "files", "courses", "documents"]); paths.add("student/s-1/documents"); paths.add("guardian/children/s-1/documents/i-1");
   for (const area of mine) paths.add("student/s-1/" + area + (area === "courses" ? "" : "/i-1"));
   for (const area of child) paths.add("guardian/children/s-1/" + area + (area === "files" ? "/i-1" : ""));
   assert.ok(paths.size > 150, "found " + paths.size);

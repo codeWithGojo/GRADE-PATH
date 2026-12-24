@@ -2,13 +2,36 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: Approval Centre built (24 Dec 2026)
-- **Branch:** `feat/phase-10-approval-centre`, cut from `fix/mode-links` (whose code is live). Pushed, not merged, not live. No database change.
+## Latest checkpoint: search, the noticed issues, and one design everywhere (24 Dec 2026)
+- **Branch:** `feat/phase-12-global-search`, cut from `feat/phase-11-document-centre`. Pushed, not merged. No database change of its own, but it needs migration 026, which is in production since 24 Dec 2026.
+- **Done:** search (`docs/SEARCH.md`). Billing 2,000 students takes 14 s instead of 50 s. Parents are told when a document is shared. Page names in help text match the menu.
+  The owner's design list and seven pictures applied to School Box online, teacher, student and parent pages: rules and what is not done in `docs/DESIGN.md`.
+- **Found and fixed on the way:** choosing another class threw away typed scores without asking; the answer to Save showed out of sight on long pages; the search script crashed when the shared code didn't arrive on a weak network;
+  sort arrows were read aloud by screen readers.
+- **Checked:** 405 site tests, 87 School Box tests (1 skipped: it needs a display), lint, build, all 14 browser scripts (`e2e-design.mjs` is new). `e2e-pages` failed once in the last full round, for the weak-network reason above; it passes since the fix.
+- **Rehearsed (24 Dec 2026):** 026 on the Neon copy, all good; then applied to production after the backup `pre-026-20261224` (`docs/RELEASE_026.md`). The live sites still run the old code and work.
+- **Not checked:** search with 20,000 rows; the design with real users.
+- **Exact next step:** the owner looks at the new design. Then, with the owner's yes, merge phases 11 and 12 and check the live sites.
+  After that, the next gap in `docs/MASTER_PROMPT_AUDIT.md` is bulk import and export.
+- **Open question:** may phases 11 and 12 be merged and go live?
+
+## Earlier checkpoint: Document Centre built (24 Dec 2026)
+- **Branch:** `feat/phase-11-document-centre`, cut from `feat/phase-10-approval-centre`. Pushed, not merged. The code needs migration 026; production is at 025.
+- **Done:** letters, certificates, transcripts and fee statements made from the school's records, with templates, numbers, versions, withdrawing and sharing with students, parents and staff.
+  Details and limits: `docs/DOCUMENT_CENTRE.md`.
+- **Found and fixed before release:** the live site's gateway didn't know the new student and parent addresses, so shared documents would have failed there; hidden parts of the page printed as an extra blank sheet.
+- **Checked:** 394 site tests, lint, build, all 12 browser scripts (one is new), the undo, and 20,000 documents. **Not checked:** 026 on Neon.
+- **Exact next step:** with the owner's yes, rehearse 026 on the Neon copy `rehearse-014-015-20261223`. Then ask again before a backup and production (the branch limit is full, so an old backup would have to go), and before merging.
+- **Waiting for the owner:** a real sign-in on both sites, and that Super Admin's Health shows 25.
+
+## Earlier checkpoint: Approval Centre built (24 Dec 2026)
+- **Branch:** `feat/phase-10-approval-centre`, cut from `fix/mode-links` (whose code is live). Merged into `main` (`19dd095`) and live. No database change.
 - **Done:** one page with everything waiting for a person (results, money, leave, payroll, journals), what they asked for, and their latest decisions; Today counts the same things,
   now with money requests. It replaces the Approvals page; each part's own page still works. Details and limits: `docs/APPROVAL_CENTRE.md`.
 - **Found and fixed:** the results list took 8 s with 300 subjects waiting (now 1.4 s), because the row rules on submissions were checked again for every class and subject.
 - **Checked:** 382 site tests, lint, build, all 11 browser scripts (one is new).
-- **Exact next step:** with the owner's yes, merge into `main` and check it live. Then the Document Centre (`docs/MASTER_PROMPT_AUDIT.md`) on a new branch.
+- **Live (24 Dec 2026):** both deployments completed; the live files match, pages open without errors, and a signed-out visitor is refused. **Not checked:** the page itself on the live site, since school accounts are off.
+- **Exact next step:** with the owner's yes, build the Document Centre (`docs/MASTER_PROMPT_AUDIT.md`) on a new branch cut from this one.
 - **Waiting for the owner:** a real sign-in on both sites, and that Super Admin's Health shows 25.
 
 ## Earlier checkpoint: links open the right page (24 Dec 2026)

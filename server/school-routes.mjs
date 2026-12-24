@@ -16,7 +16,9 @@ import { createLeave } from "./leave.mjs";
 import { createPayroll } from "./payroll.mjs";
 import { createAccounting } from "./accounting.mjs";
 import { createLook } from "./look.mjs";
+import { createDocuments } from "./documents.mjs";
 import { createJamb } from "./jamb.mjs";
+import { createSearch } from "./search.mjs";
 
 const HOUR = 3_600_000;
 const UPLOAD = 2_900_000; // a 2 MB file as base64, plus its details
@@ -33,9 +35,9 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
   const office = createFinanceOffice(kit, { salariesPaid: payroll.paidOut }), finance = createSchoolFinance(kit, guardians, office.ask);
   const programmes = createProgrammes(kit, academics), approvals = createApprovals(kit, academics);
   const centre = createApprovalCentre(kit, { results: approvals, money: office, leave, payroll, journals: accounting });
-  const look = createLook(kit), jamb = createJamb(kit), portal = createPortal(kit, { look, jamb, guardians, academics, attendance, timetable, coursework, finance, programmes, centre });
+  const look = createLook(kit), jamb = createJamb(kit), documents = createDocuments(kit, { academics, programmes, finance, look, guardians }), portal = createPortal(kit, { look, jamb, documents, guardians, academics, attendance, timetable, coursework, finance, programmes, centre });
 
-  const access = createAccess(kit);
+  const access = createAccess(kit), finder = createSearch(kit, { documents });
 
   /* /api/admissions/:slug and /api/applications/(status|documents). No account needed, so limits are per IP address. */
   async function publicRoute({ pathname, method, ip, body, limit }) {
@@ -49,7 +51,7 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
 
   /* The signed-in student's own record, and the extra pages a linked guardian can open for a child. */
   async function personalRoute({ pathname, method, user, body, limit }) {
-    const student = /^\/api\/student(?:\/([\w-]{1,64})(?:\/(assignments|files|report-cards|courses|jamb)(?:\/([\w-]{1,64}))?)?)?$/.exec(pathname);
+    const student = /^\/api\/student(?:\/([\w-]{1,64})(?:\/(assignments|files|report-cards|courses|jamb|documents)(?:\/([\w-]{1,64}))?)?)?$/.exec(pathname);
     if (student) {
       const [, id, area, item] = student;
       if (!id && method === "GET") return portal.mine(user);
@@ -59,16 +61,18 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
       if (area === "courses" && !item && method === "POST") { await limit("course-choice-" + user.id, 60, HOUR); return portal.chooseCourses(user, id, await body(5000)); }
       if (area === "jamb" && item && method === "GET") return portal.selfMock(user, id, item);
       if (area === "jamb" && item && method === "POST") { await limit("jamb-sit-" + user.id, 1500, HOUR); return portal.sitMock(user, id, item, await body(20_000)); }
+      if (area === "documents" && method === "GET") return portal.selfDocuments(user, id, item);
       if (area && !item) return null;
       if (area === "report-cards" && method === "GET") return portal.selfCard(user, id, item);
       if (area === "files" && method === "GET") return portal.selfFile(user, id, item);
       if (area === "assignments" && method === "POST") { await limit("submit-" + user.id, 60, HOUR); return portal.submit(user, id, item, await body(UPLOAD)); }
     }
-    const child = /^\/api\/guardian\/children\/([\w-]{1,64})\/(record|messages|files|courses)(?:\/([\w-]{1,64}))?$/.exec(pathname);
+    const child = /^\/api\/guardian\/children\/([\w-]{1,64})\/(record|messages|files|courses|documents)(?:\/([\w-]{1,64}))?$/.exec(pathname);
     if (child) {
       const [, id, area, item] = child;
       if (area === "record" && !item && method === "GET") return portal.childRecord(user, id);
       if (area === "courses" && !item && method === "GET") return portal.childCourses(user, id);
+      if (area === "documents" && method === "GET") return portal.childDocuments(user, id, item);
       if (area === "files" && item && method === "GET") return portal.childFile(user, id, item);
       if (area === "messages" && !item && method === "GET") return portal.childMessages(user, id);
       if (area === "messages" && !item && method === "POST") { await limit("message-" + user.id, 30, HOUR); return portal.childSend(user, id, await body(5000)); }
@@ -82,6 +86,7 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
     const write = async (work, size = 5000) => { await limit("school-write-" + user.id, 900, HOUR); return work(await body(size)); };
     return {
       "GET dashboard": () => portal.dashboard(user, schoolId),
+      "POST search": async () => { await limit("school-search-" + user.id, 3000, HOUR); return finder.search(user, schoolId, await body(500)); },
       // How the school is set up, and who may do what
       "GET look": () => look.get(user, schoolId),
       "POST look": () => write(input => look.save(user, schoolId, input), 160_000),
@@ -147,6 +152,21 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
       "POST offerings/:id/status": () => write(input => programmes.setStatus(user, schoolId, itemId, input)),
       "POST registration": () => write(input => programmes.saveWindow(user, schoolId, input)),
       "GET transcripts/:id": () => programmes.studentRecord(user, schoolId, itemId),
+      // Document Centre
+      "GET issued-documents": () => documents.overview(user, schoolId, q),
+      "POST issued-documents": async () => created(await write(input => documents.issue(user, schoolId, input), 20_000)),
+      "GET issued-documents/:id": () => documents.get(user, schoolId, itemId),
+      "POST issued-documents/:id/withdraw": () => write(input => documents.withdraw(user, schoolId, itemId, input)),
+      "POST issued-documents/:id/replace": async () => created(await write(input => documents.replace(user, schoolId, itemId, input), 12_000)),
+      "POST issued-documents/:id/share": () => write(input => documents.share(user, schoolId, itemId, input)),
+      "GET document-people": () => documents.people(user, schoolId, q),
+      "POST document-templates": async () => created(await write(input => documents.saveTemplate(user, schoolId, "", input), 40_000)),
+      "GET document-templates/:id": () => documents.templateHistory(user, schoolId, itemId),
+      "POST document-templates/:id": () => write(input => documents.saveTemplate(user, schoolId, itemId, input), 40_000),
+      "POST document-templates/:id/archive": () => write(() => documents.setTemplate(user, schoolId, itemId, "archived")),
+      "POST document-templates/:id/restore": () => write(() => documents.setTemplate(user, schoolId, itemId, "active")),
+      "GET my-documents": () => documents.own(user, schoolId),
+      "GET my-documents/:id": () => documents.own(user, schoolId, itemId),
       // JAMB preparation
       "GET jamb": () => jamb.overview(user, schoolId),
       "POST jamb-candidates": () => write(input => jamb.enrol(user, schoolId, input), 40_000),
@@ -254,5 +274,5 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
     };
   }
 
-  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, office, portal, access, programmes, approvals, centre, leave, payroll, jamb, accounting } };
+  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, office, portal, access, programmes, approvals, centre, leave, payroll, jamb, accounting, documents, finder } };
 }

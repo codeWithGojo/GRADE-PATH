@@ -6,7 +6,7 @@ import { rows, one, num, text, hash, STAFF, guarded, day, lagosDay, secretCode, 
 const EMPLOYMENT = ["active", "on_leave", "suspended", "left"];
 const CODE_DAYS = 14;
 
-export function createPortal(kit, { look, jamb, guardians, academics, attendance, timetable, coursework, finance, programmes, centre }) {
+export function createPortal(kit, { look, jamb, documents, guardians, academics, attendance, timetable, coursework, finance, programmes, centre }) {
   const { tenancy, now, newId } = kit;
 
   /* ---------- staff records ---------- */
@@ -198,6 +198,7 @@ export function createPortal(kit, { look, jamb, guardians, academics, attendance
     if (!card) throw new AppError(404, "This report card isn't published yet.");
     return { ...card, subjects: card.subjects.map(({ highest, lowest, ...subject }) => subject) };
   });
+  const selfDocuments = (user, studentId, id) => withSelf(user, studentId, (tx, s) => documents.shared(tx, s.schoolId, { studentId: s.id }, id));
   const selfMock = (user, studentId, mockId) => withSelf(user, studentId, (tx, s) => jamb.open(tx, s, mockId));
   const sitMock = (user, studentId, mockId, input) => withSelf(user, studentId, (tx, s) => jamb.sit(tx, s, user, mockId, input));
   const selfCourses = (user, studentId) => withSelf(user, studentId, (tx, s) => programmes.forStudent(tx, s.id, { choose: true }));
@@ -209,6 +210,7 @@ export function createPortal(kit, { look, jamb, guardians, academics, attendance
 
   const childRecord = (user, studentId) => guardians.withChild(user, studentId, tx => record(tx, String(studentId)));
   const childCourses = (user, studentId) => guardians.withChild(user, studentId, tx => programmes.forStudent(tx, String(studentId)));
+  const childDocuments = (user, studentId, id) => guardians.withChild(user, studentId, (tx, _who, schoolId) => documents.shared(tx, schoolId, { studentId: String(studentId) }, id));
   const childFile = (user, studentId, fileId) => guardians.withChild(user, studentId, tx => kit.fileContent(tx, fileId));
 
   const message = m => ({ id: m.id, fromSchool: m.from_school, sender: m.from_school ? m.staff_name || "School" : m.guardian_name, body: m.body, createdAt: num(m.created_at), read: Boolean(m.read_at) });
@@ -266,5 +268,5 @@ export function createPortal(kit, { look, jamb, guardians, academics, attendance
     return result;
   }
 
-  return { directory, saveStaff, dashboard, issueCode, unlink, linkStudent, mine, self, selfCard, submit, selfFile, selfMock, sitMock, selfCourses, chooseCourses, childRecord, childCourses, childFile, childMessages, childSend, inbox, thread, reply };
+  return { directory, saveStaff, dashboard, issueCode, unlink, linkStudent, mine, self, selfCard, submit, selfFile, selfMock, sitMock, selfCourses, chooseCourses, childRecord, childCourses, childDocuments, selfDocuments, childFile, childMessages, childSend, inbox, thread, reply };
 }

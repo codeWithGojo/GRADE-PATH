@@ -132,6 +132,7 @@
 
   async function loadSheet() {
     const [classId, subjectId] = $("ac-sheet").value.split("|");
+    picked = [$("ac-sheet").value, $("ac-term").value];
     $("ac-sheet-area").hidden = !classId;
     if (!classId) { sheet = null; return; }
     sheet = await api(withTerm(path("/scores"), { classId, subjectId }));
@@ -197,8 +198,14 @@
     $("ac-box-import").disabled = !exam;
   }
 
-  $("ac-sheet").addEventListener("change", () => loadSheet().catch(error => say(error.message, "error")));
-  $("ac-term").addEventListener("change", () => { loadSheet().catch(error => say(error.message, "error")); loadBoard().catch(error => say(error.message, "error")); });
+  /* Scores typed and not saved: choosing another class or term asks first, and No keeps them on the page. */
+  let picked = ["", ""];
+  const mayLeave = () => {
+    if (!window.GradePathKit.unsaved() || window.confirm("The scores you typed aren't saved. Leave without saving them?")) return true;
+    [$("ac-sheet").value, $("ac-term").value] = picked; return false;
+  };
+  $("ac-sheet").addEventListener("change", () => mayLeave() && loadSheet().catch(error => say(error.message, "error")));
+  $("ac-term").addEventListener("change", () => { if (!mayLeave()) return; loadSheet().catch(error => say(error.message, "error")); loadBoard().catch(error => say(error.message, "error")); });
   $("ac-box-exam").addEventListener("change", pickBoxExam);
   $("ac-save-scores").addEventListener("click", () => attempt(async () => {
     const entries = [...document.querySelectorAll("#ac-score-table .ac-score")].filter(i => i.dataset.dirty).map(i => ({

@@ -49,5 +49,7 @@ export function createLook(kit) {
     const r = await read(tx, schoolId);
     return r?.colour && r.shown && Number(await kit.limits?.brandingUntil?.(tx, schoolId) || 0) > now() ? brand(r) : null;
   }
-  return { get, save, saveMenu, forStudents };
+  /* For the top of a document: the badge the school designed, whoever is reading. */
+  const brandOf = async (tx, schoolId) => { const r = await read(tx, schoolId); return r?.colour && r.shown ? brand(r) : null; };
+  return { get, save, saveMenu, forStudents, brandOf };
 }

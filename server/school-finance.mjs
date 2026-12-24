@@ -77,8 +77,8 @@ export function createSchoolFinance(kit, guardians, ask) {
       const awards = await rows(tx, sql`SELECT id, student_id, title, percent, amount_kobo FROM gradepath.finance_requests WHERE kind = 'scholarship' AND status = 'approved' AND ended_at IS NULL
         AND student_id IN (${inList(students)}) ORDER BY decided_at, number, id`);
       let billed = 0;
-      const year = lagosDay(now()).slice(0, 4);
-      for (const studentId of students) {
+      const year = lagosDay(now()).slice(0, 4), first = num(await kit.nextNumber(tx, schoolId, "invoice", students.length)) - students.length + 1, at = now();
+      const bills = students.map((studentId, i) => {
         const off = []; let total = fees;
         for (const a of awards.filter(a => a.student_id === studentId)) {
           const amount = Math.min(total, a.percent ? Math.round(fees * a.percent / 100) : num(a.amount_kobo));
@@ -86,14 +86,18 @@ export function createSchoolFinance(kit, guardians, ask) {
         }
         if (discount && discount.amount > total) throw new AppError(400, "The discount is more than the fees.");
         billed += total;
-        const id = newId(), number = "INV-" + year + "-" + String(await kit.nextNumber(tx, schoolId, "invoice")).padStart(5, "0");
+        return { id: newId(), number: "INV-" + year + "-" + String(first + i).padStart(5, "0"), studentId, total, off };
+      });
+      // A hundred bills at a time: a big school is billed in a few writes instead of thousands.
+      for (let i = 0; i < bills.length; i += 100) {
+        const some = bills.slice(i, i + 100);
         await tx.execute(sql`INSERT INTO gradepath.invoices(id, school_id, number, term_id, student_id, class_id, total_kobo, due_on, issued_by, issued_at)
-          VALUES (${id}, ${schoolId}, ${number}, ${term.id}, ${studentId}, ${classId}, ${total}, ${dueOn}, ${user.id}, ${now()})`);
+          VALUES ${sql.join(some.map(b => sql`(${b.id}, ${schoolId}, ${b.number}, ${term.id}, ${b.studentId}, ${classId}, ${b.total}, ${dueOn}, ${user.id}, ${at})`), sql`, `)}`);
         // Fees first: the database checks a scholarship against the fees already on the bill.
-        for (const values of [lines.map(l => sql`(${newId()}, ${schoolId}, ${id}, ${l.id}, ${l.name}, ${num(l.amount_kobo)}, ${null})`), off.map(o => sql`(${newId()}, ${schoolId}, ${id}, ${null}, ${o.name}, ${-o.amount}, ${o.id})`)])
-          if (values.length) await tx.execute(sql`INSERT INTO gradepath.invoice_lines(id, school_id, invoice_id, fee_item_id, name, amount_kobo, request_id) VALUES ${sql.join(values, sql`, `)}`);
-        if (discount) await ask(tx, schoolId, user, { kind: "discount", title: discount.name, reason: "Asked for when the invoice was issued.", amount: discount.amount, invoiceId: id });
+        for (const values of [some.flatMap(b => lines.map(l => sql`(${newId()}, ${schoolId}, ${b.id}, ${l.id}, ${l.name}, ${num(l.amount_kobo)}, ${null})`)), some.flatMap(b => b.off.map(o => sql`(${newId()}, ${schoolId}, ${b.id}, ${null}, ${o.name}, ${-o.amount}, ${o.id})`))])
+          for (let n = 0; n < values.length; n += 5000) await tx.execute(sql`INSERT INTO gradepath.invoice_lines(id, school_id, invoice_id, fee_item_id, name, amount_kobo, request_id) VALUES ${sql.join(values.slice(n, n + 5000), sql`, `)}`);
       }
+      if (discount) await ask(tx, schoolId, user, { kind: "discount", title: discount.name, reason: "Asked for when the invoice was issued.", amount: discount.amount, invoiceId: bills[0].id });
       const { created } = await guardians.notifyGuardiansOf(tx, schoolId, students, { kind: "fees", title: t => "School fees for " + t.full_name.split(/\s+/)[0],
         body: () => term.name + " fees are ready to view." + (dueOn ? " Due by " + dueOn + "." : ""), ref: t => "invoice:" + term.id + ":" + t.student_id });
       await kit.audit(tx, schoolId, user, "invoice.issue", classId, { count: students.length, total: billed });
@@ -220,8 +224,8 @@ export function createSchoolFinance(kit, guardians, ask) {
 
   /* ---------- student and parent side: row-level security limits these to the linked student ---------- */
 
-  async function forStudent(tx, studentId) {
-    const list = await rows(tx, sql`${INVOICES} WHERE i.student_id = ${studentId} AND i.status = 'open' ORDER BY i.issued_at DESC LIMIT 20`);
+  async function forStudent(tx, studentId, { most = 20 } = {}) {
+    const list = await rows(tx, sql`${INVOICES} WHERE i.student_id = ${studentId} AND i.status = 'open' ORDER BY i.issued_at DESC, i.number DESC LIMIT ${most}`);
     const out = [];
     for (const row of list) {
       const { invoice: one, lines, payments: paid } = await detail(tx, row.id);

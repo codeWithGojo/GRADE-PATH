@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/school-app.css">
   <script src="/workspace-kit.js" defer></script>
+  <script src="/finder.js" defer></script>
   <script src="/school-brand.js" defer></script>
   <script src="/school-app.js" defer></script>
   <script src="/school-parts.js" defer></script>
@@ -21,6 +22,7 @@
   <script src="/parents-ui.js" defer></script>
   <script src="/approvals-ui.js" defer></script>
   <script src="/programmes-ui.js" defer></script>
+  <script src="/documents-ui.js" defer></script>
   <script src="/finance-ui.js" defer></script>
   <script src="/accounting-ui.js" defer></script>
   <script src="/people-ui.js" defer></script>
@@ -46,6 +48,7 @@
   <div id="sb-app" hidden>
     <header class="sb-rail">
       <div class="sb-brand" id="sb-brand"></div>
+      <button id="sb-find" class="find-button" type="button" hidden><span>Search</span></button>
       <button id="sb-menu" type="button" aria-expanded="false" aria-controls="sb-side">Menu</button>
       <div id="sb-side">
         <label class="field" id="sa-pick-field" hidden>School <select id="sa-pick"></select></label>
@@ -60,6 +63,7 @@
     <main id="main" tabindex="-1">
       <p id="global-status" class="notice" role="status" hidden></p>
       <div id="site-announcements" role="region" aria-label="Announcements from GradePath" hidden></div>
+      <p id="sb-crumb"></p>
       <h1 id="sb-title" tabindex="-1">School Box</h1>
       <div id="schools">
           <section class="ws sb-off" id="school-ops" aria-labelledby="sb-title" hidden><div id="school-ops-body"></div></section>
@@ -120,7 +124,7 @@
               </details>
               <details class="sa-section" id="sa-students-section">
                 <summary>Students</summary>
-                <div data-needs="students.create" hidden>
+                <details class="ws-more" id="sa-student-add" data-needs="students.create" hidden><summary>Add students</summary>
                   <label class="field" id="sa-student-campus-field" hidden>Campus for new students <select id="sa-student-campus"></select></label>
                   <form id="sa-student-form" class="inline-form" novalidate>
                     <label class="field">Admission no. <input id="sa-student-adm" maxlength="20" placeholder="GSS/2026/014" required></label>
@@ -135,7 +139,7 @@
                     <button type="submit">Add these students</button>
                     <p class="help">Nothing is saved if any line has a problem; the message says which line. Copy columns from Excel and separate them with commas or tabs.</p>
                   </form>
-                </div>
+                </details>
                 <div class="inline-form"><label class="field">Find a student <input id="sa-student-find" type="search" autocomplete="off" placeholder="Name or admission number"></label> <label class="field">Show <select id="sa-student-filter"></select></label></div>
                 <div class="table-wrap"><table id="sa-student-table"><thead><tr><th>Admission no.</th><th>Name</th><th>Class</th><th></th></tr></thead><tbody></tbody></table></div>
               </details>
@@ -162,7 +166,7 @@
                 <div id="ac-sheet-area" hidden>
                   <p id="ac-sheet-state" class="help"></p>
                   <div class="table-wrap"><table id="ac-score-table" class="ac-score-table"><thead></thead><tbody></tbody></table></div>
-                  <div class="actions"><button id="ac-save-scores" type="button" class="primary">Save scores</button><button id="ac-submit-scores" type="button" hidden>Submit for approval</button></div>
+                  <div class="actions ws-save"><button id="ac-save-scores" type="button" class="primary">Save scores</button><button id="ac-submit-scores" type="button" hidden>Submit for approval</button></div>
                   <details id="ac-box" class="ac-box" hidden>
                     <summary>Bring in marks from a School Box exam</summary>
                     <p class="help">Uses each student's latest result, scaled to the assessment's maximum (for example 15 of 20 questions right in a 20-mark CA gives 15). Only students linked to their GradePath record are included.</p>

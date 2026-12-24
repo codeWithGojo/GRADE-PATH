@@ -75,9 +75,28 @@
   }
   const fileButtons = (files, load, line) => files.map(f => button("Download " + (f.label || f.name), event => act(line, async () => openFile(await load(f.id)), "Downloaded.", event.currentTarget), "quiet"));
 
-  /* fields: { name, label, type, options: [[value, text]], value, required, max, min, step, hint, multiple, rows, accept }.
+  let errors = 0;
+  /* Something typed into a form on screen and not saved yet. */
+  const unsaved = () => [...document.querySelectorAll("[data-unsaved], .ac-score[data-dirty='1']")].some(f => f.getClientRects().length);
+  window.addEventListener("beforeunload", event => { if (unsaved()) event.preventDefault(); });
+  /* Grey bars for a page that is still loading. */
+  const skeleton = () => h("div", { className: "ws-skeleton", "aria-hidden": "true" }, Array.from({ length: 7 }, () => h("i")));
+
+  /* Sorting a list by a column: numbers, money and dates by value, the rest as words. */
+  function sorter(body, th, at) {
+    const down = th.getAttribute("aria-sort") === "ascending", all = [...body.rows].map(row => [row, row.cells[at].innerText.trim().split("\n")[0]]);
+    const number = t => /^[−-]?₦?[\d,]+(\.\d+)?%?$/.test(t) ? Number(t.replace("−", "-").replace(/[₦,%]/g, "")) : NaN, day = t => /\b\d{4}\b/.test(t) ? Date.parse(t.replace(/,.*$/, "")) : NaN;
+    const filled = all.filter(([, t]) => t && t !== "–"), kind = [number, day].find(f => filled.length && filled.every(([, t]) => !Number.isNaN(f(t))));
+    const rank = kind ? (a, b) => kind(a) - kind(b) : (a, b) => a.localeCompare(b, "en", { numeric: true, sensitivity: "base" });
+    all.sort(([, a], [, b]) => { const none = t => !t || t === "–"; return none(a) || none(b) ? none(a) - none(b) : down ? rank(b, a) : rank(a, b); });
+    for (const other of th.parentNode.children) other.removeAttribute("aria-sort");
+    th.setAttribute("aria-sort", down ? "descending" : "ascending"); body.append(...all.map(([row]) => row));
+  }
+
+  /* filter: true makes one row of fields for searching a list.
+     fields: { name, label, type, options: [[value, text]], value, required, max, min, step, hint, multiple, rows, accept }.
      submit gets { name: value }; datetime-local gives milliseconds, file gives { name, data } or undefined. */
-  function form({ fields, submit, onsubmit, className = "", keep = false, done = "Saved." }) {
+  function form({ fields, submit, onsubmit, className = "", keep = false, filter = false, done = "Saved." }) {
     const inputs = {}, line = status();
     const grid = h("div", { className: "fields ws-fields" }, fields.map(f => {
       const common = { name: f.name, required: Boolean(f.required), disabled: Boolean(f.disabled) };
@@ -90,11 +109,25 @@
       if (f.type === "checkbox") return h("label", { className: "ws-check" }, input, " ", f.label);
       return h("label", { className: "field" + (f.wide ? " ws-wide" : "") }, f.label, input, f.hint ? h("span", { className: "help" }, f.hint) : null);
     }));
-    const go = h("button", { type: "submit", className: "primary" }, submit);
-    const el = h("form", { className: "ws-form " + className, noValidate: true, onsubmit: async event => {
+    /* What is wrong is said next to the field: as they leave it, and for every field when they press the button. */
+    const check = (f, input) => {
+      const bad = !input.checkValidity(), id = input.getAttribute("aria-describedby"), old = id && document.getElementById(id);
+      if (!bad) { old?.remove(); input.removeAttribute("aria-invalid"); input.removeAttribute("aria-describedby"); return true; }
+      const text = input.validity.valueMissing ? (f.type === "select" ? "Choose one." : f.type === "file" ? "Choose a file." : "Fill this in.") : input.validationMessage;
+      if (old) old.textContent = text;
+      else { const note = h("span", { className: "field-error", id: "field-error-" + ++errors }, text); input.after(note); input.setAttribute("aria-describedby", note.id); }
+      input.setAttribute("aria-invalid", "true"); return false;
+    };
+    for (const f of fields) if (f.type !== "checkbox") {
+      const input = inputs[f.name];
+      input.addEventListener("blur", () => { if (input.value) check(f, input); });
+      input.addEventListener("input", () => { if (input.getAttribute("aria-invalid")) check(f, input); });
+    }
+    const go = h("button", { type: "submit", className: filter ? "" : "primary" }, submit);
+    const el = h("form", { className: "ws-form " + (filter ? "ws-filter " : "") + className, oninput: () => { if (!filter) el.dataset.unsaved = "true"; }, noValidate: true, onsubmit: async event => {
       event.preventDefault();
-      const bad = Object.values(inputs).find(i => !i.checkValidity());
-      if (bad) { bad.reportValidity(); return; }
+      const bad = fields.filter(f => f.type === "checkbox" ? !inputs[f.name].checkValidity() : !check(f, inputs[f.name]));
+      if (bad.length) { const first = inputs[bad[0].name]; if (bad[0].type === "checkbox") first.reportValidity(); else first.focus(); line.say(bad.length === 1 ? "Check the marked field." : "Check the " + bad.length + " marked fields.", "error"); return; }
       await act(line, async () => {
         const values = {};
         for (const f of fields) {
@@ -103,19 +136,22 @@
         }
         const result = await onsubmit(values, line);
         if (!keep) el.reset();
+        delete el.dataset.unsaved;
         return result;
       }, result => typeof done === "function" ? done(result) : done, go);
     } }, grid, h("div", { className: "actions" }, go), line.el);
     return Object.assign(el, { inputs, line });
   }
 
-  /* columns: [heading, row => text or node, { num: true }] */
-  function table(columns, list, { empty = "Nothing here yet.", caption } = {}) {
+  /* columns: [heading, row => text or node, { num: true }]. record(row) names each row, so search can show it.
+     sort lets a column be sorted; leave it off where the order means something, as in a report. */
+  function table(columns, list, { empty = "Nothing here yet.", caption, record, sort = false } = {}) {
     if (!list.length) return h("p", { className: "empty" }, empty);
+    const sortable = sort && list.length > 2, head = (text, i) => sortable && text ? h("button", { type: "button", className: "ws-sort", title: "Sort by " + text.toLowerCase(), onclick: e => { const th = e.currentTarget.parentNode; sorter(th.closest("table").tBodies[0], th, i); } }, text) : text;
     return h("div", { className: "table-wrap", tabIndex: 0, role: "region", "aria-label": caption || columns[0][0] },
       h("table", { className: "ws-table" }, caption ? h("caption", { className: "sr-only" }, caption) : null,
-        h("thead", {}, h("tr", {}, columns.map(([text, , o]) => h("th", { scope: "col", className: o?.num ? "num" : "" }, text)))),
-        h("tbody", {}, list.map(row => h("tr", {}, columns.map(([, cell, o]) => { const value = cell(row); return h("td", { className: o?.num ? "num" : "" }, Array.isArray(value) ? value : [value === false ? "" : value ?? ""]); }))))));
+        h("thead", {}, h("tr", {}, columns.map(([text, , o], i) => h("th", { scope: "col", className: o?.num ? "num" : "" }, head(text, i))))),
+        h("tbody", {}, list.map(row => h("tr", { "data-record": record?.(row) }, columns.map(([, cell, o]) => { const value = cell(row); return h("td", { className: o?.num ? "num" : "" }, Array.isArray(value) ? value : [value === false ? "" : value ?? ""]); }))))));
   }
   const stats = list => h("dl", { className: "ws-stats" }, list.filter(Boolean).map(([label, value, note]) => h("div", {}, h("dt", {}, label), h("dd", {}, String(value)), note ? h("dd", { className: "help" }, note) : null)));
   const more = (summary, ...body) => h("details", { className: "ws-more" }, h("summary", {}, summary), ...body);
@@ -133,7 +169,7 @@
       open = id; const mine = ++turn;
       for (const b of list.children) { const on = b.dataset.tab === id; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; if (on) reveal(b); }
       panel.setAttribute("aria-labelledby", prefix + id);
-      panel.setAttribute("aria-busy", "true");
+      panel.setAttribute("aria-busy", "true"); if (!panel.children.length) panel.append(skeleton());
       const next = h("div", { className: "ws-stack" });
       next.append = (...parts) => Element.prototype.append.apply(next, parts.flat().filter(Boolean)); // skip parts a role doesn't see
       try { await items.find(i => i.id === id).render(next, () => show(id)); }
@@ -191,5 +227,5 @@
     window.print();
   }
 
-  window.GradePathKit = { printOnly, levels, levelName, h, api, money, when, date, today, percent, words, tag, button, status, act, form, table, stats, more, heading, tabs, secret, onPage, gate, openFile, saveCsv, fileButtons };
+  window.GradePathKit = { unsaved, skeleton, printOnly, levels, levelName, h, api, money, when, date, today, percent, words, tag, button, status, act, form, table, stats, more, heading, tabs, secret, onPage, gate, openFile, saveCsv, fileButtons };
 })();

@@ -1,0 +1,22 @@
+// Ctrl+K in School Box online and in GradePath Student. Run: node scripts/e2e-search.mjs [screenshot-folder]
+import assert from "node:assert/strict";
+import { call, person, open, shot, settle, step, overflow, finish } from "./e2e-kit.mjs";
+const owner = await person("owner@example.com"), post = (path, body) => call(path, { method: "POST", body, cookie: owner.cookie });
+const made = (await post("/schools", { name: "Unity College", slug: "unity" })).data, id = (made.school || made).id, at = "/schools/" + id;
+const session = (await post(at + "/sessions", { name: "2026/2027" })).data; const sid = (session.session || session).id;
+const term = (await post(at + "/terms", { sessionId: sid, number: 1 })).data;
+await post(at + "/terms/" + (term.term || term).id + "/current");
+const klass = (await post(at + "/classes", { name: "SS1 Blue", level: "SS1" })).data;
+await post(at + "/students", { students: [{ admissionNo: "U/1", fullName: "Ada Obi", classId: (klass.class || klass).id }] });
+const page = await open(owner, "/school"); await page.locator("#sb-find").waitFor(); await settle(page);
+await page.keyboard.press("Control+k"); await page.locator("#finder-input").fill("ada");
+await page.getByRole("option", { name: /Ada Obi/ }).waitFor(); await shot(page, "search-school"); await page.keyboard.press("Enter");
+await page.waitForFunction(() => document.activeElement?.dataset.record && /Ada Obi/.test(document.activeElement.textContent)); step("a student is found and opened by keyboard");
+await page.keyboard.press("Control+k"); await page.locator("#finder-input").fill("year and"); await page.keyboard.press("Enter");
+await page.waitForFunction(() => location.hash === "#terms"); step("a page is found");
+await page.keyboard.press("Control+k"); await page.locator("#finder-input").fill("zzzz"); await page.getByText("Nothing matches").waitFor(); await page.keyboard.press("Escape"); assert.equal(await page.locator("dialog.finder[open]").count(), 0); step("no match says so, Escape closes");
+const phone = await open(null, "/workspace", { viewport: { width: 375, height: 812 } }); await phone.locator("[data-finder]").click(); await phone.locator("#finder-input").fill("nutrition");
+await phone.getByRole("option").first().waitFor(); await shot(phone, "search-student-phone"); await overflow(phone, "student search"); await phone.getByRole("option").first().click();
+await phone.waitForFunction(() => !document.getElementById("topics").hidden && document.querySelector(".note h2")); step("a study topic is found on a phone");
+const weak = await open(null, "/workspace"); await weak.route("**/workspace-kit.js", r => r.abort()); await weak.reload(); await weak.locator("#cgpa-calculator, #overview").first().waitFor(); await weak.waitForTimeout(300); assert.equal(await weak.locator("[data-finder]").isVisible(), false); step("a page still opens when the shared code doesn't arrive");
+await finish("Search works in School Box and GradePath Student.");

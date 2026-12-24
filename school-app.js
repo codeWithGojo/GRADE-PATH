@@ -13,6 +13,7 @@
     ["Results", [{ id: "scores", label: "Score entry", in: "ac-scores-section" }, { id: "results", label: "Results and report cards", in: "ac-results-section" }, { id: "insights", label: "Class insights", in: "in-section" }, { id: "grading", label: "Assessment and grading", in: "ac-scheme-section" }]],
     ["Exams", ["jamb", { id: "boxes", label: "School Boxes", in: "sa-boxes" }]],
     ["Finance", ["fees", "money", "accounting"]],
+    ["Documents", ["documents", "my-documents"]],
     ["Staff", ["staff", { id: "invites", label: "Invite staff", in: "sa-staff-section" }, "roles", "leave", "payroll", "payslips"]],
     ["Communication", ["messages", { id: "news", label: "Announcements", in: "pg-news-section" }]],
     ["School", [{ id: "terms", label: "Year and terms", in: "sa-year" }, { id: "classes", label: "Classes and subjects", in: "sa-classes-section" }, "campuses", "setup", "look", "activity", "plan", "organisation", { id: "groups", label: "Groups of schools", in: "organisations" }, { id: "join", label: "Join a school", in: "join-school" }, { id: "help", label: "Help", in: "help-desk" }]]
@@ -50,10 +51,12 @@
     for (const part of ["school-ops", "school-admin", "organisations", "join-school", "help-desk"]) $(part).classList.toggle("sb-off", part !== id);
   }
   async function show(id, { focus = false } = {}) {
-    const item = find(id) || find("today") || items.find(shown), mine = ++turn;
+    const item = find(id) || find("today") || items.find(shown);
     if (!item) return;
+    if (open && item.id !== open && K.unsaved() && !window.confirm("What you typed on this page isn't saved. Leave without saving it?")) { history.replaceState(null, "", "#" + open); return; }
+    const mine = ++turn, moved = item.id !== open;
     open = item.id; drawMenu(); closeMenu();
-    $("sb-title").textContent = item.label; document.title = item.label + " | " + (school?.name || "School Box");
+    $("sb-title").textContent = item.label; $("sb-crumb").textContent = item.group && item.group !== "Home" ? item.group : ""; document.title = item.label + " | " + (school?.name || "School Box");
     if (location.hash.slice(1) !== open) history.replaceState(null, "", "#" + open);
     if (item.in) {
       const part = $(item.in), record = part.classList.contains("sa-section");
@@ -65,6 +68,7 @@
       }
     } else {
       only("school-ops"); panel.setAttribute("aria-busy", "true");
+      const wait = moved && setTimeout(() => { if (mine === turn) panel.replaceChildren(K.skeleton()); }, 150);
       const next = h("div", { className: "ws-stack" });
       next.append = (...parts) => Element.prototype.append.apply(next, parts.flat().filter(Boolean)); // skip parts a role doesn't see
       try { await item.render(next, () => show(item.id)); }
@@ -72,6 +76,7 @@
         const term = /current term/i.test(error.message) && find("terms"); // a new school hasn't set one yet: say where
         next.replaceChildren(...(term ? [h("p", { className: "notice" }, "This page needs a current term. ", h("a", { href: "#terms" }, "Open Year and terms"), " to add the school year and choose one.")] : [h("p", { className: "status", role: "alert", "data-tone": "error" }, error.message), button("Try again", () => show(item.id))]));
       }
+      clearTimeout(wait);
       if (mine !== turn) return; // a later page was opened while this one loaded
       panel.replaceChildren(next); panel.removeAttribute("aria-busy");
     }
@@ -159,5 +164,23 @@
   }
   $("sb-edit").addEventListener("click", () => show("my-menu", { focus: true }));
 
-  window.GradePathShell = { menu, waiting, loadLook, badge, paint };
+  /* ---------- search (Ctrl+K) ---------- */
+  /* The record someone picked. Its page takes it once with wanted(page); anything marked data-record is then brought into view. */
+  let sought = null;
+  const wanted = page => { if (sought?.page !== page) return null; const it = sought; sought = null; return it; };
+  async function openRecord(it) {
+    sought = it; await show(it.page, { focus: true }); sought = null;
+    if (it.page === "roll" && it.find) { const filter = $("sa-student-filter"), box = $("sa-student-find"); box.value = it.find; if (filter.value) { filter.value = ""; filter.dispatchEvent(new Event("change")); } else box.dispatchEvent(new Event("input")); }
+    for (let i = 0; i < 20; i++) {
+      const el = [...document.querySelectorAll("[data-record]")].find(e => e.dataset.record === it.id && e.getClientRects().length);
+      if (el) { if (el.localName === "details") el.open = true; el.tabIndex = -1; el.focus({ preventScroll: true }); el.scrollIntoView({ block: "start" }); return; }
+      await new Promise(done => setTimeout(done, 100));
+    }
+  }
+  const KINDS = { student: "Students", staff: "Staff", guardian: "Parents and guardians", application: "Applications", class: "Classes", programme: "Programmes", course: "Courses", invoice: "Invoices and receipts", document: "Documents" };
+  window.GradePathFinder({ name: "Search School Box", placeholder: "Name, number or page", hint: "Pick a page, or type a name, admission number, invoice or document number.", openers: [$("sb-find")], ready: () => items.length > 0 && !$("sb-app").hidden,
+    pages: () => items.filter(shown).map(i => ({ title: i.label, about: i.group, open: () => show(i.id, { focus: true }) })),
+    records: async q => school ? (await api("search", "POST", { q })).groups.map(g => ({ name: KINDS[g.kind] || g.kind, more: g.more, results: g.results.filter(r => find(r.page)).map(r => ({ ...r, open: () => openRecord(r) })) })) : [] });
+
+  window.GradePathShell = { wanted, menu, waiting, loadLook, badge, paint };
 })();

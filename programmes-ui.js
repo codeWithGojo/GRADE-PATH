@@ -40,14 +40,15 @@
   }
 
   async function renderProgrammes(panel, reload, api, info) {
+    const sought = window.GradePathShell.wanted("programmes"); if (sought) chosen.programme = sought.id;
     const data = await api("programmes"), detail = h("div", {}), line = status(), live = data.programmes.filter(p => p.status === "active"), courses = data.courses.filter(c => c.status === "active");
     const show = async id => { chosen.programme = id; detail.replaceChildren(...await programme(await api("programmes/" + id), () => show(id), reload, api, info, courses)); };
     const open = p => button("Open", e => act(line, () => show(p.id), "", e.currentTarget).then(() => detail.scrollIntoView({ block: "nearest" })), "quiet");
     panel.append(h("p", { className: "help" }, "A programme is what a student is admitted to study. Add its courses, then put students on it."), line.el,
-      table([["Programme", p => [h("strong", {}, p.name), p.award ? " " + p.award : "", h("span", { className: "help ws-block" }, [p.code, departmentName(info, p.departmentId), p.levels.join(", ")].filter(Boolean).join(" · "))]], ["Students", p => p.students, { num: 1 }], ["", p => [open(p)]]], live, { caption: "Programmes", empty: "No programmes yet." }), detail);
+      table([["Programme", p => [h("strong", {}, p.name), p.award ? " " + p.award : "", h("span", { className: "help ws-block" }, [p.code, departmentName(info, p.departmentId), p.levels.join(", ")].filter(Boolean).join(" · "))]], ["Students", p => p.students, { num: 1 }], ["", p => [open(p)]]], live, { sort: true, caption: "Programmes", empty: "No programmes yet." }), detail);
     if (data.can.manage) panel.append(more("Add a programme", programmeForm(info, null, v => api("programmes", "POST", v).then(p => { chosen.programme = p.id; return reload(); }))));
     panel.append(...heading("Courses", "Every course your institution teaches. Changing a course's units doesn't change results already published."),
-      table([["Code", c => h("strong", {}, c.code)], ["Title", c => c.title], ["Units", c => c.units, { num: 1 }], ["Department", c => departmentName(info, c.departmentId) || "–"]], courses, { caption: "Courses", empty: "No courses yet." }));
+      table([["Code", c => h("strong", {}, c.code)], ["Title", c => c.title], ["Units", c => c.units, { num: 1 }], ["Department", c => departmentName(info, c.departmentId) || "–"]], courses, { record: c => c.id, sort: true, caption: "Courses", empty: "No courses yet." }));
     if (data.can.manage) {
       panel.append(more("Add a course", courseForm(info, null, v => api("courses", "POST", v).then(reload))));
       const mine = data.courses.filter(c => c.canManage), box = h("div", {});
@@ -74,7 +75,7 @@
       { name: "termNumber", label: "When", type: "select", options: terms }, { name: "kind", label: "Kind", type: "select", options: [["1", "Compulsory"], ["", "Elective"]] }], onsubmit: v => api(base + "/courses", "POST", { courseId: v.courseId, level: v.level, termNumber: Number(v.termNumber), compulsory: Boolean(v.kind) }).then(again) })));
 
     const results = info.permissions.includes("results.view");
-    box.append(...heading("Students on this programme"), table([["Name", s => s.fullName], ["Number", s => s.admissionNo], ["Level", s => s.level], results && ["", s => [button("Academic record", e => act(line, async () => { record.replaceChildren(recordCard(await api("transcripts/" + s.studentId))); }, "", e.currentTarget).then(() => record.scrollIntoView({ block: "nearest" })), "quiet")]]].filter(Boolean), p.members, { caption: "Students on this programme", empty: "Nobody yet." }), record);
+    box.append(...heading("Students on this programme"), table([["Name", s => s.fullName], ["Number", s => s.admissionNo], ["Level", s => s.level], results && ["", s => [button("Academic record", e => act(line, async () => { record.replaceChildren(recordCard(await api("transcripts/" + s.studentId))); }, "", e.currentTarget).then(() => record.scrollIntoView({ block: "nearest" })), "quiet")]]].filter(Boolean), p.members, { sort: true, caption: "Students on this programme", empty: "Nobody yet." }), record);
     if (p.canPlace) {
       const { students } = await api("students"), left = students.filter(s => !p.members.some(m => m.studentId === s.id)), names = list => list.map(s => [s.studentId || s.id, s.fullName + " · " + s.admissionNo + (s.level ? " · " + s.level : "")]);
       if (left.length) box.append(more("Put students on this programme", h("p", { className: "help" }, "A student already on another programme moves to this one. Their published results stay on their record."), form({ submit: "Put on programme", done: r => plural(r.placed, "student") + " added.", fields: [{ name: "studentIds", label: "Students", type: "select", multiple: true, required: true, options: names(left) }, { name: "level", label: "Level", type: "select", options: levels }], onsubmit: async v => { const r = await api(base + "/students", "POST", v); await reload(); return r; } })));
@@ -89,7 +90,7 @@
   /* ---------- courses this term ---------- */
   async function renderCourses(panel, reload, api, info) {
     const all = info.sessions.flatMap(s => s.terms.map(t => ({ id: t.id, name: t.name + ", " + s.name, current: t.isCurrent })));
-    if (!all.length) { panel.append(h("p", { className: "empty" }, "Add the academic year and its terms under Records first.")); return; }
+    if (!all.length) { panel.append(h("p", { className: "empty" }, "Add the academic year and its terms under Year and terms first.")); return; }
     if (!all.some(t => t.id === chosen.term)) chosen.term = (all.find(t => t.current) || all.at(-1)).id;
     const data = await api("offerings?termId=" + chosen.term), line = status(), sheet = h("div", {}), manage = info.permissions.includes("programmes.manage"), many = info.campuses.filter(c => c.status === "active");
     const pick = h("select", { onchange: () => { chosen.term = pick.value; chosen.course = ""; reload(); } }, all.map(t => h("option", { value: t.id, selected: t.id === chosen.term }, t.name + (t.current ? " (current)" : ""))));
@@ -98,13 +99,15 @@
     const opens = o => o.can.view || o.can.register || o.can.manage, columns = [["Course", o => [h("strong", {}, o.code), " " + o.title, many.length > 1 ? h("span", { className: "help ws-block" }, o.campus) : ""]], ["Units", o => o.units, { num: 1 }], ["Lecturer", o => o.lecturer || "–"], ["Students", o => o.students ?? "–", { num: 1 }], ["Results", o => tag(o.status === "open" ? "not published" : o.status, o.status === "published" ? "accent" : undefined)],
       ["", o => opens(o) ? [button("Open", e => act(line, () => show(o.id), "", e.currentTarget).then(() => sheet.scrollIntoView({ block: "nearest" })), "quiet")] : ""]];
     panel.append(h("label", { className: "field ws-narrow" }, "Term", pick), h("p", { className: "help" }, data.window ? "Students can choose their courses from " + date(data.window.opensOn) + " to " + date(data.window.closesOn) + "." : "Students can't choose their own courses this term yet."), line.el,
-      mine.length ? [...heading("Courses you teach"), table(columns, mine, { caption: "Courses you teach" }), ...heading("All courses this term")] : null, table(columns, data.offerings, { caption: "Courses this term", empty: "No courses are running this term yet." }), sheet);
+      mine.length ? [...heading("Courses you teach"), table(columns, mine, { caption: "Courses you teach" }), ...heading("All courses this term")] : null, table(columns, data.offerings, { record: o => o.id, sort: true, caption: "Courses this term", empty: "No courses are running this term yet." }), sheet);
     if (info.wide.includes("courses.register")) panel.append(more("When students can register", form({ submit: "Save dates", keep: true, fields: [{ name: "opensOn", label: "Opens", type: "date", required: true, value: data.window?.opensOn }, { name: "closesOn", label: "Closes", type: "date", required: true, value: data.window?.closesOn }], onsubmit: v => api("registration", "POST", { ...v, termId: chosen.term }).then(reload) })));
     if (manage) {
       const campus = many.length > 1 ? [{ name: "campusId", label: "Campus", type: "select", options: many.map(c => [c.id, c.name]) }] : [], { courses } = await api("programmes");
       panel.append(more("Start courses this term", h("p", { className: "help" }, "Starts every course your programmes take in this part of the year and that isn't running yet."), form({ submit: "Start all planned courses", keep: true, done: r => r.opened ? plural(r.opened, "course") + " started." : "Every planned course is already running.", fields: campus, onsubmit: async v => { const r = await api("offerings", "POST", { ...v, planned: true, termId: chosen.term }); if (r.opened) setTimeout(reload, 900); return r; } }),
         form({ submit: "Start one course", fields: [{ name: "courseId", label: "Course", type: "select", options: courses.filter(c => c.status === "active" && c.canManage).map(c => [c.id, c.code + " " + c.title]) }, { name: "lecturerId", label: "Lecturer", type: "select", options: staff }, ...campus], onsubmit: v => api("offerings", "POST", { ...v, termId: chosen.term }).then(o => { chosen.course = o.id; return reload(); }) })));
     }
+    const sought = window.GradePathShell.wanted("courses");
+    if (sought) { const o = data.offerings.find(x => x.courseId === sought.id); if (!o) line.say(sought.title + " isn't running this term."); else if (opens(o)) chosen.course = o.id; }
     if (data.offerings.some(o => o.id === chosen.course && opens(o))) await show(chosen.course);
   }
 

@@ -60,7 +60,7 @@
           h("div", { className: "actions" }, [offset > 0 && turn("Newer", -25), offset + 25 < r.total && turn("Older", 25)].filter(Boolean)));
       }, "");
       const part = more("Every entry", h("p", { className: "help" }, "Each invoice, payment, refund, discount, expense, other income and paid payroll writes its own. An entry never changes; a mistake is put right by another entry."),
-        form({ submit: "Search", keep: true, done: "", fields: [{ name: "q", label: "Receipt, invoice or description", max: 60 }], onsubmit: v => { search = v.q; offset = 0; return load(); } }), say.el, list);
+        form({ submit: "Search", filter: true, keep: true, done: "", fields: [{ name: "q", label: "Receipt, invoice or description", max: 60 }], onsubmit: v => { search = v.q; offset = 0; return load(); } }), say.el, list);
       part.addEventListener("toggle", () => { if (part.open && !list.firstChild) load(); });
       return part;
     }
@@ -134,7 +134,7 @@
         h("div", { className: "actions ac-no-print" }, button("Print", () => K.printOnly(box)), button("Download", () => K.saveCsv(name(r) + " " + r.to, [[name(r), r.school], [span(r)], trial ? ["Account", "Debit", "Credit"] : ["", "Amount"], ...rows.map(row => trial ? [row[0], row[1] / 100, row[2] / 100] : [row[0], row[1] === null ? "" : row[1] / 100])]), "quiet")));
       view.replaceChildren(box);
     };
-    const ask = form({ submit: "Show", keep: true, done: "", fields: [{ name: "kind", label: "Statement", type: "select", options: REPORTS, value: chosen.kind }, { name: "from", label: "From", type: "date", value: chosen.from || d.startsOn, min: d.startsOn, max: d.today, hint: "Not used for the balance sheet and trial balance." }, { name: "to", label: "To", type: "date", value: chosen.to || d.today, min: d.startsOn, max: d.today }, ...(campuses.length > 1 ? [{ name: "campusId", label: "Campus, income statement only", type: "select", options: [["", "Every campus"], ...campuses] }] : [])],
+    const ask = form({ submit: "Show", filter: true, keep: true, done: "", fields: [{ name: "kind", label: "Statement", type: "select", options: REPORTS, value: chosen.kind }, { name: "from", label: "From", type: "date", value: chosen.from || d.startsOn, min: d.startsOn, max: d.today, hint: "Not used for the balance sheet and trial balance." }, { name: "to", label: "To", type: "date", value: chosen.to || d.today, min: d.startsOn, max: d.today }, ...(campuses.length > 1 ? [{ name: "campusId", label: "Campus, income statement only", type: "select", options: [["", "Every campus"], ...campuses] }] : [])],
       onsubmit: async v => { chosen = v; draw(await api("ledger-reports/" + v.kind + "?from=" + v.from + "&to=" + v.to + "&campusId=" + (v.campusId || "")), v); return true; } });
     return h("section", { className: "ws-stack", "aria-label": "Statements" }, ...heading("Statements"), ask, view);
   }
