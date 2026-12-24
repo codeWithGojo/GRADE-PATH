@@ -1,6 +1,6 @@
 # Release plan: migrations 020 to 023 and phases 3d, 3e, 5, 6
 
-**Nothing here has been done yet.** Each numbered step that touches Neon, `main` or Vercel needs the owner's yes.
+**Steps 1 and 2 are done (24 Dec 2026); step 3 only in part. Production, `main` and Vercel are untouched.** Each remaining step that touches Neon, `main` or Vercel needs the owner's yes.
 
 | Migration | Adds | Changes existing rows |
 |---|---|---|
@@ -11,11 +11,11 @@
 
 ## Order
 
-1. **Make room.** Neon is at its 10-branch limit. Suggested to delete: `upgrade-verify-20261222`. Look inside first. Never delete `rehearse-010-013-20261223`,
+1. **Make room. Done:** `upgrade-verify-20261222` was deleted at the owner's request. It held only an older copy of the same 2 accounts. Never delete `rehearse-010-013-20261223`,
    `pre-010-20261223`, `pre-014-20261223` or `pre-016-20261224`.
-2. **Rehearse** on `rehearse-014-015-20261223`, already at version 19. Compare it with production, apply 020 to 023 as `gradepath_owner`, compare with a database
+2. **Rehearse. Done, results below.** On `rehearse-014-015-20261223`, already at version 19: compare it with production, apply 020 to 023 as `gradepath_owner`, compare with a database
    built from the files, run the four down files, then apply again. Check as `gradepath_app`: a stranger reads nothing, a bursar sees no salaries.
-3. **Measure** there: a term's bills and payments for 2,000 students, and many people at once.
+3. **Measure** there (reading done, many people at once not done): a term's bills and payments for 2,000 students, and many people at once.
 4. **Back up:** a new Neon branch from production, `pre-020-<date>`. Check its version (19) and accounts.
 5. **Apply** 020, 021, 022, 023 to production, in that order, each in its own transaction.
 6. **Merge** `feat/phase-7-release` into `main`. It contains every branch before it. Both Vercel projects build from `main`.
@@ -23,6 +23,25 @@
    database is at 23; the student and parent Courses pages stop answering 404.
 
 **The database goes first.** The new code needs the new tables.
+
+## Rehearsal results (24 Dec 2026)
+
+On `rehearse-014-015-20261223` (`br-fancy-water-bgwn5q47`), which is now at 023. Production was only read.
+
+- Before: production, the copy and a database built from the files had the same structure.
+- 020, 021, 022 and 023 applied without errors, each in one transaction, as `gradepath_owner`, with a 5 second lock limit.
+- After: 11 fingerprints (columns, rules, grants, functions, roles and so on) match the files. 143 tables. All 8 accounts and every sample record unchanged.
+- As the app's own login: another school's owner, suspended staff and a stranger read no students, classes, bills, payroll or JAMB papers. A bursar and
+  GradePath's own staff see no salaries. The bursar sees their own payslip only once it is paid. Whoever prepared the payroll couldn't approve it. A bursar can't change
+  the badge or see JAMB papers, and an owner can't sit a mock for a student.
+- The four down files restored production's structure exactly and kept the sample records. That run was cancelled, so the copy stays at 023.
+- Reading 2,000 students, 2,000 bills and 1,400 payments took 1 to 2 ms each for an owner or bursar. A stranger's refusal took up to 0.1 s.
+
+**Found:** a session that names a school can still list its `school_memberships` in raw SQL: IDs and roles, no names. The `users` table has no row rules at all, so raw
+SQL could match those IDs to accounts. Both were so before these migrations, and no page or API is known to allow it. The rules that decide who is staff read the
+membership table themselves, so closing this needs its own careful migration.
+
+**Not tested:** many people at once on Neon (it needs the connection string, which must not be shown in a session), or the new code running against Neon.
 
 ## Today's live code on the new database
 

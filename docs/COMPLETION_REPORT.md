@@ -39,11 +39,11 @@ A global leaderboard (on purpose), and notes for 9 JAMB subjects. Left out becau
 
 ## Blocked, waiting for the owner
 
-- The release: freeing a Neon branch, the rehearsal, the backup, migrations 020 to 023, the merge. See `RELEASE_020_023.md`.
+- The release: the rehearsal is done. Still to do: the backup, migrations 020 to 023, the merge. See `RELEASE_020_023.md`.
 - Prices, a Paystack test run, an email key, an SMS provider, longer database backups, and a teacher to approve questions.
 - Before launch: an authenticator for Super Admin instead of a password alone, and a second Super Admin.
 
 ## Tested and verified, and what isn't
 
-Results and failures are in `QUALITY_REPORT.md`. **Not verified:** anything in 3d, 3e, 5 or 6 on Neon or Vercel, how many people the live site can carry, Paystack
+Results and failures are in `QUALITY_REPORT.md`. **Not verified:** the new code of 3d, 3e, 5 and 6 on Neon or Vercel (its migrations were rehearsed on a Neon copy), how many people the live site can carry, Paystack
 with real test keys, email, a screen reader, a real phone, and printing.
