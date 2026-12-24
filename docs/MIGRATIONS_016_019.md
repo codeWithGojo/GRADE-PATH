@@ -1,6 +1,6 @@
 # Migrations 016 to 019: rehearsal and production (24 Dec 2026)
 
-016 programmes and courses, 017 results approval, 018 school finance, 019 Super Admin. **In production since 24 Dec 2026.** The code that uses them is not deployed.
+016 programmes and courses, 017 results approval, 018 school finance, 019 Super Admin. **In production since 24 Dec 2026.** The code that uses them went live the same day (`main` `ae4d9de`).
 
 ## Production
 
@@ -41,6 +41,14 @@ alone; and one test counts migrations. Accounts, practice and everything else st
 The database lets anyone whose session names a school read its `students` rows; it doesn't check membership itself. The server does, before it names the
 school, and suspended and former staff are refused (`test/school-access.test.mjs`). So there is no known way in, but the database should refuse as well. Audit finding 13.
 
+## Code deployed (24 Dec 2026)
+
+- `main` `ae4d9de` is byte for byte the tested branch. Vercel reported the deployment complete.
+- 72 of 73 top-level site files match a local build. `sw.js` differs only in its cache name, which depends on line endings.
+- `/api/announcements` answers (it didn't exist before), a sign-in with a made-up account is refused normally, and school and support routes ask for a sign-in.
+- Home, workspace, practice and account pages open in a browser. In Chrome the offline worker installs and takes control.
+- Not checked: a real sign-in, Vercel's server logs, load.
+
 ## Next
 
-Merge and deploy the code, then check a new school's approval, then decide on `GRADEPATH_SCHOOLS`.
+Deploy the Super Admin app (`docs/SUPER_ADMIN.md`), check a new school's approval, then decide on `GRADEPATH_SCHOOLS`.

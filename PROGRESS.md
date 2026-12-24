@@ -3,7 +3,7 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: GradePath 2.0, Phase 4 Super Admin (24 Dec 2026)
-- **Branch:** `feat/phase-4-super-admin`, cut from `feat/phase-3c-finance`. Not merged, not deployed. Built before 3d at the owner's request.
+- **Branch:** `feat/phase-4-super-admin`, cut from `feat/phase-3c-finance`. **Merged into `main` (`ae4d9de`) with 3a to 3c and live on 24 Dec** at the owner's request. The separate Super Admin app is not deployed. Built before 3d at the owner's request.
 - **Done:** Super Admin as its own program (`admin/`, `npm run super-admin`) with its own cookie, authenticator codes, short sessions and three staff levels;
   school approval; support tickets; account suspension; announcements; modules by plan or school; health; activity log; settings. The old admin cards and
   routes on the student site are off. See `docs/SUPER_ADMIN.md`. This closes audit findings 6 and 7.
@@ -14,7 +14,7 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Checked:** lint 236 files, both builds, 328 site tests, and five browser scripts (`e2e-super-admin`, `-finance`, `-approvals`, `-institutions`, `-university`). **Not checked:** Neon, a real Vercel deployment, load, screen readers. School Box tests weren't run again (no School Box file changed).
 - **Exact next step:** Phase 3d HR and payroll on `feat/phase-3d-payroll`, cut from this branch (migration 020): leave, workload, salary structures, payroll
   periods. Only people with the salary permission can read salaries, tested in direct SQL. The bursar role doesn't get it by itself.
-- **Open:** owner decides when to merge and deploy this branch (the database is ready), and when to connect the empty Vercel project (`gradepath-super-admin`).
+- **Open:** until the Super Admin app is deployed there are no admin screens anywhere; school accounts stay off. Owner decides when to connect the empty Vercel project (`gradepath-super-admin`).
 
 ## Earlier checkpoint: GradePath 2.0, Phase 3c school finance (24 Dec 2026)
 - **Branch:** `feat/phase-3c-finance`, cut from `feat/phase-3b-results-approval`. Not merged.
