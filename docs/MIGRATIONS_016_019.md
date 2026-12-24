@@ -1,14 +1,26 @@
-# Migrations 016 to 019: rehearsal on Neon (24 Dec 2026)
+# Migrations 016 to 019: rehearsal and production (24 Dec 2026)
 
-016 programmes and courses, 017 results approval, 018 school finance, 019 Super Admin. **Not in production.**
+016 programmes and courses, 017 results approval, 018 school finance, 019 Super Admin. **In production since 24 Dec 2026.** The code that uses them is not deployed.
 
-## Where
+## Production
+
+1. At the owner's request, the Neon branch `restore-test-20261221` was deleted to make room. It held only an old copy of the same 2 accounts.
+2. Backup: Neon branch `pre-016-20261224` (`br-red-tree-bgykj0c4`), checked before the change: version 15, 105 tables, the same accounts. Keep it until the new code has run for a while.
+3. 016, 017, 018 and 019 applied in order, each in one transaction, with the statements used in the rehearsal.
+4. All 14 fingerprints match the files: 132 tables. The 2 accounts and 2 sign-ins are unchanged; nobody is suspended; there are no schools.
+   The one GradePath admin is the one Super Admin, not set up yet. The app's own login sees no GradePath staff or tickets.
+5. Live site: the home page, `/practice` and `/api/status` answer, and a sign-in with a made-up account is refused in the normal way. One of 9 loads of
+   `/practice` stalled for 25 seconds from the owner's PC; stalls like this were seen before the migrations too.
+
+**Way back:** the four down files, 019 first, or the backup branch. Not tested: a real sign-in, `npm run migrate:postgres` against Neon, load.
+
+## Rehearsal: where
 
 On `rehearse-014-015-20261223` (`br-fancy-water-bgwn5q47`). Neon refused a new copy: the project is at its branch limit (10). This copy was compared with
 production first: the same columns, constraints, indexes, policies, functions, triggers, migrations and the same 2 real accounts. It also holds two made-up
 schools (25 students, 6 staff, 10 invoices) from the last rehearsal. Production was only read.
 
-## Results
+## Rehearsal: results
 
 - All four applied without errors, each in one transaction, as `gradepath_owner`, with a 5 second lock limit.
 - 14 fingerprints (tables, rules, grants, roles and permissions) match a database built from the files: 132 tables.
@@ -29,10 +41,6 @@ alone; and one test counts migrations. Accounts, practice and everything else st
 The database lets anyone whose session names a school read its `students` rows; it doesn't check membership itself. The server does, before it names the
 school, and suspended and former staff are refused (`test/school-access.test.mjs`). So there is no known way in, but the database should refuse as well. Audit finding 13.
 
-## Before production
+## Next
 
-1. Free one Neon branch (owner decides which) so there is room for a backup, `pre-016-…`.
-2. Make the backup, then apply 016, 017, 018, 019 in order, then compare fingerprints.
-3. Only then merge and deploy the code.
-
-**Not tested:** `npm run migrate:postgres` against Neon (the SQL went in through the connector), the running site against the copy, load.
+Merge and deploy the code, then check a new school's approval, then decide on `GRADEPATH_SCHOOLS`.

@@ -9,18 +9,18 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
   routes on the student site are off. See `docs/SUPER_ADMIN.md`. This closes audit findings 6 and 7.
 - **Also fixed:** the Vercel gateway dropped everything after `?`, so on the live site the practice leaderboard ignores its filters until this is merged;
   the school address field's rule was invalid; two scholarships approved in the same moment could be applied in either order.
-- **Database:** 016 to 019 were rehearsed on a Neon copy, up and down, on 24 Dec (`docs/MIGRATIONS_016_019.md`). **Not in production.** 016 to 019 must go in before this code: sign-in on the
+- **Database:** 016 to 019 were rehearsed on a Neon copy, up and down, on 24 Dec (`docs/MIGRATIONS_016_019.md`). **In production since 24 Dec**, backup branch `pre-016-20261224`. They had to go in before this code: sign-in on the
   student site reads a column that 019 adds.
 - **Checked:** lint 236 files, both builds, 328 site tests, and five browser scripts (`e2e-super-admin`, `-finance`, `-approvals`, `-institutions`, `-university`). **Not checked:** Neon, a real Vercel deployment, load, screen readers. School Box tests weren't run again (no School Box file changed).
 - **Exact next step:** Phase 3d HR and payroll on `feat/phase-3d-payroll`, cut from this branch (migration 020): leave, workload, salary structures, payroll
   periods. Only people with the salary permission can read salaries, tested in direct SQL. The bursar role doesn't get it by itself.
-- **Open:** Neon is at its 10-branch limit, so the owner must choose a branch to delete before a backup can be made and 016 to 019 applied. Also when to connect the empty Vercel project (`gradepath-super-admin`).
+- **Open:** owner decides when to merge and deploy this branch (the database is ready), and when to connect the empty Vercel project (`gradepath-super-admin`).
 
 ## Earlier checkpoint: GradePath 2.0, Phase 3c school finance (24 Dec 2026)
 - **Branch:** `feat/phase-3c-finance`, cut from `feat/phase-3b-results-approval`. Not merged.
 - **Done:** reversals, refunds, discounts, scholarships and expenses that one person asks for and another approves; other income, vendors, categories,
   budgets, statement; a Money tab. See `docs/SCHOOL_FINANCE.md`. This closes audit finding 3.
-- **Database:** migration 018 is tested on PGlite, up and down. **Not rehearsed on Neon, not in production.** 016, 017 and 018 must go in before this code.
+- **Database:** migration 018 is tested on PGlite, up and down. **Applied to production on 24 Dec** (`docs/MIGRATIONS_016_019.md`). 016, 017 and 018 must go in before this code.
 - **Checked:** lint 225 files, build, 311 site tests, and four browser scripts (`e2e-finance`, `-approvals`, `-institutions`, `-university`), down to 360 px in dark theme.
 - **Not checked:** Neon, load, screen readers. School Box tests weren't run again (no School Box file changed).
 - **Exact next step:** Phase 3d HR and payroll on `feat/phase-3d-payroll`, cut from this branch (migration 019): leave, workload, salary structures, payroll
@@ -33,7 +33,7 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Branch:** `feat/phase-3b-results-approval`, cut from `feat/phase-3a-programmes`. Not merged.
 - **Done:** approval steps set by the school, for class results and courses; nobody approves their own marks or two steps; frozen marks; no publishing
   without approval; an Approvals tab and settings. See `docs/RESULTS_APPROVAL.md`. This closes audit finding 4 for schools that set steps.
-- **Database:** migration 017 is tested on PGlite, up and down. **Not rehearsed on Neon, not in production.** 016 then 017 must go in before this code.
+- **Database:** migration 017 is tested on PGlite, up and down. **Applied to production on 24 Dec** (`docs/MIGRATIONS_016_019.md`). 016 then 017 must go in before this code.
 - **Checked:** lint 221 files, build, 305 site tests, and three browser scripts (`scripts/e2e-approvals.mjs`, `-institutions`, `-university`), down to 360 px in dark theme.
 - **Not checked:** Neon, load, screen readers. School Box tests weren't run again (no School Box file changed).
 - **Exact next step:** Phase 3c finance on `feat/phase-3c-finance`, cut from this branch (migration 018): discounts, scholarships, refunds and reversals that a
@@ -44,7 +44,7 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Branch:** `feat/phase-3a-programmes`, cut from `feat/phase-2-foundation`. Not merged.
 - **Done:** programmes, levels, courses, credit units, registration, course marks, GPA and CGPA, academic record, and a school's own names for terms and the
   head. See `docs/PROGRAMMES_AND_COURSES.md`. Also fixed: an account that had entered marks later locked couldn't be deleted.
-- **Database:** migration 016 is tested on PGlite, up and down. **Not rehearsed on Neon, not in production.** It must go in before this code is deployed.
+- **Database:** migration 016 is tested on PGlite, up and down. **Applied to production on 24 Dec** (`docs/MIGRATIONS_016_019.md`). It must go in before this code is deployed.
 - **Checked:** lint 217 files, build, 299 site tests, and the school and university screens in a real browser (`scripts/e2e-institutions.mjs`,
   `scripts/e2e-university.mjs`), down to 360 px in dark theme.
 - **Not checked:** Neon, speed with thousands of students, screen readers. School Box tests weren't run again (no School Box file changed).
@@ -180,7 +180,7 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
   DATABASE_PERFORMANCE; TENANCY.md and STATUS.md updated.
 - **Neon:** `staging` (br-polished-snow-bgq3b7m5) has migrations 1-9, seeded `stg-*` test schools (1,250 students, 37,500
   scores) and a staging-only grant (gradepath_app TO gradepath_owner, SET only) for testing. All RLS attack checks passed
-  there as gradepath_app. Restore drill branch `restore-test-20261221` (safe to delete). 
+  there as gradepath_app. Restore drill branch `restore-test-20261221` (deleted 24 Dec). 
 - **Last checks:** lint 137 OK, npm test 168/168, build 62 files 17 pages.
 - **Production rollout (owner approved, 21 Dec ~04:15 UTC):** backup branch `pre-009-20261221` (br-rapid-cake-bgpeaoug), then 004-009
   applied to `production` one transaction each; verified: migrations 1-9, 26 tables forced RLS, 85/39 policies, data unchanged.
