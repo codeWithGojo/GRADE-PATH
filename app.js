@@ -171,6 +171,8 @@
     byId("profile-code").placeholder = school ? "MATHS" : "CSC 304";
     byId("profile-name").placeholder = school ? "Mathematics" : "Operating Systems";
     byId("profile-topic").placeholder = school ? "Quadratic equations" : "CPU scheduling";
+    byId("task-title").placeholder = school ? "Ten quadratic equations" : "Solve five scheduling questions";
+    for (const id of ["task-course", "resource-course"]) byId(id).placeholder = school ? "MATHS" : "CSC 304";
     byId("tutor-question").placeholder = school ? "Help me understand quadratic equations, step by step." : "Explain CPU scheduling using an example.";
   }
 
@@ -268,7 +270,7 @@
   function renderOverview() {
     applyMode();
     const today = C.localDay();
-    byId("today-label").textContent = new Intl.DateTimeFormat(undefined, { weekday: "short", day: "numeric", month: "long" }).format(new Date());
+    byId("today-label").textContent = new Intl.DateTimeFormat("en-NG", { weekday: "short", day: "numeric", month: "long" }).format(new Date());
     const school = state.mode === "secondary";
     const current = C.overall(state);
     const summary = C.schoolSummary(state.schoolTerms);
@@ -314,11 +316,10 @@
     for (const task of state.tasks) {
       if (task.completed && task.completed <= today) completed.set(task.completed, (completed.get(task.completed) || 0) + 1);
     }
-    let streak = 0;
-    const offset = completed.has(today) ? 0 : 1;
-    while (completed.has(C.shiftDay(-streak - offset, today))) streak++;
+    /* The streak itself is counted once, above (renderStreak): it also counts quizzes and mocks. */
+    let done = 0; for (let day = -27; day <= 0; day++) done += completed.get(C.shiftDay(day, today)) || 0;
     byId("home-activity").hidden = !hasResults && !revision && !completed.size;
-    byId("activity-label").textContent = streak ? streak + (streak === 1 ? " study day in a row." : " study days in a row.") : "Complete a study task to start a streak.";
+    byId("activity-label").textContent = done ? done + (done === 1 ? " study task" : " study tasks") + " finished in the last 4 weeks." : "Finish a study task and it shows here.";
     byId("activity-grid").replaceChildren(...Array.from({ length: 28 }, (_, index) => {
       const day = C.shiftDay(index - 27, today);
       const count = completed.get(day) || 0;

@@ -37,7 +37,7 @@
     $("timer").hidden = id !== "exam";
     document.body.classList.toggle("writing", id === "exam");
     if ($("submit-dialog").open) $("submit-dialog").close();
-    $("who").textContent = student ? student.name + (student.className ? " · " + student.className : "") : "";
+    $("who").replaceChildren(...(student ? [student.name, ...(student.className ? [Object.assign(document.createElement("span"), { className: "who-class", textContent: " · " + student.className })] : [])] : []));
   }
   const status = (id, text, error = false) => { $(id).textContent = text; $(id).classList.toggle("error", error); };
 

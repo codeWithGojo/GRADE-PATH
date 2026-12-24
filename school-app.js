@@ -43,6 +43,7 @@
     const nav = $("sb-nav"), mine = pins(), link = i => h("a", { href: "#" + i.id, "aria-current": open === i.id ? "page" : null }, i.label, counts[i.id] ? h("span", { className: "sb-count" }, String(counts[i.id]), h("span", { className: "sr-only" }, " new")) : null);
     const visible = items.filter(i => shown(i) && !look.menu.hidden.includes(i.id)), top = mine.map(id => visible.find(i => i.id === id)).filter(Boolean);
     const group = (name, list, n) => list.length ? h("div", { className: "sb-group", role: "group", "aria-labelledby": "sb-g" + n }, h("p", { id: "sb-g" + n }, name), list.map(link)) : null;
+    $("sb-settings").toggleAttribute("data-open", ["settings", "my-menu"].includes(open));
     nav.replaceChildren(...[top.length ? ["Pinned", top] : null, ...GROUPS.map(([name]) => [name, visible.filter(i => i.group === name && !top.includes(i))])].filter(Boolean).map(([name, list], n) => group(name, list, n)).filter(Boolean));
   }
   /* How many new things are on a page, shown beside its name. */
@@ -83,6 +84,8 @@
       if (mine !== turn) return; // a later page was opened while this one loaded
       panel.replaceChildren(next); panel.removeAttribute("aria-busy");
     }
+    /* A heading that only repeats the page's title is kept for nobody to see. */
+    for (const part of $("schools").children) if (!part.hidden && !part.classList.contains("sb-off")) { const first = [...part.querySelectorAll("h2, h3")].find(e => e.getClientRects().length); if (first) first.classList.toggle("sr-only", first.textContent.trim() === item.label); }
     if (focus) { $("sb-title").focus({ preventScroll: true }); window.scrollTo(0, 0); }
   }
   window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (id === "main") return; if (school && id !== open) show(id, { focus: true }); });
@@ -95,9 +98,8 @@
     if (school?.id !== detail.id) { open = null; for (const id of Object.keys(counts)) delete counts[id]; }
     school = detail; host = place; api = (path, method, data) => K.api("/schools/" + school.id + "/" + path, method, data);
     if (detail.wide?.includes("settings.manage")) pages = [...pages, { id: "look", label: "Badge and menu", render: lookPage }];
-    items = [...collect(pages), { id: "my-menu", label: "Edit menu", render: menuPage, group: "" }];
+    items = [...collect(pages), SETTINGS, { id: "my-menu", label: "Edit menu", render: menuPage, group: "Settings" }];
     panel = h("div", { className: "ws-panel" }); host.replaceChildren(panel);
-    $("sb-edit").hidden = false;
     paint();
     show(at || (location.hash.length > 1 && location.hash !== "#main" ? location.hash.slice(1) : look.menu.start));
     return { show, reload: () => show(open), current: () => open };
@@ -106,9 +108,9 @@
   function waiting() {
     school = null; items = collect([]).filter(i => ["groups", "join", "help"].includes(i.id));
     items.unshift({ id: "start", label: "Your school", in: "school-admin", group: "Home" });
-    look = { design: null, menu: { hidden: [], start: "today" } }; paint(); $("sb-edit").hidden = true;
+    look = { design: null, menu: { hidden: [], start: "today" } }; panel = h("div", { className: "ws-panel" }); $("school-ops-body").replaceChildren(panel); items.push(SETTINGS); paint();
     for (const s of document.querySelectorAll("#school-admin .sb-off")) s.classList.remove("sb-off");
-    show(["groups", "join", "help"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "start");
+    show(["groups", "join", "help", "settings"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "start");
   }
   async function loadLook(detail) {
     try { look = await K.api("/schools/" + detail.id + "/look"); } catch { look = { design: null, menu: { hidden: [], start: "today" } }; }
@@ -165,7 +167,15 @@
       h("div", { className: "actions" }, button("Save my menu", e => act(line, async () => { savePins([...mine.filter(id => boxes[id]?.checked), ...Object.keys(boxes).filter(id => boxes[id].checked && !mine.includes(id))]); drawMenu(); }, "Saved.", e.currentTarget), "primary")), line.el,
       hidden.length ? more("Pages your school left out of the menu", h("ul", { className: "ws-list" }, hidden.map(i => h("li", {}, h("a", { href: "#" + i.id }, i.label))))) : null);
   }
-  $("sb-edit").addEventListener("click", () => show("my-menu", { focus: true }));
+  /* ---------- settings: this person's own choices, then the school's for those who manage it ---------- */
+  function settingsPage(page) {
+    const go = (id, text, about) => find(id) ? h("li", {}, h("a", { href: "#" + id }, text), h("span", { className: "help ws-block" }, about)) : null, list = (...rows) => { const kept = rows.filter(Boolean); return kept.length ? h("ul", { className: "sb-settings" }, kept) : null; };
+    const mine = list(go("notices", "Notifications", "What you are told about."), go("my-menu", "Edit menu", "Pin the pages you use most."));
+    const ours = list(go("setup", "School setup", "The school's name, and the parts of GradePath it uses."), go("look", "Badge and menu", "The school's logo and colour, and the menu everyone sees."), go("terms", "Year and terms", "The school year and the current term."), go("grading", "Assessment and grading", "How subjects are marked, and the grades."), go("roles", "Roles", "What each kind of staff can see and do."), go("plan", "GradePath plan", "What the school has and uses."));
+    page.append(...heading("Appearance"), window.GradePathSettings.appearance(), mine && h("h3", {}, "Just for you"), mine, ours && h("h3", {}, "For the whole school"), ours, h("h3", {}, "Your account"), h("p", {}, "Signed in as " + $("sb-who").textContent + "."), h("div", { className: "actions" }, h("a", { className: "button", href: "/account" }, "Password and account"), button("Sign out", () => $("sb-out").click())));
+  }
+  const SETTINGS = { id: "settings", label: "Settings", render: settingsPage, group: "" };
+  $("sb-settings").addEventListener("click", () => show("settings", { focus: true }));
 
   /* ---------- search (Ctrl+K) ---------- */
   /* The record someone picked. Its page takes it once with wanted(page); anything marked data-record is then brought into view. */

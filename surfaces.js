@@ -15,8 +15,8 @@
   });
 
   let day = C.localDay(), month = day.slice(0,7), selected = false;
-  const dayFormat = new Intl.DateTimeFormat(undefined, { month:"long", day:"numeric", weekday:"short" });
-  const monthFormat = new Intl.DateTimeFormat(undefined, { month:"long", year:"numeric" });
+  const dayFormat = new Intl.DateTimeFormat("en-NG", { month:"long", day:"numeric", weekday:"short" });
+  const monthFormat = new Intl.DateTimeFormat("en-NG", { month:"long", year:"numeric" });
   function dateOf(key) { return new Date(key+"T12:00:00"); }
   function entries() {
     return [...state.tasks.map(t=>({day:t.date,title:t.title,type:"Revision",info:t.minutes+" min",done:t.completed})),

@@ -4,7 +4,7 @@
   "use strict";
   const $ = id => document.getElementById(id);
   const plural = (n, one, many = one + "s") => n.toLocaleString() + " " + (n === 1 ? one : many);
-  const when = ms => ms ? new Date(ms).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) : "Never";
+  const when = ms => ms ? new Date(ms).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" }) : "Never";
   const time = ms => { const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
   const percent = (score, max) => max ? Math.round(score / max * 1000) / 10 : 0;
   /* Builds elements with text, never HTML, so names from spreadsheets can't inject markup. */

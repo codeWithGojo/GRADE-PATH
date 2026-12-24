@@ -43,6 +43,7 @@
   <script src="online.js" defer></script>
   <script src="school.js" defer></script>
   <script src="experience.js" defer></script>
+  <script src="settings-ui.js" defer></script>
   <script src="surfaces.js" defer></script>
   <script src="pal-mascot.js" defer></script>
   <script src="landing.js" defer></script>
@@ -110,11 +111,11 @@
         <a href="#" data-lp-scroll="lp-more">More tools</a>
         <a href="#schools">For schools</a>
         <a class="lp-links-extra" href="#account">Sign in</a>
-        <a class="lp-links-extra lp-links-cta" href="#overview">Open workspace <span aria-hidden="true">↗</span></a>
+        <a class="lp-links-extra lp-links-cta" href="#overview">Open workspace</a>
       </nav>
       <div class="lp-header-actions">
         <a class="lp-signin" href="#account">Sign in</a>
-        <a class="button primary lp-open" href="#overview" data-magnetic>Open workspace <span aria-hidden="true">↗</span></a>
+        <a class="button primary lp-open" href="#overview" data-magnetic>Open workspace</a>
         <button class="lp-menu" id="lp-menu" type="button" aria-expanded="false" aria-controls="lp-links"><span class="lp-menu-lines" aria-hidden="true"></span><span class="lp-menu-label">Menu</span></button>
       </div>
     </header>
@@ -127,7 +128,7 @@
           <h1 id="landing-heading" tabindex="-1" class="lp-hero-title"><span class="lp-line">Pass your exam</span> <em class="lp-line">or hit your CGPA target.</em></h1>
           <p class="lp-hero-lead">Practise JAMB in a real CBT layout, plan revision around the topics that keep coming back, and see exactly what grades get you to your target CGPA. Free in your browser, no signup needed.</p>
           <div class="lp-hero-actions">
-            <a class="button primary lp-cta" href="#overview" data-magnetic>Open workspace <span aria-hidden="true">↗</span></a>
+            <a class="button primary lp-cta" href="#overview" data-magnetic>Open workspace</a>
             <a class="lp-text-link" href="/demo/student">See an example dashboard</a>
           </div>
         </div>
@@ -135,7 +136,7 @@
           <p class="lp-mini-head"><strong id="lp-mini-title">Try it: this semester's GPA</strong><label>Scale <select id="lp-mini-scale"><option value="5">5.0</option><option value="4">4.0</option></select></label></p>
           <div class="lp-mini-rows" id="lp-mini-rows"></div>
           <p class="lp-mini-out" aria-live="polite"><span>GPA</span> <output id="lp-mini-result" for="lp-mini-rows">4.63 / 5.0</output></p>
-          <a class="lp-text-link" href="#grades" data-enter="university">Add every semester for your CGPA →</a>
+          <a class="lp-text-link" href="#grades" data-enter="university">Add every semester for your CGPA</a>
         </form>
         <div class="lp-hero-art" aria-hidden="true"><canvas id="study-art" width="960" height="820"></canvas></div>
         <ul class="lp-hero-facts" aria-label="What GradePath covers" data-reveal>
@@ -164,7 +165,7 @@
               <li>Graduation target and exam-mark planner</li>
               <li>Final Year Project ideas and milestones</li>
             </ul>
-            <a class="button lp-path-go" href="#overview" data-enter="university">Start in University <span aria-hidden="true">→</span></a>
+            <a class="button lp-path-go" href="#overview" data-enter="university">Start in University</a>
           </article>
           <article class="lp-path" data-path="secondary" data-reveal>
             <p class="lp-path-label">Secondary</p>
@@ -175,7 +176,7 @@
               <li>WAEC, NECO and JAMB subject plans</li>
               <li>JAMB mock totals out of 400</li>
             </ul>
-            <a class="button lp-path-go" href="#overview" data-enter="secondary">Start in Secondary <span aria-hidden="true">→</span></a>
+            <a class="button lp-path-go" href="#overview" data-enter="secondary">Start in Secondary</a>
           </article>
         </div>
       </section>
@@ -185,8 +186,8 @@
       <section class="lp-section lp-demos" id="lp-demos" aria-labelledby="lp-demos-title">
         <h2 id="lp-demos-title" data-reveal>See it filled in first.</h2>
         <div class="lp-demo-links" data-reveal>
-          <a href="/demo/student"><strong>Student dashboard</strong><span>CGPA and JAMB targets, this week's revision, quiz scores and what to do next.</span><span class="lp-demo-go">Open the student demo <span aria-hidden="true">→</span></span></a>
-          <a href="/demo/parent"><strong>Parent dashboard</strong><span>Report cards, attendance, school notices, and exactly what the school shares.</span><span class="lp-demo-go">Open the parent demo <span aria-hidden="true">→</span></span></a>
+          <a href="/demo/student"><strong>Student dashboard</strong><span>CGPA and JAMB targets, this week's revision, quiz scores and what to do next.</span><span class="lp-demo-go">Open the student demo</span></a>
+          <a href="/demo/parent"><strong>Parent dashboard</strong><span>Report cards, attendance, school notices, and exactly what the school shares.</span><span class="lp-demo-go">Open the parent demo</span></a>
         </div>
         <p data-reveal>Sample data, no sign-in needed.</p>
       </section>
@@ -233,7 +234,7 @@
             <li><strong>2 h</strong><span>timer with auto-submit</span></li>
             <li><strong>A–D</strong><span>N, P and S keys, like the CBT centre</span></li>
           </ul>
-          <div class="lp-hero-actions"><a class="button primary" href="#cbt" data-magnetic>Start a free mock <span aria-hidden="true">→</span></a><a class="lp-text-link" href="#library">Browse the question library</a></div>
+          <div class="lp-hero-actions"><a class="button primary" href="#cbt" data-magnetic>Start a free mock</a><a class="lp-text-link" href="#library">Browse the question library</a></div>
           <p class="lp-fineprint">Questions are written for GradePath and labelled that way. They are not official or licensed past papers, and mock scores are practice estimates.</p>
         </div>
         <figure class="lp-cbt-preview" data-reveal aria-label="Preview of the JAMB CBT mock screen">
@@ -307,14 +308,14 @@
           <li><span>3</span>Plan this week's revision.</li>
         </ol>
         <div class="lp-start-actions" data-reveal>
-          <a class="button lp-cta-light" href="#overview" data-magnetic>Open workspace <span aria-hidden="true">↗</span></a>
+          <a class="button lp-cta-light" href="#overview" data-magnetic>Open workspace</a>
           <a class="lp-text-link" href="#account" data-create-account>Create an account to sync across devices</a>
         </div>
       </section>
       <!-- ===== SECTION END: lp-start ===== -->
     </main>
 
-    <a class="button primary lp-sticky-cta" href="#overview">Open workspace <span aria-hidden="true">↗</span></a>
+    <a class="button primary lp-sticky-cta" href="#overview">Open workspace</a>
     <!-- ===== SECTION START: lp-footer ===== -->
     <footer class="lp-footer" id="lp-footer">
       <div class="lp-footer-brand">
@@ -385,12 +386,7 @@
             <a href="#download">Download School Box</a>
           </div>
         </nav>
-        <div class="sidebar-foot">
-          <span id="sidebar-mode">On this device</span>
-          <button id="export-data" class="text-button" type="button">Export study data</button>
-          <label class="text-button upload-label" for="import-data">Import a backup</label>
-          <input class="sr-only" type="file" id="import-data" accept=".json,application/json" aria-label="Import a GradePath backup">
-        </div>
+        <div class="sidebar-foot"><button class="text-button" type="button" data-settings aria-haspopup="dialog">Settings</button></div>
       </div>
     </aside>
 
@@ -406,13 +402,24 @@
     <dialog id="profile-sheet" class="phone-sheet" aria-label="Menu">
       <div class="sheet-head"><h2>Menu</h2><button type="button" data-sheet-close data-repo-icon="close">Close</button></div>
     </dialog>
+    <dialog id="settings" class="settings-dialog" aria-labelledby="settings-title">
+      <div class="sheet-head"><h2 id="settings-title" tabindex="-1">Settings</h2><button type="button" data-settings-close>Close</button></div>
+      <section><h3>Appearance</h3><div id="settings-theme"></div></section>
+      <section><h3>What you're studying</h3><div id="settings-mode"></div><p class="help">Changes the menu, the calculator and the practice you see. Your results for both are kept.</p></section>
+      <section data-create-account><h3>Account</h3><p id="settings-account" class="help"></p><div class="actions"><a class="button" id="settings-account-link" href="#account">Sign in</a></div></section>
+      <section>
+        <h3>Your study data</h3><p id="sidebar-mode" class="help">Saved on this device only.</p>
+        <div class="actions"><button id="export-data" type="button">Download a backup</button><label class="button upload-label" for="import-data">Open a backup</label></div>
+        <input class="sr-only" type="file" id="import-data" accept=".json,application/json" aria-label="Open a GradePath backup">
+      </section>
+    </dialog>
     <dialog id="entry-sheet" class="phone-sheet" aria-label="Enter results">
       <div class="sheet-head"><h2>Enter results</h2><button type="button" data-sheet-close data-repo-icon="close">Close</button></div>
     </dialog>
     <main id="main" tabindex="-1" role="tabpanel" aria-labelledby="mode-university">
       <div class="topbar">
         <div class="breadcrumbs"><span id="workspace-label">University</span><span aria-hidden="true">/</span><span id="breadcrumb">Overview</span></div>
-        <div class="topbar-actions"><button id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span><span id="theme-label">Dark</span></button><a class="account-link" href="#account" id="top-account">Free workspace</a></div>
+        <div class="topbar-actions"><button class="settings-button" type="button" data-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h2m4 0h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></button><a class="account-link" href="#account" id="top-account">Free workspace</a></div>
       </div>
       <div class="body">
         <p id="global-status" class="notice" role="status" hidden></p>
@@ -425,7 +432,7 @@
               <h1 id="overview-heading" tabindex="-1">CGPA calculator</h1>
               <p id="today-label"></p>
               <p id="overview-intro">Add a semester to see your CGPA and plan what grades you need next.</p>
-              <div class="home-action"><a class="button primary" id="hero-results-link" href="#grades"><span id="hero-action-label">Calculate CGPA</span><span aria-hidden="true">→</span></a> <a class="button" id="home-sample" href="#grades" data-mode-only="university">Try a sample semester</a></div>
+              <div class="home-action"><a class="button primary" id="hero-results-link" href="#grades"><span id="hero-action-label">Calculate CGPA</span></a> <a class="button" id="home-sample" href="#grades" data-mode-only="university">Try a sample semester</a></div>
             </div>
             <svg class="home-path" viewBox="0 0 420 222" aria-hidden="true" focusable="false">
               <defs>
@@ -527,10 +534,10 @@
                   <div id="grade-courses" class="list"></div>
                   <datalist id="subjects"></datalist>
                   <div class="actions">
-                    <button id="add-grade-course" type="button">Add Course</button>
+                    <button id="add-grade-course" type="button">Add course</button>
                     <button type="submit" class="primary" value="calculate">Calculate GPA</button>
                     <button type="submit" value="preview">Preview CGPA</button>
-                    <button id="save-term" type="submit" value="save">Save Semester</button>
+                    <button id="save-term" type="submit" value="save">Save semester</button>
                     <button id="cancel-edit" type="button" class="quiet" hidden>Cancel edit</button>
                   </div>
                   <output id="grade-result" class="status" aria-live="polite"></output>
@@ -602,7 +609,7 @@
 
         <!-- Secondary school term results remain separate from university grades. -->
         <section class="page" id="school" aria-labelledby="school-heading" hidden>
-          <div class="page-heading"><p class="eyebrow">Secondary school</p><h1 id="school-heading" tabindex="-1">School results</h1><p>Track your subjects by term and find where to focus next.</p></div>
+          <div class="page-heading"><h1 id="school-heading" tabindex="-1">School results</h1><p>Track your subjects by term and find where to focus next.</p></div>
           <div class="split wide-left">
             <section class="card">
               <div class="section-head"><h2>Term results</h2><span class="tag">Marks out of 100</span></div>
@@ -620,7 +627,7 @@
               </form>
             </section>
             <div class="stack">
-              <section class="card"><h2>Your term journey</h2><p id="school-average" class="big-number">No terms yet</p><p id="school-change" class="help">Save your first term to get started.</p><div id="school-history" class="list"></div></section>
+              <section class="card"><h2>Your terms</h2><p id="school-average" class="big-number">No terms yet</p><p id="school-change" class="help">Save your first term to get started.</p><div id="school-history" class="list"></div></section>
               <section class="card exam-invitation"><span class="tag">WAEC · NECO · JAMB</span><h2>Exam preparation</h2><p class="secondary">Set your subject targets, record mock marks and practise against the clock.</p><a class="button primary" href="#exams">Open exam preparation</a></section>
               <section class="card"><h2>What the scores mean</h2><p class="secondary">Your personal target helps you plan. These averages are not an official WAEC, NECO or school grade classification.</p></section>
             </div>
@@ -631,9 +638,9 @@
         <section class="page" id="exams" aria-labelledby="exams-heading" hidden>
           <div class="page-heading"><h1 id="exams-heading" tabindex="-1">WAEC, NECO &amp; JAMB</h1><p>Choose your subjects, track mock scores, and plan what to revise before exam day.</p></div>
           <div class="exam-tabs" role="group" aria-label="Choose an exam">
-            <button type="button" data-exam="WAEC" aria-pressed="true">WAEC / WASSCE</button>
-            <button type="button" data-exam="NECO" aria-pressed="false">NECO / SSCE</button>
-            <button type="button" data-exam="JAMB" aria-pressed="false">JAMB / UTME</button>
+            <button type="button" data-exam="WAEC" aria-pressed="true">WAEC</button>
+            <button type="button" data-exam="NECO" aria-pressed="false">NECO</button>
+            <button type="button" data-exam="JAMB" aria-pressed="false">JAMB</button>
           </div>
           <div class="split wide-left">
             <section class="card">
@@ -669,9 +676,9 @@
                     <label class="field">Subject <select id="exam-practice-subject"></select></label>
                     <label class="field">Time limit <select id="exam-practice-time"><option value="180">3 minutes</option><option value="300">5 minutes</option><option value="0">Untimed</option></select></label>
                   </div>
-                  <div class="actions"><button class="primary" type="submit">Start practice</button><button id="ask-exam-tutor" type="button">Ask the tutor</button></div>
+                  <div class="actions"><button class="primary" type="submit">Start practice</button><button id="ask-exam-tutor" type="button">Ask Study Pal</button></div>
                 </form>
-                <button type="button" id="jamb-mock" hidden>Start four-subject JAMB mini mock</button>
+                <button type="button" id="jamb-mock" hidden>Start a four-subject mini mock</button>
                 <p id="exam-practice-status" class="status" role="status"></p>
               </section>
               <section class="card"><h2>Official exam resources</h2><div id="exam-resources" class="list"></div></section>
@@ -681,7 +688,7 @@
 
         <!-- Study Room -->
         <section class="page" id="study" aria-labelledby="study-heading" hidden>
-          <div class="page-heading"><h1 id="study-heading" tabindex="-1">Study Room</h1><p>Keep subjects, materials and revision sessions in one place. Your Study Room is shared between both modes.</p></div>
+          <div class="page-heading"><h1 id="study-heading" tabindex="-1">Study Room</h1><p>Keep subjects, materials and revision sessions in one place. University and Secondary share the same Study Room.</p></div>
           <nav class="study-tools" aria-label="Study tools">
             <a href="#exams" data-mode-only="secondary" hidden>Exam preparation</a>
             <a href="#projects" data-mode-only="university">Final Year Projects</a>
@@ -716,7 +723,7 @@
                 <form id="task-form">
                   <div class="fields two">
                     <label class="field full">Study task <input id="task-title" maxlength="120" placeholder="Solve five scheduling questions" required></label>
-                    <label class="field full">Course (optional) <input id="task-course" list="known-courses" maxlength="24" placeholder="CSC 304"></label>
+                    <label class="field full">Subject or course (optional) <input id="task-course" list="known-courses" maxlength="24" placeholder="CSC 304"></label>
                     <label class="field">Date <input id="task-date" type="date" required></label>
                     <label class="field">Minutes <input id="task-minutes" type="number" inputmode="decimal" min="5" max="300" value="25" required></label>
                   </div>
@@ -726,7 +733,7 @@
                 <label class="field week-control">Week of <input id="plan-week" type="date"></label>
                 <label class="field">Weekly study goal (minutes)<input type="number" id="weekly-goal" min="5" max="10080" step="5" value="120"></label>
                 <progress id="weekly-progress" max="120" value="0" aria-label="Weekly study minutes completed"></progress>
-                <button type="button" class="quiet" id="revision-reminder">Download this week’s revision reminders</button>
+                <button type="button" class="quiet" id="revision-reminder">Download this week as a calendar file</button>
                 <p id="week-summary" class="help"></p>
                 <div id="tasks" class="list"></div>
               </section>
@@ -735,8 +742,8 @@
             <div class="stack">
               <section class="card">
                 <h2>Find study materials</h2>
-                <label class="field">Search open resources <input type="search" id="resource-search" placeholder="Try HTML, Python, or scheduling"></label>
-                <label class="field resource-course">Save to course (optional) <input id="resource-course" list="known-courses" maxlength="24" placeholder="CSC 304"></label>
+                <label class="field">Search open resources <input type="search" id="resource-search" placeholder="Subject or topic"></label>
+                <label class="field resource-course">Save under (optional) <input id="resource-course" list="known-courses" maxlength="24" placeholder="CSC 304"></label>
                 <div id="resources" class="list"></div>
                 <p id="resource-status" class="status" role="status"></p>
               </section>
@@ -790,7 +797,7 @@
         </section>
         <!-- Practice -->
         <section class="page" id="cbt" aria-labelledby="cbt-heading" hidden>
-          <div class="page-heading"><p class="eyebrow">Practice exam</p><h1 id="cbt-heading" tabindex="-1">JAMB CBT mock</h1><p>Four subjects, two hours, the real screen layout. Every answer saves on this device as you go, so a refresh or power cut will not lose your work.</p></div>
+          <div class="page-heading"><h1 id="cbt-heading" tabindex="-1">JAMB CBT mock</h1><p>Four subjects, two hours, the real screen layout. Every answer saves on this device as you go, so a refresh or power cut will not lose your work.</p></div>
           <section class="card cbt-setup" id="cbt-setup">
             <h2>Set up your mock</h2>
             <form id="cbt-form">
@@ -852,7 +859,7 @@
         </section>
 
         <section class="page" id="library" aria-labelledby="library-heading" hidden>
-          <div class="page-heading"><p class="eyebrow">JAMB · WAEC · NECO</p><h1 id="library-heading" tabindex="-1">Question library</h1><p>Browse by exam, year, subject and topic, see which topics keep coming back, and practise by year, topic, mixed or timed.</p></div>
+          <div class="page-heading"><h1 id="library-heading" tabindex="-1">Question library</h1><p>Find questions by exam, year, subject or topic, then practise them.</p></div>
           <p class="notice" id="library-notice"><strong>Sample content.</strong> Every question here is a GradePath original. Questions grouped by year belong to GradePath sample papers, which show how the library and frequency tools work. They are not official JAMB, WAEC or NECO papers, and the topic counts below describe those sample papers only.</p>
           <div class="split wide-left">
             <div class="stack">
@@ -868,8 +875,8 @@
                 <div class="actions lib-modes">
                   <button type="button" data-lib-mode="year">Practise this year</button>
                   <button type="button" data-lib-mode="topic">Practise this topic</button>
-                  <button type="button" data-lib-mode="mixed">Mixed (10)</button>
-                  <button type="button" data-lib-mode="timed" class="primary">Timed (10 min)</button>
+                  <button type="button" data-lib-mode="mixed">Practise 10 mixed questions</button>
+                  <button type="button" data-lib-mode="timed" class="primary">Start a 10-minute test</button>
                 </div>
                 <p id="lib-status" class="status" role="status"></p>
                 <div id="lib-questions" class="list lib-questions"></div>
@@ -947,7 +954,7 @@
 
         <!-- AI Testing Lab -->
         <section class="page" id="coding" aria-labelledby="coding-heading" hidden>
-          <div class="page-heading"><p class="eyebrow">Test what AI builds</p><h1 id="coding-heading" tabindex="-1">AI Testing Lab</h1><p>AI writes software fast, but it makes mistakes that look right. Your job is to catch them. Each mission gives you a specification and code an AI wrote. Write test cases until one exposes the bug.</p></div>
+          <div class="page-heading"><h1 id="coding-heading" tabindex="-1">AI Testing Lab</h1><p>AI writes software fast, but it makes mistakes that look right. Your job is to catch them. Each mission gives you a specification and code an AI wrote. Write test cases until one exposes the bug.</p></div>
           <div class="ailab">
             <aside class="ailab-missions" aria-label="Missions">
               <p class="ailab-progress" id="ailab-progress" role="status"></p>
@@ -959,6 +966,7 @@
 
         <section class="page" id="tutor" aria-labelledby="tutor-heading" hidden>
           <div class="page-heading"><h1 id="tutor-heading" tabindex="-1">AI Study Pal</h1></div>
+          <p class="notice" id="tutor-closed" hidden><strong>Study Pal can't answer questions yet.</strong> For now, read the <a href="#topics">Study notes</a> or test yourself in <a href="#practice">Practice</a>.</p>
           <div class="split wide-left">
             <section class="card">
               <div class="pal-welcome"><div class="pal-mascot" id="pal-mascot" data-mood="idle">
@@ -975,7 +983,7 @@
               <div class="section-head pal-access"><span class="sr-only">Study session</span><span class="tag" id="ai-mode-status">Offline workspace</span></div>
               <form id="tutor-form">
                 <label class="field full">Your question <textarea id="tutor-question" rows="2" maxlength="1500" placeholder="Explain CPU scheduling using an example." required></textarea></label>
-                <button class="primary" type="submit" id="ask-ai">Ask Study Pal <span aria-hidden="true">↗</span></button>
+                <button class="primary" type="submit" id="ask-ai">Ask Study Pal</button>
                 <details id="pal-options"><summary>Study tools and attachments</summary><div class="fields two">
                   <label class="field">I want to
                     <select id="tutor-mode">
@@ -1005,9 +1013,9 @@
               </article>
             </section>
             <section class="card">
-              <h2>Your study session</h2>
+              <h2>Your questions today</h2>
               <p id="tutor-access">Checking the AI tutor…</p>
-              <a class="button" href="#account">Open account settings</a>
+              <a class="button" id="tutor-account" href="#account">Open your account</a>
               <p class="help">Use the answer to guide your revision. Check important details against your course materials.</p>
             </section>
           </div>
@@ -1016,7 +1024,6 @@
         <!-- Study notes (content: notes/*.txt → /notes/<subject>.json; rendering: notes-ui.js) -->
         <section class="page" id="topics" aria-labelledby="topics-heading" hidden>
           <div class="page-heading">
-            <p class="eyebrow">Learn · JAMB 2027 syllabus</p>
             <h1 id="topics-heading" tabindex="-1">Study notes</h1>
             <p>A short summary of each topic, with the definitions, laws, formulas and facts to know by heart. Use the cram sheet the week before your exam.</p>
           </div>
@@ -1027,7 +1034,6 @@
         <section class="page learn-page" id="history" aria-labelledby="history-heading" hidden>
           <header class="learn-hero">
             <div class="learn-hero-copy">
-              <p class="eyebrow">Learn · Nigeria</p>
               <h1 id="history-heading" tabindex="-1">Nigerian <em>History</em></h1>
               <p>Stories from the land between the Niger and the Benue, read through the evidence behind them. Filter by era, or choose a region on the map.</p>
               <p class="learn-note">These stories are drafts written from published histories. Each is waiting for a historian's review and is labelled until then.</p>
@@ -1048,7 +1054,6 @@
           <p class="history-notes-link"><strong>Writing JAMB History or Government?</strong> <button type="button" data-notes-subject="history">Read the History topics</button> <button type="button" data-notes-subject="government">Read the Government topics</button></p>
           <ol class="history-timeline" id="history-timeline" aria-label="Stories in time order"></ol>
           <section class="card languages-card" aria-labelledby="languages-heading">
-            <p class="eyebrow">Languages of Nigeria</p>
             <h2 id="languages-heading">Learn Hausa, Igbo and Yorùbá</h2>
             <p id="language-summary"></p>
             <div class="languages-grid">
@@ -1071,7 +1076,6 @@
         <!-- Formula library (content: learn-content.js → engineering; maths: learn-core.js) -->
         <section class="page learn-page" id="formulas" aria-labelledby="formulas-heading" hidden>
           <div class="page-heading">
-            <p class="eyebrow">Learn · Formulas and laws</p>
             <h1 id="formulas-heading" tabindex="-1">Formula library</h1>
             <p>Formulas and laws grouped under their topics, for revision. The calculators explain each symbol, show a worked example and solve it with your own numbers.</p>
           </div>
@@ -1091,7 +1095,7 @@
 
         <!-- Account -->
         <section class="page" id="download" aria-labelledby="download-heading" hidden>
-          <div class="page-heading"><p class="eyebrow">GradePath School Box</p><h1 id="download-heading" tabindex="-1">Download School Box for Windows</h1><p>Turn one Windows computer into your school's exam server. Students join from phones and lab computers on the same Wi-Fi or LAN.</p></div>
+          <div class="page-heading"><h1 id="download-heading" tabindex="-1">Download School Box for Windows</h1><p>Turn one Windows computer into your school's exam server. Students join from phones and lab computers on the same Wi-Fi or LAN.</p></div>
           <div class="split wide-left">
             <div class="stack">
               <section class="card" aria-labelledby="dl-title">
@@ -1136,13 +1140,13 @@
           </div>
         </section>
         <section class="page" id="schools" aria-labelledby="schools-heading" hidden>
-          <div class="page-heading"><p class="eyebrow">GradePath School Box</p><h1 id="schools-heading" tabindex="-1">For schools and tutorial centres</h1><p>Run JAMB-style CBT mocks on your own Wi-Fi or computer lab, with no internet needed during the exam, and get results the same day.</p></div>
+          <div class="page-heading"><h1 id="schools-heading" tabindex="-1">For schools and tutorial centres</h1><p>Run JAMB-style CBT mocks on your own Wi-Fi or computer lab, with no internet needed during the exam, and get results the same day.</p></div>
           <section class="card" id="school-app" aria-labelledby="school-app-title">
             <h2 id="school-app-title">Run your school online</h2>
             <p>Records, attendance, results, fees, staff and messages to parents, each seen only by the people you choose.</p>
             <div class="actions"><a class="button primary" href="/school">Open School Box online</a></div>
           </section>
-          <p class="notice"><strong>School Box is ready to try.</strong> <a href="#download">Download it for Windows</a>, or book a free SS3 mock day and we'll help you run it. Nothing below is for sale yet, and there is no charge for a mock day.</p>
+          <p class="notice"><strong>School Box is ready to try.</strong> <a href="#download">Download it for Windows</a><span data-booking>, or book a free SS3 mock day and we'll help you run it</span>. Nothing below is for sale yet<span data-booking>, and there is no charge for a mock day</span>.</p>
           <div class="split wide-left">
             <div class="stack">
               <section class="card">
@@ -1156,7 +1160,7 @@
                 <p class="help">Mock questions are GradePath originals, not official JAMB papers, and scores are practice estimates.</p>
               </section>
               <section class="card">
-                <h2>What it does</h2>
+                <h2 id="schools-does">What it does</h2>
                 <ul class="schools-list">
                   <li>Exam templates: JAMB mock, WAEC objectives, term exams, weekly tests</li>
                   <li>Shuffled questions per student and one session per student</li>
@@ -1167,7 +1171,7 @@
               </section>
             </div>
             <div class="stack">
-              <section class="card" aria-labelledby="mockday-title">
+              <section class="card" aria-labelledby="mockday-title" data-booking>
                 <h2 id="mockday-title">Book a free mock day</h2>
                 <form id="mockday-form" novalidate>
                   <div class="fields">
@@ -1197,10 +1201,10 @@
         </section>
 
         <section class="page" id="parents" aria-labelledby="parents-heading" hidden>
-          <div class="page-heading"><p class="eyebrow">Parents and guardians</p><h1 id="parents-heading" tabindex="-1">Your children's school progress</h1><p>Results, report cards and notices that your child's school shares with you. <a href="/demo/parent">See&nbsp;an&nbsp;example</a></p></div>
+          <div class="page-heading"><h1 id="parents-heading" tabindex="-1">Your children's school progress</h1><p>Results, report cards and notices that your child's school shares with you. <a href="/demo/parent">See&nbsp;an&nbsp;example</a></p></div>
           <section class="card">
             <p id="pp-intro" class="help">Sign in with the email your child's school has for you.</p>
-            <a class="button" id="pp-signin" href="#account" hidden>Sign in</a>
+            <a class="button primary" id="pp-signin" href="#account" hidden>Sign in</a>
             <div id="pp-main" hidden>
               <form id="pp-code-form" class="inline-form" novalidate>
                 <label class="field">Got a code from the school? <input id="pp-code" maxlength="23" autocomplete="off" spellcheck="false" placeholder="ABCDE-FGHJK-MNPQR-STUVW" required></label>
@@ -1243,27 +1247,27 @@
         </section>
 
         <section class="page" id="myschool" aria-labelledby="myschool-heading" hidden>
-          <div class="page-heading"><p class="eyebrow">Students</p><h1 id="myschool-heading" tabindex="-1">My school</h1><p>Your timetable, work, attendance and results, shared by your school.</p></div>
+          <div class="page-heading"><h1 id="myschool-heading" tabindex="-1">My school</h1><p>Your timetable, work, attendance and results, shared by your school.</p></div>
           <section class="card ws exam-live" aria-label="My school" id="myschool-body"><p class="help">Loading…</p></section>
         </section>
 
         <section class="page" id="apply" aria-labelledby="apply-heading" hidden>
-          <div class="page-heading"><p class="eyebrow">Admissions</p><h1 id="apply-heading" tabindex="-1">Apply to a school</h1><p>Send an application online and check the decision. You don't need an account.</p></div>
+          <div class="page-heading"><h1 id="apply-heading" tabindex="-1">Apply to a school</h1><p>Send an application online and check the decision. You don't need an account.</p></div>
           <section class="card ws" aria-label="Apply to a school" id="apply-body"><p class="help">Loading…</p></section>
         </section>
 
         <section class="page" id="centres" aria-labelledby="centres-heading" hidden>
-          <div class="page-heading"><p class="eyebrow">CBT centres</p><h1 id="centres-heading" tabindex="-1">Run your CBT centre</h1><p>Labs, bookings, invigilators, live exams and results in one place.</p></div>
+          <div class="page-heading"><h1 id="centres-heading" tabindex="-1">Run your CBT centre</h1><p>Labs, bookings, invigilators, live exams and results in one place.</p></div>
           <section class="card ws" aria-label="Run your CBT centre" id="centres-body"><p class="help">Loading…</p></section>
         </section>
 
         <section class="page" id="exam" aria-labelledby="exam-heading" hidden>
-          <div class="page-heading"><p class="eyebrow">Exam hall</p><h1 id="exam-heading" tabindex="-1">Sit an exam</h1><p>Use the exam code from your CBT centre, or book a seat from the centre's link.</p></div>
+          <div class="page-heading"><h1 id="exam-heading" tabindex="-1">Sit an exam</h1><p>Use the exam code from your CBT centre, or book a seat from the centre's link.</p></div>
           <div class="ws stack exam-live" id="exam-body"><p class="help">Loading…</p></div>
         </section>
 
         <section class="page" id="account" aria-labelledby="account-heading" hidden>
-          <header class="account-banner"><div><a class="account-back" href="#overview">← Workspace</a><h1 id="account-heading" tabindex="-1">Your account</h1><p id="flow-subtitle">Your study space, across devices.</p></div><div class="account-emblem" aria-hidden="true"><span><svg class="gp-mark" viewBox="4 4 56 56" aria-hidden="true"><path fill="currentColor" d="M58 17.8V18A14 14 0 0 0 44 4H20A14 14 0 0 0 6 18V42A12 12 0 0 0 11 51.73V57.5A2.5 2.5 0 0 0 13.5 60H18.7A2.5 2.5 0 0 0 21.1 58.3L23.1 54H40.9L42.9 58.3A2.5 2.5 0 0 0 45.3 60H50.5A2.5 2.5 0 0 0 53 57.5V51.73A12 12 0 0 0 58 42V26.5A2.5 2.5 0 0 0 55.5 24H32V32H50V39.7A6.3 6.3 0 0 1 43.7 46H20.3A6.3 6.3 0 0 1 14 39.7V18.3A6.3 6.3 0 0 1 20.3 12H43.7A6.3 6.3 0 0 1 50 18.3V17.8Z"/><path fill="#F2B544" d="M20.2 35.8h4.6a2.8 2.8 0 0 1 0 5.6h-4.6a2.8 2.8 0 0 1 0-5.6zM39.2 35.8h4.6a2.8 2.8 0 0 1 0 5.6h-4.6a2.8 2.8 0 0 1 0-5.6z"/></svg></span></div></header>
+          <header class="account-banner"><div><a class="account-back" href="#overview">Back to overview</a><h1 id="account-heading" tabindex="-1">Your account</h1><p id="flow-subtitle">Your study space, across devices.</p></div><div class="account-emblem" aria-hidden="true"><span><svg class="gp-mark" viewBox="4 4 56 56" aria-hidden="true"><path fill="currentColor" d="M58 17.8V18A14 14 0 0 0 44 4H20A14 14 0 0 0 6 18V42A12 12 0 0 0 11 51.73V57.5A2.5 2.5 0 0 0 13.5 60H18.7A2.5 2.5 0 0 0 21.1 58.3L23.1 54H40.9L42.9 58.3A2.5 2.5 0 0 0 45.3 60H50.5A2.5 2.5 0 0 0 53 57.5V51.73A12 12 0 0 0 58 42V26.5A2.5 2.5 0 0 0 55.5 24H32V32H50V39.7A6.3 6.3 0 0 1 43.7 46H20.3A6.3 6.3 0 0 1 14 39.7V18.3A6.3 6.3 0 0 1 20.3 12H43.7A6.3 6.3 0 0 1 50 18.3V17.8Z"/><path fill="#F2B544" d="M20.2 35.8h4.6a2.8 2.8 0 0 1 0 5.6h-4.6a2.8 2.8 0 0 1 0-5.6zM39.2 35.8h4.6a2.8 2.8 0 0 1 0 5.6h-4.6a2.8 2.8 0 0 1 0-5.6z"/></svg></span></div></header>
           <div id="account-loading" aria-label="Loading account" role="status"><i></i><i></i><i></i></div>
           <nav id="account-nav" class="account-nav" aria-label="Account settings" hidden></nav>
           <section id="lifecycle-stage" class="card lifecycle-stage" hidden></section>

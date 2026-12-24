@@ -47,7 +47,7 @@
     gradeCourses.replaceChildren();
     addCourse();
     addCourse();
-    byId("save-term").textContent = "Save Semester";
+    byId("save-term").textContent = "Save semester";
     byId("cancel-edit").hidden = true;
     gradeStatus("");
   }

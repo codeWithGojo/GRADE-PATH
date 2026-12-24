@@ -27,7 +27,7 @@
     const lines = shown.map(s => {
       const tr = node("tr");
       tr.append(...[s.name, s.ownerEmail || "–", s.students, s.staff, s.boxes,
-        s.lastSyncAt ? new Date(s.lastSyncAt).toLocaleDateString() : "Never", s.status].map(value => node("td", String(value))));
+        s.lastSyncAt ? new Date(s.lastSyncAt).toLocaleDateString("en-NG", { dateStyle: "medium" }) : "Never", s.status].map(value => node("td", String(value))));
       const td = node("td");
       if (s.status !== "closed") {
         const b = node("button", s.status === "active" ? "Suspend" : "Reactivate", { type: "button", className: "secondary" });

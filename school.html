@@ -19,6 +19,7 @@
   <script src="/workspace-kit.js" defer></script>
   <script src="/finder.js" defer></script>
   <script src="/school-brand.js" defer></script>
+  <script src="/settings-ui.js" defer></script>
   <script src="/school-app.js" defer></script>
   <script src="/school-parts.js" defer></script>
   <script src="/plans-ui.js" defer></script>
@@ -59,12 +60,13 @@
       <button id="sb-find" class="find-button" type="button" hidden><span>Search</span></button>
       <button id="sb-menu" type="button" aria-expanded="false" aria-controls="sb-side">Menu</button>
       <div id="sb-side">
+        <button id="sb-settings" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h2m4 0h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></button>
         <label class="field" id="sa-pick-field" hidden>School <select id="sa-pick"></select></label>
         <nav id="sb-nav" aria-label="School Box"></nav>
         <div class="sb-foot">
           <p id="sb-who"></p>
           <p id="sa-role" class="help" hidden></p>
-          <div class="sb-foot-links"><button type="button" class="quiet" id="sb-edit" hidden>Edit menu</button><button type="button" class="quiet" id="sb-theme">Dark theme</button><a href="/workspace">Study site</a><button type="button" class="quiet" id="sb-out">Sign out</button></div>
+          <div class="sb-foot-links"><a href="/workspace">Study site</a><button type="button" class="quiet" id="sb-out">Sign out</button></div>
         </div>
       </div>
     </header>

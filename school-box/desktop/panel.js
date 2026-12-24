@@ -137,7 +137,7 @@
   });
 
   /* GradePath cloud link (Phase 3). */
-  const when = ms => ms ? new Date(ms).toLocaleString() : "Never";
+  const when = ms => ms ? new Date(ms).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" }) : "Never";
   let cloudShown = false;
   function renderCloud(c) {
     const pill = $("cloud-pill");

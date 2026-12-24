@@ -175,7 +175,7 @@
       $("ac-box-component").replaceChildren(...sheet.components.map(c => option(c.id, c.name + " (" + c.maxScore + ")")));
       const exams = (await api(withTerm(path("/box-exams"), { classId }))).exams;
       $("ac-box-exam").replaceChildren(option("", exams.length ? "Choose an exam" : "No School Box results from this class yet"),
-        ...exams.map(e => option(e.examId, e.title + " · " + e.results + " student" + (e.results === 1 ? "" : "s") + " · " + new Date(e.latest).toLocaleDateString())));
+        ...exams.map(e => option(e.examId, e.title + " · " + e.results + " student" + (e.results === 1 ? "" : "s") + " · " + new Date(e.latest).toLocaleDateString("en-NG", { dateStyle: "medium" }))));
       $("ac-box-exam").dataset.exams = JSON.stringify(exams);
       pickBoxExam();
     }

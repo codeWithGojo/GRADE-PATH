@@ -45,7 +45,7 @@
 
   function dateText(date) {
     if (!date) return "";
-    return new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" }).format(new Date(date + "T12:00:00"));
+    return new Intl.DateTimeFormat("en-NG", { day: "numeric", month: "short", year: "numeric" }).format(new Date(date + "T12:00:00"));
   }
 
   function validDate(value) {

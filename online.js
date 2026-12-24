@@ -126,8 +126,8 @@
     openChat(account?.id || null);
     window.dispatchEvent(new CustomEvent("gradepath-session", { detail: session }));
     const bill = account?.billing;
-    byId("sidebar-mode").textContent = session.online ? "Grades saved on this device" : "On this device";
-    byId("top-account").textContent = bill?.active ? "GradePath Plus" : account ? "Free account" : "Free workspace";
+    byId("sidebar-mode").textContent = account ? "Your work is saved on this device. Account settings show whether a copy is kept online." : "Saved on this device only. Download a backup before you clear this browser or change phones.";
+    byId("top-account").textContent = account ? "Your account" : "Sign in";
     byId("account-mode").textContent = session.online ? "Connected" : "Browser workspace";
     byId("account-description").textContent = account
       ? "Signed in as " + account.email + ". Your study data stays in this browser."
@@ -169,18 +169,21 @@
           : account.tutorRemaining ? account.tutorRemaining + " of " + account.tutorLimit + " requests left "
             + (bill?.active ? "this paid period." : "today.")
             : bill?.active ? "You’ve used your allowance for this paid period." : "You’ve used today’s tutoring allowance. Come back tomorrow.";
+    byId("tutor-closed").hidden = Boolean(session.online && session.aiConfigured);
+    byId("tutor-access").closest(".card").hidden = !byId("tutor-closed").hidden; // the notice at the top says it once
+    byId("tutor-account").textContent = account ? "Open your account" : "Sign in";
     byId("ask-ai").disabled = !session.aiConfigured || !account?.tutorRemaining;
 
     byId("plus-status").textContent = !session.billingMode ? "Subscriptions are currently closed."
       : (session.billingMode === "test" ? "Paystack test mode. " : "Billed monthly through Paystack. ")
-        + (bill?.access === "grace" ? "Your renewal payment didn't go through. Plus stays on until " + new Date(bill.graceUntil).toLocaleDateString() + " while Paystack retries, or update your card under Manage subscription."
-          : bill?.active ? "Access through " + new Date(bill.paidUntil).toLocaleDateString() + "."
+        + (bill?.access === "grace" ? "Your renewal payment didn't go through. Plus stays on until " + new Date(bill.graceUntil).toLocaleDateString("en-NG", { dateStyle: "medium" }) + " while Paystack retries, or update your card under Manage subscription."
+          : bill?.active ? "Access through " + new Date(bill.paidUntil).toLocaleDateString("en-NG", { dateStyle: "medium" }) + "."
           : bill?.pending ? "You have a payment waiting for confirmation."
             : bill?.hasSubscription ? "Manage your existing subscription to check its renewal."
               : account ? "Your plan renews " + (selectedPlan()?.interval === "weekly" ? "weekly" : "monthly") + " until cancelled. Cancel any time under Manage subscription." : "Sign in to subscribe.");
     if (bill?.status === "attention" && bill?.access !== "grace") byId("plus-status").textContent += " Renewal payment needs attention.";
     byId("billing-history").replaceChildren(...(bill?.history || []).map(p => el("p",
-      new Date(p.paid_at).toLocaleDateString() + " · " + naira(p.amount ?? 100000) + (p.plan === "weekly" ? " (weekly)" : "") + " · " + (p.revoked ? "Refunded" : "Verified") + " · " + p.reference, "help")));
+      new Date(p.paid_at).toLocaleDateString("en-NG", { dateStyle: "medium" }) + " · " + naira(p.amount ?? 100000) + (p.plan === "weekly" ? " (weekly)" : "") + " · " + (p.revoked ? "Refunded" : "Verified") + " · " + p.reference, "help")));
     renderPlans(bill);
     byId("plus-plan").hidden = false;
     const checkout = byId("checkout");

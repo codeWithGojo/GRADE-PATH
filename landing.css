@@ -17,7 +17,7 @@
 .lp-section-head > p:not(.lp-index), .lp-section p { color: var(--lp-muted); font-size: 1rem; max-width: 56ch; }
 .lp-index { display: inline-flex; align-items: center; gap: 12px; color: var(--lp-muted) !important; font-size: var(--text-xs) !important; font-weight: 600; letter-spacing: var(--tracking-label); text-transform: uppercase; }
 .lp-index::before { content: ""; width: 22px; height: 2px; background: var(--lp-accent); }
-.lp-fineprint { font-size: var(--text-sm) !important; color: var(--lp-muted) !important; border-left: 2px solid var(--lp-line); padding-left: 12px; }
+.lp-fineprint { font-size: var(--text-sm) !important; color: var(--lp-muted) !important; }
 .lp-text-link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; font-weight: 500; }
 .lp-text-link:hover { text-decoration-thickness: 2px; }
 .landing .button { border-radius: var(--radius-pill); min-height: 50px; padding-inline: 24px; font-size: 1rem; }
