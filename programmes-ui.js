@@ -90,7 +90,7 @@
   /* ---------- courses this term ---------- */
   async function renderCourses(panel, reload, api, info) {
     const all = info.sessions.flatMap(s => s.terms.map(t => ({ id: t.id, name: t.name + ", " + s.name, current: t.isCurrent })));
-    if (!all.length) { panel.append(h("p", { className: "empty" }, "Add the academic year and its terms under Records first.")); return; }
+    if (!all.length) { panel.append(h("p", { className: "empty" }, "Add the academic year and its terms under Year and terms first.")); return; }
     if (!all.some(t => t.id === chosen.term)) chosen.term = (all.find(t => t.current) || all.at(-1)).id;
     const data = await api("offerings?termId=" + chosen.term), line = status(), sheet = h("div", {}), manage = info.permissions.includes("programmes.manage"), many = info.campuses.filter(c => c.status === "active");
     const pick = h("select", { onchange: () => { chosen.term = pick.value; chosen.course = ""; reload(); } }, all.map(t => h("option", { value: t.id, selected: t.id === chosen.term }, t.name + (t.current ? " (current)" : ""))));

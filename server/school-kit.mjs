@@ -126,9 +126,10 @@ export function createKit(tenancy, { now = () => Date.now(), newId = () => rando
   /* SQL: the row is at one of these campuses (null = any), from access.campuses(). */
   const atCampus = (column, campuses) => campuses === null ? sql`true` : campuses.length ? sql`${column} IN (${inList(campuses)})` : sql`false`;
 
-  async function nextNumber(tx, schoolId, name) {
-    return (await one(tx, sql`INSERT INTO gradepath.school_counters AS c (school_id, name, value) VALUES (${schoolId}, ${name}, 1)
-      ON CONFLICT (school_id, name) DO UPDATE SET value = c.value + 1 RETURNING value`)).value;
+  /* The next number, or the last of `count` numbers taken together. */
+  async function nextNumber(tx, schoolId, name, count = 1) {
+    return (await one(tx, sql`INSERT INTO gradepath.school_counters AS c (school_id, name, value) VALUES (${schoolId}, ${name}, ${count})
+      ON CONFLICT (school_id, name) DO UPDATE SET value = c.value + excluded.value RETURNING value`)).value;
   }
 
   const TERM = sql`SELECT t.id, t.number, gradepath.term_name(t.school_id, t.number) AS name, t.session_id, t.starts_on::text AS starts_on, t.ends_on::text AS ends_on, s.name AS session_name

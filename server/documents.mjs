@@ -29,7 +29,7 @@ const long = value => new Date(value + "T12:00:00Z").toLocaleDateString("en-GB",
 const paragraphs = (value, max) => clean(value, max).replace(/\r\n?/g, "\n").replace(/[^\S\n]+/g, " ").replace(/ ?\n ?/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 const used = words => [...new Set([...words.matchAll(PLACEHOLDER)].map(m => key(m[1])))];
 
-export function createDocuments(kit, { academics, programmes, finance, look }) {
+export function createDocuments(kit, { academics, programmes, finance, look, guardians }) {
   const { tenancy, now, newId } = kit;
   const kept = work => guarded(work, { rules: RULES }).catch(error => { if (error instanceof AppError && [RULES.documents_over, RULES.documents_replaces_key].includes(error.message)) error.status = 409; throw error; });
   const ANY = ["documents.issue", "documents.staff", "documents.manage", "finance.view"];
@@ -170,7 +170,16 @@ export function createDocuments(kit, { academics, programmes, finance, look }) {
     await kit.audit(tx, schoolId, user, old ? "document.replace" : "document.issue", person.id, { number, kind, title: made.title, shared });
     return { id, number: number + (old ? " v" + (old.version + 1) : "") };
   }
-  const tell = (tx, schoolId, kind, person, made, id) => person.about === "student" ? kit.notifyStudents(tx, schoolId, [person.id], { kind: kind === "statement" ? "fees" : "academic", title: made.title + " is ready", body: "Open My school, then Documents, to read or print it.", ref: "document:" + id }) : null;
+  /* Emails that wait for a parent go out once the work is saved. */
+  const posted = async result => { await guardians.deliverPending({ limit: 100 }); return result; };
+  /* The student and, where the school uses the Parent Portal, their parents. */
+  async function tell(tx, schoolId, kind, person, made, id) {
+    if (person.about !== "student") return;
+    const note = { kind: kind === "statement" ? "fees" : "academic", title: made.title + " is ready" };
+    await kit.notifyStudents(tx, schoolId, [person.id], { ...note, body: "Open My school, then Documents, to read or print it.", ref: "document:" + id });
+    if ((await one(tx, sql`SELECT NOT 'parents' = ANY (gradepath.tenant_modules_off()) AS on`)).on)
+      await guardians.notifyGuardiansOf(tx, schoolId, [person.id], { kind: note.kind, title: child => note.title + " for " + child.full_name, body: () => "Open Parents, choose your child, then Documents, to read or print it.", ref: () => "document:" + id });
+  }
 
   async function issue(user, schoolId, input = {}) {
     const kind = String(input.kind || ""), details = paragraphs(input.details, 1500), ids = [...new Set((Array.isArray(input.personIds) ? input.personIds : []).map(String))], shared = input.shared === true, official = ["transcript", "statement"].includes(kind);
@@ -193,7 +202,7 @@ export function createDocuments(kit, { academics, programmes, finance, look }) {
         issued.push(doc);
       }
       return { issued };
-    }));
+    })).then(posted);
   }
 
   /* One document this person may change, with who it's about. */
@@ -223,7 +232,7 @@ export function createDocuments(kit, { academics, programmes, finance, look }) {
     const doc = await write(tx, schoolId, user, { kind: d.kind, person, made, template: t, shared: d.shared, old: d });
     if (d.shared) await tell(tx, schoolId, d.kind, person, made, doc.id);
     return doc;
-  })); };
+  })).then(posted); };
 
   const share = (user, schoolId, id, input = {}) => inCentre(user, schoolId, (tx, _roles, access) => kept(async () => {
     if (typeof input.shared !== "boolean") throw new AppError(400, "Choose whether they can open it.");
@@ -232,7 +241,7 @@ export function createDocuments(kit, { academics, programmes, finance, look }) {
     if (input.shared && !d.shared) await tell(tx, schoolId, d.kind, person, d, d.id);
     await kit.audit(tx, schoolId, user, input.shared ? "document.share" : "document.unshare", person.id, { number: d.number, title: d.title });
     return { id: d.id, shared: input.shared };
-  }));
+  })).then(posted);
 
   /* ---------- reading ---------- */
 

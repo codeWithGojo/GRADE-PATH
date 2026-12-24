@@ -35,7 +35,7 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
   const office = createFinanceOffice(kit, { salariesPaid: payroll.paidOut }), finance = createSchoolFinance(kit, guardians, office.ask);
   const programmes = createProgrammes(kit, academics), approvals = createApprovals(kit, academics);
   const centre = createApprovalCentre(kit, { results: approvals, money: office, leave, payroll, journals: accounting });
-  const look = createLook(kit), jamb = createJamb(kit), documents = createDocuments(kit, { academics, programmes, finance, look }), portal = createPortal(kit, { look, jamb, documents, guardians, academics, attendance, timetable, coursework, finance, programmes, centre });
+  const look = createLook(kit), jamb = createJamb(kit), documents = createDocuments(kit, { academics, programmes, finance, look, guardians }), portal = createPortal(kit, { look, jamb, documents, guardians, academics, attendance, timetable, coursework, finance, programmes, centre });
 
   const access = createAccess(kit), finder = createSearch(kit, { documents });
 

@@ -109,6 +109,10 @@ test("a student and a linked parent open only what was shared with them", async 
   assert.deepEqual((await raw(pupil, sql`SELECT id FROM gradepath.documents`)).map(d => d.id), [open.id]); const notes = await tenancy.withContext({ userId: pupil.id, schoolId: S, portal: true }, async tx => (await tx.execute(sql`SELECT title FROM gradepath.notifications WHERE user_id = ${pupil.id}`)).rows); assert.ok(notes.some(n => n.title === "Confirmation of enrolment is ready"));
   const added = await guardians.addGuardian(owner, S, { fullName: "Mrs Obi", email: mum.email, children: [{ studentId: ada.id, relationship: "mother" }] }); await guardians.acceptInvite(mum, { token: added.token, consent: true, consentVersion: CONSENT_VERSION });
   assert.deepEqual((await f.portal.childDocuments(mum, ada.id)).documents.map(d => d.id), [open.id]); await assert.rejects(f.portal.childDocuments(mum, ada.id, quiet.id), status(404)); await assert.rejects(f.portal.childDocuments(mum, ben.id), status(404));
+  // Sharing tells the parent once, by name and without what the document says; not when the school doesn't use the Parent Portal.
+  const heard = async () => (await guardians.notifications(mum)).notifications.filter(n => /is ready/.test(n.title)).map(n => n.title), extra = async () => D.withdraw(owner, S, (await issue(registrar, "letter", ada.id, { shared: true })).issued[0].id, { reason: "Test" });
+  assert.deepEqual(await heard(), []); await extra(); assert.deepEqual(await heard(), ["Confirmation of enrolment is ready for Ada Obi"]);
+  await f.access.setModule(owner, S, "parents", { enabled: false }); await extra(); await f.access.setModule(owner, S, "parents", { enabled: true }); assert.equal((await heard()).length, 1);
   await D.share(registrar, S, open.id, { shared: false }); assert.deepEqual((await f.portal.childDocuments(mum, ada.id)).documents, []); assert.deepEqual((await f.portal.selfDocuments(pupil, ada.id)).documents, []);
 });
 
