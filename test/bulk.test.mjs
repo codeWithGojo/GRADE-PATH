@@ -127,9 +127,9 @@ test("downloads hold what the person may see on its page and nothing else, and g
   const all = await everything(owner, "students"), theirs = await everything(north, "students"); assert.equal(all.rows.length, 3); assert.deepEqual(theirs.rows.map(r => r[0]), ["P/2"]);
   const staff = await everything(owner, "staff"); assert.ok(staff.rows.some(r => r[0] === nina.email && r[4] === "+234 801 234 5678" && r[7] === "Bursar" && r[8] === "North")); assert.ok(staff.rows.some(r => r[7] === "Owner"));
   const campusStaff = (await everything(manager, "staff")).rows.map(r => r[0]); assert.ok(campusStaff.includes(nina.email)); assert.ok(!campusStaff.includes(obi.email) && !campusStaff.includes(owner.email));
-  // Out to Excel and CSV, back in with "update" on: every row the same.
+  // Out to Excel, back in with "update" on: every row the same.
   const fields = [["admissionNo", "Admission no"], ["fullName", "Full name"], ["className", "Class"], ["gender", "Gender"], ["dateOfBirth", "Date of birth"], ["campus", "Campus"]].map(([key, name]) => ({ key, names: [name] }));
-  for (const file of [await Sheets.writeXlsx([{ name: all.name, columns: all.columns, rows: all.rows }]), Sheets.writeCsv([all.columns, ...all.rows])]) { const [sheet] = await Sheets.read(file); assert.equal(actions(await check(owner, Sheets.match(sheet, fields).rows, { update: true })), "same,same,same"); }
+  { const [sheet] = await Sheets.read(await Sheets.writeXlsx([{ name: all.name, columns: all.columns, rows: all.rows }])); assert.equal(actions(await check(owner, Sheets.match(sheet, fields).rows, { update: true })), "same,same,same"); }
 });
 
 test("downloads of scores, attendance and money agree with the pages, term by term", async () => {

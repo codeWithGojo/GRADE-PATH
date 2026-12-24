@@ -143,8 +143,7 @@
     if (field || cells.length) endRow();
     return rows;
   }
-  /* Text that starts like a formula gets an apostrophe, so a spreadsheet shows it instead of running it. clean() takes it off again. */
-  const writeCsv = rows => "\ufeff" + rows.map(r => r.map(v => { const s = String(v ?? ""), safe = typeof v !== "number" && /^[=+\-@\t\r]/.test(s) ? "'" + s : s; return '"' + safe.replace(/"/g, '""') + '"'; }).join(",")).join("\r\n");
+  /* Our own CSV downloads put an apostrophe before text that starts like a formula (saveCsv in workspace-kit.js). This takes it off again. */
   const clean = value => String(value ?? "").replace(/^'(?=[=+\-@\t\r])/, "").replace(/[\s\u00a0]+/g, " ").trim();
 
   /* Any file or pasted text to [{ name, rows: [{ line, cells }] }]. The file's own first bytes decide what it is, not its name. */
@@ -171,6 +170,6 @@
       rows: body.map(r => ({ line: r.line, ...Object.fromEntries(Object.entries(at).map(([key, i]) => [key, clean(r.cells[i])])) })).filter(r => Object.keys(at).some(k => r[k])) };
   }
 
-  const api = { read, readCsv, writeCsv, writeXlsx, match, clean, serialDate };
+  const api = { read, readCsv, writeXlsx, match, clean, serialDate };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.GradePathSheets = api;
 })(globalThis);

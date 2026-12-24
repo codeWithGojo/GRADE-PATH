@@ -56,7 +56,7 @@ test("CSV: quotes, separators, line numbers, encodings, and the apostrophe put o
   assert.deepEqual(S.readCsv('\ufeffNo,Name\r\n1,"Obi, ""Ada"""\r\n\r\n"2","two\nlines"\r\n3,x'), [{ line: 1, cells: ["No", "Name"] }, { line: 2, cells: ["1", 'Obi, "Ada"'] }, { line: 4, cells: ["2", "two\nlines"] }, { line: 6, cells: ["3", "x"] }]);
   assert.deepEqual(S.readCsv('No;"Name, all";Class\n1;x')[1].cells, ["1", "x"]); assert.deepEqual(S.readCsv("No\tName\n1\tx, y")[1].cells, ["1", "x, y"]); assert.deepEqual(S.readCsv("sep=;\r\nNo;Name")[0].cells, ["No", "Name"]);
   assert.equal((await S.read(Uint8Array.from([0x4a, 0x6f, 0x73, 0xe9])))[0].rows[0].cells[0], "José"); assert.equal((await S.read(new Uint8Array(Buffer.from("\ufeffAdé", "utf16le"))))[0].rows[0].cells[0], "Adé");
-  const back = S.readCsv(S.writeCsv([["+2348012345678", "-x", "=1+1", -5, "O'Neil"]]))[0].cells; assert.deepEqual(back, ["'+2348012345678", "'-x", "'=1+1", "-5", "O'Neil"]); assert.deepEqual(back.map(S.clean), ["+2348012345678", "-x", "=1+1", "-5", "O'Neil"]);
+  assert.deepEqual(S.readCsv('"\'+2348012345678","\'-x","\'=1+1","-5","O\'Neil"')[0].cells.map(S.clean), ["+2348012345678", "-x", "=1+1", "-5", "O'Neil"]);
 });
 
 test("headings are matched loosely, blank rows skipped, and extra or missing columns named", () => {

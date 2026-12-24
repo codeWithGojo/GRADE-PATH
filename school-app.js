@@ -16,7 +16,7 @@
     ["Documents", ["documents", "my-documents"]],
     ["Staff", ["staff", { id: "invites", label: "Invite staff", in: "sa-staff-section" }, "roles", "leave", "payroll", "payslips"]],
     ["Communication", ["messages", { id: "news", label: "Announcements", in: "pg-news-section" }]],
-    ["School", [{ id: "terms", label: "Year and terms", in: "sa-year" }, { id: "classes", label: "Classes and subjects", in: "sa-classes-section" }, "campuses", "setup", "look", "activity", "plan", "organisation", { id: "groups", label: "Groups of schools", in: "organisations" }, { id: "join", label: "Join a school", in: "join-school" }, { id: "help", label: "Help", in: "help-desk" }]]
+    ["School", [{ id: "terms", label: "Year and terms", in: "sa-year" }, { id: "classes", label: "Classes and subjects", in: "sa-classes-section" }, "campuses", "setup", "look", "import-export", "activity", "plan", "organisation", { id: "groups", label: "Groups of schools", in: "organisations" }, { id: "join", label: "Join a school", in: "join-school" }, { id: "help", label: "Help", in: "help-desk" }]]
   ];
   const NAMES = { students: "Student profiles" }, FIXED = ["today", "setup", "look"], WITH_TERM = ["scores", "results", "insights", "grading"];
   let items = [], open = null, school = null, look = { design: null, menu: { hidden: [], start: "today" } }, api = null, host = null, panel = null, turn = 0;

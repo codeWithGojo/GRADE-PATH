@@ -251,7 +251,7 @@
       }));
       const invites = (await api(path("/invites"))).invites.filter(i => !i.acceptedAt && !i.revokedAt && i.expiresAt > Date.now());
       $("sa-invites").replaceChildren(...invites.map(i => {
-        const item = node("li", "Invited " + i.email + " as " + roleName(i) + (many && i.campusId ? " at " + campusName(i.campusId) : "") + " · expires " + when(i.expiresAt) + " ");
+        const item = node("li", "Invited " + (i.name ? i.name + ", " : "") + i.email + " as " + roleName(i) + (many && i.campusId ? " at " + campusName(i.campusId) : "") + " · expires " + when(i.expiresAt) + " ");
         item.append(button("Cancel invite", () => act(() => api(path("/invites/" + i.id + "/revoke"), "POST", {}), "Invite cancelled.")));
         return item;
       }));
@@ -291,14 +291,6 @@
     find.oninput = () => draw(50); draw(50);
   }
 
-  /* Pasted lines: admission no, full name, class[, gender]. Commas or tabs (from Excel). */
-  function parseBulk(text) {
-    return text.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line => {
-      const [admissionNo = "", fullName = "", className = "", gender = ""] = line.split(line.includes("\t") ? "\t" : ",").map(part => part.trim());
-      return { admissionNo, fullName, className, gender };
-    });
-  }
-
   const submit = (id, work) => $(id).addEventListener("submit", event => { event.preventDefault(); work(); });
   submit("sa-session-form", () => act(async () => { await api(path("/sessions"), "POST", { name: $("sa-session-name").value.trim() }); $("sa-session-name").value = ""; }, "Session added. Now add its terms."));
   submit("sa-term-form", () => act(() => api(path("/terms"), "POST", { sessionId: $("sa-term-session").value, number: Number($("sa-term-number").value),
@@ -315,11 +307,6 @@
     await api(path("/students"), "POST", { admissionNo: $("sa-student-adm").value, fullName: $("sa-student-name").value, gender: $("sa-student-gender").value, classId: $("sa-student-class").value, campusId: $("sa-student-campus").value });
     $("sa-student-adm").value = ""; $("sa-student-name").value = ""; $("sa-student-adm").focus();
   }, "Student added."));
-  submit("sa-bulk-form", () => {
-    const list = parseBulk($("sa-bulk").value);
-    if (!list.length) { say("Paste at least one line.", "error"); return; }
-    act(async () => { const added = await api(path("/students"), "POST", { students: list, campusId: $("sa-student-campus").value }); $("sa-bulk").value = ""; say(added.added + " students added.", "success"); });
-  });
   submit("sa-invite-form", async () => {
     try {
       const email = $("sa-invite-email").value.trim();

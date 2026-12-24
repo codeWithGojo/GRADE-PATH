@@ -23,6 +23,8 @@
   <script src="/approvals-ui.js" defer></script>
   <script src="/programmes-ui.js" defer></script>
   <script src="/documents-ui.js" defer></script>
+  <script src="/sheets.js" defer></script>
+  <script src="/import-ui.js" defer></script>
   <script src="/finance-ui.js" defer></script>
   <script src="/accounting-ui.js" defer></script>
   <script src="/people-ui.js" defer></script>
@@ -133,12 +135,7 @@
                     <label class="field">Class <select id="sa-student-class"></select></label>
                     <button type="submit">Add student</button>
                   </form>
-                  <form id="sa-bulk-form" novalidate>
-                    <label class="field">Or paste a list, one student per line: admission no, full name, class (gender optional, 4th)
-                      <textarea id="sa-bulk" rows="4" spellcheck="false" placeholder="GSS/2026/001, Ada Obi, SS1 Blue, F"></textarea></label>
-                    <button type="submit">Add these students</button>
-                    <p class="help">Nothing is saved if any line has a problem; the message says which line. Copy columns from Excel and separate them with commas or tabs.</p>
-                  </form>
+                  <p class="help">A whole list? <a href="#import-export">Import it from Excel or CSV</a>.</p>
                 </details>
                 <div class="inline-form"><label class="field">Find a student <input id="sa-student-find" type="search" autocomplete="off" placeholder="Name or admission number"></label> <label class="field">Show <select id="sa-student-filter"></select></label></div>
                 <div class="table-wrap"><table id="sa-student-table"><thead><tr><th>Admission no.</th><th>Name</th><th>Class</th><th></th></tr></thead><tbody></tbody></table></div>
@@ -272,6 +269,7 @@
                   <label class="field" id="sa-invite-campus-field" hidden>Campus <select id="sa-invite-campus"></select></label>
                   <button type="submit">Invite</button>
                 </form>
+                <p class="help">Many at once? <a href="#import-export">Import a staff list</a>.</p>
                 <p id="sa-invite-code" class="notice" hidden></p>
                 <ul id="sa-staff" class="list"></ul>
                 <ul id="sa-invites" class="list"></ul>
