@@ -1,6 +1,6 @@
 # How the pages load
 
-Built on `feat/phase-18-faster-loading`, 24 Dec 2026. No database change. Not live yet.
+Built on `feat/phase-18-faster-loading`, 24 Dec 2026. No database change. Live since 24 Dec 2026 (`main` = `e881aab`).
 
 ## The problem
 Each student page asked for 56 script files and 8 stylesheets one by one, and nothing worked until the last script came.
@@ -28,7 +28,14 @@ A phone-sized first visit with 50 KB a second and 0.3 s delay per request, simul
 
 School Box online: scripts ready after 3.3 s, was 4.3 s. The font and the long reading still come later, so a whole first visit downloads only a little less than before.
 
+## Live site (24 Dec 2026)
+- On the merged code: 446 site tests, lint, build, the 23-page smoke check and 4 browser scripts passed. The school app script first stopped with `ERR_NETWORK_IO_SUSPENDED`, which the browser reports when the PC sleeps; run alone it passed twice.
+- GitHub shows both Vercel deployments succeeded. All 25 site files and 3 Super Admin files compared match the build (`sw.js` apart from its cache name).
+- From this PC, one visit each: Practice ready after 1.5 s (16.6 s before the release). Home ready after 6.7 s (14.1 s before), of which 3.7 s was waiting for the server's first reply. The connection varies, so these are not a like-for-like test. By then 8 to 10 files, 350 KB, had come; before it was 72 files, 695 KB.
+- Eight pages open at 360 px with no page errors and nothing too wide. History shows its 53 stories, the text font arrives, and Formulas, Practice and the home page open offline once the offline copy is saved (about 12 s into a first visit).
+- Made-up sign-ins are refused on both sites. Not checked: a real sign-in.
+
 ## Limits
-- Simulated, not real phones or the live site. Measure again there after release.
+- The table is simulated. Not yet timed on a real phone.
 - Losing `app-tools.js` now loses all of those tools until a refresh, where before one lost file lost one tool.
 - The website build inside School Box and GradePath Student changes when their installers are next built.
