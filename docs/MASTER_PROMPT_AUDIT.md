@@ -13,7 +13,7 @@ the pages and the migrations found nothing. School features are live but switche
 | 4 | 10 | **Global search** across what a person may see | Live since 24 Dec 2026, school accounts off (`docs/SEARCH.md`) |
 | 5 | 5.3 | **Import and export**: students and staff from Excel or CSV with a preview, duplicate checks, an error report and safe updates; downloads by role, or everything in one file (`docs/IMPORT_EXPORT.md`). Live since 24 Dec 2026, hidden until school accounts are on. No import of classes, scores, fees or parents | Done, with limits |
 | 6 | 12.7, 12.8 | Growth, use and retention over time in Super Admin; the value before a change in the activity log (`docs/GROWTH_AND_HISTORY.md`). Live since 24 Dec 2026 | Done, with limits |
-| 7 | 5.4, 6.1 | School trends over time; fees by programme (`docs/TRENDS.md`) | Built, not live |
+| 7 | 5.4, 6.1 | School trends over time; fees by programme (`docs/TRENDS.md`) | Live since 24 Dec 2026, school accounts off |
 | 8 | 10, 11 | Notification choices for staff (guardians have one); rearranging Today | Partly |
 | 9 | 12.3 | An "under review" step for new schools (pending, active, rejected, suspended and closed exist) | Partly |
 | 10 | 12.4, 14 | Basic, Professional and Enterprise: the machinery works; prices are the owner's | Blocked |

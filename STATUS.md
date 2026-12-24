@@ -24,7 +24,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Phase 12: search, and one design everywhere | Built and tested on `feat/phase-12-global-search`; live since 24 Dec 2026 | `docs/SEARCH.md`, `docs/DESIGN.md` |
 | Phase 13: import and export (Excel and CSV) | Built and tested on `feat/phase-13-import-export` (migration 027); live since 24 Dec 2026, hidden until school accounts are on | `docs/IMPORT_EXPORT.md` |
 | Phase 14: growth in Super Admin, old values in the activity logs | Built and tested on `feat/phase-14-growth-and-history` (no migration); live since 24 Dec 2026, the school log hidden until school accounts are on |
-| Phase 15: school trends, fees by programme | Built and tested on `feat/phase-15-school-trends` (no migration); not merged, not live | `docs/TRENDS.md` | `docs/GROWTH_AND_HISTORY.md` |
+| Phase 15: school trends, fees by programme | Built and tested on `feat/phase-15-school-trends` (no migration); live since 24 Dec 2026, hidden until school accounts are on | `docs/TRENDS.md` | `docs/GROWTH_AND_HISTORY.md` |
 | Phase 7: release | Released 24 Dec 2026; a real sign-in is still to be checked | `docs/RELEASE_020_023.md`, `docs/COMPLETION_REPORT.md` |
 
 ## Study notes, School Box 0.3.2, GradePath Student and school branding (branch `feat/study-notes`, merged and live)
