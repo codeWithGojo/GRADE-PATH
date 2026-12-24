@@ -36,7 +36,7 @@
       const decide = j => e => { const note = window.prompt("Why are you rejecting this?"); if (note) act(line, () => api("journals/" + j.id + "/decision", "POST", { decision: "reject", note }), "Rejected.", e.currentTarget).then(again); };
       const undo = j => e => { const memo = window.prompt("Why should this be reversed?"); if (memo) act(line, () => api("journals", "POST", { reverses: j.id, memo }), "Sent. Someone else approves it.", e.currentTarget).then(again); };
       return table([["Journal", j => [bold(j.memo), small([j.number, date(j.day), j.reverses && "reverses " + j.reverses].filter(Boolean).join(" · ")), j.note ? small(j.note) : "", j.can.why ? small(j.can.why) : ""]],
-        ["Lines", j => h("ul", { className: "ws-list" }, j.lines.map(l => h("li", {}, (l.debit ? "Debit " : "Credit ") + l.code + " " + l.name + ", " + money(l.debit || l.credit))))],
+        ["Lines", j => h("ul", { className: "ws-list sb-lines" }, j.lines.map(l => h("li", {}, (l.debit ? "Debit " : "Credit ") + l.code + " " + l.name + ", " + money(l.debit || l.credit))))],
         ["Asked by", j => [j.askedBy, small(when(j.askedAt))]], ["State", j => [tag(j.reversed && j.status === "approved" ? "reversed" : STATE[j.status], j.status === "pending" ? "accent" : ""), j.decidedBy ? small("by " + j.decidedBy) : ""]],
         ["", j => [j.can.approve && button("Approve", e => act(line, () => api("journals/" + j.id + "/decision", "POST", { decision: "approve" }), "Approved.", e.currentTarget).then(again), "primary"), j.can.approve && button("Reject", decide(j)),
           j.can.cancel && button("Cancel", e => act(line, () => api("journals/" + j.id + "/cancel", "POST", {}), "Cancelled.", e.currentTarget).then(again), "quiet"), j.can.reverse && button("Reverse", undo(j), "quiet")].filter(Boolean)]], list, { caption, empty: "No journals yet." });
@@ -56,7 +56,7 @@
       const list = h("div", {}), say = status(); let search = "", offset = 0;
       const load = () => act(say, async () => {
         const r = await api("ledger-entries?limit=25&offset=" + offset + "&q=" + encodeURIComponent(search)), turn = (text, by) => button(text, () => { offset += by; load(); }, "quiet");
-        list.replaceChildren(table([["Date", e => [date(e.day), e.happenedOn !== e.day ? small("happened " + date(e.happenedOn)) : ""]], ["Entry", e => [e.memo, small(e.kind)]], ["Lines", e => h("ul", { className: "ws-list" }, e.lines.map(l => h("li", {}, (l.debit ? "Debit " : "Credit ") + l.name + ", " + money(l.debit || l.credit))))], ["Amount", e => money(e.total), { num: 1 }]], r.entries, { caption: "Every entry", empty: "Nothing found." }),
+        list.replaceChildren(table([["Date", e => [date(e.day), e.happenedOn !== e.day ? small("happened " + date(e.happenedOn)) : ""]], ["Entry", e => [e.memo, small(e.kind)]], ["Lines", e => h("ul", { className: "ws-list sb-lines" }, e.lines.map(l => h("li", {}, (l.debit ? "Debit " : "Credit ") + l.name + ", " + money(l.debit || l.credit))))], ["Amount", e => money(e.total), { num: 1 }]], r.entries, { caption: "Every entry", empty: "Nothing found." }),
           h("div", { className: "actions" }, [offset > 0 && turn("Newer", -25), offset + 25 < r.total && turn("Older", 25)].filter(Boolean)));
       }, "");
       const part = more("Every entry", h("p", { className: "help" }, "Each invoice, payment, refund, discount, expense, other income and paid payroll writes its own. An entry never changes; a mistake is put right by another entry."),

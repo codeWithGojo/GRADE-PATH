@@ -2,7 +2,18 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: memberships and accounts made private (24 Dec 2026)
+## Latest checkpoint: school accounting built (24 Dec 2026)
+- **Branch:** `feat/phase-9-accounting`, cut from `feat/phase-8-membership-privacy`. Pushed, not merged. Production is still at 024.
+- **Done:** migration 025, `server/accounting.mjs`, `accounting-ui.js`: books that write themselves from the school's money records, journals with a second person,
+  four statements, closing and reopening. Optional module, off until the owner opens the books. New role: Bookkeeper. Details and limits: `docs/ACCOUNTING.md`.
+- **Checked:** 372 site tests, lint, build, all 10 browser scripts, the undo. Billing 400 students took 6.6 s before the books opened and 7.1 s after.
+- **Not checked:** Neon, and several people recording money at once (this PC's test database has one connection).
+- **Trap handled:** in SQL, a missing value compared with a list is neither true nor false; journals between two school-made accounts were refused until that was covered.
+- **Seen, not changed:** billing is one student at a time, so 2,000 students in one go takes about 28 s here, with or without accounting.
+- **Exact next step:** with the owner's yes, rehearse 025 on `rehearse-014-015-20261223`, including two people recording at once. Then backup, production and merge, each with its own yes.
+  Neon is at its 10-branch limit, so a new backup needs an old one deleted, which the owner decides.
+
+## Earlier checkpoint: memberships and accounts made private (24 Dec 2026)
 - **Branch:** `feat/phase-8-membership-privacy`, cut from `feat/phase-7-release`. Merged into `main` and live.
 - **Done:** migration 024. Only staff of a school can list who works there. An account is visible to its owner, to people of the same school, centre or organisation, to GradePath
   staff, and to sign-in itself; nobody changes accounts from inside a school. Outsiders can no longer add themselves to a school as a parent or student in raw SQL.
@@ -17,7 +28,6 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **In production (24 Dec 2026):** `pre-010-20261223` deleted at the owner's request, backup `pre-024-20261224` made and checked, 024 applied and checked.
 - **Live (24 Dec 2026):** `main` `39a1952`, both Vercel projects, checked (`docs/RELEASE_024.md`). `GRADEPATH_SCHOOLS` was not touched.
 - **Open, needs the owner:** a real sign-in on both sites, and that Super Admin's Health page shows 24.
-- **Exact next step:** double-entry accounting (`docs/MASTER_PROMPT_AUDIT.md`, row 1) on its own branch, `feat/phase-9-accounting`, once the owner says so.
 
 ## Earlier checkpoint: GradePath 2.0, Phase 7 released (24 Dec 2026)
 - **Branch:** `feat/phase-7-release`, cut from `feat/phase-6-quality`. It holds every branch since 3d. Documents only on top of Phase 6.
