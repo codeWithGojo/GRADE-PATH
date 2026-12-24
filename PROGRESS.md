@@ -7,11 +7,12 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Done:** migration 025, `server/accounting.mjs`, `accounting-ui.js`: books that write themselves from the school's money records, journals with a second person,
   four statements, closing and reopening. Optional module, off until the owner opens the books. New role: Bookkeeper. Details and limits: `docs/ACCOUNTING.md`.
 - **Checked:** 372 site tests, lint, build, all 10 browser scripts, the undo. Billing 400 students took 6.6 s before the books opened and 7.1 s after.
-- **Not checked:** Neon, and several people recording money at once (this PC's test database has one connection).
+- **Rehearsed on Neon (24 Dec 2026):** 025 applied to `rehearse-014-015-20261223`, checked, undo proved (`docs/RELEASE_025.md`).
+- **Not checked:** two people recording at the same moment, on any database.
 - **Trap handled:** in SQL, a missing value compared with a list is neither true nor false; journals between two school-made accounts were refused until that was covered.
 - **Seen, not changed:** billing is one student at a time, so 2,000 students in one go takes about 28 s here, with or without accounting.
-- **Exact next step:** with the owner's yes, rehearse 025 on `rehearse-014-015-20261223`, including two people recording at once. Then backup, production and merge, each with its own yes.
-  Neon is at its 10-branch limit, so a new backup needs an old one deleted, which the owner decides.
+- **Exact next step:** the owner signs in to Neon in the browser pane; run one SQL page and the connector together on the copy (one records a payment and waits, the
+  other opens or closes the books). Then backup (an old branch must go first, the owner chooses), production and merge, each with its own yes.
 
 ## Earlier checkpoint: memberships and accounts made private (24 Dec 2026)
 - **Branch:** `feat/phase-8-membership-privacy`, cut from `feat/phase-7-release`. Merged into `main` and live.
