@@ -369,6 +369,7 @@ legend { font-weight: 600; font-size: var(--text-sm); padding: 0 4px; }
 .exam-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .exam-tabs button { background: transparent; border-radius: var(--radius-pill); }
 .exam-tabs button[aria-pressed="true"] { color: var(--on-accent); border-color: var(--accent); background: var(--accent); }
+.ws [role="group"] > button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .exam-subject .fields { margin-bottom: 0; }
 .exam-invitation { background: var(--chrome); color: var(--chrome-ink); border-color: var(--chrome); }
 .exam-invitation .secondary { color: var(--chrome-muted); }

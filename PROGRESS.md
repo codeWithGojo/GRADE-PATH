@@ -2,7 +2,16 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: search, the noticed issues, and one design everywhere (24 Dec 2026)
+## Latest checkpoint: import and export built (24 Dec 2026)
+- **Branch:** `feat/phase-13-import-export`, cut from `fix/phone-switch-highlight` (whose code is live). Not merged, not live. Needs migration 027, which is on no Neon database yet.
+- **Done:** students and staff from Excel or CSV with a preview, problems by row, and safe updates; staff invites carry the person's record; downloads by role in Excel or CSV, or all in one file. It replaces the paste box on Students.
+  Details and limits: `docs/IMPORT_EXPORT.md`.
+- **Checked:** 420 site tests (15 new), 87 School Box tests (1 skipped: it needs a display), lint, build, all 15 browser scripts (`e2e-import.mjs` is new), the undo of 027. **Not checked:** 027 on Neon; the files in Excel itself (it would not run unattended here).
+- **Exact next step:** with the owner's yes, rehearse 027 on the Neon copy `rehearse-014-015-20261223`. Then ask again before a backup and production (the branch limit is full, so an old backup would have to go), and before merging. 027 must be in production before this code.
+- **Open question:** rehearse 027 on the copy?
+- **Waiting for the owner:** a real sign-in on both sites, and that Super Admin's Health shows 26; opening a downloaded file in Excel once.
+
+## Earlier checkpoint: search, the noticed issues, and one design everywhere (24 Dec 2026)
 - **Branch:** `feat/phase-12-global-search`, cut from `feat/phase-11-document-centre`. Merged and live since 24 Dec 2026. No database change of its own, but it needs migration 026, which is in production since 24 Dec 2026.
 - **Done:** search (`docs/SEARCH.md`). Billing 2,000 students takes 14 s instead of 50 s. Parents are told when a document is shared. Page names in help text match the menu.
   The owner's design list and seven pictures applied to School Box online, teacher, student and parent pages: rules and what is not done in `docs/DESIGN.md`.
