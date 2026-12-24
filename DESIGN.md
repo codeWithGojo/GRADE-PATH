@@ -55,12 +55,18 @@ was installed. The other inspiration sites were not studied in detail.
 They keep the site's red, black and warm white tokens and share one toolkit, `workspace-kit.js`, styled by the `ws-` classes in
 `styles.css`.
 
-- **One card, tabs by task.** Tabs follow the person's role and duties. They wrap on desktop and scroll on phones; arrow keys work.
+- **One card, tabs by task.** Tabs (the menu in School Box online) follow the person's role and duties. They wrap on desktop and scroll on phones; arrow keys work.
 - **Reading first.** Numbers and lists come first. Forms sit closed under the list they change.
 - **Actions report back** beside the button, and a button can't be pressed twice while it works.
 - **One-time codes** appear once, in large mono type, with Copy.
 - **During an exam** the menu, tutor and page heading are hidden. Only the question, clock, save state and question grid remain.
 - `node scripts/e2e-institutions.mjs <folder>` and `node scripts/e2e-university.mjs <folder>` run every screen and take the pictures.
+
+## School Box online
+
+`/school` has its own look, taken from School Box for Windows, not from the student site: neutral surfaces, ink buttons, no display font. The school's colour
+appears only on its badge and beside the open page in the menu. One page shows at a time, its title is the page heading, and the menu becomes a full-screen
+list on phones. Rules are in `school-app.css`; the menu order is the `GROUPS` list in `school-app.js`.
 
 ## Logo
 

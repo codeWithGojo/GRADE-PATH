@@ -3,7 +3,7 @@
 // request itself and refuses one that its asker approves, so these functions mostly explain and present.
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
-import { rows, one, num, text, guarded, day, lagosDay, kobo, page, EMAIL } from "./school-kit.mjs";
+import { rows, one, num, text, guarded, day, lagosDay, kobo, page, EMAIL, staffName as NAME } from "./school-kit.mjs";
 import { METHODS } from "./school-finance.mjs";
 
 const KINDS = ["reversal", "refund", "discount", "scholarship", "expense"];
@@ -27,9 +27,8 @@ const CONFLICTS = ["finance_requests_two_people", "finance_already_reversed", "f
 const kept = (work, options = {}) => guarded(work, { rules: RULES, missing: "Something this refers to isn't in this school.", ...options })
   .catch(error => { if (error instanceof AppError && error.status === 400 && CONFLICTS.includes(error.message)) error.status = 409; throw error; });
 
-export function createFinanceOffice(kit) {
+export function createFinanceOffice(kit, { salariesPaid = async () => null } = {}) {
   const { now, newId } = kit, run = kit.withPermission;
-  const NAME = id => sql`(SELECT coalesce(nullif(p.full_name, ''), nullif(u.display_name, ''), 'Staff member') FROM gradepath.users u LEFT JOIN gradepath.staff_profiles p ON p.user_id = u.id AND p.school_id = gradepath.tenant_school() WHERE u.id = ${id})`;
   const LIST = sql`SELECT r.*, r.paid_on::text AS paid_day, k.name AS campus, ${NAME(sql`r.requested_by`)} AS asker, ${NAME(sql`r.decided_by`)} AS decider, s.full_name, c.name AS category, v.name AS vendor,
       i.number AS invoice, p.receipt_number AS receipt, o.receipt_number AS income_receipt, x.number AS expense_number
     FROM gradepath.finance_requests r JOIN gradepath.campuses k ON k.id = r.campus_id LEFT JOIN gradepath.students s ON s.id = r.student_id LEFT JOIN gradepath.finance_categories c ON c.id = r.category_id
@@ -209,7 +208,10 @@ export function createFinanceOffice(kit) {
     if (from > to) throw new AppError(400, "The first day is after the last day.");
     if (campusId && !access.covers("finance.report", campusId, null)) throw new AppError(403, "You can only see your own campus.");
     const owed = await one(tx, sql`SELECT coalesce(sum(r.amount_kobo), 0)::bigint AS n FROM gradepath.finance_requests r WHERE r.kind = 'expense' AND r.status = 'approved' AND r.paid_at IS NULL AND (${campusId} = '' OR r.campus_id = ${campusId})`);
-    return { from, to, wholeSchool: !campusId && access.wide("finance.report"), ...await totals(tx, from, to, campusId), toPay: num(owed.n) };
+    const t = await totals(tx, from, to, campusId);
+    // Salaries are for the whole school, and only for people who may see salaries. Everyone else is told they are missing.
+    const salaries = campusId ? null : await salariesPaid(tx, access, from, to), paid = salaries ?? 0;
+    return { from, to, wholeSchool: !campusId && access.wide("finance.report"), ...t, totalOut: t.totalOut + paid, net: t.net - paid, salaries, toPay: num(owed.n) };
   });
   const budgets = (user, schoolId) => run(user, schoolId, ["finance.budget", "finance.report"], async (tx, roles, access) => ({
     canSet: access.wide("finance.budget"),

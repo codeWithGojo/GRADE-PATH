@@ -2,7 +2,55 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: GradePath 2.0, Phase 4 Super Admin (24 Dec 2026)
+## Latest checkpoint: GradePath 2.0, Phase 7 release, prepared only (24 Dec 2026)
+- **Branch:** `feat/phase-7-release`, cut from `feat/phase-6-quality`. It holds every branch since 3d. Documents only on top of Phase 6.
+- **Done:** the release plan (`docs/RELEASE_020_023.md`) and the completion report (`docs/COMPLETION_REPORT.md`: 27 of 39 features fully built).
+  Today's live code was tested against a database at 023: only school features and version checks fail, so the database can safely go first.
+- **Rehearsed on Neon (24 Dec 2026):** `upgrade-verify-20261222` deleted at the owner's request; 020 to 023 applied to the rehearsal copy, checked, and the way back proved.
+- **In production (24 Dec 2026):** backup `pre-020-20261224`, then 020 to 023 applied and checked. The live code is still `main` `2208447`. Keep `GRADEPATH_SCHOOLS` unset.
+- **Not done, needs the owner:** the merge into `main`, which deploys the site and Super Admin.
+- **Open:** raw SQL can still list a school's memberships, and `users` has no row rules (`docs/RELEASE_020_023.md`). Many people at once on Neon is not measured.
+- **Exact next step:** with the owner's yes, step 6 of the release plan (merge `feat/phase-7-release` into `main`), then step 7 (check the live site).
+
+## Earlier checkpoint: GradePath 2.0, Phase 6 quality (24 Dec 2026)
+- **Branch:** `feat/phase-6-quality`, cut from `feat/phase-5-jamb`. Not merged, not live.
+- **Done:** the database itself refuses anyone who doesn't belong to a school (finding 13, migration 023); a permanent test over every school table and role;
+  a load check with 2,000 students, and the slow pages fixed; accessibility checks; School Box's updater dependency (finding 11). See `docs/QUALITY_REPORT.md`.
+- **Checked:** 355 site tests, 87 School Box tests, lint, both builds, all 9 browser scripts. **Not checked:** Neon, Vercel, a real screen reader, a real phone.
+- **Good to know:** the browser scripts need Playwright, which isn't in any package file, so `npm install` in `school-box` removes it. Put it back there with
+  `npm install --no-save --ignore-scripts playwright@1.65.1`, the version that matches the browser already on this PC. Accessibility checks also need axe-core, see `scripts/axe.mjs`.
+- **Exact next step:** Phase 7 release preparation on `feat/phase-7-release`.
+
+## Earlier checkpoint: GradePath 2.0, Phase 5 JAMB for schools (24 Dec 2026)
+- **Branch:** `feat/phase-5-jamb`, cut from `feat/phase-3e-school-app`. Not merged, not live.
+- **Done:** candidates and their subjects, scheduled online mocks marked on the server, class comparison with School Box mocks beside them, a JAMB tab for students
+  and parents. See `docs/JAMB_SCHOOLS.md`. Students' own practice is unchanged and private.
+- **Fixed:** the Vercel gateway now passes on the student and parent Courses pages (404 on the live site until this is merged), with a test over every school, student and parent route.
+- **Database:** migration 022 is tested on PGlite, up and down. **Not in production.** 020, 021, 022 in that order, before this code.
+- **Checked:** lint 254 files, build, 351 site tests, and `e2e-jamb`, `-institutions` (CBT centres share the exam screen), `-school-app`. **Not checked:** Neon, load, screen readers.
+- **Open:** online mocks have 76 to 86 questions, not 180, until a teacher approves more.
+- **Exact next step:** Phase 6 quality on `feat/phase-6-quality`.
+
+## Earlier checkpoint: GradePath 2.0, Phase 3e School Box online (24 Dec 2026)
+- **Branch:** `feat/phase-3e-school-app`, cut from `feat/phase-3d-payroll`. Not merged, not live.
+- **Done:** the staff app at `/school`: own sign-in, menu by role with an address for each page, "Waiting for you" on Today, pinned pages, a school-wide menu,
+  and the school's badge, colour and logo. The staff screens moved off the student site. See `docs/SCHOOL_BOX_ONLINE.md`.
+- **Database:** migration 021 (the plan said none) is tested on PGlite, up and down. **Not in production.** 020 then 021 must go in before this code. JAMB takes 022.
+- **Checked:** lint 248 files, build, 344 site tests, and seven browser scripts (`e2e-school-app`, `-approvals`, `-finance`, `-institutions`, `-payroll`,
+  `-super-admin`, `-university`). **Not checked:** Neon, load, screen readers.
+- **Found:** the Vercel gateway doesn't pass on the student and parent Courses pages, so those pages fail on the live site. To be fixed with Phase 5.
+- **Exact next step:** Phase 5 JAMB on `feat/phase-5-jamb` (migration 022).
+
+## Earlier checkpoint: GradePath 2.0, Phase 3d staff and payroll (24 Dec 2026)
+- **Branch:** `feat/phase-3d-payroll`. Not merged, not live.
+- **Done:** staff leave, teaching workload, salaries, payroll and payslips; a Payroll Officer role; two optional modules. See `docs/STAFF_AND_PAYROLL.md`.
+- **Database:** migration 020 is tested on PGlite, up and down. **Not in production and not rehearsed on Neon.** It must go in before this code. The Neon project is at
+  its 10-branch limit, so one old branch has to be freed before a backup (ask the owner).
+- **Checked:** lint 241 files, build, 337 site tests, `e2e-payroll` and `e2e-finance`. **Not checked:** Neon, load, screen readers.
+- **Overnight, at the owner's request ("build all and don't stop till you are done"):** the remaining phases follow, each on its own branch cut from the one before.
+- **Exact next step:** Phase 3e, the School Box online app, on `feat/phase-3e-school-app`.
+
+## Earlier checkpoint: GradePath 2.0, Phase 4 Super Admin (24 Dec 2026)
 - **Branch:** `feat/phase-4-super-admin`, cut from `feat/phase-3c-finance`. **Merged into `main` (`ae4d9de`) with 3a to 3c and live on 24 Dec** at the owner's request. The separate Super Admin app is not deployed. Built before 3d at the owner's request.
 - **Done:** Super Admin as its own program (`admin/`, `npm run super-admin`) with its own cookie, authenticator codes, short sessions and three staff levels;
   school approval; support tickets; account suspension; announcements; modules by plan or school; health; activity log; settings. The old admin cards and
@@ -14,7 +62,7 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Checked:** lint 236 files, both builds, 328 site tests, and five browser scripts (`e2e-super-admin`, `-finance`, `-approvals`, `-institutions`, `-university`). **Not checked:** Neon, a real Vercel deployment, load, screen readers. School Box tests weren't run again (no School Box file changed).
 - **Exact next step:** Phase 3d HR and payroll on `feat/phase-3d-payroll`, cut from this branch (migration 020): leave, workload, salary structures, payroll
   periods. Only people with the salary permission can read salaries, tested in direct SQL. The bursar role doesn't get it by itself.
-- **Open:** until the Super Admin app is deployed there are no admin screens anywhere; school accounts stay off. The Vercel project `gradepath-super-admin` is linked to GitHub with folder `admin` (24 Dec) and answers at `https://project-wwpz7.vercel.app`, now running with all five settings and its own `gradepath_admin` login. Checked live: a made-up sign-in is refused (401), signed-out requests are refused (401), another site's request is refused (403). Next there: the owner's first sign-in, then remove the setup code and add a second Super Admin. All five settings are Production only; `DATABASE_URL` and `GRADEPATH_ADMIN_KEY` are saved as Secret. The setup code stays readable until the first sign-in, then it is deleted.
+- **Open:** until the Super Admin app is deployed there are no admin screens anywhere; school accounts stay off. The Vercel project `gradepath-super-admin` is linked to GitHub with folder `admin` (24 Dec) and answers at `https://project-wwpz7.vercel.app`, now running with all five settings and its own `gradepath_admin` login. Checked live: a made-up sign-in is refused (401), signed-out requests are refused (401), another site's request is refused (403). **Password only, for now (owner's decision, 24 Dec):** `GRADEPATH_ADMIN_PASSWORD_ONLY` names the owner's account, so it signs in without a phone code (branch `feat/admin-password-only`, merged as `2208447` and live; 329 site tests and the Super Admin browser script pass). **Before launch:** the owner adds an authenticator with the setup code, then delete `GRADEPATH_ADMIN_PASSWORD_ONLY` and `GRADEPATH_ADMIN_SETUP_CODE` in Vercel, redeploy, and add a second Super Admin. The owner signed in on 24 Dec. All five settings are Production only; `DATABASE_URL` and `GRADEPATH_ADMIN_KEY` are saved as Secret. The setup code stays readable until the owner adds an authenticator.
 
 ## Earlier checkpoint: GradePath 2.0, Phase 3c school finance (24 Dec 2026)
 - **Branch:** `feat/phase-3c-finance`, cut from `feat/phase-3b-results-approval`. Not merged.

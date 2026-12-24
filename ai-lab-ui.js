@@ -54,7 +54,7 @@
   function renderCode(mission) {
     const card = byId("ailab-mission");
     const code = el("figure", undefined, "ailab-code");
-    code.append(el("figcaption", "Written by an AI"), el("pre", mission.aiCode));
+    code.append(el("figcaption", "Written by an AI"), Object.assign(el("pre", mission.aiCode), { tabIndex: 0 }));
     const rows = tests[mission.id] ||= [{ args: {}, expected: "" }];
     const table = el("div", undefined, "ailab-tests");
     const draw = () => {

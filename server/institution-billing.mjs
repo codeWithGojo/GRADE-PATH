@@ -235,7 +235,7 @@ export function createInstitutionBilling(tenancy, payment, fetcher, { mailer = n
       return checkout(user, category, ownerId, input, origin);
     }
     if (invoice.checkout_url) return { url: invoice.checkout_url, reference: invoice.reference, number: invoice.number };
-    const data = await api("/transaction/initialize", { email: user.email, amount: num(invoice.amount_kobo), currency: "NGN", reference: invoice.reference, callback_url: new URL("/for-schools", origin).href, metadata: { gradepath_invoice: invoice.number } });
+    const data = await api("/transaction/initialize", { email: user.email, amount: num(invoice.amount_kobo), currency: "NGN", reference: invoice.reference, callback_url: new URL(category === "centre" ? "/cbt-centres" : "/school", origin).href, metadata: { gradepath_invoice: invoice.number } });
     if (data?.reference !== invoice.reference) throw new AppError(502, "Paystack could not confirm this payment. Try again.");
     const url = checkoutUrl(data.authorization_url);
     await platform(tx => tx.execute(sql`UPDATE gradepath.billing_invoices SET checkout_url = ${url} WHERE id = ${invoice.id} AND status = 'open'`));

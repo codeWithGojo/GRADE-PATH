@@ -78,7 +78,7 @@
       if (f.type === "select") input = h("select", { ...common, multiple: Boolean(f.multiple), size: f.multiple ? Math.min(8, Math.max(3, f.options.length)) : undefined }, f.options.map(([value, text]) => h("option", { value, selected: f.multiple ? (f.value || []).includes(value) : String(f.value ?? "") === String(value) }, text)));
       else if (f.type === "textarea") input = h("textarea", { ...common, rows: f.rows || 4, maxLength: f.max || 5000, value: f.value ?? "", placeholder: f.placeholder });
       else if (f.type === "checkbox") input = h("input", { ...common, type: "checkbox", checked: Boolean(f.value) });
-      else input = h("input", { ...common, type: f.type || "text", value: f.type === "file" ? undefined : f.value ?? "", maxLength: ["text", "email", "tel", undefined].includes(f.type) ? f.max || 200 : undefined, min: f.min, max: f.type && f.max !== undefined ? f.max : undefined, step: f.step, accept: f.accept, placeholder: f.placeholder, autocomplete: f.autocomplete || "off", inputMode: f.inputMode });
+      else input = h("input", { ...common, type: f.type || "text", autocomplete: f.autocomplete || "", value: f.type === "file" ? undefined : f.value ?? "", maxLength: ["text", "email", "tel", undefined].includes(f.type) ? f.max || 200 : undefined, min: f.min, max: f.type && f.max !== undefined ? f.max : undefined, step: f.step, accept: f.accept, placeholder: f.placeholder, autocomplete: f.autocomplete || "off", inputMode: f.inputMode });
       inputs[f.name] = input;
       if (f.type === "checkbox") return h("label", { className: "ws-check" }, input, " ", f.label);
       return h("label", { className: "field" + (f.wide ? " ws-wide" : "") }, f.label, input, f.hint ? h("span", { className: "help" }, f.hint) : null);
@@ -172,5 +172,12 @@
   const levels = kind => LEVELS.filter(([value]) => value === "OTHER" || (LEVELS_OF[kind] || /./).test(value));
   const levelName = value => LEVELS.find(([v]) => v === value)?.[1] ?? value;
 
-  window.GradePathKit = { levels, levelName, h, api, money, when, date, today, percent, words, tag, button, status, act, form, table, stats, more, heading, tabs, secret, onPage, gate, openFile, fileButtons };
+  /* Prints one part of the page and leaves the rest off the paper. */
+  function printOnly(box) {
+    box.classList.add("ac-print-target"); document.body.classList.add("ac-printing");
+    window.addEventListener("afterprint", () => { document.body.classList.remove("ac-printing"); box.classList.remove("ac-print-target"); }, { once: true });
+    window.print();
+  }
+
+  window.GradePathKit = { printOnly, levels, levelName, h, api, money, when, date, today, percent, words, tag, button, status, act, form, table, stats, more, heading, tabs, secret, onPage, gate, openFile, fileButtons };
 })();

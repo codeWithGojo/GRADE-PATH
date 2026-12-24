@@ -324,7 +324,7 @@ export function createGuardians(tenancy, academics, {
     const [invite] = await tenancy.withContext({ userId: user.id, credentialHash: digest, portal: true }, tx => rows(tx, sql`SELECT id, school_id, guardian_id, expires_at, accepted_at, revoked_at
       FROM gradepath.guardian_invites WHERE token_hash = ${digest}`));
     if (!invite || invite.accepted_at || invite.revoked_at || !(Number(invite.expires_at) > now())) throw bad();
-    return invite;
+    return { ...invite, digest };
   }
 
   async function checkIdentity(tx, user, guardian) {
@@ -339,7 +339,7 @@ export function createGuardians(tenancy, academics, {
   /* What the code is for, before consenting: the school and the children's names. Nothing else. */
   async function previewInvite(user, input = {}) {
     const invite = await inviteFor(user, input.token);
-    return tenancy.withContext({ userId: user.id, schoolId: invite.school_id, portal: true }, async tx => {
+    return tenancy.withContext({ userId: user.id, schoolId: invite.school_id, credentialHash: invite.digest, portal: true }, async tx => {
       const guardian = await one(tx, sql`SELECT id, email, status, full_name FROM gradepath.guardians WHERE id = ${invite.guardian_id}`);
       await checkIdentity(tx, user, guardian);
       const school = await one(tx, sql`SELECT name, status FROM gradepath.schools WHERE id = ${invite.school_id}`);
@@ -353,7 +353,7 @@ export function createGuardians(tenancy, academics, {
   async function acceptInvite(user, input = {}) {
     if (input.consent !== true) throw new AppError(400, "Tick the consent box to link your children.");
     const invite = await inviteFor(user, input.token);
-    return tenancy.withContext({ userId: user.id, schoolId: invite.school_id, portal: true }, async tx => {
+    return tenancy.withContext({ userId: user.id, schoolId: invite.school_id, credentialHash: invite.digest, portal: true }, async tx => {
       const guardian = await one(tx, sql`SELECT id, email, status, user_id FROM gradepath.guardians WHERE id = ${invite.guardian_id}`);
       await checkIdentity(tx, user, guardian);
       if (guardian.user_id && guardian.user_id !== user.id) throw new AppError(409, "This guardian record is already linked to another account. Contact the school.");

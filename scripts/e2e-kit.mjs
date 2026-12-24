@@ -7,6 +7,7 @@ import { mkdir } from "node:fs/promises";
 import { createApp } from "../server.mjs";
 import { settings } from "../server/config.mjs";
 import { createTenancy } from "../server/tenancy.mjs";
+import { audit } from "./axe.mjs";
 import { migratedDatabase, addUser } from "../test/helpers/pglite.mjs";
 const require = createRequire(import.meta.url);
 let playwright; try { playwright = require("playwright"); } catch { playwright = require("../school-box/node_modules/playwright"); }
@@ -38,13 +39,18 @@ async function open(who, path, options = {}) {
   page.on("dialog", d => d.accept(d.type() === "prompt" ? (d.defaultValue() || "Tested") : undefined));
   await page.goto(base + path); return page;
 }
-const shot = async (page, name) => { if (shots) await page.screenshot({ path: shots + "/" + name + ".png", fullPage: true }); };
+const shot = async (page, name) => { if (shots) await page.screenshot({ path: shots + "/" + name + ".png", fullPage: true }); await audit(page, name, problems); };
 const settle = page => page.waitForFunction(() => !document.querySelector(".ws-panel[aria-busy], [aria-busy=true]") && ![...document.querySelectorAll(".status")].some(s => s.textContent === "Working…"));
-async function tab(page, name) { await page.getByRole("tab", { name, exact: true }).first().click(); await settle(page); const bad = await page.locator(".ws .status[data-tone=error]").allTextContents(); if (bad.length) problems.push(name + ": " + bad.join(" | ")); await tidy(page, name); }
+/* A page of School Box online (its menu), or a tab anywhere else. On a phone the menu is opened first. */
+async function tab(page, name) {
+  if (await page.locator("#sb-app").count()) { if (await page.locator("#sb-menu").isVisible() && !await page.locator("#sb-nav").isVisible()) await page.locator("#sb-menu").click(); await page.locator("#sb-nav").getByRole("link", { name, exact: true }).first().click(); await page.waitForFunction(n => document.getElementById("sb-title").textContent === n, name); }
+  else await page.getByRole("tab", { name, exact: true }).first().click();
+  await settle(page); const bad = await page.locator(".ws .status[data-tone=error]").allTextContents(); if (bad.length) problems.push(name + ": " + bad.join(" | ")); await tidy(page, name); }
 const tidy = async (page, name) => { const wrong = await page.locator("#sa-status[data-tone=error]").allTextContents(); if (wrong.length) problems.push(name + ": " + wrong.join());  const found = await page.locator(".ws:visible").evaluateAll(all => all.map(e => e.innerText).join("\n").match(/^.*\b(null|undefined|NaN|\[object)\b.*$/m)?.[0]); if (found) problems.push(name + " shows: " + found); };
 const more = (page, text) => page.locator("details.ws-more", { has: page.locator("summary", { hasText: text }) }).last();
 async function openMore(page, text) { const d = more(page, text); if (!await d.evaluate(e => e.open)) await d.locator("summary").first().click(); return d; }
 async function send(scope, button) { await scope.getByRole("button", { name: button, exact: true }).first().click(); const page = scope.page(); await settle(page); const bad = await page.locator(".ws .status[data-tone=error]:visible").allTextContents(); if (bad.length) throw new Error(button + ": " + bad.join(" | ")); }
+const pages = page => page.locator("#sb-nav a").allTextContents();
 const step = text => console.log("ok  " + text);
 const overflow = async (page, name) => { const by = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (by > 1) problems.push(name + " is " + by + "px too wide on a phone"); };
 async function finish(message) {
@@ -52,4 +58,4 @@ async function finish(message) {
   if (problems.length) { console.error("\nProblems:\n" + problems.join("\n")); process.exit(1); }
   console.log("\n" + message); process.exit(0);
 }
-export { shots, charges, pg, accounts, base, call, person, problems, open, shot, settle, tab, tidy, openMore, send, step, overflow, finish };
+export { shots, charges, pg, accounts, base, call, person, problems, open, shot, settle, tab, pages, tidy, openMore, send, step, overflow, finish };

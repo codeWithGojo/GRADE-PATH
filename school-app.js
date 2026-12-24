@@ -1,0 +1,163 @@
+/* GradePath School Box online: the frame around a school's work. It draws the menu, opens one page at a time, keeps the page
+   in the address (/school#payroll), and wears the school's badge and colour. What appears depends on the person's roles and the
+   modules the school uses; hiding an item here changes the menu only, never what someone may do. */
+(function () {
+  "use strict";
+  const K = window.GradePathKit, Brand = window.GradePathBrand, $ = id => document.getElementById(id);
+  const { h, button, status, act, form, more, heading } = K;
+  /* The order of the menu. Pages made elsewhere are named by id; "in" names a part of this document. */
+  const GROUPS = [
+    ["Home", ["today", "approvals"]],
+    ["Students", [{ id: "roll", label: "Student list", in: "sa-students-section" }, "admissions", "students", "attendance", { id: "guardians", label: "Parents and guardians", in: "pg-guardians-section" }]],
+    ["Teaching", ["timetable", "calendar", "assignments", "programmes", "courses"]],
+    ["Results", [{ id: "scores", label: "Score entry", in: "ac-scores-section" }, { id: "results", label: "Results and report cards", in: "ac-results-section" }, { id: "insights", label: "Class insights", in: "in-section" }, { id: "grading", label: "Assessment and grading", in: "ac-scheme-section" }]],
+    ["Exams", ["jamb", { id: "boxes", label: "School Boxes", in: "sa-boxes" }]],
+    ["Finance", ["fees", "money"]],
+    ["Staff", ["staff", { id: "invites", label: "Invite staff", in: "sa-staff-section" }, "roles", "leave", "payroll", "payslips"]],
+    ["Communication", ["messages", { id: "news", label: "Announcements", in: "pg-news-section" }]],
+    ["School", [{ id: "terms", label: "Year and terms", in: "sa-year" }, { id: "classes", label: "Classes and subjects", in: "sa-classes-section" }, "campuses", "setup", "look", "activity", "plan", "organisation", { id: "groups", label: "Groups of schools", in: "organisations" }, { id: "join", label: "Join a school", in: "join-school" }, { id: "help", label: "Help", in: "help-desk" }]]
+  ];
+  const NAMES = { students: "Student profiles" }, FIXED = ["today", "setup", "look"], WITH_TERM = ["scores", "results", "insights", "grading"];
+  let items = [], open = null, school = null, look = { design: null, menu: { hidden: [], start: "today" } }, api = null, host = null, panel = null, turn = 0;
+
+  /* ---------- a person's own shortcuts, kept in this browser ---------- */
+  const KEY = "gradepath-school-pins";
+  const pins = () => { try { return (JSON.parse(localStorage.getItem(KEY) || "{}")[school?.id] || []).filter(id => typeof id === "string"); } catch { return []; } };
+  const savePins = list => { try { localStorage.setItem(KEY, JSON.stringify({ ...JSON.parse(localStorage.getItem(KEY) || "{}"), [school.id]: list })); } catch { /* storage is off */ } };
+
+  /* ---------- the menu ---------- */
+  const shown = item => !item.in || !$(item.in).hidden;
+  const find = id => items.find(i => i.id === id && shown(i));
+  function collect(pages) {
+    const made = new Map(pages.map(p => [p.id, p])), list = [];
+    for (const [group, ids] of GROUPS) for (const entry of ids) {
+      const item = typeof entry === "string" ? made.get(entry) : entry;
+      if (item) list.push({ ...item, label: NAMES[item.id] || item.label, group });
+      if (typeof entry === "string") made.delete(entry);
+    }
+    return [...list, ...[...made.values()].map(p => ({ ...p, group: "School" }))];
+  }
+  function drawMenu() {
+    const nav = $("sb-nav"), mine = pins(), link = i => h("a", { href: "#" + i.id, "aria-current": open === i.id ? "page" : null }, i.label);
+    const visible = items.filter(i => shown(i) && !look.menu.hidden.includes(i.id)), top = mine.map(id => visible.find(i => i.id === id)).filter(Boolean);
+    const group = (name, list, n) => list.length ? h("div", { className: "sb-group", role: "group", "aria-labelledby": "sb-g" + n }, h("p", { id: "sb-g" + n }, name), list.map(link)) : null;
+    nav.replaceChildren(...[top.length ? ["Pinned", top] : null, ...GROUPS.map(([name]) => [name, visible.filter(i => i.group === name && !top.includes(i))])].filter(Boolean).map(([name, list], n) => group(name, list, n)).filter(Boolean));
+  }
+  function closeMenu() { $("sb-app").classList.remove("open"); $("sb-menu").setAttribute("aria-expanded", "false"); }
+
+  /* ---------- opening a page ---------- */
+  function only(id) {
+    for (const part of ["school-ops", "school-admin", "organisations", "join-school", "help-desk"]) $(part).classList.toggle("sb-off", part !== id);
+  }
+  async function show(id, { focus = false } = {}) {
+    const item = find(id) || find("today") || items.find(shown), mine = ++turn;
+    if (!item) return;
+    open = item.id; drawMenu(); closeMenu();
+    $("sb-title").textContent = item.label; document.title = item.label + " | " + (school?.name || "School Box");
+    if (location.hash.slice(1) !== open) history.replaceState(null, "", "#" + open);
+    if (item.in) {
+      const part = $(item.in), record = part.classList.contains("sa-section");
+      only(record ? "school-admin" : item.in);
+      if (record) {
+        for (const s of document.querySelectorAll("#sa-school > .sa-section")) { s.classList.toggle("sb-off", s !== part); if (s === part && "open" in s) s.open = true; }
+        $("ac-term-field").classList.toggle("sb-off", !WITH_TERM.includes(item.id)); $("sa-term").classList.toggle("sb-off", item.id !== "terms");
+        $("sa-status").textContent = "";
+      }
+    } else {
+      only("school-ops"); panel.setAttribute("aria-busy", "true");
+      const next = h("div", { className: "ws-stack" });
+      next.append = (...parts) => Element.prototype.append.apply(next, parts.flat().filter(Boolean)); // skip parts a role doesn't see
+      try { await item.render(next, () => show(item.id)); }
+      catch (error) {
+        const term = /current term/i.test(error.message) && find("terms"); // a new school hasn't set one yet: say where
+        next.replaceChildren(...(term ? [h("p", { className: "notice" }, "This page needs a current term. ", h("a", { href: "#terms" }, "Open Year and terms"), " to add the school year and choose one.")] : [h("p", { className: "status", role: "alert", "data-tone": "error" }, error.message), button("Try again", () => show(item.id))]));
+      }
+      if (mine !== turn) return; // a later page was opened while this one loaded
+      panel.replaceChildren(next); panel.removeAttribute("aria-busy");
+    }
+    if (focus) { $("sb-title").focus({ preventScroll: true }); window.scrollTo(0, 0); }
+  }
+  window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (id === "main") return; if (school && id !== open) show(id, { focus: true }); });
+  $("sb-nav").addEventListener("click", event => { const a = event.target.closest("a"); if (a && a.hash.slice(1) === open) { event.preventDefault(); show(open, { focus: true }); } });
+  $("sb-menu").addEventListener("click", () => $("sb-menu").setAttribute("aria-expanded", String($("sb-app").classList.toggle("open"))));
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && $("sb-app").classList.contains("open")) { closeMenu(); $("sb-menu").focus(); } });
+
+  /* Called by school-ops-ui.js once it knows the person's roles. Same shape as the kit's tabs. */
+  function menu(place, pages, detail, at) {
+    if (school?.id !== detail.id) open = null;
+    school = detail; host = place; api = (path, method, data) => K.api("/schools/" + school.id + "/" + path, method, data);
+    if (detail.wide?.includes("settings.manage")) pages = [...pages, { id: "look", label: "Badge and menu", render: lookPage }];
+    items = [...collect(pages), { id: "my-menu", label: "Edit menu", render: menuPage, group: "" }];
+    panel = h("div", { className: "ws-panel" }); host.replaceChildren(panel);
+    $("sb-edit").hidden = false;
+    paint();
+    show(at || (location.hash.length > 1 && location.hash !== "#main" ? location.hash.slice(1) : look.menu.start));
+    return { show, reload: () => show(open), current: () => open };
+  }
+  /* No school yet, or one GradePath hasn't opened: only setting up, joining and help make sense. */
+  function waiting() {
+    school = null; items = collect([]).filter(i => ["groups", "join", "help"].includes(i.id));
+    items.unshift({ id: "start", label: "Your school", in: "school-admin", group: "Home" });
+    look = { design: null, menu: { hidden: [], start: "today" } }; paint(); $("sb-edit").hidden = true;
+    for (const s of document.querySelectorAll("#school-admin .sb-off")) s.classList.remove("sb-off");
+    show(["groups", "join", "help"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "start");
+  }
+  async function loadLook(detail) {
+    try { look = await K.api("/schools/" + detail.id + "/look"); } catch { look = { design: null, menu: { hidden: [], start: "today" } }; }
+  }
+  /* Parts of the document appear once the server has said what this person may do. */
+  new MutationObserver(() => { if (items.length) drawMenu(); }).observe($("schools"), { subtree: true, attributes: true, attributeFilter: ["hidden"] });
+
+  /* ---------- the school's badge and colour ---------- */
+  const design = () => look.design?.shown ? look.design : null;
+  function paint() {
+    const d = design(), brand = $("sb-brand"), name = $("sa-pick").selectedOptions[0]?.textContent || school?.name || "";
+    const dark = document.documentElement.dataset.theme === "dark", colour = d && Brand.shades(d.colour, dark);
+    for (const [key, value] of [["--brand", colour?.accent], ["--brand-ink", colour?.ink]]) value ? document.documentElement.style.setProperty(key, value) : document.documentElement.style.removeProperty(key);
+    brand.replaceChildren(d ? Brand.badge(d) : h("img", { src: "/favicon.svg", alt: "", width: 34, height: 34 }), h("div", {}, h("strong", {}, name || "GradePath"), h("span", {}, "School Box")));
+    if (items.length) drawMenu();
+  }
+  new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  /* For the top of an invoice, payslip or report card. */
+  const badge = () => { const d = design(); return d ? Brand.badge(d) : null; };
+
+  /* ---------- badge and menu, for the whole school ---------- */
+  /* Any picture is redrawn at no more than 256 px, so it is small, and nothing hidden in the file is kept. */
+  async function shrink(file) {
+    let picture; try { picture = await createImageBitmap(file); } catch { throw new Error("Upload the logo as a PNG, JPEG or WebP picture."); }
+    const scale = Math.min(1, 256 / Math.max(picture.width, picture.height)), canvas = h("canvas", { width: Math.max(1, Math.round(picture.width * scale)), height: Math.max(1, Math.round(picture.height * scale)) });
+    canvas.getContext("2d").drawImage(picture, 0, 0, canvas.width, canvas.height);
+    const best = [canvas.toDataURL("image/png"), canvas.toDataURL("image/webp", .85), canvas.toDataURL("image/webp", .6)].find(url => url.length <= 140_000);
+    if (!best) throw new Error("That picture is too detailed. Use a simpler one.");
+    return best;
+  }
+  function lookPage(page, reload) {
+    const d = look.design || { colour: "#c8102e", shape: "tile", letters: "", logo: "", shown: true }, preview = h("div", { className: "sb-preview" }), line = status(); let logo = d.logo;
+    const pick = h("input", { type: "file", accept: "image/png,image/jpeg,image/webp" }), remove = button("Remove picture", () => { logo = ""; pick.value = ""; draw(); }, "quiet");
+    const f = form({ submit: "Save badge", keep: true, fields: [{ name: "shown", label: "Show our badge and colour in School Box", type: "checkbox", value: d.shown }, { name: "colour", label: "School colour", type: "color", value: d.colour }, { name: "shape", label: "Badge shape", type: "select", value: d.shape, options: [["tile", "Square"], ["shield", "Shield"], ["circle", "Circle"]] },
+      { name: "letters", label: "Letters on the badge (up to 3)", max: 3, value: d.letters, placeholder: Brand.letterFor(school.name) }], onsubmit: async v => { look = await api("look", "POST", { ...v, logo }); paint(); reload(); } });
+    const draw = () => { const v = f.inputs, letters = v.letters.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ""); remove.hidden = !logo; preview.replaceChildren(Brand.badge({ colour: v.colour.value, shape: v.shape.value, letters: letters || Brand.letterFor(school.name), logo }), h("strong", {}, school.name)); };
+    f.querySelector(".ws-fields").after(h("div", { className: "ws-row" }, h("label", { className: "field" }, "Your own logo (optional)", pick), remove), preview, line.el);
+    f.addEventListener("input", draw); pick.addEventListener("change", () => pick.files[0] && act(line, async () => { logo = await shrink(pick.files[0]); draw(); }, "", pick)); draw();
+    page.append(...heading("Badge", "Staff see it here and on printed invoices, payslips and report cards. Students see it on My school while your GradePath plan is active."), f);
+
+    const boxes = {}, list = items.filter(i => i.id !== "my-menu" && !FIXED.includes(i.id) && !["groups", "join", "help"].includes(i.id));
+    const start = h("select", {}, items.filter(i => ["today", "scores", "attendance", "timetable", "roll"].includes(i.id)).map(i => h("option", { value: i.id, selected: i.id === look.menu.start }, i.label))), save = status();
+    page.append(...heading("Menu for everyone", "Untick what your school doesn't want in the menu. This only tidies the menu: people keep the access their roles give them. To stop using a part, switch its module off in School setup."),
+      h("div", { className: "ws-tick-groups" }, GROUPS.map(([name]) => [name, list.filter(i => i.group === name)]).filter(([, l]) => l.length).map(([name, l]) => h("fieldset", { className: "ws-ticks" }, h("legend", {}, name), l.map(i => h("label", { className: "ws-check" }, boxes[i.id] = h("input", { type: "checkbox", checked: !look.menu.hidden.includes(i.id) }), h("span", {}, i.label)))))),
+      h("label", { className: "field ws-narrow" }, "Page staff start on", start), h("div", { className: "actions" }, button("Save menu", e => act(save, async () => {
+        const kept = look.menu.hidden.filter(id => !boxes[id]); // items this person can't see stay as they were
+        look = await api("menu", "POST", { hidden: [...kept, ...Object.keys(boxes).filter(id => !boxes[id].checked)], start: start.value }); drawMenu(); }, "Saved.", e.currentTarget), "primary")), save.el);
+  }
+  /* ---------- a person's own menu ---------- */
+  function menuPage(page) {
+    const boxes = {}, line = status(), list = items.filter(i => shown(i) && i.id !== "my-menu"), mine = pins(), hidden = list.filter(i => look.menu.hidden.includes(i.id));
+    page.append(h("p", { className: "help" }, "Tick the pages you use most. They move to the top of your menu, on this device only."),
+      h("div", { className: "ws-tick-groups" }, GROUPS.map(([name]) => [name, list.filter(i => i.group === name && !hidden.includes(i))]).filter(([, l]) => l.length).map(([name, l]) => h("fieldset", { className: "ws-ticks" }, h("legend", {}, name), l.map(i => h("label", { className: "ws-check" }, boxes[i.id] = h("input", { type: "checkbox", checked: mine.includes(i.id) }), h("span", {}, i.label)))))),
+      h("div", { className: "actions" }, button("Save my menu", e => act(line, async () => { savePins([...mine.filter(id => boxes[id]?.checked), ...Object.keys(boxes).filter(id => boxes[id].checked && !mine.includes(id))]); drawMenu(); }, "Saved.", e.currentTarget), "primary")), line.el,
+      hidden.length ? more("Pages your school left out of the menu", h("ul", { className: "ws-list" }, hidden.map(i => h("li", {}, h("a", { href: "#" + i.id }, i.label))))) : null);
+  }
+  $("sb-edit").addEventListener("click", () => show("my-menu", { focus: true }));
+
+  window.GradePathShell = { menu, waiting, loadLook, badge, paint };
+})();

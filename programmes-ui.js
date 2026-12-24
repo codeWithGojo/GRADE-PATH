@@ -1,5 +1,5 @@
 /* Programmes and courses, for universities, polytechnics, colleges of education and any school that teaches by course.
-   Staff: the Programmes and Courses tabs on the For schools page, and the academic names and rules under School setup.
+   Staff: the Programmes and Courses tabs in School Box online, and the academic names and rules under School setup.
    Students and parents: the Courses tab with registration, results and CGPA. The server checks every action again. */
 (function () {
   "use strict";

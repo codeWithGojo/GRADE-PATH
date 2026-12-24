@@ -1,4 +1,4 @@
-/* "Your school on GradePath" card on the For schools page: create a school, link School Boxes with one-time
+/* School records in School Box online: create a school, link School Boxes with one-time
    codes, revoke them, and see uploaded results. Everything is checked on the server (membership and role in
    Postgres with row-level security); this page only shows what the server returns. */
 (function () {
@@ -29,19 +29,17 @@
     try {
       schools = (await api("/schools")).schools;
     } catch (error) {
-      show("sa-signin", error.status === 401);
       show("sa-create", false); show("sa-school", false);
-      $("sa-intro").textContent = error.status === 401 ? "Sign in to set up your school, link School Boxes and see results uploaded from them."
+      $("sa-intro").textContent = error.status === 401 ? "Sign in to open your school."
         : error.status === 503 ? "School accounts aren't switched on for this GradePath server yet." : error.message;
       return;
     }
     loaded = true;
-    show("sa-signin", false);
     show("sa-join", true);
     show("sa-create", schools.length === 0);
     $("sa-intro").textContent = schools.length ? "Manage your school's records, staff, School Boxes and results." : "Create your school. You'll be its owner and can invite staff. If your school already uses GradePath, ask its admin for an invite code instead.";
     $("sa-pick").replaceChildren(...schools.map(school => Object.assign(document.createElement("option"), { value: school.id, textContent: school.name })));
-    show("sa-pick-field", schools.length > 1);
+    show("sa-pick-field", schools.length > 1); if (!schools.length) window.GradePathShell.waiting();
     current = schools.find(school => school.id === current?.id) || schools[0] || null;
     if (current) { $("sa-pick").value = current.id; await openSchool(); }
   }
@@ -200,24 +198,27 @@
       item.append(subjectsLine);
       if (academics) {
         const editor = node("details"); editor.append(node("summary", "Edit class, subjects and teachers"));
-        const teacher = node("select"); teacher.append(...teacherOptions()); teacher.value = c.formTeacherId || "";
-        editor.append(node("label", "Form teacher ", { className: "field" })); editor.lastChild.append(teacher);
-        const department = node("select"); department.append(option("", "None"), ...records.departments.map(d => option(d.id, d.name))); department.value = c.departmentId || "";
-        if (records.departments.length) { editor.append(node("label", "Department ", { className: "field" })); editor.lastChild.append(department); }
-        const picks = records.subjects.map(s => {
-          const link = c.subjects.find(l => l.subjectId === s.id);
-          const box = node("input", undefined, { type: "checkbox", checked: Boolean(link) });
-          const who = node("select"); who.append(...teacherOptions()); who.value = link?.teacherId || "";
-          const row = node("label", undefined, { className: "sa-pick-row" }); row.append(box, " " + s.name + " — taught by ", who);
-          editor.append(row);
-          return { subjectId: s.id, box, who };
-        });
-        if (!records.subjects.length) editor.append(node("p", "Add subjects first.", { className: "help" }));
-        editor.append(button("Save class", () => act(async () => {
-          await api(path("/classes/" + c.id), "POST", { formTeacherId: teacher.value || null, departmentId: department.value || null });
-          await api(path("/classes/" + c.id + "/subjects"), "POST", { subjects: picks.filter(p => p.box.checked).map(p => ({ subjectId: p.subjectId, teacherId: p.who.value || null })) });
-        }, c.name + " saved."), "primary"));
-        editor.append(" ", button(c.status === "archived" ? "Restore class" : "Archive class", () => act(() => api(path("/classes/" + c.id), "POST", { status: c.status === "archived" ? "active" : "archived" }), c.name + " updated.")));
+        // Built when it's first opened: every class, times every subject, times every teacher, is a lot of menu.
+        editor.addEventListener("toggle", () => {
+          const teacher = node("select"); teacher.append(...teacherOptions()); teacher.value = c.formTeacherId || "";
+          editor.append(node("label", "Form teacher ", { className: "field" })); editor.lastChild.append(teacher);
+          const department = node("select"); department.append(option("", "None"), ...records.departments.map(d => option(d.id, d.name))); department.value = c.departmentId || "";
+          if (records.departments.length) { editor.append(node("label", "Department ", { className: "field" })); editor.lastChild.append(department); }
+          const picks = records.subjects.map(s => {
+            const link = c.subjects.find(l => l.subjectId === s.id);
+            const box = node("input", undefined, { type: "checkbox", checked: Boolean(link) });
+            const who = node("select"); who.append(...teacherOptions()); who.value = link?.teacherId || "";
+            const row = node("label", undefined, { className: "sa-pick-row" }); row.append(box, " " + s.name + " — taught by ", who);
+            editor.append(row);
+            return { subjectId: s.id, box, who };
+          });
+          if (!records.subjects.length) editor.append(node("p", "Add subjects first.", { className: "help" }));
+          editor.append(button("Save class", () => act(async () => {
+            await api(path("/classes/" + c.id), "POST", { formTeacherId: teacher.value || null, departmentId: department.value || null });
+            await api(path("/classes/" + c.id + "/subjects"), "POST", { subjects: picks.filter(p => p.box.checked).map(p => ({ subjectId: p.subjectId, teacherId: p.who.value || null })) });
+          }, c.name + " saved."), "primary"));
+          editor.append(" ", button(c.status === "archived" ? "Restore class" : "Archive class", () => act(() => api(path("/classes/" + c.id), "POST", { status: c.status === "archived" ? "active" : "archived" }), c.name + " updated.")));
+        }, { once: true });
         item.append(editor);
       }
       return item;
@@ -261,7 +262,7 @@
     const { campuses } = records, many = campuses.length > 1, campusName = id => campuses.find(c => c.id === id)?.name || "";
     const classId = $("sa-student-filter").value;
     const list = (await api(path("/students" + (classId ? "?classId=" + encodeURIComponent(classId) : "")))).students;
-    const rows = list.map(s => {
+    const row = s => {
       const tr = node("tr");
       tr.append(node("td", s.admissionNo), node("td", s.fullName + (s.gender ? " (" + s.gender + ")" : "")));
       const classCell = node("td"), actions = node("td");
@@ -277,8 +278,16 @@
       } else classCell.append(s.className || "–");
       tr.append(classCell, actions);
       return tr;
-    });
-    $("sa-student-table").tBodies[0].replaceChildren(...(rows.length ? rows : [(() => { const tr = node("tr"); tr.append(node("td", "No students here yet.", { colSpan: 4 })); return tr; })()]));
+    };
+    // A school can have thousands of students, so the table is drawn 50 at a time.
+    const body = $("sa-student-table").tBodies[0], find = $("sa-student-find"), wide = (...parts) => { const tr = node("tr"), td = node("td", "", { colSpan: 4 }); td.append(...parts); tr.append(td); return tr; };
+    const draw = shown => {
+      const words = find.value.trim().toLowerCase().split(/\s+/).filter(Boolean), found = list.filter(s => words.every(w => (s.admissionNo + " " + s.fullName).toLowerCase().includes(w)));
+      body.replaceChildren(...found.slice(0, shown).map(row));
+      if (!found.length) body.append(wide(list.length ? "No student matches that." : "No students here yet."));
+      if (found.length > shown) body.append(wide("Showing " + shown + " of " + found.length + " students. ", button("Show 50 more", () => { draw(shown + 50); body.rows[shown]?.querySelector("select, button")?.focus(); })));
+    };
+    find.oninput = () => draw(50); draw(50);
   }
 
   /* Pasted lines: admission no, full name, class[, gender]. Commas or tabs (from Excel). */
@@ -316,7 +325,7 @@
       const role = $("sa-invite-role").value, admin = role === "admin";
       const { token } = await api(path("/invites"), "POST", { email, role: admin ? "admin" : "teacher", ...(admin ? {} : { roleId: role, campusId: $("sa-invite-campus").value }) });
       $("sa-invite-code").hidden = false;
-      $("sa-invite-code").replaceChildren("Send this to " + email + ": sign in to GradePath with that email, open For schools, and enter the invite code ",
+      $("sa-invite-code").replaceChildren("Send this to " + email + ": open " + location.origin + "/school, sign in with that email, choose Join a school and enter the code ",
         node("strong", token), ". It works once, for that email only, within 7 days. It won't be shown again.");
       $("sa-invite-email").value = "";
       await loadRecords();
@@ -336,10 +345,6 @@
 
   document.addEventListener("gradepath-school-changed", () => loadRecords().catch(error => say(error.message, "error")));
 
-  /* Load when the For schools page opens, and again after signing in or out. */
-  const ready = () => { if (!$("schools").hidden && !loaded) load().catch(error => say(error.message, "error")); };
-  window.addEventListener("hashchange", () => setTimeout(ready));
-  window.addEventListener("gradepath-session", () => { loaded = false; ready(); });
-  new MutationObserver(ready).observe($("schools"), { attributes: true, attributeFilter: ["hidden"] });
-  ready();
+  /* Load once school-start.js knows who is signed in, and again after signing in or out. */
+  window.addEventListener("gradepath-session", event => { loaded = false; if (event.detail?.account) load().catch(error => say(error.message, "error")); });
 })();

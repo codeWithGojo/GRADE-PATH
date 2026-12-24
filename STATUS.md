@@ -12,8 +12,12 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Phase 3a: programmes, courses, semesters, CGPA, own names | Done, merged and live since 24 Dec (migration 016); school accounts still off | `docs/PROGRAMMES_AND_COURSES.md` |
 | Phase 3b: results approval | Done, merged and live since 24 Dec (migration 017); school accounts still off | `docs/RESULTS_APPROVAL.md` |
 | Phase 3c: school finance | Done, merged and live since 24 Dec (migration 018); school accounts still off | `docs/SCHOOL_FINANCE.md` |
-| Phase 4: Super Admin as a separate app | Done and merged 24 Dec (migration 019); the separate app is live with its settings (24 Dec), waiting for the first Super Admin to sign in | `docs/SUPER_ADMIN.md` |
-| Phases 3d, 3e, 5 to 7 | Not started | Section 7 of the audit |
+| Phase 4: Super Admin as a separate app | Done and merged 24 Dec (migration 019); the separate app is live with its settings (24 Dec), the owner signs in with a password alone until launch | `docs/SUPER_ADMIN.md` |
+| Phase 3d: leave, workload, salaries, payroll | Built and tested on its branch; not merged; migration 020 not in production | `docs/STAFF_AND_PAYROLL.md` |
+| Phase 3e: School Box online app | Built and tested on its branch; not merged; migration 021 not in production | `docs/SCHOOL_BOX_ONLINE.md` |
+| Phase 5: JAMB run by a school | Built and tested on its branch; not merged; migration 022 not in production; online mocks are short of questions | `docs/JAMB_SCHOOLS.md` |
+| Phase 6: isolation, load, phones, accessibility | Done on its branch; not merged; migrations 020 to 023 in production since 24 Dec 2026 | `docs/QUALITY_REPORT.md` |
+| Phase 7: release | Database done; the merge waits for the owner | `docs/RELEASE_020_023.md`, `docs/COMPLETION_REPORT.md` |
 
 ## Study notes, School Box 0.3.2, GradePath Student and school branding (branch `feat/study-notes`, merged and live)
 
@@ -25,7 +29,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Nigerian History: 53 stories | Done as drafts; needs a historian's review | `history-modern.js` |
 | GradePath Student app for Windows | Done; released with tag `school-box-v0.3.2` | `docs/STUDENT_APP_AND_BRANDING.md` |
 | School badge, name and colour in School Box and the student app | Done; needs an active plan | `docs/STUDENT_APP_AND_BRANDING.md` |
-| School badge on the website | Not started; needs a production schema change | |
+| School badge on the website | Built in phase 3e; needs migration 021 | `docs/SCHOOL_BOX_ONLINE.md` |
 
 ## Self-Practice Centre (branch `feat/self-practice-centre`, pull request 30, merged and live)
 

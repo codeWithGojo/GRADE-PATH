@@ -1,4 +1,4 @@
-/* Phase 4 on the For schools page: assessment scheme and grades, score entry (including marks from School Box exams),
+/* Phase 4 in School Box online: assessment scheme and grades, score entry (including marks from School Box exams),
    class results with positions, locking/publishing, and printable report cards. The server decides who may see or
    change what (subject teacher, form teacher, admin); this page only shows what it returns. school-admin-ui.js
    announces the open school with a "gradepath-school" event. */
@@ -290,6 +290,7 @@
     const c = card;
     const article = $("ac-card-body");
     const header = node("header", undefined, { className: "ac-card-head" });
+    const badge = window.GradePathShell.badge(); if (badge) header.append(badge);
     header.append(node("h3", c.school.name), node("p", "Report card · " + c.term.name));
     if (c.lock.status !== "published") header.append(node("p", "Draft: these results aren't published yet.", { className: "notice" }));
     const facts = node("dl", undefined, { className: "ac-card-facts" });

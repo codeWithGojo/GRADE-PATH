@@ -23,6 +23,7 @@
 .cbt-option[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); }
 .cbt-letter { display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); font-weight: 700; }
 .cbt-option[aria-checked="true"] .cbt-letter { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cbt-grid-subject { grid-column: 1 / -1; margin: 6px 0 0; font-size: var(--text-sm); font-weight: 600; }
 .cbt-side { display: grid; gap: 12px; position: sticky; top: 136px; }
 .cbt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 4px; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); max-height: 40vh; overflow-y: auto; }
 .cbt-grid button { min-height: 38px; padding: 0; font-variant-numeric: tabular-nums; border-radius: 8px; }

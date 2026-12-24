@@ -6,7 +6,7 @@ import { rows, one, num, text, hash, STAFF, guarded, day, lagosDay, secretCode, 
 const EMPLOYMENT = ["active", "on_leave", "suspended", "left"];
 const CODE_DAYS = 14;
 
-export function createPortal(kit, { guardians, academics, attendance, timetable, coursework, finance, programmes }) {
+export function createPortal(kit, { look, jamb, guardians, academics, attendance, timetable, coursework, finance, programmes }) {
   const { tenancy, now, newId } = kit;
 
   /* ---------- staff records ---------- */
@@ -87,6 +87,11 @@ export function createPortal(kit, { guardians, academics, attendance, timetable,
       if (on("attendance")) out.registersDue = (await rows(tx, sql`SELECT c.id, c.name FROM gradepath.classes c WHERE c.school_id = ${schoolId} AND c.form_teacher_id = ${user.id} AND c.status = 'active'
         AND NOT EXISTS (SELECT 1 FROM gradepath.attendance_registers r WHERE r.class_id = c.id AND r.day = ${today}) ORDER BY c.name`)).map(c => ({ classId: c.id, className: c.name }));
     }
+    /* What waits for this person. Row security already limits each table to what they may see and decide. */
+    out.waiting = {};
+    if (on("hr") && access.can("leave.manage")) out.waiting.leave = (await one(tx, sql`SELECT count(*)::int AS n FROM gradepath.leave_requests WHERE school_id = ${schoolId} AND status = 'pending' AND user_id <> ${user.id}`)).n;
+    if (on("payroll") && access.wide("salary.approve")) out.waiting.payroll = (await one(tx, sql`SELECT count(*)::int AS n FROM gradepath.payroll_runs WHERE school_id = ${schoolId} AND status = 'submitted' AND submitted_by IS DISTINCT FROM ${user.id}`)).n;
+    if (on("parents")) out.waiting.messages = (await one(tx, sql`SELECT count(DISTINCT (student_id, guardian_id))::int AS n FROM gradepath.guardian_messages WHERE school_id = ${schoolId} AND NOT from_school AND read_at IS NULL`)).n;
     return out;
   });
 
@@ -163,6 +168,7 @@ export function createPortal(kit, { guardians, academics, attendance, timetable,
     const on = await modules(tx), none = { days: 0, present: 0, absent: 0, late: 0, excused: 0, rate: null, recent: [] };
     const work = on("coursework") ? await coursework.forStudent(tx, studentId, at?.class_id) : { assignments: [], resources: [] };
     return {
+      jamb: await jamb.forStudent(tx, studentId),
       className: at?.class_name || "", term: at ? at.term_name + ", " + at.session_name : "", modulesOff: on.off,
       attendance: on("attendance") ? await attendance.forStudent(tx, studentId) : none, timetable: on("timetable") ? await timetable.forClass(tx, at?.class_id) : { periods: [], lessons: [] }, ...work,
       calendar: on("calendar") ? await timetable.upcoming(tx, lagosDay(now())) : [], fees: on("finance") ? await finance.forStudent(tx, studentId) : { invoices: [], balance: 0 }
@@ -188,12 +194,14 @@ export function createPortal(kit, { guardians, academics, attendance, timetable,
     }
     return { students: list };
   }
-  const self = (user, studentId) => withSelf(user, studentId, async (tx, s) => ({ student: { id: s.id, fullName: s.fullName }, school: s.school, ...await record(tx, s.id), terms: await publishedTerms(tx, s.id, s.schoolId) }));
+  const self = (user, studentId) => withSelf(user, studentId, async (tx, s) => ({ student: { id: s.id, fullName: s.fullName }, school: s.school, look: await look.forStudents(tx, s.schoolId), ...await record(tx, s.id), terms: await publishedTerms(tx, s.id, s.schoolId) }));
   const selfCard = (user, studentId, termId) => withSelf(user, studentId, async (tx, s) => {
     const card = await academics.publishedCardIn(tx, s.schoolId, s.id, String(termId || ""));
     if (!card) throw new AppError(404, "This report card isn't published yet.");
     return { ...card, subjects: card.subjects.map(({ highest, lowest, ...subject }) => subject) };
   });
+  const selfMock = (user, studentId, mockId) => withSelf(user, studentId, (tx, s) => jamb.open(tx, s, mockId));
+  const sitMock = (user, studentId, mockId, input) => withSelf(user, studentId, (tx, s) => jamb.sit(tx, s, user, mockId, input));
   const selfCourses = (user, studentId) => withSelf(user, studentId, (tx, s) => programmes.forStudent(tx, s.id, { choose: true }));
   const chooseCourses = (user, studentId, input) => withSelf(user, studentId, (tx, s) => programmes.choose(tx, s.schoolId, user.id, s.id, input));
   const submit = (user, studentId, assignmentId, input) => withSelf(user, studentId, async (tx, s) => { await tenancy.needModule(tx, "coursework"); return coursework.submit(tx, s.schoolId, user.id, s.id, (await place(tx, s.id))?.class_id, assignmentId, input); });
@@ -260,5 +268,5 @@ export function createPortal(kit, { guardians, academics, attendance, timetable,
     return result;
   }
 
-  return { directory, saveStaff, dashboard, issueCode, unlink, linkStudent, mine, self, selfCard, submit, selfFile, selfCourses, chooseCourses, childRecord, childCourses, childFile, childMessages, childSend, inbox, thread, reply };
+  return { directory, saveStaff, dashboard, issueCode, unlink, linkStudent, mine, self, selfCard, submit, selfFile, selfMock, sitMock, selfCourses, chooseCourses, childRecord, childCourses, childFile, childMessages, childSend, inbox, thread, reply };
 }
