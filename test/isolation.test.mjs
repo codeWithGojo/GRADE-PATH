@@ -8,7 +8,7 @@ import { migratedDatabase } from "./helpers/pglite.mjs";
 let pg, tables, columns, roles;
 const PEOPLE = {}, OUTSIDERS = ["stranger", "other-owner", "suspended", "left", "removed", "invited-guardian"];
 /* What the app may show someone who isn't in the school, or that carries no personal data. */
-const OPEN = new Set(["schools", "admission_forms", "roles", "role_permissions", "school_counters", "school_entitlements", "school_looks", "school_memberships", "school_modules"]);
+const OPEN = new Set(["schools", "admission_forms", "roles", "role_permissions", "school_counters", "school_entitlements", "school_looks", "school_modules"]);
 const literal = (c, id, who, school) => c.c === "school_id" ? `'${school}'` : /user_id|created_by|_by$|teacher_id|actor_id/.test(c.c) ? `'${who}'` : c.d === "text" ? (c.c === "status" ? "'active'" : `'${id}'`) : /int|numeric/.test(c.d) ? "1" : c.d === "boolean" ? "true"
   : c.d === "ARRAY" ? `'{}'::${c.u}` : c.d === "jsonb" ? "'{}'" : c.d === "date" ? "'2026-01-01'" : /timestamp/.test(c.d) ? "now()" : c.d === "bytea" ? "''" : /^time/.test(c.d) ? "'08:00'" : "NULL";
 const row = (t, id, who = "victim", school = "S") => `INSERT INTO ${t}(${columns.get(t).map(c => '"' + c.c + '"').join()}) VALUES (${columns.get(t).map(c => t === "schools" && c.c === "id" ? `'${school}'` : literal(c, id, who, school)).join()})`;
@@ -49,7 +49,7 @@ test("an outsider who names the school reads and changes nothing", async () => {
   for (const who of OUTSIDERS) for (const t of tables) {
     const first = (await pg.query("SELECT column_name AS c FROM information_schema.columns WHERE table_schema = 'gradepath' AND table_name = $1 AND is_generated = 'NEVER' AND has_column_privilege('gradepath_app', ('gradepath.' || table_name)::regclass, column_name, 'UPDATE') ORDER BY ordinal_position DESC LIMIT 1", [t])).rows[0]?.c;
     const own = who === "invited-guardian" ? ["guardians", "guardian_links"] : [];
-    if (!OPEN.has(t) && !own.includes(t) && await as(who, `SELECT count(*)::int AS n FROM ${t} WHERE school_id = 'S'`)) read.push(who + " reads " + t);
+    if (!OPEN.has(t) && !own.includes(t) && await as(who, `SELECT count(*)::int AS n FROM ${t} WHERE school_id = 'S'${t === "school_memberships" ? ` AND user_id <> '${who}'` : ""}`)) read.push(who + " reads " + t);
     if (own.includes(t)) continue;
     if (first && await as(who, `UPDATE ${t} SET "${first}" = "${first}" WHERE ${t === "schools" ? "id" : "school_id"} = 'S'`)) wrote.push(who + " changes " + t);
     if (await as(who, `DELETE FROM ${t} WHERE ${t === "schools" ? "id" : "school_id"} = 'S'`)) wrote.push(who + " deletes " + t);
