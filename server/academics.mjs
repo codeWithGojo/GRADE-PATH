@@ -7,6 +7,8 @@
 import { randomUUID } from "node:crypto";
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
+import { inList } from "./school-kit.mjs";
+import { changes, markChanges } from "./history.mjs";
 import { APPROVAL_RULES, submissionFor, unapproved } from "./approvals.mjs";
 import { computeResults, checkBands, defaultBands, DEFAULT_COMPONENTS, ordinal, round2 } from "./results-calc.mjs";
 
@@ -102,6 +104,7 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
       access.needWide("assessment.manage");
       if (await one(tx, sql`SELECT 1 AS ok FROM gradepath.result_submissions r JOIN gradepath.terms t ON t.id = r.term_id AND t.is_current WHERE r.status IN ('submitted', 'approved') LIMIT 1`))
         throw new AppError(409, "Results were already submitted for approval this term, so the assessments can't change until next term or until they are sent back.");
+      const listed = list => list.map(c => c.name + " " + c.maxScore), before = listed(await activeComponents(tx));
       const existing = new Map((await rows(tx, sql`SELECT id FROM gradepath.assessment_components WHERE status = 'active'`)).map(r => [r.id, r]));
       const keep = new Set(parsed.filter(c => existing.has(c.id)).map(c => c.id));
       for (const id of existing.keys()) if (!keep.has(id)) await tx.execute(sql`UPDATE gradepath.assessment_components SET status = 'archived' WHERE id = ${id}`);
@@ -115,7 +118,7 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
             VALUES (${newId()}, ${schoolId}, ${c.name}, ${c.maxScore}, ${position}, ${now()})`);
         }
       }
-      await tenancy.audit(tx, { schoolId, actorId: user.id, action: "assessment.set", detail: { components: parsed.map(c => c.name + " " + c.maxScore) } });
+      await tenancy.audit(tx, { schoolId, actorId: user.id, action: "assessment.set", detail: changes({ assessments: before }, { assessments: listed(parsed) }) });
       return activeComponents(tx);
     }).catch(error => { if (errorCode(error) === "23505") throw new AppError(409, "Two assessments have the same name."); throw error; });
   }
@@ -132,9 +135,10 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
     if (problems.length) throw new AppError(400, problems.join(" "));
     return tenancy.may(user.id, schoolId, "assessment.manage", async (tx, roles, access) => {
       access.needWide("assessment.manage");
+      const listed = rows => rows.map(b => b.grade + " from " + Number(b.minScore)), before = listed((await bandsFor(tx)).bands);
       await tx.execute(sql`DELETE FROM gradepath.grading_bands`);
       for (const b of list) await tx.execute(sql`INSERT INTO gradepath.grading_bands(school_id, grade, min_score, points, remark) VALUES (${schoolId}, ${b.grade}, ${b.minScore}, ${b.points}, ${b.remark})`);
-      await tenancy.audit(tx, { schoolId, actorId: user.id, action: "grading.set", detail: { bands: list.length } });
+      await tenancy.audit(tx, { schoolId, actorId: user.id, action: "grading.set", detail: changes({ grades: before }, { grades: listed((await bandsFor(tx)).bands) }) });
       return bandsFor(tx);
     });
   }
@@ -165,6 +169,10 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
     });
   }
 
+  /* The marks these students already have in a subject this term, held until the save ends so the log can't miss a change. */
+  const marksNow = async (tx, termId, subjectId, students) => new Map(students.length ? (await rows(tx, sql`SELECT student_id, component_id, score FROM gradepath.scores WHERE term_id = ${termId} AND subject_id = ${subjectId}
+    AND student_id IN (${inList(students)}) ORDER BY student_id, component_id FOR UPDATE`)).map(s => [s.student_id + "/" + s.component_id, Number(s.score)]) : []);
+
   /* entries: [{ studentId, componentId, score }] where score null/"" clears it. All-or-nothing. */
   async function saveScores(user, schoolId, input = {}) {
     const entries = Array.isArray(input.entries) ? input.entries : [];
@@ -182,7 +190,7 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
       const components = new Map((await activeComponents(tx)).map(c => [c.id, c]));
       if ([...components.values()].reduce((s, c) => s + c.maxScore, 0) !== 100) throw new AppError(400, "Set up the assessments (adding up to 100) before entering scores.");
       const enrolled = new Set((await classStudents(tx, klass.id, term.sessionId)).map(s => s.id));
-      const at = now();
+      const at = now(), before = await marksNow(tx, term.id, subjectId, [...new Set(entries.map(e => String(e?.studentId || "")))]), after = new Map();
       let saved = 0, cleared = 0;
       for (const [index, entry] of entries.entries()) {
         const studentId = String(entry?.studentId || ""), componentId = String(entry?.componentId || "");
@@ -191,6 +199,7 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
         if (!component) throw new AppError(400, "Entry " + (index + 1) + ": unknown assessment.");
         if (entry.score === null || entry.score === "" || entry.score === undefined) {
           await tx.execute(sql`DELETE FROM gradepath.scores WHERE term_id = ${term.id} AND subject_id = ${subjectId} AND student_id = ${studentId} AND component_id = ${componentId}`);
+          after.set(studentId + "/" + componentId, null);
           cleared++;
           continue;
         }
@@ -202,9 +211,10 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
           VALUES (${schoolId}, ${term.id}, ${klass.id}, ${subjectId}, ${studentId}, ${componentId}, ${score}, 'manual', '', ${user.id}, ${at})
           ON CONFLICT (term_id, subject_id, student_id, component_id) DO UPDATE SET score = EXCLUDED.score, class_id = EXCLUDED.class_id,
             source = 'manual', source_ref = '', updated_by = EXCLUDED.updated_by, updated_at = EXCLUDED.updated_at`);
+        after.set(studentId + "/" + componentId, score);
         saved++;
       }
-      await tenancy.audit(tx, { schoolId, actorId: user.id, action: "scores.save", target: klass.id + "/" + subjectId, detail: { term: term.id, saved, cleared } });
+      await tenancy.audit(tx, { schoolId, actorId: user.id, action: "scores.save", target: klass.id + "/" + subjectId, detail: { term: term.id, saved, cleared, ...markChanges(before, after, new Map([...components].map(([id, c]) => [id, c.name]))) } });
       return { saved, cleared };
     }).catch(error => { if (errorCode(error) === "55000") throw new AppError(409, "Results for this class are locked or waiting for approval."); throw error; });
   }
@@ -252,7 +262,7 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
       if (!results.length) throw new AppError(404, "No results from that exam for students in " + klass.name + ".");
       const manual = new Set((await rows(tx, sql`SELECT student_id FROM gradepath.scores WHERE term_id = ${term.id} AND subject_id = ${subjectId}
         AND component_id = ${component.id} AND source = 'manual'`)).map(r => r.student_id));
-      const at = now();
+      const at = now(), before = await marksNow(tx, term.id, subjectId, results.map(r => r.student_id)), after = new Map();
       let imported = 0, kept = 0, missing = 0;
       for (const result of results) {
         if (manual.has(result.student_id) && !input.overwrite) { kept++; continue; }
@@ -267,9 +277,10 @@ export function createAcademics(tenancy, { now = () => Date.now(), newId = () =>
           VALUES (${schoolId}, ${term.id}, ${klass.id}, ${subjectId}, ${result.student_id}, ${component.id}, ${score}, 'box', ${result.id}, ${user.id}, ${at})
           ON CONFLICT (term_id, subject_id, student_id, component_id) DO UPDATE SET score = EXCLUDED.score, class_id = EXCLUDED.class_id,
             source = 'box', source_ref = EXCLUDED.source_ref, updated_by = EXCLUDED.updated_by, updated_at = EXCLUDED.updated_at`);
+        after.set(result.student_id + "/" + component.id, score);
         imported++;
       }
-      await tenancy.audit(tx, { schoolId, actorId: user.id, action: "scores.import", target: klass.id + "/" + subjectId, detail: { examId: input.examId, imported, kept, missing } });
+      await tenancy.audit(tx, { schoolId, actorId: user.id, action: "scores.import", target: klass.id + "/" + subjectId, detail: { examId: input.examId, imported, kept, missing, ...markChanges(before, after, new Map([[component.id, component.name]])) } });
       return { imported, kept, missing };
     }).catch(error => { if (errorCode(error) === "55000") throw new AppError(409, "Results for this class are locked or waiting for approval."); throw error; });
   }

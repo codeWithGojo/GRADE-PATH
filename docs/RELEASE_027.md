@@ -5,10 +5,18 @@ What it adds and its limits: `docs/IMPORT_EXPORT.md`.
 1. **Rehearse on a Neon copy. Done 24 Dec 2026**, results below.
 2. **Back up. Done 24 Dec 2026:** `pre-016-20261224` deleted at the owner's request; `pre-027-20261224` (`br-floral-smoke-bg79qik4`) made from production just before the update. Its version, accounts and permissions matched production.
 3. **Apply. Done 24 Dec 2026**, results below. `027_invite_details.up.sql` to production, in one transaction. The code now live does not use anything 027 removes, and works before and after it.
-4. **Merge and deploy**, after 027 is in production. The new code reads the new column on every invite.
-5. **Check** the live sites. Health should show 27 (it shows a mismatch between steps 3 and 4).
+4. **Merge and deploy. Done 24 Dec 2026:** `main` = `9ce421c`; both Vercel deployments succeeded.
+5. **Check** the live sites. **Done**, results below.
 
 Each step needs the owner's yes. **Way back:** `027_invite_details.down.sql`. It drops the staff details on open invites. The invites still work, and staff records are untouched.
+
+## Live sites after the merge (24 Dec 2026)
+
+- Before the push, on the merged code: 420 tests, lint, build, and the import and pages browser scripts passed. All 15 browser scripts had passed on the same code.
+- 93 of 94 live files match the build here. The other is `sw.js`, which differs only in its cache name.
+- Eight pages answer 200 and fit a 360 px phone, with no page errors. The live code writes an Excel file and reads it back with `0012` intact.
+- The four new addresses refuse a signed-out visitor. Made-up sign-ins are refused on both sites.
+- Not checked: a real sign-in, Health showing 27, and the Import and export page itself on the live site, since school accounts are off.
 
 ## Production (24 Dec 2026)
 

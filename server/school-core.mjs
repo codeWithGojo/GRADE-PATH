@@ -9,6 +9,7 @@ import {
   schoolInvites, CLASS_LEVELS
 } from "./tenancy-schema.mjs";
 import { STAFF, guarded, needAuthority } from "./school-kit.mjs";
+import { changes } from "./history.mjs";
 
 const hash = value => createHash("sha256").update(value).digest("hex");
 export const INVITE_LIFETIME = 7 * 86_400_000;
@@ -34,6 +35,12 @@ export function studentInput(input, index = null) {
   let dateOfBirth = null;
   try { dateOfBirth = validDate(input.dateOfBirth); } catch { throw new AppError(400, where + "use dates like 2011-03-25."); }
   return { admissionNo, fullName, gender, dateOfBirth };
+}
+
+/* For the activity log: which subjects a class gained or lost, and whose teacher changed. Both lists are [{ name, teacher_id }]. */
+function subjectChanges(before, after) {
+  const was = new Map(before.map(s => [s.name, s.teacher_id])), both = after.filter(s => was.has(s.name)), names = list => list.map(s => s.name);
+  return changes({ subjects: names(before), ...Object.fromEntries(both.map(s => [s.name + " teacherId", was.get(s.name)])) }, { subjects: names(after), ...Object.fromEntries(both.map(s => [s.name + " teacherId", s.teacher_id])) });
 }
 
 export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () => randomUUID(), token = () => randomBytes(24).toString("base64url"), limits = null } = {}) {
@@ -145,9 +152,10 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
       access.needWide("academics.manage");
       const [term] = await tx.select().from(terms).where(eq(terms.id, String(termId)));
       if (!term) throw new AppError(404, "Term not found.");
+      const called = async () => (await tx.execute(sql`SELECT gradepath.term_name(t.school_id, t.number) || ', ' || s.name AS term FROM gradepath.terms t JOIN gradepath.academic_sessions s ON s.id = t.session_id WHERE t.is_current`)).rows[0], before = await called();
       await tx.update(terms).set({ isCurrent: false }).where(eq(terms.isCurrent, true));
       await tx.update(terms).set({ isCurrent: true }).where(eq(terms.id, term.id));
-      await tenancy.audit(tx, { schoolId, actorId: user.id, action: "term.current", target: term.id });
+      await tenancy.audit(tx, { schoolId, actorId: user.id, action: "term.current", target: term.id, detail: { ...await called(), ...changes(before, await called()) } });
       return currentTerm(tx);
     });
   }
@@ -185,9 +193,10 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
       }
       if (input.campusId) { access.needAt("academics.manage", input.campusId); set.campusId = clean(input.campusId, 64); }
       if (input.departmentId !== undefined) set.departmentId = clean(input.departmentId, 64) || null;
+      const [before] = await tx.select().from(classes).where(eq(classes.id, String(classId))).for("update");
       const [row] = await tx.update(classes).set(set).where(eq(classes.id, String(classId))).returning();
       if (!row) throw new AppError(404, "Class not found.");
-      await tenancy.audit(tx, { schoolId, actorId: user.id, action: "class.update", target: row.id, detail: { ...set, updatedAt: undefined } });
+      await tenancy.audit(tx, { schoolId, actorId: user.id, action: "class.update", target: row.id, detail: { name: row.name, ...changes(before, (({ updatedAt, ...rest }) => rest)(set)) } });
       return { id: row.id, name: row.name, level: row.level, status: row.status, formTeacherId: row.formTeacherId };
     }, { duplicate: "A class with that name already exists at this campus.", missing: "Choose a campus and department of this school." }));
   }
@@ -217,9 +226,10 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
       for (const item of list) {
         rows.push({ schoolId, classId: klass.id, subjectId: clean(item?.subjectId, 64), teacherId: await checkStaff(tx, schoolId, item?.teacherId), createdAt: now() });
       }
+      const taught = async () => (await tx.execute(sql`SELECT s.name, cs.teacher_id FROM gradepath.class_subjects cs JOIN gradepath.subjects s ON s.id = cs.subject_id WHERE cs.class_id = ${klass.id} ORDER BY s.name`)).rows, before = await taught();
       await tx.delete(classSubjects).where(eq(classSubjects.classId, klass.id));
       if (rows.length) await tx.insert(classSubjects).values(rows);
-      await tenancy.audit(tx, { schoolId, actorId: user.id, action: "class.subjects", target: klass.id, detail: { count: rows.length } });
+      await tenancy.audit(tx, { schoolId, actorId: user.id, action: "class.subjects", target: klass.id, detail: { count: rows.length, ...subjectChanges(before, await taught()) } });
       return rows.map(({ subjectId, teacherId }) => ({ subjectId, teacherId }));
     }, { duplicate: "A subject is listed twice.", missing: "Choose subjects of this school." }));
   }
@@ -302,6 +312,7 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
         if (!["active", "left", "graduated"].includes(input.status)) throw new AppError(400, "Unknown student status.");
         set.status = input.status;
       }
+      const classNow = async () => (await tx.execute(sql`SELECT e.class_id FROM gradepath.enrolments e JOIN gradepath.terms t ON t.session_id = e.session_id AND t.is_current WHERE e.student_id = ${existing.id}`)).rows[0]?.class_id ?? null, wasIn = await classNow();
       await tx.update(students).set(set).where(eq(students.id, existing.id));
       if (input.classId !== undefined) {
         const term = await currentTerm(tx);
@@ -309,7 +320,7 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
         await tx.delete(enrolments).where(and(eq(enrolments.studentId, existing.id), eq(enrolments.sessionId, term.sessionId)));
         if (input.classId) await tx.insert(enrolments).values({ schoolId, studentId: existing.id, sessionId: term.sessionId, classId: clean(input.classId, 64), createdAt: now(), updatedAt: now() });
       }
-      await tenancy.audit(tx, { schoolId, actorId: user.id, action: "student.update", target: existing.id, detail: { fields: Object.keys(input) } });
+      await tenancy.audit(tx, { schoolId, actorId: user.id, action: "student.update", target: existing.id, detail: changes({ ...existing, classId: wasIn }, { ...merged, status: set.status ?? existing.status, classId: await classNow() }, { quiet: ["fullName", "gender", "dateOfBirth"] }) });
       return { id: existing.id, ...merged, status: set.status ?? existing.status };
     }, { duplicate: "That admission number is already used.", missing: "Choose a class of this school." }));
   }

@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
 import { guarded, num, one, page, rows, text } from "./school-kit.mjs";
+import { changes } from "./history.mjs";
 
 export const TOPICS = { account: "My account", school: "School account", payment: "Payments and plans", practice: "Practice and JAMB", school_box: "School Box", other: "Something else" };
 const message = value => { const body = clean(value, 4000); if (body.length < 2) throw new AppError(400, "Write a message."); return body; };
@@ -63,7 +64,7 @@ export function createSupport(tenancy, { now = () => Date.now(), newId = () => r
     if (!body && status === t.status && priority === t.priority && assigned === t.assigned_to) throw new AppError(400, "Nothing to save. Write a reply or change something.");
     await tx.execute(sql`UPDATE gradepath.support_tickets SET status = ${status}, priority = ${priority}, assigned_to = ${assigned}, updated_at = ${now()} WHERE id = ${t.id}`);
     if (body) await say(tx, t.id, user.id, body, { staff: true, internal });
-    await tenancy.audit(tx, { actorId: user.id, schoolId: t.school_id, action: body ? internal ? "support.note" : "support.reply" : "support.update", target: t.id, detail: { number: t.number, status, priority } });
+    await tenancy.audit(tx, { actorId: user.id, schoolId: t.school_id, action: body ? internal ? "support.note" : "support.reply" : "support.update", target: t.id, detail: { number: t.number, ...changes(t, { status, priority }) } });
     return { status, notify: body && !internal ? { to: t.email, number: t.number, subject: t.subject } : null };
   }), { missing: "That person can't be given tickets." });
 

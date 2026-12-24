@@ -67,7 +67,7 @@
   }
 
   /* ---------- pages ---------- */
-  const PAGES = [["overview", "Overview", "overview", overview], ["schools", "Schools", "schools", schools], ["centres", "CBT centres", "centres", centres], ["support", "Support", "support", tickets], ["users", "Accounts", "users", users], ["billing", "Plans and income", "billing", billing],
+  const PAGES = [["overview", "Overview", "overview", overview], ["growth", "Growth", "growth", growth], ["schools", "Schools", "schools", schools], ["centres", "CBT centres", "centres", centres], ["support", "Support", "support", tickets], ["users", "Accounts", "users", users], ["billing", "Plans and income", "billing", billing],
     ["announcements", "Announcements", "announcements", announcements], ["health", "Health", "health", health], ["activity", "Activity", "activity", activity], ["staff", "Staff", "staff", staff], ["settings", "Settings", "settings", settings]];
   async function route() {
     if (!me) return;
@@ -96,6 +96,30 @@
       ...heading("New accounts by month"), table([["Month", m => m.month], ["New accounts", m => m.n, { num: 1 }], ["", m => h("meter", { min: 0, max: top, value: m.n, "aria-label": m.month + ": " + m.n })]], o.months, { empty: "No new accounts in six months." }));
   }
 
+  /* ---------- growth over time ---------- */
+  const count = n => n.toLocaleString("en-NG"), monthName = (key, how = "long") => new Date(key + "-15T12:00:00Z").toLocaleDateString("en-GB", { month: how, year: how === "long" ? "numeric" : undefined, timeZone: "UTC" });
+  /* One measure, one bar a month. The line above the bars reads out the month you point at, tap or move to with the arrow keys. */
+  function bars(name, list, key, thisMonth) {
+    const top = Math.max(1, ...list.map(m => m[key])), say = m => monthName(m.month) + ": " + count(m[key]) + (m.month === thisMonth ? " so far" : ""), out = h("p", { className: "bars-now" }, say(list.at(-1)));
+    const all = list.map((m, i) => { const b = h("button", { type: "button", className: "bar", tabIndex: i === list.length - 1 ? 0 : -1, "aria-label": say(m) }, h("span", { className: "bar-fill" })); b.firstChild.style.height = (m[key] ? Math.max(2, m[key] / top * 100) : 0) + "%"; if (m.month === thisMonth) b.dataset.now = "";
+      const show = () => { out.textContent = say(m); }; b.addEventListener("pointerenter", show); b.addEventListener("focus", show); b.addEventListener("click", show);
+      b.addEventListener("keydown", e => { const to = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: list.length - 1 }[e.key]; if (to === undefined || !all[to]) return; e.preventDefault(); b.tabIndex = -1; all[to].tabIndex = 0; all[to].focus(); }); return b; });
+    const plot = h("div", { className: "bars", role: "group", "aria-label": name + " by month" }, all); plot.addEventListener("pointerleave", () => { out.textContent = say(list.at(-1)); });
+    return h("section", { className: "chart" }, h("h3", {}, name), out, plot, h("div", { className: "bars-ends", "aria-hidden": "true" }, h("span", {}, monthName(list[0].month, "short")), h("span", {}, "Most: " + count(Math.max(0, ...list.map(m => m[key])))), h("span", {}, monthName(list.at(-1).month, "short"))));
+  }
+  async function growth(box) {
+    const g = await api("/growth"), now = g.months.at(-1), share = (n, of) => n + " of " + of + (of >= 10 ? " (" + Math.round(n / of * 100) + "%)" : "");
+    const change = g.recent.people - g.recent.before;
+    box.append(h("p", { className: "help" }, "\"Used GradePath\" means a practice test, a Study Pal question, or work done in a school, centre or group. Reading notes, and work kept only on someone's phone, leave no record here, so the real number is higher. Deleted accounts aren't counted."),
+      stats([["People, last 30 days", count(g.recent.people), change === 0 ? "Same as the 30 days before" : count(Math.abs(change)) + (change > 0 ? " more" : " fewer") + " than the 30 days before"], ["New accounts this month", count(now.joined)], ["Schools used this month", count(now.activeSchools)], ["Schools gone quiet", count(g.quiet.total)]]),
+      h("div", { className: "charts" }, [["New accounts", "joined"], ["People who used GradePath", "active"], ["Schools that used GradePath", "activeSchools"]].map(([name, key]) => bars(name, g.months, key, g.thisMonth))),
+      more("See every number", table([["Month", m => monthName(m.month) + (m.month === g.thisMonth ? ", so far" : "")], ["New accounts", m => count(m.joined), { num: 1 }], ["People", m => count(m.active), { num: 1 }], ["New schools", m => count(m.schools), { num: 1 }], ["Schools used", m => count(m.activeSchools), { num: 1 }], ["New students in schools", m => count(m.students), { num: 1 }]], [...g.months].reverse(), { caption: "Growth by month" })),
+      ...heading("Who came back", "People who joined in a month, and how many of them used GradePath in each of the next three. The current month is still counting."),
+      table([["Joined in", c => monthName(c.month)], ["People", c => count(c.joined), { num: 1 }], ...[1, 2, 3].map(n => [n === 1 ? "1 month later" : n + " months later", c => c.back[n - 1] === null ? "Not yet" : share(c.back[n - 1], c.joined), { num: 1 }])], [...g.cohorts].reverse(), { caption: "Who came back", empty: "Nobody joined in the last 12 months." }),
+      ...heading("Schools gone quiet", "Open schools where nobody has done anything for " + g.quiet.days + " days." + (g.quiet.total > g.quiet.schools.length ? " The " + g.quiet.schools.length + " quietest are listed." : "")),
+      table([["School", s => can("schools") ? go("schools/" + s.id, s.name) : s.name], ["Last used", s => s.lastAt ? date(s.lastAt) : "Never"], ["Joined", s => date(s.createdAt)]], g.quiet.schools, { caption: "Schools gone quiet", empty: "No open school has gone quiet." }));
+  }
+
   /* A searchable, paged list. `load` gets { q, status, offset }. */
   function browse(box, { label, states, first = "", load, columns, empty, size = 25 }) {
     const q = h("input", { type: "search", maxLength: 60 }), pick = h("select", {}, states.map(([v, t]) => h("option", { value: v, selected: v === first }, t))), list = h("div"), line = status(); let offset = 0, n = 0, timer;
@@ -118,7 +142,7 @@
       form([{ name: "note", label: "Note or reason", type: "textarea", rows: 2, max: 400, wide: true }], "Approve", async v => { await post("/schools/" + id + "/decision", { decision: "approve", note: v.note }); reload(); }, { done: "" })));
     const f = box.querySelector("form"); if (f) f.querySelector(".actions").append(button("Refuse", e => act(f.line, async () => { await post("/schools/" + id + "/decision", { decision: "reject", note: f.inputs.note.value }); reload(); }, "", e), "danger"));
     box.append(h("div", { className: "ws-box" }, facts([["Kind", words(s.kind)], ["Address on GradePath", s.slug], ["Phone", s.phone], ["Place", s.place], ["About", s.about], ["Sent in", when(s.submittedAt || s.createdAt)], s.reviewedAt && ["Decided", when(s.reviewedAt) + " by " + (s.reviewer || "someone who has left")], s.reviewNote && ["Note", s.reviewNote], ["Plan", s.plan]])),
-      stats([["Students", s.students], ["Staff", s.staff], ["Campuses", s.campuses], ["Classes", s.classes], ["School Boxes", s.boxes, s.lastSyncAt ? "Last upload " + date(s.lastSyncAt) : ""]]),
+      stats([["Students", s.students], ["Staff", s.staff], ["Campuses", s.campuses], ["Classes", s.classes], ["School Boxes", s.boxes, s.lastSyncAt ? "Last upload " + date(s.lastSyncAt) : ""], ["Last used", s.lastUsedAt ? date(s.lastUsedAt) : "Not yet"]]),
       ...heading("Who runs it"), table([["Email", p => can("users") ? go("users/" + p.id, p.email) : p.email], ["Name", p => p.name || "–"], ["Role", p => words(p.role)]], people));
     if (can("billing")) box.append(...heading("Modules", "What the plan includes, unless you choose otherwise for this school. JAMB practice is never part of this."), table([["Module", m => m.name], ["Now", m => tag(m.on ? "On" : m.included ? "Off, the school's choice" : "Not in plan", m.on ? "good" : "")], ["For this school", m => { const pick = h("select", { "aria-label": m.name + " for this school" }, [["", "Follow the plan"], ["true", "Always include"], ["false", "Leave out"]].map(([v, t]) => h("option", { value: v, selected: String(m.own ?? "") === v }, t)));
       pick.addEventListener("change", () => act(line, async () => { await post("/schools/" + id + "/modules", { module: m.key, allowed: pick.value === "" ? null : pick.value === "true" }); reload(); }, "Saved.")); return pick; }]], modules), line.el);
@@ -200,12 +224,21 @@
     box.append(h("p", {}, bad ? bad + (bad === 1 ? " thing needs" : " things need") + " attention." : "Nothing needs attention."), table([["Check", c => c.name], ["State", c => tag({ ok: "Working", problem: "Look at this", off: "Not set up" }[c.state], TONE[c.state])], ["Detail", c => c.text]], checks), h("div", { className: "actions" }, button("Check again", reload), h("span", { className: "help" }, "Checked " + when(at))));
   }
   const ACTIONS = { "school.approve": "Approved a school", "school.refuse": "Refused a school", "school.reapply": "Sent a school again", "platform.login": "Signed in to Super Admin", "platform.login_failed": "Failed to sign in to Super Admin", "platform.enrol": "Set up an authenticator", "platform.recovery_code": "Used a recovery code", "platform.staff_add": "Added a staff member", "platform.staff_remove": "Removed a staff member", "platform.staff_level": "Changed a staff level", "platform.staff_reset": "Reset someone's sign-in", "platform.setting": "Changed a setting", "platform.allowance": "Changed a Study Pal allowance", "account.view": "Opened an account", "account.suspend": "Suspended an account", "account.unsuspend": "Gave an account back", "account.sign_out": "Signed someone out", "account.reset_link": "Sent a reset link", "support.reply": "Replied to a ticket", "support.note": "Added a staff note", "support.update": "Updated a ticket", "billing.plan": "Changed a plan", "billing.plan_modules": "Changed a plan's modules", "school.entitlement": "Changed a school's modules", "announcement.publish": "Published an announcement", "announcement.withdraw": "Took down an announcement" };
+  /* An entry's facts, then each change. For a school's own entries the server sends only the name of what changed. */
+  const said = (name, v) => v === true ? "on" : v === false ? "off" : v === "" || v === null ? "nothing" : /^amount$/i.test(name) && typeof v === "number" ? money(v) : String(v);
+  const label = name => words(name.replace(/teacherId$/, "teacher").replace(/Id$/, "").replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase());
+  function detail(e) {
+    const facts = Object.entries(e.detail).filter(([, v]) => v !== "" && v !== null && v !== undefined).map(([k, v]) => label(k) + ": " + (typeof v === "object" ? JSON.stringify(v) : said(k, v))).join(", ").slice(0, 160);
+    const known = e.changed.filter(c => "from" in c), hidden = e.changed.filter(c => !("from" in c) && c.name).map(c => label(c.name).toLowerCase());
+    return [facts, ...known.map(c => h("span", { className: "was" }, (c.name ? label(c.name) + ": was " : "Was ") + said(c.name, c.from) + ", now " + said(c.name, c.to))), hidden.length ? h("span", { className: "was" }, "Changed: " + hidden.join(", ")) : ""].filter(Boolean);
+  }
+
   async function activity(box) {
     const q = h("input", { type: "search", maxLength: 60 }), area = h("select", {}, [["", "Everything"], ["platform", "Super Admin"], ["school", "Schools"], ["account", "Accounts"], ["support", "Support"], ["billing", "Plans and payments"], ["finance", "School money"], ["announcement", "Announcements"]].map(([v, t]) => h("option", { value: v }, t))), list = h("div"), line = status(); let entries = [], next = null, timer, n = 0;
     const run = async fresh => { const mine = ++n; try { const r = await api("/activity?" + new URLSearchParams({ q: q.value.trim(), area: area.value, ...(fresh ? {} : { before: next }) })); if (mine !== n) return; entries = fresh ? r.entries : [...entries, ...r.entries]; next = r.next; line.say("");
-      list.replaceChildren(table([["When", e => when(e.at)], ["What", e => ACTIONS[e.action] || words(e.action.replace(/\./g, " "))], ["Who", e => e.by || "GradePath"], ["School", e => e.school || "–"], ["Detail", e => Object.entries(e.detail).map(([k, v]) => words(k) + ": " + (v && typeof v === "object" ? JSON.stringify(v) : v)).join(", ").slice(0, 160)]], entries, { empty: "Nothing matches.", caption: "Activity" }), next ? h("div", { className: "actions" }, button("Show older", () => run(false))) : ""); } catch (e) { line.say(e.message, "error"); } };
+      list.replaceChildren(table([["When", e => when(e.at)], ["What", e => ACTIONS[e.action] || words(e.action.replace(/\./g, " "))], ["Who", e => e.by || "GradePath"], ["School", e => e.school || "–"], ["Detail", detail]], entries, { empty: "Nothing matches.", caption: "Activity" }), next ? h("div", { className: "actions" }, button("Show older", () => run(false))) : ""); } catch (e) { line.say(e.message, "error"); } };
     q.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => run(true), 250); }); area.addEventListener("change", () => run(true));
-    box.append(h("p", { className: "help" }, "Every change here and in schools is kept. Nobody can edit or delete this list."), h("div", { className: "filters" }, h("label", { className: "field" }, "Email or school", q), h("label", { className: "field" }, "About", area)), line.el, list);
+    box.append(h("p", { className: "help" }, "Every change here and in schools is kept. Nobody can edit or delete this list. For a school's own changes you see what was changed, but not the values: only the school sees those."), h("div", { className: "filters" }, h("label", { className: "field" }, "Email or school", q), h("label", { className: "field" }, "About", area)), line.el, list);
     await run(true);
   }
   async function staff(box, id, reload) {

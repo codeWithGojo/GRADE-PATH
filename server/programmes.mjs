@@ -10,6 +10,7 @@ import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
 import { APPROVAL_RULES, stagesIn, submissionFor } from "./approvals.mjs";
 import { STAFF, rows, one, text, inList, textArray, guarded, day, lagosDay } from "./school-kit.mjs";
+import { changes, markChanges } from "./history.mjs";
 import { awardFor, defaultAwards, gradeFor, REPEAT_RULES, round2, transcript } from "./results-calc.mjs";
 
 const CODE = /^[A-Z0-9][A-Z0-9 /-]{1,11}$/;
@@ -60,11 +61,12 @@ export function createProgrammes(kit, academics) {
     if (new Set(awards.map(a => a.min)).size !== awards.length) throw new AppError(400, "Two awards start at the same CGPA.");
     awards.sort((a, b) => b.min - a.min);
     return tenancy.mayWide(user.id, schoolId, "assessment.manage", async tx => {
+      const read = s => ({ terms: s.termNames, headTitle: s.headTitle, repeatRule: s.repeatRule, awards: s.awards.map(a => a.name + " from " + a.min) }), before = read(await settingsIn(tx));
       await guarded(() => tx.execute(sql`INSERT INTO gradepath.academic_settings(school_id, period_names, head_title, repeat_rule, award_classes, updated_by, updated_at)
         VALUES (${schoolId}, ${custom ? textArray(names) : null}, ${head}, ${repeatRule}, ${awards.length ? JSON.stringify(awards) : null}::jsonb, ${user.id}, ${now()})
         ON CONFLICT (school_id) DO UPDATE SET period_names = excluded.period_names, head_title = excluded.head_title, repeat_rule = excluded.repeat_rule, award_classes = excluded.award_classes,
           updated_by = excluded.updated_by, updated_at = excluded.updated_at`));
-      await kit.audit(tx, schoolId, user, "academic_settings.save", schoolId, { terms: custom ? names.join(", ") : "", head: head || "", repeatRule });
+      await kit.audit(tx, schoolId, user, "academic_settings.save", schoolId, changes(before, read(await settingsIn(tx))));
       return settingsIn(tx);
     });
   }
@@ -112,7 +114,7 @@ export function createProgrammes(kit, academics) {
       const row = before?.id || newId();
       if (!before) await tx.execute(sql`INSERT INTO gradepath.programmes(id, school_id, department_id, name, code, award, levels, min_units, max_units, created_at, updated_at)
         VALUES (${row}, ${schoolId}, ${departmentId}, ${name}, ${short}, ${award}, ${textArray(levels)}, ${least}, ${most}, ${now()}, ${now()})`);
-      await kit.audit(tx, schoolId, user, before ? "programme.update" : "programme.create", row, { name, code: short, status });
+      await kit.audit(tx, schoolId, user, before ? "programme.update" : "programme.create", row, { name, ...changes(before && programme(before), { name, code: short, award, levels, minUnits: least, maxUnits: most, departmentId, status }) });
       return programme(await needProgramme(tx, row));
     }, { duplicate: "Another programme already uses that code." }));
   }
@@ -124,14 +126,14 @@ export function createProgrammes(kit, academics) {
     if (units === null) throw new AppError(400, "Enter the course's credit units.");
     if (!STATUS.includes(status)) throw new AppError(400, "Unknown course status.");
     return mayInModule(user, schoolId, "programmes.manage", (tx, access) => guarded(async () => {
-      const before = id ? await one(tx, sql`SELECT id, department_id FROM gradepath.courses WHERE id = ${String(id)}`) : null, departmentId = await department(tx, clean(input.departmentId, 64));
+      const before = id ? await one(tx, sql`SELECT id, department_id, code, title, units, status FROM gradepath.courses WHERE id = ${String(id)} FOR UPDATE`) : null, departmentId = await department(tx, clean(input.departmentId, 64));
       if (id && !before) throw new AppError(404, "Course not found.");
       if (before) access.needAt("programmes.manage", null, before.department_id);
       access.needAt("programmes.manage", null, departmentId);
       const row = before?.id || newId();
       if (before) await tx.execute(sql`UPDATE gradepath.courses SET code = ${short}, title = ${title}, units = ${units}, department_id = ${departmentId}, status = ${status}, updated_at = ${now()} WHERE id = ${row}`);
       else await tx.execute(sql`INSERT INTO gradepath.courses(id, school_id, department_id, code, title, units, created_at, updated_at) VALUES (${row}, ${schoolId}, ${departmentId}, ${short}, ${title}, ${units}, ${now()}, ${now()})`);
-      await kit.audit(tx, schoolId, user, before ? "course.update" : "course.create", row, { code: short, title, units, status });
+      await kit.audit(tx, schoolId, user, before ? "course.update" : "course.create", row, { code: short, title, ...(before ? changes(course(before), { code: short, title, units, departmentId, status }) : { units }) });
       return { id: row, departmentId, code: short, title, units, status };
     }, { duplicate: "Another course already uses that code." }));
   }
@@ -267,8 +269,9 @@ export function createProgrammes(kit, academics) {
   const setLecturer = (user, schoolId, id, input = {}) => mayInModule(user, schoolId, "programmes.manage", async (tx, access) => {
     const o = await needOffering(tx, id);
     access.needAt("programmes.manage", o.campus_id, o.department_id);
-    await tx.execute(sql`UPDATE gradepath.course_offerings SET lecturer_id = ${await lecturerFor(tx, schoolId, clean(input.lecturerId, 64))}, updated_at = ${now()} WHERE id = ${o.id}`);
-    await kit.audit(tx, schoolId, user, "course.lecturer", o.id, { code: o.code });
+    const lecturerId = await lecturerFor(tx, schoolId, clean(input.lecturerId, 64));
+    await tx.execute(sql`UPDATE gradepath.course_offerings SET lecturer_id = ${lecturerId}, updated_at = ${now()} WHERE id = ${o.id}`);
+    await kit.audit(tx, schoolId, user, "course.lecturer", o.id, { code: o.code, ...changes({ lecturerId: o.lecturer_id }, { lecturerId }) });
     return offering(await needOffering(tx, o.id));
   });
 
@@ -278,9 +281,10 @@ export function createProgrammes(kit, academics) {
     access.needWide("courses.register");
     const term = await kit.needTerm(tx, input.termId), opensOn = day(input.opensOn, { required: true, name: "opening date" }), closesOn = day(input.closesOn, { required: true, name: "closing date" });
     if (closesOn < opensOn) throw new AppError(400, "Registration must close after it opens.");
+    const before = await one(tx, sql`SELECT opens_on::text AS opens, closes_on::text AS closes FROM gradepath.registration_windows WHERE term_id = ${term.id} FOR UPDATE`), after = { opens: opensOn, closes: closesOn };
     await tx.execute(sql`INSERT INTO gradepath.registration_windows(school_id, term_id, opens_on, closes_on, updated_by, updated_at) VALUES (${schoolId}, ${term.id}, ${opensOn}, ${closesOn}, ${user.id}, ${now()})
       ON CONFLICT (term_id) DO UPDATE SET opens_on = excluded.opens_on, closes_on = excluded.closes_on, updated_by = excluded.updated_by, updated_at = excluded.updated_at`);
-    await kit.audit(tx, schoolId, user, "registration.window", term.id, { opens: opensOn, closes: closesOn });
+    await kit.audit(tx, schoolId, user, "registration.window", term.id, before ? changes(before, after) : after);
     return { opensOn, closesOn };
   }));
 
@@ -367,19 +371,22 @@ export function createProgrammes(kit, academics) {
     const components = new Map((await academics.activeComponents(tx)).map(c => [c.id, c]));
     if ([...components.values()].reduce((sum, c) => sum + c.maxScore, 0) !== 100) throw new AppError(400, "Set up the assessments (adding up to 100) before entering marks.");
     const taking = new Set((await rows(tx, sql`SELECT student_id FROM gradepath.course_registrations WHERE offering_id = ${o.id} AND dropped_at IS NULL`)).map(r => r.student_id));
+    const held = [...new Set(entries.map(e => String(e?.studentId || "")))], after = new Map();
+    const before = new Map((await rows(tx, sql`SELECT student_id, component_id, score FROM gradepath.course_scores WHERE offering_id = ${o.id} AND student_id IN (${inList(held)}) ORDER BY student_id, component_id FOR UPDATE`)).map(s => [s.student_id + "/" + s.component_id, Number(s.score)]));
     let saved = 0, cleared = 0;
     for (const [index, entry] of entries.entries()) {
       const at = "Entry " + (index + 1) + ": ", studentId = String(entry?.studentId || ""), c = components.get(String(entry?.componentId || ""));
       if (!taking.has(studentId)) throw new AppError(400, at + "that student isn't registered for " + o.code + ".");
       if (!c) throw new AppError(400, at + "unknown assessment.");
-      if (entry.score === null || entry.score === "" || entry.score === undefined) { await tx.execute(sql`DELETE FROM gradepath.course_scores WHERE offering_id = ${o.id} AND student_id = ${studentId} AND component_id = ${c.id}`); cleared++; continue; }
+      if (entry.score === null || entry.score === "" || entry.score === undefined) { await tx.execute(sql`DELETE FROM gradepath.course_scores WHERE offering_id = ${o.id} AND student_id = ${studentId} AND component_id = ${c.id}`); after.set(studentId + "/" + c.id, null); cleared++; continue; }
       const score = Number(entry.score);
       if (!Number.isFinite(score) || score < 0 || score > c.maxScore || round2(score) !== score) throw new AppError(400, at + c.name + " is a number from 0 to " + c.maxScore + " (up to 2 decimal places).");
       await tx.execute(sql`INSERT INTO gradepath.course_scores(school_id, offering_id, student_id, component_id, score, updated_by, updated_at) VALUES (${schoolId}, ${o.id}, ${studentId}, ${c.id}, ${score}, ${user.id}, ${now()})
         ON CONFLICT (offering_id, student_id, component_id) DO UPDATE SET score = excluded.score, updated_by = excluded.updated_by, updated_at = excluded.updated_at`);
+      after.set(studentId + "/" + c.id, score);
       saved++;
     }
-    await kit.audit(tx, schoolId, user, "scores.save", o.id, { course: o.code, saved, cleared });
+    await kit.audit(tx, schoolId, user, "scores.save", o.id, { course: o.code, saved, cleared, ...markChanges(before, after, new Map([...components].map(([id, c]) => [id, c.name]))) });
     return { saved, cleared };
   }));
 

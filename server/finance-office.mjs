@@ -4,6 +4,7 @@
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
 import { rows, one, num, text, guarded, day, lagosDay, kobo, page, EMAIL, staffName as NAME } from "./school-kit.mjs";
+import { changes } from "./history.mjs";
 import { METHODS } from "./school-finance.mjs";
 
 const KINDS = ["reversal", "refund", "discount", "scholarship", "expense"];
@@ -161,11 +162,11 @@ export function createFinanceOffice(kit, { salariesPaid = async () => null } = {
     if (name.length < 2) throw new AppError(400, "Name the vendor.");
     if (email && !EMAIL.test(email)) throw new AppError(400, "Enter a valid email address.");
     return run(user, schoolId, "finance.expense", tx => kept(async () => {
-      const key = id ? String(id) : newId();
+      const key = id ? String(id) : newId(), before = id ? await one(tx, sql`SELECT name, phone, email, note, status FROM gradepath.vendors WHERE id = ${key} FOR UPDATE`) : null;
       const row = id ? await one(tx, sql`UPDATE gradepath.vendors SET name = ${name}, phone = ${phone}, email = ${email}, note = ${note}, status = ${status} WHERE id = ${key} RETURNING id`)
         : await tx.execute(sql`INSERT INTO gradepath.vendors(id, school_id, name, phone, email, note, created_at) VALUES (${key}, ${schoolId}, ${name}, ${phone}, ${email}, ${note}, ${now()})`);
       if (!row) throw new AppError(404, "Vendor not found.");
-      await kit.audit(tx, schoolId, user, "vendor.save", key, { name });
+      await kit.audit(tx, schoolId, user, "vendor.save", key, { name, ...changes(before, { name, phone, email, note, status }, { quiet: ["phone", "email", "note"] }) });
       return { vendor: { id: key, name, phone, email, note } };
     }));
   }
@@ -240,13 +241,14 @@ export function createFinanceOffice(kit, { salariesPaid = async () => null } = {
     if (new Set(lines.map(l => l.categoryId)).size !== lines.length) throw new AppError(400, "A category is there twice.");
     return run(user, schoolId, "finance.budget", (tx, roles, access) => kept(async () => {
       access.needWide("finance.budget");
-      const key = id ? String(id) : newId();
+      const key = id ? String(id) : newId(), planned = async () => { const b = await one(tx, sql`SELECT name, starts_on::text AS "startsOn", ends_on::text AS "endsOn", (SELECT coalesce(sum(amount_kobo), 0) FROM gradepath.budget_lines WHERE budget_id = b.id) AS total FROM gradepath.budgets b WHERE id = ${key}`); return b && { ...b, total: num(b.total) }; };
+      const before = id ? await planned() : null;
       if (id) {
         if (!await one(tx, sql`UPDATE gradepath.budgets SET name = ${name}, starts_on = ${startsOn}, ends_on = ${endsOn}, updated_by = ${user.id}, updated_at = ${now()} WHERE id = ${key} AND status = 'active' RETURNING id`)) throw new AppError(404, "Budget not found.");
         await tx.execute(sql`DELETE FROM gradepath.budget_lines WHERE budget_id = ${key}`);
       } else await tx.execute(sql`INSERT INTO gradepath.budgets(id, school_id, name, starts_on, ends_on, updated_by, updated_at) VALUES (${key}, ${schoolId}, ${name}, ${startsOn}, ${endsOn}, ${user.id}, ${now()})`);
       await tx.execute(sql`INSERT INTO gradepath.budget_lines(school_id, budget_id, category_id, amount_kobo) VALUES ${sql.join(lines.map(l => sql`(${schoolId}, ${key}, ${l.categoryId}, ${l.amount})`), sql`, `)}`);
-      await kit.audit(tx, schoolId, user, "budget.save", key, { name, total: lines.reduce((sum, l) => sum + l.amount, 0) });
+      await kit.audit(tx, schoolId, user, "budget.save", key, before ? { name, ...changes(before, await planned()) } : { name, total: lines.reduce((sum, l) => sum + l.amount, 0) });
       return { id: key };
     }));
   }

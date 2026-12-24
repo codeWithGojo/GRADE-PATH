@@ -268,7 +268,7 @@ test("everything done here is recorded, health tells the truth, and every read p
   const health = (await office("health", boss)).data.checks, state = Object.fromEntries(health.map(c => [c.name, c.state]));
   assert.equal(state["Database version"], "ok"); assert.equal(state.Email, "off"); assert.equal(state["Student site"], "off");
   const o = (await office("overview", boss)).data; assert.equal(o.schools, 3); assert.equal(o.users, 9);
-  for (const path of ["schools", "schools/" + users.school.id, "centres", "users", "users/" + boss.id, "tickets", "announcements", "plans", "customers", "revenue", "settings", "allowances", "staff"]) { const r = await office(path, boss); assert.equal(r.status, 200, path + " " + r.data.error); }
+  for (const path of ["growth", "schools", "schools/" + users.school.id, "centres", "users", "users/" + boss.id, "tickets", "announcements", "plans", "customers", "revenue", "settings", "allowances", "staff"]) { const r = await office(path, boss); assert.equal(r.status, 200, path + " " + r.data.error); }
   assert.ok(!JSON.stringify((await office("staff", boss)).data).match(/totp|secret|hash/));
 });
 

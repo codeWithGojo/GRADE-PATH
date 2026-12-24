@@ -22,7 +22,8 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Phase 10: Approval Centre | Live since 24 Dec 2026, no database change; school accounts off | `docs/APPROVAL_CENTRE.md` |
 | Phase 11: Document Centre | Built and tested on `feat/phase-11-document-centre` (migration 026); live since 24 Dec 2026, hidden until school accounts are on | `docs/DOCUMENT_CENTRE.md`, `docs/RELEASE_026.md` |
 | Phase 12: search, and one design everywhere | Built and tested on `feat/phase-12-global-search`; live since 24 Dec 2026 | `docs/SEARCH.md`, `docs/DESIGN.md` |
-| Phase 13: import and export (Excel and CSV) | Built and tested on `feat/phase-13-import-export` (migration 027); not merged, not live | `docs/IMPORT_EXPORT.md` |
+| Phase 13: import and export (Excel and CSV) | Built and tested on `feat/phase-13-import-export` (migration 027); live since 24 Dec 2026, hidden until school accounts are on | `docs/IMPORT_EXPORT.md` |
+| Phase 14: growth in Super Admin, old values in the activity logs | Built and tested on `feat/phase-14-growth-and-history` (no migration); not merged, not live | `docs/GROWTH_AND_HISTORY.md` |
 | Phase 7: release | Released 24 Dec 2026; a real sign-in is still to be checked | `docs/RELEASE_020_023.md`, `docs/COMPLETION_REPORT.md` |
 
 ## Study notes, School Box 0.3.2, GradePath Student and school branding (branch `feat/study-notes`, merged and live)

@@ -4,6 +4,7 @@ import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
 import { MODULES } from "./tenancy.mjs";
 import { rows, one, num, text, inList, guarded, needAuthority, needRank } from "./school-kit.mjs";
+import { changes, nameChanges, readChanges } from "./history.mjs";
 
 export const KINDS = { primary: "Primary school", secondary: "Secondary school", combined: "Primary and secondary", university: "University", polytechnic: "Polytechnic", college_of_education: "College of education", other: "Other institution" };
 const DEPARTMENT_KINDS = ["faculty", "department", "unit"];
@@ -34,8 +35,9 @@ export function createAccess(kit) {
     if (name.length < 2) throw new AppError(400, "Enter the school's name.");
     if (!Object.hasOwn(KINDS, input.kind)) throw new AppError(400, "Choose the kind of institution.");
     return tenancy.mayWide(user.id, schoolId, "settings.manage", async tx => {
+      const before = await one(tx, sql`SELECT name, kind FROM gradepath.schools WHERE id = ${schoolId} FOR UPDATE`);
       await tx.execute(sql`UPDATE gradepath.schools SET name = ${name}, kind = ${input.kind}, updated_at = ${now()} WHERE id = ${schoolId}`);
-      await kit.audit(tx, schoolId, user, "school.update", schoolId, { name, kind: input.kind });
+      await kit.audit(tx, schoolId, user, "school.update", schoolId, { name, ...changes(before, { name, kind: input.kind }) });
       return { name, kind: input.kind };
     });
   }
@@ -65,7 +67,7 @@ export function createAccess(kit) {
         await kit.audit(tx, schoolId, user, "campus.create", row.id, { name });
         return row;
       }
-      const campus = await one(tx, sql`SELECT id, is_default FROM gradepath.campuses WHERE id = ${String(id)} AND school_id = ${schoolId} FOR UPDATE`);
+      const campus = await one(tx, sql`SELECT id, name, address, status, is_default FROM gradepath.campuses WHERE id = ${String(id)} AND school_id = ${schoolId} FOR UPDATE`);
       if (!campus) throw new AppError(404, "Campus not found.");
       if (status === "closed") {
         if (campus.is_default) throw new AppError(409, "The main campus can't be closed.");
@@ -73,7 +75,7 @@ export function createAccess(kit) {
         if (left.students || left.classes) throw new AppError(409, "Move its " + left.students + " students and archive its " + left.classes + " classes before closing this campus.");
       }
       await tx.execute(sql`UPDATE gradepath.campuses SET name = ${name}, address = ${address}, status = ${status}, updated_at = ${now()} WHERE id = ${campus.id}`);
-      await kit.audit(tx, schoolId, user, "campus.update", campus.id, { name, status });
+      await kit.audit(tx, schoolId, user, "campus.update", campus.id, { name, ...changes(campus, { name, address, status }) });
       return { id: campus.id, name, address, isDefault: campus.is_default, status };
     }, { duplicate: "Another campus already has that name." }));
   }
@@ -87,12 +89,13 @@ export function createAccess(kit) {
       // Only a faculty can have departments under it, so the tree is never deeper than two and can't loop.
       if (parentId && !await one(tx, sql`SELECT 1 AS ok FROM gradepath.departments WHERE id = ${parentId} AND school_id = ${schoolId} AND kind = 'faculty' AND status = 'active'`)) throw new AppError(400, "Choose a faculty of this school.");
       const row = { id: id ? String(id) : newId(), name, kind, parentId, status };
+      const before = id ? await one(tx, sql`SELECT name, kind, parent_id AS "parentId", status FROM gradepath.departments WHERE id = ${row.id} AND school_id = ${schoolId} FOR UPDATE`) : null;
       if (!id) await tx.execute(sql`INSERT INTO gradepath.departments(id, school_id, name, kind, parent_id, created_at, updated_at) VALUES (${row.id}, ${schoolId}, ${name}, ${kind}, ${parentId}, ${now()}, ${now()})`);
       else {
         if (kind !== "faculty" && await one(tx, sql`SELECT 1 AS ok FROM gradepath.departments WHERE parent_id = ${row.id} LIMIT 1`)) throw new AppError(409, "This faculty still has departments. Move them first.");
         if (!await one(tx, sql`UPDATE gradepath.departments SET name = ${name}, kind = ${kind}, parent_id = ${parentId}, status = ${status}, updated_at = ${now()} WHERE id = ${row.id} AND school_id = ${schoolId} RETURNING id`)) throw new AppError(404, "Department not found.");
       }
-      await kit.audit(tx, schoolId, user, id ? "department.update" : "department.create", row.id, { name, kind, status });
+      await kit.audit(tx, schoolId, user, id ? "department.update" : "department.create", row.id, { name, kind, ...changes(before, { name, kind, parentId, status }) });
       return row;
     }, { duplicate: "Another department already has that name." }));
   }
@@ -115,6 +118,12 @@ export function createAccess(kit) {
     };
   });
 
+  /* { nowCan: "See the activity log", … } from permission keys, leaving out empty lists. */
+  async function permissionNames(tx, lists) {
+    const keys = Object.values(lists).flat(), label = new Map(keys.length ? (await rows(tx, sql`SELECT key, label FROM gradepath.permissions WHERE key IN (${inList(keys)})`)).map(p => [p.key, p.label]) : []);
+    return Object.fromEntries(Object.entries(lists).filter(([, l]) => l.length).map(([name, l]) => [name, l.map(k => label.get(k) || k).join(", ")]));
+  }
+
   async function saveRole(user, schoolId, id, input = {}) {
     const name = text(input.name, 40), description = text(input.description, 200), status = input.status || "active";
     const wanted = [...new Set((Array.isArray(input.permissions) ? input.permissions : []).map(String))];
@@ -125,7 +134,7 @@ export function createAccess(kit) {
       const known = (await rows(tx, sql`SELECT key FROM gradepath.permissions WHERE key IN (${inList(wanted)})`)).map(r => r.key);
       if (known.length !== wanted.length) throw new AppError(400, "Choose permissions from the list.");
       const held = (await rows(tx, sql`SELECT permission FROM gradepath.held_grants() WHERE campus_id IS NULL AND department_id IS NULL`)).map(r => r.permission);
-      const existing = id ? await one(tx, sql`SELECT id, school_id FROM gradepath.roles WHERE id = ${String(id)} AND status = 'active'`) : null;
+      const existing = id ? await one(tx, sql`SELECT id, school_id, name, description FROM gradepath.roles WHERE id = ${String(id)} AND status = 'active'`) : null;
       if (id && !existing) throw new AppError(404, "Role not found.");
       if (existing && existing.school_id === null) throw new AppError(409, "GradePath's ready-made roles can't be changed. Create your own role instead.");
       const before = existing ? (await rows(tx, sql`SELECT permission FROM gradepath.role_permissions WHERE role_id = ${existing.id}`)).map(r => r.permission) : [];
@@ -136,7 +145,7 @@ export function createAccess(kit) {
       else await tx.execute(sql`INSERT INTO gradepath.roles(id, school_id, name, description, created_by, created_at, updated_at) VALUES (${roleId}, ${schoolId}, ${name}, ${description}, ${user.id}, ${now()}, ${now()})`);
       for (const p of before.filter(p => !wanted.includes(p))) await tx.execute(sql`DELETE FROM gradepath.role_permissions WHERE role_id = ${roleId} AND permission = ${p}`);
       for (const p of wanted.filter(p => !before.includes(p))) await tx.execute(sql`INSERT INTO gradepath.role_permissions(role_id, school_id, permission) VALUES (${roleId}, ${schoolId}, ${p})`);
-      await kit.audit(tx, schoolId, user, status === "archived" ? "role.archive" : existing ? "role.update" : "role.create", roleId, { name, permissions: wanted.sort() });
+      await kit.audit(tx, schoolId, user, status === "archived" ? "role.archive" : existing ? "role.update" : "role.create", roleId, { name, ...(existing ? { ...await permissionNames(tx, { nowCan: wanted.filter(p => !before.includes(p)), nolongerCan: before.filter(p => !wanted.includes(p)) }), ...changes(existing, { name, description }) } : { permissions: wanted.sort() }) });
       return { id: roleId, name, description, status, permissions: wanted };
     }, { duplicate: "Another role already has that name." }));
   }
@@ -208,20 +217,22 @@ export function createAccess(kit) {
   async function activity(user, schoolId, { before = "", area = "", person = "" } = {}) {
     const [, at, id] = /^(\d{1,16})_([\w-]{1,64})$/.exec(before) || [];
     const wanted = /^[a-z_]{2,20}$/.test(area) ? area : "";
-    return tenancy.mayWide(user.id, schoolId, "audit.view", async tx => {
+    return tenancy.mayWide(user.id, schoolId, "audit.view", async (tx, _roles, access) => {
       const list = await rows(tx, sql`SELECT a.id, a.action, a.target, a.detail, a.at, a.actor_id, coalesce(nullif(p.full_name, ''), nullif(u.display_name, ''), u.email) AS actor,
-          coalesce(nullif(tp.full_name, ''), nullif(tu.display_name, ''), s.full_name, k.name, c.name, g.full_name, tu.email) AS target_name
+          coalesce(nullif(tp.full_name, ''), nullif(tu.display_name, ''), s.full_name, k.name || coalesce(', ' || sb.name, ''), c.name, g.full_name, tu.email) AS target_name
         FROM gradepath.audit_log a LEFT JOIN gradepath.users u ON u.id = a.actor_id LEFT JOIN gradepath.staff_profiles p ON p.user_id = a.actor_id AND p.school_id = a.school_id
         LEFT JOIN gradepath.staff_profiles tp ON tp.user_id = a.target AND tp.school_id = a.school_id
         LEFT JOIN gradepath.school_memberships tm ON tm.user_id = a.target AND tm.school_id = a.school_id AND tm.role IN ('owner', 'admin', 'teacher') AND tm.status <> 'removed' LEFT JOIN gradepath.users tu ON tu.id = tm.user_id
-        LEFT JOIN gradepath.students s ON s.id = a.target AND s.school_id = a.school_id LEFT JOIN gradepath.classes k ON k.id = a.target AND k.school_id = a.school_id
+        LEFT JOIN gradepath.students s ON s.id = a.target AND s.school_id = a.school_id LEFT JOIN gradepath.classes k ON k.id = split_part(a.target, '/', 1) AND k.school_id = a.school_id LEFT JOIN gradepath.subjects sb ON sb.id = split_part(a.target, '/', 2) AND sb.school_id = a.school_id
         LEFT JOIN gradepath.campuses c ON c.id = a.target AND c.school_id = a.school_id LEFT JOIN gradepath.guardians g ON g.id = a.target AND g.school_id = a.school_id
         WHERE a.school_id = ${schoolId} ${at ? sql`AND (a.at, a.id) < (${at}::bigint, ${id})` : sql``} ${wanted ? sql`AND split_part(a.action, '.', 1) = ${wanted}` : sql``} ${person ? sql`AND a.actor_id = ${clean(person, 64)}` : sql``}
         ORDER BY a.at DESC, a.id DESC LIMIT 101`);
       const seen = new Set(), entries = list.filter(r => !seen.has(r.id) && seen.add(r.id)); // someone can hold two memberships
       const page = entries.slice(0, 50), last = page.at(-1);
+      // Old and new marks need the right to see results as well as the log.
+      const read = (await nameChanges(tx, schoolId, page.map(r => { const e = readChanges(r.action, JSON.parse(r.detail || "{}")); return access.wide("results.view") ? e : { ...e, marks: [] }; })));
       return {
-        entries: page.map(r => ({ id: r.id, action: r.action, actor: r.actor || (r.actor_id ? "Deleted account" : "Public form or School Box"), target: r.target_name || (r.action.startsWith("module.") ? MODULES[r.target]?.name : "") || "", detail: JSON.parse(r.detail || "{}"), at: num(r.at) })),
+        entries: page.map((r, i) => ({ id: r.id, action: r.action, actor: r.actor || (r.actor_id ? "Deleted account" : "Public form or School Box"), target: r.target_name || (r.action.startsWith("module.") ? MODULES[r.target]?.name : "") || "", detail: read[i].facts, changed: read[i].changed, marks: read[i].marks, at: num(r.at) })),
         next: entries.length > 50 ? num(last.at) + "_" + last.id : ""
       };
     });

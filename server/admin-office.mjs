@@ -6,6 +6,8 @@ import { AppError, clean } from "./store.mjs";
 import { guarded, num, one, page, rows, text } from "./school-kit.mjs";
 import { MODULES } from "./tenancy.mjs";
 import { issueToken } from "./account.mjs";
+import { createGrowth } from "./growth.mjs";
+import { changes, isOwnAction, ownAction, readChanges, withoutValues } from "./history.mjs";
 
 const DAY = 86_400_000;
 export const SCHEMA_VERSION = 27;
@@ -47,13 +49,14 @@ export function createOffice(tenancy, { mailer, siteUrl = "", fetcher = globalTh
     const n = await one(tx, sql`SELECT (SELECT count(*)::int FROM gradepath.students WHERE school_id = ${s.id} AND status = 'active') AS students, (SELECT count(DISTINCT user_id)::int FROM gradepath.school_memberships WHERE school_id = ${s.id} AND status = 'active' AND role IN ('owner', 'admin', 'teacher')) AS staff,
       (SELECT count(*)::int FROM gradepath.campuses WHERE school_id = ${s.id} AND status = 'active') AS campuses, (SELECT count(*)::int FROM gradepath.classes WHERE school_id = ${s.id}) AS classes,
       (SELECT count(*)::int FROM gradepath.school_devices WHERE school_id = ${s.id} AND status = 'active') AS boxes, (SELECT max(last_sync_at) FROM gradepath.school_devices WHERE school_id = ${s.id}) AS synced,
+      (SELECT max(at) FROM gradepath.audit_log WHERE school_id = ${s.id} AND actor_id IS NOT NULL AND NOT ${ownAction(sql`action`)}) AS used,
       (SELECT p.name FROM gradepath.billing_plans p WHERE p.code = gradepath.school_plan(${s.id})) AS plan`);
     const people = await rows(tx, sql`SELECT u.id, u.email, u.display_name, m.role FROM gradepath.school_memberships m JOIN gradepath.users u ON u.id = m.user_id WHERE m.school_id = ${s.id} AND m.role IN ('owner', 'admin') AND m.status = 'active' ORDER BY m.role DESC, u.email`);
     // tenant_module answers for the school in context; platform rights stay on.
     await tx.execute(sql`SELECT set_config('app.school_id', ${s.id}, true)`);
     const modules = await rows(tx, sql`SELECT m AS module, gradepath.tenant_module(m) AS on, gradepath.tenant_entitled(m) AS included, (SELECT allowed FROM gradepath.school_entitlements e WHERE e.school_id = ${s.id} AND e.module = m) AS own FROM unnest(ARRAY[${sql.join(Object.keys(MODULES).map(m => sql`${m}`), sql`, `)}]::text[]) m`);
     return { school: { id: s.id, name: s.name, slug: s.slug, kind: s.kind, status: s.status, phone: s.contact_phone, place: s.place, about: s.about, reviewNote: s.review_note, reviewedAt: num(s.reviewed_at), reviewer: s.reviewer || "", createdAt: num(s.created_at), submittedAt: num(s.submitted_at),
-      students: n.students, staff: n.staff, campuses: n.campuses, classes: n.classes, boxes: n.boxes, lastSyncAt: num(n.synced), plan: n.plan || "" },
+      students: n.students, staff: n.staff, campuses: n.campuses, classes: n.classes, boxes: n.boxes, lastSyncAt: num(n.synced), lastUsedAt: num(n.used), plan: n.plan || "" },
       people: people.map(p => ({ id: p.id, email: p.email, name: p.display_name, role: p.role })),
       modules: modules.map(m => ({ key: m.module, name: MODULES[m.module].name, about: MODULES[m.module].about, on: m.on, included: m.included, own: m.own })) };
   });
@@ -76,17 +79,19 @@ export function createOffice(tenancy, { mailer, siteUrl = "", fetcher = globalTh
   const setModule = (user, id, input = {}) => as(user, async tx => {
     if (!Object.hasOwn(MODULES, input.module) || ![true, false, null].includes(input.allowed)) throw new AppError(400, "Choose a module.");
     if (!await one(tx, sql`SELECT 1 AS ok FROM gradepath.schools WHERE id = ${String(id)}`)) throw new AppError(404, "School not found.");
+    const old = (await one(tx, sql`SELECT allowed FROM gradepath.school_entitlements WHERE school_id = ${id} AND module = ${input.module}`))?.allowed ?? null, said = v => v === null ? "follows the plan" : v ? "included" : "not included";
     if (input.allowed === null) await tx.execute(sql`DELETE FROM gradepath.school_entitlements WHERE school_id = ${id} AND module = ${input.module}`);
     else await tx.execute(sql`INSERT INTO gradepath.school_entitlements(school_id, module, allowed, updated_by, updated_at) VALUES (${id}, ${input.module}, ${input.allowed}, ${user.id}, ${now()}) ON CONFLICT (school_id, module) DO UPDATE SET allowed = excluded.allowed, updated_by = excluded.updated_by, updated_at = excluded.updated_at`);
-    await log(tx, user, "school.entitlement", id, { module: input.module, allowed: input.allowed }, id);
+    await log(tx, user, "school.entitlement", id, { module: MODULES[input.module].name, from: said(old), to: said(input.allowed) }, id);
     return { saved: true };
   });
   const planModules = (user, code, input = {}) => as(user, async tx => {
     const off = [...new Set([input.modulesOff ?? []].flat())];
     if (off.some(m => !Object.hasOwn(MODULES, m))) throw new AppError(400, "Choose modules from the list.");
+    const old = await one(tx, sql`SELECT modules_off FROM gradepath.billing_plans WHERE code = ${String(code)} FOR UPDATE`), named = list => list.map(m => MODULES[m]?.name || m).sort();
     const p = await one(tx, sql`UPDATE gradepath.billing_plans SET modules_off = ${off.length ? sql`ARRAY[${sql.join(off.map(m => sql`${m}`), sql`, `)}]::text[]` : sql`'{}'::text[]`}, updated_by = ${user.id}, updated_at = ${now()} WHERE code = ${String(code)} AND category IN ('school', 'organisation') RETURNING code`);
     if (!p) throw new AppError(404, "That plan has no modules. Only school and organisation plans do.");
-    await log(tx, user, "billing.plan_modules", p.code, { modulesOff: off });
+    await log(tx, user, "billing.plan_modules", p.code, { plan: p.code, ...changes({ modulesOff: named(old?.modules_off ?? []) }, { modulesOff: named(off) }) });
     return { modulesOff: off };
   });
   const planParts = user => as(user, async tx => Object.fromEntries((await rows(tx, sql`SELECT code, modules_off FROM gradepath.billing_plans WHERE category IN ('school', 'organisation')`)).map(p => [p.code, p.modules_off])));
@@ -156,7 +161,8 @@ export function createOffice(tenancy, { mailer, siteUrl = "", fetcher = globalTh
     const before = Number(query.before) || 9e15, area = clean(query.area, 20), who = like(query.q);
     const list = await rows(tx, sql`SELECT l.id, l.action, l.target, l.detail, l.at, u.email, s.name AS school FROM gradepath.audit_log l LEFT JOIN gradepath.users u ON u.id = l.actor_id LEFT JOIN gradepath.schools s ON s.id = l.school_id
       WHERE l.at < ${before} AND (${area} = '' OR split_part(l.action, '.', 1) = ${area}) AND (${who} = '%%' OR u.email ILIKE ${who} OR s.name ILIKE ${who}) ORDER BY l.at DESC, l.id LIMIT 60`);
-    return { entries: list.map(l => ({ id: l.id, action: l.action, by: l.email || "", school: l.school || "", detail: JSON.parse(l.detail || "{}"), at: num(l.at) })), next: list.length === 60 ? num(list.at(-1).at) : null };
+    const read = l => { const entry = readChanges(l.action, JSON.parse(l.detail || "{}")), { facts, changed } = isOwnAction(l.action) ? entry : withoutValues(entry); return { detail: facts, changed }; };
+    return { entries: list.map(l => ({ id: l.id, action: l.action, by: l.email || "", school: l.school || "", ...read(l), at: num(l.at) })), next: list.length === 60 ? num(list.at(-1).at) : null };
   });
   async function health(user) {
     const started = performance.now();
@@ -185,7 +191,7 @@ export function createOffice(tenancy, { mailer, siteUrl = "", fetcher = globalTh
     if (!Object.hasOwn(SETTINGS, input.key) || typeof input.on !== "boolean") throw new AppError(400, "Choose a setting.");
     const old = await one(tx, sql`SELECT value FROM gradepath.platform_settings WHERE key = ${input.key}`);
     await tx.execute(sql`INSERT INTO gradepath.platform_settings(key, value, updated_by, updated_at) VALUES (${input.key}, ${JSON.stringify(input.on)}::jsonb, ${user.id}, ${now()}) ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_by = excluded.updated_by, updated_at = excluded.updated_at`);
-    await log(tx, user, "platform.setting", input.key, { from: old?.value ?? null, to: input.on });
+    await log(tx, user, "platform.setting", input.key, { setting: SETTINGS[input.key].name, from: old?.value ?? true, to: input.on });
     return { on: input.on };
   });
 
@@ -196,10 +202,11 @@ export function createOffice(tenancy, { mailer, siteUrl = "", fetcher = globalTh
   });
   const saveAllowance = (user, input = {}) => as(user, async tx => {
     if (!["free", "plus", "admin"].includes(input.tier) || !Number.isInteger(input.allowance) || input.allowance < 0 || input.allowance > 10_000) throw new AppError(400, "Choose a number from 0 to 10,000.");
+    const old = await one(tx, sql`SELECT allowance FROM gradepath.ai_limits WHERE tier = ${input.tier}`);
     await tx.execute(sql`INSERT INTO gradepath.ai_limits(tier, allowance) VALUES (${input.tier}, ${input.allowance}) ON CONFLICT (tier) DO UPDATE SET allowance = excluded.allowance`);
-    await log(tx, user, "platform.allowance", input.tier, { allowance: input.allowance });
+    await log(tx, user, "platform.allowance", input.tier, { kind: input.tier, from: old?.allowance ?? "the usual number", to: input.allowance });
     return { tier: input.tier, allowance: input.allowance };
   });
 
-  return { overview, allowances, saveAllowance, schools, school, decide, setModule, planModules, planParts, users, person, suspendUser, signOutUser, sendReset, announcements, announce, withdraw, activity, health, settings, saveSetting, moduleNames: Object.fromEntries(Object.entries(MODULES).map(([k, m]) => [k, m.name])) };
+  return { overview, growth: createGrowth(tenancy, { now }), allowances, saveAllowance, schools, school, decide, setModule, planModules, planParts, users, person, suspendUser, signOutUser, sendReset, announcements, announce, withdraw, activity, health, settings, saveSetting, moduleNames: Object.fromEntries(Object.entries(MODULES).map(([k, m]) => [k, m.name])) };
 }

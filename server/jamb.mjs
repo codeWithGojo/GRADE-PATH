@@ -6,6 +6,7 @@ import { randomInt } from "node:crypto";
 import { sql } from "drizzle-orm";
 import { AppError } from "./store.mjs";
 import { STAFF, rows, one, num, text, hash, inList, textArray, guarded } from "./school-kit.mjs";
+import { changes } from "./history.mjs";
 import { jambSubjects, questionsIn } from "./question-pool.mjs";
 
 const require = createRequire(import.meta.url);
@@ -185,6 +186,7 @@ export function createJamb(kit) {
     if (!access.covers("jamb.manage", m.campus_id)) throw new AppError(403, "Someone who runs JAMB for the whole school has to change this mock.");
     if (m.status === "cancelled") throw new AppError(409, "This mock was cancelled.");
     const begun = (await one(tx, sql`SELECT EXISTS (SELECT 1 FROM gradepath.jamb_attempts WHERE mock_id = ${m.id}) AS yes`)).yes;
+    let changed = {};
     if (input.cancel === true) {
       if (begun) throw new AppError(409, "Someone has started this mock, so it can't be cancelled.");
       await tx.execute(sql`UPDATE gradepath.jamb_mocks SET status = 'cancelled', updated_at = ${now()} WHERE id = ${m.id}`);
@@ -192,8 +194,9 @@ export function createJamb(kit) {
       const { opens, closes } = times({ opensAt: begun ? num(m.opens_at) : input.opensAt, closesAt: input.closesAt }), title = text(input.title ?? m.title, 80);
       if (title.length < 2) throw new AppError(400, "Name the mock.");
       await tx.execute(sql`UPDATE gradepath.jamb_mocks SET title = ${title}, opens_at = ${opens}, closes_at = ${closes}, updated_at = ${now()} WHERE id = ${m.id}`);
+      changed = changes({ title: m.title, opensAt: num(m.opens_at), closesAt: num(m.closes_at) }, { title, opensAt: opens, closesAt: closes });
     }
-    await kit.audit(tx, schoolId, user, input.cancel === true ? "jamb.cancel" : "jamb.change", m.id, { title: m.title });
+    await kit.audit(tx, schoolId, user, input.cancel === true ? "jamb.cancel" : "jamb.change", m.id, { title: m.title, ...changed });
     return { mock: mockView(await one(tx, sql`${MOCKS} AND m.id = ${m.id}`)) };
   });
 
