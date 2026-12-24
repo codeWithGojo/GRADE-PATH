@@ -269,4 +269,4 @@
 .ailab-field input, .ailab-field select { width: 100%; min-width: 0; }
 .ailab-field { flex: 1 1 calc(50% - 10px); }
 .story-activity + h3, .story-activity ~ h3 { margin-top: 24px; } .language-registry button + .story-review, #language-registry .story-review { margin-top: 12px; }
-#language-registry button { margin-bottom: 16px; }
+#language-registry button { margin-block: 16px; }

@@ -1,5 +1,5 @@
 /* Control panel layout. Tokens and shared parts come from ../public/theme.css. */
-body { display: grid; grid-template-columns: 208px minmax(0, 1fr); min-height: 100vh; }
+body { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
 .side { position: sticky; top: 0; display: flex; flex-direction: column; gap: var(--space-5); height: 100vh; padding: var(--space-4) var(--space-3); border-right: 1px solid var(--line); background: var(--surface); }
 .brand { display: grid; justify-items: start; gap: 6px; padding: 6px 10px; color: var(--muted); font-weight: 500; }
 #nav { display: grid; gap: 2px; } #nav a { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border-radius: var(--radius); color: var(--ink-2); font-weight: 500; text-decoration: none; } #nav svg { color: var(--muted); }

@@ -1,0 +1,3 @@
+body { display: grid; place-content: center; min-height: 100vh; margin: 0; padding: 24px; }
+main { display: grid; gap: 16px; max-width: 46ch; }
+h1, p { margin: 0; }

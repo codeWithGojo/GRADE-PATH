@@ -126,7 +126,7 @@
     openChat(account?.id || null);
     window.dispatchEvent(new CustomEvent("gradepath-session", { detail: session }));
     const bill = account?.billing;
-    byId("sidebar-mode").textContent = account ? "Your work is saved on this device. Account settings show whether a copy is kept online." : "Saved on this device only. Download a backup before you clear this browser or change phones.";
+    byId("sidebar-mode").textContent = window.GradePathBox ? "Your work is saved on your school's exam server." : window.GradePathApp ? "Your work is saved on this computer only. Download a backup before you change computers." : account ? "Your work is saved on this device. Account settings show whether a copy is kept online." : "Saved on this device only. Download a backup before you clear this browser or change phones.";
     byId("top-account").textContent = account ? "Your account" : "Sign in";
     byId("account-mode").textContent = session.online ? "Connected" : "Browser workspace";
     byId("account-description").textContent = account

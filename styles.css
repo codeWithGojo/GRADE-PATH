@@ -720,3 +720,4 @@ strong, b, th { font-weight: 600; }
 #notes details[open] > summary { margin-bottom: 16px; }
 .lp-mini-head select { min-width: 76px; }
 @media (max-width: 899px) { .shell .body { padding-top: 24px; } }
+@media (max-width: 400px) { .settings-button svg { display: none; } } /* the word matters more than the picture */

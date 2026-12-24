@@ -9,7 +9,7 @@
   const clean = error => String(error.message).replace(/^Error invoking remote method '[^']+': (Error: )?/, "");
 
   /* One screen at a time; the address keeps the place. */
-  const titles = { server: "Exam server", cloud: "GradePath online", study: "Study room", backups: "Backups", access: "Admin access", settings: "Settings" };
+  const titles = { school: "School management", server: "Exam server", cloud: "GradePath online", study: "Study room", backups: "Backups", access: "Admin access", settings: "Settings" };
   function go() {
     const view = titles[location.hash.slice(1)] ? location.hash.slice(1) : "server";
     for (const panel of document.querySelectorAll("[data-panel]")) panel.hidden = panel.dataset.panel !== view;
@@ -80,6 +80,7 @@
     act(() => state?.running ? window.box.stop() : window.box.start());
   });
   $("copy-url").addEventListener("click", async () => say("server-status", await copyFrom("url") ? "Address copied." : "Couldn't copy. Select the address and copy it yourself."));
+  $("open-school").addEventListener("click", async () => { say("school-status", ""); try { await window.box.openSchool(); } catch (error) { say("school-status", clean(error), true); } });
   $("staff").addEventListener("click", () => act(async () => { await window.box.openStaff(); return window.box.status(); }, "server-status"));
   $("choose-backup").addEventListener("click", () => act(() => window.box.backup(true), "backup-status"));
   $("backup-now").addEventListener("click", () => act(() => window.box.backup(false), "backup-status"));

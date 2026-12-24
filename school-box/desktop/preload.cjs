@@ -13,6 +13,7 @@ contextBridge.exposeInMainWorld("box", {
   onUpdate: listener => ipcRenderer.on("box:update", (event, state) => listener(state)),
   backup: choose => ipcRenderer.invoke("box:backup", choose),
   setTheme: (choice, dark) => ipcRenderer.invoke("box:set-theme", choice, dark),
+  openSchool: () => ipcRenderer.invoke("box:open-school"),
   openStaff: () => ipcRenderer.invoke("box:open-staff"),
   aiStatus: () => ipcRenderer.invoke("box:ai-status"),
   saveAiKey: key => ipcRenderer.invoke("box:ai-key", key),
