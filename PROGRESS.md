@@ -3,7 +3,7 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: memberships and accounts made private (24 Dec 2026)
-- **Branch:** `feat/phase-8-membership-privacy`, cut from `feat/phase-7-release`. Pushed, not merged. The database part is live, the code isn't.
+- **Branch:** `feat/phase-8-membership-privacy`, cut from `feat/phase-7-release`. Merged into `main` and live.
 - **Done:** migration 024. Only staff of a school can list who works there. An account is visible to its owner, to people of the same school, centre or organisation, to GradePath
   staff, and to sign-in itself; nobody changes accounts from inside a school. Outsiders can no longer add themselves to a school as a parent or student in raw SQL.
 - **Traps handled:** hiding members would have made every school look new, so any outsider could have become its owner; and a hidden account would have looked deleted, which unlocks
@@ -15,8 +15,9 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **New master prompt compared with the code:** `docs/MASTER_PROMPT_AUDIT.md`. The largest gap is double-entry accounting.
 - **Rehearsed on Neon (24 Dec 2026):** applied to `rehearse-014-015-20261223`, checked, undo proved (`docs/RELEASE_024.md`).
 - **In production (24 Dec 2026):** `pre-010-20261223` deleted at the owner's request, backup `pre-024-20261224` made and checked, 024 applied and checked.
-- **Open, needs the owner:** the merge into `main`, which also brings the fix for the closing mock; a real sign-in on both sites.
-- **Exact next step:** step 4 of `docs/RELEASE_024.md`, then accounting (`docs/MASTER_PROMPT_AUDIT.md`, row 1) on its own branch.
+- **Live (24 Dec 2026):** `main` `39a1952`, both Vercel projects, checked (`docs/RELEASE_024.md`). `GRADEPATH_SCHOOLS` was not touched.
+- **Open, needs the owner:** a real sign-in on both sites, and that Super Admin's Health page shows 24.
+- **Exact next step:** double-entry accounting (`docs/MASTER_PROMPT_AUDIT.md`, row 1) on its own branch, `feat/phase-9-accounting`, once the owner says so.
 
 ## Earlier checkpoint: GradePath 2.0, Phase 7 released (24 Dec 2026)
 - **Branch:** `feat/phase-7-release`, cut from `feat/phase-6-quality`. It holds every branch since 3d. Documents only on top of Phase 6.
