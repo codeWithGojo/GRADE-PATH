@@ -220,8 +220,8 @@ export function createSchoolFinance(kit, guardians, ask) {
 
   /* ---------- student and parent side: row-level security limits these to the linked student ---------- */
 
-  async function forStudent(tx, studentId) {
-    const list = await rows(tx, sql`${INVOICES} WHERE i.student_id = ${studentId} AND i.status = 'open' ORDER BY i.issued_at DESC LIMIT 20`);
+  async function forStudent(tx, studentId, { most = 20 } = {}) {
+    const list = await rows(tx, sql`${INVOICES} WHERE i.student_id = ${studentId} AND i.status = 'open' ORDER BY i.issued_at DESC, i.number DESC LIMIT ${most}`);
     const out = [];
     for (const row of list) {
       const { invoice: one, lines, payments: paid } = await detail(tx, row.id);

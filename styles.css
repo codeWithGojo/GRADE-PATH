@@ -606,3 +606,37 @@ body:has(:is(#exam, #myschool):not([hidden]) .exam-live .cbt-question) :is(.work
 .exam-live .cbt-side { top: 72px; }
 /* Staff of a school on GradePath see their school, not the sales page. */
 #schools:has(#school-ops:not([hidden])) > :is(.notice, .split) { display: none; }
+
+/* Documents a school issues (documents-ui.js). White paper in light and dark, and one to a page when printed. */
+.gp-papers { display: grid; gap: 20px; min-width: 0; }
+.gp-paper { --line: #c9ced6; --muted: #4a5260; --ink: #14171c; --surface: #fff; box-sizing: border-box; width: 100%; max-width: 760px; min-width: 0; padding: clamp(18px, 5vw, 48px); border: 1px solid #c9ced6; background: #fff; color: #14171c; line-height: 1.6; overflow-wrap: anywhere; color-scheme: light; }
+.gp-paper :is(p, h3, h4, dt, dd, th, td, strong, span) { color: inherit; }
+.gp-paper :is(.help, dt) { color: #4a5260; }
+.gp-paper p { margin: 0 0 10px; max-width: none; }
+.gp-paper h3 { margin: 20px 0 14px; font-size: 1.4rem; }
+.gp-paper h4 { margin: 18px 0 6px; font-size: 1rem; }
+.gp-paper > header { display: flex; gap: 14px; align-items: center; padding-bottom: 14px; border-bottom: 2px solid #14171c; }
+.gp-paper > header p { margin: 0; }
+.gp-paper .school-badge { width: 58px; height: 58px; object-fit: contain; flex: none; }
+.gp-paper .gp-paper-school { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+.gp-paper .gp-paper-date { margin-top: 16px; }
+.gp-paper-body p { white-space: pre-line; }
+.gp-paper :is(th, td) { background: #fff; border-color: #c9ced6; }
+.gp-paper-sign { margin-top: 48px; max-width: 280px; }
+.gp-paper-sign p { margin: 0; }
+.gp-paper-line { display: block; border-top: 1px solid #14171c; margin-bottom: 6px; }
+.gp-paper > footer { margin-top: 28px; padding-top: 10px; border-top: 1px solid #c9ced6; color: #4a5260; font-size: .85rem; }
+.gp-paper .gp-paper-over { padding: 8px 12px; border: 2px solid #a4122a; color: #a4122a; font-weight: 700; }
+.gp-certificate { text-align: center; border: 6px double #14171c; }
+.gp-certificate > header { flex-direction: column; border-bottom: 0; }
+.gp-certificate h3 { font-size: clamp(1.5rem, 5vw, 2.1rem); }
+.gp-certificate .gp-paper-name { font-size: clamp(1.35rem, 5vw, 1.9rem); font-weight: 700; margin: 18px 0; }
+.gp-certificate .gp-paper-sign { margin-inline: auto; }
+@media print {
+  .gp-papers { display: block; }
+  .gp-paper { max-width: none; padding: 0; border: 0; break-after: page; }
+  .gp-paper:last-child { break-after: auto; }
+  .gp-paper.gp-certificate { padding: 28px; border: 6px double #14171c; }
+  .gp-paper :is(tr, .gp-paper-sign) { break-inside: avoid; }
+  .gp-paper h4 { break-after: avoid; }
+}
