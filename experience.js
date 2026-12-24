@@ -235,8 +235,10 @@
   window.addEventListener("scroll", () => { if (!pending) { pending = true; requestAnimationFrame(scrollState); } }, { passive: true });
   window.addEventListener("resize", scrollState);
   byId("back-to-top").addEventListener("click", () => { window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "instant" : "smooth" }); (byId("landing").hidden ? byId(GP.page()).querySelector("h1") : byId("landing-heading")).focus({ preventScroll: true }); });
-  onPage(() => {
-    if (profile.open) profile.close();
+  let lastPage = "";
+  onPage(current => {
+    if (profile.open && current !== lastPage) profile.close(); // choosing University or Secondary keeps the menu open
+    lastPage = current;
     if (entry.open) entry.close();
     requestAnimationFrame(scrollState);
   });

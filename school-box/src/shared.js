@@ -29,15 +29,15 @@ export const siteDir = () => { const folder = sharedPath(sharedDir === bundled ?
 function studyNotes() {
   if (sharedDir === bundled) {
     const folder = sharedPath("site/notes");
-    return existsSync(folder) ? readdirSync(folder).filter(name => name.endsWith(".json") && name !== "index.json").map(name => JSON.parse(readFileSync(folder + "/" + name, "utf8"))) : [];
+    return existsSync(folder) ? readdirSync(folder).filter(name => name.endsWith(".json")).map(name => JSON.parse(readFileSync(folder + "/" + name, "utf8"))).filter(book => Array.isArray(book.sections)) : []; // index.json and topics.json are lists, not books
   }
   const { slugs, buildNotes } = require(sharedPath("scripts/notes.mjs"));
   return slugs().map(slug => buildNotes(slug));
 }
 /* What the offline helper searches: the questions, formulas and notes the website already shows. */
 export function studyLibrary() {
-  const folder = sharedDir === bundled ? "site/" : "";
-  for (const name of ["learn-core.js", "learn-content.js", "formulas-more.js"]) require(sharedPath(folder + name));
+  /* The website joins these into one file, so the packaged box carries its own copies beside cbt.js. */
+  for (const name of ["learn-core.js", "learn-content.js", "formulas-more.js"]) require(sharedPath(name));
   return { questions: require(sharedPath("bank-content.js")).questions, formulas: globalThis.GradePathLearn.engineering.topics,
     notes: studyNotes().flatMap(book => book.sections.flatMap(section => section.topics.map(topic => ({ ...topic, subject: book.subject })))) };
 }
