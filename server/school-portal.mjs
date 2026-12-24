@@ -91,6 +91,7 @@ export function createPortal(kit, { look, jamb, guardians, academics, attendance
     out.waiting = {};
     if (on("hr") && access.can("leave.manage")) out.waiting.leave = (await one(tx, sql`SELECT count(*)::int AS n FROM gradepath.leave_requests WHERE school_id = ${schoolId} AND status = 'pending' AND user_id <> ${user.id}`)).n;
     if (on("payroll") && access.wide("salary.approve")) out.waiting.payroll = (await one(tx, sql`SELECT count(*)::int AS n FROM gradepath.payroll_runs WHERE school_id = ${schoolId} AND status = 'submitted' AND submitted_by IS DISTINCT FROM ${user.id}`)).n;
+    if (on("accounting") && access.wide("ledger.approve")) out.waiting.journals = (await one(tx, sql`SELECT count(*)::int AS n FROM gradepath.ledger_journals WHERE school_id = ${schoolId} AND status = 'pending' AND requested_by IS DISTINCT FROM ${user.id}`)).n;
     if (on("parents")) out.waiting.messages = (await one(tx, sql`SELECT count(DISTINCT (student_id, guardian_id))::int AS n FROM gradepath.guardian_messages WHERE school_id = ${schoolId} AND NOT from_school AND read_at IS NULL`)).n;
     return out;
   });

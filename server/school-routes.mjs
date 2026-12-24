@@ -13,6 +13,7 @@ import { createProgrammes } from "./programmes.mjs";
 import { createApprovals } from "./approvals.mjs";
 import { createLeave } from "./leave.mjs";
 import { createPayroll } from "./payroll.mjs";
+import { createAccounting } from "./accounting.mjs";
 import { createLook } from "./look.mjs";
 import { createJamb } from "./jamb.mjs";
 
@@ -27,7 +28,7 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
   const attendance = createAttendance(kit, guardians);
   const timetable = createTimetable(kit, guardians);
   const coursework = createCoursework(kit, guardians);
-  const leave = createLeave(kit), payroll = createPayroll(kit);
+  const leave = createLeave(kit), payroll = createPayroll(kit), accounting = createAccounting(kit);
   const office = createFinanceOffice(kit, { salariesPaid: payroll.paidOut }), finance = createSchoolFinance(kit, guardians, office.ask);
   const programmes = createProgrammes(kit, academics), approvals = createApprovals(kit, academics);
   const look = createLook(kit), jamb = createJamb(kit), portal = createPortal(kit, { look, jamb, guardians, academics, attendance, timetable, coursework, finance, programmes });
@@ -228,6 +229,18 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
       "POST salary-structures/:id/archive": () => write(() => payroll.archiveStructure(user, schoolId, itemId)),
       "GET salaries/:id": () => payroll.history(user, schoolId, itemId),
       "POST salaries/:id": async () => created(await write(input => payroll.setSalary(user, schoolId, itemId, input))),
+      // Accounting
+      "GET ledger": () => accounting.overview(user, schoolId),
+      "POST ledger-open": async () => created(await write(input => accounting.open(user, schoolId, input))),
+      "POST ledger-close": () => write(input => accounting.close(user, schoolId, input)),
+      "POST ledger-accounts": async () => created(await write(input => accounting.saveAccount(user, schoolId, "", input))),
+      "GET ledger-accounts/:id": () => accounting.account(user, schoolId, itemId, q),
+      "POST ledger-accounts/:id": () => write(input => accounting.saveAccount(user, schoolId, itemId, input)),
+      "POST journals": async () => created(await write(input => accounting.askJournal(user, schoolId, input), 12_000)),
+      "POST journals/:id/decision": () => write(input => accounting.decideJournal(user, schoolId, itemId, input)),
+      "POST journals/:id/cancel": () => write(() => accounting.cancelJournal(user, schoolId, itemId)),
+      "GET ledger-entries": () => accounting.entries(user, schoolId, q),
+      "GET ledger-reports/:id": () => accounting.report(user, schoolId, itemId, q),
       // Staff and messages
       "GET directory": () => portal.directory(user, schoolId),
       "POST directory/:id": () => write(input => portal.saveStaff(user, schoolId, itemId, input)),
@@ -237,5 +250,5 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
     };
   }
 
-  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, office, portal, access, programmes, approvals, leave, payroll, jamb } };
+  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, office, portal, access, programmes, approvals, leave, payroll, jamb, accounting } };
 }
