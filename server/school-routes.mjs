@@ -14,6 +14,7 @@ import { createApprovals } from "./approvals.mjs";
 import { createLeave } from "./leave.mjs";
 import { createPayroll } from "./payroll.mjs";
 import { createLook } from "./look.mjs";
+import { createJamb } from "./jamb.mjs";
 
 const HOUR = 3_600_000;
 const UPLOAD = 2_900_000; // a 2 MB file as base64, plus its details
@@ -29,7 +30,7 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
   const leave = createLeave(kit), payroll = createPayroll(kit);
   const office = createFinanceOffice(kit, { salariesPaid: payroll.paidOut }), finance = createSchoolFinance(kit, guardians, office.ask);
   const programmes = createProgrammes(kit, academics), approvals = createApprovals(kit, academics);
-  const look = createLook(kit), portal = createPortal(kit, { look, guardians, academics, attendance, timetable, coursework, finance, programmes });
+  const look = createLook(kit), jamb = createJamb(kit), portal = createPortal(kit, { look, jamb, guardians, academics, attendance, timetable, coursework, finance, programmes });
 
   const access = createAccess(kit);
 
@@ -45,7 +46,7 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
 
   /* The signed-in student's own record, and the extra pages a linked guardian can open for a child. */
   async function personalRoute({ pathname, method, user, body, limit }) {
-    const student = /^\/api\/student(?:\/([\w-]{1,64})(?:\/(assignments|files|report-cards|courses)(?:\/([\w-]{1,64}))?)?)?$/.exec(pathname);
+    const student = /^\/api\/student(?:\/([\w-]{1,64})(?:\/(assignments|files|report-cards|courses|jamb)(?:\/([\w-]{1,64}))?)?)?$/.exec(pathname);
     if (student) {
       const [, id, area, item] = student;
       if (!id && method === "GET") return portal.mine(user);
@@ -53,6 +54,8 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
       if (id && !area && method === "GET") return portal.self(user, id);
       if (area === "courses" && !item && method === "GET") return portal.selfCourses(user, id);
       if (area === "courses" && !item && method === "POST") { await limit("course-choice-" + user.id, 60, HOUR); return portal.chooseCourses(user, id, await body(5000)); }
+      if (area === "jamb" && item && method === "GET") return portal.selfMock(user, id, item);
+      if (area === "jamb" && item && method === "POST") { await limit("jamb-sit-" + user.id, 1500, HOUR); return portal.sitMock(user, id, item, await body(20_000)); }
       if (area && !item) return null;
       if (area === "report-cards" && method === "GET") return portal.selfCard(user, id, item);
       if (area === "files" && method === "GET") return portal.selfFile(user, id, item);
@@ -139,6 +142,13 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
       "POST offerings/:id/status": () => write(input => programmes.setStatus(user, schoolId, itemId, input)),
       "POST registration": () => write(input => programmes.saveWindow(user, schoolId, input)),
       "GET transcripts/:id": () => programmes.studentRecord(user, schoolId, itemId),
+      // JAMB preparation
+      "GET jamb": () => jamb.overview(user, schoolId),
+      "POST jamb-candidates": () => write(input => jamb.enrol(user, schoolId, input), 40_000),
+      "POST jamb-candidates/:id/withdraw": () => write(() => jamb.withdraw(user, schoolId, itemId)),
+      "GET jamb-mocks/:id": () => jamb.report(user, schoolId, itemId),
+      "POST jamb-mocks": async () => created(await write(input => jamb.schedule(user, schoolId, input))),
+      "POST jamb-mocks/:id": () => write(input => jamb.change(user, schoolId, itemId, input)),
       // Attendance
       "GET attendance": () => attendance.register(user, schoolId, q),
       "POST attendance": () => write(input => attendance.save(user, schoolId, input), 120_000),
@@ -227,5 +237,5 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
     };
   }
 
-  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, office, portal, access, programmes, approvals, leave, payroll } };
+  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, office, portal, access, programmes, approvals, leave, payroll, jamb } };
 }

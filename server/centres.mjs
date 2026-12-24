@@ -5,11 +5,11 @@ import { createRequire } from "node:module";
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
 import { rows, one, num, text, hash, inList, EMAIL, guarded, kobo, page, secretCode, normalCode } from "./school-kit.mjs";
+import { siteQuestions } from "./question-pool.mjs";
 
 const require = createRequire(import.meta.url);
 const CBT = require("../cbt.js"), Bank = require("../bank.js");
-let packed;
-const gradepathQuestions = () => packed ||= require("../bank-content.js").questions.map(q => Bank.normalizeQuestion({ ...q, passage: q.passage ?? require("../bank-content.js").passages[q.passageId]?.text })).filter(q => q.type === "objective" && !Bank.validateQuestion(q).length);
+const gradepathQuestions = siteQuestions;
 
 const MANAGERS = ["owner", "manager"], CREW = ["owner", "manager", "invigilator"];
 const SLUG = /^[a-z0-9]([a-z0-9-]{1,38}[a-z0-9])$/;

@@ -6,7 +6,7 @@ import { rows, one, num, text, hash, STAFF, guarded, day, lagosDay, secretCode, 
 const EMPLOYMENT = ["active", "on_leave", "suspended", "left"];
 const CODE_DAYS = 14;
 
-export function createPortal(kit, { look, guardians, academics, attendance, timetable, coursework, finance, programmes }) {
+export function createPortal(kit, { look, jamb, guardians, academics, attendance, timetable, coursework, finance, programmes }) {
   const { tenancy, now, newId } = kit;
 
   /* ---------- staff records ---------- */
@@ -168,6 +168,7 @@ export function createPortal(kit, { look, guardians, academics, attendance, time
     const on = await modules(tx), none = { days: 0, present: 0, absent: 0, late: 0, excused: 0, rate: null, recent: [] };
     const work = on("coursework") ? await coursework.forStudent(tx, studentId, at?.class_id) : { assignments: [], resources: [] };
     return {
+      jamb: await jamb.forStudent(tx, studentId),
       className: at?.class_name || "", term: at ? at.term_name + ", " + at.session_name : "", modulesOff: on.off,
       attendance: on("attendance") ? await attendance.forStudent(tx, studentId) : none, timetable: on("timetable") ? await timetable.forClass(tx, at?.class_id) : { periods: [], lessons: [] }, ...work,
       calendar: on("calendar") ? await timetable.upcoming(tx, lagosDay(now())) : [], fees: on("finance") ? await finance.forStudent(tx, studentId) : { invoices: [], balance: 0 }
@@ -199,6 +200,8 @@ export function createPortal(kit, { look, guardians, academics, attendance, time
     if (!card) throw new AppError(404, "This report card isn't published yet.");
     return { ...card, subjects: card.subjects.map(({ highest, lowest, ...subject }) => subject) };
   });
+  const selfMock = (user, studentId, mockId) => withSelf(user, studentId, (tx, s) => jamb.open(tx, s, mockId));
+  const sitMock = (user, studentId, mockId, input) => withSelf(user, studentId, (tx, s) => jamb.sit(tx, s, user, mockId, input));
   const selfCourses = (user, studentId) => withSelf(user, studentId, (tx, s) => programmes.forStudent(tx, s.id, { choose: true }));
   const chooseCourses = (user, studentId, input) => withSelf(user, studentId, (tx, s) => programmes.choose(tx, s.schoolId, user.id, s.id, input));
   const submit = (user, studentId, assignmentId, input) => withSelf(user, studentId, async (tx, s) => { await tenancy.needModule(tx, "coursework"); return coursework.submit(tx, s.schoolId, user.id, s.id, (await place(tx, s.id))?.class_id, assignmentId, input); });
@@ -265,5 +268,5 @@ export function createPortal(kit, { look, guardians, academics, attendance, time
     return result;
   }
 
-  return { directory, saveStaff, dashboard, issueCode, unlink, linkStudent, mine, self, selfCard, submit, selfFile, selfCourses, chooseCourses, childRecord, childCourses, childFile, childMessages, childSend, inbox, thread, reply };
+  return { directory, saveStaff, dashboard, issueCode, unlink, linkStudent, mine, self, selfCard, submit, selfFile, selfMock, sitMock, selfCourses, chooseCourses, childRecord, childCourses, childFile, childMessages, childSend, inbox, thread, reply };
 }

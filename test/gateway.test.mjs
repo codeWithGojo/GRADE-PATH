@@ -43,3 +43,19 @@ test("the gateway keeps the rest of the query, and knows the help routes", async
   assert.equal(await call("service=support/abc-1"), 200); assert.equal(await call("service=announcements"), 200); assert.equal(await call("service=support/a/b"), 404);
   assert.deepEqual(seen, ["practice/leaderboard?period=week&subject=physics", "support/abc-1", "announcements"].map(path => "https://api.example.test/api/" + path));
 });
+
+test("every page the server answers under a school, a student and a guardian gets past the gateway", async () => {
+  const { readFileSync } = await import("node:fs"), read = file => readFileSync(new URL("../" + file, import.meta.url), "utf8");
+  const env = { GRADEPATH_BACKEND_ORIGIN: "https://api.example.test" }, send = async () => Response.json({}), missing = [];
+  const paths = new Set(["exam/view", "exam/start", "exam/save", "student/link"]);
+  for (const file of ["server.mjs", "server/school-routes.mjs"]) for (const [, path] of read(file).matchAll(/^\s+"(?:GET|POST) ([a-z-]+(?:\/:id)?(?:\/[a-z-]+)?)":/gm)) paths.add("schools/s-1/" + path.replace(":id", "i-1"));
+  for (const [, path] of read("server/institution-routes.mjs").matchAll(/"(?:GET|POST) ([a-z-]+(?:\/:id)?(?:\/[a-z-]+)?)":/g)) if (!/^(join|leave|trial|checkout|verify|change|invoices)/.test(path)) paths.add("centres/c-1/" + path.replace(":id", "i-1"));
+  const areas = (source, start) => new RegExp(start + ".*?\\(([a-z|-]+)\\)\\(\\?:").exec(source)[1].split("|"), routes = read("server/school-routes.mjs");
+  const mine = areas(routes, "const student = "), child = areas(routes, "const child = ");
+  assert.deepEqual(mine, ["assignments", "files", "report-cards", "courses", "jamb"]); assert.deepEqual(child, ["record", "messages", "files", "courses"]);
+  for (const area of mine) paths.add("student/s-1/" + area + (area === "courses" ? "" : "/i-1"));
+  for (const area of child) paths.add("guardian/children/s-1/" + area + (area === "files" ? "/i-1" : ""));
+  assert.ok(paths.size > 150, "found " + paths.size);
+  for (const path of paths) if ((await forward(new Request("https://gradepath.example.test/api/x?service=" + path), env, send)).status !== 200) missing.push(path);
+  assert.deepEqual(missing, []);
+});
