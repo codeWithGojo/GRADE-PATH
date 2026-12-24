@@ -35,6 +35,8 @@ body.sb { background: var(--bg); }
 #sb-nav a { display: flex; align-items: center; min-height: 36px; padding: 8px 12px; border-radius: 8px; color: var(--ink-2); font-size: 1rem; text-decoration: none; }
 #sb-nav a:hover { background: var(--surface-2); color: var(--ink); }
 #sb-nav a[aria-current="page"] { background: var(--surface-2); color: var(--ink); font-weight: 600; box-shadow: inset 3px 0 0 var(--brand); }
+#sb-settings { display: flex; width: 100%; justify-content: flex-start; gap: 12px; margin-bottom: 24px; } #sb-settings[data-open] { background: var(--surface-2); }
+.sb-settings { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line); } .sb-settings li { padding: 16px 0; border-bottom: 1px solid var(--line); } .sb-settings a { font-weight: 600; }
 .sb-foot { margin-top: 24px; padding: 16px 12px 0; border-top: 1px solid var(--line); font-size: var(--text-sm); overflow-wrap: anywhere; }
 .sb-foot-links { display: grid; justify-items: start; margin-top: 8px; } .sb-foot-links > * { min-height: 36px; padding: 8px 0; font-size: var(--text-sm); font-weight: 500; color: var(--ink-2); text-decoration: none; display: inline-flex; align-items: center; }
 .sb-foot-links > *:hover { color: var(--ink); text-decoration: underline; }
@@ -78,7 +80,7 @@ body.sb { background: var(--bg); }
   .sb-cards td:empty { display: none; }
   .sb-cards td:last-child { padding-top: 12px; }
 }
-.ws .field + .ws-stats { margin-top: 24px; }
+.ws .field + .ws-stats { margin-top: 24px; } .ws-panel h3.sr-only + *, .card > h2.sr-only + * { margin-top: 0; }
 /* Trends: the same bar charts as Growth in Super Admin (admin/admin.css). */
 .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; margin: 24px 0; }
 .chart { padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; } .chart h3 { margin: 0; font-size: 1rem; } .bars-now { margin: 4px 0 12px; color: var(--muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
@@ -95,3 +97,6 @@ body.sb { background: var(--bg); }
 .sb-notices li > div { display: flex; gap: 8px; align-items: baseline; } .sb-notices .sb-new a, .sb-notices .sb-new div > span:last-child { font-weight: 600; }
 .sb-arrange li { display: flex; gap: 16px; align-items: center; justify-content: space-between; } .sb-moves { display: flex; gap: 8px; }
 .sb-notices .tag { flex: none; } .ws .actions ~ .sb-notices { margin-top: 16px; } .ws .ws-list + .ws-stats { margin-top: 24px; }
+#sa-class-list button + button { margin-left: 12px; }
+@media (max-width: 640px) { .sb-cards td > input { margin-top: 8px; } }
+#ac-term-field { margin-bottom: 24px; } #sa-staff > li > button { display: block; margin-top: 12px; }

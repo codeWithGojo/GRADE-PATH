@@ -78,12 +78,12 @@ input[aria-invalid="true"] { border-color: var(--bad); }
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } legend { padding: 0; margin-bottom: 8px; font-weight: 600; font-size: var(--text-sm); }
 .pin-field { position: relative; } .pin-field input { padding-right: 74px; }
 .pin-field button { position: absolute; right: 4px; top: 4px; min-height: 32px; padding: 4px 10px; border-color: transparent; background: transparent; font-size: var(--text-sm); }
-.status { min-height: 1.5em; color: var(--muted); font-size: var(--text-sm); } .status.error { color: var(--bad); font-weight: 600; } .status.good { color: var(--good); }
+.status { color: var(--muted); font-size: var(--text-sm); } .status.error { color: var(--bad); font-weight: 600; } .status.good { color: var(--good); }
 
 /* Surfaces */
 .card { padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-1); }
 .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-4); }
-.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: var(--radius-pill); background: var(--surface-2); color: var(--ink-2); font-size: var(--text-xs); font-weight: 600; white-space: nowrap; }
 .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .pill.on { background: var(--good-soft); color: var(--good); } .pill.off { background: var(--bad-soft); color: var(--bad); } .pill.warn { background: var(--warn-soft); color: var(--warn); }

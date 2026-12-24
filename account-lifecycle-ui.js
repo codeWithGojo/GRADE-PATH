@@ -33,8 +33,8 @@
       byId("auth-forgot").hidden=register;
       byId("auth-password").autocomplete=register?"new-password":"current-password";
       byId("auth-form").querySelector(".help").hidden=!register;
-      byId("account-heading").textContent=register?"Create your account":"Welcome back";
-      byId("flow-subtitle").textContent=register?"Take your workspace with you.":"Sign in to pick up where you left off.";
+      byId("account-heading").textContent=register?"Create your account":"Sign in to GradePath";
+      byId("flow-subtitle").textContent=register?"Free. It keeps your work on more than one device.":"New here? You can study without an account, or create one below.";
     }
     function render(next, focus=true) {
       screen=next;account.dataset.screen=next;stage.hidden=["auth","settings","sync","benchmark","plus"].includes(next);

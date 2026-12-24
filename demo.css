@@ -40,7 +40,7 @@
 .dm-next p { margin-top: 8px; color: var(--chrome-muted); max-width: var(--measure); }
 .dm-next h2 { font-size: clamp(1.3rem, 1.1rem + .9vw, 1.7rem); }
 .dm-label { margin: 0 0 8px !important; font-size: var(--text-sm); font-weight: 600; }
-.dm-note { padding: 16px 24px; border: 1px solid var(--line); border-left: 3px solid var(--warn); border-radius: var(--radius); background: var(--surface); }
+.dm-note { padding: 16px 24px; border: 1px solid var(--warn); border-radius: var(--radius); background: var(--surface); }
 .dm-note p { margin-top: 2px; color: var(--ink-2); max-width: 80ch; }
 
 .dm-cols { display: grid; gap: var(--space-5); align-items: start; }

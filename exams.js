@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   const { C, catalog, byId, value, number, el, status, state, commit, onChange, clickButton, row, renderList, link, replaceOptions } = GP;
-  const labels = { WAEC: "WAEC / WASSCE", NECO: "NECO / SSCE", JAMB: "JAMB / UTME" };
+  const labels = { WAEC: "WAEC", NECO: "NECO", JAMB: "JAMB" };
   const subjects = byId("exam-subjects");
   const template = byId("exam-subject-template");
   const subjectOptions = ["English Language", "Use of English", "Mathematics", "Physics", "Chemistry", "Biology",
@@ -115,7 +115,7 @@
     byId("exam-score-target").placeholder = active === "JAMB" ? "280" : "75";
     byId("exam-score-target").value = current?.target ?? "";
     byId("exam-date").value = current?.date || "";
-    document.querySelectorAll("[data-exam]").forEach(button => button.setAttribute("aria-pressed", button.dataset.exam === active));
+    document.querySelectorAll("button[data-exam]").forEach(button => button.setAttribute("aria-pressed", button.dataset.exam === active));
     subjects.replaceChildren();
     const input = current?.subjects.length ? current.subjects : initialSubjects(active);
     if (active === "JAMB") {
@@ -134,11 +134,11 @@
   byId("hero-results-link").addEventListener("click", event => {
     const exam = event.currentTarget.dataset.exam;
     if (event.currentTarget.hash === "#exams" && exam && exam !== active) {
-      document.querySelector('[data-exam="' + exam + '"]')?.click();
+      document.querySelector('button[data-exam="' + exam + '"]')?.click();
     }
   });
 
-  document.querySelectorAll("[data-exam]").forEach(button => {
+  document.querySelectorAll("button[data-exam]").forEach(button => {
     button.addEventListener("click", () => {
       if (button.dataset.exam === active) return;
       if (dirty && !window.confirm("Switch exams without saving these changes?")) return;

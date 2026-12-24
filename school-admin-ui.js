@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   const $ = id => document.getElementById(id);
-  const when = ms => ms ? new Date(ms).toLocaleString() : "never";
+  const when = ms => ms ? new Date(ms).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" }) : "never";
   let schools = [], current = null, loaded = false;
 
   function say(message, tone = "") { $("sa-status").textContent = message; $("sa-status").dataset.tone = tone; }
@@ -241,7 +241,7 @@
       $("sa-invite-role").replaceChildren(option("", "Teacher or other staff"), ...(owner ? [option("admin", "Administrator, whole school")] : []), ...roles.filter(r => r.id !== "teacher").map(r => option(r.id, r.name)));
       show("sa-invite-campus-field", many); $("sa-invite-campus").replaceChildren(...campusOptions(wide("staff.manage") ? "Every campus" : ""));
       $("sa-staff").replaceChildren(...records.staff.map(person => {
-        const item = node("li"); item.append(node("strong", person.name || person.email), " · " + person.email + " · " + person.roles.map(role => role === "teacher" ? "staff" : role).join(", "));
+        const item = node("li"); item.append(node("strong", person.name || person.email), (person.name && person.email ? " · " + person.email : "") + " · " + person.roles.map(role => role === "teacher" ? "staff" : role).join(", "));
         for (const role of person.roles.filter(r => r === "teacher" || (r === "admin" && owner))) {
           item.append(" ", button("Remove as " + (role === "teacher" ? "staff" : role), () => {
             if (window.confirm("Remove " + (person.name || person.email) + " as " + (role === "teacher" ? "staff" : role) + "? They lose access straight away.")) act(() => api(path("/staff/" + person.userId + "/remove"), "POST", { role }), "Removed.");
@@ -273,7 +273,7 @@
         move.setAttribute("aria-label", "Class for " + s.fullName);
         move.addEventListener("change", () => act(() => api(path("/students/" + s.id), "POST", { classId: move.value }), s.fullName + " moved."));
         classCell.append(move);
-        actions.append(button("Left school", () => {
+        actions.append(button("Mark as left", () => {
           if (window.confirm(s.fullName + " has left the school? Their records stay; they no longer appear in class lists.")) act(() => api(path("/students/" + s.id), "POST", { status: "left" }), s.fullName + " marked as left.");
         }, "quiet"));
       } else classCell.append(s.className || "–");

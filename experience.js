@@ -1,4 +1,4 @@
-/* Interaction polish: mode tabs, appearance, mobile navigation and native scrolling. */
+/* Interaction polish: mode tabs, mobile navigation and native scrolling. */
 (function () {
   "use strict";
   const { byId, state, setMode, onPage, onChange } = GP;
@@ -12,16 +12,19 @@
   const profileButton = byId("menu-toggle");
   const panelAnchor = document.createComment("Profile tools");
   panel.before(panelAnchor);
+  const modes = document.querySelector(".mode-control"), modesAnchor = document.createComment("Study path");
+  modes.before(modesAnchor);
   sidebar.classList.add("enhanced-nav");
 
   profileButton.addEventListener("click", () => {
     if (!phone.matches) return;
-    profile.append(panel);
+    profile.append(modes, panel); // on a phone, University or Secondary is chosen here or in Settings
     profile.showModal();
     profileButton.setAttribute("aria-expanded", "true");
   });
   profile.addEventListener("close", () => {
     panelAnchor.after(panel);
+    modesAnchor.after(modes);
     profileButton.setAttribute("aria-expanded", "false");
   });
   for (const sheet of [profile, entry]) {
@@ -218,31 +221,24 @@
   // Select the relevant question bank on a fresh visit as well as mode changes.
   byId("quiz-exam").value = state.mode === "secondary" ? state.selectedExam : "";
   byId("quiz-exam").dispatchEvent(new Event("change"));
-  function renderTheme() {
-    const dark = root.dataset.theme === "dark";
-    byId("theme-toggle").setAttribute("aria-pressed", String(dark));
-    byId("theme-toggle").setAttribute("aria-label", "Switch to " + (dark ? "light" : "dark") + " theme");
-    byId("theme-label").textContent = dark ? "Light" : "Dark";
-  }
-  byId("theme-toggle").addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-    try { localStorage.setItem("gradepath-theme", root.dataset.theme); } catch { GP.notify("Theme changed for this visit. Browser storage is unavailable."); }
-    renderTheme(); window.dispatchEvent(new Event("gradepath-theme"));
-  });
-  renderTheme();
   const progress = document.querySelector(".scroll-progress");
-  let pending = false;
+  let pending = false, lastY = 0;
   function scrollState() {
     pending = false;
     const available = document.documentElement.scrollHeight - window.innerHeight;
     progress.style.transform = `scaleX(${available > 0 ? Math.min(1, Math.max(0, window.scrollY / available)) : 0})`;
-    byId("back-to-top").hidden = window.scrollY < 500;
+    /* Shown only while going back up, so it never covers what someone is reading. */
+    const y = window.scrollY, back = byId("back-to-top");
+    if (y < 500 || y > lastY + 4) { if (document.activeElement !== back) back.hidden = true; } else if (y < lastY - 4) back.hidden = false;
+    lastY = y;
   }
   window.addEventListener("scroll", () => { if (!pending) { pending = true; requestAnimationFrame(scrollState); } }, { passive: true });
   window.addEventListener("resize", scrollState);
   byId("back-to-top").addEventListener("click", () => { window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "instant" : "smooth" }); (byId("landing").hidden ? byId(GP.page()).querySelector("h1") : byId("landing-heading")).focus({ preventScroll: true }); });
-  onPage(() => {
-    if (profile.open) profile.close();
+  let lastPage = "";
+  onPage(current => {
+    if (profile.open && current !== lastPage) profile.close(); // choosing University or Secondary keeps the menu open
+    lastPage = current;
     if (entry.open) entry.close();
     requestAnimationFrame(scrollState);
   });

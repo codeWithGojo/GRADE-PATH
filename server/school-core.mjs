@@ -89,8 +89,8 @@ export function createSchoolCore(tenancy, { now = () => Date.now(), newId = () =
       const counts = current ? await tx.select({ classId: enrolments.classId, n: sql`count(*)::int` }).from(enrolments)
         .innerJoin(students, eq(students.id, enrolments.studentId))
         .where(and(eq(enrolments.sessionId, current.sessionId), eq(students.status, "active"))).groupBy(enrolments.classId) : [];
-      const staff = await tx.execute(sql`SELECT m.user_id, m.role, u.email, u.display_name FROM gradepath.school_memberships m
-        JOIN gradepath.users u ON u.id = m.user_id WHERE m.school_id = ${schoolId} AND m.status = 'active' AND m.role IN ('owner','admin','teacher')
+      const staff = await tx.execute(sql`SELECT m.user_id, m.role, u.email, coalesce(nullif(p.full_name, ''), u.display_name) AS display_name FROM gradepath.school_memberships m
+        JOIN gradepath.users u ON u.id = m.user_id LEFT JOIN gradepath.staff_profiles p ON p.user_id = m.user_id AND p.school_id = m.school_id WHERE m.school_id = ${schoolId} AND m.status = 'active' AND m.role IN ('owner','admin','teacher')
         ORDER BY u.email`);
       const approvals = (await tx.execute(sql`SELECT (SELECT count(*)::int FROM gradepath.approval_stages) AS steps,
         EXISTS (SELECT 1 FROM gradepath.result_submissions r JOIN gradepath.terms t ON t.id = r.term_id AND t.is_current WHERE r.status IN ('submitted', 'approved')) AS live`)).rows[0];

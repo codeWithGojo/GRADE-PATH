@@ -84,3 +84,5 @@ label.inline { display: flex; align-items: center; gap: var(--space-2); font-wei
 .brand-preview:empty { display: none; } .brand-preview .school-badge { width: 44px; height: 44px; }
 .brand-sample { margin-left: auto; padding: 8px 14px; border-radius: var(--radius); background: var(--sample); color: #fff; font-weight: 600; white-space: nowrap; }
 #brand-form .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-3); } #b-colour { width: 100%; height: 42px; padding: 4px; }
+@media (max-width: 560px) { .columns-chart div:nth-child(even) > :last-child { visibility: hidden; } .columns-chart div > :last-child { white-space: nowrap; } } /* every other band is named, so the names don't run together */
+@media (pointer: coarse), (max-width: 560px) { button.small, #pin-form button, #login-form button, .card a.button, .card-head .button { min-height: 44px; } }

@@ -13,6 +13,7 @@
     "build": "node scripts/build.mjs",
     "lint": "node scripts/lint.mjs",
     "qbank": "node scripts/qbank/report.mjs",
+    "try-school": "node scripts/try-school.mjs",
     "smoke": "node scripts/smoke-pages.cjs",
     "super-admin": "node scripts/super-admin.mjs",
     "migrate:postgres": "node scripts/migrate-postgres.mjs"

@@ -154,7 +154,9 @@
 
   function renderResources() {
     const keywords = resourceSearch.value.toLocaleLowerCase().split(/\s+/).filter(Boolean);
-    const results = catalog.resources.filter(item => keywords.every(keyword => item.slice(0, 4).join(" ").toLocaleLowerCase().includes(keyword)));
+    /* Secondary students get their exam bodies, not university computing courses. */
+    const list = state.mode === "secondary" ? Object.entries(catalog.examResources).map(([exam, [title, detail, url]]) => [title, "Exams", exam, detail, url]) : catalog.resources;
+    const results = list.filter(item => keywords.every(keyword => item.slice(0, 4).join(" ").toLocaleLowerCase().includes(keyword)));
     renderList("resources", results.map(([title, subject, topic, detail, url]) =>
       row(title, subject + " · " + topic + " — " + detail, link("Open", url, "button quiet"),
         clickButton("Save", () => {
@@ -484,5 +486,6 @@
     status("quiz-status", "");
   });
   renderResources();
+  window.addEventListener("gradepath-mode", renderResources);
   onChange(() => { renderProfiles(); renderTasks(); renderMaterials(); renderNotes(); renderPractice(); });
 })();

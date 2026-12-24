@@ -38,4 +38,4 @@ School Box online: scripts ready after 3.3 s, was 4.3 s. The font and the long r
 ## Limits
 - The table is simulated. Not yet timed on a real phone.
 - Losing `app-tools.js` now loses all of those tools until a refresh, where before one lost file lost one tool.
-- The website build inside School Box and GradePath Student changes when their installers are next built.
+- School Box and GradePath Student have it from version 0.3.3.

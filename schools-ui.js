@@ -20,9 +20,11 @@
   const S = window.GradePathSchools;
   const submit = byId("md-submit");
   if (!S.bookingOpen) {
+    /* Nothing offers a booking until there is somewhere to send it. */
     submit.disabled = true;
-    submit.textContent = "Booking opens soon";
-    status("md-status", "Mock-day booking isn't open yet. Check back soon.");
+    const right = document.querySelector("#mockday-form").closest(".stack");
+    for (const part of document.querySelectorAll("#schools [data-booking]")) part.hidden = true;
+    right.append(byId("schools-does").closest(".card"));
   }
   byId("mockday-form").addEventListener("submit", event => {
     event.preventDefault();

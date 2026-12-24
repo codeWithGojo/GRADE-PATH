@@ -2,7 +2,30 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: faster loading on slow connections (24 Dec 2026)
+## Latest checkpoint: design pass, Settings, school management in School Box, Super Admin app (25 Dec 2026)
+- **Branch:** `feat/phase-21-design-and-settings`, cut from `feat/phase-20-practice-school`. Committed, not pushed (Vercel's deployment limit), not merged, not live, not released. No database change.
+- **Fault in 0.3.3, fixed here:** the offline study helper in School Box and GradePath Student gives no answers. Phase 18 joined the site's scripts and the helper still looked for them by name; a list added for search tripped it too. `school-box/scripts/check-shared.mjs` now asks the packaged copy a question, and the build stops if it can't answer.
+- **Done:** spacing and wording on every screen, a Settings button in both apps, School management inside School Box for Windows, a Super Admin app for Windows, version 0.3.4. Details, checks and limits: `docs/DESIGN_PASS.md`, `docs/WINDOWS_APPS.md`.
+- **Exact next step:** with the owner's yes, merge into `main`, push once, tag `school-box-v0.3.4`, and check both. Vercel refuses deployments until about 22:10 UTC on 25 Dec 2026; the Windows release doesn't use Vercel.
+- **Open question:** release 0.3.4 now to repair the study helper?
+
+## Earlier checkpoint: a practice school, and the position students see (24 Dec 2026)
+- **Branch:** `feat/phase-20-practice-school`, cut from `feat/phase-19-windows-0.3.3`. Committed, not pushed (Vercel's deployment limit), not merged, not live. No database change.
+- **Done:** `TRY-SCHOOL.cmd` (or `npm run try-school`) starts a made-up school in memory on this PC only, with one button each for the owner, teacher, bursar, student and parent (`docs/SCHOOL_BOX_ONLINE.md`).
+- **Found and fixed on the way:** since migration 023 a student's own page and report card worked out the class position and class average from that student alone, so everyone saw "1st of 1". The school and parents saw the right figures. No school was affected: school accounts are off.
+- **Checked:** 447 site tests (1 new, fails without the fix), lint, build, 3 browser scripts, every page for the owner, teacher and bursar in the practice school, and register, publish, student and parent there.
+- **Exact next step:** after about 22:10 UTC on 25 Dec 2026, with the owner's yes, merge into `main`, push once, and check the live sites.
+- **Open question:** put the position fix live when Vercel allows it?
+
+## Earlier checkpoint: School Box and GradePath Student 0.3.3 (24 Dec 2026)
+- **Branch:** `feat/phase-19-windows-0.3.3`. Merged (`main` = `cc399b0`); tag `school-box-v0.3.3`, published 24 Dec 2026. Only the version changed; the release brings the installed apps up to date with `main`.
+- **Checked:** all School Box tests, and the desktop window test that is normally skipped. The startup test ran out of its 15 s once with three groups running together, then passed alone three times and with its group. Both apps were packaged here and opened; the Study room was tried with the real site. GitHub's release run passed. The real updater on 0.3.2 finds 0.3.3 for each app, and 0.3.3 finds nothing newer.
+- **Not checked:** installing the published files, or an installed 0.3.2 updating itself.
+- **Vercel:** both deployments of `cc399b0` were refused ("Deployment rate limited, retry in 24 hours"). The sites stay on `e881aab`, which has the same website code. Every pushed branch also uses up deployments, so push less often.
+- **Exact next step:** push this commit once the limit has passed (after about 22:10 UTC on 25 Dec 2026). Then nothing that can be built without the owner (`docs/MASTER_PROMPT_AUDIT.md`).
+- **Open question:** none.
+
+## Earlier checkpoint: faster loading on slow connections (24 Dec 2026)
 - **Branch:** `feat/phase-18-faster-loading`, cut from `feat/phase-17-school-review`. Merged (`main` = `e881aab`) and live since 24 Dec 2026. No database change.
 - **Done:** the build joins the pages' scripts and styles into a few files; history and formula calculators, and the text font on a first visit, wait until the page works. Details, measurements and limits: `docs/PAGE_LOADING.md`.
 - **Checked:** 446 site tests (4 new), lint, build, all 17 browser scripts, the built site's 23 pages, and opening it offline. After a last message for lost downloads, 10 related tests and the search, pages and school app scripts were run again. School Box: only the 8 study room and student app tests. The live site was checked and timed after release. **Not checked:** a real phone, a real sign-in.

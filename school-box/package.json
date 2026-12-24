@@ -1,6 +1,6 @@
 {
   "name": "gradepath-school-box",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "private": true,
   "description": "GradePath School Box: offline LAN CBT server and admin app for schools and tutorial centres",
   "type": "module",
@@ -19,6 +19,8 @@
     "release:win": "npm run copy-shared && electron-builder --win nsis --x64 --publish always",
     "student": "electron student/main.mjs",
     "dist:student": "npm run copy-shared && electron-builder --win nsis --x64 --config student/builder.cjs",
+    "superadmin": "electron superadmin/main.mjs",
+    "dist:superadmin": "electron-builder --win nsis --x64 --config superadmin/builder.cjs --publish never",
     "release:student": "npm run copy-shared && electron-builder --win nsis --x64 --config student/builder.cjs --publish always"
   },
   "dependencies": {
@@ -58,6 +60,7 @@
       "public/**",
       "drizzle/**",
       "shared/**",
+      "!superadmin/**",
       "!**/*.test.js"
     ],
     "asarUnpack": [

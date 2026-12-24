@@ -39,6 +39,11 @@ only while the school's plan is active, the same rule as School Box for Windows.
 
 The plan said this phase needed no migration. The badge and the menu for everyone need storage, so it has one (021), and JAMB takes 022.
 
+## Try it on this computer
+
+Open `TRY-SCHOOL.cmd` (needs Node.js 24), or run `npm run try-school` and open `http://127.0.0.1:4299`. Choose who to be; go back to that page to change person. The school, "Practice College",
+is made up and kept in memory: closing the window ends it. Only this computer can open it, and it has no email, payments or AI. Code: `scripts/try-school.mjs`.
+
 ## Checked
 
 `node scripts/e2e-school-app.mjs <folder>` signs in, opens every page, edits the badge and both menus, and checks every page at 360, 768 and 1024 px in

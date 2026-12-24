@@ -9,8 +9,8 @@
   const node = (tag, text, props = {}) => Object.assign(document.createElement(tag), text === undefined ? {} : { textContent: text }, props);
   const option = (value, text) => node("option", text, { value });
   const button = (text, onClick, className = "secondary") => { const b = node("button", text, { type: "button", className }); b.addEventListener("click", onClick); return b; };
-  const when = ms => ms ? new Date(ms).toLocaleString() : "";
-  const day = ms => ms ? new Date(ms).toLocaleDateString() : "";
+  const when = ms => ms ? new Date(ms).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" }) : "";
+  const day = ms => ms ? new Date(ms).toLocaleDateString("en-NG", { dateStyle: "medium" }) : "";
   const fmt = n => n === null || n === undefined ? "–" : String(Math.round(n * 100) / 100);
   const RELATIONS = [["mother", "Mother"], ["father", "Father"], ["guardian", "Guardian"], ["other", "Other"]];
 
@@ -107,8 +107,8 @@
       }
       item.append(kids);
       if (!g.signedUp && g.status !== "suspended") item.append(button("New code", () => staffDo(async () => { showCode(g.email, await api(spath("/guardians/" + g.id + "/invite"), "POST", {})); await loadGuardians(); })), " ");
-      item.append(button(g.status === "suspended" ? "Reactivate" : "Suspend", () => {
-        if (g.status !== "suspended" && !window.confirm("Suspend " + g.fullName + "? They lose access to all their children here until you reactivate them.")) return;
+      item.append(button(g.status === "suspended" ? "Give access back" : "Stop their access", () => {
+        if (g.status !== "suspended" && !window.confirm("Stop " + g.fullName + "'s access? They can't see any of their children here until you give it back.")) return;
         staffDo(async () => { await api(spath("/guardians/" + g.id + "/" + (g.status === "suspended" ? "reactivate" : "suspend")), "POST", {}); await loadGuardians(); }, "Updated.");
       }));
       return item;
@@ -236,6 +236,7 @@
     $("pp-card").hidden = true;
     $("pp-child-name").textContent = data.student.fullName;
     $("pp-child-place").textContent = data.school + " · Admission no. " + data.student.admissionNo + (data.className ? " · " + data.className : "") + (data.term ? " · " + data.term : "");
+    $("pp-terms").tHead.hidden = !data.terms.length;
     $("pp-terms").tBodies[0].replaceChildren(...data.terms.map(t => {
       const tr = node("tr");
       tr.append(node("td", t.name), node("td", t.className), node("td", fmt(t.average)), node("td", t.positionText ? t.positionText + " of " + t.classSize : "–"),

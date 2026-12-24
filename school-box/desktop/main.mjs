@@ -6,9 +6,11 @@ import { join } from "node:path";
 import QRCode from "qrcode";
 import { createController } from "../src/controller.js";
 import { createUpdates } from "../src/updates.js";
+import { DEFAULT_CLOUD_URL } from "../src/cloud.js";
+import { openSite } from "./online-window.js";
 import updaterPackage from "electron-updater";
 
-let controller, panel, splash;
+let controller, panel, splash, school;
 
 async function withQr(state) {
   return { ...state, qr: state.studentUrl ? await QRCode.toDataURL(state.studentUrl, { margin: 1, width: 280 }) : null };
@@ -45,7 +47,7 @@ function createPanel() {
 /* One copy at a time: a second copy would fight over port 3000 and the same database, and staff could end up
    signing in to the old copy. Opening it again just brings the existing window forward. */
 if (!process.argv.includes("--verify-native-sqlite") && !app.requestSingleInstanceLock()) app.exit(0);
-app.on("second-instance", () => { if (panel) { if (panel.isMinimized()) panel.restore(); panel.focus(); } });
+app.on("second-instance", () => { if (!panel) return; if (panel.isDestroyed()) createPanel(); else { if (panel.isMinimized()) panel.restore(); panel.focus(); } }); // the panel may have been closed while School management stayed open
 
 app.whenReady().then(async () => {
   if (process.argv.includes("--verify-native-sqlite")) {
@@ -95,7 +97,7 @@ app.whenReady().then(async () => {
     updater: updaterPackage.autoUpdater,
     enabled: app.isPackaged && !process.env.PORTABLE_EXECUTABLE_DIR,
     isServerRunning: () => controller.status().running,
-    onChange: state => panel?.webContents.send("box:update", state)
+    onChange: state => { if (panel && !panel.isDestroyed()) panel.webContents.send("box:update", state); }
   });
   ipcMain.handle("box:update-state", async () => updates.state());
   ipcMain.handle("box:update-check", async () => updates.check());
@@ -118,7 +120,7 @@ app.whenReady().then(async () => {
   ipcMain.handle("box:set-theme", async (event, choice, dark) => {
     if (!["light", "dark", "system"].includes(choice)) return false;
     if (controller.service.setting("theme") !== choice) controller.service.saveSetting("theme", choice);
-    panel?.setBackgroundColor(BACKGROUND[dark === true ? "dark" : "light"]);
+    if (panel && !panel.isDestroyed()) panel.setBackgroundColor(BACKGROUND[dark === true ? "dark" : "light"]);
     return true;
   });
   ipcMain.handle("box:open-staff", async () => {
@@ -129,6 +131,14 @@ app.whenReady().then(async () => {
     staff.removeMenu();
     staff.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
     staff.loadURL("http://127.0.0.1:" + port + "/admin.html?theme=" + savedTheme());
+    return true;
+  });
+  /* School management is the school's own GradePath records, the same on every computer. Exams don't depend on it. */
+  ipcMain.handle("box:open-school", async () => {
+    if (school && !school.isDestroyed()) { if (school.isMinimized()) school.restore(); school.focus(); return true; }
+    const linked = controller.cloud.status().url;
+    school = openSite({ BrowserWindow, openExternal: url => shell.openExternal(url), address: new URL("/school", linked || DEFAULT_CLOUD_URL).href, title: "School Box · School management", partition: "persist:school-management", backgroundColor: background(), maximize: true });
+    school.on("closed", () => { school = null; });
     return true;
   });
   createPanel();

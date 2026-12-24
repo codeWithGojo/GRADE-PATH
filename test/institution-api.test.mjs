@@ -103,3 +103,24 @@ test("the gateway passes every new route and keeps payment behind the owner's sw
   assert.equal((await go("plan/school/abc/checkout", { GRADEPATH_ENABLE_HOSTED_CHECKOUT: "true" })).status, 200);
   for (const bad of ["centres/abc/../../x", "exam/paper", "platform/secrets", "plan/student/abc"]) assert.equal((await go(encodeURIComponent(bad))).status, 404, bad);
 });
+
+test("a student sees the same class position as the school does, and nothing about classmates", async () => {
+  const { cookie: owner, id: ownerId } = await person("rank-owner@school.example"), { cookie: pupil } = await person("rank-pupil@home.example"), { cookie: stranger } = await person("rank-stranger@home.example");
+  const get = async (path, cookie) => call("/api/" + path, { cookie }), post = async (path, body, cookie = owner) => { const r = await call("/api/" + path, { method: "POST", cookie, body }); assert.ok(r.status < 300, path + " " + JSON.stringify(r.data)); return r.data; };
+  const at = "schools/" + (await post("schools", { name: "Rank School", slug: "rank-school" })).school.id + "/";
+  const { session } = await post(at + "sessions", { name: "2026/2027" }), { term } = await post(at + "terms", { sessionId: session.id, number: 1 }); await post(at + "terms/" + term.id + "/current", {});
+  const { class: klass } = await post(at + "classes", { name: "SS1 Gold", level: "SS1" }), { subject } = await post(at + "subjects", { name: "Biology" });
+  await post(at + "classes/" + klass.id + "/subjects", { subjects: [{ subjectId: subject.id, teacherId: ownerId }] });
+  const { students } = await post(at + "students", { students: ["Ada Obi", "Bola Ade", "Chika Eze"].map((fullName, i) => ({ admissionNo: "R/" + i, fullName, classId: klass.id })) }), ada = students.find(s => s.fullName === "Ada Obi");
+  const { components } = await post(at + "assessment", { components: [{ name: "Exam", maxScore: 100 }] });
+  await post(at + "scores", { classId: klass.id, subjectId: subject.id, entries: students.map(s => ({ studentId: s.id, componentId: components[0].id, score: s.id === ada.id ? 40 : s.fullName === "Bola Ade" ? 90 : 60 })) });
+  await post("student/link", { code: (await post(at + "students/" + ada.id + "/code", {})).code }, pupil);
+  const mine = "student/" + ada.id, card = mine + "/report-cards/" + term.id;
+  assert.deepEqual((await get(mine, pupil)).data.terms, []); assert.equal((await get(card, pupil)).status, 404, "not published yet");
+  await post(at + "result-locks", { classId: klass.id, termId: term.id, status: "published" });
+  const [seen] = (await get(mine, pupil)).data.terms, open = (await get(card, pupil)).data, school = (await get(at + "report-cards/" + ada.id + "?termId=" + term.id, owner)).data;
+  assert.deepEqual([seen.positionText, seen.classSize, seen.average], ["3rd", 3, 40]);
+  assert.deepEqual([open.overall, open.classSize, open.subjects[0].positionText, open.subjects[0].classAverage], [school.overall, school.classSize, school.subjects[0].positionText, school.subjects[0].classAverage]);
+  assert.ok(!("highest" in open.subjects[0]) && !/Bola|Chika/.test(JSON.stringify([seen, open, (await get(mine, pupil)).data])), "no classmate's name or mark");
+  assert.equal((await get(card, stranger)).status, 404); assert.equal((await get("student/" + students.find(s => s.fullName === "Bola Ade").id, pupil)).status, 404, "a classmate's page stays closed");
+});
