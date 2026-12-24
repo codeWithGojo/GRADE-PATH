@@ -3,12 +3,12 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: import and export built (24 Dec 2026)
-- **Branch:** `feat/phase-13-import-export`, cut from `fix/phone-switch-highlight` (whose code is live). Not merged, not live. Needs migration 027, which is on no Neon database yet.
+- **Branch:** `feat/phase-13-import-export`, cut from `fix/phone-switch-highlight` (whose code is live). Not merged, not live. Needs migration 027, rehearsed on the Neon copy (24 Dec 2026, all good, `docs/RELEASE_027.md`) and not in production.
 - **Done:** students and staff from Excel or CSV with a preview, problems by row, and safe updates; staff invites carry the person's record; downloads by role in Excel or CSV, or all in one file. It replaces the paste box on Students.
   Details and limits: `docs/IMPORT_EXPORT.md`.
-- **Checked:** 420 site tests (15 new), 87 School Box tests (1 skipped: it needs a display), lint, build, all 15 browser scripts (`e2e-import.mjs` is new), the undo of 027. **Not checked:** 027 on Neon; the files in Excel itself (it would not run unattended here).
-- **Exact next step:** with the owner's yes, rehearse 027 on the Neon copy `rehearse-014-015-20261223`. Then ask again before a backup and production (the branch limit is full, so an old backup would have to go), and before merging. 027 must be in production before this code.
-- **Open question:** rehearse 027 on the copy?
+- **Checked:** 420 site tests (15 new), 87 School Box tests (1 skipped: it needs a display), lint, build, all 15 browser scripts (`e2e-import.mjs` is new), the undo of 027. **Not checked:** the files in Excel itself (it would not run unattended here).
+- **Exact next step:** with the owner's yes, delete the oldest backup `pre-016-20261224`, make `pre-027-20261224` and apply 027 to production. Then ask again before merging. 027 must be in production before this code.
+- **Open question:** delete the old backup, back up and apply 027 to production?
 - **Waiting for the owner:** a real sign-in on both sites, and that Super Admin's Health shows 26; opening a downloaded file in Excel once.
 
 ## Earlier checkpoint: search, the noticed issues, and one design everywhere (24 Dec 2026)

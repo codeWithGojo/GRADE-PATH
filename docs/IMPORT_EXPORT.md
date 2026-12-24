@@ -35,4 +35,4 @@ A person gets only what their role and campus let them see on the page itself, a
 - Payroll and accounts have their own downloads and are not in the whole-school file. Documents and uploaded files are not in it either. It is a copy of records, not a backup that can be restored in one step.
 - 027's undo file drops the details on invites nobody has accepted yet. The invites still work.
 
-Checked by `test/sheets.test.mjs`, `test/bulk.test.mjs` and `scripts/e2e-import.mjs`. An independent reader (`read-excel-file`) opens our Excel files correctly. Not checked: our files opened in Excel itself, or files saved by real Excel, Google Sheets or LibreOffice (the tests build files in their format; Excel on this PC would not run unattended), and 027 on Neon.
+Checked by `test/sheets.test.mjs`, `test/bulk.test.mjs` and `scripts/e2e-import.mjs`. An independent reader (`read-excel-file`) opens our Excel files correctly. Not checked: our files opened in Excel itself, or files saved by real Excel, Google Sheets or LibreOffice (the tests build files in their format; Excel on this PC would not run unattended). 027 was rehearsed on Neon: `docs/RELEASE_027.md`.
