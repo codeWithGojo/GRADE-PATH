@@ -75,6 +75,7 @@
   <script src="notes-ui.js" defer></script>
   <script src="plans-ui.js" defer></script>
   <script src="finance-ui.js" defer></script>
+  <script src="support-ui.js" defer></script>
   <script src="approvals-ui.js" defer></script>
   <script src="programmes-ui.js" defer></script>
   <script src="school-setup-ui.js" defer></script>
@@ -407,6 +408,7 @@
       </div>
       <div class="body">
         <p id="global-status" class="notice" role="status" hidden></p>
+        <div id="site-announcements" role="region" aria-label="Announcements from GradePath" hidden></div>
 
         <!-- Overview -->
         <section class="page" id="overview" aria-labelledby="overview-heading">
@@ -1192,15 +1194,20 @@
             <form id="sa-create" hidden novalidate>
               <div class="fields">
                 <label class="field">School name <input id="sa-name" maxlength="120" autocomplete="organization" required></label>
-                <label class="field">Short address (letters, numbers, hyphens) <input id="sa-slug" maxlength="40" pattern="[a-z0-9-]{3,40}" spellcheck="false" required></label>
+                <label class="field">Short address (letters, numbers, hyphens) <input id="sa-slug" maxlength="40" pattern="[a-z0-9\-]{3,40}" spellcheck="false" required></label>
+                <label class="field">Phone number <input id="sa-phone" type="tel" maxlength="20" autocomplete="tel"></label>
+                <label class="field">Town and state <input id="sa-place" maxlength="120"></label>
+                <label class="field ws-wide">About the school <textarea id="sa-about" rows="3" maxlength="400"></textarea></label>
               </div>
-              <button class="primary" type="submit">Create school</button>
+              <p class="help">GradePath may check these details before your school opens.</p>
+              <button class="primary" type="submit" id="sa-create-go">Create school</button>
             </form>
             <label class="field" id="sa-pick-field" hidden>School <select id="sa-pick"></select></label>
             <form id="sa-join" class="inline-form" hidden novalidate>
               <label class="field">Got an invite code from your school? <input id="sa-join-code" maxlength="64" autocomplete="off" spellcheck="false" required></label>
               <button type="submit">Join school</button>
             </form>
+            <div id="sa-waiting" class="notice" hidden></div>
             <div id="sa-school" hidden>
               <p id="sa-term" class="help"></p>
               <details class="sa-section" id="sa-year">
@@ -1521,6 +1528,11 @@
                 </div>
                 <button id="sign-out" type="button" hidden>Sign out</button>
                 <p id="account-status" class="status" role="status"></p>
+              </section>
+              <section class="card" id="help-desk" aria-labelledby="help-title" hidden>
+                <h2 id="help-title">Help</h2>
+                <p class="help">Write to the people who run GradePath. You'll see the reply here.</p>
+                <div id="help-body" class="ws"></div>
               </section>
               <section class="card benchmark-card" data-mode-only="university">
                 <div class="section-head"><h2>Peer benchmark</h2><span class="tag">Opt-in</span></div>

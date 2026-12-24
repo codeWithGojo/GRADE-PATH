@@ -585,6 +585,9 @@ meter::-moz-meter-bar { background: var(--accent); }
 .ws-plans > * { margin: 0 !important; }
 .ws-plans ul { padding-left: 1.1em; }
 .ws-price { font-size: 1.5rem; font-weight: 650; }
+.site-announcement { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+.site-announcement p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.site-announcement[data-tone="warning"] { border-color: var(--warn); }
 .ws-price .help { font-size: var(--text-sm); font-weight: 400; }
 #school-ops, #organisations { margin-top: 18px; }
 @media (max-width: 760px) { #exam-body .cbt-main { grid-template-columns: 1fr; } #exam-body .cbt-side { position: static; } }

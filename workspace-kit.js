@@ -23,7 +23,7 @@
     } catch { throw Object.assign(new Error("No connection. Check your internet and try again."), { status: 0 }); }
     let result = {};
     try { result = await response.json(); } catch { /* not JSON */ }
-    if (!response.ok) throw Object.assign(new Error(result.error || "GradePath couldn't complete that."), { status: response.status });
+    if (!response.ok) throw Object.assign(new Error(result.error || "GradePath couldn't complete that."), { status: response.status, confirm: result.confirm === true });
     return result;
   }
 

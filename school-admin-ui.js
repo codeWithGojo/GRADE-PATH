@@ -46,7 +46,28 @@
     if (current) { $("sa-pick").value = current.id; await openSchool(); }
   }
 
+  /* A school GradePath hasn't opened: say why, and let the owner correct a refused one. */
+  function notOpen(school) {
+    const refused = school.status === "rejected", owner = school.roles.includes("owner"), box = $("sa-waiting");
+    const text = { pending: "GradePath is checking " + school.name + ". You can use it as soon as it's approved. You don't need to do anything.", suspended: school.name + " is suspended. Write to GradePath from Your account, Help.", closed: school.name + " is closed.",
+      rejected: "GradePath couldn't open " + school.name + " yet." + (owner ? " Correct the details below and send them again." : "") };
+    box.replaceChildren(Object.assign(document.createElement("p"), { textContent: text[school.status] || "This school isn't open." }));
+    if (refused && school.reviewNote) box.append(Object.assign(document.createElement("p"), { textContent: "Reason: " + school.reviewNote }));
+    show("sa-waiting", true);
+    if (refused && owner) for (const [id, value] of [["sa-name", school.name], ["sa-slug", school.slug], ["sa-phone", school.phone], ["sa-place", school.place], ["sa-about", school.about]]) $(id).value = value || "";
+    $("sa-slug").disabled = refused; $("sa-create-go").textContent = refused ? "Send again" : "Create school";
+    show("sa-create", refused && owner);
+  }
+
   async function openSchool() {
+    show("sa-waiting", false); if (schools.length) show("sa-create", false);
+    if (current.status !== "active") {
+      show("sa-school", false); records = null;
+      $("sa-role").hidden = false; $("sa-role").textContent = { pending: "waiting for approval", rejected: "needs changes" }[current.status] || current.status;
+      document.dispatchEvent(new CustomEvent("gradepath-school", { detail: null }));
+      notOpen(current);
+      return;
+    }
     show("sa-school", true);
     $("sa-role").hidden = false;
     $("sa-role").textContent = current.status === "active" ? current.roles.map(role => role === "teacher" ? "staff" : role).join(", ") : current.status;
@@ -94,9 +115,10 @@
   $("sa-create").addEventListener("submit", async event => {
     event.preventDefault();
     try {
-      const { school } = await api("/schools", "POST", { name: $("sa-name").value.trim(), slug: $("sa-slug").value.trim().toLowerCase() });
+      const details = { name: $("sa-name").value.trim(), slug: $("sa-slug").value.trim().toLowerCase(), phone: $("sa-phone").value.trim(), place: $("sa-place").value.trim(), about: $("sa-about").value.trim() };
+      const again = current?.status === "rejected", { school } = await api(again ? "/schools/" + current.id + "/reapply" : "/schools", "POST", details);
       current = school;
-      say(school.name + " is set up.", "success");
+      say(school.status === "pending" ? "Sent. GradePath will check " + details.name + " before it opens." : details.name + " is set up.", "success");
       await load();
     } catch (error) { say(error.message, "error"); }
   });

@@ -347,5 +347,5 @@
 
   // A change to the year, terms or their names: only the list of terms is drawn again, so scores being typed stay put.
   document.addEventListener("gradepath-school-changed", async () => { try { if (school) drawTerms(await api(path("/overview"))); } catch (error) { say(error.message, "error"); } });
-  document.addEventListener("gradepath-school", event => { open(event.detail).catch(error => say(error.message, "error")); });
+  document.addEventListener("gradepath-school", event => { if (event.detail) open(event.detail).catch(error => say(error.message, "error")); });
 })();

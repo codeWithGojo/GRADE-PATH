@@ -3,6 +3,5 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { createTenancy } from "./tenancy.mjs";
 import { tenancySchema } from "./tenancy-schema.mjs";
 
-export function createTenancyFromPool(pool, options) {
-  return createTenancy(drizzle(pool, { schema: tenancySchema }), options);
-}
+export const createTenancyDatabase = pool => drizzle(pool, { schema: tenancySchema });
+export const createTenancyFromPool = (pool, options) => createTenancy(createTenancyDatabase(pool), options);

@@ -136,7 +136,7 @@
     signIn.hidden = !session.online || Boolean(account);
     byId("sign-out").hidden = !account;
     byId("cloud-backup").hidden = !account || !session.workspaceBackup;
-    byId("allowance-form").hidden = account?.role !== "admin";
+    byId("allowance-form").hidden = !(session.siteAdmin && account?.role === "admin");
     if (document.activeElement !== byId("account-display-name")) byId("account-display-name").value = account?.name || "";
     byId("week-ahead-toggle").checked = account?.studyProfile?.weekAhead === true;
     byId("week-ahead-toggle").disabled = !account?.emailVerified;

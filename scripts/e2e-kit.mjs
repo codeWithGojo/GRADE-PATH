@@ -19,7 +19,7 @@ const paystack = async (url, options) => {
   return reply(charges.get(decodeURIComponent(path.split("/").pop())));
 };
 const { db, pg } = await migratedDatabase();
-const config = settings({ PAYSTACK_SECRET_KEY: "sk_test_synthetic" }); config.database = ":memory:";
+const config = settings({ PAYSTACK_SECRET_KEY: "sk_test_synthetic" }); config.database = ":memory:"; config.siteAdmin = true;
 const { server, db: accounts } = createApp(config, paystack, { tenancy: createTenancy(db) });
 await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
 const base = "http://127.0.0.1:" + server.address().port;

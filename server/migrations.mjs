@@ -145,7 +145,8 @@ const migrations = [
       reviewed_at INTEGER,
       PRIMARY KEY (user_id, question_id)
     );
-  ` }
+  ` },
+  { id: 7, name: "suspended_accounts", sql: "ALTER TABLE users ADD COLUMN suspended_at INTEGER; ALTER TABLE users ADD COLUMN suspend_reason TEXT NOT NULL DEFAULT '';" }
 ];
 
 export function migrate(db, list = migrations) {
