@@ -5,7 +5,7 @@
   const $ = id => document.getElementById(id), view = $("view");
   const LEVEL = { super: "Super Admin", support: "Support", billing: "Billing" }, TONE = { active: "good", approved: "good", pending: "warn", rejected: "bad", suspended: "bad", open: "warn", answered: "good", showing: "good", grace: "warn", ok: "good", problem: "bad" };
   const EVERY = { free: "", weekly: "a week", monthly: "a month", annual: "a year" };
-  const chip = value => tag(value, TONE[value]);
+  const chip = value => tag(value, TONE[value]), place = value => tag({ pending: "Waiting", active: "Open", approved: "Open", rejected: "Refused" }[value] || value, TONE[value]);
   let me = null, turn = 0;
   const can = part => Boolean(me?.parts.includes(part));
 
@@ -108,11 +108,11 @@
   async function schools(box, id, reload) {
     if (id && id !== "pending") return school(box, id, reload);
     await browse(box, { label: "Schools", first: id, states: [["", "All schools"], ["pending", "Waiting to be checked"], ["active", "Open"], ["rejected", "Refused"], ["suspended", "Suspended"], ["closed", "Closed"]], empty: "No school matches.", load: async p => { const r = await api("/schools?" + p); return { total: r.total, list: r.schools }; },
-      columns: [["School", s => go("schools/" + s.id, s.name)], ["Status", s => chip(s.status)], ["Kind", s => words(s.kind)], ["Place", s => s.place || "–"], ["Owner", s => s.owner || "–"], ["Students", s => s.students, { num: 1 }], ["Joined", s => date(s.createdAt)]] });
+      columns: [["School", s => go("schools/" + s.id, s.name)], ["Status", s => place(s.status)], ["Kind", s => words(s.kind)], ["Place", s => s.place || "–"], ["Owner", s => s.owner || "–"], ["Students", s => s.students, { num: 1 }], ["Joined", s => date(s.createdAt)]] });
   }
   async function school(box, id, reload) {
     const { school: s, people, modules } = await api("/schools/" + id), line = status(); title(s.name);
-    box.append(back("schools", "Schools"), h("p", {}, chip(s.status)));
+    box.append(back("schools", "Schools"), h("p", {}, place(s.status)));
     if (s.status === "pending" && can("decide")) box.append(h("div", { className: "ws-box" }, h("h3", {}, "Check this school"), h("p", { className: "help" }, "Call the number, or look the school up, before you approve it. Its owner sees your reason if you refuse."),
       form([{ name: "note", label: "Note or reason", type: "textarea", rows: 2, max: 400, wide: true }], "Approve", async v => { await post("/schools/" + id + "/decision", { decision: "approve", note: v.note }); reload(); }, { done: "" })));
     const f = box.querySelector("form"); if (f) f.querySelector(".actions").append(button("Refuse", e => act(f.line, async () => { await post("/schools/" + id + "/decision", { decision: "reject", note: f.inputs.note.value }); reload(); }, "", e), "danger"));
@@ -128,7 +128,7 @@
 
   async function centres(box, id, reload) {
     await browse(box, { label: "CBT centres", states: [["", "All centres"], ["pending", "Waiting to be checked"], ["approved", "Open"], ["suspended", "Suspended"], ["rejected", "Refused"]], empty: "No centre matches.", load: async p => { const r = await api("/centres?" + p), at = Number(p.get("offset")), q = p.get("q").toLowerCase(), list = r.centres.filter(c => (c.name + " " + c.ownerEmail).toLowerCase().includes(q)); return { total: at + list.length + (r.centres.length === 25 ? 1 : 0), list }; },
-      columns: [["Centre", c => c.name], ["Status", c => chip(c.status)], ["Owner", c => c.ownerEmail || "–"], ["Labs", c => c.labs, { num: 1 }], ["Bookings", c => c.bookings, { num: 1 }], ["", c => more("Decide", decide(c, reload))]] });
+      columns: [["Centre", c => c.name], ["Status", c => place(c.status)], ["Owner", c => c.ownerEmail || "–"], ["Labs", c => c.labs, { num: 1 }], ["Bookings", c => c.bookings, { num: 1 }], ["", c => more("Decide", decide(c, reload))]] });
   }
   function decide(c, reload) {
     const options = { pending: [["approved", "Approve"], ["rejected", "Refuse"]], approved: [["suspended", "Suspend"]], suspended: [["approved", "Reopen"]] }[c.status];
@@ -184,7 +184,7 @@
       ...Object.entries(quotas[category]).map(([key, label]) => ({ name: "limit-" + key, label: label + " limit", type: "number", min: 0, value: p.limits?.[key] ?? "", hint: "Blank means no limit" })), { name: "description", label: "Description", type: "textarea", rows: 2, max: 300, value: p.description, wide: true }, ...(interval === "free" ? [] : [{ name: "onSale", label: "On sale: customers can choose it", type: "checkbox", value: p.onSale }])];
     const pack = (v, category, extra = {}) => ({ ...extra, name: v.name, amount: v.amount, trialDays: v.trialDays, description: v.description, onSale: v.onSale, limits: Object.fromEntries(Object.keys(quotas[category]).map(k => [k, v["limit-" + k]])) });
     panel.append(h("p", { className: "help" }, "Limits apply as soon as you save. Nothing is deleted when a customer is over a limit; they just can't add more."));
-    for (const p of list) panel.append(more(words(p.category) + ": " + p.name + ", " + (p.interval === "free" ? "free" : p.amount ? money(p.amount) + " " + EVERY[p.interval] : "no price set") + (p.onSale ? ", on sale" : ""), form(fields(p, p.category, p.interval), "Save plan", async v => { await post("/plans/" + p.code, pack(v, p.category)); reload(); }, { done: "" }),
+    for (const p of list) panel.append(more(words(p.category) + ": " + p.name + (p.interval === "free" ? "" : ", ") + (p.interval === "free" ? "" : p.amount ? money(p.amount) + " " + EVERY[p.interval] : "no price set") + (p.onSale ? ", on sale" : ""), form(fields(p, p.category, p.interval), "Save plan", async v => { await post("/plans/" + p.code, pack(v, p.category)); reload(); }, { done: "" }),
       ...(p.modulesOff ? [...heading("Modules this plan includes", "Untick a module to leave it out for every customer on this plan."), form(Object.entries(modules).map(([key, label]) => ({ name: key, label, type: "checkbox", value: !p.modulesOff.includes(key) })), "Save modules", async v => { await post("/plans/" + p.code + "/modules", { modulesOff: Object.keys(modules).filter(m => !v[m]) }); reload(); }, { done: "" })] : [])));
     panel.append(more("Add a plan", form([{ name: "code", label: "Short code", required: true, max: 40, hint: "Letters, numbers and hyphens, such as school-term" }, { name: "category", label: "For", type: "select", options: Object.keys(quotas).map(c => [c, words(c)]) }, { name: "interval", label: "Paid", type: "select", options: [["monthly", "Every month"], ["annual", "Every year"], ["weekly", "Every week"]] }, { name: "name", label: "Name", required: true, max: 60 }], "Add plan", async v => { await post("/plans/" + v.code.trim().toLowerCase(), { name: v.name, category: v.category, interval: v.interval }); reload(); }, { done: "" }), h("p", { className: "help" }, "It starts without a price and off sale. Set those next.")));
   }

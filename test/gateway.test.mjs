@@ -35,3 +35,11 @@ test("gateway passes school and School Box routes, with the device's Authorizati
     assert.equal((await call(service)).status, 404, service);
   }
 });
+
+test("the gateway keeps the rest of the query, and knows the help routes", async () => {
+  const seen = [], send = async url => { seen.push(String(url)); return Response.json({}); }, env = { GRADEPATH_BACKEND_ORIGIN: "https://api.example.test" };
+  const call = query => forward(new Request("https://gradepath.example.test/api/x?" + query), env, send).then(r => r.status);
+  assert.equal(await call("service=practice/leaderboard&period=week&subject=physics"), 200);
+  assert.equal(await call("service=support/abc-1"), 200); assert.equal(await call("service=announcements"), 200); assert.equal(await call("service=support/a/b"), 404);
+  assert.deepEqual(seen, ["practice/leaderboard?period=week&subject=physics", "support/abc-1", "announcements"].map(path => "https://api.example.test/api/" + path));
+});

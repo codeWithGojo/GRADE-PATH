@@ -12,7 +12,8 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Phase 3a: programmes, courses, semesters, CGPA, own names | Done on branch `feat/phase-3a-programmes`; migration 016 not in production | `docs/PROGRAMMES_AND_COURSES.md` |
 | Phase 3b: results approval | Done on branch `feat/phase-3b-results-approval`; migration 017 not in production | `docs/RESULTS_APPROVAL.md` |
 | Phase 3c: school finance | Done on branch `feat/phase-3c-finance`; migration 018 not in production | `docs/SCHOOL_FINANCE.md` |
-| Phases 3d, 3e, 4 to 7 | Not started | Section 7 of the audit |
+| Phase 4: Super Admin as a separate app | Done on branch `feat/phase-4-super-admin`; not deployed; migration 019 not in production | `docs/SUPER_ADMIN.md` |
+| Phases 3d, 3e, 5 to 7 | Not started | Section 7 of the audit |
 
 ## Study notes, School Box 0.3.2, GradePath Student and school branding (branch `feat/study-notes`, merged and live)
 

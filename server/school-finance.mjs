@@ -75,7 +75,7 @@ export function createSchoolFinance(kit, guardians, ask) {
       if (!students.length) throw new AppError(409, "There's nobody left to bill in this class for this term.");
       const fees = lines.reduce((sum, line) => sum + num(line.amount_kobo), 0);
       const awards = await rows(tx, sql`SELECT id, student_id, title, percent, amount_kobo FROM gradepath.finance_requests WHERE kind = 'scholarship' AND status = 'approved' AND ended_at IS NULL
-        AND student_id IN (${inList(students)}) ORDER BY decided_at, id`);
+        AND student_id IN (${inList(students)}) ORDER BY decided_at, number, id`);
       let billed = 0;
       const year = lagosDay(now()).slice(0, 4);
       for (const studentId of students) {

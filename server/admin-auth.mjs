@@ -172,9 +172,15 @@ export function createAdminAuth(tenancy, { key, setupCode = "", now = () => Date
 
   /* ---------- the staff list ---------- */
   const rulesText = { rules: { platform_staff_last_super: "GradePath needs at least one Super Admin.", platform_staff_not_self: "Ask another Super Admin to change your access." } };
-  const list = person => platform(async tx => ({ staff: (await rows(tx, sql`SELECT s.*, u.email, u.display_name, (SELECT max(seen_at) FROM gradepath.platform_sessions p WHERE p.user_id = s.user_id AND p.stage = 'full') AS seen
+  /* The route has checked the level already; this checks it again in the same transaction as the change. */
+  const asSuper = (person, work) => platform(async tx => {
+    const staff = await active(tx, person.id);
+    if (!staff?.enrolled_at || staff.level !== "super") throw new AppError(403, "Only a Super Admin can do this.");
+    return work(tx);
+  }, person.id);
+  const list = person => asSuper(person, async tx => ({ staff: (await rows(tx, sql`SELECT s.*, u.email, u.display_name, (SELECT max(seen_at) FROM gradepath.platform_sessions p WHERE p.user_id = s.user_id AND p.stage = 'full') AS seen
       FROM gradepath.platform_staff s JOIN gradepath.users u ON u.id = s.user_id WHERE s.status = 'active' ORDER BY s.created_at`))
-    .map(s => ({ id: s.user_id, email: s.email, name: s.display_name, level: s.level, ready: Boolean(s.enrolled_at), seenAt: num(s.seen), me: s.user_id === person.id })) }), person.id);
+    .map(s => ({ id: s.user_id, email: s.email, name: s.display_name, level: s.level, ready: Boolean(s.enrolled_at), seenAt: num(s.seen), me: s.user_id === person.id })) }));
   const LEVELS = ["super", "support", "billing"];
   const newCode = async (tx, userId) => {
     const code = secretCode(4);
@@ -184,7 +190,7 @@ export function createAdminAuth(tenancy, { key, setupCode = "", now = () => Date
     return { setupCode: code, expiresAt: now() + RULES.code };
   };
   const record = (tx, person, target, action, detail) => tenancy.audit(tx, { actorId: person.id, action, target, detail });
-  const add = (person, input = {}) => guarded(() => platform(async tx => {
+  const add = (person, input = {}) => guarded(() => asSuper(person, async tx => {
     const email = clean(input.email, 120).toLowerCase(), level = LEVELS.includes(input.level) ? input.level : "";
     if (!level) throw new AppError(400, "Choose what this person may do.");
     const user = await one(tx, sql`SELECT id FROM gradepath.users WHERE email = ${email} AND suspended_at IS NULL`);
@@ -195,8 +201,8 @@ export function createAdminAuth(tenancy, { key, setupCode = "", now = () => Date
     if (!saved) throw new AppError(409, "This person is already on the list.");
     await record(tx, person, user.id, "platform.staff_add", { level });
     return { id: user.id, ...await newCode(tx, user.id) };
-  }, person.id), rulesText);
-  const change = (person, id, input = {}) => guarded(() => platform(async tx => {
+  }), rulesText);
+  const change = (person, id, input = {}) => guarded(() => asSuper(person, async tx => {
     const staff = await one(tx, sql`SELECT * FROM gradepath.platform_staff WHERE user_id = ${String(id)} AND status = 'active' FOR UPDATE`);
     if (!staff) throw new AppError(404, "That person isn't on the list.");
     if (staff.user_id === person.id) throw new AppError(400, "Ask another Super Admin to change your access.");
@@ -211,7 +217,7 @@ export function createAdminAuth(tenancy, { key, setupCode = "", now = () => Date
     await tx.execute(sql`UPDATE gradepath.platform_staff SET level = ${input.level}, updated_at = ${now()} WHERE user_id = ${id}`);
     await record(tx, person, id, "platform.staff_level", { from: staff.level, to: input.level });
     return { level: input.level };
-  }, person.id), rulesText);
+  }), rulesText);
 
   return { login, session, finishSetup, confirm, logout, limit, staff: { list, add, change } };
 }

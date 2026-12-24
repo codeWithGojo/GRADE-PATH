@@ -94,7 +94,7 @@ BEGIN
   IF (NEW.status IS DISTINCT FROM OLD.status AND NOT (OLD.status = 'rejected' AND NEW.status = 'pending' AND tenant_has_role(ARRAY['owner'])))
     OR NEW.review_note IS DISTINCT FROM OLD.review_note OR NEW.reviewed_at IS DISTINCT FROM OLD.reviewed_at
     OR (NEW.reviewed_by IS DISTINCT FROM OLD.reviewed_by AND NEW.reviewed_by IS NOT NULL) THEN
-    RAISE EXCEPTION 'permission denied: only GradePath opens or closes a school' USING ERRCODE = '42501';
+    RAISE EXCEPTION 'Only GradePath can change a school''s status' USING ERRCODE = '42501';
   END IF;
   RETURN NEW;
 END $$;

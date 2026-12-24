@@ -1191,6 +1191,7 @@
             <div class="section-head"><h2 id="school-admin-title">Your school on GradePath</h2><span class="tag" id="sa-role" hidden></span></div>
             <p id="sa-intro" class="help">Sign in to set up your school, link School Boxes and see results uploaded from them.</p>
             <a class="button" id="sa-signin" href="#account" hidden>Sign in</a>
+            <div id="sa-waiting" class="notice" hidden></div>
             <form id="sa-create" hidden novalidate>
               <div class="fields">
                 <label class="field">School name <input id="sa-name" maxlength="120" autocomplete="organization" required></label>
@@ -1207,7 +1208,6 @@
               <label class="field">Got an invite code from your school? <input id="sa-join-code" maxlength="64" autocomplete="off" spellcheck="false" required></label>
               <button type="submit">Join school</button>
             </form>
-            <div id="sa-waiting" class="notice" hidden></div>
             <div id="sa-school" hidden>
               <p id="sa-term" class="help"></p>
               <details class="sa-section" id="sa-year">

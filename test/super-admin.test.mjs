@@ -40,6 +40,8 @@ async function enrol(email, setup) {
 const confirmAgain = person => office("confirm", person, { password: PASSWORD, code: code(person) });
 
 let boss, helper, money, second;
+/* Skips the route's own check, to prove the one next to the data. */
+const addStaffAs = person => admin.auth.staff.add({ id: person.id }, { email: "owner@school.example", level: "super" });
 before(async () => {
   const database = await migratedDatabase({ approval: true }); ({ pg, db } = database);
   const { hash, salt } = await hashPassword(PASSWORD);
@@ -146,6 +148,7 @@ test("nobody changes their own level, and the last Super Admin stays, even by di
   await assert.rejects(platform("", "UPDATE gradepath.platform_staff SET status = 'removed' WHERE user_id = '" + boss.id + "'"), /last Super Admin/);
   await assert.rejects(platform("", "DELETE FROM gradepath.platform_staff"), /permission denied/);
   await assert.rejects(owner("DELETE FROM gradepath.users WHERE id = $1", [boss.id]), /last Super Admin/);
+  await assert.rejects(addStaffAs(helper), /Only a Super Admin/);
   // Outside the platform context the app role sees nothing here and can't add itself.
   for (const table of ["platform_staff", "platform_sessions", "platform_recovery_codes"]) assert.equal((await pg.query("SELECT count(*)::int AS n FROM gradepath." + table)).rows[0].n, 0);
   await assert.rejects(pg.query("INSERT INTO gradepath.platform_staff(user_id, level, created_at, updated_at) VALUES ($1, 'super', 0, 0)", [users["owner@school.example"].id]), /row-level security/);
@@ -166,8 +169,8 @@ test("a new school waits, can't be opened by its owner even by direct SQL, and c
   assert.equal(made.status, "pending");
   assert.ok((await portal("schools/" + made.id + "/overview", person)).status >= 400, "a waiting school can't be used");
   const asOwner = sql => pg.transaction(async tx => { await tx.query("SELECT set_config('app.user_id', $1, true), set_config('app.school_id', $2, true)", [person.id, made.id]); return tx.query(sql); });
-  await assert.rejects(asOwner("UPDATE gradepath.schools SET status = 'active'"), /permission denied/);
-  await assert.rejects(asOwner("UPDATE gradepath.schools SET review_note = 'fine'"), /permission denied/);
+  await assert.rejects(asOwner("UPDATE gradepath.schools SET status = 'active'"), /Only GradePath/);
+  await assert.rejects(asOwner("UPDATE gradepath.schools SET review_note = 'fine'"), /Only GradePath/);
   assert.equal((await office("schools/" + made.id + "/decision", helper, { decision: "reject" })).status, 400, "a refusal needs a reason");
   assert.equal((await office("schools/" + made.id + "/decision", helper, { decision: "reject", note: "Add a phone number" })).status, 200);
   assert.equal((await portal("schools", person)).data.schools[0].reviewNote, "Add a phone number");
@@ -280,4 +283,12 @@ test("the app serves only its own files, with strict headers", async () => {
   assert.ok(!/<script(?![^>]*src=)|\son\w+=|style=/.test(page), "no inline code"); assert.match(page, /noindex/);
   const config = JSON.parse(await readFile(new URL("../admin/vercel.json", import.meta.url), "utf8")), sent = Object.fromEntries(config.headers.find(x => x.source === "/(.*)").headers.map(x => [x.key, x.value]));
   assert.deepEqual(sent, ADMIN_HEADERS, "Vercel sends the same headers for the static files");
+});
+
+test("the hosted app says it isn't set up, without details, until its settings are there", async () => {
+  const { default: gateway } = await import("../admin/api/gateway.mjs"), { createServer } = await import("node:http"), saved = { ...process.env }, log = console.error, logged = [];
+  delete process.env.DATABASE_URL; console.error = line => logged.push(line);
+  const server = createServer(gateway), base = await listen(server);
+  try { const r = await call(base, "/api/gateway?service=me"); assert.equal(r.status, 503); assert.deepEqual(r.data, { error: "Super Admin isn't set up yet." }); assert.match(logged[0], /admin_settings/); }
+  finally { console.error = log; Object.assign(process.env, saved); server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); }
 });

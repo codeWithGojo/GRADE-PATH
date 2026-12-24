@@ -2,7 +2,21 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: GradePath 2.0, Phase 3c school finance (24 Dec 2026)
+## Latest checkpoint: GradePath 2.0, Phase 4 Super Admin (24 Dec 2026)
+- **Branch:** `feat/phase-4-super-admin`, cut from `feat/phase-3c-finance`. Not merged, not deployed. Built before 3d at the owner's request.
+- **Done:** Super Admin as its own program (`admin/`, `npm run super-admin`) with its own cookie, authenticator codes, short sessions and three staff levels;
+  school approval; support tickets; account suspension; announcements; modules by plan or school; health; activity log; settings. The old admin cards and
+  routes on the student site are off. See `docs/SUPER_ADMIN.md`. This closes audit findings 6 and 7.
+- **Also fixed:** the Vercel gateway dropped everything after `?`, so on the live site the practice leaderboard ignores its filters until this is merged;
+  the school address field's rule was invalid; two scholarships approved in the same moment could be applied in either order.
+- **Database:** migration 019 is tested on PGlite, up and down. **Not rehearsed on Neon, not in production.** 016 to 019 must go in before this code: sign-in on the
+  student site reads a column that 019 adds.
+- **Checked:** lint 236 files, both builds, 328 site tests, and five browser scripts (`e2e-super-admin`, `-finance`, `-approvals`, `-institutions`, `-university`). **Not checked:** Neon, a real Vercel deployment, load, screen readers. School Box tests weren't run again (no School Box file changed).
+- **Exact next step:** Phase 3d HR and payroll on `feat/phase-3d-payroll`, cut from this branch (migration 020): leave, workload, salary structures, payroll
+  periods. Only people with the salary permission can read salaries, tested in direct SQL. The bursar role doesn't get it by itself.
+- **Open:** owner decides when to rehearse and apply 016 to 019, and when to connect the empty Vercel project (`gradepath-super-admin`).
+
+## Earlier checkpoint: GradePath 2.0, Phase 3c school finance (24 Dec 2026)
 - **Branch:** `feat/phase-3c-finance`, cut from `feat/phase-3b-results-approval`. Not merged.
 - **Done:** reversals, refunds, discounts, scholarships and expenses that one person asks for and another approves; other income, vendors, categories,
   budgets, statement; a Money tab. See `docs/SCHOOL_FINANCE.md`. This closes audit finding 3.

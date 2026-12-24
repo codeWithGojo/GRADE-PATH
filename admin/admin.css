@@ -47,7 +47,7 @@ input[type="checkbox"] { width: 20px; min-height: 20px; height: 20px; flex: none
 
 #gate { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: var(--rail); }
 .gate-box { width: min(100%, 440px); padding: 28px; background: var(--surface); border-radius: 10px; } .gate-box .mark { margin-bottom: 22px; } .gate-box h1 { margin-bottom: 14px; } .gate-box > .help { margin-top: 22px; }
-.gate-box .fields { grid-template-columns: 1fr; } .gate-box ol { padding-left: 1.3em; } .gate-box li + li { margin-top: 8px; }
+.gate-box .fields { grid-template-columns: 1fr; } .gate-box form { margin-top: 14px; } .gate-box ol { padding-left: 1.3em; } .gate-box li + li { margin-top: 8px; }
 .codes { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px 16px; list-style: none; padding: 0; margin: 14px 0; font: 600 1rem/1.6 var(--font-mono); user-select: all; } .gate-box .codes li { margin: 0; }
 
 #office { min-height: 100vh; display: grid; grid-template-columns: 232px minmax(0, 1fr); }
@@ -66,13 +66,13 @@ input[type="checkbox"] { width: 20px; min-height: 20px; height: 20px; flex: none
 .ws-tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--line); padding: 3px 3px 0; }
 .ws-tabs button { flex: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--muted); } .ws-tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--accent); }
 .ws-panel { padding-top: 6px; min-width: 0; } .ws-panel[aria-busy="true"] { opacity: .6; }
-.ws-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 18px 24px; margin: 0; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.ws-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 18px 24px; margin-bottom: 0; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .ws-stats dt { color: var(--muted); font-size: var(--text-sm); } .ws-stats dd { margin: 2px 0 0; font-size: 1.45rem; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .ws-stats dd.help { font-size: var(--text-sm); font-weight: 400; }
 .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .ws-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
 .ws-table th, .ws-table td { text-align: left; vertical-align: middle; padding: 9px 14px; border-bottom: 1px solid var(--line); } .ws-table tbody tr:last-child td { border-bottom: 0; }
 .ws-table th { color: var(--muted); font-weight: 600; white-space: nowrap; background: var(--surface-2); } .ws-table .num { text-align: right; font-variant-numeric: tabular-nums; }
-.ws-table meter { width: 120px; }
+.ws-table meter { width: 120px; } .ws-table select { min-width: 160px; } .ws-table details form { min-width: 240px; }
 .ws-box { padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
 .ws-more { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 16px; } .ws-more > summary { cursor: pointer; font-weight: 600; padding: 12px 0; min-height: 44px; } .ws-more[open] { padding-bottom: 18px; } .ws-more + .ws-more { margin-top: 8px; }
 .ws-check { display: flex; gap: 8px; align-items: center; min-height: 40px; }

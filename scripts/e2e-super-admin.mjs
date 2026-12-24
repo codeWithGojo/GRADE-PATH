@@ -68,7 +68,7 @@ try {
   const secret = await enrol(page, "boss@gp.example", SETUP); step("the first Super Admin sets up an authenticator and recovery codes");
   await page.getByText("1 school is waiting to be checked").waitFor(); await shot(page, "admin-overview");
   await page.getByRole("link", { name: "Check" }).click(); await page.getByRole("link", { name: "Unity College" }).click(); await page.getByLabel("Note or reason").fill("Which state board are you registered with?"); await shot(page, "admin-school-check");
-  await page.getByRole("button", { name: "Refuse" }).click(); await page.locator(".tag", { hasText: "Rejected" }).first().waitFor(); step("a school is refused with a reason");
+  await page.getByRole("button", { name: "Refuse" }).click(); await page.locator(".tag", { hasText: "Refused" }).first().waitFor(); step("a school is refused with a reason");
   await head.reload(); await head.locator("#sa-waiting", { hasText: "Which state board" }).waitFor(); await shot(head, "site-school-refused");
   assert.equal(await head.locator("#sa-place").inputValue(), "Ibadan, Oyo"); await head.locator("#sa-about").fill("Registered with Oyo State."); await head.getByRole("button", { name: "Send again" }).click(); await head.locator("#sa-waiting", { hasText: "GradePath is checking" }).waitFor();
   await page.reload(); await page.getByText("Registered with Oyo State.").waitFor(); await page.getByRole("button", { name: "Approve" }).click(); await page.getByRole("heading", { name: "Suspend this school" }).waitFor(); await settled(page); await shot(page, "admin-school");
