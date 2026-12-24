@@ -3,12 +3,19 @@
 What it adds and its limits: `docs/STAFF_CHOICES.md`.
 
 1. **Rehearse on a Neon copy. Done 24 Dec 2026**, results below.
-2. **Back up.** The project is at its limit of 10 branches, so one old backup has to go first. Suggested: `pre-020-20261224` (`br-small-king-bgesog7b`), the oldest backup made before an update. Never `rehearse-010-013-20261223`. Then make `pre-028-<date>` from production and compare it.
-3. **Apply** `028_staff_choices.up.sql` to production, in one transaction. The code now live works before and after it: 028 adds a table and allows two more kinds of notice.
+2. **Back up. Done 24 Dec 2026:** `pre-020-20261224` deleted at the owner's request (it held the same 2 accounts, at version 19); `pre-028-20261224` (`br-wandering-bread-bgr16lco`) made from production just before the update. Its version, accounts and permissions matched production.
+3. **Apply. Done 24 Dec 2026**, results below. `028_staff_choices.up.sql` to production, in one transaction. The code now live works before and after it: 028 adds a table and allows two more kinds of notice.
 4. **Merge and deploy**, only after step 3: the new code reads the new table.
 5. **Check** the live sites.
 
 Each step needs the owner's yes. **Way back:** put the old code back first, then `028_staff_choices.down.sql`. It removes everyone's choices and the notices about approvals. The requests and decisions stay.
+
+## Production (24 Dec 2026)
+
+- Applied in one transaction, no errors. All 10 fingerprints matched the files at 027 before, and match them at 028 after. 2 accounts, no schools; accounts and permissions unchanged.
+- As the app's own login, read only: a made-up user sees no choices and no notices, and the app can't delete choices.
+- Live sites, still on the old code: four pages, `/api/status` and `/api/announcements` answer 200; Super Admin answers 200; a made-up sign-in is refused normally on the main site.
+- Not checked: a real sign-in. Until the merge, Super Admin's Health page expects 27 and the database is at 28.
 
 ## Rehearsal results (24 Dec 2026)
 
