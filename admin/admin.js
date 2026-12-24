@@ -98,21 +98,13 @@
 
   /* ---------- growth over time ---------- */
   const count = n => n.toLocaleString("en-NG"), monthName = (key, how = "long") => new Date(key + "-15T12:00:00Z").toLocaleDateString("en-GB", { month: how, year: how === "long" ? "numeric" : undefined, timeZone: "UTC" });
-  /* One measure, one bar a month. The line above the bars reads out the month you point at, tap or move to with the arrow keys. */
-  function bars(name, list, key, thisMonth) {
-    const top = Math.max(1, ...list.map(m => m[key])), say = m => monthName(m.month) + ": " + count(m[key]) + (m.month === thisMonth ? " so far" : ""), out = h("p", { className: "bars-now" }, say(list.at(-1)));
-    const all = list.map((m, i) => { const b = h("button", { type: "button", className: "bar", tabIndex: i === list.length - 1 ? 0 : -1, "aria-label": say(m) }, h("span", { className: "bar-fill" })); b.firstChild.style.height = (m[key] ? Math.max(2, m[key] / top * 100) : 0) + "%"; if (m.month === thisMonth) b.dataset.now = "";
-      const show = () => { out.textContent = say(m); }; b.addEventListener("pointerenter", show); b.addEventListener("focus", show); b.addEventListener("click", show);
-      b.addEventListener("keydown", e => { const to = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: list.length - 1 }[e.key]; if (to === undefined || !all[to]) return; e.preventDefault(); b.tabIndex = -1; all[to].tabIndex = 0; all[to].focus(); }); return b; });
-    const plot = h("div", { className: "bars", role: "group", "aria-label": name + " by month" }, all); plot.addEventListener("pointerleave", () => { out.textContent = say(list.at(-1)); });
-    return h("section", { className: "chart" }, h("h3", {}, name), out, plot, h("div", { className: "bars-ends", "aria-hidden": "true" }, h("span", {}, monthName(list[0].month, "short")), h("span", {}, "Most: " + count(Math.max(0, ...list.map(m => m[key])))), h("span", {}, monthName(list.at(-1).month, "short"))));
-  }
+  const byMonth = (name, list, key, thisMonth) => K.bars(name, list.map(m => ({ label: monthName(m.month), short: monthName(m.month, "short"), value: m[key], text: count(m[key]), now: m.month === thisMonth })), { by: "month", ends: "Most: " + count(Math.max(0, ...list.map(m => m[key]))) });
   async function growth(box) {
     const g = await api("/growth"), now = g.months.at(-1), share = (n, of) => n + " of " + of + (of >= 10 ? " (" + Math.round(n / of * 100) + "%)" : "");
     const change = g.recent.people - g.recent.before;
     box.append(h("p", { className: "help" }, "\"Used GradePath\" means a practice test, a Study Pal question, or work done in a school, centre or group. Reading notes, and work kept only on someone's phone, leave no record here, so the real number is higher. Deleted accounts aren't counted."),
       stats([["People, last 30 days", count(g.recent.people), change === 0 ? "Same as the 30 days before" : count(Math.abs(change)) + (change > 0 ? " more" : " fewer") + " than the 30 days before"], ["New accounts this month", count(now.joined)], ["Schools used this month", count(now.activeSchools)], ["Schools gone quiet", count(g.quiet.total)]]),
-      h("div", { className: "charts" }, [["New accounts", "joined"], ["People who used GradePath", "active"], ["Schools that used GradePath", "activeSchools"]].map(([name, key]) => bars(name, g.months, key, g.thisMonth))),
+      h("div", { className: "charts" }, [["New accounts", "joined"], ["People who used GradePath", "active"], ["Schools that used GradePath", "activeSchools"]].map(([name, key]) => byMonth(name, g.months, key, g.thisMonth))),
       more("See every number", table([["Month", m => monthName(m.month) + (m.month === g.thisMonth ? ", so far" : "")], ["New accounts", m => count(m.joined), { num: 1 }], ["People", m => count(m.active), { num: 1 }], ["New schools", m => count(m.schools), { num: 1 }], ["Schools used", m => count(m.activeSchools), { num: 1 }], ["New students in schools", m => count(m.students), { num: 1 }]], [...g.months].reverse(), { caption: "Growth by month" })),
       ...heading("Who came back", "People who joined in a month, and how many of them used GradePath in each of the next three. The current month is still counting."),
       table([["Joined in", c => monthName(c.month)], ["People", c => count(c.joined), { num: 1 }], ...[1, 2, 3].map(n => [n === 1 ? "1 month later" : n + " months later", c => c.back[n - 1] === null ? "Not yet" : share(c.back[n - 1], c.joined), { num: 1 }])], [...g.cohorts].reverse(), { caption: "Who came back", empty: "Nobody joined in the last 12 months." }),

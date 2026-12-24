@@ -7,7 +7,7 @@
   const { h, button, status, act, form, more, heading } = K;
   /* The order of the menu. Pages made elsewhere are named by id; "in" names a part of this document. */
   const GROUPS = [
-    ["Home", ["today", "approvals"]],
+    ["Home", ["today", "approvals", "trends"]],
     ["Students", [{ id: "roll", label: "Student list", in: "sa-students-section" }, "admissions", "students", "attendance", { id: "guardians", label: "Parents and guardians", in: "pg-guardians-section" }]],
     ["Teaching", ["timetable", "calendar", "assignments", "programmes", "courses"]],
     ["Results", [{ id: "scores", label: "Score entry", in: "ac-scores-section" }, { id: "results", label: "Results and report cards", in: "ac-results-section" }, { id: "insights", label: "Class insights", in: "in-section" }, { id: "grading", label: "Assessment and grading", in: "ac-scheme-section" }]],

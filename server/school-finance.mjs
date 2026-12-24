@@ -5,6 +5,7 @@
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
 import { rows, one, num, text, inList, guarded, day, lagosDay, kobo, page } from "./school-kit.mjs";
+import { KEPT, PLACED, PROGRAMME_THEN } from "./trends.mjs";
 
 export const METHODS = ["cash", "transfer", "pos", "cheque", "other"];
 const PAID = sql`coalesce((SELECT sum(gradepath.payment_kept(p.id, p.amount_kobo)) FROM gradepath.fee_payments p WHERE p.invoice_id = i.id AND p.reversed_at IS NULL), 0)::bigint`;
@@ -193,9 +194,14 @@ export function createSchoolFinance(kit, guardians, ask) {
       FROM gradepath.invoices i LEFT JOIN gradepath.classes c ON c.id = i.class_id LEFT JOIN gradepath.campuses k ON k.id = i.campus_id WHERE i.term_id = ${term.id} AND i.status = 'open' GROUP BY c.id, c.name, k.id, k.name ORDER BY c.name, k.name`);
     const byMethod = await rows(tx, sql`SELECT p.method, count(*)::int AS n, sum(gradepath.payment_kept(p.id, p.amount_kobo))::bigint AS total, sum(p.amount_kobo) FILTER (WHERE p.reconciled_at IS NOT NULL)::bigint AS reconciled
       FROM gradepath.fee_payments p JOIN gradepath.invoices i ON i.id = p.invoice_id WHERE i.term_id = ${term.id} AND p.reversed_at IS NULL GROUP BY p.method ORDER BY p.method`);
+    // By programme only where the school runs programmes; everyone else gets an empty list.
+    const programmes = await one(tx, sql`SELECT 1 AS ok FROM gradepath.programmes WHERE school_id = ${schoolId} AND NOT 'programmes' = ANY (gradepath.tenant_modules_off()) LIMIT 1`)
+      ? await rows(tx, sql`${PLACED} SELECT pg.id, max(pg.name) AS name, count(*)::int AS invoices, sum(i.total_kobo)::bigint AS billed, coalesce(sum(paid.kept), 0)::bigint AS paid
+        FROM gradepath.invoices i ${KEPT} ${PROGRAMME_THEN} WHERE i.term_id = ${term.id} AND i.status = 'open' GROUP BY pg.id ORDER BY pg.id IS NULL, name`) : [];
     const sum = key => byClass.reduce((total, row) => total + num(row[key]), 0);
     return { term: term.name + ", " + term.session_name, billed: sum("billed"), paid: sum("paid"), outstanding: sum("billed") - sum("paid"), overdue: sum("overdue"),
       classes: byClass.map(c => ({ className: c.class_name, campus: c.campus, invoices: c.invoices, billed: num(c.billed), paid: num(c.paid), outstanding: num(c.billed) - num(c.paid) })),
+      programmes: programmes.map(p => ({ name: p.name || "No programme", invoices: p.invoices, billed: num(p.billed), paid: num(p.paid), outstanding: num(p.billed) - num(p.paid) })),
       methods: byMethod.map(m => ({ method: m.method, count: m.n, total: num(m.total), reconciled: num(m.reconciled) || 0 })) };
   });
 

@@ -227,5 +227,16 @@
     window.print();
   }
 
-  window.GradePathKit = { unsaved, skeleton, printOnly, levels, levelName, h, api, money, when, date, today, percent, words, tag, button, status, act, form, table, stats, more, heading, tabs, secret, onPage, gate, openFile, saveCsv, fileButtons };
+  /* One measure, one bar for each month or term: [{ label, short, value, text, now }], where a null value means nothing was recorded.
+     The line above the bars reads out the one you point at, tap or move to with the arrow keys. */
+  function bars(name, points, { max, ends, by = "term" } = {}) {
+    const top = max || Math.max(1, ...points.map(p => p.value || 0)), say = p => p.label + ": " + p.text + (p.now ? " so far" : ""), out = h("p", { className: "bars-now" }, say(points.at(-1)));
+    const all = points.map((p, i) => { const b = h("button", { type: "button", className: "bar", tabIndex: i === points.length - 1 ? 0 : -1, "aria-label": say(p) }, h("span", { className: "bar-fill" })); b.firstChild.style.height = (p.value ? Math.max(2, p.value / top * 100) : 0) + "%"; b.firstChild.hidden = !p.value; if (p.now) b.dataset.now = "";
+      const show = () => { out.textContent = say(p); }; b.addEventListener("pointerenter", show); b.addEventListener("focus", show); b.addEventListener("click", show);
+      b.addEventListener("keydown", e => { const to = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: points.length - 1 }[e.key]; if (to === undefined || !all[to]) return; e.preventDefault(); b.tabIndex = -1; all[to].tabIndex = 0; all[to].focus(); }); return b; });
+    const plot = h("div", { className: "bars", role: "group", "aria-label": name + " by " + by }, all); plot.addEventListener("pointerleave", () => { out.textContent = say(points.at(-1)); });
+    return h("section", { className: "chart" }, h("h3", {}, name), out, plot, h("div", { className: "bars-ends", "aria-hidden": "true" }, h("span", {}, points[0].short), h("span", {}, ends), h("span", {}, points.at(-1).short)));
+  }
+
+  window.GradePathKit = { bars, unsaved, skeleton, printOnly, levels, levelName, h, api, money, when, date, today, percent, words, tag, button, status, act, form, table, stats, more, heading, tabs, secret, onPage, gate, openFile, saveCsv, fileButtons };
 })();
