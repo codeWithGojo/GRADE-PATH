@@ -264,7 +264,8 @@ export function createPractice(db, tenancy, { now = () => Date.now(), questions 
     const schools = mine.map(p => ({ studentId: p.studentId, school: p.school, className: p.className, nickname: p.nickname, joined: p.joinedAt !== null }));
     if (!at) return { available: true, week: day, schools };
     const wide = scope === "class" && at.classId ? "class" : "school";
-    const list = (await tenancy.withContext({ userId: user.id, schoolId: at.schoolId, portal: true }, tx => rows(tx, sql`SELECT m.nickname, m.user_id = ${user.id} AS me, count(b.question_id)::int AS answered, coalesce(sum(b.correct), 0)::int AS correct
+    // A student can't read classmates' records, so the server counts. The school comes from their own record, and only made-up names and totals go back.
+    const list = (await tenancy.withContext({ userId: user.id, schoolId: at.schoolId, platform: true, portal: true }, tx => rows(tx, sql`SELECT m.nickname, m.user_id = ${user.id} AS me, count(b.question_id)::int AS answered, coalesce(sum(b.correct), 0)::int AS correct
       FROM gradepath.practice_board_members m JOIN gradepath.students s ON s.id = m.student_id AND s.user_id = m.user_id AND s.status = 'active'
       LEFT JOIN gradepath.practice_board_answers b ON b.school_id = m.school_id AND b.student_id = m.student_id AND b.week = ${day}
       WHERE m.school_id = ${at.schoolId} ${wide === "class" ? sql`AND EXISTS (SELECT 1 FROM gradepath.enrolments e JOIN gradepath.terms t ON t.session_id = e.session_id AND t.is_current AND t.school_id = e.school_id WHERE e.student_id = m.student_id AND e.class_id = ${at.classId})` : sql``}

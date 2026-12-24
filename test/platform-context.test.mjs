@@ -18,6 +18,7 @@ const REVIEWED = {
   "guardians.mjs": [2, "sending waiting emails: the email says something is ready, never the content"],
   "institution-billing.mjs": [1, "GradePath's own plans and invoices, after mayManage or a verified Paystack event"],
   "organisations.mjs": [4, "totals of the schools that joined; a join code; an invite; the organisation's name"],
+  "practice.mjs": [1, "the leaderboard's count: the school and class come from the student's own record, and only made-up names and totals go back"],
   "school-portal.mjs": [1, "a student's own login code: every id comes from the code's row"],
   "tenancy.mjs": [2, "asPlatform, which checks for a GradePath admin in the database; and who would be left without an owner"]
 };

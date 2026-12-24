@@ -7,6 +7,7 @@ import { mkdir } from "node:fs/promises";
 import { createApp } from "../server.mjs";
 import { settings } from "../server/config.mjs";
 import { createTenancy } from "../server/tenancy.mjs";
+import { audit } from "./axe.mjs";
 import { migratedDatabase, addUser } from "../test/helpers/pglite.mjs";
 const require = createRequire(import.meta.url);
 let playwright; try { playwright = require("playwright"); } catch { playwright = require("../school-box/node_modules/playwright"); }
@@ -38,7 +39,7 @@ async function open(who, path, options = {}) {
   page.on("dialog", d => d.accept(d.type() === "prompt" ? (d.defaultValue() || "Tested") : undefined));
   await page.goto(base + path); return page;
 }
-const shot = async (page, name) => { if (shots) await page.screenshot({ path: shots + "/" + name + ".png", fullPage: true }); };
+const shot = async (page, name) => { if (shots) await page.screenshot({ path: shots + "/" + name + ".png", fullPage: true }); await audit(page, name, problems); };
 const settle = page => page.waitForFunction(() => !document.querySelector(".ws-panel[aria-busy], [aria-busy=true]") && ![...document.querySelectorAll(".status")].some(s => s.textContent === "Working…"));
 /* A page of School Box online (its menu), or a tab anywhere else. On a phone the menu is opened first. */
 async function tab(page, name) {
