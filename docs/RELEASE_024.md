@@ -6,20 +6,29 @@ It adds rules, small lookup functions and two indexes. It changes no rows. Each 
 2. **Back up. Done:** `pre-010-20261223` deleted at the owner's request (it held the same 2 accounts and no schools); `pre-024-20261224` (`br-raspy-hill-bgc58knl`) made and
    compared with production: identical accounts, sign-ins, staff and row counts.
 3. **Apply. Done 24 Dec 2026**, results below.
-4. **Merge** `feat/phase-8-membership-privacy` into `main`. It also carries the fix that keeps a mock open when a lost connection returns.
-5. **Check:** sign-up, a refused made-up sign-in, a real sign-in by the owner, and Super Admin's Health page at 24.
+4. **Merge. Done 24 Dec 2026:** `main` is `39a1952`, with the same files as the tested branch.
+5. **Check. Done**, results below, except the owner's real sign-in and Super Admin's Health page.
 
 The order of 3 and 4 only affects Health's version check: no server code depends on 024.
 
 **Way back:** `024_membership_privacy.down.sql`. It loses nothing.
+
+## Live (24 Dec 2026)
+
+- On the merged code before the push: 361 site tests, lint, build, and the JAMB, Super Admin and pages browser scripts passed. All 9 browser scripts had passed on the same files on the branch.
+- Vercel reports both deployments of `39a1952` completed.
+- Website: 5 pages, `/api/status` and `/api/announcements` answer 200; 86 of 87 files match the build, the other is `sw.js`. The offline worker works.
+- In a real browser on the live site, the My school page wasn't redrawn when the connection came back. A school mock itself was only tested on this PC, because school accounts are off.
+- Super Admin: opens on its sign-in with no errors, and serves the new files. Made-up sign-ins are refused on both sites.
+- Not checked: a real sign-in, and that Health shows 24.
 
 ## Production (24 Dec 2026)
 
 - Applied in one transaction with the rehearsed statements, no errors. All 10 fingerprints match the files at 024.
 - The 2 accounts, 2 sign-ins and the Super Admin record are unchanged to the last field. No schools.
 - As the app's own login, read only: sign-in finds both accounts, a stranger sees none, GradePath staff see both.
-- Live site (still the code before this branch): 5 pages, `/api/status` and `/api/announcements` answer; made-up sign-ins are refused normally on both sites.
-- Not checked: a real sign-in. Until the merge, Super Admin's Health page says the version differs (24, expects 23).
+- Live site, before the merge: 5 pages, `/api/status` and `/api/announcements` answer; made-up sign-ins are refused normally on both sites.
+- Not checked: a real sign-in. Before the merge, Super Admin's Health page expected 23.
 
 ## Rehearsal results (24 Dec 2026)
 

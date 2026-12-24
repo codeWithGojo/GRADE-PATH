@@ -116,11 +116,7 @@
       return section;
     }
   }
-  /* A cell that starts like a formula gets an apostrophe, so a spreadsheet shows it instead of running it. */
-  function download(run, slips) {
-    const cell = v => { const s = String(v ?? ""), safe = /^[=+\-@\t\r]/.test(s) ? "'" + s : s; return '"' + safe.replace(/"/g, '""') + '"'; }, rows = [["Name", "Staff number", "Job title", "Earnings", "Deductions", "Take-home", "Note"], ...slips.map(p => [p.name, p.staffNo, p.jobTitle, p.gross / 100, p.deductions / 100, p.net / 100, p.note])];
-    const url = URL.createObjectURL(new Blob(["\ufeff" + rows.map(r => r.map(cell).join(",")).join("\r\n")], { type: "text/csv" })); h("a", { href: url, download: "payroll-" + run.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".csv" }).click(); setTimeout(() => URL.revokeObjectURL(url), 60_000);
-  }
+  const download = (run, slips) => K.saveCsv("payroll-" + run.name, [["Name", "Staff number", "Job title", "Earnings", "Deductions", "Take-home", "Note"], ...slips.map(p => [p.name, p.staffNo, p.jobTitle, p.gross / 100, p.deductions / 100, p.net / 100, p.note])]);
 
   async function payslipsTab(panel, api, school) {
     const { payslips } = await api("payslips"), view = h("div", {});

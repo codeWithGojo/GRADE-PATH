@@ -66,6 +66,13 @@
     h("a", { href: url, download: name }).click();
     setTimeout(() => URL.revokeObjectURL(url), 60_000);
   }
+  /* Saves a list as a spreadsheet file. Text that starts like a formula gets an apostrophe, so a spreadsheet shows it instead of running it. */
+  function saveCsv(name, rows) {
+    const cell = v => { const s = String(v ?? ""), safe = typeof v !== "number" && /^[=+\-@\t\r]/.test(s) ? "'" + s : s; return '"' + safe.replace(/"/g, '""') + '"'; };
+    const url = URL.createObjectURL(new Blob(["\ufeff" + rows.map(r => r.map(cell).join(",")).join("\r\n")], { type: "text/csv" }));
+    h("a", { href: url, download: name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".csv" }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  }
   const fileButtons = (files, load, line) => files.map(f => button("Download " + (f.label || f.name), event => act(line, async () => openFile(await load(f.id)), "Downloaded.", event.currentTarget), "quiet"));
 
   /* fields: { name, label, type, options: [[value, text]], value, required, max, min, step, hint, multiple, rows, accept }.
@@ -184,5 +191,5 @@
     window.print();
   }
 
-  window.GradePathKit = { printOnly, levels, levelName, h, api, money, when, date, today, percent, words, tag, button, status, act, form, table, stats, more, heading, tabs, secret, onPage, gate, openFile, fileButtons };
+  window.GradePathKit = { printOnly, levels, levelName, h, api, money, when, date, today, percent, words, tag, button, status, act, form, table, stats, more, heading, tabs, secret, onPage, gate, openFile, saveCsv, fileButtons };
 })();

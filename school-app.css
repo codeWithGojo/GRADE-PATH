@@ -66,3 +66,4 @@ body.sb { background: var(--bg); }
 .sb-todo a { display: flex; gap: 14px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; } .sb-todo a:hover strong { text-decoration: underline; }
 .sb-todo b { min-width: 2.2ch; text-align: right; font-size: 1.15rem; font-variant-numeric: tabular-nums; color: var(--brand-ink); }
 .ac-card > .school-badge, .ac-card-head .school-badge { width: 52px; height: 52px; object-fit: contain; margin-bottom: 8px; }
+.sb .sb-lines { min-width: 210px; }
