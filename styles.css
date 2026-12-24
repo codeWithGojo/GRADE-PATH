@@ -621,6 +621,7 @@ body:has(:is(#exam, #myschool):not([hidden]) .exam-live .cbt-question) :is(.work
 .gp-paper .gp-paper-school { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
 .gp-paper .gp-paper-date { margin-top: 16px; }
 .gp-paper-body p { white-space: pre-line; }
+.gp-paper :is(th, td) { overflow-wrap: normal; word-break: normal; }
 .gp-paper :is(th, td) { background: #fff; border-color: #c9ced6; }
 .gp-paper-sign { margin-top: 48px; max-width: 280px; }
 .gp-paper-sign p { margin: 0; }
@@ -632,9 +633,14 @@ body:has(:is(#exam, #myschool):not([hidden]) .exam-live .cbt-question) :is(.work
 .gp-certificate h3 { font-size: clamp(1.5rem, 5vw, 2.1rem); }
 .gp-certificate .gp-paper-name { font-size: clamp(1.35rem, 5vw, 1.9rem); font-weight: 700; margin: 18px 0; }
 .gp-certificate .gp-paper-sign { margin-inline: auto; }
+@page gp-paper { margin: 18mm; }
 @media print {
   .gp-papers { display: block; }
-  .gp-paper { max-width: none; padding: 0; border: 0; break-after: page; }
+  /* Take everything else off the page, not just out of sight, so nothing hidden adds blank pages. */
+  body.ac-printing:has(.gp-papers.ac-print-target) :not(:has(.gp-papers.ac-print-target)):not(.gp-papers.ac-print-target, .gp-papers.ac-print-target *) { display: none !important; }
+  body.ac-printing:has(.gp-papers.ac-print-target), body.ac-printing :has(.gp-papers.ac-print-target) { display: block !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: #fff !important; }
+  body.ac-printing .gp-papers.ac-print-target { position: static; }
+  .gp-paper { page: gp-paper; max-width: none; padding: 0; border: 0; break-after: page; }
   .gp-paper:last-child { break-after: auto; }
   .gp-paper.gp-certificate { padding: 28px; border: 6px double #14171c; }
   .gp-paper :is(tr, .gp-paper-sign) { break-inside: avoid; }

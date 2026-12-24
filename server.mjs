@@ -563,7 +563,7 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       json(response, 200, await schoolCore.acceptInvite(user, await jsonBody(request, 500)));
       return;
     }
-    if (/^\/api\/(student($|\/)|guardian\/children\/[\w-]+\/(record|messages|files|courses))/.test(pathname)) {
+    if (/^\/api\/(student($|\/)|guardian\/children\/[\w-]+\/(record|messages|files|courses|documents))/.test(pathname)) {
       needSchools();
       const result = await features.personalRoute({ pathname, method, user, body: size => jsonBody(request, size), limit });
       if (!result) throw new AppError(404, "Page not found.");

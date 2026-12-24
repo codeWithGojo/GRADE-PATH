@@ -2,7 +2,16 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: Approval Centre built (24 Dec 2026)
+## Latest checkpoint: Document Centre built (24 Dec 2026)
+- **Branch:** `feat/phase-11-document-centre`, cut from `feat/phase-10-approval-centre`. Pushed, not merged. The code needs migration 026; production is at 025.
+- **Done:** letters, certificates, transcripts and fee statements made from the school's records, with templates, numbers, versions, withdrawing and sharing with students, parents and staff.
+  Details and limits: `docs/DOCUMENT_CENTRE.md`.
+- **Found and fixed before release:** the live site's gateway didn't know the new student and parent addresses, so shared documents would have failed there; hidden parts of the page printed as an extra blank sheet.
+- **Checked:** 394 site tests, lint, build, all 12 browser scripts (one is new), the undo, and 20,000 documents. **Not checked:** 026 on Neon.
+- **Exact next step:** with the owner's yes, rehearse 026 on the Neon copy `rehearse-014-015-20261223`. Then ask again before a backup and production (the branch limit is full, so an old backup would have to go), and before merging.
+- **Waiting for the owner:** a real sign-in on both sites, and that Super Admin's Health shows 25.
+
+## Earlier checkpoint: Approval Centre built (24 Dec 2026)
 - **Branch:** `feat/phase-10-approval-centre`, cut from `fix/mode-links` (whose code is live). Merged into `main` (`19dd095`) and live. No database change.
 - **Done:** one page with everything waiting for a person (results, money, leave, payroll, journals), what they asked for, and their latest decisions; Today counts the same things,
   now with money requests. It replaces the Approvals page; each part's own page still works. Details and limits: `docs/APPROVAL_CENTRE.md`.

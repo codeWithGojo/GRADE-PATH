@@ -64,7 +64,7 @@ const SENSITIVE = { audit_log: "owner principal administrator", applications: "o
   leave_requests: "owner principal administrator", staff_attendance: "owner principal vice_principal administrator attendance_officer", guardian_messages: "owner principal vice_principal administrator secretary",
   submissions: "owner principal vice_principal administrator", student_link_codes: "owner principal vice_principal administrator registrar", jamb_attempts: "owner principal vice_principal administrator hod",
   jamb_papers: "owner principal vice_principal administrator", staff_salaries: PAY, salary_structures: PAY, payroll_runs: PAY, payslips: PAY, invoices: MONEY, invoice_lines: MONEY, fee_payments: MONEY,
-  budgets: MONEY, budget_lines: MONEY, finance_requests: MONEY, finance_categories: MONEY, other_income: MONEY, vendors: MONEY, support_tickets: "", billing_accounts: "" };
+  budgets: MONEY, budget_lines: MONEY, finance_requests: MONEY, finance_categories: MONEY, other_income: MONEY, vendors: MONEY, support_tickets: "", billing_accounts: "", documents: "owner principal vice_principal administrator registrar" /* a student letter; transcripts, statements and staff letters are in documents.test.mjs */ };
 
 test("each role reads the sensitive tables its permissions name, and no others", async () => {
   const found = {}; for (const t of Object.keys(SENSITIVE)) { found[t] = []; for (const [name, user] of Object.entries(PEOPLE)) if (await as(user, `SELECT count(*)::int AS n FROM ${t}`)) found[t].push(name); }
