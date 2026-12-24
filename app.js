@@ -389,6 +389,24 @@
   importInput.addEventListener("focus", () => document.querySelector(".upload-label").classList.add("keyboard-focus"));
   importInput.addEventListener("blur", () => document.querySelector(".upload-label").classList.remove("keyboard-focus"));
   window.addEventListener("hashchange", follow);
+  /* The history stories and formula calculators are long, so they come when one of their pages opens, or once everything else is ready. */
+  let reading = false;
+  function loadReading() {
+    const address = document.querySelector('meta[name="app-reading"]')?.content;
+    if (reading || !address) return;
+    reading = true;
+    const script = Object.assign(el("script"), { src: address });
+    script.addEventListener("error", () => {
+      reading = false;
+      script.remove();
+      const message = "This part didn't load. Check your connection, then open the page again.";
+      byId("history-count").textContent = message;
+      byId("formula-detail").replaceChildren(el("p", message));
+    });
+    document.head.append(script);
+  }
+  onPage(current => { if (["history", "formulas"].includes(current)) loadReading(); });
+  window.addEventListener("load", () => setTimeout(loadReading, 1500));
   state.mode = Routes.modeFor(opened()) || state.mode; // not saved until they change something: a visitor only followed a link
   onChange(renderOverview);
   route();

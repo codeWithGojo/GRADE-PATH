@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="practice.css">
   <link rel="stylesheet" href="notes.css">
   <!-- /bundle -->
-  <!-- The build joins each group into one file (scripts/bundles.mjs). Groups run in order: what every visitor needs, then practice and school tools, then the long reading. -->
+  <!-- The build joins each group into one file (scripts/bundles.mjs). Groups run in order: what every visitor needs, then practice and school tools, then the long reading, which app.js fetches when a page needs it or when the rest is ready. -->
   <!-- bundle: app-start high -->
   <script src="routes.js" defer></script>
   <script src="core.js" defer></script>
@@ -79,7 +79,7 @@
   <script src="centre-ui.js" defer></script>
   <script src="parents-ui.js" defer></script>
   <!-- /bundle -->
-  <!-- bundle: app-reading low -->
+  <!-- bundle: app-reading later -->
   <script src="learn-core.js" defer></script>
   <script src="learn-content.js" defer></script>
   <script src="history-study.js" defer></script>
@@ -1041,7 +1041,7 @@
             <div class="era-picker" id="history-eras" role="group" aria-label="Filter by era"></div>
             <div class="history-filter-row">
               <label class="field">Region <select id="history-region"></select></label>
-              <p id="history-count" role="status"></p>
+              <p id="history-count" role="status">Loading the stories…</p>
             </div>
           </div>
           <div class="evidence-key" id="evidence-key" aria-label="Kinds of evidence"></div>
@@ -1084,7 +1084,7 @@
           </div>
           <div class="formula-layout">
             <nav class="formula-index" aria-label="Formulas"><ul id="formula-list"></ul></nav>
-            <article class="card formula-detail" id="formula-detail"></article>
+            <article class="card formula-detail" id="formula-detail"><p>Loading the calculators…</p></article>
           </div>
           </div>
         </section>

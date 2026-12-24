@@ -1,6 +1,7 @@
 // Opens every workspace page of the built site in Chromium and fails on any JavaScript error.
 // Usage: npm run build && node scripts/smoke-pages.cjs   (needs Playwright; serves dist/ itself)
-const { chromium } = require("playwright");
+let playwright; try { playwright = require("playwright"); } catch { playwright = require("node:module").createRequire(require("node:path").join(__dirname, "..", "school-box", "package.json"))("playwright"); }
+const { chromium } = playwright;
 const http = require("node:http");
 const { readFile } = require("node:fs/promises");
 const path = require("node:path");

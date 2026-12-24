@@ -1,7 +1,7 @@
 /* Joins a page's scripts and stylesheets into a few files, so a slow connection isn't asked for one file after another.
    The page says which: every deferred script after <!-- bundle: name --> and before <!-- /bundle --> goes into name.js,
-   and every stylesheet into name.css. Sources stay separate files; the build and the local server both join them here. */
-const BLOCK = /[ \t]*<!-- bundle: ([a-z-]+)(?: (high|low))? -->\r?\n([\s\S]*?)<!-- \/bundle -->/g;
+   and every stylesheet into name.css. "high" asks for it first; "later" leaves only its address on the page. Sources stay separate files; the build and the local server both join them here. */
+const BLOCK = /[ \t]*<!-- bundle: ([a-z-]+)(?: (high|later))? -->\r?\n([\s\S]*?)<!-- \/bundle -->/g;
 const SCRIPT = /<script src="\/?([\w.-]+\.js)" defer><\/script>/g, STYLE = /<link rel="stylesheet" href="\/?([\w.-]+\.css)">/g;
 
 /* → { html, bundles: Map(file name → source file names) } */
@@ -14,6 +14,7 @@ export function bundlePage(html) {
     const file = name + (scripts.length ? ".js" : ".css");
     if (bundles.has(file)) throw new Error(file + " is listed twice.");
     bundles.set(file, scripts.length ? scripts : styles);
+    if (priority === "later") return '  <meta name="' + name + '" content="/' + file + '">'; // app.js fetches it
     return scripts.length ? '  <script src="/' + file + '" defer' + (priority ? ' fetchpriority="' + priority + '"' : "") + "></script>"
       : '  <link rel="stylesheet" href="/' + file + '">';
   });
