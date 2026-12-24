@@ -53,11 +53,11 @@ export function createAccounting(kit) {
 
   /* What each account gained between two days, or up to a day. */
   async function balances(tx, { from = null, to, campusId = "" }) {
-    const list = await rows(tx, sql`SELECT a.id, a.code, a.name, a.type, a.system, a.is_money, a.status, coalesce(x.d, 0)::bigint AS d, coalesce(x.c, 0)::bigint AS c FROM gradepath.ledger_accounts a LEFT JOIN (
+    const list = await rows(tx, sql`SELECT a.id, a.code, a.name, a.type, a.system, a.is_money, a.status, a.category_id, coalesce(x.d, 0)::bigint AS d, coalesce(x.c, 0)::bigint AS c FROM gradepath.ledger_accounts a LEFT JOIN (
         SELECT l.account_id, sum(l.debit_kobo) AS d, sum(l.credit_kobo) AS c FROM gradepath.ledger_lines l JOIN gradepath.ledger_entries e ON e.id = l.entry_id
         WHERE l.school_id = gradepath.tenant_school() AND e.posted_on <= ${to} AND (${from}::date IS NULL OR e.posted_on >= ${from}::date) AND (${campusId} = '' OR e.campus_id = ${campusId}) GROUP BY l.account_id) x ON x.account_id = a.id
       WHERE a.school_id = gradepath.tenant_school() ORDER BY a.code`);
-    return list.map(a => ({ id: a.id, code: a.code, name: a.name, type: a.type, system: a.system || "", isMoney: a.is_money, archived: a.status === "archived", fixed: Boolean(a.system), debit: num(a.d), credit: num(a.c), balance: own(a.type, num(a.d), num(a.c)) }));
+    return list.map(a => ({ id: a.id, code: a.code, name: a.name, type: a.type, system: a.system || "", isMoney: a.is_money, archived: a.status === "archived", fixed: Boolean(a.system || a.category_id), debit: num(a.d), credit: num(a.c), balance: own(a.type, num(a.d), num(a.c)) }));
   }
 
   const JOURNALS = sql`SELECT j.*, j.day::text AS on_day, ${NAME(sql`j.requested_by`)} AS asker, ${NAME(sql`j.decided_by`)} AS decider, o.number AS reversed_number,

@@ -12,7 +12,7 @@
     ["Teaching", ["timetable", "calendar", "assignments", "programmes", "courses"]],
     ["Results", [{ id: "scores", label: "Score entry", in: "ac-scores-section" }, { id: "results", label: "Results and report cards", in: "ac-results-section" }, { id: "insights", label: "Class insights", in: "in-section" }, { id: "grading", label: "Assessment and grading", in: "ac-scheme-section" }]],
     ["Exams", ["jamb", { id: "boxes", label: "School Boxes", in: "sa-boxes" }]],
-    ["Finance", ["fees", "money"]],
+    ["Finance", ["fees", "money", "accounting"]],
     ["Staff", ["staff", { id: "invites", label: "Invite staff", in: "sa-staff-section" }, "roles", "leave", "payroll", "payslips"]],
     ["Communication", ["messages", { id: "news", label: "Announcements", in: "pg-news-section" }]],
     ["School", [{ id: "terms", label: "Year and terms", in: "sa-year" }, { id: "classes", label: "Classes and subjects", in: "sa-classes-section" }, "campuses", "setup", "look", "activity", "plan", "organisation", { id: "groups", label: "Groups of schools", in: "organisations" }, { id: "join", label: "Join a school", in: "join-school" }, { id: "help", label: "Help", in: "help-desk" }]]

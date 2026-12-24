@@ -26,7 +26,7 @@ test("School Box online: everything school.html loads is published and served, a
   assert.ok(assets.length > 15);
   for (const asset of assets) { assert.ok(build.includes("'" + asset + "'"), asset + " missing from scripts/build.mjs"); assert.equal(staticFiles.get("/" + asset), asset, asset + " missing from server.mjs"); }
   assert.equal(staticFiles.get("/school"), "school.html");
-  for (const staff of ["school-ops-ui.js", "people-ui.js", "finance-ui.js", "school-admin-ui.js"]) assert.ok(!index.includes('src="' + staff), staff);
+  for (const staff of ["school-ops-ui.js", "people-ui.js", "finance-ui.js", "accounting-ui.js", "school-admin-ui.js"]) assert.ok(!index.includes('src="' + staff), staff);
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length, "no duplicate ids");
   assert.ok((await read("vercel.json")).includes("|school)"), "the page gets the content security policy");
