@@ -11,6 +11,8 @@ import { createAccess } from "./school-access.mjs";
 import { createPortal } from "./school-portal.mjs";
 import { createProgrammes } from "./programmes.mjs";
 import { createApprovals } from "./approvals.mjs";
+import { createLeave } from "./leave.mjs";
+import { createPayroll } from "./payroll.mjs";
 
 const HOUR = 3_600_000;
 const UPLOAD = 2_900_000; // a 2 MB file as base64, plus its details
@@ -23,7 +25,8 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
   const attendance = createAttendance(kit, guardians);
   const timetable = createTimetable(kit, guardians);
   const coursework = createCoursework(kit, guardians);
-  const office = createFinanceOffice(kit), finance = createSchoolFinance(kit, guardians, office.ask);
+  const leave = createLeave(kit), payroll = createPayroll(kit);
+  const office = createFinanceOffice(kit, { salariesPaid: payroll.paidOut }), finance = createSchoolFinance(kit, guardians, office.ask);
   const programmes = createProgrammes(kit, academics), approvals = createApprovals(kit, academics);
   const portal = createPortal(kit, { guardians, academics, attendance, timetable, coursework, finance, programmes });
 
@@ -192,6 +195,25 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
       "GET statement": () => office.statement(user, schoolId, q),
       "POST reconcile": () => write(input => finance.reconcile(user, schoolId, input), 200_000),
       "GET fee-report": () => finance.report(user, schoolId, q),
+      // Leave, workload, salaries and payroll
+      "GET leave": () => leave.overview(user, schoolId),
+      "POST leave": async () => created(await write(input => leave.ask(user, schoolId, input))),
+      "POST leave/:id/decision": () => write(input => leave.decide(user, schoolId, itemId, input)),
+      "POST leave/:id/cancel": () => write(() => leave.cancel(user, schoolId, itemId)),
+      "POST leave-types": async () => created(await write(input => leave.addTypes(user, schoolId, input))),
+      "POST leave-types/:id/archive": () => write(() => leave.archiveType(user, schoolId, itemId)),
+      "GET workload": () => leave.workload(user, schoolId),
+      "GET payslips": () => payroll.mine(user, schoolId),
+      "GET payroll": () => payroll.overview(user, schoolId),
+      "POST payroll": async () => created(await write(input => payroll.create(user, schoolId, input))),
+      "GET payroll/:id": () => payroll.get(user, schoolId, itemId),
+      "POST payroll/:id/slips": () => write(input => payroll.setSlip(user, schoolId, itemId, input)),
+      "POST payroll/:id/step": () => write(input => payroll.step(user, schoolId, itemId, input)),
+      "POST salary-structures": async () => created(await write(input => payroll.saveStructure(user, schoolId, "", input))),
+      "POST salary-structures/:id": () => write(input => payroll.saveStructure(user, schoolId, itemId, input)),
+      "POST salary-structures/:id/archive": () => write(() => payroll.archiveStructure(user, schoolId, itemId)),
+      "GET salaries/:id": () => payroll.history(user, schoolId, itemId),
+      "POST salaries/:id": async () => created(await write(input => payroll.setSalary(user, schoolId, itemId, input))),
       // Staff and messages
       "GET directory": () => portal.directory(user, schoolId),
       "POST directory/:id": () => write(input => portal.saveStaff(user, schoolId, itemId, input)),
@@ -201,5 +223,5 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
     };
   }
 
-  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, office, portal, access, programmes, approvals } };
+  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, office, portal, access, programmes, approvals, leave, payroll } };
 }

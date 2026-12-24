@@ -23,7 +23,9 @@ export const MODULES = {
   finance: { name: "Finance", about: "Fees, invoices, payments and money reports." },
   parents: { name: "Parent portal", about: "Parents see results and records, and get announcements and messages." },
   programmes: { name: "Programmes and courses", about: "Degree, diploma or course programmes, credit units, course registration and CGPA." },
-  exams: { name: "School Box exams", about: "Exams on the school's own computers, and their results." }
+  exams: { name: "School Box exams", about: "Exams on the school's own computers, and their results." },
+  hr: { name: "Leave and workload", about: "Staff ask for leave, and see how much each person teaches." },
+  payroll: { name: "Salaries and payroll", about: "Salaries, monthly payroll and payslips, seen only by people with a salary permission." }
 };
 
 /* What a member of staff may do, from the rows of gradepath.tenant_grants(). A null campus or department means all.

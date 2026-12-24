@@ -14,6 +14,9 @@ export const inList = values => sql.join(values.map(value => sql`${value}`), sql
 export const textArray = values => values.length ? sql`ARRAY[${inList(values)}]::text[]` : sql`'{}'::text[]`;
 export const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,120}\.[a-z]{2,}$/i;
 
+/* SQL: a person's name as this school knows them. */
+export const staffName = id => sql`(SELECT coalesce(nullif(p.full_name, ''), nullif(u.display_name, ''), 'Staff member') FROM gradepath.users u LEFT JOIN gradepath.staff_profiles p ON p.user_id = u.id AND p.school_id = gradepath.tenant_school() WHERE u.id = ${id})`;
+
 const errorCode = error => error?.code ?? error?.cause?.code;
 const errorRule = error => error?.constraint ?? error?.cause?.constraint ?? "";
 
