@@ -11,6 +11,7 @@ import { createAccess } from "./school-access.mjs";
 import { createPortal } from "./school-portal.mjs";
 import { createProgrammes } from "./programmes.mjs";
 import { createTrends } from "./trends.mjs";
+import { createNotices } from "./notices.mjs";
 import { createApprovals } from "./approvals.mjs";
 import { createApprovalCentre } from "./approval-centre.mjs";
 import { createLeave } from "./leave.mjs";
@@ -36,8 +37,8 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
   const leave = createLeave(kit), payroll = createPayroll(kit), accounting = createAccounting(kit);
   const office = createFinanceOffice(kit, { salariesPaid: payroll.paidOut }), finance = createSchoolFinance(kit, guardians, office.ask);
   const programmes = createProgrammes(kit, academics), approvals = createApprovals(kit, academics);
-  const centre = createApprovalCentre(kit, { results: approvals, money: office, leave, payroll, journals: accounting });
-  const trends = createTrends(kit), look = createLook(kit), jamb = createJamb(kit), documents = createDocuments(kit, { academics, programmes, finance, look, guardians }), portal = createPortal(kit, { look, jamb, documents, guardians, academics, attendance, timetable, coursework, finance, programmes, centre });
+  const deciding = { results: approvals, money: office, leave, payroll, journals: accounting }, centre = createApprovalCentre(kit, deciding), notices = createNotices(kit, { guardians, services: deciding });
+  const trends = createTrends(kit), look = createLook(kit), jamb = createJamb(kit), documents = createDocuments(kit, { academics, programmes, finance, look, guardians }), portal = createPortal(kit, { look, jamb, documents, guardians, academics, attendance, timetable, coursework, finance, programmes, centre, notices });
 
   const access = createAccess(kit), finder = createSearch(kit, { documents }), bulk = createBulk(kit);
 
@@ -86,6 +87,8 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
   function schoolRoutes({ user, schoolId, itemId, query, body, limit }) {
     const q = Object.fromEntries(query);
     const write = async (work, size = 5000) => { await limit("school-write-" + user.id, 900, HOUR); return work(await body(size)); };
+    /* After it is saved, the people it now concerns are told. */
+    const told = async (work, how, kind, id = () => itemId) => { const result = await work, about = id(result); if (about) await notices[how](user, schoolId, kind, about); return result; };
     return {
       "GET dashboard": () => portal.dashboard(user, schoolId),
       "POST search": async () => { await limit("school-search-" + user.id, 3000, HOUR); return finder.search(user, schoolId, await body(500)); },
@@ -95,6 +98,9 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
       "POST import-staff": async () => { await limit("import-" + user.id, 120, HOUR); return bulk.staff(user, schoolId, await body(600_000)); },
       "GET downloads/:id": async () => { await limit("download-" + user.id, 600, HOUR); return bulk.download(user, schoolId, itemId, q); },
       // How the school is set up, and who may do what
+      "GET my-notices": () => notices.list(user, schoolId),
+      "POST my-notices": () => write(input => notices.read(user, schoolId, input)),
+      "POST my-choices": () => write(input => notices.save(user, schoolId, input)),
       "GET look": () => look.get(user, schoolId),
       "POST look": () => write(input => look.save(user, schoolId, input), 160_000),
       "POST menu": () => write(input => look.saveMenu(user, schoolId, input)),
@@ -134,10 +140,10 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
       "GET approval-stages": () => approvals.getStages(user, schoolId),
       "POST approval-stages": () => write(input => approvals.saveStages(user, schoolId, input)),
       "GET approvals": () => approvals.list(user, schoolId, q),
-      "POST approvals": async () => created(await write(input => approvals.submit(user, schoolId, input))),
+      "POST approvals": async () => created(await told(write(input => approvals.submit(user, schoolId, input)), "asked", "results", r => r.id)),
       "GET approvals/:id": () => approvals.detail(user, schoolId, itemId),
-      "POST approvals/:id/decision": () => write(input => approvals.decide(user, schoolId, itemId, input)),
-      "POST approvals/:id/withdraw": () => write(() => approvals.withdraw(user, schoolId, itemId)),
+      "POST approvals/:id/decision": () => told(write(input => approvals.decide(user, schoolId, itemId, input)), "answered", "results"),
+      "POST approvals/:id/withdraw": () => told(write(() => approvals.withdraw(user, schoolId, itemId)), "closed", "results"),
       // Programmes, courses and course results
       "GET academic-settings": () => programmes.getSettings(user, schoolId),
       "POST academic-settings": () => write(input => programmes.saveSettings(user, schoolId, input)),
@@ -217,15 +223,15 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
       "POST fees": async () => created(await write(input => finance.addItem(user, schoolId, input))),
       "POST fees/:id/archive": () => finance.archiveItem(user, schoolId, itemId),
       "GET invoices": () => finance.invoices(user, schoolId, q),
-      "POST invoices": async () => created(await write(input => finance.issue(user, schoolId, input), 40_000)),
+      "POST invoices": async () => { const { discountId, ...result } = await told(write(input => finance.issue(user, schoolId, input), 40_000), "asked", "money", r => r.discountId); return created(result); },
       "GET invoices/:id": () => finance.getInvoice(user, schoolId, itemId),
       "POST invoices/:id/void": () => write(input => finance.voidInvoice(user, schoolId, itemId, input)),
       "POST invoices/:id/pay": async () => created(await write(input => finance.pay(user, schoolId, itemId, input))),
       "GET payments": () => finance.payments(user, schoolId, q),
       "GET finance-requests": () => office.requests(user, schoolId, q),
-      "POST finance-requests": async () => created(await write(input => office.request(user, schoolId, input))),
-      "POST finance-requests/:id/decision": () => write(input => office.decide(user, schoolId, itemId, input)),
-      "POST finance-requests/:id/cancel": () => write(() => office.cancel(user, schoolId, itemId)),
+      "POST finance-requests": async () => created(await told(write(input => office.request(user, schoolId, input)), "asked", "money", r => r.request.id)),
+      "POST finance-requests/:id/decision": () => told(write(input => office.decide(user, schoolId, itemId, input)), "answered", "money"),
+      "POST finance-requests/:id/cancel": () => told(write(() => office.cancel(user, schoolId, itemId)), "closed", "money"),
       "POST finance-requests/:id/paid": () => write(input => office.markPaid(user, schoolId, itemId, input)),
       "POST finance-requests/:id/end": () => write(() => office.endScholarship(user, schoolId, itemId)),
       "GET finance-setup": () => office.setup(user, schoolId),
@@ -244,9 +250,9 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
       "GET fee-report": () => finance.report(user, schoolId, q),
       // Leave, workload, salaries and payroll
       "GET leave": () => leave.overview(user, schoolId),
-      "POST leave": async () => created(await write(input => leave.ask(user, schoolId, input))),
-      "POST leave/:id/decision": () => write(input => leave.decide(user, schoolId, itemId, input)),
-      "POST leave/:id/cancel": () => write(() => leave.cancel(user, schoolId, itemId)),
+      "POST leave": async () => created(await told(write(input => leave.ask(user, schoolId, input)), "asked", "leave", r => r.request.id)),
+      "POST leave/:id/decision": () => told(write(input => leave.decide(user, schoolId, itemId, input)), "answered", "leave"),
+      "POST leave/:id/cancel": () => told(write(() => leave.cancel(user, schoolId, itemId)), "closed", "leave"),
       "POST leave-types": async () => created(await write(input => leave.addTypes(user, schoolId, input))),
       "POST leave-types/:id/archive": () => write(() => leave.archiveType(user, schoolId, itemId)),
       "GET workload": () => leave.workload(user, schoolId),
@@ -255,7 +261,7 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
       "POST payroll": async () => created(await write(input => payroll.create(user, schoolId, input))),
       "GET payroll/:id": () => payroll.get(user, schoolId, itemId),
       "POST payroll/:id/slips": () => write(input => payroll.setSlip(user, schoolId, itemId, input)),
-      "POST payroll/:id/step": () => write(input => payroll.step(user, schoolId, itemId, input)),
+      "POST payroll/:id/step": () => write(async input => { const result = await payroll.step(user, schoolId, itemId, input), how = { send: "asked", paid: "" }[input.step] ?? "answered"; if (how) await notices[how](user, schoolId, "payroll", itemId); return result; }),
       "POST salary-structures": async () => created(await write(input => payroll.saveStructure(user, schoolId, "", input))),
       "POST salary-structures/:id": () => write(input => payroll.saveStructure(user, schoolId, itemId, input)),
       "POST salary-structures/:id/archive": () => write(() => payroll.archiveStructure(user, schoolId, itemId)),
@@ -268,9 +274,9 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
       "POST ledger-accounts": async () => created(await write(input => accounting.saveAccount(user, schoolId, "", input))),
       "GET ledger-accounts/:id": () => accounting.account(user, schoolId, itemId, q),
       "POST ledger-accounts/:id": () => write(input => accounting.saveAccount(user, schoolId, itemId, input)),
-      "POST journals": async () => created(await write(input => accounting.askJournal(user, schoolId, input), 12_000)),
-      "POST journals/:id/decision": () => write(input => accounting.decideJournal(user, schoolId, itemId, input)),
-      "POST journals/:id/cancel": () => write(() => accounting.cancelJournal(user, schoolId, itemId)),
+      "POST journals": async () => created(await told(write(input => accounting.askJournal(user, schoolId, input), 12_000), "asked", "journals", r => r.journal.id)),
+      "POST journals/:id/decision": () => told(write(input => accounting.decideJournal(user, schoolId, itemId, input)), "answered", "journals"),
+      "POST journals/:id/cancel": () => told(write(() => accounting.cancelJournal(user, schoolId, itemId)), "closed", "journals"),
       "GET ledger-entries": () => accounting.entries(user, schoolId, q),
       "GET ledger-reports/:id": () => accounting.report(user, schoolId, itemId, q),
       // Staff and messages
@@ -282,5 +288,5 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
     };
   }
 
-  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, office, portal, access, programmes, approvals, centre, leave, payroll, jamb, accounting, documents, finder, bulk, look, trends } };
+  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, office, portal, access, programmes, approvals, centre, leave, payroll, jamb, accounting, documents, finder, bulk, look, trends, notices } };
 }

@@ -2,13 +2,21 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: school trends, and fees by programme (24 Dec 2026)
-- **Branch:** `feat/phase-15-school-trends`, cut from `feat/phase-14-growth-and-history`. Not merged, not live. No database change.
+## Latest checkpoint: staff notifications and arranging Today (24 Dec 2026)
+- **Branch:** `feat/phase-16-staff-choices`, cut from `feat/phase-15-school-trends`. Not merged, not live. Needs migration 028, in production since 24 Dec 2026 after a rehearsal and the backup `pre-028-20261224` (`docs/RELEASE_028.md`). Merge only after 028 is in production: the new code reads its table.
+- **Done:** a Notifications page for staff, notices when something needs a decision or is answered, choices for each kind, and moving or hiding parts of Today. Details and limits: `docs/STAFF_CHOICES.md`.
+- **Found and fixed on the way:** staff notices were stored but shown nowhere in School Box; the first address chosen for them was already used for parent notices.
+- **Checked:** 441 site tests (6 new), lint, build, all 17 browser scripts (`e2e-notices.mjs` is new), the undo of 028. After a last spacing fix only the design tests and the notices and design scripts were run again. **Not checked:** speed on Neon, a real email; School Box desktop tests weren't run, as nothing there changed.
+- **Exact next step:** with the owner's yes, merge into `main`, run the checks on the merged code, push, and check both live sites.
+- **Open question:** merge and go live?
+
+## Earlier checkpoint: school trends, and fees by programme (24 Dec 2026)
+- **Branch:** `feat/phase-15-school-trends`, cut from `feat/phase-14-growth-and-history`. Merged (`main` = `108931a`) and live since 24 Dec 2026, hidden until school accounts are on. No database change.
 - **Done:** a Trends page in School Box (attendance, published averages, fees and student numbers, term by term, against the same term last year); fees by programme there and on School fees. Super Admin's bar chart moved into `workspace-kit.js`, so both use one. Details and limits: `docs/TRENDS.md`.
 - **Found and fixed on the way:** looking up each invoice's programme one at a time took 8 s of the page's 11 s with 12,000 invoices; the page now takes about 4 s.
 - **Checked:** 435 site tests (6 new), lint, build, all 16 browser scripts (`e2e-trends.mjs` is new). **Not checked:** speed with 12 full terms, or on Neon; School Box desktop tests weren't run, as nothing there changed.
-- **Exact next step:** with the owner's yes, merge into `main` and check both live sites. After that, gap 8 in `docs/MASTER_PROMPT_AUDIT.md`: staff choose which notifications they get.
-- **Open question:** merge and go live?
+- **Exact next step:** with the owner's yes, gap 8 in `docs/MASTER_PROMPT_AUDIT.md` on a new branch: staff choose which notifications they get, and rearrange Today.
+- **Open question:** build staff notification choices next?
 
 ## Earlier checkpoint: growth figures, and old values in the logs (24 Dec 2026)
 - **Branch:** `feat/phase-14-growth-and-history`, cut from `feat/phase-13-import-export`. Merged (`main` = `db167b5`) and live since 24 Dec 2026. No database change.

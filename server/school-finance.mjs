@@ -98,11 +98,11 @@ export function createSchoolFinance(kit, guardians, ask) {
         for (const values of [some.flatMap(b => lines.map(l => sql`(${newId()}, ${schoolId}, ${b.id}, ${l.id}, ${l.name}, ${num(l.amount_kobo)}, ${null})`)), some.flatMap(b => b.off.map(o => sql`(${newId()}, ${schoolId}, ${b.id}, ${null}, ${o.name}, ${-o.amount}, ${o.id})`))])
           for (let n = 0; n < values.length; n += 5000) await tx.execute(sql`INSERT INTO gradepath.invoice_lines(id, school_id, invoice_id, fee_item_id, name, amount_kobo, request_id) VALUES ${sql.join(values.slice(n, n + 5000), sql`, `)}`);
       }
-      if (discount) await ask(tx, schoolId, user, { kind: "discount", title: discount.name, reason: "Asked for when the invoice was issued.", amount: discount.amount, invoiceId: bills[0].id });
+      const discountId = discount && await ask(tx, schoolId, user, { kind: "discount", title: discount.name, reason: "Asked for when the invoice was issued.", amount: discount.amount, invoiceId: bills[0].id });
       const { created } = await guardians.notifyGuardiansOf(tx, schoolId, students, { kind: "fees", title: t => "School fees for " + t.full_name.split(/\s+/)[0],
         body: () => term.name + " fees are ready to view." + (dueOn ? " Due by " + dueOn + "." : ""), ref: t => "invoice:" + term.id + ":" + t.student_id });
       await kit.audit(tx, schoolId, user, "invoice.issue", classId, { count: students.length, total: billed });
-      return { issued: students.length, total: billed, notified: created, ...(discount && { discountWaiting: true }) };
+      return { issued: students.length, total: billed, notified: created, ...(discount && { discountWaiting: true, discountId }) };
     }, { missing: "Choose a class of this school.", duplicate: "Someone else billed this class just now. Refresh." }));
     if (result.notified) await guardians.deliverPending({ limit: 100 });
     return result;

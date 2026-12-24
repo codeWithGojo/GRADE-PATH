@@ -7,14 +7,14 @@ import { PGlite } from "@electric-sql/pglite";
 import { migratePostgres, pendingFiles } from "../server/pg-migrations.mjs";
 import { runner } from "./helpers/pglite.mjs";
 
-test("migrations 1 to 27 apply, roll back to 9 and apply again as a non-superuser owner, keeping existing rows", async () => {
+test("migrations 1 to 28 apply, roll back to 9 and apply again as a non-superuser owner, keeping existing rows", async () => {
   const pg = new PGlite();
   await pg.exec("CREATE ROLE neon_like_owner NOSUPERUSER BYPASSRLS CREATEROLE; GRANT CREATE ON DATABASE postgres TO neon_like_owner; SET ROLE neon_like_owner;");
   await migratePostgres(runner(pg));
   await pg.query("INSERT INTO gradepath.users(id, email, salt, password_hash, created) VALUES ('u1', 'u1@example.com', 's', 'h', 0)");
   await pg.query("INSERT INTO gradepath.schools(id, name, slug, created_at, updated_at) VALUES ('s1', 'Kept School', 'kept', 0, 0)");
   const files = (await pendingFiles()).filter(f => f.version > 9);
-  assert.deepEqual(files.map(f => f.version), [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]);
+  assert.deepEqual(files.map(f => f.version), [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]);
   for (const f of [...files].reverse()) {
     await pg.exec(await readFile(new URL("../migrations/postgres/" + f.name.replace(".up.sql", "") + ".down.sql", import.meta.url), "utf8"));
     await pg.query("DELETE FROM gradepath.schema_migrations WHERE version = $1", [f.version]);

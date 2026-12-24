@@ -7,7 +7,7 @@
   const { h, button, status, act, form, more, heading } = K;
   /* The order of the menu. Pages made elsewhere are named by id; "in" names a part of this document. */
   const GROUPS = [
-    ["Home", ["today", "approvals", "trends"]],
+    ["Home", ["today", "notices", "approvals", "trends"]],
     ["Students", [{ id: "roll", label: "Student list", in: "sa-students-section" }, "admissions", "students", "attendance", { id: "guardians", label: "Parents and guardians", in: "pg-guardians-section" }]],
     ["Teaching", ["timetable", "calendar", "assignments", "programmes", "courses"]],
     ["Results", [{ id: "scores", label: "Score entry", in: "ac-scores-section" }, { id: "results", label: "Results and report cards", in: "ac-results-section" }, { id: "insights", label: "Class insights", in: "in-section" }, { id: "grading", label: "Assessment and grading", in: "ac-scheme-section" }]],
@@ -19,6 +19,7 @@
     ["School", [{ id: "terms", label: "Year and terms", in: "sa-year" }, { id: "classes", label: "Classes and subjects", in: "sa-classes-section" }, "campuses", "setup", "look", "import-export", "activity", "plan", "organisation", { id: "groups", label: "Groups of schools", in: "organisations" }, { id: "join", label: "Join a school", in: "join-school" }, { id: "help", label: "Help", in: "help-desk" }]]
   ];
   const NAMES = { students: "Student profiles" }, FIXED = ["today", "setup", "look"], WITH_TERM = ["scores", "results", "insights", "grading"];
+  const counts = {};
   let items = [], open = null, school = null, look = { design: null, menu: { hidden: [], start: "today" } }, api = null, host = null, panel = null, turn = 0;
 
   /* ---------- a person's own shortcuts, kept in this browser ---------- */
@@ -39,11 +40,13 @@
     return [...list, ...[...made.values()].map(p => ({ ...p, group: "School" }))];
   }
   function drawMenu() {
-    const nav = $("sb-nav"), mine = pins(), link = i => h("a", { href: "#" + i.id, "aria-current": open === i.id ? "page" : null }, i.label);
+    const nav = $("sb-nav"), mine = pins(), link = i => h("a", { href: "#" + i.id, "aria-current": open === i.id ? "page" : null }, i.label, counts[i.id] ? h("span", { className: "sb-count" }, String(counts[i.id]), h("span", { className: "sr-only" }, " new")) : null);
     const visible = items.filter(i => shown(i) && !look.menu.hidden.includes(i.id)), top = mine.map(id => visible.find(i => i.id === id)).filter(Boolean);
     const group = (name, list, n) => list.length ? h("div", { className: "sb-group", role: "group", "aria-labelledby": "sb-g" + n }, h("p", { id: "sb-g" + n }, name), list.map(link)) : null;
     nav.replaceChildren(...[top.length ? ["Pinned", top] : null, ...GROUPS.map(([name]) => [name, visible.filter(i => i.group === name && !top.includes(i))])].filter(Boolean).map(([name, list], n) => group(name, list, n)).filter(Boolean));
   }
+  /* How many new things are on a page, shown beside its name. */
+  const count = (id, n) => { if ((counts[id] || 0) !== n) { counts[id] = n; if (items.length) drawMenu(); } };
   function closeMenu() { $("sb-app").classList.remove("open"); $("sb-menu").setAttribute("aria-expanded", "false"); }
 
   /* ---------- opening a page ---------- */
@@ -89,7 +92,7 @@
 
   /* Called by school-ops-ui.js once it knows the person's roles. Same shape as the kit's tabs. */
   function menu(place, pages, detail, at) {
-    if (school?.id !== detail.id) open = null;
+    if (school?.id !== detail.id) { open = null; for (const id of Object.keys(counts)) delete counts[id]; }
     school = detail; host = place; api = (path, method, data) => K.api("/schools/" + school.id + "/" + path, method, data);
     if (detail.wide?.includes("settings.manage")) pages = [...pages, { id: "look", label: "Badge and menu", render: lookPage }];
     items = [...collect(pages), { id: "my-menu", label: "Edit menu", render: menuPage, group: "" }];
@@ -182,5 +185,5 @@
     pages: () => items.filter(shown).map(i => ({ title: i.label, about: i.group, open: () => show(i.id, { focus: true }) })),
     records: async q => school ? (await api("search", "POST", { q })).groups.map(g => ({ name: KINDS[g.kind] || g.kind, more: g.more, results: g.results.filter(r => find(r.page)).map(r => ({ ...r, open: () => openRecord(r) })) })) : [] });
 
-  window.GradePathShell = { wanted, menu, waiting, loadLook, badge, paint };
+  window.GradePathShell = { wanted, count, has: id => Boolean(find(id)), menu, waiting, loadLook, badge, paint };
 })();

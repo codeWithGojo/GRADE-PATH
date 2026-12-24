@@ -7,7 +7,7 @@ import { changes } from "./history.mjs";
 const EMPLOYMENT = ["active", "on_leave", "suspended", "left"];
 const CODE_DAYS = 14;
 
-export function createPortal(kit, { look, jamb, documents, guardians, academics, attendance, timetable, coursework, finance, programmes, centre }) {
+export function createPortal(kit, { look, jamb, documents, guardians, academics, attendance, timetable, coursework, finance, programmes, centre, notices }) {
   const { tenancy, now, newId } = kit;
 
   /* ---------- staff records ---------- */
@@ -94,6 +94,7 @@ export function createPortal(kit, { look, jamb, documents, guardians, academics,
     /* What waits for this person. The approvals are counted by the Approval Centre. */
     out.waiting = await centre.counts(tx, user, access);
     if (on("parents")) out.waiting.messages = (await one(tx, sql`SELECT count(DISTINCT (student_id, guardian_id))::int AS n FROM gradepath.guardian_messages WHERE school_id = ${schoolId} AND NOT from_school AND read_at IS NULL`)).n;
+    out.unread = await notices.unread(tx, user); out.layout = (await notices.choicesIn(tx, user)).today;
     return out;
   });
 
@@ -231,16 +232,18 @@ export function createPortal(kit, { look, jamb, documents, guardians, academics,
     await tx.execute(sql`UPDATE gradepath.guardian_messages SET read_at = ${now()} WHERE student_id = ${String(studentId)} AND guardian_id = ${who.guardian_id} AND from_school AND read_at IS NULL`);
     return { messages: list.reverse().map(message) };
   });
-  const childSend = (user, studentId, input = {}) => {
+  const childSend = async (user, studentId, input = {}) => {
     const words = body(input);
-    return guardians.withChild(user, studentId, async (tx, who, schoolId) => {
+    const sent = await guardians.withChild(user, studentId, async (tx, who, schoolId) => {
       const id = newId();
       await tx.execute(sql`INSERT INTO gradepath.guardian_messages(id, school_id, student_id, guardian_id, sender_id, from_school, body, created_at) VALUES (${id}, ${schoolId}, ${String(studentId)}, ${who.guardian_id}, ${user.id}, false, ${words}, ${now()})`);
       // Tell the form teacher, if there is one.
       const teacher = await one(tx, sql`SELECT c.form_teacher_id AS id FROM gradepath.enrolments e JOIN gradepath.terms t ON t.session_id = e.session_id AND t.is_current JOIN gradepath.classes c ON c.id = e.class_id WHERE e.student_id = ${String(studentId)}`);
-      if (teacher?.id) await tx.execute(sql`INSERT INTO gradepath.notifications(id, school_id, user_id, kind, title, student_id, created_at, email_status) VALUES (${newId()}, ${schoolId}, ${teacher.id}, 'message', ${"Message about " + who.full_name}, ${String(studentId)}, ${now()}, 'off')`);
+      if (teacher?.id) await tx.execute(sql`INSERT INTO gradepath.notifications(id, school_id, user_id, kind, title, student_id, ref, created_at, email_status) VALUES (${newId()}, ${schoolId}, ${teacher.id}, 'message', ${"Message about " + who.full_name}, ${String(studentId)}, ${"staff:message:messages:" + id}, ${now()}, ${guardians.emailReady() ? "pending" : "off"})`);
       return { sent: true, id };
     });
+    await guardians.deliverPending({ limit: 20 });
+    return sent;
   };
 
   /* Staff side: one row per child and guardian, unread first. RLS limits a teacher to their own form class. */

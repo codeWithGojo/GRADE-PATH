@@ -1,6 +1,6 @@
 # Trends, and fees by programme
 
-Built on `feat/phase-15-school-trends`. No database change: every figure comes from records the school already keeps.
+Live since 24 Dec 2026 (`main` = `108931a`), hidden until school accounts are on. No database change: every figure comes from records the school already keeps.
 
 ## The Trends page (School Box online, under Home)
 
@@ -38,3 +38,10 @@ Each part stays inside the campuses the person was given it for. Someone limited
 ## Checks
 
 `test/trends.test.mjs` (6 tests), `scripts/e2e-trends.mjs` (charts by keyboard, download, one campus, bursar, teacher, 360 px phone).
+
+## Live sites after the merge (24 Dec 2026)
+
+- Both Vercel deployments succeeded. Super Admin's three files and 94 of 95 student-site files match the build; the other is `sw.js`, which differs only in its cache name.
+- Trends and the fee report refuse a signed-out visitor. Eight pages open and fit a 360 px phone, with no page errors.
+- The fees-by-programme query and the first part of the averages query ran on the production database, read only, as the app's own login, without a school chosen. They work there but returned no rows.
+- Not checked: the Trends page while signed in on the live site, because school accounts are off.
