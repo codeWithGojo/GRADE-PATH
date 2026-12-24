@@ -34,4 +34,4 @@ jobs:
           npm ci --ignore-scripts=false
           npm test
       - name: Confirm lifecycle UI is published
-        run: test -f dist/account-lifecycle-ui.js
+        run: test -f dist/app-start.js

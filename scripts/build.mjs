@@ -14,10 +14,24 @@ const files = ['index.html', 'tokens.css', 'styles.css', 'surfaces.css', 'learn.
 /* School Box online: the app a school's staff use, at /school. School Box for Windows has its own, so it doesn't pack this. */
 const schoolFiles = ['school-app.css', 'school-app.js', 'school-start.js', 'school-admin-ui.js', 'academics-ui.js', 'insights-ui.js', 'finance-ui.js', 'accounting-ui.js', 'people-ui.js', 'approvals-ui.js', 'trends-ui.js', 'notices-ui.js', 'school-setup-ui.js', 'jamb-ui.js', 'sheets.js', 'import-ui.js', 'school-ops-ui.js'];
 const demoFiles = ['demo.css', 'demo-data.js', 'demo.js'];
-for (const file of files) await copyFile(new URL(file, root), new URL(file, output));
+/* index.html's scripts and stylesheets go out joined (bundles.mjs). A part is published by itself only if the demo page loads it. */
+const { bundlePage, bundleWorker, joinSources } = await import("./bundles.mjs");
+const source = file => readFile(new URL(file, root), "utf8");
+async function writeBundles(bundles) {
+  for (const [file, parts] of bundles) await writeFile(new URL(file, output), joinSources(file, await Promise.all(parts.map(async part => [part, await source(part)]))));
+}
+const shellPage = bundlePage(await source("index.html")), schoolPage = bundlePage(await source("school.html"));
+const demoShell = await source("demo.html");
+const joined = new Set([...shellPage.bundles.values(), ...schoolPage.bundles.values()].flat().filter(part => !demoShell.includes('"/' + part + '"')));
+for (const part of [...shellPage.bundles.values()].flat()) if (!files.includes(part)) throw new Error(part + " is not on the public list.");
+for (const part of [...schoolPage.bundles.values()].flat()) if (!files.includes(part) && !schoolFiles.includes(part)) throw new Error(part + " is not on the public list.");
+const separate = list => list.filter(file => !joined.has(file));
+for (const file of separate(files)) await copyFile(new URL(file, root), new URL(file, output));
+await writeFile(new URL("index.html", output), shellPage.html);
+await writeBundles(shellPage.bundles);
 const digest = createHash("sha256");
-for (const file of [...files, "sw.js"]) digest.update(await readFile(new URL(file, root)));
-const worker = (await readFile(new URL("sw.js", root), "utf8")).replace("__BUILD__", digest.digest("hex").slice(0, 16));
+for (const file of [...files, "scripts/bundles.mjs", "sw.js"]) digest.update(await readFile(new URL(file, root)));
+const worker = bundleWorker(await source("sw.js"), shellPage.bundles).replace("__BUILD__", digest.digest("hex").slice(0, 16));
 await writeFile(new URL("sw.js", output), worker);
 
 /* Published syllabus questions, one file per subject (unapproved questions never leave the repository). */
@@ -35,12 +49,11 @@ console.log(`Study notes: ${writeNotes(fileURLToPath(new URL("notes/", output)))
 const { createRequire } = await import("node:module");
 const { routes, demos } = createRequire(import.meta.url)("../routes.js");
 const site = "https://gradepath-theta.vercel.app";
-const shell = await readFile(new URL("index.html", root), "utf8");
+const shell = shellPage.html;
 const escape = text => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 /* The demo dashboards are for the website only; School Box (which passes its own folder) has no use for them. */
 const publicDemos = process.argv[2] ? [] : demos;
 if (publicDemos.length) for (const file of demoFiles) await copyFile(new URL(file, root), new URL(file, output));
-const demoShell = await readFile(new URL("demo.html", root), "utf8");
 for (const route of [...routes, ...publicDemos]) {
   const url = site + route.path;
   const html = (publicDemos.includes(route) ? demoShell : shell)
@@ -54,13 +67,14 @@ for (const route of [...routes, ...publicDemos]) {
   await writeFile(new URL("." + route.path + "/index.html", output), html);
 }
 if (!process.argv[2]) {
-  for (const file of schoolFiles) await copyFile(new URL(file, root), new URL(file, output));
+  for (const file of separate(schoolFiles)) await copyFile(new URL(file, root), new URL(file, output));
   await mkdir(new URL("school/", output), { recursive: true });
-  await copyFile(new URL("school.html", root), new URL("school/index.html", output));
+  await writeFile(new URL("school/index.html", output), schoolPage.html);
+  await writeBundles(schoolPage.bundles);
 }
 /* Page ids and addresses, for School Box's Study room. */
 await writeFile(new URL("pages.json", output), JSON.stringify(routes.map(({ page, path }) => ({ page, path }))) + "\n");
 const urls = ["/", ...routes.filter(route => !["account", "parents", "myschool", "exam"].includes(route.page)).map(route => route.path)];
 await writeFile(new URL("sitemap.xml", output), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + urls.map(path => "  <url><loc>" + site + path + "</loc><changefreq>weekly</changefreq></url>").join("\n") + "\n</urlset>\n");
-console.log(`GradePath: ${files.length + 1} public files and ${routes.length} pages built.`);
+console.log(`GradePath: ${files.length + 1} public files (${joined.size} joined into ${shellPage.bundles.size + (process.argv[2] ? 0 : schoolPage.bundles.size)}) and ${routes.length} pages built.`);
