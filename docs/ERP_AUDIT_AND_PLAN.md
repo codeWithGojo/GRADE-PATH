@@ -50,49 +50,49 @@ finance duty was refused fees; a school owner was refused the platform view.
 
 ## 4. Feature status against the brief
 
-**Done** = built and covered by tests. **Partial** = some of it works. **Missing** = no table, API or page.
+Updated on 24 Dec 2026, after phase 3e. **Done** = built and covered by tests. **Partial** = some of it works. **Missing** = no table, API or page.
 
 | Brief | Feature | Status | What exists, or the gap |
 |---|---|---|---|
-| 3.1 | Institution profile and branding | Partial | Name and address; badge and colour in School Box only |
+| 3.1 | Institution profile and branding | Done | 3e: badge, colour and logo online as well |
 | 3.1 | Sessions, terms, classes, subjects, grading | Done | Primary and secondary |
-| 3.1 | Faculties, departments, programmes, courses, semesters, credit units, CGPA | Missing | Levels are fixed to PRY1 to SS3 and "OTHER"; terms to 1 to 3. The student CGPA calculator is separate |
-| 3.2 | Multi-campus | Partial | Separate schools can join an organisation and share totals. No campuses inside one school, transfers or campus permissions |
+| 3.1 | Faculties, departments, programmes, courses, semesters, credit units, CGPA | Done | 3a, with departments from Phase 2 |
+| 3.2 | Multi-campus | Done | Phase 2: campuses inside a school, transfers and campus roles |
 | 3.3 | Admission, records, promotion, graduation, withdrawal | Done | |
 | 3.3 | Institutional documents | Partial | Application, assignment and resource files only |
 | 3.4 | Teacher allocation, timetable, attendance, assessment, result calculation, report cards | Done | |
-| 3.4 | Result verification and approval chain | Missing | Finding 4 |
+| 3.4 | Result verification and approval chain | Done | 3b |
 | 3.5 | Fee items, class invoices, part payments, receipts, balances, bank matching | Done | |
-| 3.5 | Discounts, scholarships, refunds, programme fees | Missing | |
-| 3.5 | Income, expenses, vendors, approvals | Missing | |
-| 3.5 | Payroll and salary records | Missing | |
-| 3.5 | Budgets and financial statements | Missing | Only a fee report |
+| 3.5 | Discounts, scholarships, refunds, programme fees | Partial | 3c. No fees set by programme |
+| 3.5 | Income, expenses, vendors, approvals | Done | 3c |
+| 3.5 | Payroll and salary records | Done | 3d. No tax or pension calculation |
+| 3.5 | Budgets and financial statements | Done | 3c |
 | 3.6 | Staff records and attendance | Done | |
-| 3.6 | Leave, workload, performance | Missing | |
+| 3.6 | Leave, workload, performance | Partial | 3d. No performance reviews |
 | 3.7 | Announcements, in-app notices, calendar | Done | |
 | 3.7 | Email and SMS | Partial | Email is written but has no key; SMS is a stub |
 | 3.8 | School analytics | Partial | Counts, fees, attendance, class insights; no trends dashboard |
 | 4 | Predefined roles | Partial | Owner, admin, teacher, student, parent, and 5 staff duties |
-| 4 | Custom roles and granular permissions | Missing | |
-| 5 | Switchable modules | Missing | |
-| 5 | Parent portal | Partial | Works; can't be switched off per school |
-| 6 | Separate Super Admin application | Missing | A card on the Account page |
+| 4 | Custom roles and granular permissions | Done | Phase 2 |
+| 5 | Switchable modules | Done | Phase 2; by plan or school in Phase 4 |
+| 5 | Parent portal | Done | Optional since Phase 2 |
+| 6 | Separate Super Admin application | Done | Phase 4 |
 | 6.1 | Platform dashboard | Partial | Real revenue and lists |
 | 6.2 | School directory, suspend, reactivate | Partial | Works and is audited; no search, filters or profile page |
-| 6.3 | School onboarding and approval | Missing | Built for CBT centres only |
+| 6.3 | School onboarding and approval | Done | Phase 4 |
 | 6.4 | Plans, trials, invoices, limits | Partial | Prices and limits are edited without code, and the server enforces limits. No feature entitlements. Basic, Professional and Enterprise not set up |
-| 6.5 | Support centre | Missing | |
-| 6.6 | Platform user management | Missing | Accounts have no suspended state |
+| 6.5 | Support centre | Done | Phase 4 |
+| 6.6 | Platform user management | Done | Phase 4 |
 | 6.7 | Platform analytics | Partial | Revenue only |
 | 6.8 | Audit logs | Partial | Recorded, and the app can't edit or delete them. No viewer; previous values rarely kept |
-| 6.9 | System health | Missing | Only `/api/status` |
-| 6.10 | Global announcements | Missing | |
-| 6.11 | Platform configuration | Missing | Settings are environment variables |
+| 6.9 | System health | Done | Phase 4 |
+| 6.10 | Global announcements | Done | Phase 4 |
+| 6.11 | Platform configuration | Partial | Phase 4: common settings; secrets stay in Vercel |
 | 9 | JAMB format: 4 subjects, English compulsory, 60 + 40 + 40 + 40 | Done | The rules are enforced, but see the note below |
 | 9 | JAMB question bank, 800 per subject | Partial | 2,528 of 20,000 written, **0 approved by a teacher, 0 published on the website** |
 | 9 | Weak areas, bookmarks, applied reasoning, leaderboards | Done | Leaderboards need school accounts |
 | 9 | School-managed JAMB preparation | Partial | Mocks in School Box, results by subject; no enrolment or class comparison |
-| 10 | Navigation, widgets, terminology per school | Missing | |
+| 10 | Navigation, widgets, terminology per school | Partial | 3a words, 3e menu and Today. Today's parts can't be rearranged |
 
 **JAMB on the website is short of questions.** Its best four-subject mock (English, Mathematics, Chemistry, Physics) has 86 questions, not 180, and the
 page says so. School Box has the drafts and does run all 180. The cure is teacher review, not code.
@@ -134,11 +134,11 @@ production **only when the owner says so**.
 | 3b. Results approval | Submit, review, approve, publish, with stages set by the school | 017 | No one can approve their own submission |
 | 3c. Finance | Discounts, scholarships, refunds, income, expenses, vendors, approvals, budgets, statements | 018 | Every action is audited; the asker can't approve |
 | 3d. HR and payroll | Leave, workload, salary structures, payroll periods | 020 | Only people with the salary permission can read salaries, tested by direct SQL |
-| 3e. School Box online app | New shell, dashboards, configurable navigation, branding | none | Works from 360 px to desktop |
+| 3e. School Box online app | New shell, dashboards, configurable navigation, branding | 021 (the plan said none; the badge and menu need storage) | Works from 360 px to desktop |
 | 4. Super Admin | Separate app; onboarding, directory, support, users, health, announcements, configuration, entitlements | 019 (built before 3d at the owner's request) | A school role can't reach any Super Admin route |
-| 5. JAMB | School enrolment, mock schedule, class comparison. Existing practice unchanged | 021 | Existing JAMB tests still pass |
+| 5. JAMB | School enrolment, mock schedule, class comparison. Existing practice unchanged | 022 | Existing JAMB tests still pass |
 | 6. Quality | Load, phone, accessibility, permission matrix, isolation, the updater dependency | none | Results written down, failures included |
-| 7. Release | Rehearse, back up, apply, deploy, verify | 014 to 021 | Checked on the live site |
+| 7. Release | Rehearse, back up, apply, deploy, verify | 014 to 022 | Checked on the live site |
 
 ## 8. What only the owner can supply
 

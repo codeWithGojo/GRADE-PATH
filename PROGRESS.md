@@ -2,7 +2,17 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: GradePath 2.0, Phase 3d staff and payroll (24 Dec 2026)
+## Latest checkpoint: GradePath 2.0, Phase 3e School Box online (24 Dec 2026)
+- **Branch:** `feat/phase-3e-school-app`, cut from `feat/phase-3d-payroll`. Not merged, not live.
+- **Done:** the staff app at `/school`: own sign-in, menu by role with an address for each page, "Waiting for you" on Today, pinned pages, a school-wide menu,
+  and the school's badge, colour and logo. The staff screens moved off the student site. See `docs/SCHOOL_BOX_ONLINE.md`.
+- **Database:** migration 021 (the plan said none) is tested on PGlite, up and down. **Not in production.** 020 then 021 must go in before this code. JAMB takes 022.
+- **Checked:** lint 248 files, build, 344 site tests, and seven browser scripts (`e2e-school-app`, `-approvals`, `-finance`, `-institutions`, `-payroll`,
+  `-super-admin`, `-university`). **Not checked:** Neon, load, screen readers.
+- **Found:** the Vercel gateway doesn't pass on the student and parent Courses pages, so those pages fail on the live site. To be fixed with Phase 5.
+- **Exact next step:** Phase 5 JAMB on `feat/phase-5-jamb` (migration 022).
+
+## Earlier checkpoint: GradePath 2.0, Phase 3d staff and payroll (24 Dec 2026)
 - **Branch:** `feat/phase-3d-payroll`. Not merged, not live.
 - **Done:** staff leave, teaching workload, salaries, payroll and payslips; a Payroll Officer role; two optional modules. See `docs/STAFF_AND_PAYROLL.md`.
 - **Database:** migration 020 is tested on PGlite, up and down. **Not in production and not rehearsed on Neon.** It must go in before this code. The Neon project is at

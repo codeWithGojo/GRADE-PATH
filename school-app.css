@@ -15,7 +15,7 @@ body.sb { background: var(--bg); }
 .sb-off { display: none !important; }
 .sb h1 { font-size: 1.6rem; letter-spacing: -.02em; line-height: 1.2; } .sb h2 { font-size: 1.15rem; letter-spacing: -.01em; }
 .sb h1:focus, .sb main:focus { outline: none; }
-.sb a { color: var(--accent-ink); }
+.sb main a:not(.button), #sb-gate a { color: var(--accent-ink); }
 
 /* Sign in */
 #sb-gate { min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; }

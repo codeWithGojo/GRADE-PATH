@@ -58,7 +58,7 @@ async function enrol(page, email, code) {
 const confirm = async (page, secret) => { const box = page.getByRole("dialog"); await box.waitFor(); await box.getByLabel("Password").fill(PASSWORD); await box.getByLabel(/Code/).fill(next(secret)); await box.getByRole("button", { name: "Confirm" }).click(); await box.waitFor({ state: "hidden" }); await settled(page); };
 
 try {
-  const head = await open(siteBase + "/#schools", {}, people["head@school.example"].cookie);
+  const head = await open(siteBase + "/school", {}, people["head@school.example"].cookie);
   await head.locator("#sa-create").waitFor();
   await head.locator("#sa-name").fill("Unity College"); await head.locator("#sa-phone").fill("0803 000 0000"); await head.locator("#sa-place").fill("Ibadan, Oyo"); await head.locator("#sa-about").fill("Mixed secondary school with two campuses.");
   await head.getByRole("button", { name: "Create school" }).click(); await head.locator("#sa-waiting", { hasText: "GradePath is checking" }).waitFor(); assert.ok(await head.locator("#sa-school").isHidden()); await shot(head, "site-school-waiting");

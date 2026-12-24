@@ -12,12 +12,12 @@
     ["Teaching", ["timetable", "calendar", "assignments", "programmes", "courses"]],
     ["Results", [{ id: "scores", label: "Score entry", in: "ac-scores-section" }, { id: "results", label: "Results and report cards", in: "ac-results-section" }, { id: "insights", label: "Class insights", in: "in-section" }, { id: "grading", label: "Assessment and grading", in: "ac-scheme-section" }]],
     ["Exams", ["jamb", { id: "boxes", label: "School Boxes", in: "sa-boxes" }]],
-    ["Money", ["fees", "money"]],
+    ["Finance", ["fees", "money"]],
     ["Staff", ["staff", { id: "invites", label: "Invite staff", in: "sa-staff-section" }, "roles", "leave", "payroll", "payslips"]],
-    ["Messages", ["messages", { id: "news", label: "Announcements", in: "pg-news-section" }]],
+    ["Communication", ["messages", { id: "news", label: "Announcements", in: "pg-news-section" }]],
     ["School", [{ id: "terms", label: "Year and terms", in: "sa-year" }, { id: "classes", label: "Classes and subjects", in: "sa-classes-section" }, "campuses", "setup", "look", "activity", "plan", "organisation", { id: "groups", label: "Groups of schools", in: "organisations" }, { id: "join", label: "Join a school", in: "join-school" }, { id: "help", label: "Help", in: "help-desk" }]]
   ];
-  const NAMES = { students: "Moves and promotion" }, FIXED = ["today", "setup", "look"], WITH_TERM = ["scores", "results", "insights", "grading"];
+  const NAMES = { students: "Student profiles" }, FIXED = ["today", "setup", "look"], WITH_TERM = ["scores", "results", "insights", "grading"];
   let items = [], open = null, school = null, look = { design: null, menu: { hidden: [], start: "today" } }, api = null, host = null, panel = null, turn = 0;
 
   /* ---------- a person's own shortcuts, kept in this browser ---------- */

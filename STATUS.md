@@ -13,7 +13,9 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Phase 3b: results approval | Done, merged and live since 24 Dec (migration 017); school accounts still off | `docs/RESULTS_APPROVAL.md` |
 | Phase 3c: school finance | Done, merged and live since 24 Dec (migration 018); school accounts still off | `docs/SCHOOL_FINANCE.md` |
 | Phase 4: Super Admin as a separate app | Done and merged 24 Dec (migration 019); the separate app is live with its settings (24 Dec), the owner signs in with a password alone until launch | `docs/SUPER_ADMIN.md` |
-| Phases 3d, 3e, 5 to 7 | Not started | Section 7 of the audit |
+| Phase 3d: leave, workload, salaries, payroll | Built and tested on its branch; not merged; migration 020 not in production | `docs/STAFF_AND_PAYROLL.md` |
+| Phase 3e: School Box online app | Built and tested on its branch; not merged; migration 021 not in production | `docs/SCHOOL_BOX_ONLINE.md` |
+| Phases 5 to 7 | Not started | Section 7 of the audit |
 
 ## Study notes, School Box 0.3.2, GradePath Student and school branding (branch `feat/study-notes`, merged and live)
 
@@ -25,7 +27,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Nigerian History: 53 stories | Done as drafts; needs a historian's review | `history-modern.js` |
 | GradePath Student app for Windows | Done; released with tag `school-box-v0.3.2` | `docs/STUDENT_APP_AND_BRANDING.md` |
 | School badge, name and colour in School Box and the student app | Done; needs an active plan | `docs/STUDENT_APP_AND_BRANDING.md` |
-| School badge on the website | Not started; needs a production schema change | |
+| School badge on the website | Built in phase 3e; needs migration 021 | `docs/SCHOOL_BOX_ONLINE.md` |
 
 ## Self-Practice Centre (branch `feat/self-practice-centre`, pull request 30, merged and live)
 
