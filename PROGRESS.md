@@ -3,12 +3,12 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: staff notifications and arranging Today (24 Dec 2026)
-- **Branch:** `feat/phase-16-staff-choices`, cut from `feat/phase-15-school-trends`. Not merged, not live. Needs migration 028, in production since 24 Dec 2026 after a rehearsal and the backup `pre-028-20261224` (`docs/RELEASE_028.md`). Merge only after 028 is in production: the new code reads its table.
+- **Branch:** `feat/phase-16-staff-choices`, cut from `feat/phase-15-school-trends`. Merged (`main` = `e9d93fe`) and live since 24 Dec 2026, hidden until school accounts are on. Needs migration 028, in production since 24 Dec 2026 after a rehearsal and the backup `pre-028-20261224` (`docs/RELEASE_028.md`).
 - **Done:** a Notifications page for staff, notices when something needs a decision or is answered, choices for each kind, and moving or hiding parts of Today. Details and limits: `docs/STAFF_CHOICES.md`.
 - **Found and fixed on the way:** staff notices were stored but shown nowhere in School Box; the first address chosen for them was already used for parent notices.
 - **Checked:** 441 site tests (6 new), lint, build, all 17 browser scripts (`e2e-notices.mjs` is new), the undo of 028. After a last spacing fix only the design tests and the notices and design scripts were run again. **Not checked:** speed on Neon, a real email; School Box desktop tests weren't run, as nothing there changed.
-- **Exact next step:** with the owner's yes, merge into `main`, run the checks on the merged code, push, and check both live sites.
-- **Open question:** merge and go live?
+- **Exact next step:** with the owner's yes, gap 9 in `docs/MASTER_PROMPT_AUDIT.md` on a new branch: an "under review" step for new schools in Super Admin.
+- **Open question:** build the "under review" step next?
 
 ## Earlier checkpoint: school trends, and fees by programme (24 Dec 2026)
 - **Branch:** `feat/phase-15-school-trends`, cut from `feat/phase-14-growth-and-history`. Merged (`main` = `108931a`) and live since 24 Dec 2026, hidden until school accounts are on. No database change.
