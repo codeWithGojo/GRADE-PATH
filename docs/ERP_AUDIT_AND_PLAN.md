@@ -41,9 +41,9 @@ audited, before that work. See `docs/ROLES_AND_CAMPUSES.md`.
 | 8 | **Medium.** Every organisation member, including a "viewer", sees fee totals. | Proved | Phase 2 |
 | 9 | **Medium.** The platform flag turns off all row-level limits for a transaction, and eight server files use it. Each use needs its own review and a test. | Read | Phase 2 |
 | 10 | **Low.** The database lets any member of a school read its whole audit log. No page or API does so, and schools have no way to view their own log. | Proved | Phase 2 |
-| 11 | **Low.** School Box's updater depends on `semver`, which has a known slow-input weakness (moderate). The site's packages have none. | `npm audit` | Phase 6 |
+| 11 | **Low.** School Box's updater depends on `semver`, which has a known slow-input weakness (moderate). The site's packages have none. | `npm audit` | Fixed in Phase 6 (branch) |
 | 12 | **Low.** One School Box test (`staff page shell`) can fail when the PC is busy: it reads the PIN box before the browser has cleared it. | Reproduced once; 4 of 4 alone | Phase 2 |
-| 13 | **Low.** The database lets anyone whose session names a school read its student list; only the server checks membership. No page or API gets past that check. Found in the 24 Dec rehearsal. | Proved in SQL | Phase 6 |
+| 13 | **Low.** The database lets anyone whose session names a school read its student list; only the server checks membership. No page or API gets past that check. Found in the 24 Dec rehearsal. | Proved in SQL | Fixed in Phase 6 (branch), migration 023 |
 
 Checks that held: another school's owner was refused by the app and saw 0 rows by direct SQL; a removed teacher was refused; a teacher without the
 finance duty was refused fees; a school owner was refused the platform view.
@@ -72,19 +72,19 @@ Updated on 24 Dec 2026, after phase 3e. **Done** = built and covered by tests. *
 | 3.7 | Announcements, in-app notices, calendar | Done | |
 | 3.7 | Email and SMS | Partial | Email is written but has no key; SMS is a stub |
 | 3.8 | School analytics | Partial | Counts, fees, attendance, class insights; no trends dashboard |
-| 4 | Predefined roles | Partial | Owner, admin, teacher, student, parent, and 5 staff duties |
+| 4 | Predefined roles | Done | 14 ready-made roles, plus student and parent |
 | 4 | Custom roles and granular permissions | Done | Phase 2 |
 | 5 | Switchable modules | Done | Phase 2; by plan or school in Phase 4 |
 | 5 | Parent portal | Done | Optional since Phase 2 |
 | 6 | Separate Super Admin application | Done | Phase 4 |
 | 6.1 | Platform dashboard | Partial | Real revenue and lists |
-| 6.2 | School directory, suspend, reactivate | Partial | Works and is audited; no search, filters or profile page |
+| 6.2 | School directory, suspend, reactivate | Done | Search, filters and a page for each school, Phase 4 |
 | 6.3 | School onboarding and approval | Done | Phase 4 |
-| 6.4 | Plans, trials, invoices, limits | Partial | Prices and limits are edited without code, and the server enforces limits. No feature entitlements. Basic, Professional and Enterprise not set up |
+| 6.4 | Plans, trials, invoices, limits | Partial | Prices and limits are edited without code, and the server enforces limits. Modules can be left out of a plan (Phase 4). Basic, Professional and Enterprise not set up |
 | 6.5 | Support centre | Done | Phase 4 |
 | 6.6 | Platform user management | Done | Phase 4 |
 | 6.7 | Platform analytics | Partial | Revenue only |
-| 6.8 | Audit logs | Partial | Recorded, and the app can't edit or delete them. No viewer; previous values rarely kept |
+| 6.8 | Audit logs | Partial | Recorded, and the app can't edit or delete them. Viewers for schools and Super Admin; previous values rarely kept |
 | 6.9 | System health | Done | Phase 4 |
 | 6.10 | Global announcements | Done | Phase 4 |
 | 6.11 | Platform configuration | Partial | Phase 4: common settings; secrets stay in Vercel |
@@ -137,8 +137,8 @@ production **only when the owner says so**.
 | 3e. School Box online app | New shell, dashboards, configurable navigation, branding | 021 (the plan said none; the badge and menu need storage) | Works from 360 px to desktop |
 | 4. Super Admin | Separate app; onboarding, directory, support, users, health, announcements, configuration, entitlements | 019 (built before 3d at the owner's request) | A school role can't reach any Super Admin route |
 | 5. JAMB | School enrolment, mock schedule, class comparison. Existing practice unchanged | 022 | Existing JAMB tests still pass |
-| 6. Quality | Load, phone, accessibility, permission matrix, isolation, the updater dependency | none | Results written down, failures included |
-| 7. Release | Rehearse, back up, apply, deploy, verify | 014 to 022 | Checked on the live site |
+| 6. Quality | Load, phone, accessibility, permission matrix, isolation, the updater dependency | 023 (the plan said none; finding 13 needs the database) | Results written down, failures included |
+| 7. Release | Rehearse, back up, apply, deploy, verify | 020 to 023 (014 to 019 are live) | Checked on the live site |
 
 ## 8. What only the owner can supply
 

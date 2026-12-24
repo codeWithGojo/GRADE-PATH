@@ -84,7 +84,7 @@
 
 .languages-card { display: grid; gap: 16px; background: var(--chrome); color: var(--chrome-ink); border-color: var(--chrome); }
 .languages-card h2 { color: #fff; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.2rem); }
-.languages-card .secondary, .languages-card .help { color: var(--chrome-muted); }
+.languages-card .secondary, .languages-card .help, .languages-card .eyebrow { color: var(--chrome-muted); }
 .languages-card .tag { background: var(--chrome-2); color: var(--chrome-ink); border: 1px solid var(--chrome-line); }
 .languages-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
 .languages-grid h3 { font-size: .9rem; margin-bottom: 8px; color: #fff; }

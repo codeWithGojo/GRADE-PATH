@@ -150,7 +150,7 @@
     const school = state.mode === "secondary";
     document.documentElement.dataset.mode = state.mode;
     document.querySelectorAll("[data-mode-only]").forEach(element => { element.hidden = element.dataset.modeOnly !== state.mode; });
-    document.querySelectorAll("[data-mode]").forEach(button => {
+    document.querySelectorAll("button[data-mode]").forEach(button => {
       const selected = button.dataset.mode === state.mode;
       button.setAttribute("aria-selected", String(selected));
       button.tabIndex = selected ? 0 : -1;

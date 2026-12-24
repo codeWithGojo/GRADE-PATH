@@ -2,7 +2,16 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: GradePath 2.0, Phase 5 JAMB for schools (24 Dec 2026)
+## Latest checkpoint: GradePath 2.0, Phase 6 quality (24 Dec 2026)
+- **Branch:** `feat/phase-6-quality`, cut from `feat/phase-5-jamb`. Not merged, not live.
+- **Done:** the database itself refuses anyone who doesn't belong to a school (finding 13, migration 023); a permanent test over every school table and role;
+  a load check with 2,000 students, and the slow pages fixed; accessibility checks; School Box's updater dependency (finding 11). See `docs/QUALITY_REPORT.md`.
+- **Checked:** 355 site tests, 87 School Box tests, lint, both builds, all 9 browser scripts. **Not checked:** Neon, Vercel, a real screen reader, a real phone.
+- **Good to know:** the browser scripts need Playwright, which isn't in any package file, so `npm install` in `school-box` removes it. Put it back there with
+  `npm install --no-save --ignore-scripts playwright@1.65.1`, the version that matches the browser already on this PC. Accessibility checks also need axe-core, see `scripts/axe.mjs`.
+- **Exact next step:** Phase 7 release preparation on `feat/phase-7-release`.
+
+## Earlier checkpoint: GradePath 2.0, Phase 5 JAMB for schools (24 Dec 2026)
 - **Branch:** `feat/phase-5-jamb`, cut from `feat/phase-3e-school-app`. Not merged, not live.
 - **Done:** candidates and their subjects, scheduled online mocks marked on the server, class comparison with School Box mocks beside them, a JAMB tab for students
   and parents. See `docs/JAMB_SCHOOLS.md`. Students' own practice is unchanged and private.

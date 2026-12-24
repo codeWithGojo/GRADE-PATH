@@ -4,12 +4,12 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { person, problems, open, shot, step, overflow, finish } from "./e2e-kit.mjs";
-const { routes } = createRequire(import.meta.url)("../routes.js");
+const { routes, demos } = createRequire(import.meta.url)("../routes.js");
 try {
   const student = await person("e2e-student@example.com");
   for (const [who, label, options] of [[null, "signed out", {}], [student, "signed in", { viewport: { width: 360, height: 780 }, colorScheme: "dark" }]]) {
     const page = await open(who, "/", options);
-    for (const path of ["/", ...routes.map(r => r.path), "/demo.html"]) {
+    for (const path of ["/", ...routes.map(r => r.path), ...demos.map(d => d.path)]) {
       const name = (path === "/" ? "home" : path.slice(1)) + " " + label, answer = await page.goto(new URL(path, page.url()).href); await page.waitForTimeout(500);
       if (answer.status() !== 200) { problems.push(name + " answered " + answer.status()); continue; }
       await overflow(page, name); await shot(page, name.replace(/[^\w]+/g, "-"));

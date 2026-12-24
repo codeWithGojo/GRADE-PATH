@@ -16,7 +16,8 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Phase 3d: leave, workload, salaries, payroll | Built and tested on its branch; not merged; migration 020 not in production | `docs/STAFF_AND_PAYROLL.md` |
 | Phase 3e: School Box online app | Built and tested on its branch; not merged; migration 021 not in production | `docs/SCHOOL_BOX_ONLINE.md` |
 | Phase 5: JAMB run by a school | Built and tested on its branch; not merged; migration 022 not in production; online mocks are short of questions | `docs/JAMB_SCHOOLS.md` |
-| Phases 6 and 7 | Not started | Section 7 of the audit |
+| Phase 6: isolation, load, phones, accessibility | Done on its branch; not merged; migration 023 not in production; not measured on Neon | `docs/QUALITY_REPORT.md` |
+| Phase 7: release | Prepared, not carried out: waiting for the owner | `docs/RELEASE_020_023.md`, `docs/COMPLETION_REPORT.md` |
 
 ## Study notes, School Box 0.3.2, GradePath Student and school branding (branch `feat/study-notes`, merged and live)
 

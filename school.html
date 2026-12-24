@@ -119,8 +119,6 @@
               </details>
               <details class="sa-section" id="sa-students-section">
                 <summary>Students</summary>
-                <label class="field">Show <select id="sa-student-filter"></select></label>
-                <label class="field">Find a student <input id="sa-student-find" type="search" autocomplete="off" placeholder="Name or admission number"></label>
                 <div data-needs="students.create" hidden>
                   <label class="field" id="sa-student-campus-field" hidden>Campus for new students <select id="sa-student-campus"></select></label>
                   <form id="sa-student-form" class="inline-form" novalidate>
@@ -137,6 +135,7 @@
                     <p class="help">Nothing is saved if any line has a problem; the message says which line. Copy columns from Excel and separate them with commas or tabs.</p>
                   </form>
                 </div>
+                <div class="inline-form"><label class="field">Find a student <input id="sa-student-find" type="search" autocomplete="off" placeholder="Name or admission number"></label> <label class="field">Show <select id="sa-student-filter"></select></label></div>
                 <div class="table-wrap"><table id="sa-student-table"><thead><tr><th>Admission no.</th><th>Name</th><th>Class</th><th></th></tr></thead><tbody></tbody></table></div>
               </details>
               <label class="field" id="ac-term-field" hidden>Term for scores and results <select id="ac-term"></select></label>
