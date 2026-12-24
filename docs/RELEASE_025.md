@@ -5,9 +5,20 @@ What it adds and its limits: `docs/ACCOUNTING.md`.
 1. **Rehearse on a Neon copy. Done 24 Dec 2026.**
 2. **Back up. Done 24 Dec 2026:** `pre-009-20261221` deleted at the owner's request; `pre-025-20261224` (`br-flat-wind-bgpa9q0w`) made from production just before the update.
 3. **Apply. Done 24 Dec 2026**, results below.
-4. **Merge and deploy.** Database first; either order works (each site version was tested against the other database version).
+4. **Merge and deploy. Done 24 Dec 2026:** `main` is `a5b51dd`, with the same files as the tested branch.
+5. **Check. Done**, results below, except the owner's real sign-in and Super Admin's Health page.
 
 Each step needs the owner's yes. **Way back:** `025_accounting.down.sql`. It deletes the books, journals and closed periods only.
+
+## Live (24 Dec 2026)
+
+- On the merged code before the push: 372 site tests, lint, build and all 10 browser scripts passed.
+- Vercel reports both deployments of `a5b51dd` completed.
+- Website: 8 pages, `/api/status` and `/api/announcements` answer 200; every top-level file matches the build apart from line endings and the version stamp in `sw.js`.
+  The offline worker installs in 8 s and the site then opens with no connection. The books can't be read signed out (401).
+- Super Admin opens on its sign-in. Made-up sign-ins are refused on both sites.
+- A few connections from the owner's PC to Vercel were dropped during the checks; the same addresses answered on the next try.
+- Not checked: a real sign-in, that Health shows 25, and the Accounting page on the live site (school accounts are off; it was tested on this PC).
 
 ## Production (24 Dec 2026)
 
@@ -15,7 +26,7 @@ Each step needs the owner's yes. **Way back:** `025_accounting.down.sql`. It del
 - 2 accounts, no schools, no books, as before.
 - As the app's own login, read only: no books or entries are visible, and a made-up user sees no accounts.
 - Live sites, still on the old code: the website's main pages, `/api/status` and `/api/announcements` answer; Super Admin opens on its sign-in. Made-up sign-ins are refused normally on both.
-- Not checked: a real sign-in, and the backup's contents (Neon reports it ready). Until the merge, Super Admin's Health page expects 24 and finds 25.
+- Not checked: a real sign-in, and the backup's contents (Neon reports it ready). Before the merge, Super Admin's Health page expected 24.
 
 ## Rehearsal results (24 Dec 2026)
 

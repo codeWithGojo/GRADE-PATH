@@ -18,6 +18,12 @@ try {
     }
     await page.context().close(); step("every page opens " + label);
   }
+  const link = await open(null, "/exam-prep"), shown = async (path, id) => { await link.waitForTimeout(400); assert.equal(new URL(link.url()).pathname, path); assert.ok(await link.locator("#" + id).isVisible(), id + " shows at " + path); }, visit = path => link.goto(new URL(path, link.url()).href);
+  await shown("/exam-prep", "exams"); assert.equal(await link.evaluate(() => localStorage.getItem("gradepath-v2")), null, "following a link saves nothing");
+  await visit("/school-results"); await shown("/school-results", "school"); await visit("/cgpa-calculator"); await shown("/cgpa-calculator", "grades"); await visit("/#exams"); await shown("/exam-prep", "exams");
+  await link.locator("#mode-university").click(); await shown("/workspace", "overview"); await link.reload(); await shown("/workspace", "overview");
+  await visit("/exam-prep"); await shown("/exam-prep", "exams"); await visit("/final-year-projects"); await shown("/final-year-projects", "projects"); await link.goBack(); await shown("/exam-prep", "exams");
+  await link.evaluate(() => GP.go("grades")); await shown("/cgpa-calculator", "grades"); await link.goBack(); await shown("/exam-prep", "exams"); await link.context().close(); step("a link to a University or Secondary page opens that page, and the mode buttons still work");
   const page = await open(null, "/"); await page.keyboard.press("Tab"); const first = await page.evaluate(() => document.activeElement.textContent.trim()); assert.match(first, /skip/i, "the first Tab offers to skip the menu"); step("keyboard users can skip the menu");
 } catch (error) { problems.push(error.stack); }
 await finish("Every page passed.");

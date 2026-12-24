@@ -140,10 +140,17 @@
 
   const Routes = window.GradePathRoutes;
   /* The page comes from the web address (/nigerian-history); old #history links still work. */
+  const opened = () => Routes.pageFor(location.pathname) || location.hash.slice(1);
   function page() {
-    const current = Routes.pageFor(location.pathname) || location.hash.slice(1);
-    const allowed = state.mode === "secondary" ? !["grades", "projects"].includes(current) : !["school", "exams"].includes(current);
-    return Object.hasOwn(pageNames, current) && allowed ? current : "overview";
+    const current = opened(), needed = Routes.modeFor(current);
+    return Object.hasOwn(pageNames, current) && (!needed || needed === state.mode) ? current : "overview";
+  }
+
+  /* Someone opened an address: a Secondary page opens in Secondary, a University page in University. The mode buttons still leave it. */
+  function follow() {
+    const needed = Routes.modeFor(opened());
+    if (needed) setMode(needed);
+    route(true);
   }
 
   function applyMode() {
@@ -214,7 +221,7 @@
   function go(current) {
     const target = Routes.pathFor(current);
     if (location.pathname !== target || location.hash) history.pushState(null, "", target);
-    route(true);
+    follow();
     window.dispatchEvent(new CustomEvent("gradepath-navigate", { detail: current }));
   }
 
@@ -227,7 +234,7 @@
     event.preventDefault();
     go(id);
   });
-  window.addEventListener("popstate", () => route(true));
+  window.addEventListener("popstate", follow);
 
   /* Streak (one automatic freeze per week), weekly goal pace and the nearest exam. */
   function renderStreak(today, exams) {
@@ -381,7 +388,8 @@
   });
   importInput.addEventListener("focus", () => document.querySelector(".upload-label").classList.add("keyboard-focus"));
   importInput.addEventListener("blur", () => document.querySelector(".upload-label").classList.remove("keyboard-focus"));
-  window.addEventListener("hashchange", () => route(true));
+  window.addEventListener("hashchange", follow);
+  state.mode = Routes.modeFor(opened()) || state.mode; // not saved until they change something: a visitor only followed a link
   onChange(renderOverview);
   route();
 

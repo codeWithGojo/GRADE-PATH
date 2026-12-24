@@ -18,7 +18,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Phase 5: JAMB run by a school | Live since 24 Dec 2026, with migration 022; school accounts off; online mocks are short of questions | `docs/JAMB_SCHOOLS.md` |
 | Phase 6: isolation, load, phones, accessibility | Live since 24 Dec 2026, with migrations 020 to 023 | `docs/QUALITY_REPORT.md` |
 | Phase 8: private memberships and accounts | Built and tested on `feat/phase-8-membership-privacy`; merged and live, migration 024 in production, both since 24 Dec 2026 | `docs/RELEASE_024.md`, `docs/MASTER_PROMPT_AUDIT.md` |
-| Phase 9: double-entry accounting | Built and tested on `feat/phase-9-accounting` (migration 025); in the production database since 24 Dec, site not merged | `docs/ACCOUNTING.md`, `docs/RELEASE_025.md` |
+| Phase 9: double-entry accounting | Built and tested on `feat/phase-9-accounting` (migration 025); live since 24 Dec, for schools once school accounts are on | `docs/ACCOUNTING.md`, `docs/RELEASE_025.md` |
 | Phase 7: release | Released 24 Dec 2026; a real sign-in is still to be checked | `docs/RELEASE_020_023.md`, `docs/COMPLETION_REPORT.md` |
 
 ## Study notes, School Box 0.3.2, GradePath Student and school branding (branch `feat/study-notes`, merged and live)

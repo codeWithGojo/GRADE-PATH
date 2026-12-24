@@ -1,14 +1,15 @@
 /* One list of GradePath's pages: the page id used in the app, its web address, and the title and
-   description used for that page's own HTML file (search engines and link previews).
+   description used for that page's own HTML file (search engines and link previews). A page with a mode
+   belongs to University or Secondary only, and opening its address switches to that one.
    Used by app.js (browser), scripts/build.mjs, server.mjs and tests. */
 (function (root) {
   "use strict";
   const routes = [
     { page: "overview", path: "/workspace", title: "Your study workspace", description: "Your GPA, upcoming exams, study tasks and streak in one place." },
-    { page: "grades", path: "/cgpa-calculator", title: "CGPA Calculator for Nigerian Universities (5.0 and 4.0)", description: "Calculate your GPA and CGPA on 5.0 or 4.0 scales, plan grades for your target class and see what you need next semester. Free, no signup." },
-    { page: "school", path: "/school-results", title: "Secondary school results tracker (JSS 1–SS 3)", description: "Record term results, set targets and see your strongest and weakest subjects." },
-    { page: "exams", path: "/exam-prep", title: "WAEC, NECO and JAMB exam preparation", description: "Plan subjects, record mock scores and practise for WAEC, NECO and JAMB." },
-    { page: "projects", path: "/final-year-projects", title: "Final year project ideas and planner", description: "50 final year project ideas in web, AI, data, IoT, fintech, health and engineering, with a milestone planner." },
+    { page: "grades", mode: "university", path: "/cgpa-calculator", title: "CGPA Calculator for Nigerian Universities (5.0 and 4.0)", description: "Calculate your GPA and CGPA on 5.0 or 4.0 scales, plan grades for your target class and see what you need next semester. Free, no signup." },
+    { page: "school", mode: "secondary", path: "/school-results", title: "Secondary school results tracker (JSS 1–SS 3)", description: "Record term results, set targets and see your strongest and weakest subjects." },
+    { page: "exams", mode: "secondary", path: "/exam-prep", title: "WAEC, NECO and JAMB exam preparation", description: "Plan subjects, record mock scores and practise for WAEC, NECO and JAMB." },
+    { page: "projects", mode: "university", path: "/final-year-projects", title: "Final year project ideas and planner", description: "50 final year project ideas in web, AI, data, IoT, fintech, health and engineering, with a milestone planner." },
     { page: "study", path: "/study-room", title: "Study Room: plan your revision", description: "Course priorities, weekly study tasks, notes and materials in one study room." },
     { page: "calendar", path: "/study-calendar", title: "Study calendar", description: "See assessments, exams and revision sessions on one calendar." },
     { page: "cbt", path: "/jamb-cbt", title: "Free JAMB CBT mock: practise the real exam layout", description: "Four subjects, two hours, question grid, calculator and keyboard shortcuts, with a score out of 400." },
@@ -33,7 +34,7 @@
     { path: "/demo/student", title: "Student dashboard demo", description: "See a GradePath student dashboard filled in with sample CGPA, JAMB mocks, revision tasks and exam dates. No sign-in needed." },
     { path: "/demo/parent", title: "Parent dashboard demo", description: "See what a parent sees on GradePath: report cards, attendance, notices, targets and what the school shares. Sample data, no sign-in needed." }
   ];
-  const api = { routes, demos, pathFor: page => routes.find(r => r.page === page)?.path || "/", pageFor: path => routes.find(r => r.path === String(path).replace(/\/+$/, ""))?.page || null };
+  const api = { routes, demos, pathFor: page => routes.find(r => r.page === page)?.path || "/", modeFor: page => routes.find(r => r.page === page)?.mode || null, pageFor: path => routes.find(r => r.path === String(path).replace(/\/+$/, ""))?.page || null };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.GradePathRoutes = api;
 })(globalThis);
