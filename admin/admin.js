@@ -13,8 +13,8 @@
   function askAgain() {
     return new Promise((resolve, reject) => {
       const box = $("confirm"); let done = false;
-      const f = K.form({ submit: "Confirm", done: "", fields: [{ name: "password", label: "Password", type: "password", required: true }, { name: "code", label: "Code from your app", required: true, max: 40 }], onsubmit: async v => { await K.api("/confirm", "POST", v); done = true; box.close(); resolve(); } });
-      f.inputs.password.autocomplete = "current-password"; f.inputs.code.autocomplete = "one-time-code"; f.inputs.code.inputMode = "numeric";
+      const f = K.form({ submit: "Confirm", done: "", fields: [{ name: "password", label: "Password", type: "password", required: true }, me?.phone === false ? null : { name: "code", label: "Code from your app", required: true, max: 40 }].filter(Boolean), onsubmit: async v => { await K.api("/confirm", "POST", v); done = true; box.close(); resolve(); } });
+      f.inputs.password.autocomplete = "current-password"; if (f.inputs.code) { f.inputs.code.autocomplete = "one-time-code"; f.inputs.code.inputMode = "numeric"; }
       f.querySelector(".actions").append(button("Cancel", () => box.close(), "quiet"));
       box.onclose = () => { if (!done) reject(new Error("Nothing was changed.")); };
       $("confirm-body").replaceChildren(f); box.showModal(); f.inputs.password.focus();
@@ -42,7 +42,7 @@
     let first = false;
     const draw = () => {
       const f = form([{ name: "email", label: "Email", type: "email", required: true }, { name: "password", label: "Password", type: "password", required: true },
-        first ? { name: "setup", label: "Setup code", required: true, max: 80, hint: "The one-time code you were given." } : { name: "code", label: "Code from your authenticator app", required: true, max: 40, hint: "Lost your phone? Type a recovery code here." }], first ? "Set up my sign-in" : "Sign in",
+        first ? { name: "setup", label: "Setup code", required: true, max: 80, hint: "The one-time code you were given." } : { name: "code", label: "Code from your authenticator app", max: 40, hint: "No phone set up yet? Leave this empty. Lost your phone? Type a recovery code." }], first ? "Set up my sign-in" : "Sign in",
         async v => { const r = await K.api("/login", "POST", v); if (r.stage === "setup") enrol(r); else await start(); }, { keep: true, done: "" });
       f.inputs.email.autocomplete = "username"; f.inputs.password.autocomplete = "current-password"; if (f.inputs.code) { f.inputs.code.autocomplete = "one-time-code"; f.inputs.code.inputMode = "text"; }
       if (note) { f.line.say(note); note = ""; }
@@ -90,6 +90,7 @@
       can("centres") && o.centres && [o.centres + (o.centres === 1 ? " CBT centre is" : " CBT centres are") + " waiting to be checked", "centres", "Check"],
       can("support") && o.tickets && [o.tickets + (o.tickets === 1 ? " person is" : " people are") + " waiting for a reply" + (o.urgent ? ", " + o.urgent + " urgent" : ""), "support", "Answer"]].filter(Boolean);
     const top = Math.max(1, ...o.months.map(m => m.n));
+    if (me.phone === false) box.append(h("p", { className: "notice" }, "Phone codes are off for your account, so your password alone opens Super Admin. Set up an authenticator before launch: sign out, then choose \"First time here?\"."));
     box.append(h("h2", {}, "Needs someone"), waiting.length ? h("ul", { className: "queue" }, waiting.map(([text, path, go_]) => h("li", {}, h("div", {}, text), go(path, go_)))) : h("p", { className: "empty" }, "Nothing is waiting."),
       ...heading("GradePath today"), stats([["Schools open", o.schools, o.suspended ? o.suspended + " suspended" : ""], ["Students in schools", o.students.toLocaleString("en-NG")], ["Accounts", o.users.toLocaleString("en-NG"), o.joined + " new in 30 days"], ["School Boxes linked", o.boxes]]),
       ...heading("New accounts by month"), table([["Month", m => m.month], ["New accounts", m => m.n, { num: 1 }], ["", m => h("meter", { min: 0, max: top, value: m.n, "aria-label": m.month + ": " + m.n })]], o.months, { empty: "No new accounts in six months." }));

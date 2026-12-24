@@ -104,6 +104,15 @@ try {
   }
   step("every page fits a 360 px phone in dark mode");
   await phone.getByRole("button", { name: "Menu" }).click(); await phone.getByRole("button", { name: "Sign out" }).click(); await phone.getByText("You're signed out.").waitFor(); step("signing out closes it");
+  // Password-only sign-in, for building: a second copy of the app that names one account.
+  await pg.exec("RESET ROLE"); await pg.query("INSERT INTO gradepath.platform_staff(user_id, level, created_at, updated_at) VALUES ($1, 'super', 0, 0)", [people["head@school.example"].id]); await pg.exec("SET ROLE gradepath_app");
+  const easy = createAdminApp(adminSettings({ GRADEPATH_ADMIN_KEY: randomBytes(32).toString("base64url"), GRADEPATH_ADMIN_PASSWORD_ONLY: "head@school.example" }), { database: db, core: createDatabase(":memory:"), now }).server;
+  const solo = await open(await listen(easy), { viewport: { width: 360, height: 780 } });
+  await solo.getByLabel("Email").fill("head@school.example"); await solo.getByLabel("Password").fill(PASSWORD); await shot(solo, "admin-password-only-sign-in"); await solo.getByRole("button", { name: "Sign in", exact: true }).click();
+  await solo.getByText("Phone codes are off for your account").waitFor(); await settled(solo); await shot(solo, "admin-password-only"); assert.ok(await solo.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  shift += 16 * 60_000; await solo.goto(solo.url().split("#")[0] + "#staff"); await solo.getByLabel("Their GradePath email").fill("nobody@gp.example"); await solo.getByRole("button", { name: "Add", exact: false }).last().click();
+  const again = solo.getByRole("dialog"); await again.waitFor(); assert.equal(await again.getByLabel(/Code/).count(), 0); await again.getByLabel("Password").fill(PASSWORD); await again.getByRole("button", { name: "Confirm" }).click(); await again.waitFor({ state: "hidden" });
+  await solo.getByText("No account uses that email").waitFor(); easy.closeAllConnections(); easy.close(); step("a named account signs in and confirms with its password alone");
 } catch (error) { problems.push(error.stack); }
 await browser.close(); for (const s of [site, admin]) { s.closeAllConnections(); s.close(); }
 if (problems.length) { console.error("\nProblems:\n" + problems.join("\n")); process.exit(1); }

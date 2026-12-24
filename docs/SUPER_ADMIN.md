@@ -67,6 +67,7 @@ Order matters: **migrations 016 to 019 go in before this code is deployed.** The
 | `GRADEPATH_ADMIN_URL` | This app's own https address. Added 24 Dec 2026 |
 | `GRADEPATH_ADMIN_KEY` | 32 random bytes in base64url. It locks the authenticator secrets; if it is lost, everyone must set up again |
 | `GRADEPATH_ADMIN_SETUP_CODE` | At least 16 random characters, for the first sign-in only. Remove it afterwards |
+| `GRADEPATH_ADMIN_PASSWORD_ONLY` | Optional, **for building only**. The email of a staff account that may sign in with its password alone until it adds a phone. Leave it out to need phone codes from everyone. **Remove it before launch** |
 | `PUBLIC_URL` | The student site's address, for the health check and reset links. Added 24 Dec 2026 |
 | `RESEND_API_KEY`, `MAIL_FROM` | Optional; the same as the student site |
 | `PAYSTACK_SECRET_KEY` | Optional; test key only |

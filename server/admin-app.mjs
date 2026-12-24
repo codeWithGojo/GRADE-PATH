@@ -13,7 +13,7 @@ import { createInstitutionBilling } from "./institution-billing.mjs";
 import { createMailer } from "./mailer.mjs";
 import { createPlatform } from "./platform.mjs";
 import { createSupport } from "./support.mjs";
-import { createAdminAuth, isStaff } from "./admin-auth.mjs";
+import { createAdminAuth, staffCheck } from "./admin-auth.mjs";
 import { createOffice } from "./admin-office.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -35,7 +35,8 @@ export function adminSettings(env = process.env) {
   const base = settings(env), url = env.GRADEPATH_ADMIN_URL ? new URL(env.GRADEPATH_ADMIN_URL).origin : "";
   if (url && !url.startsWith("https://") && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(url)) throw new Error("GRADEPATH_ADMIN_URL must use https.");
   if (url && url === base.publicOrigin) throw new Error("Super Admin needs its own address, not the student site's.");
-  return { ...base, adminOrigin: url, adminKey: env.GRADEPATH_ADMIN_KEY?.trim() || "", setupCode: env.GRADEPATH_ADMIN_SETUP_CODE?.trim() || "", siteUrl: base.publicOrigin };
+  return { ...base, adminOrigin: url, adminKey: env.GRADEPATH_ADMIN_KEY?.trim() || "", setupCode: env.GRADEPATH_ADMIN_SETUP_CODE?.trim() || "",
+    passwordOnly: (env.GRADEPATH_ADMIN_PASSWORD_ONLY || "").toLowerCase().split(",").map(e => e.trim()).filter(e => e.includes("@")), siteUrl: base.publicOrigin };
 }
 
 async function readJson(request, limit = 20_000) {
@@ -48,8 +49,8 @@ async function readJson(request, limit = 20_000) {
 
 /* database: a Drizzle Postgres database as the restricted app role. core: the same database for one-time links (postgres.mjs). */
 export function createAdminApp(config, { database, core, fetcher = globalThis.fetch, now = () => Date.now() }) {
-  const tenancy = createTenancy(database, { now, isPlatform: isStaff }), kit = createKit(tenancy, { now }), mailer = createMailer(config.mail ?? {}, fetcher);
-  const auth = createAdminAuth(tenancy, { key: config.adminKey, setupCode: config.setupCode, now });
+  const tenancy = createTenancy(database, { now, isPlatform: staffCheck(config.passwordOnly) }), kit = createKit(tenancy, { now }), mailer = createMailer(config.mail ?? {}, fetcher);
+  const auth = createAdminAuth(tenancy, { key: config.adminKey, setupCode: config.setupCode, passwordOnly: config.passwordOnly, now });
   const billing = createInstitutionBilling(tenancy, config.payment, fetcher, { mailer, now }), centres = createCentres(kit, { limits: billing.limits });
   const office = createOffice(tenancy, { mailer, siteUrl: config.siteUrl, fetcher, payment: config.payment, now }), platform = createPlatform(tenancy, { now }), support = createSupport(tenancy, { now });
 
@@ -92,7 +93,7 @@ export function createAdminApp(config, { database, core, fetcher = globalThis.fe
   const cookieName = secure => secure ? "__Host-gp_admin" : "gp_admin";
   const cookie = (token, secure) => cookieName(secure) + "=" + token + "; Path=/; HttpOnly; SameSite=Strict; Max-Age=" + (token ? 8 * 3600 : 0) + (secure ? "; Secure" : "");
   const tokenOf = request => (request.headers.cookie || "").split(";").map(c => c.trim()).find(c => /^(__Host-)?gp_admin=/.test(c))?.split("=")[1] || "";
-  const me = p => ({ email: p.email, level: p.level, parts: ["overview", "schools", "decide", "users", "support", "announcements", "centres", "billing", "activity", "health", "settings", "staff"].filter(part => allowed(p, part)), expiresAt: p.expiresAt });
+  const me = p => ({ email: p.email, level: p.level, phone: p.phone, parts: ["overview", "schools", "decide", "users", "support", "announcements", "centres", "billing", "activity", "health", "settings", "staff"].filter(part => allowed(p, part)), expiresAt: p.expiresAt });
 
   async function handle(request, response) {
     for (const [name, value] of Object.entries(ADMIN_HEADERS)) response.setHeader(name, value);
