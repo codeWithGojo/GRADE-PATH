@@ -2,16 +2,17 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: search built, paused at the usage limit (24 Dec 2026)
-- **Branch:** `feat/phase-12-global-search`, cut from `feat/phase-11-document-centre` (not merged either). No database change of its own, but it needs migration 026, like phase 11.
-- **Done:** Ctrl+K in School Box online (pages, students, staff, guardians, applications, classes, programmes, courses, invoices and receipts, documents) and in GradePath Student (pages and study-note topics).
-  `server/search.mjs`, `finder.js`, `test/search.test.mjs`, `scripts/e2e-search.mjs`. It is off during a mock or exam. People without staff access find colleagues by sign-in name, because the database keeps staff files private.
-- **Checked:** 400 site tests, build, lint before the last small fixes, `scripts/e2e-search.mjs`. **Not checked:** the other 12 browser scripts since this change, speed with 20,000 rows, opening results other than a student in a browser.
-- **Exact next step:** run lint and all browser scripts; time search with 20,000 rows; write `docs/SEARCH.md`; give the search field the same border as other fields; update `docs/MASTER_PROMPT_AUDIT.md`.
-- **Then, asked for by the owner:** (1) noticed issues: slow billing for big schools, no notice to parents when a document is shared, "under Records" wording on Student profiles, wide filters in Document Centre;
-  (2) apply the owner's design list (basics, layout, usability, feedback, mobile, PC, accessibility) and the seven pictures to School Box, teacher, student and parent pages: spacing 4/8/16/24/48, one typeface with 2 or 3 weights,
-  neutral base with one accent (keep GradePath red or the school's colour), softer shadows, one radius family, icons only for recognition, everything on a grid. Not started.
-- **Open question:** 026 has not been rehearsed on Neon; the owner has not said yes.
+## Latest checkpoint: search, the noticed issues, and one design everywhere (24 Dec 2026)
+- **Branch:** `feat/phase-12-global-search`, cut from `feat/phase-11-document-centre`. Pushed, not merged. No database change of its own, but it needs migration 026; production is at 025.
+- **Done:** search (`docs/SEARCH.md`). Billing 2,000 students takes 14 s instead of 50 s. Parents are told when a document is shared. Page names in help text match the menu.
+  The owner's design list and seven pictures applied to School Box online, teacher, student and parent pages: rules and what is not done in `docs/DESIGN.md`.
+- **Found and fixed on the way:** choosing another class threw away typed scores without asking; the answer to Save showed out of sight on long pages; the search script crashed when the shared code didn't arrive on a weak network;
+  sort arrows were read aloud by screen readers.
+- **Checked:** 405 site tests, 87 School Box tests (1 skipped: it needs a display), lint, build, all 14 browser scripts (`e2e-design.mjs` is new). `e2e-pages` failed once in the last full round, for the weak-network reason above; it passes since the fix.
+- **Not checked:** 026 on Neon; search with 20,000 rows; the design with real users.
+- **Exact next step:** the owner looks at the new design. Then, each with the owner's yes: rehearse 026 on the Neon copy, back up and apply it to production (the branch limit is full, so an old backup has to go), merge phases 11 and 12.
+  After that, the next gap in `docs/MASTER_PROMPT_AUDIT.md` is bulk import and export.
+- **Open question:** the owner has not said yes to rehearsing 026.
 
 ## Earlier checkpoint: Document Centre built (24 Dec 2026)
 - **Branch:** `feat/phase-11-document-centre`, cut from `feat/phase-10-approval-centre`. Pushed, not merged. The code needs migration 026; production is at 025.

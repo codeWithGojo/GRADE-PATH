@@ -2,6 +2,7 @@
    notes) and School Box online (its pages and the school's records). It only shows what it is given: the server decides what a person may see. */
 (function () {
   "use strict";
+  if (!window.GradePathKit) return; // the shared code did not arrive (a weak network): the page works, without search
   const { h } = window.GradePathKit;
   const mac = /Mac|iPhone|iPad/.test(navigator.platform || ""), KEYS = (mac ? "⌘" : "Ctrl") + " K";
 

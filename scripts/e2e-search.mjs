@@ -18,4 +18,5 @@ await page.keyboard.press("Control+k"); await page.locator("#finder-input").fill
 const phone = await open(null, "/workspace", { viewport: { width: 375, height: 812 } }); await phone.locator("[data-finder]").click(); await phone.locator("#finder-input").fill("nutrition");
 await phone.getByRole("option").first().waitFor(); await shot(phone, "search-student-phone"); await overflow(phone, "student search"); await phone.getByRole("option").first().click();
 await phone.waitForFunction(() => !document.getElementById("topics").hidden && document.querySelector(".note h2")); step("a study topic is found on a phone");
+const weak = await open(null, "/workspace"); await weak.route("**/workspace-kit.js", r => r.abort()); await weak.reload(); await weak.locator("#cgpa-calculator, #overview").first().waitFor(); await weak.waitForTimeout(300); assert.equal(await weak.locator("[data-finder]").isVisible(), false); step("a page still opens when the shared code doesn't arrive");
 await finish("Search works in School Box and GradePath Student.");
