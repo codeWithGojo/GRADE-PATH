@@ -9,10 +9,11 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Found and fixed on the way:** choosing another class threw away typed scores without asking; the answer to Save showed out of sight on long pages; the search script crashed when the shared code didn't arrive on a weak network;
   sort arrows were read aloud by screen readers.
 - **Checked:** 405 site tests, 87 School Box tests (1 skipped: it needs a display), lint, build, all 14 browser scripts (`e2e-design.mjs` is new). `e2e-pages` failed once in the last full round, for the weak-network reason above; it passes since the fix.
-- **Not checked:** 026 on Neon; search with 20,000 rows; the design with real users.
-- **Exact next step:** the owner looks at the new design. Then, each with the owner's yes: rehearse 026 on the Neon copy, back up and apply it to production (the branch limit is full, so an old backup has to go), merge phases 11 and 12.
+- **Rehearsed (24 Dec 2026):** 026 on the Neon copy, all good (`docs/RELEASE_026.md`). Production is still at 025.
+- **Not checked:** search with 20,000 rows; the design with real users.
+- **Exact next step:** the owner looks at the new design. Then, each with the owner's yes: delete the old backup `pre-014-20261223` to make room, back up and apply 026 to production, merge phases 11 and 12.
   After that, the next gap in `docs/MASTER_PROMPT_AUDIT.md` is bulk import and export.
-- **Open question:** the owner has not said yes to rehearsing 026.
+- **Open question:** may `pre-014-20261223` be deleted, and 026 applied to production after a new backup?
 
 ## Earlier checkpoint: Document Centre built (24 Dec 2026)
 - **Branch:** `feat/phase-11-document-centre`, cut from `feat/phase-10-approval-centre`. Pushed, not merged. The code needs migration 026; production is at 025.
