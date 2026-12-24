@@ -69,7 +69,7 @@
 #tutor-form { display: grid; gap: 12px; }
 #tutor-form > .field textarea { border-radius: 16px; min-height: 84px; resize: vertical; }
 #pal-options { border-block: 1px solid var(--line); padding-block: 4px; }
-#pal-options > summary { min-height: 44px; align-content: center; color: var(--muted); font-size: var(--text-sm); }
+#pal-options > summary { min-height: 48px; align-content: center; color: var(--muted); font-size: var(--text-sm); }
 #pal-options[open] > .fields { margin-top: 12px; }
 #tutor-answer { border-radius: var(--radius-lg); background: var(--surface-2); border-left: 3px solid var(--accent); padding: 16px; margin-top: 16px; }
 

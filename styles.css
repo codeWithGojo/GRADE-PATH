@@ -672,7 +672,7 @@ body:has(:is(#exam, #myschool):not([hidden]) .exam-live .cbt-question) :is(.work
 }
 
 /* Search box (finder.js) */
-.find-button { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; } .find-button[hidden] { display: none; }
+.find-button { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; } .find-button[hidden] { display: none; }
 .find-button kbd { font: inherit; font-size: var(--text-xs); opacity: .75; }
 .sb-rail .find-button { width: 100%; margin-bottom: 16px; }
 @media (max-width: 899px) { .find-button kbd { display: none; } .sb-rail .find-button { width: auto; margin: 0; } }
@@ -690,15 +690,21 @@ body:has(:is(#exam, #myschool):not([hidden]) .exam-live .cbt-question) :is(.work
 strong, b, th { font-weight: 600; }
 .help, .secondary, .ws p, .notice p { max-width: 75ch; }
 /* The study site's menu: search on its own line under the name, in the menu's colours. */
-.sidebar .find-button { min-height: 44px; color: var(--chrome-ink); background: transparent; border-color: var(--chrome-line); } .sidebar .find-button:hover { background: var(--chrome-2); border-color: var(--chrome-muted); }
+.sidebar .find-button { color: var(--chrome-ink); background: transparent; border-color: var(--chrome-line); } .sidebar .find-button:hover { background: var(--chrome-2); border-color: var(--chrome-muted); }
 @media (min-width: 900px) { .sidebar-top { flex-wrap: wrap; } .sidebar .find-button { flex: 1 0 100%; } }
 #pp-main { display: grid; gap: 16px; } #pp-main[hidden] { display: none; } #pp-main > * { margin: 0; } #pp-main > h2, #pp-main > .section-head { margin-top: 16px; } #pp-pending:empty { display: none; }
 /* One height for every one-line field, so labels in a row line up. */
 .field :is(select:not([multiple]), input:not([type="file"], [type="checkbox"], [type="radio"], [type="range"], [type="color"])) { height: 48px; padding-block: 8px; }
+/* The answer to a button stays in view on a long page, above the Save bar on a phone. */
+#sa-status:not(:empty) { position: sticky; bottom: 8px; z-index: 3; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--shadow-2); }
+@media (max-width: 640px) { #sa-status:not(:empty) { bottom: 80px; } }
+.ws-save > .status { margin: 0; } .ws-save > .status:empty { display: none; } .ws-save > .status:not(:empty) { flex-basis: 100%; }
 #ac-bands { table-layout: fixed; } #ac-bands input { width: 100%; min-width: 0; }
 .sa-section > .ws-more:first-of-type { border-top: 0; padding-top: 0; } #sa-school > .field + .sa-section { margin-top: 8px; }
-@media (max-width: 640px) { .ws-save { flex-wrap: nowrap; } .ws-save button { padding-inline: 8px; } .sb-cards td > input { width: 100%; } .sb-cards td:last-child:has(> input) { padding-top: 4px; } #ac-bands { min-width: 480px; } }
+@media (max-width: 640px) { .ws-save button { padding-inline: 8px; } .sb-cards td > input { width: 100%; } .sb-cards td:last-child:has(> input) { padding-top: 4px; } #ac-bands { min-width: 480px; } }
 /* Fingers need more room than a mouse. */
 @media (pointer: coarse) {
   button, .button, .field input, .field select, .ws-check, .check, summary, .ws-list a, .text-button { min-height: 48px; }
+  :root body :is(button, .button, select, summary, footer a, nav a, input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="hidden"])) { min-height: 48px; }
+  :root body footer :is(nav a, li a) { min-height: 48px; display: inline-flex; align-items: center; }
 }

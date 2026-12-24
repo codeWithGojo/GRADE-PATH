@@ -115,9 +115,9 @@
     if (classId) {
       const sheet = await api("attendance?classId=" + classId + "&date=" + on).catch(error => { panel.append(h("p", { className: "notice" }, error.message)); return null; });
       if (sheet) {
-        const marks = markTable(sheet.students, "Register for " + sheet.className);
-        panel.append(h("p", { className: "help" }, sheet.taken ? "Saved " + when(sheet.savedAt) + ". Save again to correct it." : "Not taken yet. Guardians are told about an absence once."), marks.el, h("div", { className: "actions ws-save" }, button("Mark the rest present", marks.fill),
-          button("Save register", e => act(line, () => api("attendance", "POST", { classId, date: on, marks: marks.read("studentId") }).then(x => { marks.saved(); return x; }), r => r.saved + " saved, " + r.absent + " absent" + (r.notified ? ", " + r.notified + " guardians told." : "."), e.currentTarget), "primary")));
+        const marks = markTable(sheet.students, "Register for " + sheet.className), said = status(), state = h("p", { className: "help" }, sheet.taken ? "Saved " + when(sheet.savedAt) + ". Save again to correct it." : "Not taken yet. Guardians are told about an absence once.");
+        panel.append(state, marks.el, h("div", { className: "actions ws-save" }, button("Mark the rest present", marks.fill),
+          button("Save register", e => act(said, () => api("attendance", "POST", { classId, date: on, marks: marks.read("studentId") }).then(x => { marks.saved(); state.textContent = "Saved. Save again to correct it."; return x; }), r => r.saved + " saved, " + r.absent + " absent" + (r.notified ? ", " + r.notified + " guardians told." : "."), e.currentTarget), "primary"), said.el));
         const report = await api("attendance-report?classId=" + classId);
         panel.append(more("This term's record", table([["Name", s => s.fullName], ["Days", s => s.days, { num: 1 }], ["Present", s => s.present, { num: 1 }], ["Absent", s => s.absent, { num: 1 }], ["Late", s => s.late, { num: 1 }], ["Rate", s => percent(s.rate), { num: 1 }]], report.students)));
       }
@@ -127,8 +127,8 @@
       panel.append(more("Every class on " + date(on), table([["Class", c => c.className], ["Register", c => c.taken ? "Taken" : "Not taken"], ["Present", c => c.taken ? c.present + " of " + c.marked : "–"], ["Rate", c => percent(c.rate)]], summary.classes)));
     }
     if (staffToo) {
-      const staff = await api("staff-attendance?date=" + on), marks = markTable(staff.staff, "Staff register");
-      panel.append(more("Staff register", marks.el, h("div", { className: "actions" }, button("Mark the rest present", marks.fill), button("Save staff register", e => act(line, () => api("staff-attendance", "POST", { date: on, marks: marks.read("userId") }).then(x => { marks.saved(); return x; }), r => r.saved + " saved.", e.currentTarget), "primary"))));
+      const staff = await api("staff-attendance?date=" + on), marks = markTable(staff.staff, "Staff register"), said = status();
+      panel.append(more("Staff register", marks.el, h("div", { className: "actions" }, button("Mark the rest present", marks.fill), button("Save staff register", e => act(said, () => api("staff-attendance", "POST", { date: on, marks: marks.read("userId") }).then(x => { marks.saved(); return x; }), r => r.saved + " saved.", e.currentTarget), "primary"), said.el)));
     }
   }
 

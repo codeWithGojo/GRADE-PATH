@@ -77,7 +77,7 @@
 
   let errors = 0;
   /* Something typed into a form on screen and not saved yet. */
-  const unsaved = () => [...document.querySelectorAll("[data-unsaved]")].some(f => f.getClientRects().length);
+  const unsaved = () => [...document.querySelectorAll("[data-unsaved], .ac-score[data-dirty='1']")].some(f => f.getClientRects().length);
   window.addEventListener("beforeunload", event => { if (unsaved()) event.preventDefault(); });
   /* Grey bars for a page that is still loading. */
   const skeleton = () => h("div", { className: "ws-skeleton", "aria-hidden": "true" }, Array.from({ length: 7 }, () => h("i")));

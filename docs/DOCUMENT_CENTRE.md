@@ -26,7 +26,7 @@ Templates need `documents.manage`. Owner, principal and administrator have all t
 - Graduated students and people who have left can't open My school, so they need paper or a PDF.
 - The badge is the school's current one, not the one at the time of issue. Every other part of a document is kept.
 - There is no public page where someone else can check that a printed document is genuine.
-- A student gets a notice when a document is shared; a parent doesn't. Nothing is emailed.
+- A student gets a notice when a document is shared, and so do the parents when the Parent Portal is on. Parents who want emails get one too, once the email service has its key.
 - An owner who is the school's only administrator can't issue a letter about themselves.
 
 ## Tests

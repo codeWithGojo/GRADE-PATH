@@ -21,6 +21,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Phase 9: double-entry accounting | Built and tested on `feat/phase-9-accounting` (migration 025); live since 24 Dec, for schools once school accounts are on | `docs/ACCOUNTING.md`, `docs/RELEASE_025.md` |
 | Phase 10: Approval Centre | Live since 24 Dec 2026, no database change; school accounts off | `docs/APPROVAL_CENTRE.md` |
 | Phase 11: Document Centre | Built and tested on `feat/phase-11-document-centre` (migration 026); not merged, 026 not in production | `docs/DOCUMENT_CENTRE.md` |
+| Phase 12: search, and one design everywhere | Built and tested on `feat/phase-12-global-search`; not merged, needs 026 | `docs/SEARCH.md`, `docs/DESIGN.md` |
 | Phase 7: release | Released 24 Dec 2026; a real sign-in is still to be checked | `docs/RELEASE_020_023.md`, `docs/COMPLETION_REPORT.md` |
 
 ## Study notes, School Box 0.3.2, GradePath Student and school branding (branch `feat/study-notes`, merged and live)
