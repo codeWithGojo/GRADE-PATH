@@ -151,13 +151,18 @@
     return h("div", { className: "notice ws-code" }, h("strong", {}, title), h("code", {}, code), button("Copy", event => act(line, () => navigator.clipboard.writeText(code), "Copied.", event.currentTarget)), h("p", { className: "help" }, note), line.el);
   }
 
-  /* Runs `load` when the page is on screen and the session is known, and again after signing in or out. */
+  /* Runs `load` when the page is on screen and the session is known, and again after signing in or out.
+     The session is also announced when a lost connection returns. That must not redraw a page someone is using, such as a mock being written. */
   function onPage(page, load, { session = true } = {}) {
     const section = document.getElementById(page);
-    let done = false;
-    const ready = () => { if (section && !section.hidden && !done && location.protocol !== "file:") { done = true; load(); } };
+    let done = false, who, offline = false;
+    const ready = () => { if (section && !section.hidden && !done && location.protocol !== "file:") { done = true; offline = !navigator.onLine; load(); } };
     // Public pages (applying, sitting an exam) must not redraw while someone is using them.
-    if (session) window.addEventListener("gradepath-session", () => { done = false; ready(); });
+    if (session) window.addEventListener("gradepath-session", event => {
+      const id = event.detail?.account?.id ?? null;
+      if (done && !offline && (id === who || event.detail?.online === false)) return;
+      who = event.detail?.online === false ? undefined : id; done = false; ready();
+    });
     if (section) new MutationObserver(ready).observe(section, { attributes: true, attributeFilter: ["hidden"] });
     ready();
   }
