@@ -2,7 +2,15 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: school accounting built (24 Dec 2026)
+## Latest checkpoint: links open the right page (24 Dec 2026)
+- **Branch:** `fix/mode-links`, cut from `feat/phase-9-accounting` (whose code is live). Pushed, not merged. No database change.
+- **Done:** `/exam-prep` and `/school-results` open in Secondary mode, `/cgpa-calculator` and `/final-year-projects` in University mode, whatever was chosen before. Which page
+  belongs to which mode is now in `routes.js` only. Following a link saves nothing for a new visitor; the mode buttons work as before.
+- **Checked:** 373 site tests, lint, build, all 10 browser scripts (the pages script now opens these links as a new visitor, goes back, and switches mode).
+- **Exact next step:** with the owner's yes, merge into `main` and check the live links. Then the Approval Centre (`docs/MASTER_PROMPT_AUDIT.md`) on a new branch.
+- **Waiting for the owner:** a real sign-in on both sites, and that Super Admin's Health shows 25.
+
+## Earlier checkpoint: school accounting built (24 Dec 2026)
 - **Branch:** `feat/phase-9-accounting`, cut from `feat/phase-8-membership-privacy`. Merged into `main` (`a5b51dd`) and live. The production database is at 025.
 - **Done:** migration 025, `server/accounting.mjs`, `accounting-ui.js`: books that write themselves from the school's money records, journals with a second person,
   four statements, closing and reopening. Optional module, off until the owner opens the books. New role: Bookkeeper. Details and limits: `docs/ACCOUNTING.md`.
@@ -13,9 +21,6 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Trap handled:** in SQL, a missing value compared with a list is neither true nor false; journals between two school-made accounts were refused until that was covered.
 - **Seen, not changed:** billing is one student at a time, so 2,000 students in one go takes about 28 s here, with or without accounting.
 - **Live (24 Dec 2026):** both deployments completed and checked (`docs/RELEASE_025.md`).
-- **Found, not changed (older than this release):** `/exam-prep` opens the CGPA page for a new visitor, because a first visit starts in University mode and `page()` in `app.js`
-  only allows that page in Secondary mode. A shared or searched link to exam preparation therefore lands on the wrong page. `/school-results` follows the same rule.
-- **Exact next step:** the owner signs in on both sites and checks Health shows 25. Then fix the `/exam-prep` link, or start the Approval Centre (`docs/MASTER_PROMPT_AUDIT.md`), on a new branch.
 
 ## Earlier checkpoint: memberships and accounts made private (24 Dec 2026)
 - **Branch:** `feat/phase-8-membership-privacy`, cut from `feat/phase-7-release`. Merged into `main` and live.
