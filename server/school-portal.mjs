@@ -197,12 +197,19 @@ export function createPortal(kit, { look, jamb, documents, guardians, academics,
     }
     return { students: list };
   }
-  const self = (user, studentId) => withSelf(user, studentId, async (tx, s) => ({ student: { id: s.id, fullName: s.fullName }, school: s.school, look: await look.forStudents(tx, s.schoolId), ...await record(tx, s.id), terms: await publishedTerms(tx, s.id, s.schoolId) }));
-  const selfCard = (user, studentId, termId) => withSelf(user, studentId, async (tx, s) => {
-    const card = await academics.publishedCardIn(tx, s.schoolId, s.id, String(termId || ""));
+  /* A position compares the whole class, and a student's own session can't read classmates (migration 023): it would always say 1st of 1.
+     So once withSelf has confirmed who is asking, the school works the card out, and only this student's own line is returned. */
+  const asSchool = (schoolId, work) => tenancy.withContext({ schoolId, portal: true }, work);
+  async function self(user, studentId) {
+    const { schoolId, ...own } = await withSelf(user, studentId, async (tx, s) => ({ schoolId: s.schoolId, student: { id: s.id, fullName: s.fullName }, school: s.school, look: await look.forStudents(tx, s.schoolId), ...await record(tx, s.id) }));
+    return { ...own, terms: await asSchool(schoolId, tx => publishedTerms(tx, own.student.id, schoolId)) };
+  }
+  async function selfCard(user, studentId, termId) {
+    const s = await withSelf(user, studentId, (tx, found) => found);
+    const card = await asSchool(s.schoolId, tx => academics.publishedCardIn(tx, s.schoolId, s.id, String(termId || "")));
     if (!card) throw new AppError(404, "This report card isn't published yet.");
     return { ...card, subjects: card.subjects.map(({ highest, lowest, ...subject }) => subject) };
-  });
+  }
   const selfDocuments = (user, studentId, id) => withSelf(user, studentId, (tx, s) => documents.shared(tx, s.schoolId, { studentId: s.id }, id));
   const selfMock = (user, studentId, mockId) => withSelf(user, studentId, (tx, s) => jamb.open(tx, s, mockId));
   const sitMock = (user, studentId, mockId, input) => withSelf(user, studentId, (tx, s) => jamb.sit(tx, s, user, mockId, input));

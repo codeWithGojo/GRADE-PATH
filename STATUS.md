@@ -29,6 +29,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Phase 17: "under review" step for new schools | Built and tested on `feat/phase-17-school-review` (migration 029); live since 24 Dec 2026 | `docs/SUPER_ADMIN.md` |
 | Phase 18: faster loading on slow connections | Built and tested on `feat/phase-18-faster-loading`; live since 24 Dec 2026 | `docs/PAGE_LOADING.md` |
 | Phase 19: School Box and GradePath Student 0.3.3 for Windows | Released 24 Dec 2026 with tag `school-box-v0.3.3` | `docs/STUDENT_APP_AND_BRANDING.md` |
+| Phase 20: practice school for trying School Box online, and the right class position on a student's own page | Built and tested on `feat/phase-20-practice-school`; not merged, not live | `docs/SCHOOL_BOX_ONLINE.md` |
 | Phase 7: release | Released 24 Dec 2026; a real sign-in is still to be checked | `docs/RELEASE_020_023.md`, `docs/COMPLETION_REPORT.md` |
 
 ## Study notes, School Box 0.3.2, GradePath Student and school branding (branch `feat/study-notes`, merged and live)

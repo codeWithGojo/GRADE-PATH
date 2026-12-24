@@ -2,7 +2,15 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: School Box and GradePath Student 0.3.3 (24 Dec 2026)
+## Latest checkpoint: a practice school, and the position students see (24 Dec 2026)
+- **Branch:** `feat/phase-20-practice-school`, cut from `feat/phase-19-windows-0.3.3`. Committed, not pushed (Vercel's deployment limit), not merged, not live. No database change.
+- **Done:** `TRY-SCHOOL.cmd` (or `npm run try-school`) starts a made-up school in memory on this PC only, with one button each for the owner, teacher, bursar, student and parent (`docs/SCHOOL_BOX_ONLINE.md`).
+- **Found and fixed on the way:** since migration 023 a student's own page and report card worked out the class position and class average from that student alone, so everyone saw "1st of 1". The school and parents saw the right figures. No school was affected: school accounts are off.
+- **Checked:** 447 site tests (1 new, fails without the fix), lint, build, 3 browser scripts, every page for the owner, teacher and bursar in the practice school, and register, publish, student and parent there.
+- **Exact next step:** after about 22:10 UTC on 25 Dec 2026, with the owner's yes, merge into `main`, push once, and check the live sites.
+- **Open question:** put the position fix live when Vercel allows it?
+
+## Earlier checkpoint: School Box and GradePath Student 0.3.3 (24 Dec 2026)
 - **Branch:** `feat/phase-19-windows-0.3.3`. Merged (`main` = `cc399b0`); tag `school-box-v0.3.3`, published 24 Dec 2026. Only the version changed; the release brings the installed apps up to date with `main`.
 - **Checked:** all School Box tests, and the desktop window test that is normally skipped. The startup test ran out of its 15 s once with three groups running together, then passed alone three times and with its group. Both apps were packaged here and opened; the Study room was tried with the real site. GitHub's release run passed. The real updater on 0.3.2 finds 0.3.3 for each app, and 0.3.3 finds nothing newer.
 - **Not checked:** installing the published files, or an installed 0.3.2 updating itself.
