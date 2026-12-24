@@ -91,7 +91,7 @@ export function createJamb(kit) {
     return {
       sat: done.length, average: mean(done.map(outOf400)), highest: done.length ? Math.round(Math.max(...done.map(outOf400))) : null, over200: done.filter(s => outOf400(s) >= 200).length,
       classes: [...classes.values()].map(c => ({ className: c.className, sat: c.scores.length, average: mean(c.scores), highest: Math.round(Math.max(...c.scores)), subjects: averages(c.subjects) })).sort((a, b) => b.average - a.average),
-      subjects: averages(subjects), weakTopics: [...topics.values()].filter(t => t.total >= 10).map(t => ({ subject: t.subject, topic: t.topic, percent: Math.round(t.correct / t.total * 100), answers: t.total })).sort((a, b) => a.percent - b.percent).slice(0, 10)
+      subjects: averages(subjects), weakTopics: [...topics.values()].filter(t => t.total >= 10).map(t => ({ subject: t.subject, topic: t.topic, percent: Math.round(t.correct / t.total * 100), answers: t.total })).filter(t => t.percent < 60).sort((a, b) => a.percent - b.percent).slice(0, 10)
     };
   }
 

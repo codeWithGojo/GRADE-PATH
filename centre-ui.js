@@ -128,12 +128,12 @@
 
   /* ================= Exam hall ================= */
   const hall = document.getElementById("exam-body");
-  let code = "", timer = null, saver = null;
+  let code = "", screen = null;
   const remember = value => { try { value ? sessionStorage.setItem("gradepath-exam", value) : sessionStorage.removeItem("gradepath-exam"); } catch { /* private mode: a refresh asks for the code again */ } };
   const pendingKey = () => "gradepath-exam-wait-" + code.slice(0, 5);
 
   async function openHall() {
-    clearInterval(timer); clearInterval(saver);
+    screen?.stop();
     try { code = sessionStorage.getItem("gradepath-exam") || ""; } catch { code = ""; }
     if (code) { try { await enter(code); return; } catch (error) { if (error.status !== 0) remember(""); } }
     const slug = (new URLSearchParams(location.search).get("centre") || "").toLowerCase(), result = h("div", {}), nodes = [];
@@ -160,59 +160,14 @@
   }
 
   function finished(v) {
-    clearInterval(timer); clearInterval(saver); remember("");
-    try { localStorage.removeItem(pendingKey()); } catch { /* ignore */ }
+    remember("");
     hall.replaceChildren(h("section", { className: "card" }, h("h2", { tabIndex: -1 }, "Exam submitted"), h("p", {}, v.candidate + " · " + v.exam + " · " + v.reference), v.maxScore ? stats([["Your score", v.score + " / " + v.maxScore], ...v.subjects.map(s => [s.name, s.score + " / 100"])]) : h("p", {}, "Your answers are safe. The centre will give you your result."), h("p", { className: "help" }, "You can leave this computer now."), button("Done", openHall)));
     hall.querySelector("h2").focus();
   }
 
-  /* Question text with maths and underlining. richHtml escapes everything else, so a question can't carry code. */
-  const rich = (tag, props, text) => { const el = h(tag, props); el.innerHTML = window.GradePathBank.richHtml(text); return el; };
-
   function write(v) {
-    clearInterval(timer); clearInterval(saver);
-    const list = v.subjects.flatMap(s => s.questions.map((q, i) => ({ ...q, subject: s.name, n: i + 1, of: s.questions.length }))), answers = { ...v.answers };
-    let at = 0, waiting = {}, sending = false, submitting = false, ends = performance.now() + v.leftMs;
-    try { waiting = JSON.parse(localStorage.getItem(pendingKey()) || "{}"); } catch { waiting = {}; }
-    for (const id of Object.keys(waiting)) { if (!list.some(q => q.id === id)) delete waiting[id]; else if (waiting[id] === null) delete answers[id]; else answers[id] = waiting[id]; }
-    const clock = h("span", { className: "cbt-timer", role: "timer", "aria-label": "Time left" }), saved = h("span", { className: "cbt-save", role: "status" }), line = status(), question = h("section", { className: "cbt-question", tabIndex: -1, "aria-live": "off" }), grid = h("div", { className: "cbt-grid", role: "group", "aria-label": "Questions" });
-    const keep = () => { try { Object.keys(waiting).length ? localStorage.setItem(pendingKey(), JSON.stringify(waiting)) : localStorage.removeItem(pendingKey()); } catch { /* storage full: still held in memory */ } };
-    const note = () => { const n = Object.keys(waiting).length; saved.textContent = n ? n + (n === 1 ? " answer" : " answers") + " waiting to send" : "All answers saved"; saved.dataset.state = n ? "error" : ""; };
-    async function send(submit = false) {
-      if (sending) return submit ? new Promise(resolve => setTimeout(resolve, 400)).then(() => send(true)) : undefined;
-      const batch = { ...waiting };
-      sending = true;
-      try {
-        const r = await call("/exam/save", "POST", { code, answers: batch, submit });
-        for (const [id, choice] of Object.entries(batch)) if (waiting[id] === choice) delete waiting[id];
-        keep(); note();
-        if (r.finished) { finished(r); return r; }
-        ends = performance.now() + r.leftMs; line.say("");
-        return r;
-      } catch (error) {
-        note();
-        if (submit) throw error;
-        line.say(error.status === 0 ? "No connection. Keep going: your answers are kept on this computer and sent when it returns." : error.message, "error");
-        return undefined;
-      } finally { sending = false; }
-    }
-    function choose(q, index) { answers[q.id] = index; waiting[q.id] = index; keep(); note(); draw(); question.querySelector('[aria-checked="true"]').focus({ preventScroll: true }); clearTimeout(write.soon); write.soon = setTimeout(send, 900); }
-    function draw(focus) {
-      const q = list[at];
-      question.replaceChildren(...[h("p", { className: "cbt-meta" }, q.subject + " · question " + q.n + " of " + q.of), q.passage ? h("details", { className: "cbt-passage", open: true }, h("summary", {}, "Passage"), rich("p", {}, typeof q.passage === "string" ? q.passage : q.passage.text || "")) : null, rich("p", { className: "cbt-stem" }, q.stem), q.image ? h("img", { className: "cbt-figure", src: q.image.src, alt: q.image.alt || "Diagram for this question" }) : null,
-        h("div", { className: "cbt-options", role: "radiogroup", "aria-label": "Answers" }, q.options.map((o, i) => h("button", { type: "button", className: "cbt-option", role: "radio", "aria-checked": String(answers[q.id] === i), onclick: () => choose(q, i) }, h("span", { className: "cbt-letter", "aria-hidden": "true" }, String.fromCharCode(65 + i)), rich("span", {}, o))))].filter(Boolean));
-      grid.replaceChildren(...list.map((x, i) => h("button", { type: "button", className: (answers[x.id] !== undefined ? "answered " : "") + (i === at ? "current" : ""), "aria-label": x.subject + " question " + x.n + (answers[x.id] !== undefined ? ", answered" : ", not answered"), "aria-current": i === at ? "true" : undefined, onclick: () => { at = i; draw(true); } }, String(x.n))));
-      if (focus) question.focus({ preventScroll: true });
-    }
-    const move = step => { at = Math.max(0, Math.min(list.length - 1, at + step)); draw(true); };
-    const submit = e => { const left = list.filter(q => answers[q.id] === undefined).length; if (submitting || !window.confirm((left ? left + (left === 1 ? " question has" : " questions have") + " no answer. " : "") + "Submit your exam? You can't change it after.")) return; submitting = true; act(line, () => send(true), "", e.currentTarget).finally(() => { submitting = false; }); };
-    hall.replaceChildren(h("div", { className: "cbt-screen" }, h("div", { className: "cbt-bar" }, h("strong", {}, v.candidate + " · seat " + v.seat), h("div", { className: "cbt-bar-end" }, saved, clock)), h("div", { className: "cbt-main" }, h("div", { className: "ws-stack" }, question, h("div", { className: "cbt-foot" }, button("Previous", () => move(-1)), button("Next", () => move(1)), button("Submit exam", submit, "primary")), line.el), h("div", { className: "cbt-side" }, grid))));
-    const show = () => { const left = Math.max(0, ends - performance.now()); clock.textContent = window.GradePathCBT.formatTime(left); clock.dataset.low = String(left < 300_000); if (left === 0 && !submitting) { submitting = true; send(true).catch(() => { line.say("Time is up. Your answers are kept here and will be sent when the connection returns.", "error"); }).finally(() => { setTimeout(() => { submitting = false; }, 5000); }); } };
-    hall.onkeydown = event => { if (event.ctrlKey || event.altKey || event.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName) || !hall.contains(question)) return; const a = window.GradePathCBT.keyAction(event.key); if (a?.type === "answer" && a.index < list[at].options.length) { event.preventDefault(); choose(list[at], a.index); } else if (a?.type === "next" || a?.type === "prev") { event.preventDefault(); move(a.type === "next" ? 1 : -1); } };
-    timer = setInterval(show, 1000); saver = setInterval(() => { if (!submitting) send(); }, 25_000);
-    window.addEventListener("online", () => { if (hall.contains(question)) send(); });
-    draw(true); show(); note();
-    if (Object.keys(waiting).length) send();
+    screen?.stop();
+    screen = window.GradePathExamScreen.open(hall, v, { who: v.candidate + " · seat " + v.seat, key: pendingKey(), send: (answers, submit) => call("/exam/save", "POST", { code, answers, submit }), finished });
   }
   if (hall) K.onPage("exam", openHall, { session: false });
 })();

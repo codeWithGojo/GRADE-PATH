@@ -30,20 +30,55 @@
   }
   const timetablePart = (panel, r) => panel.append(r.timetable.lessons.length ? parts().grid(r.timetable.periods, r.timetable.lessons, l => h("div", { className: "ws-lesson" }, h("strong", {}, l.subject), h("span", { className: "help ws-block" }, [l.teacher, l.room].filter(Boolean).join(" · ")))) : h("p", { className: "empty" }, "The school hasn't published a timetable yet."));
 
+  /* ---------- JAMB: the school's mocks (a student's own practice lives on Exam prep and is never sent to the school) ---------- */
+  function jambPart(panel, r, child) {
+    const j = r.jamb, sat = j.mocks.filter(m => m.done), best = Math.max(0, ...sat.map(m => m.score)), line = status();
+    const state = m => m.done ? m.score + " / " + m.max : m.phase === "coming" ? "Opens " + when(m.opensAt) : m.phase === "open" ? m.writing ? "Being written" : "Open until " + when(m.closesAt) : m.writing ? "Time is up" : "Missed";
+    panel.append(h("p", { className: "help" }, "JAMB " + j.examYear + ": " + j.subjects.join(", ") + "." + (child ? "" : " Your school chose these with you; ask them to change a subject.")), stats([["Mocks taken", sat.length], ["Best score", sat.length ? best : "–", "of 400"], j.target ? ["Target", j.target] : null]), line.el,
+      table([["Mock", m => [h("strong", {}, m.title), h("span", { className: "help ws-block" }, when(m.opensAt) + " · " + m.minutes + " min")]], ["Result", m => [state(m), m.subjects.length ? h("span", { className: "help ws-block" }, m.subjects.map(s => s.name + " " + s.score).join(", ")) : null].filter(Boolean)],
+        ["", m => child ? "" : m.writing || (!m.done && m.phase === "open") ? button(m.writing ? m.phase === "open" ? "Go on writing" : "See result" : "Start", e => act(line, () => mock(m), "", e.currentTarget), "primary") : m.done ? button(m.answersOut ? "Answers" : "Details", e => act(line, () => mock(m), "", e.currentTarget), "quiet") : ""]], j.mocks, { caption: "JAMB mocks", empty: "Your school hasn't set a mock yet." }));
+    if (!child) panel.append(h("p", {}, "Practise on your own any time: ", h("a", { href: "/exam-prep" }, "Exam prep"), " and the ", h("a", { href: "/jamb-cbt" }, "JAMB CBT practice"), ". Your school doesn't see that."));
+  }
+  let openStudent = "", screen = null;
+  async function mock(m) {
+    const path = "/student/" + openStudent + "/jamb/" + m.id;
+    if (m.done) return result(m, await api(path));
+    if (!m.writing && !window.confirm(m.title + "\n\nYou have " + m.minutes + " minutes once you start, and the clock keeps running if you leave. Start now?")) return undefined;
+    const v = await api(path, "POST", { start: true });
+    if (v.finished) return result(m, v);
+    screen?.stop();
+    screen = window.GradePathExamScreen.open(mine, v, { who: v.title, key: "gradepath-jamb-wait-" + m.id.slice(0, 12), submitText: "Hand in", send: (answers, submit) => api(path, "POST", { answers, submit }), finished: x => result(m, x) });
+    return true;
+  }
+  function result(m, v) {
+    const rich = window.GradePathExamScreen.rich, title = h("h2", { tabIndex: -1 }, m.title), weak = v.subjects.flatMap(s => Object.entries(s.topics).map(([name, t]) => ({ subject: s.name, name, ...t }))).filter(t => t.total > 1 && t.correct < t.total).sort((a, b) => a.correct / a.total - b.correct / b.total || b.total - a.total).slice(0, 5);
+    mine.replaceChildren(h("section", { className: "ws-stack" }, title, stats([["Score", v.score + " / " + v.maxScore], ["Answered", v.answered + " of " + v.questions]]),
+      h("p", { className: "help" }, "Each subject is marked out of 100, as in JAMB." + (v.questions < v.full ? " This mock had " + v.questions + " questions, not JAMB's " + v.full + ", so treat the score as a guide." : "")),
+      table([["Subject", s => s.name], ["Score", s => s.score + " / 100", { num: 1 }], ["Right", s => s.correct + " of " + s.total, { num: 1 }]], v.subjects, { caption: "Score by subject" }),
+      ...(weak.length ? [...heading("Work on these next"), h("ul", {}, weak.map(t => h("li", {}, t.name + " (" + t.subject + "): " + t.correct + " of " + t.total + " right")))] : []),
+      ...(v.review ? [...heading("Answers"), ...v.review.map(s => more(s.name, h("ol", { className: "ws-review" }, s.questions.map(q => h("li", {}, q.passage ? more("Passage", rich("p", {}, q.passage)) : null, rich("p", {}, q.stem), q.image ? h("img", { className: "cbt-figure", src: q.image.src, alt: q.image.alt || "Diagram for this question" }) : null,
+        h("p", {}, tag(q.given === q.answer ? "right" : q.given === null ? "not answered" : "wrong", q.given === q.answer ? undefined : "accent"), " ", rich("span", {}, "Answer: " + String.fromCharCode(65 + q.answer) + ". " + q.options[q.answer] + (q.given !== null && q.given !== q.answer ? " (you chose " + String.fromCharCode(65 + q.given) + ". " + q.options[q.given] + ")" : ""))), q.explanation ? rich("p", { className: "help" }, q.explanation) : null)))))] : [h("p", {}, "Answers open here " + when(v.answersFrom) + ", once everyone has finished.")]),
+      h("div", { className: "actions" }, button("Back to My school", loadMine, "primary"))));
+    window.scrollTo(0, 0); title.focus({ preventScroll: true });
+    return true;
+  }
+
   /* ---------- My school ---------- */
   const mine = $("myschool-body");
   async function loadMine() {
-    let students;
+    let students; screen?.stop();
     try { ({ students } = await api("/student")); } catch (error) { mine.replaceChildren(...K.gate(error, "Sign in to see your classes, work and results from your school.")); return; }
     const body = h("div", {}), crest = h("div", { className: "ws-crest" }), link = more(students.length ? "Link another school record" : "Link your school record", h("p", { className: "help" }, "Ask your school for a login code. It works once."), form({ submit: "Link my record", done: r => "Linked to " + r.school + ".", fields: [{ name: "code", label: "Code from your school", required: true, max: 23, placeholder: "ABCDE-FGHJK-MNPQR-STUVW" }], onsubmit: v => api("/student/link", "POST", v).then(r => { setTimeout(loadMine, 800); return r; }) }));
     link.open = !students.length;
     const show = async s => {
+      openStudent = s.studentId;
       const base = "/student/" + s.studentId, get = () => api(base), file = id => api(base + "/files/" + id);
       const first = await get(), on = module => !first.modulesOff.includes(module);
       crest.replaceChildren(...(first.look ? [window.GradePathBrand.badge(first.look), h("strong", {}, first.school)] : []));
       K.tabs(body, [{ id: "today", label: "Overview", render: async panel => { const r = await get(), due = r.assignments.filter(a => a.open && !a.submission); panel.append(stats([["Class", r.className || "–", r.term], ["Work to hand in", due.length], ["Attendance", percent(r.attendance.rate)]]), ...heading("Due next"), table([["Work", a => a.subject + ": " + a.title], ["Due", a => when(a.dueAt)]], due.sort((a, b) => a.dueAt - b.dueAt).slice(0, 5), { empty: "Nothing to hand in." }), ...heading("Coming up"), parts().eventList(r.calendar)); } },
         on("coursework") && { id: "work", label: "Assignments", render: async (panel, reload) => workPart(panel, await get(), file, (id, v) => api(base + "/assignments/" + id, "POST", v).then(r => { setTimeout(reload, 900); return r; })) }, on("timetable") && { id: "timetable", label: "Timetable", render: async panel => timetablePart(panel, await get()) },
         on("programmes") && { id: "courses", label: "Courses", render: async (panel, reload) => window.GradePathProgrammes.studentPart(panel, await api(base + "/courses"), ids => api(base + "/courses", "POST", { offeringIds: ids }), reload) },
+        first.jamb && { id: "jamb", label: "JAMB", render: async panel => jambPart(panel, await get()) },
         { id: "results", label: "Results", render: async panel => { const r = await get(), card = h("div", {}), line = status(); panel.append(h("p", { className: "help" }, "Only results your school has published appear here."), line.el, table([["Term", t => t.name], ["Class", t => t.className], ["Average", t => Math.round(t.average * 10) / 10, { num: 1 }], ["Position", t => t.positionText ? t.positionText + " of " + t.classSize : "–"], ["", t => button("Report card", e => act(line, async () => card.replaceChildren(reportCard(await api(base + "/report-cards/" + t.termId))), "", e.currentTarget), "quiet")]], r.terms, { caption: "Results", empty: "No published results yet." }), card); } },
         on("attendance") && { id: "attendance", label: "Attendance", render: async panel => attendancePart(panel, await get()) }, on("finance") && { id: "fees", label: "Fees", render: async panel => feesPart(panel, await get()) }].filter(Boolean), "My school");
     };
@@ -66,10 +101,10 @@
     let record = null;
     const get = () => record ||= api(base + "/record").catch(error => { record = null; throw error; }), file = id => api(base + "/files/" + id);
     latestChild = event.detail;
-    let off = []; try { off = (await get()).modulesOff; } catch { /* the first tab shows the reason */ }
+    let off = [], jamb = null; try { ({ modulesOff: off, jamb } = await get()); } catch { /* the first tab shows the reason */ }
     if (latestChild !== event.detail) return; // another child was opened meanwhile
     const on = module => !off.includes(module);
-    K.tabs(host, [on("programmes") && { id: "courses", label: "Courses and CGPA", render: async p => window.GradePathProgrammes.studentPart(p, await api(base + "/courses")) }, on("attendance") && { id: "attendance", label: "Attendance", render: async p => attendancePart(p, await get()) }, on("coursework") && { id: "work", label: "Assignments", render: async p => workPart(p, await get(), file) }, on("finance") && { id: "fees", label: "School fees", render: async p => feesPart(p, await get()) }, on("timetable") && { id: "timetable", label: "Timetable", render: async p => timetablePart(p, await get()) }, on("calendar") && { id: "dates", label: "Dates", render: async p => p.append(parts().eventList((await get()).calendar)) },
+    K.tabs(host, [on("programmes") && { id: "courses", label: "Courses and CGPA", render: async p => window.GradePathProgrammes.studentPart(p, await api(base + "/courses")) }, jamb && { id: "jamb", label: "JAMB", render: async p => jambPart(p, await get(), true) }, on("attendance") && { id: "attendance", label: "Attendance", render: async p => attendancePart(p, await get()) }, on("coursework") && { id: "work", label: "Assignments", render: async p => workPart(p, await get(), file) }, on("finance") && { id: "fees", label: "School fees", render: async p => feesPart(p, await get()) }, on("timetable") && { id: "timetable", label: "Timetable", render: async p => timetablePart(p, await get()) }, on("calendar") && { id: "dates", label: "Dates", render: async p => p.append(parts().eventList((await get()).calendar)) },
       { id: "messages", label: "Messages", render: async (p, reload) => { const { messages } = await api(base + "/messages"); p.append(h("p", { className: "help" }, "Your messages go to the form teacher and school admins. Don't use this for emergencies; call the school."), parts().conversation(messages), form({ submit: "Send", done: "Sent.", fields: [{ name: "body", label: "Message", type: "textarea", required: true, max: 2000, rows: 3, wide: true }], onsubmit: v => api(base + "/messages", "POST", v).then(reload) })); } }].filter(Boolean), "Child record");
   });
 

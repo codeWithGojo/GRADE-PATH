@@ -15,7 +15,8 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Phase 4: Super Admin as a separate app | Done and merged 24 Dec (migration 019); the separate app is live with its settings (24 Dec), the owner signs in with a password alone until launch | `docs/SUPER_ADMIN.md` |
 | Phase 3d: leave, workload, salaries, payroll | Built and tested on its branch; not merged; migration 020 not in production | `docs/STAFF_AND_PAYROLL.md` |
 | Phase 3e: School Box online app | Built and tested on its branch; not merged; migration 021 not in production | `docs/SCHOOL_BOX_ONLINE.md` |
-| Phases 5 to 7 | Not started | Section 7 of the audit |
+| Phase 5: JAMB run by a school | Built and tested on its branch; not merged; migration 022 not in production; online mocks are short of questions | `docs/JAMB_SCHOOLS.md` |
+| Phases 6 and 7 | Not started | Section 7 of the audit |
 
 ## Study notes, School Box 0.3.2, GradePath Student and school branding (branch `feat/study-notes`, merged and live)
 

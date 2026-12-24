@@ -2,7 +2,17 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: GradePath 2.0, Phase 3e School Box online (24 Dec 2026)
+## Latest checkpoint: GradePath 2.0, Phase 5 JAMB for schools (24 Dec 2026)
+- **Branch:** `feat/phase-5-jamb`, cut from `feat/phase-3e-school-app`. Not merged, not live.
+- **Done:** candidates and their subjects, scheduled online mocks marked on the server, class comparison with School Box mocks beside them, a JAMB tab for students
+  and parents. See `docs/JAMB_SCHOOLS.md`. Students' own practice is unchanged and private.
+- **Fixed:** the Vercel gateway now passes on the student and parent Courses pages (404 on the live site until this is merged), with a test over every school, student and parent route.
+- **Database:** migration 022 is tested on PGlite, up and down. **Not in production.** 020, 021, 022 in that order, before this code.
+- **Checked:** lint 254 files, build, 351 site tests, and `e2e-jamb`, `-institutions` (CBT centres share the exam screen), `-school-app`. **Not checked:** Neon, load, screen readers.
+- **Open:** online mocks have 76 to 86 questions, not 180, until a teacher approves more.
+- **Exact next step:** Phase 6 quality on `feat/phase-6-quality`.
+
+## Earlier checkpoint: GradePath 2.0, Phase 3e School Box online (24 Dec 2026)
 - **Branch:** `feat/phase-3e-school-app`, cut from `feat/phase-3d-payroll`. Not merged, not live.
 - **Done:** the staff app at `/school`: own sign-in, menu by role with an address for each page, "Waiting for you" on Today, pinned pages, a school-wide menu,
   and the school's badge, colour and logo. The staff screens moved off the student site. See `docs/SCHOOL_BOX_ONLINE.md`.

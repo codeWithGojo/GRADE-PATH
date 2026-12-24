@@ -91,7 +91,7 @@ Updated on 24 Dec 2026, after phase 3e. **Done** = built and covered by tests. *
 | 9 | JAMB format: 4 subjects, English compulsory, 60 + 40 + 40 + 40 | Done | The rules are enforced, but see the note below |
 | 9 | JAMB question bank, 800 per subject | Partial | 2,528 of 20,000 written, **0 approved by a teacher, 0 published on the website** |
 | 9 | Weak areas, bookmarks, applied reasoning, leaderboards | Done | Leaderboards need school accounts |
-| 9 | School-managed JAMB preparation | Partial | Mocks in School Box, results by subject; no enrolment or class comparison |
+| 9 | School-managed JAMB preparation | Done (branch) | Enrolment, scheduled online mocks, class comparison, School Box mocks beside them. Online mocks are short of questions, see the note below |
 | 10 | Navigation, widgets, terminology per school | Partial | 3a words, 3e menu and Today. Today's parts can't be rearranged |
 
 **JAMB on the website is short of questions.** Its best four-subject mock (English, Mathematics, Chemistry, Physics) has 86 questions, not 180, and the
