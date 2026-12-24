@@ -24,7 +24,7 @@ Branch `feat/phase-6-quality`. Everything here ran on the owner's PC with an in-
 **Failed before this phase (finding 13):** a stranger could read 67 tables in raw SQL if their session named the school, and add rows to 10. No page or API allowed
 it, because the server checks first. Migration 023 makes the database refuse as well.
 
-Not tightened: anyone whose session names a school can list who belongs to it (IDs and roles) in raw SQL, and the `users` table has no row rules. Any member of staff can still read setup tables, class lists and marks in raw SQL. The server is what narrows a teacher to their own classes there.
+Fixed by migration 024 (in production since 24 Dec 2026), except the part about staff: anyone whose session names a school can list who belongs to it (IDs and roles) in raw SQL, and the `users` table has no row rules. Any member of staff can still read setup tables, class lists and marks in raw SQL. The server is what narrows a teacher to their own classes there.
 
 ## Speed with a large school
 
@@ -57,4 +57,4 @@ requests a second because it has one database connection and shares its processo
 - The student table on a phone scrolls sideways to reach "Left school".
 - Four moderate `npm audit` warnings remain in build tools, which aren't shipped. What schools install has none (finding 11).
 - Occasional 25 second stalls opening the live site from the owner's PC were seen earlier. Not reproduced here, cause unknown.
-- Online JAMB mocks have 76 to 86 questions, not 180, until a teacher approves more.
+- Online JAMB mocks have about 67 to 86 questions, depending on the subjects, not 180, until a teacher approves more.

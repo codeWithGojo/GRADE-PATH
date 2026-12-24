@@ -1,7 +1,7 @@
 # Migrations 010 to 012
 
 They only add things. No existing column is changed or removed. **010 to 013 were applied to production on 23 Dec 2026**, at the owner's
-request, through the Neon connector. The way back is the branch `pre-010-20261223` (`br-raspy-boat-bgedspoz`): keep it.
+request, through the Neon connector. The way back is the branch `pre-010-20261223` (`br-raspy-boat-bgedspoz`), deleted on 24 Dec 2026 at the owner's request to make room for the 024 backup.
 
 | File | New tables | Change to existing tables |
 |---|---|---|
