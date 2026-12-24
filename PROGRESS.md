@@ -3,11 +3,12 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: links open the right page (24 Dec 2026)
-- **Branch:** `fix/mode-links`, cut from `feat/phase-9-accounting` (whose code is live). Pushed, not merged. No database change.
+- **Branch:** `fix/mode-links`, cut from `feat/phase-9-accounting` (whose code is live). Merged into `main` (`7310203`) and live. No database change.
 - **Done:** `/exam-prep` and `/school-results` open in Secondary mode, `/cgpa-calculator` and `/final-year-projects` in University mode, whatever was chosen before. Which page
   belongs to which mode is now in `routes.js` only. Following a link saves nothing for a new visitor; the mode buttons work as before.
 - **Checked:** 373 site tests, lint, build, all 10 browser scripts (the pages script now opens these links as a new visitor, goes back, and switches mode).
-- **Exact next step:** with the owner's yes, merge into `main` and check the live links. Then the Approval Centre (`docs/MASTER_PROMPT_AUDIT.md`) on a new branch.
+- **Live (24 Dec 2026):** both deployments completed; on the live site a new visitor gets the right page from all five links, and the University button still works.
+- **Exact next step:** with the owner's yes, build the Approval Centre (`docs/MASTER_PROMPT_AUDIT.md`) on a new branch cut from this one.
 - **Waiting for the owner:** a real sign-in on both sites, and that Super Admin's Health shows 25.
 
 ## Earlier checkpoint: school accounting built (24 Dec 2026)
