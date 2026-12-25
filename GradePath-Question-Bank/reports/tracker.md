@@ -1,21 +1,21 @@
-# Generation tracker (2026-12-22)
+# Generation tracker (2026-12-25)
 
 "Written" means drafted and passed every automatic check. "Approved" needs a named person's review. A subject is complete only at 800 approved.
 
 | Subject | Target | Written | Approved | Still to write | Status |
 |---|---|---|---|---|---|
-| Use of English | 800 | 298 | 0 | 502 | In progress |
-| Mathematics | 800 | 129 | 0 | 671 | In progress |
-| Physics | 800 | 139 | 0 | 661 | In progress |
-| Chemistry | 800 | 122 | 0 | 678 | In progress |
-| Biology | 800 | 123 | 0 | 677 | In progress |
+| Use of English | 800 | 342 | 0 | 458 | In progress |
+| Mathematics | 800 | 180 | 0 | 620 | In progress |
+| Physics | 800 | 189 | 0 | 611 | In progress |
+| Chemistry | 800 | 158 | 0 | 642 | In progress |
+| Biology | 800 | 155 | 0 | 645 | In progress |
 | Agricultural Science | 800 | 70 | 0 | 730 | In progress |
-| Economics | 800 | 60 | 0 | 740 | In progress |
+| Economics | 800 | 83 | 0 | 717 | In progress |
 | Government | 800 | 380 | 0 | 420 | In progress |
 | Literature in English | 800 | 243 | 0 | 557 | In progress |
-| Commerce | 800 | 60 | 0 | 740 | In progress |
-| Principles of Accounts | 800 | 55 | 0 | 745 | In progress |
-| Geography | 800 | 56 | 0 | 744 | In progress |
+| Commerce | 800 | 76 | 0 | 724 | In progress |
+| Principles of Accounts | 800 | 76 | 0 | 724 | In progress |
+| Geography | 800 | 73 | 0 | 727 | In progress |
 | History | 800 | 67 | 0 | 733 | In progress |
 | Christian Religious Studies | 800 | 368 | 0 | 432 | In progress |
 | Islamic Studies | 800 | 57 | 0 | 743 | In progress |
@@ -29,4 +29,4 @@
 | Hausa | 800 | 0 | 0 | 800 | Not started |
 | Igbo | 800 | 0 | 0 | 800 | Not started |
 | Yoruba | 800 | 0 | 0 | 800 | Not started |
-| **Total** | **20000** | **2528** | **0** | **17472** | |
+| **Total** | **20000** | **2818** | **0** | **17182** | |

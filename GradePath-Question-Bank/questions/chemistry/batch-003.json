@@ -1,0 +1,1034 @@
+{
+ "subject": "Chemistry",
+ "batch": 3,
+ "passages": {},
+ "questions": [
+  {
+   "id": "CHM-1-0009",
+   "subject": "Chemistry",
+   "topic_code": "CHM-1",
+   "topic": "Separation of mixtures and purification",
+   "subtopic": "Choosing a sequence of methods",
+   "question": "A dry mixture contains iodine, sand and sodium chloride. Which sequence recovers all three as solids?",
+   "options": {
+    "A": "Heating to sublime, adding water, filtering, evaporating",
+    "B": "Adding water, filtering, evaporating, heating to sublime",
+    "C": "Filtering, adding water, heating to sublime, evaporating",
+    "D": "Adding water, evaporating, filtering, heating to sublime"
+   },
+   "correct_answer": "A",
+   "explanation": "Iodine is driven off and collected first by sublimation. Water then dissolves the salt, filtration removes the sand, and evaporation gives the salt. Adding water first leaves iodine with the sand and some in solution.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Plan the separation of a three-part mixture",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Separation of Mixtures (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-2-0011",
+   "subject": "Chemistry",
+   "topic_code": "CHM-2",
+   "topic": "Chemical combination",
+   "subtopic": "Water of crystallization",
+   "question": "14.3 g of hydrated sodium trioxocarbonate(IV), Na₂CO₃.xH₂O, was dissolved to make 1 dm³ of solution. 25 cm³ of this solution needed 25 cm³ of 0.10 mol dm⁻³ hydrochloric acid for complete neutralization. Find x. [Na = 23, C = 12, O = 16, H = 1]",
+   "options": {
+    "A": "7",
+    "B": "5",
+    "C": "10",
+    "D": "8"
+   },
+   "correct_answer": "C",
+   "explanation": "One mole of the trioxocarbonate(IV) needs two moles of acid, so its concentration is 0.05 mol dm⁻³ and its molar mass is 14.3 ÷ 0.05 = 286 g. Then 106 + 18x = 286 gives x = 10.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the water in a hydrated salt by titration",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Combination (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(14.3/0.05-106)/18"
+   }
+  },
+  {
+   "id": "CHM-2-0012",
+   "subject": "Chemistry",
+   "topic_code": "CHM-2",
+   "topic": "Chemical combination",
+   "subtopic": "Combustion of gases",
+   "question": "10 cm³ of a gaseous hydrocarbon was exploded with 70 cm³ of oxygen. After cooling, 50 cm³ of gas remained, and this fell to 20 cm³ on shaking with potassium hydroxide solution. All volumes were at room conditions. The formula of the hydrocarbon is",
+   "options": {
+    "A": "C₃H₆",
+    "B": "C₃H₈",
+    "C": "C₂H₆",
+    "D": "C₃H₄"
+   },
+   "correct_answer": "B",
+   "explanation": "The 30 cm³ absorbed is carbon(IV) oxide, so there are 3 carbon atoms. The oxygen used is 70 - 20 = 50 cm³, five volumes for one, so 3 + y/4 = 5 and y = 8.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Find a formula from gas volumes",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Combination (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-2-0013",
+   "subject": "Chemistry",
+   "topic_code": "CHM-2",
+   "topic": "Chemical combination",
+   "subtopic": "Limiting reagents",
+   "question": "5.60 dm³ of ammonia is mixed with 5.60 dm³ of oxygen and they react as 4NH₃ + 5O₂ → 4NO + 6H₂O until one is used up. What volume of ammonia is left, at the same temperature and pressure?",
+   "options": {
+    "A": "1.12 dm³",
+    "B": "1.40 dm³",
+    "C": "4.48 dm³",
+    "D": "0.56 dm³"
+   },
+   "correct_answer": "A",
+   "explanation": "Oxygen is the limiting gas. It uses 4/5 × 5.60 = 4.48 dm³ of ammonia, which leaves 5.60 - 4.48 = 1.12 dm³.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the volume of gas left after a reaction",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Combination (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "5.6-4/5*5.6"
+   }
+  },
+  {
+   "id": "CHM-2-0014",
+   "subject": "Chemistry",
+   "topic_code": "CHM-2",
+   "topic": "Chemical combination",
+   "subtopic": "Percentage purity",
+   "question": "10.0 g of impure calcium trioxocarbonate(IV) gave 1.792 dm³ of carbon(IV) oxide at s.t.p. with excess dilute acid. Find the percentage purity. [CaCO₃ = 100, molar volume of gas at s.t.p. = 22.4 dm³]",
+   "options": {
+    "A": "90%",
+    "B": "80%",
+    "C": "20%",
+    "D": "35%"
+   },
+   "correct_answer": "B",
+   "explanation": "1.792 ÷ 22.4 = 0.08 mole of gas, which comes from 0.08 mole or 8.0 g of the pure compound. The purity is 8.0 ÷ 10.0 × 100 = 80%.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find purity from the volume of gas evolved",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Combination (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1.792/22.4*100/10*100"
+   }
+  },
+  {
+   "id": "CHM-3-0009",
+   "subject": "Chemistry",
+   "topic_code": "CHM-3",
+   "topic": "Kinetic theory of matter and gas laws",
+   "subtopic": "Graham's law",
+   "question": "A certain volume of oxygen diffuses through a porous plug in 40 s. The same volume of gas X takes 60 s under the same conditions. Find the relative molecular mass of X. [O = 16]",
+   "options": {
+    "A": "72",
+    "B": "48",
+    "C": "14",
+    "D": "21"
+   },
+   "correct_answer": "A",
+   "explanation": "Time is directly proportional to the square root of the relative molecular mass, so M = 32 × (60 ÷ 40)² = 72. A slower gas must be heavier than oxygen, which rules out 14 and 21.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a molar mass from times of diffusion",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Kinetic Theory of Matter and Gas Laws (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "32*(60/40)**2"
+   }
+  },
+  {
+   "id": "CHM-3-0010",
+   "subject": "Chemistry",
+   "topic_code": "CHM-3",
+   "topic": "Kinetic theory of matter and gas laws",
+   "subtopic": "Gases collected over water",
+   "question": "250 cm³ of a gas was collected over water at 27 °C and 780 mmHg. Find the volume of the dry gas at s.t.p. [Vapour pressure of water at 27 °C = 27 mmHg]",
+   "options": {
+    "A": "233 cm³",
+    "B": "272 cm³",
+    "C": "242 cm³",
+    "D": "225 cm³"
+   },
+   "correct_answer": "D",
+   "explanation": "The pressure of the dry gas is 780 - 27 = 753 mmHg. The volume is 250 × 753/760 × 273/300 = 225 cm³. Leaving out the vapour pressure gives 233 cm³.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Correct a gas volume for water vapour",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Kinetic Theory of Matter and Gas Laws (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "250*753/760*273/300"
+   }
+  },
+  {
+   "id": "CHM-3-0011",
+   "subject": "Chemistry",
+   "topic_code": "CHM-3",
+   "topic": "Kinetic theory of matter and gas laws",
+   "subtopic": "Partial pressures",
+   "question": "A vessel contains 8 g of oxygen and 14 g of nitrogen at a total pressure of 120 kPa. Find the partial pressure of oxygen. [O = 16, N = 14]",
+   "options": {
+    "A": "80 kPa",
+    "B": "44 kPa",
+    "C": "60 kPa",
+    "D": "40 kPa"
+   },
+   "correct_answer": "D",
+   "explanation": "There are 8/32 = 0.25 mole of oxygen and 14/28 = 0.50 mole of nitrogen. Oxygen is one third of the moles, so its partial pressure is 40 kPa. Using the masses directly gives 44 kPa.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a partial pressure from masses",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Kinetic Theory of Matter and Gas Laws (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "120*(8/32)/(8/32+14/28)"
+   }
+  },
+  {
+   "id": "CHM-4-0016",
+   "subject": "Chemistry",
+   "topic_code": "CHM-4",
+   "topic": "Atomic structure and bonding",
+   "subtopic": "Isotopes",
+   "question": "Copper has two isotopes, of mass numbers 63 and 65, and a relative atomic mass of 63.6. The percentage of the heavier isotope is",
+   "options": {
+    "A": "70%",
+    "B": "60%",
+    "C": "3.2%",
+    "D": "30%"
+   },
+   "correct_answer": "D",
+   "explanation": "If a fraction x is the heavier isotope, 63 + 2x = 63.6, so x = 0.3. The abundance of the heavier isotope is 30% and of the lighter one 70%.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find isotopic abundance from relative atomic mass",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Atomic Structure and Bonding (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(63.6-63)/2*100"
+   }
+  },
+  {
+   "id": "CHM-4-0017",
+   "subject": "Chemistry",
+   "topic_code": "CHM-4",
+   "topic": "Atomic structure and bonding",
+   "subtopic": "Ions and nucleon number",
+   "question": "An ion M³⁺ has 10 electrons and 14 neutrons. The mass number of M is",
+   "options": {
+    "A": "24",
+    "B": "21",
+    "C": "17",
+    "D": "27"
+   },
+   "correct_answer": "D",
+   "explanation": "The atom lost three electrons to form the ion, so it has 13 electrons and 13 protons. The mass number is 13 + 14 = 27.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a mass number from an ion",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Atomic Structure and Bonding (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "10+3+14"
+   }
+  },
+  {
+   "id": "CHM-4-0018",
+   "subject": "Chemistry",
+   "topic_code": "CHM-4",
+   "topic": "Atomic structure and bonding",
+   "subtopic": "Shapes of molecules and ions",
+   "question": "In which pair do the two particles have the same shape?",
+   "options": {
+    "A": "NH₄⁺ and CH₄",
+    "B": "NH₃ and BF₃",
+    "C": "H₂O and CO₂",
+    "D": "H₃O⁺ and BF₃"
+   },
+   "correct_answer": "A",
+   "explanation": "The ammonium ion and methane each have four bonding pairs and no lone pair on the central atom, so they are tetrahedral. Ammonia, water and the hydroxonium ion have lone pairs that change their shapes.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Compare the shapes of particles",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Atomic Structure and Bonding (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-4-0019",
+   "subject": "Chemistry",
+   "topic_code": "CHM-4",
+   "topic": "Atomic structure and bonding",
+   "subtopic": "Radioactive decay series",
+   "question": "Uranium-238, atomic number 92, decays through several steps to lead-206, atomic number 82. The numbers of alpha and beta particles emitted are",
+   "options": {
+    "A": "8 alpha and 10 beta",
+    "B": "8 alpha and 6 beta",
+    "C": "6 alpha and 8 beta",
+    "D": "8 alpha and 4 beta"
+   },
+   "correct_answer": "B",
+   "explanation": "Only alpha emission changes the mass number: (238 - 206) ÷ 4 = 8 alpha particles, which would lower the atomic number by 16 to 76. Six beta particles bring it back up to 82.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Count the particles emitted in a series",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Atomic Structure and Bonding (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-4-0020",
+   "subject": "Chemistry",
+   "topic_code": "CHM-4",
+   "topic": "Atomic structure and bonding",
+   "subtopic": "Successive ionization energies",
+   "question": "The first four ionization energies of an element X, in kJ mol⁻¹, are 578, 1,817, 2,745 and 11,578. The formula of its oxide is",
+   "options": {
+    "A": "XO",
+    "B": "XO₂",
+    "C": "X₂O",
+    "D": "X₂O₃"
+   },
+   "correct_answer": "D",
+   "explanation": "There is a large jump between the third and fourth values, so three electrons are in the outermost shell and X forms X³⁺. Combined with O²⁻ this gives X₂O₃.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Find a formula from ionization energies",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Atomic Structure and Bonding (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-7-0006",
+   "subject": "Chemistry",
+   "topic_code": "CHM-7",
+   "topic": "Solubility",
+   "subtopic": "Solubility and crystallization",
+   "question": "The solubility of a salt is 110 g per 100 g of water at 60 °C and 32 g per 100 g of water at 20 °C. What mass of salt is deposited when 105 g of a solution saturated at 60 °C is cooled to 20 °C?",
+   "options": {
+    "A": "39 g",
+    "B": "78 g",
+    "C": "82 g",
+    "D": "55 g"
+   },
+   "correct_answer": "A",
+   "explanation": "210 g of the hot saturated solution contains 100 g of water, so 105 g contains 50 g. That water loses (110 - 32) ÷ 2 = 39 g of salt. Taking 105 g as the mass of water gives 82 g.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the mass deposited on cooling a saturated solution",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Solubility (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "105/210*(110-32)"
+   }
+  },
+  {
+   "id": "CHM-9-0009",
+   "subject": "Chemistry",
+   "topic_code": "CHM-9",
+   "topic": "Acids, bases and salts",
+   "subtopic": "pH of mixtures",
+   "question": "50 cm³ of 0.10 mol dm⁻³ hydrochloric acid is mixed with 50 cm³ of 0.08 mol dm⁻³ sodium hydroxide. Find the pH of the mixture.",
+   "options": {
+    "A": "1",
+    "B": "12",
+    "C": "7",
+    "D": "2"
+   },
+   "correct_answer": "D",
+   "explanation": "The acid left is 0.005 - 0.004 = 0.001 mole in 100 cm³, which is 0.01 mol dm⁻³. The pH is -log 0.01 = 2. The final volume, not the first, must be used.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the pH after partial neutralization",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Acids, Bases and Salts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "-log10((50*0.1-50*0.08)/100)"
+   }
+  },
+  {
+   "id": "CHM-9-0010",
+   "subject": "Chemistry",
+   "topic_code": "CHM-9",
+   "topic": "Acids, bases and salts",
+   "subtopic": "pH of alkalis",
+   "question": "Find the pH of a 0.0005 mol dm⁻³ solution of calcium hydroxide that is completely ionized. [Ionic product of water = 1.0 × 10⁻¹⁴ mol² dm⁻⁶]",
+   "options": {
+    "A": "3.0",
+    "B": "11.0",
+    "C": "10.7",
+    "D": "3.3"
+   },
+   "correct_answer": "B",
+   "explanation": "Each mole gives two moles of hydroxide ions, so their concentration is 0.001 mol dm⁻³. The pOH is 3 and the pH is 14 - 3 = 11.0. Forgetting the factor of two gives 10.7.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the pH of a dibasic alkali",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Acids, Bases and Salts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "14+log10(2*0.0005)"
+   }
+  },
+  {
+   "id": "CHM-9-0011",
+   "subject": "Chemistry",
+   "topic_code": "CHM-9",
+   "topic": "Acids, bases and salts",
+   "subtopic": "Hydrolysis of salts",
+   "question": "Which of these lists solutions of equal concentration in order of increasing pH?",
+   "options": {
+    "A": "NH₄Cl, NaCl, Na₂CO₃",
+    "B": "NaCl, NH₄Cl, Na₂CO₃",
+    "C": "Na₂CO₃, NaCl, NH₄Cl",
+    "D": "NH₄Cl, Na₂CO₃, NaCl"
+   },
+   "correct_answer": "A",
+   "explanation": "Ammonium chloride comes from a weak base and a strong acid, so it is acidic. Sodium chloride is neutral. Sodium trioxocarbonate(IV) comes from a strong base and a weak acid, so it is alkaline.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Arrange salt solutions in order of pH",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Acids, Bases and Salts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-10-0006",
+   "subject": "Chemistry",
+   "topic_code": "CHM-10",
+   "topic": "Oxidation and reduction",
+   "subtopic": "Redox titration",
+   "question": "What volume of 0.02 mol dm⁻³ potassium tetraoxomanganate(VII) oxidizes 25 cm³ of 0.10 mol dm⁻³ iron(II) ions in acid? MnO₄⁻ + 8H⁺ + 5Fe²⁺ → Mn²⁺ + 4H₂O + 5Fe³⁺",
+   "options": {
+    "A": "5 cm³",
+    "B": "25 cm³",
+    "C": "125 cm³",
+    "D": "50 cm³"
+   },
+   "correct_answer": "B",
+   "explanation": "The iron(II) ions amount to 0.0025 mole and need one fifth of that, 0.0005 mole, of the oxidizing agent. The volume is 0.0005 ÷ 0.02 = 0.025 dm³, or 25 cm³.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Use a balanced redox equation in a titration",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Oxidation and Reduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "25*0.1/5/0.02"
+   }
+  },
+  {
+   "id": "CHM-10-0007",
+   "subject": "Chemistry",
+   "topic_code": "CHM-10",
+   "topic": "Oxidation and reduction",
+   "subtopic": "Disproportionation",
+   "question": "In which of these reactions is the same element both oxidized and reduced?",
+   "options": {
+    "A": "2FeCl₂ + Cl₂ → 2FeCl₃",
+    "B": "H₂S + Cl₂ → 2HCl + S",
+    "C": "Cl₂ + 2NaOH → NaCl + NaClO + H₂O",
+    "D": "Zn + CuSO₄ → ZnSO₄ + Cu"
+   },
+   "correct_answer": "C",
+   "explanation": "With cold dilute alkali, chlorine goes from 0 to -1 in NaCl and to +1 in NaClO, so it is reduced and oxidized at once. In the others one element is oxidized and a different one is reduced.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Recognise an element both oxidized and reduced",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Oxidation and Reduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-11-0007",
+   "subject": "Chemistry",
+   "topic_code": "CHM-11",
+   "topic": "Electrolysis",
+   "subtopic": "Faraday's second law",
+   "question": "The quantity of electricity that deposits 10.8 g of silver is passed through molten aluminium oxide. What mass of aluminium is deposited? [Ag = 108, Al = 27]",
+   "options": {
+    "A": "2.7 g",
+    "B": "8.1 g",
+    "C": "0.3 g",
+    "D": "0.9 g"
+   },
+   "correct_answer": "D",
+   "explanation": "10.8 g of silver is 0.1 mole and needs 0.1 faraday. Aluminium ions carry three charges, so 0.1 ÷ 3 mole is deposited, which is 0.9 g.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Compare masses deposited by the same charge",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Electrolysis (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "10.8/108/3*27"
+   }
+  },
+  {
+   "id": "CHM-11-0008",
+   "subject": "Chemistry",
+   "topic_code": "CHM-11",
+   "topic": "Electrolysis",
+   "subtopic": "Gases in electrolysis",
+   "question": "A current of 5 A passes through acidified water for 1,930 s. Find the volume of oxygen released at s.t.p. [F = 96,500 C mol⁻¹, molar volume of gas at s.t.p. = 22.4 dm³]",
+   "options": {
+    "A": "1.12 dm³",
+    "B": "2.24 dm³",
+    "C": "0.56 dm³",
+    "D": "0.28 dm³"
+   },
+   "correct_answer": "C",
+   "explanation": "The charge is 9,650 C, or 0.1 faraday. One mole of oxygen needs four faradays, so 0.025 mole forms, and 0.025 × 22.4 = 0.56 dm³. The volume of hydrogen would be twice this.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the volume of oxygen released",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Electrolysis (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "5*1930/96500/4*22.4"
+   }
+  },
+  {
+   "id": "CHM-11-0009",
+   "subject": "Chemistry",
+   "topic_code": "CHM-11",
+   "topic": "Electrolysis",
+   "subtopic": "Electrolysis of copper(II) tetraoxosulphate(VI)",
+   "question": "Copper(II) tetraoxosulphate(VI) solution is electrolysed between platinum electrodes for a long time. Which change is observed in the electrolyte?",
+   "options": {
+    "A": "Its blue colour deepens and it becomes alkaline",
+    "B": "Its blue colour is unchanged and it stays neutral",
+    "C": "Its blue colour fades and it becomes acidic",
+    "D": "Its blue colour fades and it becomes alkaline"
+   },
+   "correct_answer": "C",
+   "explanation": "Copper(II) ions are discharged at the cathode, so the blue fades. Hydroxide ions are discharged at the anode, leaving hydrogen ions, so the solution becomes tetraoxosulphate(VI) acid. With copper electrodes the colour would not change.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Predict changes in the electrolyte",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Electrolysis (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-12-0005",
+   "subject": "Chemistry",
+   "topic_code": "CHM-12",
+   "topic": "Energy changes",
+   "subtopic": "Hess's law",
+   "question": "The standard enthalpies of combustion of carbon, hydrogen and liquid ethanol, C₂H₅OH, are -393, -286 and -1,368 kJ mol⁻¹. Find the standard enthalpy of formation of ethanol.",
+   "options": {
+    "A": "+276 kJ mol⁻¹",
+    "B": "-3,012 kJ mol⁻¹",
+    "C": "+689 kJ mol⁻¹",
+    "D": "-276 kJ mol⁻¹"
+   },
+   "correct_answer": "D",
+   "explanation": "Formation is 2C + 3H₂ + ½O₂ → C₂H₅OH. Its enthalpy is 2(-393) + 3(-286) - (-1,368) = -276 kJ mol⁻¹. Subtracting in the wrong order changes the sign.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find an enthalpy of formation from combustion data",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Energy Changes (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2*(-393)+3*(-286)+1368"
+   }
+  },
+  {
+   "id": "CHM-12-0006",
+   "subject": "Chemistry",
+   "topic_code": "CHM-12",
+   "topic": "Energy changes",
+   "subtopic": "Free energy",
+   "question": "For the decomposition of a trioxocarbonate(IV), ΔH = +178 kJ mol⁻¹ and ΔS = +160 J K⁻¹ mol⁻¹. Above what temperature is the reaction spontaneous?",
+   "options": {
+    "A": "1.11 K",
+    "B": "899 K",
+    "C": "1,113 K",
+    "D": "338 K"
+   },
+   "correct_answer": "C",
+   "explanation": "The reaction is spontaneous when TΔS is greater than ΔH. T = 178,000 ÷ 160 = 1,113 K. Both quantities must be in joules; mixing kilojoules with joules gives 1.11 K.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the temperature at which a reaction becomes feasible",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Energy Changes (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "178000/160"
+   }
+  },
+  {
+   "id": "CHM-12-0007",
+   "subject": "Chemistry",
+   "topic_code": "CHM-12",
+   "topic": "Energy changes",
+   "subtopic": "Heat of neutralization",
+   "question": "100 cm³ of 1.0 mol dm⁻³ hydrochloric acid is mixed with 100 cm³ of 1.0 mol dm⁻³ sodium hydroxide at the same temperature. Find the rise in temperature. [Heat of neutralization = -57.3 kJ mol⁻¹, specific heat capacity of the solution = 4.2 J g⁻¹ K⁻¹, density = 1.0 g cm⁻³]",
+   "options": {
+    "A": "13.6 K",
+    "B": "3.4 K",
+    "C": "6.8 K",
+    "D": "68.2 K"
+   },
+   "correct_answer": "C",
+   "explanation": "0.1 mole of water forms, releasing 5,730 J. This warms 200 g of solution: 5,730 ÷ (200 × 4.2) = 6.8 K. Using only 100 g gives the wrong 13.6 K.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a temperature rise",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Energy Changes (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "57300*0.1/(200*4.2)"
+   }
+  },
+  {
+   "id": "CHM-13-0005",
+   "subject": "Chemistry",
+   "topic_code": "CHM-13",
+   "topic": "Rates of chemical reaction",
+   "subtopic": "Temperature and rate",
+   "question": "The rate of a certain reaction doubles for every 10 °C rise in temperature. If it takes 80 s to finish at 20 °C, how long does it take at 60 °C?",
+   "options": {
+    "A": "20 s",
+    "B": "5 s",
+    "C": "10 s",
+    "D": "16 s"
+   },
+   "correct_answer": "B",
+   "explanation": "A rise of 40 °C is four steps of 10 °C, so the rate becomes 2⁴ = 16 times as great. The time is 80 ÷ 16 = 5 s. Dividing by 4 gives the wrong 20 s.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Use the doubling of rate with temperature",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Rates of Chemical Reaction (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "80/2**4"
+   }
+  },
+  {
+   "id": "CHM-14-0004",
+   "subject": "Chemistry",
+   "topic_code": "CHM-14",
+   "topic": "Chemical equilibria",
+   "subtopic": "Equilibrium constant",
+   "question": "1.0 mole of N₂O₄ is placed in a 10 dm³ vessel and, at equilibrium, 50% has dissociated: N₂O₄ ⇌ 2NO₂. Find the equilibrium constant, Kc.",
+   "options": {
+    "A": "2.00 mol dm⁻³",
+    "B": "0.10 mol dm⁻³",
+    "C": "0.20 mol dm⁻³",
+    "D": "0.05 mol dm⁻³"
+   },
+   "correct_answer": "C",
+   "explanation": "At equilibrium there is 0.5 mole of N₂O₄ and 1.0 mole of NO₂, giving 0.05 and 0.10 mol dm⁻³. Kc = 0.10² ÷ 0.05 = 0.20 mol dm⁻³. Forgetting the volume gives 2.00.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find Kc from a degree of dissociation",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Equilibra (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(1/10)**2/(0.5/10)"
+   }
+  },
+  {
+   "id": "CHM-14-0005",
+   "subject": "Chemistry",
+   "topic_code": "CHM-14",
+   "topic": "Chemical equilibria",
+   "subtopic": "Yield and rate",
+   "question": "N₂ + 3H₂ ⇌ 2NH₃ is exothermic. Which single change increases both the yield of ammonia at equilibrium and the rate at which equilibrium is reached?",
+   "options": {
+    "A": "Raising the temperature",
+    "B": "Raising the pressure",
+    "C": "Adding finely divided iron",
+    "D": "Lowering the temperature"
+   },
+   "correct_answer": "B",
+   "explanation": "A higher pressure favours the side with fewer molecules and also makes collisions more frequent. Heating raises the rate but lowers the yield, cooling does the reverse, and iron changes only the rate.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Find a change that improves both yield and rate",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Equilibra (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-15-0011",
+   "subject": "Chemistry",
+   "topic_code": "CHM-15",
+   "topic": "Non-metals and their compounds",
+   "subtopic": "Tests for gases",
+   "question": "A colourless gas turns acidified potassium heptaoxodichromate(VI) from orange to green without leaving a yellow deposit, and it bleaches moist flowers for a time only. The gas is",
+   "options": {
+    "A": "hydrogen sulphide",
+    "B": "chlorine",
+    "C": "sulphur(IV) oxide",
+    "D": "ammonia"
+   },
+   "correct_answer": "C",
+   "explanation": "Sulphur(IV) oxide is a reducing agent that turns the heptaoxodichromate(VI) green, and its bleaching is temporary because it works by reduction. Hydrogen sulphide would leave a deposit of sulphur, and chlorine is greenish-yellow.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Identify a gas from several reactions",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Non-metals and Their Compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-15-0012",
+   "subject": "Chemistry",
+   "topic_code": "CHM-15",
+   "topic": "Non-metals and their compounds",
+   "subtopic": "Drying agents",
+   "question": "Which gas can be dried with concentrated tetraoxosulphate(VI) acid but not with calcium oxide?",
+   "options": {
+    "A": "SO₂",
+    "B": "NH₃",
+    "C": "N₂",
+    "D": "H₂S"
+   },
+   "correct_answer": "A",
+   "explanation": "Sulphur(IV) oxide is acidic: it does not react with the acid, but it reacts with the basic calcium oxide. Ammonia reacts with the acid, hydrogen sulphide is oxidized by it, and nitrogen can be dried with either.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Choose a drying agent for a gas",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Non-metals and Their Compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-15-0013",
+   "subject": "Chemistry",
+   "topic_code": "CHM-15",
+   "topic": "Non-metals and their compounds",
+   "subtopic": "Heating trioxonitrates(V)",
+   "question": "On strong heating, a white salt gives a brown gas and a gas that rekindles a glowing splint, and leaves a residue that is yellow when hot and white when cold. The salt is",
+   "options": {
+    "A": "zinc trioxonitrate(V)",
+    "B": "lead(II) trioxonitrate(V)",
+    "C": "sodium trioxonitrate(V)",
+    "D": "copper(II) trioxonitrate(V)"
+   },
+   "correct_answer": "A",
+   "explanation": "The gases are nitrogen(IV) oxide and oxygen. Zinc oxide is yellow when hot and white when cold. Lead(II) oxide stays yellow when cold, copper(II) oxide is black, and the sodium salt gives no brown gas.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Identify a salt from its products on heating",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Non-metals and Their Compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-16-0009",
+   "subject": "Chemistry",
+   "topic_code": "CHM-16",
+   "topic": "Metals and their compounds",
+   "subtopic": "Tests for cations",
+   "question": "A solution gives a white precipitate with sodium hydroxide that dissolves in excess, a white precipitate with ammonia that does not dissolve in excess, and no precipitate with dilute hydrochloric acid. The cation present is",
+   "options": {
+    "A": "Al³⁺",
+    "B": "Zn²⁺",
+    "C": "Pb²⁺",
+    "D": "Ca²⁺"
+   },
+   "correct_answer": "A",
+   "explanation": "Aluminium hydroxide is amphoteric but does not dissolve in excess ammonia. Zinc hydroxide does dissolve in it. Lead(II) ions would give a white precipitate with the acid, and calcium hydroxide does not dissolve in excess alkali.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Identify a cation from its reactions with alkalis",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Metals and their compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0019",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Isomerism",
+   "question": "How many structural isomers of formula C₄H₁₀O are alkanols?",
+   "options": {
+    "A": "2",
+    "B": "3",
+    "C": "4",
+    "D": "5"
+   },
+   "correct_answer": "C",
+   "explanation": "They are butan-1-ol, butan-2-ol, 2-methylpropan-1-ol and 2-methylpropan-2-ol. Three other isomers of this formula are ethers, so they are not counted.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Count the isomers of an alkanol",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0020",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Addition reactions",
+   "question": "4.2 g of an alkene reacts completely with 16.0 g of bromine. The formula of the alkene is [C = 12, H = 1, Br = 80]",
+   "options": {
+    "A": "C₂H₄",
+    "B": "C₃H₆",
+    "C": "C₄H₈",
+    "D": "C₅H₁₀"
+   },
+   "correct_answer": "B",
+   "explanation": "16.0 g of bromine, Br₂, is 0.1 mole, and one mole of alkene adds one mole of it. The molar mass of the alkene is 4.2 ÷ 0.1 = 42 g, which is C₃H₆.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Find an alkene from its reaction with bromine",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0021",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Formula and functional group",
+   "question": "An organic compound contains 40.0% carbon, 6.7% hydrogen and 53.3% oxygen by mass and has a vapour density of 30. It gives carbon(IV) oxide with sodium hydrogentrioxocarbonate(IV). The compound is [C = 12, H = 1, O = 16]",
+   "options": {
+    "A": "HCOOCH₃",
+    "B": "CH₃COOH",
+    "C": "C₂H₅OH",
+    "D": "C₆H₁₂O₆"
+   },
+   "correct_answer": "B",
+   "explanation": "The empirical formula is CH₂O and the relative molecular mass is 60, so the formula is C₂H₄O₂. Both ethanoic acid and methyl methanoate fit that, but only the acid gives carbon(IV) oxide with the salt.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a compound from composition and a test",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0022",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Oxidation of alkanols",
+   "question": "A compound of formula C₃H₈O is oxidized to a product that does not reduce Fehling's solution and is not acidic. The compound is",
+   "options": {
+    "A": "propan-1-ol",
+    "B": "methoxyethane",
+    "C": "propane-1,2-diol",
+    "D": "propan-2-ol"
+   },
+   "correct_answer": "D",
+   "explanation": "A secondary alkanol is oxidized to an alkanone, which neither reduces Fehling's solution nor is acidic. Propan-1-ol gives propanal and then propanoic acid, methoxyethane is not oxidized in this way, and the diol has a different formula.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Identify an alkanol from its oxidation product",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

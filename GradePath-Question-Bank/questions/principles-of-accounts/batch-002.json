@@ -1,0 +1,613 @@
+{
+ "subject": "Principles of Accounts",
+ "batch": 2,
+ "passages": {},
+ "questions": [
+  {
+   "id": "ACC-2-0006",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-2",
+   "topic": "Principles of double entry",
+   "subtopic": "Errors and the suspense account",
+   "question": "Discount allowed of ₦300 was entered on the credit side of the discount allowed account. If this was the only error, the trial balance would show",
+   "options": {
+    "A": "a shortage of ₦300 on the debit side",
+    "B": "a shortage of ₦600 on the credit side",
+    "C": "a shortage of ₦300 on the credit side",
+    "D": "a shortage of ₦600 on the debit side"
+   },
+   "correct_answer": "D",
+   "explanation": "The debit of ₦300 is missing and there is an extra credit of ₦300, so the credit side is larger by ₦600. The suspense account is therefore debited with ₦600 until the error is corrected.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a trial balance difference from an error",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Principles of Double Entry (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-2-0007",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-2",
+   "topic": "Principles of double entry",
+   "subtopic": "Effect of errors on profit",
+   "question": "A net profit of ₦80,000 was found before these errors were noticed: closing stock was overvalued by ₦5,000, and the purchase of a machine for ₦20,000 was charged to repairs. Ignoring depreciation, the correct net profit is",
+   "options": {
+    "A": "₦105,000",
+    "B": "₦95,000",
+    "C": "₦65,000",
+    "D": "₦55,000"
+   },
+   "correct_answer": "B",
+   "explanation": "Overvalued closing stock made the profit ₦5,000 too high. Charging the machine to repairs made it ₦20,000 too low. The correct figure is 80,000 - 5,000 + 20,000 = ₦95,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Correct a net profit for several errors",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Principles of Double Entry (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "80000-5000+20000"
+   }
+  },
+  {
+   "id": "ACC-5-0004",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-5",
+   "topic": "Bank transactions and reconciliation statements",
+   "subtopic": "Bank reconciliation",
+   "question": "A cash book shows a debit bank balance of ₦45,000. Unpresented cheques are ₦12,000, uncredited cheques are ₦8,000 and bank charges of ₦500 have not been entered. What balance does the bank statement show?",
+   "options": {
+    "A": "₦49,500",
+    "B": "₦40,500",
+    "C": "₦49,000",
+    "D": "₦48,500"
+   },
+   "correct_answer": "D",
+   "explanation": "Correct the cash book first: 45,000 - 500 = ₦44,500. Add unpresented cheques and take away uncredited ones: 44,500 + 12,000 - 8,000 = ₦48,500. Leaving out the charges gives ₦49,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Reconcile a cash book with a bank statement",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Bank Transactions and Reconciliation (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "45000-500+12000-8000"
+   }
+  },
+  {
+   "id": "ACC-5-0005",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-5",
+   "topic": "Bank transactions and reconciliation statements",
+   "subtopic": "Bank reconciliation",
+   "question": "The cash book of a trader shows a bank overdraft of ₦15,000. Unpresented cheques amount to ₦6,000 and uncredited cheques to ₦9,000. The bank statement shows an overdraft of",
+   "options": {
+    "A": "₦12,000",
+    "B": "₦18,000",
+    "C": "₦30,000",
+    "D": "₦15,000"
+   },
+   "correct_answer": "B",
+   "explanation": "Treat the overdraft as negative: -15,000 + 6,000 - 9,000 = -18,000. The bank has not yet paid ₦6,000 or received ₦9,000, so the overdraft in its books is ₦3,000 larger.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Reconcile a cash book with a bank statement",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Bank Transactions and Reconciliation (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "15000-6000+9000"
+   }
+  },
+  {
+   "id": "ACC-6-0007",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-6",
+   "topic": "Final accounts of a sole trader",
+   "subtopic": "Margin and mark-up",
+   "question": "Sales for a year were ₦240,000 at a mark-up of 25% on cost. Opening stock was ₦30,000 and purchases were ₦200,000. Find the closing stock.",
+   "options": {
+    "A": "₦50,000",
+    "B": "₦10,000",
+    "C": "₦42,000",
+    "D": "₦38,000"
+   },
+   "correct_answer": "D",
+   "explanation": "The cost of sales is 240,000 × 100/125 = ₦192,000. Closing stock is 30,000 + 200,000 - 192,000 = ₦38,000. Treating the 25% as a margin on sales gives the wrong ₦50,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find closing stock from the mark-up",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Final Accounts of a Sole (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "230000-240000/1.25"
+   }
+  },
+  {
+   "id": "ACC-6-0008",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-6",
+   "topic": "Final accounts of a sole trader",
+   "subtopic": "Bad debts and provisions",
+   "question": "Debtors are ₦80,000, of which ₦5,000 is to be written off as bad. A provision of 4% on the remaining debtors is needed, and the existing provision is ₦2,000. Find the total charge to the profit and loss account.",
+   "options": {
+    "A": "₦6,000",
+    "B": "₦8,000",
+    "C": "₦6,200",
+    "D": "₦5,000"
+   },
+   "correct_answer": "A",
+   "explanation": "The new provision is 4% of 75,000 = ₦3,000, an increase of ₦1,000. With the bad debts of ₦5,000 the charge is ₦6,000. Using the full new provision gives the wrong ₦8,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the total charge for bad and doubtful debts",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Final Accounts of a Sole (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "5000+0.04*75000-2000"
+   }
+  },
+  {
+   "id": "ACC-6-0009",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-6",
+   "topic": "Final accounts of a sole trader",
+   "subtopic": "Disposal of fixed assets",
+   "question": "A machine costing ₦100,000 was depreciated at 20% a year by the reducing balance method and sold after three years for ₦55,000. Find the result of the sale.",
+   "options": {
+    "A": "Loss of ₦3,800",
+    "B": "Profit of ₦15,000",
+    "C": "Loss of ₦45,000",
+    "D": "Profit of ₦3,800"
+   },
+   "correct_answer": "D",
+   "explanation": "The book value is 100,000 × 0.8³ = ₦51,200, so the sale gives a profit of 55,000 - 51,200 = ₦3,800. The figure ₦15,000 comes from using the straight line method.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a profit or loss on the sale of an asset",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Final Accounts of a Sole (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-7-0004",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-7",
+   "topic": "Stock valuation",
+   "subtopic": "Methods of stock valuation",
+   "question": "A trader bought 100 units at ₦10 and later 150 units at ₦12, then sold 180 units. By how much is the gross profit under FIFO higher than under LIFO?",
+   "options": {
+    "A": "₦84",
+    "B": "₦140",
+    "C": "₦56",
+    "D": "₦360"
+   },
+   "correct_answer": "B",
+   "explanation": "Closing stock is 70 units: ₦840 under FIFO at the later price and ₦700 under LIFO at the earlier one. A higher closing stock means a higher gross profit, by ₦140.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Compare the effect of two methods on profit",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Stock Valuation (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "70*12-70*10"
+   }
+  },
+  {
+   "id": "ACC-7-0005",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-7",
+   "topic": "Stock valuation",
+   "subtopic": "Methods of stock valuation",
+   "question": "A trader bought 100 units at ₦10 and later 150 units at ₦12, then sold 180 units. The value of the closing stock by the weighted average method is",
+   "options": {
+    "A": "₦770",
+    "B": "₦784",
+    "C": "₦840",
+    "D": "₦700"
+   },
+   "correct_answer": "B",
+   "explanation": "The average cost is (1,000 + 1,800) ÷ 250 = ₦11.20, and 70 × 11.20 = ₦784. The simple average of the two prices, ₦11, gives ₦770 and ignores the quantities.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Compare the effect of two methods on profit",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Stock Valuation (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "70*(1000+1800)/250"
+   }
+  },
+  {
+   "id": "ACC-8-0003",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-8",
+   "topic": "Control accounts and self-balancing ledgers",
+   "subtopic": "Sales ledger control account",
+   "question": "The sales ledger control account opened with debtors of ₦60,000. During the month there were credit sales of ₦240,000, receipts of ₦205,000, discount allowed of ₦4,000, returns inwards of ₦6,000, bad debts of ₦3,000 and a set-off of ₦2,000 against the purchases ledger. Find the closing balance.",
+   "options": {
+    "A": "₦84,000",
+    "B": "₦82,000",
+    "C": "₦80,000",
+    "D": "₦88,000"
+   },
+   "correct_answer": "C",
+   "explanation": "60,000 + 240,000 - 205,000 - 4,000 - 6,000 - 3,000 - 2,000 = ₦80,000. The set-off reduces both debtors and creditors, so adding it instead gives the wrong ₦84,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find closing debtors from a control account",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Control Accounts (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "300000-205000-4000-6000-3000-2000"
+   }
+  },
+  {
+   "id": "ACC-9-0003",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-9",
+   "topic": "Incomplete records and single entry",
+   "subtopic": "Statement of affairs",
+   "question": "A trader's capital was ₦150,000 at the start of a year and ₦190,000 at the end. He withdrew ₦35,000 and brought in ₦20,000 of his own money. Find his profit for the year.",
+   "options": {
+    "A": "₦40,000",
+    "B": "₦25,000",
+    "C": "₦55,000",
+    "D": "₦95,000"
+   },
+   "correct_answer": "C",
+   "explanation": "Profit is closing capital plus drawings, less new capital and opening capital: 190,000 + 35,000 - 20,000 - 150,000 = ₦55,000. The plain increase of ₦40,000 ignores drawings and new capital.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find profit from changes in capital",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Incomplete Records and Single Entry (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "190000+35000-20000-150000"
+   }
+  },
+  {
+   "id": "ACC-9-0004",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-9",
+   "topic": "Incomplete records and single entry",
+   "subtopic": "Missing figures",
+   "question": "Creditors were ₦18,000 at the start of a year and ₦22,000 at the end. During the year ₦96,000 was paid to them and discount of ₦2,000 was received. Find the credit purchases.",
+   "options": {
+    "A": "₦102,000",
+    "B": "₦98,000",
+    "C": "₦100,000",
+    "D": "₦94,000"
+   },
+   "correct_answer": "A",
+   "explanation": "Credit purchases are 96,000 + 2,000 + 22,000 - 18,000 = ₦102,000. The discount is included because it settled part of what was owed. Leaving it out gives ₦100,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find credit purchases from incomplete records",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Incomplete Records and Single Entry (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "96000+2000+22000-18000"
+   }
+  },
+  {
+   "id": "ACC-10-0004",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-10",
+   "topic": "Manufacturing accounts",
+   "subtopic": "Prime cost",
+   "question": "Opening stock of raw materials was ₦15,000, purchases ₦90,000, carriage inwards ₦5,000, closing stock ₦20,000, direct wages ₦60,000, royalties ₦10,000 and factory rent ₦18,000. Find the prime cost.",
+   "options": {
+    "A": "₦160,000",
+    "B": "₦150,000",
+    "C": "₦178,000",
+    "D": "₦155,000"
+   },
+   "correct_answer": "A",
+   "explanation": "Raw materials used are 15,000 + 90,000 + 5,000 - 20,000 = ₦90,000. Adding direct wages and royalties, both direct costs, gives ₦160,000. Factory rent is an overhead and is left out.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate prime cost",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Manufacturing Accounts (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "15000+90000+5000-20000+60000+10000"
+   }
+  },
+  {
+   "id": "ACC-10-0005",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-10",
+   "topic": "Manufacturing accounts",
+   "subtopic": "Cost of production",
+   "question": "A factory has a prime cost of ₦160,000 and overheads of ₦45,000. Work in progress was ₦12,000 at the start and ₦17,000 at the end. If 1,000 units were completed, find the production cost of each unit.",
+   "options": {
+    "A": "₦210",
+    "B": "₦205",
+    "C": "₦188",
+    "D": "₦200"
+   },
+   "correct_answer": "D",
+   "explanation": "The cost of completed goods is 160,000 + 45,000 + 12,000 - 17,000 = ₦200,000, or ₦200 for each unit. Closing work in progress is taken away because those goods are not finished.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Adjust for work in progress",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Manufacturing Accounts (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(160000+45000+12000-17000)/1000"
+   }
+  },
+  {
+   "id": "ACC-11-0004",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-11",
+   "topic": "Accounts of not-for-profit organisations",
+   "subtopic": "Subscriptions",
+   "question": "A club received ₦84,000 in subscriptions in a year. Subscriptions owing were ₦6,000 at the start and ₦9,000 at the end. Subscriptions in advance were ₦4,000 at the start and ₦5,000 at the end. Find the income from subscriptions for the year.",
+   "options": {
+    "A": "₦82,000",
+    "B": "₦86,000",
+    "C": "₦88,000",
+    "D": "₦80,000"
+   },
+   "correct_answer": "B",
+   "explanation": "84,000 - 6,000 + 9,000 + 4,000 - 5,000 = ₦86,000. Take away money that belongs to last year and next year, and add this year's money whenever it is received.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find subscription income for a year",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Accounts of Not-For-Profit (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "84000-6000+9000+4000-5000"
+   }
+  },
+  {
+   "id": "ACC-13-0003",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-13",
+   "topic": "Branch accounts",
+   "subtopic": "Branch stock at invoice price",
+   "question": "A head office sends goods to its branch at cost plus 25%. At the end of the year the branch has stock of ₦60,000 at invoice price. Find the unrealized profit to be removed from this stock.",
+   "options": {
+    "A": "₦12,000",
+    "B": "₦15,000",
+    "C": "₦48,000",
+    "D": "₦45,000"
+   },
+   "correct_answer": "A",
+   "explanation": "The invoice price is 125% of cost, so the loading is 25/125, or one fifth, of it: ₦12,000. Taking 25% of the invoice price gives the wrong ₦15,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find unrealized profit in branch stock",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Branch Accounts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "60000*25/125"
+   }
+  },
+  {
+   "id": "ACC-14-0003",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-14",
+   "topic": "Joint venture accounts",
+   "subtopic": "Settlement of a joint venture",
+   "question": "In a joint venture, X supplied goods costing ₦50,000 and Y paid expenses of ₦10,000. Y sold all the goods for ₦96,000 and kept the money. Profit is shared equally after Y takes a commission of 5% on sales. How much must Y send to X?",
+   "options": {
+    "A": "₦65,600",
+    "B": "₦68,000",
+    "C": "₦50,000",
+    "D": "₦63,200"
+   },
+   "correct_answer": "A",
+   "explanation": "Commission is ₦4,800, so profit is 96,000 - 50,000 - 10,000 - 4,800 = ₦31,200, or ₦15,600 each. X is due his cost and his share: 50,000 + 15,600 = ₦65,600.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the amount due between two venturers",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Joint Venture Accounts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "50000+(96000-50000-10000-0.05*96000)/2"
+   }
+  },
+  {
+   "id": "ACC-15-0006",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-15",
+   "topic": "Partnership accounts",
+   "subtopic": "Appropriation of profit",
+   "question": "A and B share profits in the ratio 3 : 2. Their capitals are ₦100,000 and ₦50,000, on which 10% interest is allowed, and B has a salary of ₦12,000. If the net profit is ₦87,000, find A's total share.",
+   "options": {
+    "A": "₦46,000",
+    "B": "₦36,000",
+    "C": "₦52,200",
+    "D": "₦62,200"
+   },
+   "correct_answer": "A",
+   "explanation": "Interest of ₦15,000 and the salary of ₦12,000 leave ₦60,000 to share. A receives 3/5 of it, ₦36,000, and interest of ₦10,000, which makes ₦46,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a partner's total share",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Partnership Accounts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.6*(87000-15000-12000)+10000"
+   }
+  },
+  {
+   "id": "ACC-15-0007",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-15",
+   "topic": "Partnership accounts",
+   "subtopic": "Admission of a partner",
+   "question": "A and B share profits in the ratio 3 : 2. They admit C, giving him one fifth of the profits, while A and B keep their old ratio between themselves. The new ratio of A, B and C is",
+   "options": {
+    "A": "3 : 2 : 1",
+    "B": "3 : 2 : 5",
+    "C": "12 : 8 : 5",
+    "D": "2 : 2 : 1"
+   },
+   "correct_answer": "C",
+   "explanation": "C takes 1/5, leaving 4/5. A has 3/5 of that, 12/25, and B has 2/5 of it, 8/25. C's 1/5 is 5/25, so the ratio is 12 : 8 : 5.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Find a new profit-sharing ratio",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Partnership Accounts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-16-0005",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-16",
+   "topic": "Introduction to company accounts",
+   "subtopic": "Issue of shares",
+   "question": "A company issued 200,000 ordinary shares of 50 kobo each at ₦1.25, all paid for. The amount credited to the share premium account is",
+   "options": {
+    "A": "₦250,000",
+    "B": "₦100,000",
+    "C": "₦150,000",
+    "D": "₦50,000"
+   },
+   "correct_answer": "C",
+   "explanation": "The premium on each share is 1.25 - 0.50 = ₦0.75, and 200,000 × 0.75 = ₦150,000. The share capital account receives only the nominal value, ₦100,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a share premium",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Introduction to Company Accounts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "200000*(1.25-0.5)"
+   }
+  },
+  {
+   "id": "ACC-16-0006",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-16",
+   "topic": "Introduction to company accounts",
+   "subtopic": "Interpretation of accounts",
+   "question": "A company has a current ratio of 2 : 1, current liabilities of ₦50,000 and stock of ₦40,000. Find its acid-test ratio.",
+   "options": {
+    "A": "0.8 : 1",
+    "B": "2.8 : 1",
+    "C": "1.2 : 1",
+    "D": "1.6 : 1"
+   },
+   "correct_answer": "C",
+   "explanation": "Current assets are 2 × 50,000 = ₦100,000. Without stock they are ₦60,000, and 60,000 ÷ 50,000 = 1.2. Stock is left out because it may take time to turn into cash.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Move from the current ratio to the acid-test ratio",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Introduction to Company Accounts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(2*50000-40000)/50000"
+   }
+  }
+ ]
+}

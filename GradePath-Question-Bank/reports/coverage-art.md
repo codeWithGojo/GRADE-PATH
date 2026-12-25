@@ -1,4 +1,4 @@
-# Art: syllabus coverage (2026-12-22)
+# Art: syllabus coverage (2026-12-25)
 
 Each topic heading was found in JAMB's 2027 syllabus PDF at the page shown.
 

@@ -1,0 +1,490 @@
+{
+ "subject": "Geography",
+ "batch": 2,
+ "passages": {},
+ "questions": [
+  {
+   "id": "GEO-1B-0004",
+   "subject": "Geography",
+   "topic_code": "GEO-1B",
+   "topic": "Scale and measurement",
+   "subtopic": "Scale and area",
+   "question": "A lake covers 8 cm² on a map of scale 1 : 50,000. Find its area on the ground.",
+   "options": {
+    "A": "4.0 km²",
+    "B": "0.4 km²",
+    "C": "2.0 km²",
+    "D": "16.0 km²"
+   },
+   "correct_answer": "C",
+   "explanation": "1 cm represents 0.5 km, so 1 cm² represents 0.5 × 0.5 = 0.25 km². The lake covers 8 × 0.25 = 2.0 km². Multiplying by the length scale only gives 4.0.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Convert a map area to a ground area",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Scale and measurement of distances (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "8*0.5**2"
+   }
+  },
+  {
+   "id": "GEO-1B-0005",
+   "subject": "Geography",
+   "topic_code": "GEO-1B",
+   "topic": "Scale and measurement",
+   "subtopic": "Enlarging a map",
+   "question": "A map of scale 1 : 100,000 is enlarged so that a road 6 cm long becomes 15 cm long. The scale of the new map is",
+   "options": {
+    "A": "1 : 250,000",
+    "B": "1 : 40,000",
+    "C": "1 : 25,000",
+    "D": "1 : 60,000"
+   },
+   "correct_answer": "B",
+   "explanation": "The road is 6 km long on the ground. On the new map 15 cm represents 6 km, so 1 cm represents 0.4 km, which is a scale of 1 : 40,000. An enlarged map has a smaller number in its scale.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the scale of an enlarged map",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Scale and measurement of distances (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-1C-0005",
+   "subject": "Geography",
+   "topic_code": "GEO-1C",
+   "topic": "Map reading and interpretation",
+   "subtopic": "Gradient",
+   "question": "Two points at heights of 150 m and 550 m are 4 cm apart on a map of scale 1 : 50,000. The average gradient between them is",
+   "options": {
+    "A": "1 in 4",
+    "B": "1 in 50",
+    "C": "1 in 5",
+    "D": "1 in 11"
+   },
+   "correct_answer": "C",
+   "explanation": "The horizontal distance is 4 × 500 = 2,000 m and the difference in height is 400 m. The gradient is 400 ÷ 2,000, or 1 in 5.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the average gradient between two points",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Map reading and interpretation (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-1C-0006",
+   "subject": "Geography",
+   "topic_code": "GEO-1C",
+   "topic": "Map reading and interpretation",
+   "subtopic": "Vertical exaggeration",
+   "question": "A cross-section is drawn from a map of scale 1 : 50,000 with a vertical scale of 1 cm to 50 m. Find the vertical exaggeration.",
+   "options": {
+    "A": "10 times",
+    "B": "1,000 times",
+    "C": "5 times",
+    "D": "100 times"
+   },
+   "correct_answer": "A",
+   "explanation": "1 cm represents 500 m along the ground and 50 m in height. The vertical exaggeration is 500 ÷ 50 = 10 times, so slopes look much steeper than they are.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the vertical exaggeration of a cross-section",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Map reading and interpretation (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "500/50"
+   }
+  },
+  {
+   "id": "GEO-1C-0007",
+   "subject": "Geography",
+   "topic_code": "GEO-1C",
+   "topic": "Map reading and interpretation",
+   "subtopic": "Bearings",
+   "question": "The bearing of a church from a school is 215°. Find the bearing of the school from the church.",
+   "options": {
+    "A": "035°",
+    "B": "145°",
+    "C": "125°",
+    "D": "325°"
+   },
+   "correct_answer": "A",
+   "explanation": "A back bearing differs from the forward bearing by 180°. Since 215° is more than 180°, take it away: 215° - 180° = 035°.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a back bearing",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Map reading and interpretation (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "215-180"
+   }
+  },
+  {
+   "id": "GEO-1D-0003",
+   "subject": "Geography",
+   "topic_code": "GEO-1D",
+   "topic": "Interpretation of statistical data and diagrams",
+   "subtopic": "Divided circles",
+   "question": "On a pie chart of crop output, maize has a sector of 54° and stands for 3,000 tonnes. Find the total output shown.",
+   "options": {
+    "A": "20,000 tonnes",
+    "B": "16,200 tonnes",
+    "C": "5,560 tonnes",
+    "D": "10,000 tonnes"
+   },
+   "correct_answer": "A",
+   "explanation": "The sector is 54 ÷ 360 = 15% of the circle. The total is 3,000 ÷ 0.15 = 20,000 tonnes.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Read a total from a pie chart",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Interpretation of statistical data (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "3000*360/54"
+   }
+  },
+  {
+   "id": "GEO-2A-0005",
+   "subject": "Geography",
+   "topic_code": "GEO-2A",
+   "topic": "The earth as a planet",
+   "subtopic": "Longitude and time",
+   "question": "An aircraft leaves Lagos, on the 15°E time meridian, at 10.00 a.m. and flies for 8 hours to a town on the 75°W time meridian. What is the local time there when it lands?",
+   "options": {
+    "A": "6.00 p.m.",
+    "B": "4.00 a.m.",
+    "C": "12 noon",
+    "D": "12 midnight"
+   },
+   "correct_answer": "C",
+   "explanation": "The meridians are 90° apart, which is 6 hours, and the town is behind Lagos. It is 6.00 p.m. in Lagos on landing, so it is 12 noon in the town.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Combine a time difference with a flight",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: planet (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2A-0006",
+   "subject": "Geography",
+   "topic_code": "GEO-2A",
+   "topic": "The earth as a planet",
+   "subtopic": "Altitude of the sun",
+   "question": "On 22 December the sun is overhead at latitude 23½°S. Find the altitude of the noon sun at a place on latitude 10°N on that day.",
+   "options": {
+    "A": "76½°",
+    "B": "56½°",
+    "C": "33½°",
+    "D": "66½°"
+   },
+   "correct_answer": "B",
+   "explanation": "The place is 10 + 23½ = 33½ degrees from the latitude where the sun is overhead. The altitude is 90 - 33½ = 56½ degrees. For a place south of the Equator the two latitudes would be subtracted.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the noon altitude of the sun",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: planet (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2B-0004",
+   "subject": "Geography",
+   "topic_code": "GEO-2B",
+   "topic": "The earth's crust",
+   "subtopic": "Metamorphic rocks",
+   "question": "Which pair shows a metamorphic rock formed from an igneous rock?",
+   "options": {
+    "A": "Marble from limestone",
+    "B": "Slate from shale",
+    "C": "Quartzite from sandstone",
+    "D": "Gneiss from granite"
+   },
+   "correct_answer": "D",
+   "explanation": "Granite is igneous, and great heat and pressure can change it to gneiss. Limestone, shale and sandstone are all sedimentary, so the other pairs start from sedimentary rocks.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Match metamorphic rocks with their originals",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: crust (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2C-0004",
+   "subject": "Geography",
+   "topic_code": "GEO-2C",
+   "topic": "Volcanism and earthquakes",
+   "subtopic": "Volcanic forms",
+   "question": "A volcano with a very wide base and gentle slopes was most likely built by lava that was",
+   "options": {
+    "A": "basic and very fluid",
+    "B": "acidic and very sticky",
+    "C": "acidic and mixed with ash",
+    "D": "basic and quick to harden"
+   },
+   "correct_answer": "A",
+   "explanation": "Basic lava is low in silica and flows far before it hardens, so it builds a broad shield. Acidic lava is sticky and piles up near the vent as a steep cone or dome.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Relate the shape of a volcano to its lava",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Volcanism and Earthquakes (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2E-0003",
+   "subject": "Geography",
+   "topic_code": "GEO-2E",
+   "topic": "Water bodies",
+   "subtopic": "River features",
+   "question": "Ox-bow lakes and wide flood plains are common along a stretch of a river. The work of the river there is mainly",
+   "options": {
+    "A": "vertical erosion and transport",
+    "B": "headward erosion and solution",
+    "C": "vertical erosion and deposition",
+    "D": "lateral erosion and deposition"
+   },
+   "correct_answer": "D",
+   "explanation": "Meanders widen the valley by cutting sideways on their outer banks and depositing on the inner ones. Ox-bow lakes form when meanders are cut off. Vertical erosion is strongest in the upper course.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Relate a landform to the stage of a river",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Water Bodies (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2F-0006",
+   "subject": "Geography",
+   "topic_code": "GEO-2F",
+   "topic": "Weather and climate",
+   "subtopic": "Lapse rate",
+   "question": "The temperature at sea level is 27 °C. If the temperature falls by 6.5 °C for every 1,000 m, find the temperature at the top of a hill 1,200 m high.",
+   "options": {
+    "A": "20.5 °C",
+    "B": "19.2 °C",
+    "C": "34.8 °C",
+    "D": "7.8 °C"
+   },
+   "correct_answer": "B",
+   "explanation": "The fall is 1.2 × 6.5 = 7.8 °C, so the temperature is 27 - 7.8 = 19.2 °C. The figure 7.8 is only the size of the fall, and 34.8 adds it instead.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find temperature at a height",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Weather and Climate (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "27-1.2*6.5"
+   }
+  },
+  {
+   "id": "GEO-2F-0007",
+   "subject": "Geography",
+   "topic_code": "GEO-2F",
+   "topic": "Weather and climate",
+   "subtopic": "Humidity and condensation",
+   "question": "Air at 22 °C holds 12 g of water vapour in each cubic metre when it could hold 20 g. It cools until it can hold only 10 g. Its first relative humidity and the vapour that condenses from each cubic metre are",
+   "options": {
+    "A": "60% and 8 g",
+    "B": "83% and 2 g",
+    "C": "50% and 10 g",
+    "D": "60% and 2 g"
+   },
+   "correct_answer": "D",
+   "explanation": "Relative humidity is 12 ÷ 20 × 100 = 60%. After cooling the air can hold only 10 g, so 12 - 10 = 2 g condenses. The 8 g is the extra vapour the warm air could have held.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the vapour that condenses on cooling",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Weather and Climate (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2F-0008",
+   "subject": "Geography",
+   "topic_code": "GEO-2F",
+   "topic": "Weather and climate",
+   "subtopic": "Climatic data",
+   "question": "A coastal station has its highest mean temperature, 21 °C, in January and its lowest, 12 °C, in July. Most of its rain falls from May to August. Its climate is",
+   "options": {
+    "A": "Mediterranean, south of the Equator",
+    "B": "Mediterranean, north of the Equator",
+    "C": "tropical continental, south of the Equator",
+    "D": "equatorial, close to the Equator"
+   },
+   "correct_answer": "A",
+   "explanation": "The warmest month is January, so the place is south of the Equator. May to August is its winter, and winter rain with a dry summer marks the Mediterranean type. A tropical continental station would have its rain in summer.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Identify a climate from its figures",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Weather and Climate (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2F-0009",
+   "subject": "Geography",
+   "topic_code": "GEO-2F",
+   "topic": "Weather and climate",
+   "subtopic": "Relief rainfall",
+   "question": "Air at 25 °C rises 2,000 m over a mountain. It cools by 10 °C per 1,000 m until clouds form at 1,000 m, then by 5 °C per 1,000 m to the top. It warms by 10 °C per 1,000 m all the way down the other side. Find its temperature at the foot of that side.",
+   "options": {
+    "A": "25 °C",
+    "B": "30 °C",
+    "C": "10 °C",
+    "D": "20 °C"
+   },
+   "correct_answer": "B",
+   "explanation": "At the top the air is at 25 - 10 - 5 = 10 °C. It warms by 20 °C on the way down and reaches 30 °C. It gains heat because condensation released latent heat on the way up.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Explain temperatures on two sides of a mountain",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Weather and Climate (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "25-10-5+20"
+   }
+  },
+  {
+   "id": "GEO-3A-0003",
+   "subject": "Geography",
+   "topic_code": "GEO-3A",
+   "topic": "Population",
+   "subtopic": "Dependency ratio",
+   "question": "In a country, 42% of the people are under 15 years and 6% are 65 or over. Find the dependency ratio.",
+   "options": {
+    "A": "48 per 100",
+    "B": "81 per 100",
+    "C": "92 per 100",
+    "D": "108 per 100"
+   },
+   "correct_answer": "C",
+   "explanation": "The dependants are 48% and the working age group is 52%. The ratio is 48 ÷ 52 × 100 = 92 for every 100 workers. The figure 48 compares dependants with the whole population.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a dependency ratio",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Population (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "48/52*100"
+   }
+  },
+  {
+   "id": "GEO-4A-0006",
+   "subject": "Geography",
+   "topic_code": "GEO-4A",
+   "topic": "Nigeria: physical, population and economic geography",
+   "subtopic": "Vegetation belts of Nigeria",
+   "question": "A traveller goes from Port Harcourt due north to the border with Niger Republic. In which order are the vegetation belts met?",
+   "options": {
+    "A": "Mangrove, Guinea savanna, rainforest, Sudan savanna",
+    "B": "Rainforest, mangrove, Sudan savanna, Guinea savanna",
+    "C": "Mangrove, rainforest, Sudan savanna, Guinea savanna",
+    "D": "Mangrove, rainforest, Guinea savanna, Sudan savanna"
+   },
+   "correct_answer": "D",
+   "explanation": "Rainfall falls and the dry season lengthens towards the north. The vegetation therefore changes from coastal mangrove to rainforest, then to the tall grass of the Guinea savanna and the shorter grass of the Sudan savanna.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Arrange the vegetation belts of Nigeria",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Nigeria (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

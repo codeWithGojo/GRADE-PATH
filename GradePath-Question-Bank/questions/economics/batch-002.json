@@ -1,0 +1,668 @@
+{
+ "subject": "Economics",
+ "batch": 2,
+ "passages": {},
+ "questions": [
+  {
+   "id": "ECO-4-0006",
+   "subject": "Economics",
+   "topic_code": "ECO-4",
+   "topic": "Theory of demand",
+   "subtopic": "Elasticity and revenue",
+   "question": "A trader sells 500 bags at ₦100 each. The price elasticity of demand is 0.4. If the price is raised by 10%, find the change in total revenue.",
+   "options": {
+    "A": "₦2,000 decrease",
+    "B": "₦5,000 increase",
+    "C": "₦5,300 increase",
+    "D": "₦2,800 increase"
+   },
+   "correct_answer": "D",
+   "explanation": "Quantity falls by 0.4 × 10% = 4% to 480 bags. New revenue is 480 × ₦110 = ₦52,800, which is ₦2,800 above ₦50,000. Revenue rises because demand is inelastic.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Link price elasticity to total revenue",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Demand (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "480*110-50000"
+   }
+  },
+  {
+   "id": "ECO-4-0007",
+   "subject": "Economics",
+   "topic_code": "ECO-4",
+   "topic": "Theory of demand",
+   "subtopic": "Income elasticity",
+   "question": "When a family's income rose from ₦40,000 to ₦50,000, its demand for a good fell from 20 units to 18 units. The income elasticity of demand and the type of good are",
+   "options": {
+    "A": "0.4 and normal",
+    "B": "-0.4 and inferior",
+    "C": "-2.5 and inferior",
+    "D": "-0.4 and complementary"
+   },
+   "correct_answer": "B",
+   "explanation": "Demand fell by 10% while income rose by 25%, so the coefficient is -10 ÷ 25 = -0.4. A negative income elasticity marks an inferior good. Complementary goods are found from cross elasticity, not income.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Classify a good from its income elasticity",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Demand (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-4-0008",
+   "subject": "Economics",
+   "topic_code": "ECO-4",
+   "topic": "Theory of demand",
+   "subtopic": "Cross elasticity",
+   "question": "A 20% rise in the price of X caused an 8% fall in the demand for Y. It follows that X and Y are",
+   "options": {
+    "A": "substitutes with a cross elasticity of 0.4",
+    "B": "complements with a cross elasticity of -2.5",
+    "C": "complements with a cross elasticity of -0.4",
+    "D": "substitutes with a cross elasticity of 2.5"
+   },
+   "correct_answer": "C",
+   "explanation": "Cross elasticity is the percentage change in demand for Y over that in the price of X: -8 ÷ 20 = -0.4. The negative sign means that the goods are used together.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Identify related goods from cross elasticity",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Demand (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-5-0004",
+   "subject": "Economics",
+   "topic_code": "ECO-5",
+   "topic": "Theory of consumer behaviour",
+   "subtopic": "Equilibrium of the consumer",
+   "question": "A consumer in equilibrium buys X at ₦20 and Y at ₦35. If the marginal utility of X is 60, find the marginal utility of Y.",
+   "options": {
+    "A": "75",
+    "B": "34",
+    "C": "105",
+    "D": "95"
+   },
+   "correct_answer": "C",
+   "explanation": "In equilibrium the marginal utility per naira is equal for both goods: 60 ÷ 20 = 3. For Y this gives 3 × 35 = 105. The difference in price is not added to the utility.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Apply the condition for consumer equilibrium",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Consumer Behaviour (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "60/20*35"
+   }
+  },
+  {
+   "id": "ECO-6-0004",
+   "subject": "Economics",
+   "topic_code": "ECO-6",
+   "topic": "Theory of supply",
+   "subtopic": "Elasticity of supply",
+   "question": "The price of yams rose from ₦500 to ₦600 and the quantity supplied rose from 300 to 390 tubers. Find the elasticity of supply.",
+   "options": {
+    "A": "0.67",
+    "B": "1.50",
+    "C": "0.90",
+    "D": "1.30"
+   },
+   "correct_answer": "B",
+   "explanation": "The quantity rose by 90 ÷ 300 = 30% and the price by 100 ÷ 500 = 20%. The elasticity is 30 ÷ 20 = 1.50, so supply is elastic. Turning the ratio over gives 0.67.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate elasticity of supply",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Supply (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(90/300)/(100/500)"
+   }
+  },
+  {
+   "id": "ECO-7-0004",
+   "subject": "Economics",
+   "topic_code": "ECO-7",
+   "topic": "Theory of price determination",
+   "subtopic": "Price control",
+   "question": "The demand and supply functions of a good are Qd = 200 - 4P and Qs = 20 + 2P. If the government fixes a maximum price of ₦20, find the resulting shortage.",
+   "options": {
+    "A": "60 units",
+    "B": "20 units",
+    "C": "120 units",
+    "D": "80 units"
+   },
+   "correct_answer": "A",
+   "explanation": "At ₦20, demand is 200 - 80 = 120 and supply is 20 + 40 = 60, so there is a shortage of 60 units. The equilibrium price is ₦30, so the maximum price is below it and has an effect.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a shortage under a maximum price",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Price Determination (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(200-80)-(20+40)"
+   }
+  },
+  {
+   "id": "ECO-7-0005",
+   "subject": "Economics",
+   "topic_code": "ECO-7",
+   "topic": "Theory of price determination",
+   "subtopic": "Incidence of a tax",
+   "question": "The demand and supply functions of a good are Qd = 200 - 4P and Qs = 20 + 2P. A tax of ₦6 per unit is placed on sellers. By how much does the price paid by buyers rise?",
+   "options": {
+    "A": "₦6",
+    "B": "₦3",
+    "C": "₦4",
+    "D": "₦2"
+   },
+   "correct_answer": "D",
+   "explanation": "Before the tax the price is ₦30. With it, supply becomes 20 + 2(P - 6), and 200 - 4P = 8 + 2P gives P = ₦32. Buyers pay ₦2 more and sellers bear the other ₦4.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find how much of a tax buyers bear",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Price Determination (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "192/6-180/6"
+   }
+  },
+  {
+   "id": "ECO-8-0004",
+   "subject": "Economics",
+   "topic_code": "ECO-8",
+   "topic": "Theory of production",
+   "subtopic": "Product of labour",
+   "question": "The average product of 5 workers is 24 units and that of 6 workers is 22 units. Find the marginal product of the sixth worker.",
+   "options": {
+    "A": "2 units",
+    "B": "22 units",
+    "C": "46 units",
+    "D": "12 units"
+   },
+   "correct_answer": "D",
+   "explanation": "Total product rises from 5 × 24 = 120 to 6 × 22 = 132 units, so the sixth worker adds 12. Because this is below the average, it pulls the average product down.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find marginal product from average product",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Production (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "6*22-5*24"
+   }
+  },
+  {
+   "id": "ECO-9-0004",
+   "subject": "Economics",
+   "topic_code": "ECO-9",
+   "topic": "Theory of costs and revenue",
+   "subtopic": "Marginal cost",
+   "question": "The average cost of producing 50 units is ₦40 and that of 51 units is ₦41. Find the marginal cost of the 51st unit.",
+   "options": {
+    "A": "₦91",
+    "B": "₦1",
+    "C": "₦41",
+    "D": "₦81"
+   },
+   "correct_answer": "A",
+   "explanation": "Total cost rises from 50 × 40 = ₦2,000 to 51 × 41 = ₦2,091, so the 51st unit costs ₦91. The change of ₦1 is in the average cost, not in the total.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find marginal cost from average costs",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Theory of Costs and Revenue (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "51*41-50*40"
+   }
+  },
+  {
+   "id": "ECO-9-0005",
+   "subject": "Economics",
+   "topic_code": "ECO-9",
+   "topic": "Theory of costs and revenue",
+   "subtopic": "Fixed and variable cost",
+   "question": "At an output of 200 units, a firm's average total cost is ₦150 and its average fixed cost is ₦60. What will be its total cost if output falls to zero in the short run?",
+   "options": {
+    "A": "₦12,000",
+    "B": "₦18,000",
+    "C": "₦30,000",
+    "D": "₦42,000"
+   },
+   "correct_answer": "A",
+   "explanation": "Fixed cost is 60 × 200 = ₦12,000 and must be paid in the short run even when nothing is produced. Variable cost, ₦18,000 at 200 units, falls to zero.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Separate total variable cost",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Theory of Costs and Revenue (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "60*200"
+   }
+  },
+  {
+   "id": "ECO-10-0005",
+   "subject": "Economics",
+   "topic_code": "ECO-10",
+   "topic": "Market structures",
+   "subtopic": "Monopoly",
+   "question": "A monopolist faces the demand P = 100 - 2Q and has a constant marginal cost of ₦20. At what price is profit greatest?",
+   "options": {
+    "A": "₦60",
+    "B": "₦20",
+    "C": "₦40",
+    "D": "₦80"
+   },
+   "correct_answer": "A",
+   "explanation": "Marginal revenue is 100 - 4Q. Setting it equal to 20 gives Q = 20, and the demand curve gives P = 100 - 40 = ₦60. Stopping at the output gives the wrong ₦20.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the price that gives greatest profit",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Market Structures (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "100-2*(100-20)/4"
+   }
+  },
+  {
+   "id": "ECO-10-0006",
+   "subject": "Economics",
+   "topic_code": "ECO-10",
+   "topic": "Market structures",
+   "subtopic": "Short-run decisions",
+   "question": "A firm in perfect competition sells at ₦50. At its best output, average variable cost is ₦45 and average total cost is ₦60. In the short run the firm should",
+   "options": {
+    "A": "go on producing, because it covers part of its fixed cost",
+    "B": "stop producing, because it is making a loss",
+    "C": "raise its price to ₦60, so that it covers all its costs",
+    "D": "go on producing, because it is making a normal profit"
+   },
+   "correct_answer": "A",
+   "explanation": "The price is above average variable cost, so each unit gives ₦5 towards fixed cost. Stopping would mean losing all the fixed cost. A firm in perfect competition can't set its own price.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Decide whether a firm should keep producing",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Market Structures (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-11-0004",
+   "subject": "Economics",
+   "topic_code": "ECO-11",
+   "topic": "National income",
+   "subtopic": "Measuring national income",
+   "question": "In a country, GDP at market prices is ₦900 bn, net factor income from abroad is -₦50 bn, indirect taxes are ₦80 bn, subsidies are ₦20 bn and depreciation is ₦60 bn. Find the net national product at factor cost.",
+   "options": {
+    "A": "₦830 bn",
+    "B": "₦730 bn",
+    "C": "₦790 bn",
+    "D": "₦690 bn"
+   },
+   "correct_answer": "B",
+   "explanation": "900 - 50 = 850 gives GNP at market prices. Taking away indirect taxes and adding subsidies gives 790, and removing depreciation gives ₦730 bn. Subsidies are added because they hold market prices down.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Move from GDP at market prices to national income",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: National Income (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "900-50-80+20-60"
+   }
+  },
+  {
+   "id": "ECO-11-0005",
+   "subject": "Economics",
+   "topic_code": "ECO-11",
+   "topic": "National income",
+   "subtopic": "The multiplier",
+   "question": "In a closed economy without government, consumption is C = 40 + 0.75Y. If investment rises by ₦30 bn, by how much does equilibrium income rise?",
+   "options": {
+    "A": "₦40 bn",
+    "B": "₦30 bn",
+    "C": "₦120 bn",
+    "D": "₦160 bn"
+   },
+   "correct_answer": "C",
+   "explanation": "The marginal propensity to consume is 0.75, so the multiplier is 1 ÷ 0.25 = 4 and income rises by 4 × 30 = ₦120 bn. The constant 40 affects the level of income but not this change.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Use the multiplier to find a change in income",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: National Income (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "30/(1-0.75)"
+   }
+  },
+  {
+   "id": "ECO-12-0004",
+   "subject": "Economics",
+   "topic_code": "ECO-12",
+   "topic": "Money and inflation",
+   "subtopic": "Index numbers",
+   "question": "A family spends 60% of its income on food, 25% on housing and 15% on transport. In a year, food rises by 20%, housing by 10% and transport by 40%. Find the new cost of living index, if the old one was 100.",
+   "options": {
+    "A": "123.3",
+    "B": "170.0",
+    "C": "120.5",
+    "D": "117.0"
+   },
+   "correct_answer": "C",
+   "explanation": "The weighted rise is 0.60 × 20 + 0.25 × 10 + 0.15 × 40 = 20.5, so the index is 120.5. The simple average of the three rises gives 123.3 and ignores how much is spent on each.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a weighted price index",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Money and Inflation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "100+0.6*20+0.25*10+0.15*40"
+   }
+  },
+  {
+   "id": "ECO-12-0005",
+   "subject": "Economics",
+   "topic_code": "ECO-12",
+   "topic": "Money and inflation",
+   "subtopic": "Quantity theory of money",
+   "question": "In the equation MV = PT, M rises by 20% and T by 50%, while V does not change. The general price level will",
+   "options": {
+    "A": "fall by 20%",
+    "B": "rise by 20%",
+    "C": "fall by 30%",
+    "D": "rise by 70%"
+   },
+   "correct_answer": "A",
+   "explanation": "P = MV/T, so it is multiplied by 1.20 ÷ 1.50 = 0.80, a fall of 20%. Output has grown faster than money. Subtracting the percentages gives the wrong 30%.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Use MV = PT with two changes",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Money and Inflation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-13-0004",
+   "subject": "Economics",
+   "topic_code": "ECO-13",
+   "topic": "Financial institutions",
+   "subtopic": "Creation of credit",
+   "question": "A customer deposits ₦10,000 in cash in a banking system with a reserve ratio of 20%. Find the greatest amount of new credit the system can create from it.",
+   "options": {
+    "A": "₦50,000",
+    "B": "₦8,000",
+    "C": "₦40,000",
+    "D": "₦12,500"
+   },
+   "correct_answer": "C",
+   "explanation": "Total deposits can grow to 10,000 ÷ 0.20 = ₦50,000. The first ₦10,000 was cash brought in, so new credit is ₦40,000. The figure ₦8,000 is only the first loan.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the credit created by banks",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Financial Institutions (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "10000/0.2-10000"
+   }
+  },
+  {
+   "id": "ECO-14-0004",
+   "subject": "Economics",
+   "topic_code": "ECO-14",
+   "topic": "Public finance",
+   "subtopic": "Taxation",
+   "question": "The first ₦100,000 of income is free of tax, the next ₦100,000 is taxed at 10% and the rest at 20%. Find the average rate of tax on an income of ₦400,000.",
+   "options": {
+    "A": "20.0%",
+    "B": "12.5%",
+    "C": "15.0%",
+    "D": "10.0%"
+   },
+   "correct_answer": "B",
+   "explanation": "The tax is 0 + 10,000 + 40,000 = ₦50,000, which is 12.5% of ₦400,000. The figure 20% is the marginal rate, paid only on the last part of the income.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find an average tax rate under a progressive system",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Public Finance (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(10000+40000)/400000*100"
+   }
+  },
+  {
+   "id": "ECO-19-0003",
+   "subject": "Economics",
+   "topic_code": "ECO-19",
+   "topic": "Business organizations",
+   "subtopic": "Sharing company profit",
+   "question": "A company has 1,000,000 10% cumulative preference shares of ₦1 and 2,000,000 ordinary shares of ₦1. No dividend was paid last year. If ₦500,000 is shared out this year, find the dividend on each ordinary share.",
+   "options": {
+    "A": "20 kobo",
+    "B": "25 kobo",
+    "C": "17 kobo",
+    "D": "15 kobo"
+   },
+   "correct_answer": "D",
+   "explanation": "The preference shareholders receive ₦100,000 for each of two years, because their shares are cumulative. That leaves ₦300,000 for 2,000,000 ordinary shares, or 15 kobo each. Forgetting last year gives 20 kobo.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find what is left for ordinary shareholders",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Business Organizations (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(500000-2*100000)/2000000*100"
+   }
+  },
+  {
+   "id": "ECO-20-0003",
+   "subject": "Economics",
+   "topic_code": "ECO-20",
+   "topic": "Population",
+   "subtopic": "Growth of population",
+   "question": "A country of 200 million people has a birth rate of 40 per thousand, a death rate of 15 per thousand and a net emigration of 5 per thousand. Find its population after one year.",
+   "options": {
+    "A": "205 million",
+    "B": "206 million",
+    "C": "212 million",
+    "D": "204 million"
+   },
+   "correct_answer": "D",
+   "explanation": "The growth rate is 40 - 15 - 5 = 20 per thousand, or 2%. The increase is 4 million, so the population is 204 million. Emigration must be taken away; adding it gives 206 million.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Combine birth, death and migration rates",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Population (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-21-0004",
+   "subject": "Economics",
+   "topic_code": "ECO-21",
+   "topic": "International trade",
+   "subtopic": "Comparative advantage",
+   "question": "One worker in Nigeria can make 10 bags of cocoa or 5 bales of cloth in a week. One worker in Ghana can make 8 bags of cocoa or 2 bales of cloth. By comparative advantage,",
+   "options": {
+    "A": "Nigeria should make cocoa and Ghana cloth",
+    "B": "Nigeria should make cloth and Ghana cocoa",
+    "C": "Nigeria should make both and import nothing",
+    "D": "Ghana should make both and import nothing"
+   },
+   "correct_answer": "B",
+   "explanation": "A bale of cloth costs 2 bags of cocoa in Nigeria and 4 in Ghana, so Nigeria gives up less to make cloth. Ghana gives up less to make cocoa. Nigeria is better at both, but each still gains from trade.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Decide what each country should produce",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: International Trade (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-21-0005",
+   "subject": "Economics",
+   "topic_code": "ECO-21",
+   "topic": "International trade",
+   "subtopic": "Terms of trade",
+   "question": "With 2020 as the base year at 100, a country's index of export prices is now 126 and its index of import prices is 140. Its terms of trade are now",
+   "options": {
+    "A": "111",
+    "B": "86",
+    "C": "90",
+    "D": "114"
+   },
+   "correct_answer": "C",
+   "explanation": "The terms of trade are the export price index over the import price index, times 100: 126 ÷ 140 × 100 = 90. Being below 100, they have worsened: the same exports now buy fewer imports.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Interpret a change in the terms of trade",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: International Trade (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "126/140*100"
+   }
+  },
+  {
+   "id": "ECO-23-0003",
+   "subject": "Economics",
+   "topic_code": "ECO-23",
+   "topic": "Factors of production and their theories",
+   "subtopic": "Economic rent",
+   "question": "A footballer earns ₦500,000 a month. His next best job is teaching, at ₦180,000 a month. His economic rent is",
+   "options": {
+    "A": "₦180,000",
+    "B": "₦320,000",
+    "C": "₦680,000",
+    "D": "₦500,000"
+   },
+   "correct_answer": "B",
+   "explanation": "Transfer earnings are what is needed to keep a factor in its present use, here ₦180,000. Anything above that is economic rent: 500,000 - 180,000 = ₦320,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Separate rent from transfer earnings",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Factors of Production (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "500000-180000"
+   }
+  }
+ ]
+}

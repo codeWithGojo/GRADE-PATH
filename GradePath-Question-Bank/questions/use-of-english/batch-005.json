@@ -1,0 +1,1249 @@
+{
+ "subject": "Use of English",
+ "batch": 5,
+ "passages": {
+  "ENG-B5-P1": {
+   "title": "The Borrowed Clock",
+   "text": "When the council at Umudike announced that it would replace the old market clock, nobody objected, because nobody had consulted the clock for years. It had stopped, by general agreement, at ten past four, and traders had long since learnt to measure the day by the shadow of the iroko tree. What did cause a stir was the price. The new clock would cost more than the drainage channel the traders had asked for in three successive petitions, each of which the council had received, in the words of its secretary, \"with the greatest sympathy\".\nThe chairman defended the purchase with some skill. A modern town, he said, must be seen to value time. He did not say by whom it must be seen. Old Mazi Okoro, who sold yams beneath the iroko and was seldom at a loss, replied that he had no quarrel with time, only with water, which visited his stall every July without looking at any clock at all.\nThe clock was installed in May with speeches. In July the rains came, the market flooded, and the traders carried their goods to higher ground. The new clock, everyone admitted, kept excellent time. One could read from it, to the very minute, how long the water took to go down."
+  }
+ },
+ "questions": [
+  {
+   "id": "ENG-COMP-0019",
+   "subject": "Use of English",
+   "topic_code": "ENG-COMP",
+   "topic": "Comprehension passages",
+   "subtopic": "Inference and tone",
+   "question": "The secretary's phrase \"with the greatest sympathy\" is reported in order to suggest that the council had",
+   "options": {
+    "A": "been moved by the traders' suffering",
+    "B": "lacked the money to dig the channel",
+    "C": "done nothing about the petitions",
+    "D": "lost the petitions it was sent"
+   },
+   "correct_answer": "C",
+   "explanation": "Three petitions had been received, yet the channel was still not dug. The polite phrase is quoted to show that kind words had taken the place of action.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Draw inferences from a closely argued passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Comprehension of the whole or part (PDF page 1)",
+   "passage_id": "ENG-B5-P1",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-COMP-0020",
+   "subject": "Use of English",
+   "topic_code": "ENG-COMP",
+   "topic": "Comprehension passages",
+   "subtopic": "Inference and tone",
+   "question": "When the writer adds that the chairman \"did not say by whom it must be seen\", he implies that the chairman was",
+   "options": {
+    "A": "unsure who would pay for the clock",
+    "B": "hiding the name of the supplier",
+    "C": "afraid of questions from the traders",
+    "D": "more concerned with appearances than with needs"
+   },
+   "correct_answer": "D",
+   "explanation": "The chairman speaks of how the town must look. By pointing out what he left unsaid, the writer suggests that he cared about outside opinion more than about flooding.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Draw inferences from a closely argued passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Comprehension of the whole or part (PDF page 1)",
+   "passage_id": "ENG-B5-P1",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-COMP-0021",
+   "subject": "Use of English",
+   "topic_code": "ENG-COMP",
+   "topic": "Comprehension passages",
+   "subtopic": "Inference and tone",
+   "question": "Mazi Okoro's reply is best described as",
+   "options": {
+    "A": "openly abusive",
+    "B": "deeply regretful",
+    "C": "gently mocking",
+    "D": "timidly respectful"
+   },
+   "correct_answer": "C",
+   "explanation": "Mazi Okoro speaks of water that visits his stall without looking at a clock. The humour makes fun of the council without insulting anyone.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Draw inferences from a closely argued passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Comprehension of the whole or part (PDF page 1)",
+   "passage_id": "ENG-B5-P1",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-COMP-0022",
+   "subject": "Use of English",
+   "topic_code": "ENG-COMP",
+   "topic": "Comprehension passages",
+   "subtopic": "Inference and tone",
+   "question": "The last sentence of the passage is ironic because the clock",
+   "options": {
+    "A": "stopped working as soon as the rains began",
+    "B": "was placed where the traders could not read it",
+    "C": "helped the traders to move their goods in time",
+    "D": "measured exactly the problem the money could have solved"
+   },
+   "correct_answer": "D",
+   "explanation": "The clock works perfectly, but its only use is to time the flood that the cheaper drainage channel would have prevented. That contrast between aim and result is the irony.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Draw inferences from a closely argued passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Comprehension of the whole or part (PDF page 1)",
+   "passage_id": "ENG-B5-P1",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-COMP-0023",
+   "subject": "Use of English",
+   "topic_code": "ENG-COMP",
+   "topic": "Comprehension passages",
+   "subtopic": "Inference and tone",
+   "question": "It can be inferred that, before May, the traders told the time",
+   "options": {
+    "A": "by asking the council's secretary",
+    "B": "only when the sun was overhead",
+    "C": "well enough without a clock",
+    "D": "from the clock that had stopped"
+   },
+   "correct_answer": "C",
+   "explanation": "The traders measured the day by the shadow of the iroko tree and nobody had consulted the old clock for years, so they were managing without one.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Draw inferences from a closely argued passage",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Comprehension of the whole or part (PDF page 1)",
+   "passage_id": "ENG-B5-P1",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-INTERP-0013",
+   "subject": "Use of English",
+   "topic_code": "ENG-INTERP",
+   "topic": "Sentence interpretation",
+   "subtopic": "Conditionals and negatives",
+   "question": "Choose the option that best explains the sentence: But for the driver's presence of mind, the passengers would have perished.",
+   "options": {
+    "A": "The passengers perished although the driver thought quickly",
+    "B": "The passengers survived because the driver thought quickly",
+    "C": "The passengers survived although the driver was careless",
+    "D": "The passengers perished because the driver was absent-minded"
+   },
+   "correct_answer": "B",
+   "explanation": "\"But for\" means \"if it had not been for\". The passengers would have died without the driver's quick thinking, so they did not die. \"Presence of mind\" is the opposite of absent-mindedness.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret sentences with hidden negatives",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Sentence interpretation (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-INTERP-0014",
+   "subject": "Use of English",
+   "topic_code": "ENG-INTERP",
+   "topic": "Sentence interpretation",
+   "subtopic": "Conditionals and negatives",
+   "question": "Choose the option that best explains the sentence: The principal could not have been less interested in the students' complaint.",
+   "options": {
+    "A": "The principal had some interest in the complaint",
+    "B": "The principal hid how interested he was in the complaint",
+    "C": "The principal had no interest at all in the complaint",
+    "D": "The principal should have shown less interest in the complaint"
+   },
+   "correct_answer": "C",
+   "explanation": "If his interest could not have been less, it was already at the lowest point. The double negative makes the lack of interest complete; it does not suggest that some interest remained.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret sentences with hidden negatives",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Sentence interpretation (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-INTERP-0015",
+   "subject": "Use of English",
+   "topic_code": "ENG-INTERP",
+   "topic": "Sentence interpretation",
+   "subtopic": "Conditionals and negatives",
+   "question": "Choose the option that best explains the sentence: Little did Ngozi suspect that her closest friend had written the letter.",
+   "options": {
+    "A": "Ngozi suspected her friend, but only slightly",
+    "B": "Ngozi had no idea that her friend wrote the letter",
+    "C": "Ngozi was told that her friend wrote the letter",
+    "D": "Ngozi doubted that her friend could write a letter"
+   },
+   "correct_answer": "B",
+   "explanation": "\"Little\" at the head of an inverted sentence is negative and means \"not at all\". The sentence says that the friend did write the letter and that Ngozi was completely unaware of it.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret sentences with hidden negatives",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Sentence interpretation (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-INTERP-0016",
+   "subject": "Use of English",
+   "topic_code": "ENG-INTERP",
+   "topic": "Sentence interpretation",
+   "subtopic": "Conditionals and negatives",
+   "question": "Choose the option that best explains the sentence: The minister stopped short of accusing the contractor of fraud.",
+   "options": {
+    "A": "The minister made the accusation but later withdrew it",
+    "B": "The minister nearly made the accusation but did not",
+    "C": "The minister interrupted those who made the accusation",
+    "D": "The minister made the accusation in very few words"
+   },
+   "correct_answer": "B",
+   "explanation": "To stop short of doing something is to come close to it without doing it. The minister may have hinted at fraud but did not make the charge.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret sentences with hidden negatives",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Sentence interpretation (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-INTERP-0017",
+   "subject": "Use of English",
+   "topic_code": "ENG-INTERP",
+   "topic": "Sentence interpretation",
+   "subtopic": "Conditionals and negatives",
+   "question": "Choose the option that best explains the sentence: Bala need not have paid the fine.",
+   "options": {
+    "A": "Bala did not pay the fine because it was not necessary",
+    "B": "Bala paid the fine although it was not necessary",
+    "C": "Bala was unable to pay the fine when it was necessary",
+    "D": "Bala refused to pay the fine although it was necessary"
+   },
+   "correct_answer": "B",
+   "explanation": "\"Need not have\" with a past participle says that the action was done but was not necessary. \"Did not need to pay\" would leave open whether he paid.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret sentences with hidden negatives",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Sentence interpretation (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-ANT-0015",
+   "subject": "Use of English",
+   "topic_code": "ENG-ANT",
+   "topic": "Antonyms",
+   "subtopic": "Antonyms in context",
+   "question": "Choose the option opposite in meaning to the underlined word: The judge gave a <u>lucid</u> summary of a difficult case.",
+   "options": {
+    "A": "obscure",
+    "B": "brief",
+    "C": "brilliant",
+    "D": "partial"
+   },
+   "correct_answer": "A",
+   "explanation": "Lucid means clear and easy to follow, so its opposite is obscure, which means hard to understand. A partial summary is one-sided, which is the opposite of fair and not of clear.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Choose an opposite from the sense in a sentence",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: antonyms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-ANT-0016",
+   "subject": "Use of English",
+   "topic_code": "ENG-ANT",
+   "topic": "Antonyms",
+   "subtopic": "Antonyms in context",
+   "question": "Choose the option opposite in meaning to the underlined word: Her <u>reticence</u> at the meeting surprised everyone.",
+   "options": {
+    "A": "shyness",
+    "B": "rudeness",
+    "C": "punctuality",
+    "D": "talkativeness"
+   },
+   "correct_answer": "D",
+   "explanation": "Reticence is unwillingness to speak freely. Its opposite is talkativeness. Shyness is close in meaning to reticence and is there to mislead.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Choose an opposite from the sense in a sentence",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: antonyms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-ANT-0017",
+   "subject": "Use of English",
+   "topic_code": "ENG-ANT",
+   "topic": "Antonyms",
+   "subtopic": "Antonyms in context",
+   "question": "Choose the option opposite in meaning to the underlined word: The disease is <u>endemic</u> in the river communities.",
+   "options": {
+    "A": "deadly",
+    "B": "rare",
+    "C": "common",
+    "D": "curable"
+   },
+   "correct_answer": "B",
+   "explanation": "A disease that is endemic is always present in a place, so the opposite in this sentence is rare. Deadly and curable describe how serious a disease is, not how often it is found.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Choose an opposite from the sense in a sentence",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: antonyms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-ANT-0018",
+   "subject": "Use of English",
+   "topic_code": "ENG-ANT",
+   "topic": "Antonyms",
+   "subtopic": "Antonyms in context",
+   "question": "Choose the option opposite in meaning to the underlined word: The teacher was <u>lenient</u> with latecomers.",
+   "options": {
+    "A": "severe",
+    "B": "tolerant",
+    "C": "impatient",
+    "D": "friendly"
+   },
+   "correct_answer": "A",
+   "explanation": "Lenient means mild in punishing, so its opposite is severe. Impatient describes unwillingness to wait, which is not the direct opposite.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Choose an opposite from the sense in a sentence",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: antonyms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-ANT-0019",
+   "subject": "Use of English",
+   "topic_code": "ENG-ANT",
+   "topic": "Antonyms",
+   "subtopic": "Antonyms in context",
+   "question": "Choose the option opposite in meaning to the underlined word: The two accounts of the accident were <u>compatible</u>.",
+   "options": {
+    "A": "contradictory",
+    "B": "identical",
+    "C": "complete",
+    "D": "incredible"
+   },
+   "correct_answer": "A",
+   "explanation": "Compatible accounts can both be true together. Contradictory accounts cannot. Identical is stronger than compatible but lies on the same side.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Choose an opposite from the sense in a sentence",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: antonyms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-SYN-0014",
+   "subject": "Use of English",
+   "topic_code": "ENG-SYN",
+   "topic": "Synonyms",
+   "subtopic": "Synonyms in context",
+   "question": "Choose the option nearest in meaning to the underlined word: The senator's <u>equivocal</u> answer satisfied nobody.",
+   "options": {
+    "A": "ambiguous",
+    "B": "truthful",
+    "C": "lengthy",
+    "D": "equal"
+   },
+   "correct_answer": "A",
+   "explanation": "An equivocal answer can be taken in more than one way, usually on purpose, so ambiguous is nearest. Equal only looks and sounds similar.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Choose the nearest meaning from the sense in a sentence",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: synonyms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-SYN-0015",
+   "subject": "Use of English",
+   "topic_code": "ENG-SYN",
+   "topic": "Synonyms",
+   "subtopic": "Synonyms in context",
+   "question": "Choose the option nearest in meaning to the underlined word: His success was due to <u>sedulous</u> preparation.",
+   "options": {
+    "A": "hasty",
+    "B": "diligent",
+    "C": "secret",
+    "D": "expensive"
+   },
+   "correct_answer": "B",
+   "explanation": "Sedulous means steady and hard-working, so diligent is nearest. Hasty preparation would be the reverse of what the sentence praises.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Choose the nearest meaning from the sense in a sentence",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: synonyms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-SYN-0016",
+   "subject": "Use of English",
+   "topic_code": "ENG-SYN",
+   "topic": "Synonyms",
+   "subtopic": "Synonyms in context",
+   "question": "Choose the option nearest in meaning to the underlined word: The new rule was meant to <u>mitigate</u> the hardship of the workers.",
+   "options": {
+    "A": "imitate",
+    "B": "lessen",
+    "C": "worsen",
+    "D": "explain"
+   },
+   "correct_answer": "B",
+   "explanation": "To mitigate something bad is to make it less severe. Imitate only resembles it in sound, and worsen is its opposite.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Choose the nearest meaning from the sense in a sentence",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: synonyms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-SYN-0017",
+   "subject": "Use of English",
+   "topic_code": "ENG-SYN",
+   "topic": "Synonyms",
+   "subtopic": "Synonyms in context",
+   "question": "Choose the option nearest in meaning to the underlined word: It was <u>imprudent</u> of him to sign the paper unread.",
+   "options": {
+    "A": "impolite",
+    "B": "unwise",
+    "C": "unlawful",
+    "D": "unusual"
+   },
+   "correct_answer": "B",
+   "explanation": "Imprudent means lacking care or good judgement, so unwise is nearest. Impolite is the meaning of impudent, a word often confused with it.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Choose the nearest meaning from the sense in a sentence",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: synonyms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-SYN-0018",
+   "subject": "Use of English",
+   "topic_code": "ENG-SYN",
+   "topic": "Synonyms",
+   "subtopic": "Synonyms in context",
+   "question": "Choose the option nearest in meaning to the underlined word: The police met with <u>tacit</u> approval from the crowd.",
+   "options": {
+    "A": "unspoken",
+    "B": "noisy",
+    "C": "complete",
+    "D": "grudging"
+   },
+   "correct_answer": "A",
+   "explanation": "Tacit approval is understood without being put into words. Grudging approval is given unwillingly, which is a different idea.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Choose the nearest meaning from the sense in a sentence",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: synonyms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-GRAM-0032",
+   "subject": "Use of English",
+   "topic_code": "ENG-GRAM",
+   "topic": "Basic grammar",
+   "subtopic": "Concord",
+   "question": "Choose the option that best completes the sentence: Neither the principal nor the teachers ........ aware that the gate had been locked.",
+   "options": {
+    "A": "were",
+    "B": "was",
+    "C": "is",
+    "D": "has been"
+   },
+   "correct_answer": "A",
+   "explanation": "With \"neither ... nor\", the verb agrees with the nearer subject. Here that is \"teachers\", which is plural, and the clause that follows shows that the past tense is needed.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply subject and verb agreement in hard cases",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Basic Grammar (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-GRAM-0033",
+   "subject": "Use of English",
+   "topic_code": "ENG-GRAM",
+   "topic": "Basic grammar",
+   "subtopic": "Concord",
+   "question": "Choose the option that best completes the sentence: She is one of those girls who ........ always ready to help.",
+   "options": {
+    "A": "is",
+    "B": "was",
+    "C": "has been",
+    "D": "are"
+   },
+   "correct_answer": "D",
+   "explanation": "The word \"who\" refers to \"those girls\", which is plural, so the verb in the relative clause is plural. \"Is\" would be right only after \"the only one of those girls who\".",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply subject and verb agreement in hard cases",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Basic Grammar (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-GRAM-0034",
+   "subject": "Use of English",
+   "topic_code": "ENG-GRAM",
+   "topic": "Basic grammar",
+   "subtopic": "Concord",
+   "question": "Choose the option that best completes the sentence: Five hundred naira ........ too much to pay for a sachet of salt.",
+   "options": {
+    "A": "are",
+    "B": "were",
+    "C": "have been",
+    "D": "is"
+   },
+   "correct_answer": "D",
+   "explanation": "A sum of money treated as one amount takes a singular verb. The plural would be right only if the separate notes were meant.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply subject and verb agreement in hard cases",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Basic Grammar (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-GRAM-0035",
+   "subject": "Use of English",
+   "topic_code": "ENG-GRAM",
+   "topic": "Basic grammar",
+   "subtopic": "Tense and mood",
+   "question": "Choose the option that best completes the sentence: It is high time the government ........ the price of fuel.",
+   "options": {
+    "A": "reviews",
+    "B": "reviewed",
+    "C": "will review",
+    "D": "has reviewed"
+   },
+   "correct_answer": "B",
+   "explanation": "After \"it is high time\" with a subject, English uses the past form for something that should be done now. The meaning is present although the form is past.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose the right verb form after special structures",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Basic Grammar (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-GRAM-0036",
+   "subject": "Use of English",
+   "topic_code": "ENG-GRAM",
+   "topic": "Basic grammar",
+   "subtopic": "Tense and mood",
+   "question": "Choose the option that best completes the sentence: The board recommended that the officer ........ dismissed at once.",
+   "options": {
+    "A": "be",
+    "B": "is",
+    "C": "was",
+    "D": "will be"
+   },
+   "correct_answer": "A",
+   "explanation": "After verbs such as recommend, demand and insist, the subjunctive is used. It has the same form for every subject, so \"be\" is right, not \"is\" or \"was\".",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose the right verb form after special structures",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Basic Grammar (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-GRAM-0037",
+   "subject": "Use of English",
+   "topic_code": "ENG-GRAM",
+   "topic": "Basic grammar",
+   "subtopic": "Tense and mood",
+   "question": "Choose the option that best completes the sentence: By the time the ambulance arrived, the victim ........ for two hours.",
+   "options": {
+    "A": "has been bleeding",
+    "B": "was bleeding",
+    "C": "had been bleeding",
+    "D": "bled"
+   },
+   "correct_answer": "C",
+   "explanation": "The bleeding began before another past event and continued up to it, so the past perfect continuous is needed. \"By the time\" and \"for two hours\" together signal this.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose the right verb form after special structures",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Basic Grammar (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-GRAM-0038",
+   "subject": "Use of English",
+   "topic_code": "ENG-GRAM",
+   "topic": "Basic grammar",
+   "subtopic": "Tense and mood",
+   "question": "Choose the option that best completes the sentence: Not until the rain had stopped ........ the match.",
+   "options": {
+    "A": "the referee restarted",
+    "B": "the referee did restart",
+    "C": "did the referee restart",
+    "D": "had the referee restart"
+   },
+   "correct_answer": "C",
+   "explanation": "A sentence that opens with a negative phrase such as \"not until\" turns the subject and the auxiliary round in the main clause. The verb after \"did\" is in its plain form.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose the right verb form after special structures",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Basic Grammar (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-GRAM-0039",
+   "subject": "Use of English",
+   "topic_code": "ENG-GRAM",
+   "topic": "Basic grammar",
+   "subtopic": "Pronouns and prepositions",
+   "question": "Choose the option that best completes the sentence: The prize was shared between Halima and ........",
+   "options": {
+    "A": "I",
+    "B": "myself",
+    "C": "mine",
+    "D": "me"
+   },
+   "correct_answer": "D",
+   "explanation": "\"Between\" is a preposition and takes the object form, so \"me\" is right. \"I\" is a common over-correction, and \"myself\" needs \"I\" as the subject of the sentence.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose the right pronoun or preposition",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Basic Grammar (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-GRAM-0040",
+   "subject": "Use of English",
+   "topic_code": "ENG-GRAM",
+   "topic": "Basic grammar",
+   "subtopic": "Pronouns and prepositions",
+   "question": "Choose the option that best completes the sentence: Far from being ashamed, Tunde prides himself ........ his plain speech.",
+   "options": {
+    "A": "on",
+    "B": "in",
+    "C": "of",
+    "D": "with"
+   },
+   "correct_answer": "A",
+   "explanation": "The reflexive verb \"pride oneself\" takes \"on\". \"In\" follows the noun, as in \"take pride in\", and \"of\" follows the adjective, as in \"proud of\", which is why both are often used here by mistake.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose the right pronoun or preposition",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Basic Grammar (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-GRAM-0041",
+   "subject": "Use of English",
+   "topic_code": "ENG-GRAM",
+   "topic": "Basic grammar",
+   "subtopic": "Pronouns and prepositions",
+   "question": "Choose the option that best completes the sentence: The chairman, as well as his deputies, insisted ........ the accounts himself.",
+   "options": {
+    "A": "to check",
+    "B": "in checking",
+    "C": "at checking",
+    "D": "on checking"
+   },
+   "correct_answer": "D",
+   "explanation": "\"Insist\" is followed by \"on\" and the -ing form of the verb. It is not followed by the infinitive, unlike \"demand\", which takes \"to check\".",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose the right pronoun or preposition",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Basic Grammar (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-GRAM-0042",
+   "subject": "Use of English",
+   "topic_code": "ENG-GRAM",
+   "topic": "Basic grammar",
+   "subtopic": "Question tags",
+   "question": "Choose the option that best completes the sentence: Nobody has claimed the lost bag, ........?",
+   "options": {
+    "A": "has he",
+    "B": "haven't they",
+    "C": "have they",
+    "D": "hasn't he"
+   },
+   "correct_answer": "C",
+   "explanation": "\"Nobody\" is negative, so the tag is positive. In standard usage the pronoun for \"nobody\" in a tag is \"they\", which takes \"have\".",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Form tags after unusual statements",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Basic Grammar (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-GRAM-0043",
+   "subject": "Use of English",
+   "topic_code": "ENG-GRAM",
+   "topic": "Basic grammar",
+   "subtopic": "Question tags",
+   "question": "Choose the option that best completes the sentence: You had better leave now, ........?",
+   "options": {
+    "A": "wouldn't you",
+    "B": "didn't you",
+    "C": "shouldn't you",
+    "D": "hadn't you"
+   },
+   "correct_answer": "D",
+   "explanation": "The auxiliary in \"had better\" is \"had\", so a positive statement takes the tag \"hadn't you\". Shortening it to \"you'd better\" misleads many people into using \"wouldn't\".",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Form tags after unusual statements",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Basic Grammar (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-IDIOM-0009",
+   "subject": "Use of English",
+   "topic_code": "ENG-IDIOM",
+   "topic": "Idiomatic and figurative usage",
+   "subtopic": "Idioms",
+   "question": "Choose the option that best explains the expression in quotation marks: The manager's promise was \"a pie in the sky\".",
+   "options": {
+    "A": "something costly that few people can afford",
+    "B": "something pleasant that is unlikely to happen",
+    "C": "something secret that is known to managers",
+    "D": "something sweet that is bad for the health"
+   },
+   "correct_answer": "B",
+   "explanation": "A pie in the sky is a hope or promise with little chance of coming true. It has nothing to do with food or cost.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret idioms that mislead when taken literally",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: idiomatic usage (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-IDIOM-0010",
+   "subject": "Use of English",
+   "topic_code": "ENG-IDIOM",
+   "topic": "Idiomatic and figurative usage",
+   "subtopic": "Idioms",
+   "question": "Choose the option that best explains the expression in quotation marks: After the scandal, his friends \"gave him a wide berth\".",
+   "options": {
+    "A": "found him a larger house",
+    "B": "offered him strong support",
+    "C": "allowed him more time",
+    "D": "kept well away from him"
+   },
+   "correct_answer": "D",
+   "explanation": "A berth is the room a ship needs to swing safely. To give someone a wide berth is to avoid them on purpose, not to give them space as a kindness.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret idioms that mislead when taken literally",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: idiomatic usage (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-IDIOM-0011",
+   "subject": "Use of English",
+   "topic_code": "ENG-IDIOM",
+   "topic": "Idiomatic and figurative usage",
+   "subtopic": "Idioms",
+   "question": "Choose the option that best explains the expression in quotation marks: The lawyer decided to \"play devil's advocate\" during the discussion.",
+   "options": {
+    "A": "defend a person known to be wicked",
+    "B": "tell lies in order to win the case",
+    "C": "argue against a view in order to test it",
+    "D": "refuse to take either side"
+   },
+   "correct_answer": "C",
+   "explanation": "A devil's advocate puts the opposite case, whatever he really thinks, so that the argument can be tested. It does not mean defending evil people.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret idioms that mislead when taken literally",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: idiomatic usage (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-MECH-0008",
+   "subject": "Use of English",
+   "topic_code": "ENG-MECH",
+   "topic": "Mechanics and spelling",
+   "subtopic": "Spelling",
+   "question": "Choose the correctly spelt word.",
+   "options": {
+    "A": "supercede",
+    "B": "superceed",
+    "C": "supersede",
+    "D": "superseed"
+   },
+   "correct_answer": "C",
+   "explanation": "Supersede is the only English verb that ends in -sede. Words such as precede and proceed lead people to write it with a c.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Choose the right spelling of words often misspelt",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: mechanics (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-MECH-0009",
+   "subject": "Use of English",
+   "topic_code": "ENG-MECH",
+   "topic": "Mechanics and spelling",
+   "subtopic": "Spelling",
+   "question": "Choose the correctly spelt word.",
+   "options": {
+    "A": "accommodate",
+    "B": "accomodate",
+    "C": "acommodate",
+    "D": "accommadate"
+   },
+   "correct_answer": "A",
+   "explanation": "The word has a double c and a double m, and its fourth vowel is a. Leaving out one m is the most common mistake.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Choose the right spelling of words often misspelt",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: mechanics (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-VOWEL-0017",
+   "subject": "Use of English",
+   "topic_code": "ENG-VOWEL",
+   "topic": "Vowels",
+   "subtopic": "Diphthongs and pure vowels",
+   "question": "Choose the word that has the same vowel sound as the underlined letter: w<u>o</u>men",
+   "options": {
+    "A": "wool",
+    "B": "won",
+    "C": "business",
+    "D": "wonder"
+   },
+   "correct_answer": "C",
+   "explanation": "The first vowel of \"women\" is the short /ɪ/, which is heard at the start of \"business\". \"Wool\" has /ʊ/, and \"won\" and \"wonder\" have /ʌ/.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Match vowel sounds across misleading spellings",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Vowels (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-VOWEL-0018",
+   "subject": "Use of English",
+   "topic_code": "ENG-VOWEL",
+   "topic": "Vowels",
+   "subtopic": "Diphthongs and pure vowels",
+   "question": "Choose the word that has the same vowel sound as the underlined letters: s<u>ew</u>",
+   "options": {
+    "A": "soul",
+    "B": "few",
+    "C": "sue",
+    "D": "saw"
+   },
+   "correct_answer": "A",
+   "explanation": "\"Sew\" is pronounced like \"so\", with the diphthong /əʊ/, which is also in \"soul\". \"Few\" and \"sue\" have /uː/ and \"saw\" has /ɔː/.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Match vowel sounds across misleading spellings",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Vowels (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CONS-0016",
+   "subject": "Use of English",
+   "topic_code": "ENG-CONS",
+   "topic": "Consonants",
+   "subtopic": "Consonants with misleading spellings",
+   "question": "Choose the word that has the same consonant sound as the underlined letters: mea<u>s</u>ure",
+   "options": {
+    "A": "mission",
+    "B": "beige",
+    "C": "season",
+    "D": "major"
+   },
+   "correct_answer": "B",
+   "explanation": "The s in \"measure\" is /ʒ/, the sound at the end of \"beige\". \"Mission\" has /ʃ/, \"season\" has /z/ and \"major\" has /dʒ/.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Match consonant sounds across spellings",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Consonants (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-CONS-0017",
+   "subject": "Use of English",
+   "topic_code": "ENG-CONS",
+   "topic": "Consonants",
+   "subtopic": "Consonants with misleading spellings",
+   "question": "Choose the word that has the same consonant sound as the underlined letters: <u>th</u>igh",
+   "options": {
+    "A": "breathe",
+    "B": "though",
+    "C": "Thames",
+    "D": "breath"
+   },
+   "correct_answer": "D",
+   "explanation": "\"Thigh\" begins with the voiceless /θ/, which ends \"breath\". \"Breathe\" and \"though\" have the voiced /ð/, and \"Thames\" is pronounced with /t/.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Match consonant sounds across spellings",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Consonants (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-RHYME-0013",
+   "subject": "Use of English",
+   "topic_code": "ENG-RHYME",
+   "topic": "Rhymes and homophones",
+   "subtopic": "Rhymes with misleading spellings",
+   "question": "Choose the word that rhymes with \"heard\".",
+   "options": {
+    "A": "bird",
+    "B": "beard",
+    "C": "hoard",
+    "D": "feared"
+   },
+   "correct_answer": "A",
+   "explanation": "\"Heard\" has the vowel /ɜː/ and rhymes with \"bird\". \"Beard\" and \"feared\" have /ɪə/ and rhyme with each other, not with \"heard\".",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Match rhymes by sound and not by spelling",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Rhymes (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-STRESS-0014",
+   "subject": "Use of English",
+   "topic_code": "ENG-STRESS",
+   "topic": "Word stress",
+   "subtopic": "Stress and word class",
+   "question": "Which of these words is stressed on the third syllable?",
+   "options": {
+    "A": "Economy",
+    "B": "Ability",
+    "C": "Photographer",
+    "D": "Economic"
+   },
+   "correct_answer": "D",
+   "explanation": "Words that end in -ic take the stress on the syllable before it, so \"economic\" is eco-NOM-ic, the third syllable. \"Economy\", \"ability\" and \"photographer\" are all stressed on the second.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Place stress in words with suffixes",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Word stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ENG-EMPH-0011",
+   "subject": "Use of English",
+   "topic_code": "ENG-EMPH",
+   "topic": "Emphatic stress",
+   "subtopic": "Emphatic stress",
+   "question": "The word in capital letters has the emphatic stress. Choose the question to which the sentence is the answer: The nurse gave the child the red tablets AFTER the meal.",
+   "options": {
+    "A": "Did the doctor give the child the red tablets after the meal?",
+    "B": "Did the nurse give the child the white tablets after the meal?",
+    "C": "Did the nurse give the child the red tablets before the meal?",
+    "D": "Did the nurse give the child the red tablets after the lesson?"
+   },
+   "correct_answer": "C",
+   "explanation": "Stress on AFTER corrects a mistake about the order of events. The right question therefore keeps every other detail the same and has \"before\" in place of \"after\".",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Match an emphatic stress to the question it answers",
+   "syllabus_reference": "JAMB 2027 Use of English syllabus: Emphatic stress (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

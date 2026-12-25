@@ -1,0 +1,910 @@
+{
+ "subject": "Biology",
+ "batch": 3,
+ "passages": {},
+ "questions": [
+  {
+   "id": "BIO-A1-0009",
+   "subject": "Biology",
+   "topic_code": "BIO-A1",
+   "topic": "Living organisms",
+   "subtopic": "Osmosis in cells",
+   "question": "Three equal strips of yam were left in solutions P, Q and R. The strip in P became longer, the strip in Q did not change and the strip in R became shorter. Which statement is correct?",
+   "options": {
+    "A": "P is more concentrated than the cell sap",
+    "B": "R has a higher water potential than P",
+    "C": "Water left the cells of the strip in P",
+    "D": "Q has the same water potential as the cell sap"
+   },
+   "correct_answer": "D",
+   "explanation": "A strip that keeps its length gains and loses water equally, so Q has the same water potential as the cell sap. The strip in P gained water, so P is more dilute than the sap, and R is more concentrated.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Predict the movement of water between solutions",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Living organisms (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A1-0010",
+   "subject": "Biology",
+   "topic_code": "BIO-A1",
+   "topic": "Living organisms",
+   "subtopic": "Levels of organization",
+   "question": "Which list is arranged in order from cell to system?",
+   "options": {
+    "A": "Neurone, brain, nervous tissue, nervous system",
+    "B": "Nervous tissue, neurone, brain, nervous system",
+    "C": "Brain, nervous tissue, neurone, nervous system",
+    "D": "Neurone, nervous tissue, brain, nervous system"
+   },
+   "correct_answer": "D",
+   "explanation": "A neurone is one cell. Similar cells form nervous tissue, several tissues make up an organ such as the brain, and organs that work together form a system.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Classify structures by level of organization",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Living organisms (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A2-0009",
+   "subject": "Biology",
+   "topic_code": "BIO-A2",
+   "topic": "Evolution among plants and animals",
+   "subtopic": "Vertebrate classes",
+   "question": "A vertebrate has a dry scaly skin, lays shelled eggs on land, breathes with lungs all its life and has a body temperature that changes with its surroundings. It belongs to the class",
+   "options": {
+    "A": "Amphibia",
+    "B": "Reptilia",
+    "C": "Aves",
+    "D": "Pisces"
+   },
+   "correct_answer": "B",
+   "explanation": "Dry scales, shelled eggs and lungs throughout life fit a reptile. An amphibian has a moist skin and lays eggs without shells in water, and a bird has scales on its legs but keeps a constant body temperature.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Identify a class from a set of features",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Evolution among the following (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A2-0010",
+   "subject": "Biology",
+   "topic_code": "BIO-A2",
+   "topic": "Evolution among plants and animals",
+   "subtopic": "Plant groups",
+   "question": "Which feature do ferns share with flowering plants but not with mosses?",
+   "options": {
+    "A": "Seeds enclosed in fruits",
+    "B": "Spores that need water to germinate",
+    "C": "A dominant gametophyte",
+    "D": "Vascular tissue"
+   },
+   "correct_answer": "D",
+   "explanation": "Ferns and flowering plants both have xylem and phloem, while mosses have no true vascular tissue. Only flowering plants enclose their seeds in fruits, and the gametophyte is dominant in mosses alone.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Compare the main groups of plants",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Evolution among the following (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0013",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Photosynthesis",
+   "question": "The rate of photosynthesis of a water plant rises with light intensity and then becomes constant. When the carbon(IV) oxide supply is increased, the constant rate becomes higher. This shows that, on the flat part of the first curve, the limiting factor was",
+   "options": {
+    "A": "light intensity",
+    "B": "the amount of chlorophyll",
+    "C": "the amount of water",
+    "D": "carbon(IV) oxide concentration"
+   },
+   "correct_answer": "D",
+   "explanation": "Where the curve is flat, more light has no effect, so light is not limiting. The rate rises when carbon(IV) oxide is added, which shows that this gas was holding the process back.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a limiting factor",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0014",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Enzymes and digestion",
+   "question": "A mixture of starch and egg white is kept at 37 °C with gastric juice from a healthy adult. After several hours the mixture will contain",
+   "options": {
+    "A": "maltose and peptides",
+    "B": "maltose and egg white",
+    "C": "glucose and amino acids",
+    "D": "starch and peptides"
+   },
+   "correct_answer": "D",
+   "explanation": "Gastric juice contains pepsin, which breaks down protein to peptides in acid. It has no amylase, so the starch is unchanged. Amino acids and glucose need enzymes of the small intestine.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Predict where an enzyme can act",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0015",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Mineral deficiency",
+   "question": "A plant short of magnesium turns yellow in its older leaves first, but one short of iron turns yellow in its youngest leaves first. The best explanation is that",
+   "options": {
+    "A": "iron is part of the chlorophyll molecule but magnesium is not",
+    "B": "older leaves need more iron than younger leaves",
+    "C": "magnesium is absorbed only by the youngest leaves",
+    "D": "magnesium moves from old leaves to young ones but iron does not"
+   },
+   "correct_answer": "D",
+   "explanation": "Magnesium is mobile in the plant, so it is withdrawn from old leaves for the growing parts. Iron stays where it was first used, so new leaves lack it. Magnesium, not iron, is part of the chlorophyll molecule.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Reason from the mobility of a mineral",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B3-0008",
+   "subject": "Biology",
+   "topic_code": "BIO-B3",
+   "topic": "Transport",
+   "subtopic": "Double circulation",
+   "question": "A red blood cell in the hepatic portal vein travels by the shortest route to the kidney. How many times does it pass through the heart?",
+   "options": {
+    "A": "1",
+    "B": "3",
+    "C": "2",
+    "D": "4"
+   },
+   "correct_answer": "C",
+   "explanation": "From the liver it enters the right side of the heart and is pumped to the lungs. It returns to the left side and is pumped to the kidney. It therefore passes through the heart twice, once on each side.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Trace the path of blood through the heart",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Transport (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B3-0009",
+   "subject": "Biology",
+   "topic_code": "BIO-B3",
+   "topic": "Transport",
+   "subtopic": "Blood groups and transfusion",
+   "question": "The red cells of a man clump with anti-A serum but not with anti-B serum. His plasma will cause clumping of red cells from persons of",
+   "options": {
+    "A": "group A and group O",
+    "B": "group A and group AB",
+    "C": "group B and group AB",
+    "D": "group O only"
+   },
+   "correct_answer": "C",
+   "explanation": "His cells carry antigen A only, so he is group A and his plasma has anti-B antibodies. These act on any cell with antigen B, which is found in groups B and AB. Group O cells have neither antigen.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Deduce a blood group from reactions with sera",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Transport (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B3-0010",
+   "subject": "Biology",
+   "topic_code": "BIO-B3",
+   "topic": "Transport",
+   "subtopic": "Transpiration",
+   "question": "In a potometer, the air bubble moves fastest when the leafy shoot is placed in air that is",
+   "options": {
+    "A": "warm, humid and still",
+    "B": "cool, dry and still",
+    "C": "warm, dry and moving",
+    "D": "cool, humid and moving"
+   },
+   "correct_answer": "C",
+   "explanation": "Water vapour leaves the leaf faster when the air is warm, when it holds little vapour and when wind carries the vapour away. Any humid or still condition lowers the concentration gradient and slows the bubble.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret the effect of conditions on a potometer",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Transport (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B4-0006",
+   "subject": "Biology",
+   "topic_code": "BIO-B4",
+   "topic": "Respiration",
+   "subtopic": "Respiratory quotient",
+   "question": "Germinating seeds took in 20 cm³ of oxygen and gave out 14 cm³ of carbon(IV) oxide in the same time. Find their respiratory quotient.",
+   "options": {
+    "A": "1.4",
+    "B": "1.0",
+    "C": "0.7",
+    "D": "0.3"
+   },
+   "correct_answer": "C",
+   "explanation": "The respiratory quotient is the carbon(IV) oxide given out divided by the oxygen taken in: 14 ÷ 20 = 0.7. This value suggests that the seeds were using mainly fat; carbohydrate gives 1.0.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate and interpret a respiratory quotient",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Respiration (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "14/20"
+   }
+  },
+  {
+   "id": "BIO-B4-0007",
+   "subject": "Biology",
+   "topic_code": "BIO-B4",
+   "topic": "Respiration",
+   "subtopic": "Anaerobic respiration",
+   "question": "In which way does anaerobic respiration in yeast differ from that in human muscle?",
+   "options": {
+    "A": "Yeast releases no energy",
+    "B": "Muscle produces ethanol",
+    "C": "Yeast gives off carbon(IV) oxide",
+    "D": "Muscle uses up oxygen"
+   },
+   "correct_answer": "C",
+   "explanation": "Yeast breaks glucose down to ethanol and carbon(IV) oxide, while muscle forms lactic acid and no gas. Each releases a small amount of energy and neither uses oxygen.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Compare anaerobic respiration in two organisms",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Respiration (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B5-0006",
+   "subject": "Biology",
+   "topic_code": "BIO-B5",
+   "topic": "Excretion",
+   "subtopic": "Function of the nephron",
+   "question": "A table of results shows that glucose is present in blood plasma and in the fluid of the Bowman's capsule, but absent from urine. The best conclusion is that glucose is",
+   "options": {
+    "A": "filtered and then completely reabsorbed",
+    "B": "too large to pass through the glomerulus",
+    "C": "broken down in the loop of Henle",
+    "D": "secreted into the collecting duct"
+   },
+   "correct_answer": "A",
+   "explanation": "Glucose is small enough to be filtered into the capsule. It is absent from normal urine because the first coiled tubule reabsorbs all of it by active transport. Proteins, not glucose, are too large to be filtered.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret the composition of kidney fluids",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Excretion (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B5-0007",
+   "subject": "Biology",
+   "topic_code": "BIO-B5",
+   "topic": "Excretion",
+   "subtopic": "Osmoregulation",
+   "question": "After a football match on a hot afternoon, a player who has drunk nothing produces urine that is",
+   "options": {
+    "A": "small in volume and dilute because less antidiuretic hormone is released",
+    "B": "small in volume and concentrated because more antidiuretic hormone is released",
+    "C": "large in volume and dilute because more antidiuretic hormone is released",
+    "D": "large in volume and concentrated because the kidney tubules become less permeable"
+   },
+   "correct_answer": "B",
+   "explanation": "Sweating lowers the water content of the blood. The pituitary gland then releases more antidiuretic hormone, the collecting ducts reabsorb more water, and a little concentrated urine is formed.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Predict the response of the kidney to conditions",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Excretion (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B6-0007",
+   "subject": "Biology",
+   "topic_code": "BIO-B6",
+   "topic": "Support and movement",
+   "subtopic": "Vertebrae",
+   "question": "A mammalian vertebra has a long neural spine that points backwards and facets on its centrum and transverse processes. It is",
+   "options": {
+    "A": "a thoracic vertebra",
+    "B": "a cervical vertebra",
+    "C": "a lumbar vertebra",
+    "D": "a sacral vertebra"
+   },
+   "correct_answer": "A",
+   "explanation": "The facets are where the ribs join, so the bone is from the thorax, and its long spine gives attachment to muscles. Cervical vertebrae have canals in their transverse processes, and lumbar ones have a large centrum.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Identify a vertebra from its features",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Support and movement (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B6-0008",
+   "subject": "Biology",
+   "topic_code": "BIO-B6",
+   "topic": "Support and movement",
+   "subtopic": "Muscles and joints",
+   "question": "When the forearm is lowered slowly while holding a heavy load, the biceps",
+   "options": {
+    "A": "relaxes fully while the triceps contracts",
+    "B": "shortens while the triceps lengthens",
+    "C": "pushes the radius away from the humerus",
+    "D": "stays under tension while it lengthens"
+   },
+   "correct_answer": "D",
+   "explanation": "The load pulls the forearm down, and the biceps controls the movement by keeping up tension as it is stretched. A muscle can only pull, so it never pushes a bone, and full relaxation would let the load drop.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Explain the action of antagonistic muscles",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Support and movement (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B7-0009",
+   "subject": "Biology",
+   "topic_code": "BIO-B7",
+   "topic": "Reproduction",
+   "subtopic": "Hormones of the menstrual cycle",
+   "question": "During the menstrual cycle, the level of progesterone falls sharply when",
+   "options": {
+    "A": "the corpus luteum breaks down",
+    "B": "the Graafian follicle bursts",
+    "C": "the egg is fertilized",
+    "D": "the embryo is implanted"
+   },
+   "correct_answer": "A",
+   "explanation": "Progesterone is made by the corpus luteum after ovulation. If there is no pregnancy this body breaks down, progesterone falls and the lining of the uterus is shed. Fertilization and implantation keep the level high.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Link hormone levels to events",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Reproduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B7-0010",
+   "subject": "Biology",
+   "topic_code": "BIO-B7",
+   "topic": "Reproduction",
+   "subtopic": "Double fertilization",
+   "question": "The root cells of a flowering plant have 24 chromosomes. How many chromosomes are in a cell of the endosperm of its seed?",
+   "options": {
+    "A": "12",
+    "B": "36",
+    "C": "24",
+    "D": "48"
+   },
+   "correct_answer": "B",
+   "explanation": "A male nucleus with 12 chromosomes joins two polar nuclei with 12 each, so the endosperm is triploid: 3 × 12 = 36. The embryo has 24, and each gamete has 12.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Count chromosome sets in the parts of a seed",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Reproduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "24/2*3"
+   }
+  },
+  {
+   "id": "BIO-B9-0009",
+   "subject": "Biology",
+   "topic_code": "BIO-B9",
+   "topic": "Co-ordination and control",
+   "subtopic": "Regulation of blood sugar",
+   "question": "An hour after a meal of pounded yam, a healthy person's blood sugar begins to fall towards normal. This is mainly because",
+   "options": {
+    "A": "insulin makes the liver store glucose as glycogen",
+    "B": "glucagon makes the liver release glucose",
+    "C": "adrenaline makes the muscles release glycogen",
+    "D": "insulin makes the kidneys pass out glucose"
+   },
+   "correct_answer": "A",
+   "explanation": "A rise in blood sugar causes the pancreas to release insulin, which makes liver and muscle cells take in glucose and store it as glycogen. Glucagon and adrenaline raise the level of sugar in the blood.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Predict hormone changes after a meal",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Co-ordination and control (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B9-0010",
+   "subject": "Biology",
+   "topic_code": "BIO-B9",
+   "topic": "Co-ordination and control",
+   "subtopic": "Reflex action",
+   "question": "A person whose dorsal root of a spinal nerve is cut, while the ventral root is unharmed, will have in the area served by that nerve",
+   "options": {
+    "A": "loss of movement, with feeling still present",
+    "B": "loss of feeling, with movement still possible",
+    "C": "loss of feeling and of all movement",
+    "D": "normal feeling and normal reflexes"
+   },
+   "correct_answer": "B",
+   "explanation": "The dorsal root carries sensory fibres and the ventral root carries motor fibres. Cutting the dorsal root stops impulses from the receptors, while the brain can still send impulses out to the muscles.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Arrange the parts of a reflex arc",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Co-ordination and control (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B9-0011",
+   "subject": "Biology",
+   "topic_code": "BIO-B9",
+   "topic": "Co-ordination and control",
+   "subtopic": "Tropisms and auxins",
+   "question": "A horizontal seedling is fixed on a clinostat that turns slowly all the time. After two days its shoot is found to",
+   "options": {
+    "A": "bend upwards, because auxin gathers on the lower side",
+    "B": "bend downwards, because auxin gathers on the upper side",
+    "C": "stop growing, because auxin is no longer produced",
+    "D": "grow horizontally, because gravity acts equally on all sides"
+   },
+   "correct_answer": "D",
+   "explanation": "The turning keeps auxin evenly spread, so both sides of the shoot grow at the same rate. In a seedling that is not turned, auxin collects on the lower side and the shoot bends upwards.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Explain a growth response by auxin distribution",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Co-ordination and control (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C5-0005",
+   "subject": "Biology",
+   "topic_code": "BIO-C5",
+   "topic": "Ecology of populations",
+   "subtopic": "Population estimates",
+   "question": "In a pond, 60 fish were caught, marked and put back. A week later 50 fish were caught, of which 12 were marked. Estimate the number of fish in the pond.",
+   "options": {
+    "A": "250",
+    "B": "300",
+    "C": "110",
+    "D": "720"
+   },
+   "correct_answer": "A",
+   "explanation": "The estimate is the number first marked times the size of the second catch, divided by the number recaptured: 60 × 50 ÷ 12 = 250. It assumes that marked fish mix freely and that none enter or leave.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Use the capture and recapture method",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: The Ecology of Populations (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "60*50/12"
+   }
+  },
+  {
+   "id": "BIO-C5-0006",
+   "subject": "Biology",
+   "topic_code": "BIO-C5",
+   "topic": "Ecology of populations",
+   "subtopic": "Energy flow",
+   "question": "In the food chain grass → grasshopper → toad → snake, the grass contains 50,000 kJ. If 10% of the energy passes from each level to the next, how much reaches the snake?",
+   "options": {
+    "A": "500 kJ",
+    "B": "50 kJ",
+    "C": "5,000 kJ",
+    "D": "5 kJ"
+   },
+   "correct_answer": "B",
+   "explanation": "There are three transfers from the grass to the snake, so the energy is 50,000 × 0.1³ = 50 kJ. Counting only two transfers gives 500 kJ, which is the energy reaching the toad.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate energy passed along a food chain",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: The Ecology of Populations (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "50000*0.1**3"
+   }
+  },
+  {
+   "id": "BIO-C2-0006",
+   "subject": "Biology",
+   "topic_code": "BIO-C2",
+   "topic": "Symbiotic interactions",
+   "subtopic": "Associations",
+   "question": "A fungus takes sugars from the roots of a tree and passes mineral salts from the soil to the tree. The relationship is an example of",
+   "options": {
+    "A": "parasitism",
+    "B": "commensalism",
+    "C": "mutualism",
+    "D": "saprophytism"
+   },
+   "correct_answer": "C",
+   "explanation": "Each partner gains: the fungus gets sugars and the tree gets mineral salts. In parasitism one partner is harmed, and in commensalism one gains while the other is not affected.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Identify a relationship from a description",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Symbiotic interactions (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C6-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-C6",
+   "topic": "Soil",
+   "subtopic": "Soil experiments",
+   "question": "50.0 g of fresh soil weighed 42.0 g after drying in an oven at 105 °C, and 39.5 g after strong heating to constant mass. Find the percentage of humus in the fresh soil.",
+   "options": {
+    "A": "5.0%",
+    "B": "16.0%",
+    "C": "21.0%",
+    "D": "7.9%"
+   },
+   "correct_answer": "A",
+   "explanation": "Drying removes water only, and strong heating then burns off the humus: 42.0 - 39.5 = 2.5 g. As a percentage of the fresh soil this is 2.5 ÷ 50.0 × 100 = 5.0%. The figure 16.0% is the water.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the humus content of a soil sample",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: SOIL (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(42-39.5)/50*100"
+   }
+  },
+  {
+   "id": "BIO-D1-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-D1",
+   "topic": "Variation in population",
+   "subtopic": "Discontinuous variation",
+   "question": "Which pair of human characters shows discontinuous variation?",
+   "options": {
+    "A": "Height and tongue rolling",
+    "B": "Tongue rolling and ABO blood group",
+    "C": "Body mass and skin colour",
+    "D": "ABO blood group and height"
+   },
+   "correct_answer": "B",
+   "explanation": "A person either can or cannot roll the tongue, and has one of four clear blood groups, so there are no stages in between. Height, body mass and skin colour vary gradually from one extreme to the other.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Distinguish the two kinds of variation",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Variation (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D2-0008",
+   "subject": "Biology",
+   "topic_code": "BIO-D2",
+   "topic": "Heredity",
+   "subtopic": "Dihybrid inheritance",
+   "question": "In pea plants, tall (T) is dominant to dwarf (t) and round seed (R) is dominant to wrinkled seed (r). Two plants of genotype TtRr are crossed and give 320 offspring. About how many are expected to be tall with wrinkled seeds?",
+   "options": {
+    "A": "180",
+    "B": "60",
+    "C": "20",
+    "D": "80"
+   },
+   "correct_answer": "B",
+   "explanation": "The chance of a tall plant is 3/4 and of wrinkled seeds 1/4, so 3/16 of the offspring are expected to have both. 320 × 3/16 = 60. The expected number of tall plants with round seeds is 180.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the proportion of a phenotype",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Heredity (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "320*3/16"
+   }
+  },
+  {
+   "id": "BIO-D2-0009",
+   "subject": "Biology",
+   "topic_code": "BIO-D2",
+   "topic": "Heredity",
+   "subtopic": "Sex linkage",
+   "question": "A woman whose father was haemophilic marries a man with normal blood clotting. What is the probability that their first child will be a haemophilic boy?",
+   "options": {
+    "A": "$\\frac{1}{4}$",
+    "B": "$\\frac{1}{2}$",
+    "C": "$\\frac{3}{4}$",
+    "D": "$\\frac{1}{8}$"
+   },
+   "correct_answer": "A",
+   "explanation": "The woman received her father's only X chromosome, so she is a carrier. Of the four equally likely kinds of child, one is a haemophilic boy, so the probability is 1/4. It is 1/2 only if the child is already known to be a boy.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Find a probability for a sex-linked character",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Heredity (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D2-0010",
+   "subject": "Biology",
+   "topic_code": "BIO-D2",
+   "topic": "Heredity",
+   "subtopic": "Blood group inheritance",
+   "question": "A child has blood group O and its mother has blood group A. Which blood group rules a man out as the father?",
+   "options": {
+    "A": "A",
+    "B": "AB",
+    "C": "B",
+    "D": "O"
+   },
+   "correct_answer": "B",
+   "explanation": "The child has two O genes, one from each parent. A man of group AB has genes for A and B only, so he can't pass on an O gene. Men of groups A and B may carry one hidden O gene.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Exclude a parent from blood groups",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Heredity (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D2-0011",
+   "subject": "Biology",
+   "topic_code": "BIO-D2",
+   "topic": "Heredity",
+   "subtopic": "Sickle-cell inheritance",
+   "question": "Both parents have the genotype AS. What is the probability that their first two children will both have the genotype AA?",
+   "options": {
+    "A": "$\\frac{1}{16}$",
+    "B": "$\\frac{1}{4}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{1}{8}$"
+   },
+   "correct_answer": "A",
+   "explanation": "For each child the chance of AA is 1/4. The two births are independent, so the chance that both are AA is 1/4 × 1/4 = 1/16.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a probability from carrier parents",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Heredity (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1/4*1/4"
+   }
+  },
+  {
+   "id": "BIO-E2-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-E2",
+   "topic": "Evidence of evolution",
+   "subtopic": "Comparative anatomy",
+   "question": "Which pair gives evidence of descent from a common ancestor?",
+   "options": {
+    "A": "The wing of a bat and the wing of a butterfly",
+    "B": "The eye of an octopus and the eye of a bee",
+    "C": "The wing of a bat and the arm of a man",
+    "D": "The fin of a fish and the leg of a crab"
+   },
+   "correct_answer": "C",
+   "explanation": "The bat's wing and the human arm have the same arrangement of bones although they do different work, so they are homologous. The other pairs differ in basic structure, even where their work is alike.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Distinguish homologous and analogous structures",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Evidence of evolution (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-E1-0003",
+   "subject": "Biology",
+   "topic_code": "BIO-E1",
+   "topic": "Theories of evolution",
+   "subtopic": "Natural selection",
+   "question": "An insecticide killed nearly all the mosquitoes in a village at first, but after some years it killed very few. The best explanation is that",
+   "options": {
+    "A": "each mosquito slowly became used to the insecticide",
+    "B": "the insecticide caused all the mosquitoes to become resistant",
+    "C": "resistant mosquitoes survived and passed on their genes",
+    "D": "mosquitoes learned to stay away from sprayed walls"
+   },
+   "correct_answer": "C",
+   "explanation": "A few mosquitoes were already resistant because of variation. They survived the spraying and bred, so their genes became common. Characters gained by one insect during its life are not passed on.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply the theory of natural selection",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Theories of evolution (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

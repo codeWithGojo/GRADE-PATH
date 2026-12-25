@@ -1,0 +1,464 @@
+{
+ "subject": "Commerce",
+ "batch": 2,
+ "passages": {},
+ "questions": [
+  {
+   "id": "COM-4-0007",
+   "subject": "Commerce",
+   "topic_code": "COM-4",
+   "topic": "Trade",
+   "subtopic": "Terms of trade quotations",
+   "question": "An exporter in Lagos quotes ₦500,000 f.o.b. Freight is ₦60,000, insurance ₦15,000 and loading charges, already included in the quotation, ₦10,000. Find the c.i.f. price.",
+   "options": {
+    "A": "₦585,000",
+    "B": "₦575,000",
+    "C": "₦560,000",
+    "D": "₦565,000"
+   },
+   "correct_answer": "B",
+   "explanation": "A c.i.f. price is the f.o.b. price with insurance and freight: 500,000 + 15,000 + 60,000 = ₦575,000. Loading is part of the f.o.b. price, so it must not be added again.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Move from f.o.b. to c.i.f.",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Trade (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "500000+60000+15000"
+   }
+  },
+  {
+   "id": "COM-4-0008",
+   "subject": "Commerce",
+   "topic_code": "COM-4",
+   "topic": "Trade",
+   "subtopic": "Balance of payments",
+   "question": "A country's visible exports are ₦800 bn and visible imports ₦650 bn. Its invisible exports are ₦120 bn and invisible imports ₦340 bn. Its balance of payments on current account is",
+   "options": {
+    "A": "a surplus of ₦150 bn",
+    "B": "a deficit of ₦220 bn",
+    "C": "a surplus of ₦70 bn",
+    "D": "a deficit of ₦70 bn"
+   },
+   "correct_answer": "D",
+   "explanation": "The visible balance is +150 and the invisible balance is 120 - 340 = -220. Together they give -70, a deficit of ₦70 bn. The surplus of ₦150 bn is only the balance of trade.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Separate the balance of trade from the current account",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Trade (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-5-0006",
+   "subject": "Commerce",
+   "topic_code": "COM-5",
+   "topic": "Purchase and sale of goods",
+   "subtopic": "Trade and cash discounts",
+   "question": "Goods with a list price of ₦200,000 are sold with a trade discount of 20% and a cash discount of 5% for payment within a month. How much is due from a buyer who pays in two weeks?",
+   "options": {
+    "A": "₦152,000",
+    "B": "₦150,000",
+    "C": "₦160,000",
+    "D": "₦190,000"
+   },
+   "correct_answer": "A",
+   "explanation": "The trade discount leaves ₦160,000, and the cash discount is 5% of that: ₦8,000. The buyer pays ₦152,000. Adding the two rates to get 25% of the list price gives the wrong ₦150,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Apply two discounts in the right order",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Purchase and Sale of Goods (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "200000*0.8*0.95"
+   }
+  },
+  {
+   "id": "COM-5-0007",
+   "subject": "Commerce",
+   "topic_code": "COM-5",
+   "topic": "Purchase and sale of goods",
+   "subtopic": "Trade documents",
+   "question": "A wholesaler finds that a retailer was charged for 40 cartons when 50 were ordered, delivered and accepted. The wholesaler should send",
+   "options": {
+    "A": "a credit note",
+    "B": "a pro forma invoice",
+    "C": "a debit note",
+    "D": "a delivery note"
+   },
+   "correct_answer": "C",
+   "explanation": "The retailer owes more than the invoice says, so a debit note is sent to raise the amount due. A credit note does the opposite: it lowers the amount, for example after goods are returned.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose the document that corrects an undercharge",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Purchase and Sale of Goods (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-6-0007",
+   "subject": "Commerce",
+   "topic_code": "COM-6",
+   "topic": "Aids to trade",
+   "subtopic": "Average clause",
+   "question": "A shop worth ₦2,000,000 is insured for ₦1,500,000 under a policy with an average clause. Fire causes damage of ₦400,000. How much will the insurer pay?",
+   "options": {
+    "A": "₦400,000",
+    "B": "₦100,000",
+    "C": "₦200,000",
+    "D": "₦300,000"
+   },
+   "correct_answer": "D",
+   "explanation": "The shop is insured for three quarters of its value, so the insurer pays three quarters of the loss: 1,500,000 ÷ 2,000,000 × 400,000 = ₦300,000. The owner bears the rest.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Apply the average clause to an insurance claim",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Aids-to-trade (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1500000/2000000*400000"
+   }
+  },
+  {
+   "id": "COM-6-0008",
+   "subject": "Commerce",
+   "topic_code": "COM-6",
+   "topic": "Aids to trade",
+   "subtopic": "Contribution",
+   "question": "A trader insures the same stock with company A for ₦600,000 and with company B for ₦400,000. The stock is worth ₦1,000,000 and suffers a loss of ₦250,000. How much does company A pay?",
+   "options": {
+    "A": "₦250,000",
+    "B": "₦125,000",
+    "C": "₦100,000",
+    "D": "₦150,000"
+   },
+   "correct_answer": "D",
+   "explanation": "By the principle of contribution the insurers share the loss in the ratio of the sums insured, 6 : 4. Company A pays 0.6 × 250,000 = ₦150,000. The trader can't collect the full loss from each.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Share a loss between two insurers",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Aids-to-trade (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "250000*600000/1000000"
+   }
+  },
+  {
+   "id": "COM-6-0009",
+   "subject": "Commerce",
+   "topic_code": "COM-6",
+   "topic": "Aids to trade",
+   "subtopic": "Principles of insurance",
+   "question": "An insurer pays a car owner in full for a car damaged by a careless driver, and then sues the driver in the owner's place. This is an application of",
+   "options": {
+    "A": "contribution",
+    "B": "proximate cause",
+    "C": "subrogation",
+    "D": "insurable interest"
+   },
+   "correct_answer": "C",
+   "explanation": "After paying the claim, the insurer takes over the owner's rights against the person at fault. This stops the owner from being paid twice. Contribution is about sharing a loss between insurers.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Identify a principle from its effect",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Aids-to-trade (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-6-0010",
+   "subject": "Commerce",
+   "topic_code": "COM-6",
+   "topic": "Aids to trade",
+   "subtopic": "Discounting bills",
+   "question": "A bill of exchange for ₦100,000, due in 3 months, is discounted at a bank at 12% a year. How much does the holder receive?",
+   "options": {
+    "A": "₦88,000",
+    "B": "₦97,000",
+    "C": "₦99,000",
+    "D": "₦96,000"
+   },
+   "correct_answer": "B",
+   "explanation": "The discount is for 3 months only: 100,000 × 12% × 3/12 = ₦3,000, so the holder receives ₦97,000. Taking a full year's discount gives the wrong ₦88,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the cash received for a discounted bill",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Aids-to-trade (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "100000*(1-0.12*3/12)"
+   }
+  },
+  {
+   "id": "COM-7-0006",
+   "subject": "Commerce",
+   "topic_code": "COM-7",
+   "topic": "Business units",
+   "subtopic": "Limited liability",
+   "question": "A man holds 1,000 shares of ₦1 each in a limited company, on which 60 kobo a share has been paid. The company is wound up with large debts. The most he can be asked to pay is",
+   "options": {
+    "A": "₦400",
+    "B": "₦600",
+    "C": "₦1,000",
+    "D": "₦1,600"
+   },
+   "correct_answer": "A",
+   "explanation": "A shareholder's liability is limited to what is unpaid on the shares: 1,000 × 40 kobo = ₦400. The ₦600 already paid may be lost, but it can't be asked for again.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the liability of a shareholder",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Business Units (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1000*(1-0.6)"
+   }
+  },
+  {
+   "id": "COM-8-0005",
+   "subject": "Commerce",
+   "topic_code": "COM-8",
+   "topic": "Financing business",
+   "subtopic": "Rate of stock turnover",
+   "question": "A trader's sales are ₦600,000 at a gross profit of 25% on sales. Opening stock is ₦70,000 and closing stock ₦80,000. Find the rate of stock turnover.",
+   "options": {
+    "A": "6 times",
+    "B": "8 times",
+    "C": "7.5 times",
+    "D": "6.4 times"
+   },
+   "correct_answer": "A",
+   "explanation": "The cost of goods sold is 75% of sales, ₦450,000, and the average stock is ₦75,000. The rate is 450,000 ÷ 75,000 = 6 times. Using sales instead of cost gives the wrong 8 times.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find turnover from sales and margin",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Financing Business (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "600000*0.75/75000"
+   }
+  },
+  {
+   "id": "COM-8-0006",
+   "subject": "Commerce",
+   "topic_code": "COM-8",
+   "topic": "Financing business",
+   "subtopic": "Working capital",
+   "question": "A business has premises of ₦400,000, stock of ₦80,000, debtors of ₦50,000, cash of ₦20,000, creditors of ₦60,000, a bank overdraft of ₦15,000 and a five-year loan of ₦100,000. Find its working capital.",
+   "options": {
+    "A": "₦90,000",
+    "B": "₦475,000",
+    "C": "₦75,000",
+    "D": "-₦25,000"
+   },
+   "correct_answer": "C",
+   "explanation": "Current assets are 80,000 + 50,000 + 20,000 = ₦150,000, and current liabilities are 60,000 + 15,000 = ₦75,000. The difference is ₦75,000. Premises and the long-term loan are not current items.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate working capital",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Financing Business (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "150000-75000"
+   }
+  },
+  {
+   "id": "COM-11-0004",
+   "subject": "Commerce",
+   "topic_code": "COM-11",
+   "topic": "Stock exchange",
+   "subtopic": "Yield on shares",
+   "question": "A company declares a dividend of 20% on its ₦1 shares, which sell at ₦8 on the stock exchange. Find the yield to a person who buys at this price.",
+   "options": {
+    "A": "20.0%",
+    "B": "1.6%",
+    "C": "12.5%",
+    "D": "2.5%"
+   },
+   "correct_answer": "D",
+   "explanation": "The dividend is 20% of the nominal value, which is 20 kobo a share. The yield is 0.20 ÷ 8 × 100 = 2.5%. The rate of 20% would be earned only by someone who paid ₦1.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the yield from a dividend on nominal value",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Stock Exchange (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.2/8*100"
+   }
+  },
+  {
+   "id": "COM-11-0005",
+   "subject": "Commerce",
+   "topic_code": "COM-11",
+   "topic": "Stock exchange",
+   "subtopic": "Speculators",
+   "question": "A speculator sells shares he does not yet own, hoping to buy them at a lower price before delivery is due. He is",
+   "options": {
+    "A": "a bull",
+    "B": "a bear",
+    "C": "a stag",
+    "D": "a jobber"
+   },
+   "correct_answer": "B",
+   "explanation": "A bear expects prices to fall and gains by buying back cheaply. A bull buys in the hope of a rise, and a stag applies for new shares to sell them at once.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a type of speculator",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Stock Exchange (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-12-0005",
+   "subject": "Commerce",
+   "topic_code": "COM-12",
+   "topic": "Elements of business management",
+   "subtopic": "Principles of management",
+   "question": "A store clerk receives different instructions on the same task from the sales manager and the accountant. Which principle of management is broken?",
+   "options": {
+    "A": "Span of control",
+    "B": "Division of labour",
+    "C": "Unity of command",
+    "D": "Delegation of authority"
+   },
+   "correct_answer": "C",
+   "explanation": "Unity of command means that each worker takes orders from one superior only. Span of control is about how many workers a manager supervises, which is not the fault described here.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Recognise a broken principle of management",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Elements of Business Management (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-14-0005",
+   "subject": "Commerce",
+   "topic_code": "COM-14",
+   "topic": "Legal aspects of business",
+   "subtopic": "Law of contract",
+   "question": "Ade offers to sell his car to Bola for ₦3 million. Bola says, \"I will pay ₦2.5 million.\" Ade refuses. Bola then says, \"All right, I accept ₦3 million\", but Ade has sold it to Chidi. Which statement is correct?",
+   "options": {
+    "A": "Bola has no contract, because the counter-offer ended the first offer",
+    "B": "Bola has a contract, because he accepted the price Ade had asked for",
+    "C": "Bola has a contract, because Ade did not withdraw the offer in writing",
+    "D": "Bola has no contract, because the sale of a car must be made in writing"
+   },
+   "correct_answer": "A",
+   "explanation": "By offering ₦2.5 million, Bola made a counter-offer, which brought Ade's offer to an end. There was nothing left to accept afterwards, so Ade was free to sell to someone else.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply the rules of offer and acceptance",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Legal Aspects of Business (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-10-0004",
+   "subject": "Commerce",
+   "topic_code": "COM-10",
+   "topic": "Money",
+   "subtopic": "Functions of money",
+   "question": "A trader buys goods in March and agrees to pay ₦50,000 for them in June. The money is serving mainly as",
+   "options": {
+    "A": "a medium of exchange",
+    "B": "a standard of deferred payment",
+    "C": "a store of value",
+    "D": "a means of barter"
+   },
+   "correct_answer": "B",
+   "explanation": "The debt is fixed in money now and settled later, so money is the standard for a payment put off to the future. It would be a medium of exchange if it changed hands at the time of the sale.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Identify the function of money in a transaction",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Money (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}
