@@ -6,6 +6,7 @@
   "use strict";
   const routes = [
     { page: "overview", path: "/workspace", title: "Your study workspace", description: "Your GPA, upcoming exams, study tasks and streak in one place." },
+    { page: "courses", mode: "university", path: "/my-courses", title: "University course registration, timetable and assignments", description: "Keep your semesters, courses, credit units, carryovers, timetable and assignments in one place, whichever university you attend." },
     { page: "grades", mode: "university", path: "/cgpa-calculator", title: "CGPA Calculator for Nigerian Universities (5.0 and 4.0)", description: "Calculate your GPA and CGPA on 5.0 or 4.0 scales, plan grades for your target class and see what you need next semester. Free, no signup." },
     { page: "school", mode: "secondary", path: "/school-results", title: "Secondary school results tracker (JSS 1–SS 3)", description: "Record term results, set targets and see your strongest and weakest subjects." },
     { page: "exams", mode: "secondary", path: "/exam-prep", title: "WAEC, NECO and JAMB exam preparation", description: "Plan subjects, record mock scores and practise for WAEC, NECO and JAMB." },

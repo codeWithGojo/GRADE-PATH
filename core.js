@@ -62,9 +62,19 @@
     }
   }
 
+  /* What a student keeps in the Study Room belongs to the education mode they are in. The mode in use sits at the top of the
+     state, where every page reads it; the other one waits in state.spaces until they switch back. */
+  const MODES = ["university", "secondary"];
+  const LISTS = ["profiles", "materials", "notes", "tasks", "questions", "attempts", "mistakes", "bookmarks"];
+  const otherMode = mode => mode === "secondary" ? "university" : "secondary";
+  const blankSpace = () => ({ weeklyGoal: 120, ...Object.fromEntries(LISTS.map(key => [key, []])) });
+  const blankUniversity = () => ({ profile: { institution: "", faculty: "", department: "", programme: "", level: "" }, terms: [], current: "", timetable: [], assignments: [] });
+  const universityLevels = ["100", "200", "300", "400", "500", "600", "700", "ND 1", "ND 2", "HND 1", "HND 2", "Postgraduate"];
+  const courseKinds = ["core", "required", "elective"];
+
   function blankState() {
     return {
-      version: 3, mode: globalThis.GradePathBox || globalThis.GradePathApp ? "secondary" : "university", schoolClass: "SS 3", schoolTarget: 75, schoolTerms: [],
+      version: 4, spaces: {}, university: blankUniversity(), bookmarks: [], mode: globalThis.GradePathBox || globalThis.GradePathApp ? "secondary" : "university", schoolClass: "SS 3", schoolTarget: 75, schoolTerms: [],
       scale: 5, points: { ...gradeDefaults[5] }, replace: false, semesters: [],
       weeklyGoal: 120, graduationGoal: null, profiles: [], materials: [], notes: [], tasks: [], questions: [], attempts: [], mistakes: [],
       project: { title: "", milestones: [] }, labDrafts: {}, labPassed: [], assessment: null, exams: {}, selectedExam: "WAEC"
@@ -94,13 +104,134 @@
     };
   }
 
+  /* One mode's Study Room, checked. */
+  function normalizeSpace(source) {
+    const space = blankSpace();
+    if (!source || typeof source !== "object") return space;
+    if (Number.isInteger(source.weeklyGoal) && source.weeklyGoal >= 5 && source.weeklyGoal <= 10080) space.weeklyGoal = source.weeklyGoal;
+    space.profiles = shortList(source.profiles, 150).map(profile => ({
+      code: courseCode(profile?.code), name: clean(profile?.name, 80), topic: clean(profile?.topic, 60),
+      date: validDate(profile?.date) ? profile.date : "", confidence: Math.max(1, Math.min(5, Number(profile?.confidence) || 3))
+    })).filter(profile => profile.code);
+    space.materials = shortList(source.materials, 200).map(item => ({
+      id: clean(item?.id, 90) || id(), title: clean(item?.title, 100), course: courseCode(item?.course),
+      topic: clean(item?.topic, 60), url: validLink(item?.url)
+    })).filter(item => item.title && item.url);
+    space.notes = shortList(source.notes, 15).map(note => ({
+      id: clean(note?.id, 90) || id(), title: clean(note?.title, 100), course: courseCode(note?.course),
+      kind: note?.kind === "pdf" ? "pdf" : "text",
+      pages: shortList(note?.pages, 30).map(page => ({
+        number: Number.isInteger(page?.number) && page.number > 0 ? page.number : 1,
+        text: clean(page?.text, 6500)
+      })).filter(page => page.text)
+    })).filter(note => note.title && note.pages.length);
+    space.tasks = shortList(source.tasks, 400).map(task => ({
+      id: clean(task?.id, 90) || id(), title: clean(task?.title, 120), course: courseCode(task?.course),
+      date: validDate(task?.date) ? task.date : localDay(),
+      minutes: Number.isInteger(task?.minutes) && task.minutes >= 5 && task.minutes <= 300 ? task.minutes : 25,
+      completed: validDate(task?.completed) ? task.completed : ""
+    })).filter(task => task.title);
+    space.questions = shortList(source.questions, 180).map(questionRecord).filter(Boolean);
+    space.attempts = shortList(source.attempts, 150).map(attempt => ({
+      date: validDate(attempt?.date) ? attempt.date : localDay(),
+      mock: attempt?.exam === "JAMB" && Number.isInteger(attempt.mock) && attempt.mock >= 0 && attempt.mock <= 400 ? attempt.mock : null,
+      correct: Math.max(0, Math.min(180, Number(attempt?.correct) || 0)),
+      total: Math.max(1, Math.min(180, Number(attempt?.total) || 1)),
+      topic: clean(attempt?.topic, 60), course: courseCode(attempt?.course),
+      exam: exams.includes(attempt?.exam) ? attempt.exam : "", subject: clean(attempt?.subject, 55)
+    }));
+    space.mistakes = shortList(source.mistakes, 220).map(item => ({
+      id: clean(item?.id, 90), due: validDate(item?.due) ? item.due : localDay(),
+      streak: Math.max(0, Math.min(4, Number(item?.streak) || 0))
+    })).filter(item => item.id);
+    space.bookmarks = [...new Set(shortList(source.bookmarks, 200).map(item => clean(item, 90)).filter(Boolean))];
+    return space;
+  }
+
+  const clock = value => /^([01]\d|2[0-3]):[0-5]\d$/.test(value || "") ? value : "";
+  function universityCourse(course) {
+    const code = courseCode(course?.code), units = Number(course?.units);
+    if (!code || !Number.isInteger(units) || units < 1 || units > 60) return null;
+    return { code, title: clean(course.title, 80), units, kind: courseKinds.includes(course.kind) ? course.kind : "core", carryover: course.carryover === true };
+  }
+  function normalizeUniversity(source) {
+    const uni = blankUniversity();
+    if (!source || typeof source !== "object") return uni;
+    const about = source.profile || {};
+    uni.profile = { institution: clean(about.institution, 90), faculty: clean(about.faculty, 80), department: clean(about.department, 80), programme: clean(about.programme, 90), level: universityLevels.includes(about.level) ? about.level : "" };
+    uni.terms = shortList(source.terms, 30).map(term => {
+      const seen = new Set();
+      return { id: clean(term?.id, 90) || id(), session: /^\d{4}\/\d{4}$/.test(term?.session || "") ? term.session : "", part: [1, 2, 3].includes(term?.part) ? term.part : 1,
+        level: universityLevels.includes(term?.level) ? term.level : "", limit: Number.isInteger(term?.limit) && term.limit >= 1 && term.limit <= 60 ? term.limit : 24, semester: clean(term?.semester, 90),
+        courses: shortList(term?.courses, 30).map(universityCourse).filter(course => course && !seen.has(course.code) && seen.add(course.code)) };
+    }).filter(term => term.session);
+    const known = new Set(uni.terms.map(term => term.id));
+    uni.current = known.has(source.current) ? source.current : uni.terms.at(-1)?.id || "";
+    uni.timetable = shortList(source.timetable, 120).map(slot => ({ id: clean(slot?.id, 90) || id(), term: clean(slot?.term, 90), code: courseCode(slot?.code), day: [1, 2, 3, 4, 5, 6, 7].includes(slot?.day) ? slot.day : 0,
+      start: clock(slot?.start), end: clock(slot?.end), place: clean(slot?.place, 60) })).filter(slot => known.has(slot.term) && slot.code && slot.day && slot.start && slot.end > slot.start);
+    uni.assignments = shortList(source.assignments, 300).map(item => {
+      const outOf = Number.isFinite(item?.outOf) && item.outOf > 0 && item.outOf <= 1000 ? item.outOf : null, score = outOf !== null && Number.isFinite(item?.score) && item.score >= 0 && item.score <= outOf ? item.score : null;
+      return { id: clean(item?.id, 90) || id(), term: clean(item?.term, 90), code: courseCode(item?.code), title: clean(item?.title, 120), due: validDate(item?.due) ? item.due : "", done: validDate(item?.done) ? item.done : "", score, outOf: score === null ? null : outOf };
+    }).filter(item => known.has(item.term) && item.title);
+    return uni;
+  }
+
+  /* Before version 4 both modes shared one Study Room. Each record goes to the mode it belongs to; nothing is dropped.
+     Someone with results in one mode only gets everything there. With both, a code like CSC304 is University and MATHS is Secondary.
+     Whatever gives no clue stays in the mode in use. */
+  function separateSpaces(state) {
+    const secondary = state.schoolTerms.length > 0 || Object.keys(state.exams).length > 0;
+    const university = state.semesters.length > 0 || Boolean(state.graduationGoal) || Boolean(state.project.title || state.project.milestones.length) || Boolean(state.assessment);
+    const only = secondary === university ? "" : secondary ? "secondary" : "university", byCode = code => !code ? "" : /^[A-Z]{2,5}\d{3}/.test(code) ? "university" : /\d/.test(code) ? "" : "secondary";
+    const kept = blankSpace(), moved = blankSpace(), custom = new Map(state.questions.map(question => [question.id, question]));
+    kept.weeklyGoal = moved.weeklyGoal = state.weeklyGoal;
+    const home = (key, item) => {
+      if (key === "attempts" && item.exam) return "secondary";
+      if (key === "questions" && item.exams.length) return "secondary";
+      if (key === "mistakes") { const question = custom.get(item.id); return question ? home("questions", question) : only; }
+      return only || byCode(item.course || (key === "profiles" ? item.code : "")) || state.mode;
+    };
+    for (const key of LISTS) for (const item of state[key]) {
+      const where = key === "bookmarks" ? state.mode : home(key, item);
+      if (key === "mistakes" && !where) { kept[key].push(item); moved[key].push({ ...item }); } // a built-in question can be due in both
+      else (where === state.mode ? kept : moved)[key].push(item);
+    }
+    Object.assign(state, kept);
+    state.spaces = { [otherMode(state.mode)]: moved };
+  }
+
+  /* Puts this mode's Study Room away and brings the other one back. Results, terms and courses are always kept apart by name. */
+  function enterMode(state, mode) {
+    if (!MODES.includes(mode) || state.mode === mode) return false;
+    const away = Object.fromEntries(["weeklyGoal", ...LISTS].map(key => [key, state[key]]));
+    Object.assign(state, normalizeSpace(state.spaces?.[mode]));
+    state.spaces = { [state.mode]: away };
+    state.mode = mode;
+    return true;
+  }
+
+  /* How much is saved in each mode, for Settings and for checking that a copy hasn't lost anything. */
+  function holdings(state) {
+    const count = (mode, own) => { const space = state.mode === mode ? state : state.spaces?.[mode] || blankSpace(); return { ...own, ...Object.fromEntries(LISTS.map(key => [key, space[key].length])) }; };
+    return { university: count("university", { semesters: state.semesters.length, registered: state.university.terms.length, assignments: state.university.assignments.length }),
+      secondary: count("secondary", { schoolTerms: state.schoolTerms.length, exams: Object.keys(state.exams).length }) };
+  }
+
+  /* A page left open since before version 4 can still save. It knows one shared Study Room and nothing of University courses, so what it
+     can't see is taken from the copy already saved, and its lists go back to the mode they were loaded from. */
+  function keepFromOlder(saved, incoming) {
+    if (!saved || saved.version !== 4 || !incoming || incoming.version === 4) return incoming;
+    const lists = source => Object.fromEntries(["weeklyGoal", ...LISTS].map(key => [key, key === "bookmarks" ? saved.bookmarks : source[key]]));
+    const mode = incoming.mode === "secondary" ? "secondary" : "university", same = mode === saved.mode;
+    return { ...incoming, ...(same ? { bookmarks: saved.bookmarks } : saved.spaces?.[mode] || blankSpace()), version: 4, university: saved.university, spaces: same ? saved.spaces : { [saved.mode]: lists(incoming) } };
+  }
+
   // Supports both the previous single-file calculator and this edition's backup format.
   function normalizeState(source) {
     if (!source || typeof source !== "object" || ![4, 5].includes(source.scale) || !Array.isArray(source.semesters)) {
       throw new Error("Choose a valid GradePath backup file.");
     }
     const state = blankState();
-    if (Number.isInteger(source.weeklyGoal) && source.weeklyGoal >= 5 && source.weeklyGoal <= 10080) state.weeklyGoal = source.weeklyGoal;
     const goal = source.graduationGoal;
     if (goal && Number.isInteger(goal.units) && goal.units >= 1 && goal.units <= 400 &&
         [goal.target, goal.future].every(n => Number.isFinite(n) && n >= 0 && n <= source.scale)) {
@@ -129,41 +260,6 @@
       id: clean(semester?.id, 90) || id(), name: clean(semester?.name, 60),
       courses: shortList(semester?.courses, 60).map(courseRecord).filter(Boolean)
     })).filter(term => term.name && term.courses.length);
-    state.profiles = shortList(source.profiles, 150).map(profile => ({
-      code: courseCode(profile?.code), name: clean(profile?.name, 80), topic: clean(profile?.topic, 60),
-      date: validDate(profile?.date) ? profile.date : "", confidence: Math.max(1, Math.min(5, Number(profile?.confidence) || 3))
-    })).filter(profile => profile.code);
-    state.materials = shortList(source.materials, 200).map(item => ({
-      id: clean(item?.id, 90) || id(), title: clean(item?.title, 100), course: courseCode(item?.course),
-      topic: clean(item?.topic, 60), url: validLink(item?.url)
-    })).filter(item => item.title && item.url);
-    state.notes = shortList(source.notes, 15).map(note => ({
-      id: clean(note?.id, 90) || id(), title: clean(note?.title, 100), course: courseCode(note?.course),
-      kind: note?.kind === "pdf" ? "pdf" : "text",
-      pages: shortList(note?.pages, 30).map(page => ({
-        number: Number.isInteger(page?.number) && page.number > 0 ? page.number : 1,
-        text: clean(page?.text, 6500)
-      })).filter(page => page.text)
-    })).filter(note => note.title && note.pages.length);
-    state.tasks = shortList(source.tasks, 400).map(task => ({
-      id: clean(task?.id, 90) || id(), title: clean(task?.title, 120), course: courseCode(task?.course),
-      date: validDate(task?.date) ? task.date : localDay(),
-      minutes: Number.isInteger(task?.minutes) && task.minutes >= 5 && task.minutes <= 300 ? task.minutes : 25,
-      completed: validDate(task?.completed) ? task.completed : ""
-    })).filter(task => task.title);
-    state.questions = shortList(source.questions, 180).map(questionRecord).filter(Boolean);
-    state.attempts = shortList(source.attempts, 150).map(attempt => ({
-      date: validDate(attempt?.date) ? attempt.date : localDay(),
-      mock: attempt?.exam === "JAMB" && Number.isInteger(attempt.mock) && attempt.mock >= 0 && attempt.mock <= 400 ? attempt.mock : null,
-      correct: Math.max(0, Math.min(180, Number(attempt?.correct) || 0)),
-      total: Math.max(1, Math.min(180, Number(attempt?.total) || 1)),
-      topic: clean(attempt?.topic, 60), course: courseCode(attempt?.course),
-      exam: exams.includes(attempt?.exam) ? attempt.exam : "", subject: clean(attempt?.subject, 55)
-    }));
-    state.mistakes = shortList(source.mistakes, 220).map(item => ({
-      id: clean(item?.id, 90), due: validDate(item?.due) ? item.due : localDay(),
-      streak: Math.max(0, Math.min(4, Number(item?.streak) || 0))
-    })).filter(item => item.id);
     state.labDrafts = Object.fromEntries(["html-form", "weighted-gpa", "revision-list", "responsive-grid"].flatMap(lesson => {
       const code = source.labDrafts?.[lesson];
       return typeof code === "string" ? [[lesson, code.slice(0, 12_000)]] : [];
@@ -179,6 +275,10 @@
     for (const exam of exams) {
       if (source.exams?.[exam]) state.exams[exam] = normalizeExam(exam, source.exams[exam]);
     }
+    state.university = normalizeUniversity(source.university);
+    Object.assign(state, normalizeSpace(source));
+    if (source.version === 4) state.spaces = { [otherMode(state.mode)]: normalizeSpace(source.spaces?.[otherMode(state.mode)]) };
+    else separateSpaces(state);
     return state;
   }
 
@@ -210,7 +310,8 @@
       const key = name.toLocaleLowerCase();
       if (!name || seen.has(key) || typeof subject.score !== "number" || !Number.isFinite(subject.score) || subject.score < 0 || subject.score > 100) return [];
       seen.add(key);
-      return [{ name, score: subject.score }];
+      const parts = [subject.ca, subject.exam].every(n => typeof n === "number" && Number.isFinite(n) && n >= 0) && Math.abs(subject.ca + subject.exam - subject.score) < 0.05 ? { ca: subject.ca, exam: subject.exam } : {};
+      return [{ name, score: subject.score, ...parts }];
     });
   }
 
@@ -334,6 +435,46 @@
     }
   }
 
+  /* ---------- University ---------- */
+  const partNames = ["First semester", "Second semester", "Third semester"];
+  const termName = term => [term.level && (/^\d/.test(term.level) ? term.level + " level" : term.level), partNames[term.part - 1], term.session].filter(Boolean).join(", ");
+  const termUnits = term => term.courses.reduce((sum, course) => sum + course.units, 0);
+
+  /* Courses failed in saved results and not passed since. A failing grade is one worth no points on the student's own scale. */
+  function carryovers(state) {
+    const open = new Map(), current = state.university.terms.find(term => term.id === state.university.current);
+    for (const semester of state.semesters) for (const course of semester.courses) {
+      if (!course.code) continue;
+      if (state.points[course.grade] > 0) open.delete(course.code);
+      else open.set(course.code, { code: course.code, title: course.subject, units: course.units, failed: (open.get(course.code)?.failed || 0) + 1, last: semester.name });
+    }
+    return [...open.values()].map(item => ({ ...item, registered: Boolean(current && !current.semester && current.courses.some(course => course.code === item.code)) }));
+  }
+
+  /* Turns a finished semester's registered courses into results, which the CGPA is worked out from. */
+  function gradeTerm(state, termId, grades) {
+    const term = state.university.terms.find(item => item.id === termId);
+    if (!term) throw new Error("That semester was removed. Refresh and try again.");
+    const courses = term.courses.map(course => courseRecord({ code: course.code, subject: course.title, units: course.units, grade: grades[course.code] })).filter(Boolean);
+    if (!courses.length || courses.length !== term.courses.length) throw new Error("Choose a grade for every course.");
+    const at = state.semesters.findIndex(item => item.id === term.semester), taken = new Set(state.semesters.filter((_, i) => i !== at).map(item => item.name.toLowerCase()));
+    let name = termName(term).slice(0, 56); for (let n = 2; taken.has(name.toLowerCase()); n++) name = termName(term).slice(0, 52) + " (" + n + ")";
+    if (at >= 0) state.semesters[at] = { ...state.semesters[at], courses };
+    else { term.semester = id(); state.semesters.push({ id: term.semester, name, courses }); }
+    return state.semesters.at(at);
+  }
+
+  /* Strong and weak areas by course prefix: every CSC course together, every MTH course together. */
+  function courseAreas(state) {
+    const areas = new Map();
+    for (const course of eligibleCourses(state.semesters, state.replace)) {
+      const area = /^[A-Z]+/.exec(course.code || "")?.[0]; if (!area) continue;
+      if (!areas.has(area)) areas.set(area, []);
+      areas.get(area).push(course);
+    }
+    return [...areas].map(([area, courses]) => ({ area, courses: courses.length, ...summarize(courses, state.points) })).sort((a, b) => a.gpa - b.gpa || collator.compare(a.area, b.area));
+  }
+
   /* Hero mini calculator: rows of { grade, units } on a 5.0 or 4.0 scale using default grade points.
      Rows without a grade or with invalid units are skipped. */
   function miniGpa(rows, scale = 5) {
@@ -350,6 +491,7 @@
 
   const core = {
     letters, gradeDefaults, storageKey, exams, id, clean, courseCode, localDay, shiftDay, weekStart,
+    modes: MODES, otherMode, enterMode, holdings, keepFromOlder, universityLevels, courseKinds, universityCourse, termName, termUnits, carryovers, gradeTerm, courseAreas,
     daysBetween, dateText, validDate, validLink, blankState, normalizeState, courseRecord, questionRecord,
     summarize, eligibleCourses, timeline, overall, subjectInsights, forecast, assessmentScore, priorityList, recordReview, normalizeExam, examInsights, schoolSubjects, schoolSummary, miniGpa
   };

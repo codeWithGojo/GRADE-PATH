@@ -12,6 +12,7 @@
   const listeners = [];
   const pageListeners = [];
   const defaults = ["Programming", "Web development", "Maths", "Databases", "Operating systems", "Networking", "Writing"];
+  const MODES_KEY = "gradepath-modes";
   let state = C.blankState();
   let storageError = false;
 
@@ -36,7 +37,11 @@
 
   try {
     const backup = localStorage.getItem(C.storageKey) ?? localStorage.getItem("gradepath-v1");
-    if (backup) state = C.normalizeState(JSON.parse(backup));
+    if (backup) {
+      /* A tab open since before the modes had separate records saves without them. This copy puts them back. */
+      let kept = null; try { kept = JSON.parse(localStorage.getItem(MODES_KEY)); } catch { /* nothing kept */ }
+      state = C.normalizeState(C.keepFromOlder(kept, JSON.parse(backup)));
+    }
   } catch {
     notify("Saved data could not be loaded. Import a GradePath backup if you have one.");
   }
@@ -44,6 +49,7 @@
   function commit(render = true) {
     try {
       localStorage.setItem(C.storageKey, JSON.stringify(state));
+      try { localStorage.setItem(MODES_KEY, JSON.stringify({ version: 4, mode: state.mode, bookmarks: state.bookmarks, university: state.university, spaces: state.spaces })); } catch { localStorage.removeItem(MODES_KEY); }
       if (storageError) notify("");
       storageError = false;
       localStorage.setItem("gradepath-device-revision", C.id());
@@ -138,7 +144,7 @@
   // Pages people reach from a link rather than the menu.
   Object.assign(pageNames, { apply: "Apply to a school", exam: "Exam hall" });
 
-  const Routes = window.GradePathRoutes;
+  const Routes = window.GradePathRoutes, MODE_NAMES = { university: "University", secondary: "Secondary school" };
   /* The page comes from the web address (/nigerian-history); old #history links still work. */
   const opened = () => Routes.pageFor(location.pathname) || location.hash.slice(1);
   function page() {
@@ -146,10 +152,10 @@
     return Object.hasOwn(pageNames, current) && (!needed || needed === state.mode) ? current : "overview";
   }
 
-  /* Someone opened an address: a Secondary page opens in Secondary, a University page in University. The mode buttons still leave it. */
+  /* Someone opened an address: a Secondary page opens in Secondary, a University page in University. Settings changes it back. */
   function follow() {
     const needed = Routes.modeFor(opened());
-    if (needed) setMode(needed);
+    if (needed) setMode(needed, true);
     route(true);
   }
 
@@ -157,12 +163,11 @@
     const school = state.mode === "secondary";
     document.documentElement.dataset.mode = state.mode;
     document.querySelectorAll("[data-mode-only]").forEach(element => { element.hidden = element.dataset.modeOnly !== state.mode; });
-    document.querySelectorAll("button[data-mode]").forEach(button => {
-      const selected = button.dataset.mode === state.mode;
-      button.setAttribute("aria-selected", String(selected));
-      button.tabIndex = selected ? 0 : -1;
-    });
-    byId("main").setAttribute("aria-labelledby", "mode-" + state.mode);
+    /* Left out of the other mode's menu, but its address still opens: JAMB practice is for anyone. */
+    document.querySelectorAll("[data-menu-mode]").forEach(element => { element.hidden = element.dataset.menuMode !== state.mode; });
+    document.querySelectorAll("[data-uni]").forEach(element => { element.textContent = school ? element.dataset.sec : element.dataset.uni; });
+    pageNames.myschool = school ? "My school" : "My institution";
+    byId("mode-now").textContent = school ? "Secondary mode" : "University mode";
     byId("workspace-label").textContent = school ? "Secondary school" : "University";
     const results = school ? "#school" : "#grades";
     byId("home-breakdown").href = results;
@@ -176,14 +181,17 @@
     byId("tutor-question").placeholder = school ? "Help me understand quadratic equations, step by step." : "Explain CPU scheduling using an example.";
   }
 
-  function setMode(mode) {
-    if (!["secondary", "university"].includes(mode) || mode === state.mode) return;
-    state.mode = mode;
+  /* Returns false when the browser couldn't save the change; it still holds for this visit. told: they followed a link, so say what changed. */
+  function setMode(mode, told = false) {
+    if (!C.enterMode(state, mode)) return true;
     const saved = commit();
     route();
-    byId("mode-announcement").textContent = (mode === "secondary" ? "Secondary school" : "University") + " mode selected. " + (saved ? "Your results are preserved." : "Could not save this preference. Export your data before leaving.");
+    byId("mode-announcement").textContent = "You're in " + MODE_NAMES[mode] + " mode. " + (saved ? "Your " + MODE_NAMES[C.otherMode(mode)] + " records are kept." : "This browser couldn't save the change. Download a backup before you leave.");
     window.dispatchEvent(new Event("gradepath-mode"));
+    if (told && saved) { notify("This page is part of " + MODE_NAMES[mode] + " mode, so GradePath switched to it. You can change it back in Settings."); toldMode = true; }
+    return saved;
   }
+  let toldMode = false;
 
   function route(focus = false) {
     applyMode();
@@ -212,6 +220,7 @@
       : state.mode === "university" && (current === "overview" || current === "grades")
         ? "CGPA Calculator for Nigerian Universities (5.0 and 4.0) | GradePath"
         : pageNames[current] + " | GradePath";
+    if (toldMode && Routes.modeFor(current) !== state.mode) { toldMode = false; notify(""); }
     pageListeners.forEach(fn => fn(current));
     if (!landing && focus && location.hash !== "#main") {
       byId(current).querySelector("h1").focus({ preventScroll: true });
@@ -242,8 +251,9 @@
   function renderStreak(today, exams) {
     const R = window.GradePathRetention;
     let mocks = [];
-    try { mocks = JSON.parse(localStorage.getItem("gradepath-cbt-history") || "[]").map(mock => ({ day: C.localDay(mock.at) })); } catch { /* no history */ }
-    try { mocks.push(...JSON.parse(localStorage.getItem("gradepath-practice-days") || "[]").map(day => ({ day }))); } catch { /* no practice yet */ }
+    /* JAMB mocks and Practice Centre sets are Secondary work, so they count in that streak only. */
+    if (state.mode === "secondary") try { mocks = JSON.parse(localStorage.getItem("gradepath-cbt-history") || "[]").map(mock => ({ day: C.localDay(mock.at) })); } catch { /* no history */ }
+    if (state.mode === "secondary") try { mocks.push(...JSON.parse(localStorage.getItem("gradepath-practice-days") || "[]").map(day => ({ day }))); } catch { /* no practice yet */ }
     const days = R.activeDays({ tasks: state.tasks, attempts: state.attempts, mocks });
     const streak = R.streak(days, today);
     byId("hs-streak").textContent = streak.current + (streak.current === 1 ? " day" : " days");
@@ -412,9 +422,13 @@
   document.addEventListener("DOMContentLoaded", () => {
     if (!window.GradePathKit) notify("Some tools didn't load. Your saved work is safe. Check your connection, then refresh this page.");
   });
-  state.mode = Routes.modeFor(opened()) || state.mode; // not saved until they change something: a visitor only followed a link
+  /* A link to the other mode's page opens in that mode. It isn't saved until they change something: a visitor only followed a link. */
+  const ledHere = C.enterMode(state, Routes.modeFor(opened()) || state.mode) && localStorageHas(C.storageKey);
   onChange(renderOverview);
   route();
+
+  function localStorageHas(key) { try { return localStorage.getItem(key) !== null; } catch { return false; } }
+  if (ledHere) { notify("This page is part of " + MODE_NAMES[state.mode] + " mode. Your " + MODE_NAMES[C.otherMode(state.mode)] + " records are kept, and Settings changes the mode."); toldMode = true; }
 
   /* Free-tier limits (quota.js). Plus status comes from the signed-in account, when online services exist. */
   function useQuota(kind) {

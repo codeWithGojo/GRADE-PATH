@@ -42,7 +42,7 @@ export const staticFiles = new Map([
   ["/school", "school.html"], ["/school-app.css", "school-app.css"], ["/", "index.html"], ["/index.html", "index.html"], ["/sw.js","sw.js"], ["/surfaces.js","surfaces.js"], ["/pal-mascot.js","pal-mascot.js"], ["/robots.txt", "robots.txt"], ["/sitemap.xml", "sitemap.xml"],
   ...["tokens", "styles", "surfaces", "learn", "landing", "cbt", "practice", "notes"].map(name => ["/" + name + ".css", name + ".css"]),
   ...["routes", "core", "catalog", "learn-core", "learn-content", "history-study", "history-extra", "history-peoples", "history-modern", "history-diagrams", "formulas-more", "languages-content", "learn", "landing", "account-lifecycle-ui", "app", "grades", "study", "exams", "ai-lab", "ai-lab-ui", "online", "school", "project-ideas", "projects", "experience", "appearance",
-    "errors", "bank", "bank-jamb", "bank-content", "qbank", "frequency", "cbt", "cbt-ui", "library-ui", "practice-centre-core", "practice-centre-ui", "notes-ui", "retention", "quota", "schools", "schools-ui", "school-admin-ui", "academics-ui", "insights-ui", "platform-ui", "settings-ui", "parents-ui", "workspace-kit", "school-brand", "school-parts", "school-app", "school-start", "finance-ui", "accounting-ui", "people-ui", "support-ui", "approvals-ui", "programmes-ui", "documents-ui", "sheets", "import-ui", "finder", "trends-ui", "notices-ui", "school-setup-ui", "school-ops-ui", "plans-ui", "exam-screen", "jamb-ui", "student-ui", "centre-ui"].map(name => ["/" + name + ".js", name + ".js"]),
+    "errors", "bank", "bank-jamb", "bank-content", "qbank", "frequency", "cbt", "cbt-ui", "library-ui", "practice-centre-core", "practice-centre-ui", "notes-ui", "retention", "quota", "schools", "schools-ui", "school-admin-ui", "academics-ui", "insights-ui", "platform-ui", "settings-ui", "university-ui", "parents-ui", "workspace-kit", "school-brand", "school-parts", "school-app", "school-start", "finance-ui", "accounting-ui", "people-ui", "support-ui", "approvals-ui", "programmes-ui", "documents-ui", "sheets", "import-ui", "finder", "trends-ui", "notices-ui", "school-setup-ui", "school-ops-ui", "plans-ui", "exam-screen", "jamb-ui", "student-ui", "centre-ui"].map(name => ["/" + name + ".js", name + ".js"]),
   ...["fraunces.woff2", "fraunces-italic.woff2", "inter.woff"].map(name => ["/vendor/fonts/" + name, "vendor/fonts/" + name]), ...["favicon.svg", "favicon.ico", "site.webmanifest", "brand/app-icon.svg", "brand/icon-192.png", "brand/icon-512.png", "brand/icon-maskable-512.png", "brand/apple-touch-icon.png"].map(name => ["/" + name, name]), ["/vendor/pdf.min.mjs", "vendor/pdf.min.mjs"],
   ["/vendor/pdf.worker.min.mjs", "vendor/pdf.worker.min.mjs"]
 ]);
@@ -418,7 +418,10 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       const input = await jsonBody(request, 1000);
       if (!["secondary","university"].includes(input.mode)) throw new AppError(400, "Choose your study path.");
       const current = JSON.parse((await db.prepare("SELECT study_profile FROM users WHERE id=?").get(user.id))?.study_profile || "{}");
-      const profile = { mode: input.mode, school: clean(input.school, 90), course: clean(input.course, 80), ...(current.weekAhead === true ? { weekAhead: true } : {}) };
+      /* Each mode keeps its own school and course. Sending only the mode switches to what was saved for it. */
+      const paths = { ...(current.paths || {}), ...(current.mode ? { [current.mode]: { school: current.school || "", course: current.course || "" } } : {}) };
+      const own = input.school === undefined && input.course === undefined ? paths[input.mode] || { school: "", course: "" } : { school: clean(input.school, 90), course: clean(input.course, 80) };
+      const profile = { mode: input.mode, ...own, paths: { ...paths, [input.mode]: own }, ...(current.weekAhead === true ? { weekAhead: true } : {}) };
       await db.prepare("UPDATE users SET study_profile=? WHERE id=?").run(JSON.stringify(profile), user.id);
       json(response, 200, await serviceStatus(user));
       return;
@@ -486,8 +489,11 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
         await limit("workspace-" + user.id, 20, 60_000);
         const input = await jsonBody(request, 3_500_000);
         let data;
-        try { data = Core.normalizeState(input.backup); }
-        catch { throw new AppError(400, "Choose a valid GradePath backup."); }
+        try {
+          /* An older page, still open somewhere, doesn't know University courses or separate Study Rooms: keep the saved ones. */
+          const kept = input.backup?.version === 4 ? null : await db.prepare("SELECT data FROM workspace_backups WHERE user_id=?").get(user.id);
+          data = Core.normalizeState(Core.keepFromOlder(kept && JSON.parse(kept.data), input.backup));
+        } catch { throw new AppError(400, "Choose a valid GradePath backup."); }
         if (input.owner !== undefined && input.owner !== user.id) throw new AppError(409, "The signed-in account changed. Reload before syncing.");
         const base = input.base ?? null;
         if (base !== null && (!Number.isSafeInteger(base) || base < 1)) throw new AppError(400, "Invalid workspace revision.");

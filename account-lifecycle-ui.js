@@ -98,7 +98,7 @@
       perform(async()=>{
         if(screen==="path"){draft.mode=f.get("mode");draft.school=f.get("school").trim();persist();render("course");return;}
         if(screen==="course"){draft.course=f.get("course").trim();if(!draft.course)throw Error("Enter your course or subject.");persist();
-          await api("/account/study-profile","PUT",draft);setMode(draft.mode);await GP.online.refresh();session=GP.online.session();render("ready");return;}
+          await api("/account/study-profile","PUT",{mode:draft.mode,school:draft.school||"",course:draft.course});setMode(draft.mode);await GP.online.refresh();session=GP.online.session();render("ready");return;}
         if(screen==="forgot"){recoveryEmail=f.get("email");await api("/password/forgot","POST",{email:recoveryEmail});render("sent");return;}
         if(screen==="reset"){if(f.get("password")!==f.get("confirm"))throw Error("The two passwords must match.");await api("/password/reset","POST",{token:intent.token,password:f.get("password")});intent=null;await GP.online.refresh();render("reset-done");return;}
         if(screen==="email-change"){await api("/account/email","POST",{email:f.get("email"),password:f.get("password")});e.target.reset();render("security");note("Open the confirmation link at your new address. Your current email works until then.");return;}

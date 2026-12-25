@@ -289,8 +289,11 @@
   const quizAnswerForm = byId("quiz-answer-form");
   const quizClock = byId("quiz-clock");
 
+  const uniCourse = () => state.mode === "university" ? value("quiz-course") : "";
+  const chosenQuestions = () => questionsFor(value("quiz-exam")).filter(question => !uniCourse() || question.course === uniCourse());
   function renderPractice() {
-    const questions = questionsFor(value("quiz-exam"));
+    replaceOptions(byId("quiz-course"), [...new Set(state.questions.filter(question => !question.exams.length).map(question => question.course).filter(Boolean))].sort().map(code => [code, code]), "All courses");
+    const questions = chosenQuestions();
     const topics = [...new Set(questions.map(question => question.topic))].sort();
     replaceOptions(byId("quiz-topic"), topics.map(topic => [topic, topic]), "All topics");
     const today = C.localDay();
@@ -302,10 +305,13 @@
       return row(question.topic, (mistake.due <= today ? "Due now" : "Review " + C.dateText(mistake.due)) + " · " + question.prompt,
         clickButton("Retry", () => beginQuiz([question], 0, "Mistake review", question.exams?.includes(value("quiz-exam")) ? value("quiz-exam") : (question.exams?.[0] || "")), "quiet"));
     }), "Missed questions will appear here with a review date.");
+    renderList("bookmarked-questions", state.bookmarks.filter(id => available.has(id)).map(id => { const question = available.get(id); return row(question.topic, question.prompt,
+      clickButton("Practise", () => beginQuiz([question], 0, "Bookmarks", question.exams?.[0] || ""), "quiet"), clickButton("Remove", () => { state.bookmarks = state.bookmarks.filter(item => item !== id); commit(); }, "quiet")); }), "Bookmark a question after a quiz to keep it here.");
     renderList("custom-questions", state.questions.slice(0, 25).map(question => row(question.prompt, question.topic,
       clickButton("Remove", () => {
         state.questions = state.questions.filter(item => item.id !== question.id);
         state.mistakes = state.mistakes.filter(item => item.id !== question.id);
+        state.bookmarks = state.bookmarks.filter(item => item !== question.id);
         commit();
       }, "quiet"))), "Your added questions appear here.");
     renderList("recent-scores", state.attempts.slice(0, 8).map(attempt =>
@@ -341,6 +347,11 @@
       C.recordReview(state, question.id, pass);
       const result = row((pass ? "Correct · " : answer === null ? "Unanswered · " : "Missed · ") + question.prompt,
         "Answer: " + question.options[question.answer] + ". " + question.explanation);
+      const mark = clickButton(state.bookmarks.includes(question.id) ? "Remove bookmark" : "Bookmark", () => {
+        const on = !state.bookmarks.includes(question.id); if (on && state.bookmarks.length >= 200) { status("quiz-status", "You can keep up to 200 bookmarks.", "error"); return; }
+        state.bookmarks = on ? [...state.bookmarks, question.id] : state.bookmarks.filter(item => item !== question.id); mark.textContent = on ? "Remove bookmark" : "Bookmark"; commit();
+      }, "quiet");
+      result.append(mark);
       if (!pass) {
         result.append(clickButton("Review with Study Pal", () => GP.reviewMistake(question, answer), "quiet"));
         const similar = questionsFor(exam).find(item => item.id !== question.id && item.topic === question.topic);
@@ -411,6 +422,7 @@
   }
 
   byId("quiz-exam").addEventListener("change", renderPractice);
+  byId("quiz-course").addEventListener("change", renderPractice);
 
   function pickQuestions(questions, exam, label, length) {
     const turn = state.attempts.filter(attempt => attempt.exam === exam && attempt.topic === label).length;
@@ -451,9 +463,9 @@
     event.preventDefault();
     const topic = value("quiz-topic");
     const exam = value("quiz-exam");
-    const label = topic || (exam ? exam + " · Mixed practice" : "Mixed practice");
-    const questions = questionsFor(exam).filter(question => !topic || question.topic === topic);
-    beginQuiz(pickQuestions(questions, exam, label, 5), Number(value("quiz-duration")), label, exam);
+    const label = topic || (exam ? exam + " · Mixed practice" : uniCourse() ? uniCourse() + " · Mixed practice" : "Mixed practice");
+    const questions = chosenQuestions().filter(question => !topic || question.topic === topic);
+    beginQuiz(pickQuestions(questions, exam, label, Number(value("quiz-length"))), Number(value("quiz-duration")), label, exam);
   });
   quizAnswerForm.addEventListener("submit", event => { event.preventDefault(); finishQuiz(); });
   byId("cancel-quiz").addEventListener("click", () => { clearQuiz(); status("quiz-status", "Practice ended."); });
@@ -486,6 +498,6 @@
     status("quiz-status", "");
   });
   renderResources();
-  window.addEventListener("gradepath-mode", renderResources);
+  window.addEventListener("gradepath-mode", () => { clearQuiz(); byId("quiz-review").replaceChildren(); status("quiz-status", ""); renderResources(); renderPractice(); }); // a quiz belongs to the mode it was started in
   onChange(() => { renderProfiles(); renderTasks(); renderMaterials(); renderNotes(); renderPractice(); });
 })();

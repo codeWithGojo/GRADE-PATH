@@ -1,7 +1,7 @@
 /* Cache only public study tools. Account and provider responses always use the network. */
 const cacheName = "gradepath-shell-__BUILD__";
 const assets = ["/","/index.html","/tokens.css","/styles.css","/surfaces.css","/learn.css","/landing.css",
-  "/errors.js","/routes.js","/core.js","/retention.js","/quota.js","/catalog.js","/bank.js","/bank-jamb.js","/bank-content.js","/qbank.js","/frequency.js","/cbt.js","/cbt-ui.js","/library-ui.js","/practice-centre-core.js","/practice-centre-ui.js","/practice.css","/notes-ui.js","/notes.css","/schools.js","/schools-ui.js","/platform-ui.js","/parents-ui.js","/workspace-kit.js","/school-brand.js","/school-parts.js","/support-ui.js","/programmes-ui.js","/documents-ui.js","/finder.js","/plans-ui.js","/exam-screen.js","/student-ui.js","/centre-ui.js","/cbt.css","/learn-core.js","/learn-content.js","/history-study.js","/history-extra.js","/history-peoples.js","/history-modern.js","/history-diagrams.js","/formulas-more.js","/languages-content.js","/learn.js","/landing.js","/app.js","/grades.js",
+  "/errors.js","/routes.js","/core.js","/retention.js","/quota.js","/catalog.js","/bank.js","/bank-jamb.js","/bank-content.js","/qbank.js","/frequency.js","/cbt.js","/cbt-ui.js","/library-ui.js","/practice-centre-core.js","/practice-centre-ui.js","/practice.css","/notes-ui.js","/notes.css","/schools.js","/schools-ui.js","/platform-ui.js","/parents-ui.js","/workspace-kit.js","/school-brand.js","/school-parts.js","/support-ui.js","/university-ui.js","/programmes-ui.js","/documents-ui.js","/finder.js","/plans-ui.js","/exam-screen.js","/student-ui.js","/centre-ui.js","/cbt.css","/learn-core.js","/learn-content.js","/history-study.js","/history-extra.js","/history-peoples.js","/history-modern.js","/history-diagrams.js","/formulas-more.js","/languages-content.js","/learn.js","/landing.js","/app.js","/grades.js",
   "/school.js","/study.js","/exams.js","/online.js","/ai-lab.js","/ai-lab-ui.js","/project-ideas.js","/projects.js","/experience.js",
   "/surfaces.js","/settings-ui.js","/pal-mascot.js","/appearance.js","/account-lifecycle-ui.js","/favicon.svg","/favicon.ico","/site.webmanifest","/brand/icon-192.png","/brand/apple-touch-icon.png",
   "/vendor/fonts/fraunces.woff2","/vendor/fonts/fraunces-italic.woff2","/vendor/fonts/inter.woff","/vendor/pdf.min.mjs","/vendor/pdf.worker.min.mjs"];
@@ -17,7 +17,7 @@ self.addEventListener("activate", event => {
   })());
 });
 /* Page addresses (/nigerian-history, /formulas …) are all the same app: offline, serve the cached shell. */
-const pagePaths = ["/workspace","/cgpa-calculator","/school-results","/exam-prep","/final-year-projects","/study-room","/study-calendar","/jamb-cbt","/question-library","/practice","/ai-testing-lab","/study-pal","/study-notes","/nigerian-history","/formulas","/for-schools","/download","/parents","/my-school","/apply","/cbt-centres","/exam-hall","/account"];
+const pagePaths = ["/workspace","/my-courses","/cgpa-calculator","/school-results","/exam-prep","/final-year-projects","/study-room","/study-calendar","/jamb-cbt","/question-library","/practice","/ai-testing-lab","/study-pal","/study-notes","/nigerian-history","/formulas","/for-schools","/download","/parents","/my-school","/apply","/cbt-centres","/exam-hall","/account"];
 self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (event.request.mode === "navigate" && url.origin === self.location.origin && pagePaths.includes(url.pathname.replace(/\/$/, ""))) {

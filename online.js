@@ -305,12 +305,13 @@
       if (!cloud.backup) { status("sync-status", "No cloud copy. Your local workspace is available."); return; }
       // Empty academic records require the same explicit restore choice as first login.
       const normalized = C.normalizeState(cloud.backup);
-      const fields = ["semesters","schoolTerms","notes","tasks","profiles","materials","attempts","questions","labPassed"];
-      if (fields.some(key => state[key].length && !normalized[key].length)) {
+      const here = C.holdings(state), there = C.holdings(normalized); // both modes: the one that isn't open counts too
+      if ((state.labPassed.length && !normalized.labPassed.length) || C.modes.some(mode => Object.keys(here[mode]).some(key => here[mode][key] && !there[mode][key]))) {
         detachSync();
         status("sync-status", "The account copy removes saved work. Export your local copy, then choose Save or Restore.");
         return;
       }
+      C.enterMode(normalized, state.mode); // another device changing its mode doesn't change this one
       Object.assign(state, normalized);
       window.dispatchEvent(new Event("gradepath-import"));
       binding = null;

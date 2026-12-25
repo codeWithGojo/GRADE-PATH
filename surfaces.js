@@ -21,7 +21,8 @@
   function entries() {
     return [...state.tasks.map(t=>({day:t.date,title:t.title,type:"Revision",info:t.minutes+" min",done:t.completed})),
       ...state.profiles.filter(p=>p.date).map(p=>({day:p.date,title:p.name || p.code,type:"Assessment",info:p.code})),
-      ...Object.entries(state.exams).filter(([,p])=>p.date).map(([exam,p])=>({day:p.date,title:exam,type:"Exam",info:"Exam preparation"}))];
+      ...(state.mode==="university" ? state.university.assignments.filter(a=>a.due).map(a=>({day:a.due,title:a.title,type:"Assignment",info:a.code,done:a.done})) : []),
+      ...Object.entries(state.mode==="secondary" ? state.exams : {}).filter(([,p])=>p.date).map(([exam,p])=>({day:p.date,title:exam,type:"Exam",info:"Exam preparation"}))];
   }
   function drawCalendar() {
     const first = dateOf(month+"-01"), events=entries();
