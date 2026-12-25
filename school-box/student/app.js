@@ -33,7 +33,7 @@ export function fileStore(path) {
 }
 
 /* bankDir: every syllabus question, as School Box has them. Those no teacher has reviewed yet say so on screen; the website leaves them out. */
-export function createStudentApp({ store, siteDir = defaultSite(), bankDir = sharedPath("qbank"), library = studyLibrary, fetch = globalThis.fetch, clock = () => Date.now(), openExam = () => {}, openOnline = () => {}, updates = null }) {
+export function createStudentApp({ store, siteDir = defaultSite(), bankDir = sharedPath("qbank"), library = studyLibrary, fetch = globalThis.fetch, clock = () => Date.now(), openExam = () => {}, openOnline = () => {}, updates = null, version = "" }) {
   if (!siteDir || !existsSync(join(siteDir, "index.html"))) throw new Error("The study site is missing from this copy of GradePath Student. Install it again.");
   const pages = new Map(JSON.parse(readFileSync(join(siteDir, "pages.json"), "utf8")).map(item => [item.path, item.page]));
   const shell = readFileSync(join(siteDir, "index.html"), "utf8").replace("<head>", '<head>\n  <script src="/app-session.js"></script>\n  <link rel="stylesheet" href="/app.css">');
@@ -47,7 +47,7 @@ export function createStudentApp({ store, siteDir = defaultSite(), bankDir = sha
   const school = () => store.get("school");
   /* The school's look is kept for days at home, but not for ever: the school's plan may have ended. */
   const look = () => { const saved = school(); return saved?.brand && clock() - saved.seenAt < LOOK_DAYS * DAY ? saved.brand : null; };
-  const view = () => ({ school: school() ? { address: school().address, name: look()?.name || "" } : null, brand: look(), update: updates?.state() || null });
+  const view = () => ({ school: school() ? { address: school().address, name: look()?.name || "" } : null, brand: look(), update: updates?.state() || null, version });
   async function ask(address) {
     const get = async path => { const response = await fetch(address + path, { signal: AbortSignal.timeout(6000), redirect: "error" }); return response.ok ? response.json() : null; };
     const health = await get("/api/health").catch(() => null);
@@ -76,6 +76,7 @@ export function createStudentApp({ store, siteDir = defaultSite(), bankDir = sha
       if (path === "/api/app/school") { const address = schoolAddress(body?.address); return address ? joinSchool(address) : json({ error: "Type the address on your school's screen, for example 192.168.1.20:3000." }, 400); }
       if (path === "/api/app/leave") { store.set("school", null); return json(view()); }
       if (path === "/api/app/online") { openOnline(); return json({ ok: true }); }
+      if (path === "/api/app/check-update") return json({ update: updates ? await updates.check() : null });
       if (path === "/api/app/update") { try { return json({ update: updates.install() }); } catch (error) { return json({ error: error.message }, 409); } }
       if (path === "/api/client-error") return send(null, 204);
       if (path === "/api/tutor") {
