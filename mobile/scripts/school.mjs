@@ -72,6 +72,7 @@ export async function startSchool({ port = 0, host = "127.0.0.1", schools = true
     await post(at + "announcements", { title: "Open day on Friday", body: "Parents and guardians are welcome from 10 am." });
     const { assignment } = await post(at + "assignments", { classId: klass.id, subjectId: subjects[1].id, title: "Quadratic equations", instructions: "Answer questions 1 to 5.", dueAt: Date.now() + 3 * DAY, maxScore: 20 }, teacher);
     await post(at + "assignments/" + assignment.id + "/attach", { name: "sheet.pdf", data: PDF }, teacher);
+    await post(at + "assignments/" + assignment.id, { status: "published" }, teacher);
     await post(at + "resources", { classId: klass.id, subjectId: subjects[2].id, title: "Cell structure notes", name: "cells.pdf", data: PDF, file: { name: "cells.pdf", data: PDF } }, teacher).catch(error => { published.resource = error.message; });
     await post(at + "resources", { classId: klass.id, subjectId: subjects[1].id, title: "Graph paper", url: "https://example.org/graph" }, teacher);
     await post(at + "fees", { name: "Tuition", amount: "50000" });
