@@ -29,6 +29,15 @@ test("School management opens from the top right, already in, and keeps what was
       await win.locator('#sb-nav a[href="' + href + '"]').first().click(); await win.waitForFunction(() => !document.querySelector(".ws-panel[aria-busy=true]")); await win.waitForTimeout(150);
       const bad = await win.locator(".status[data-tone=error]:visible").allTextContents(); assert.deepEqual(bad, [], href);
     }
+    /* A new school: the year first, then its term, which becomes the current one. */
+    await win.click('#sb-nav a[href="#terms"]'); assert.equal(await win.isVisible("#sa-term-form"), false, "no term before a year"); assert.match(await win.inputValue("#sa-session-name"), /^20\d\d\/20\d\d$/);
+    if (shots) await win.screenshot({ path: join(shots, "year.png") });
+    await win.fill("#sa-session-name", "2026/2027"); await win.click("#sa-session-form button"); await win.waitForSelector("#sa-term-form", { state: "visible" }); assert.equal(await win.locator("#sa-session-name:user-invalid").count(), 0, "a saved form doesn't look wrong");
+    assert.equal(await win.locator("#sa-term-session option:checked").textContent(), "2026/2027"); await win.click("#sa-term-form button"); await win.waitForFunction(() => /^Current term: .*2026\/2027/.test(document.getElementById("sa-term").textContent)); if (shots) await win.screenshot({ path: join(shots, "term.png") });
+    /* The type of school changes in Settings, both ways, and the levels follow. */
+    const level = () => win.locator("#sa-class-level option").first().textContent(), type = async (value, first) => { await win.click("#sb-settings"); const form = win.locator("form", { has: win.getByRole("button", { name: "Change type" }) }); await form.locator("select").selectOption(value); await form.getByRole("button", { name: "Change type" }).click(); for (let i = 0; i < 40 && await level() !== first; i += 1) await win.waitForTimeout(100); assert.equal(await level(), first); assert.equal(await win.locator("#sb-title").textContent(), "Settings"); await win.waitForTimeout(400); assert.equal(await win.locator("form select").first().inputValue(), value); };
+    await type("university", "100 level"); await type("secondary", "JSS 1"); if (shots) await win.screenshot({ path: join(shots, "settings.png") });
+    assert.equal(await win.getByRole("button", { name: "Sign out" }).count(), 0, "nothing to sign out of");
     await win.click('#sb-nav a[href="#invites"]'); await win.fill("#sa-invite-email", "tolu@school.ng"); await win.click("#sa-invite-form button[type=submit]"); await win.waitForFunction(() => /is added/.test(document.getElementById("sa-invite-code").textContent)); if (shots) await win.screenshot({ path: join(shots, "staff.png") });
     /* The name is set in Settings and shows in the open window. */
     await panel.click("#nav a[data-view=settings]"); await panel.fill("#school-name", "Unity College"); await panel.click("#school-name-form button"); await panel.waitForFunction(() => document.getElementById("school-name-status").textContent === "Saved.");

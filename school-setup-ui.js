@@ -16,7 +16,7 @@
     return [
       can("students.view") && info.campuses.length > 1 && { id: "campuses", label: "Campuses", render: panel => renderCampuses(panel, api) },
       (can("roles.assign") || can("roles.manage")) && { id: "roles", label: "Roles", render: (panel, reload) => renderRoles(panel, reload, api) },
-      (wide("settings.manage") || wide("campuses.manage") || wide("assessment.manage")) && { id: "setup", label: "School setup", render: panel => renderSetup(panel, api, ctx, open) },
+      (wide("settings.manage") || wide("campuses.manage") || wide("assessment.manage")) && { id: "setup", label: "School setup", render: panel => renderSetup(panel, api, ctx, open), typeOf: page => typePart(page, api, ctx) },
       wide("audit.view") && { id: "activity", label: "Activity log", render: panel => renderActivity(panel, api) }
     ];
   }
@@ -62,12 +62,18 @@
   }
 
   /* ---------- school setup ---------- */
+  const TYPE_HINT = "Changes the class levels you can pick. A university also gets programmes and courses. Nothing you've saved is deleted, and you can change it back.";
+  /* The type of school on its own, for the Settings page. */
+  async function typePart(page, api, { refresh }) {
+    const s = await api("settings"); if (!s.can.settings) return;
+    page.append(...heading("Type of school"), form({ submit: "Change type", keep: true, fields: [{ name: "kind", label: "This school is a", type: "select", value: s.kind, options: Object.entries(s.kinds), hint: TYPE_HINT }], onsubmit: v => api("settings", "POST", { name: s.name, kind: v.kind }).then(refresh) }));
+  }
   async function renderSetup(panel, api, ctx, open) {
     const s = await api("settings"), line = status(), { refresh } = ctx;
     const done = work => event => act(line, work, "Saved.", event.currentTarget).then(ok => ok && refresh());
     panel.append(line.el);
     if (s.can.settings) panel.append(...heading("School details"), form({ submit: "Save details", keep: true, fields: [{ name: "name", label: "School name", value: s.name, required: true, max: 120 },
-      { name: "kind", label: "Kind of institution", type: "select", value: s.kind, options: Object.entries(s.kinds), hint: "Decides which class levels you're offered" }], onsubmit: v => api("settings", "POST", v).then(refresh) }),
+      { name: "kind", label: "Type of school", type: "select", value: s.kind, options: Object.entries(s.kinds), hint: TYPE_HINT }], onsubmit: v => api("settings", "POST", v).then(refresh) }),
     ...heading("Modules", "Switch off what your school doesn't use. Records are kept and come back when you switch it on again. Student records, classes and results are always on."),
     h("ul", { className: "ws-list ws-switches" }, s.modules.map(m => h("li", {}, h("div", {}, h("strong", {}, m.name), " ", tag(m.enabled ? "on" : "off", m.enabled ? undefined : "accent"), h("span", { className: "help" }, m.about)),
       h("button", { type: "button", "aria-label": "Switch " + (m.enabled ? "off " : "on ") + m.name, onclick: event => (!m.enabled || window.confirm("Switch off " + m.name + "? Staff, students and parents stop seeing it straight away. Nothing is deleted.")) && done(() => api("modules/" + m.id, "POST", { enabled: !m.enabled }))(event) }, m.enabled ? "Switch off" : "Switch on")))));

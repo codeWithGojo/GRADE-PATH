@@ -99,11 +99,11 @@
                 <summary>Year and terms</summary>
                 <div data-needs-all="academics.manage" hidden>
                   <form id="sa-session-form" class="inline-form" novalidate>
-                    <label class="field">New session <input id="sa-session-name" placeholder="2026/2027" maxlength="9" required></label>
-                    <button type="submit">Add session</button>
+                    <label class="field">School year <input id="sa-session-name" maxlength="9" required></label>
+                    <button type="submit">Add school year</button>
                   </form>
-                  <form id="sa-term-form" class="inline-form" novalidate>
-                    <label class="field">Session <select id="sa-term-session" required></select></label>
+                  <form id="sa-term-form" class="inline-form" novalidate hidden>
+                    <label class="field">School year <select id="sa-term-session" required></select></label>
                     <label class="field">Term <select id="sa-term-number"><option value="1">First</option><option value="2">Second</option><option value="3">Third</option></select></label>
                     <label class="field">Starts <input id="sa-term-start" type="date"></label>
                     <label class="field">Ends <input id="sa-term-end" type="date"></label>

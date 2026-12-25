@@ -2,7 +2,15 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: school management on this computer (25 Dec 2026)
+## Latest checkpoint: starting a school without getting stuck (25 Dec 2026)
+- **Branch:** `feat/phase-24-school-start`, cut from `feat/phase-23-school-on-this-pc`. Committed, not pushed, not merged, not released. No database change. Version set to 0.3.6.
+- **Reported by the owner on 0.3.5:** no session could be picked in Year and terms (none had been added, and the page didn't say so), and no way to change from university to secondary school was found (it was only in School setup).
+- **Done:** Year and terms asks for the school year first, filled in with this year's; the term form appears after it, and the first term becomes the current one. Settings starts with Type of school. On one computer, Settings no longer offers a password or signing out.
+- **Checked:** 458 site and 94 Windows tests, 17 browser scripts, lint, build, and the School management window test, which now does both of these. The Student app packaged from 0.3.5 switches modes both ways and keeps the choice.
+- **Exact next step:** with the owner's yes, merge into `main`, push once, tag `school-box-v0.3.6`, and check the release and the live sites.
+- **Open question:** none new.
+
+## Earlier checkpoint: school management on this computer (25 Dec 2026)
 - **Branch:** `feat/phase-23-school-on-this-pc`, cut from `feat/phase-22-education-modes`. Merged (`main` = `567a87c`), live, and tag `school-box-v0.3.5` published, all on 25 Dec 2026. No change to the live database.
 - **Done:** in School Box for Windows, School management is a button at the top right of every screen. It opens the school's own records on that computer, already in, with no internet. School name in Settings, copies made automatically and under Backups, and a way to put a copy back. The unreadable button on the website's "not open yet" page is fixed too. Version set to 0.3.5. Details and limits: `docs/SCHOOL_ON_THIS_PC.md`.
 - **Checked:** 458 site and 94 Windows tests, both desktop window tests, 2 browser scripts (import, school app), lint, build. The packaged 0.3.5 app passed its own check and the School management window test (it failed once while three other suites ran at the same time, and passed alone). One small guard was added after packaging: an update can't install while School management is open.
