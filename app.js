@@ -223,7 +223,7 @@
       else anchor.removeAttribute("aria-current");
     }
     byId("breadcrumb").textContent = pageNames[current];
-    document.title = landing ? "GradePath: pass your exam or hit your CGPA target"
+    document.title = landing ? "GradePath: school management, CBT exams and exam practice"
       : state.mode === "university" && (current === "overview" || current === "grades")
         ? "CGPA Calculator for Nigerian Universities (5.0 and 4.0) | GradePath"
         : pageNames[current] + " | GradePath";

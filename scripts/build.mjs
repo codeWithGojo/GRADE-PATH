@@ -13,6 +13,8 @@ await mkdir(new URL('brand/', output), { recursive: true });
 const files = ['index.html', '404.html', '404.css', 'tokens.css', 'styles.css', 'feedback.css', 'surfaces.css', 'learn.css', 'landing.css', 'surfaces.js', 'settings-ui.js', 'university-ui.js', 'errors.js', 'pal-mascot.js', 'favicon.svg', 'favicon.ico', 'site.webmanifest', 'brand/app-icon.svg', 'brand/icon-192.png', 'brand/icon-512.png', 'brand/icon-maskable-512.png', 'brand/apple-touch-icon.png', 'routes.js', 'core.js', 'retention.js', 'quota.js', 'catalog.js', 'bank.js', 'bank-jamb.js', 'bank-content.js', 'qbank.js', 'frequency.js', 'cbt.js', 'cbt-ui.js', 'library-ui.js', 'practice-centre-core.js', 'practice-centre-ui.js', 'practice.css', 'notes-ui.js', 'notes.css', 'schools.js', 'schools-ui.js', 'platform-ui.js', 'parents-ui.js', 'workspace-kit.js', 'school-brand.js', 'school-parts.js', 'support-ui.js', 'programmes-ui.js', 'documents-ui.js','finder.js', 'plans-ui.js', 'exam-screen.js', 'student-ui.js', 'centre-ui.js', 'cbt.css', 'learn-core.js', 'learn-content.js', 'history-study.js', 'history-extra.js', 'history-peoples.js', 'history-modern.js', 'history-diagrams.js', 'formulas-more.js', 'languages-content.js', 'learn.js', 'landing.js', 'account-lifecycle-ui.js', 'app.js', 'grades.js', 'study.js', 'exams.js', 'ai-lab.js', 'ai-lab-ui.js', 'online.js', 'school.js', 'project-ideas.js', 'projects.js', 'appearance.js', 'experience.js', 'robots.txt', 'sitemap.xml', 'vendor/pdf.min.mjs', 'vendor/pdf.worker.min.mjs', 'vendor/PDFJS-LICENSE.txt', 'vendor/fonts/fraunces.woff2', 'vendor/fonts/fraunces-italic.woff2', 'vendor/fonts/fraunces-OFL.txt', 'vendor/fonts/inter.woff', 'vendor/fonts/inter-OFL.txt'];
 /* School Box online: the app a school's staff use, at /school. School Box for Windows has its own, so it doesn't pack this. */
 const schoolFiles = ['school-app.css', 'school-app.js', 'school-start.js', 'school-admin-ui.js', 'academics-ui.js', 'insights-ui.js', 'finance-ui.js', 'accounting-ui.js', 'people-ui.js', 'approvals-ui.js', 'trends-ui.js', 'notices-ui.js', 'school-setup-ui.js', 'jamb-ui.js', 'sheets.js', 'import-ui.js', 'school-ops-ui.js'];
+/* Pictures on the public home page, taken by site-shots.mjs. School Box doesn't show that page. */
+const siteFiles = ['brand/site/school-results.webp', 'brand/site/school-report-card.webp', 'brand/site/school-fees.webp', 'brand/site/parent-phone.webp', 'brand/site/cbt.webp'];
 const demoFiles = ['demo.css', 'demo-data.js', 'demo.js'];
 /* index.html's scripts and stylesheets go out joined (bundles.mjs). A part is published by itself only if the demo page loads it. */
 const { bundlePage, bundleWorker, joinSources } = await import("./bundles.mjs");
@@ -68,6 +70,8 @@ for (const route of [...routes, ...publicDemos]) {
 }
 if (!process.argv[2]) {
   for (const file of separate(schoolFiles)) await copyFile(new URL(file, root), new URL(file, output));
+  await mkdir(new URL("brand/site/", output), { recursive: true });
+  for (const file of siteFiles) await copyFile(new URL(file, root), new URL(file, output));
   await mkdir(new URL("school/", output), { recursive: true });
   await writeFile(new URL("school/index.html", output), schoolPage.html);
   await writeBundles(schoolPage.bundles);
