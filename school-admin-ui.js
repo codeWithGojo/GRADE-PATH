@@ -167,11 +167,15 @@
     const subjectName = id => records.subjects.find(s => s.id === id)?.name ?? "?";
 
     $("sa-term").textContent = records.currentTerm ? "Current term: " + records.currentTerm.name + ", " + records.currentTerm.sessionName + "."
-      : calendar ? "No current term yet. Open \"Year and terms\", add the session and its terms, then make one current." : "Your school hasn't set the current term yet.";
+      : calendar ? (records.sessions.length ? "Now add the term you are in. It becomes the current term." : "Add your school year first. Then you can add its terms.") : "Your school hasn't set the current term yet.";
 
     // Year and terms
     for (const o of $("sa-term-number").options) o.textContent = records.termNames[o.value - 1];
-    $("sa-term-session").replaceChildren(...records.sessions.map(s => option(s.id, s.name)));
+    /* A term belongs to a year, so its form waits for the first one. The year just added is the one chosen. */
+    const year = records.sessions.find(s => s.name === addedYear)?.id || $("sa-term-session").value; addedYear = "";
+    $("sa-term-session").replaceChildren(...records.sessions.map(s => option(s.id, s.name))); if (records.sessions.some(s => s.id === year)) $("sa-term-session").value = year;
+    show("sa-term-form", records.sessions.length > 0); $("sa-session-form").querySelector("button").classList.toggle("primary", !records.sessions.length);
+    if (!records.sessions.length && !$("sa-session-name").value) { const now = new Date(), from = now.getFullYear() - (now.getMonth() < 7 ? 1 : 0); $("sa-session-name").value = from + "/" + (from + 1); }
     $("sa-sessions").replaceChildren(...records.sessions.map(s => {
       const item = node("li"); item.append(node("strong", s.name));
       const terms = node("ul");
@@ -291,10 +295,13 @@
     find.oninput = () => draw(50); draw(50);
   }
 
+  let addedYear = "";
   const submit = (id, work) => $(id).addEventListener("submit", event => { event.preventDefault(); work(); });
-  submit("sa-session-form", () => act(async () => { await api(path("/sessions"), "POST", { name: $("sa-session-name").value.trim() }); $("sa-session-name").value = ""; }, "Session added. Now add its terms."));
-  submit("sa-term-form", () => act(() => api(path("/terms"), "POST", { sessionId: $("sa-term-session").value, number: Number($("sa-term-number").value),
-    startsOn: $("sa-term-start").value || null, endsOn: $("sa-term-end").value || null }), "Term added."));
+  submit("sa-session-form", () => act(async () => { const name = $("sa-session-name").value.trim(); await api(path("/sessions"), "POST", { name }); addedYear = name; $("sa-session-form").reset(); }, "School year added. Now add its terms."));
+  submit("sa-term-form", () => act(async () => { const { term } = await api(path("/terms"), "POST", { sessionId: $("sa-term-session").value, number: Number($("sa-term-number").value),
+    startsOn: $("sa-term-start").value || null, endsOn: $("sa-term-end").value || null });
+    if (!records.currentTerm) await api(path("/terms/" + term.id + "/current"), "POST", {}); // the first term is the one the school is in; "Make current" changes it
+    $("sa-term-start").value = $("sa-term-end").value = ""; }, "Term added."));
   submit("sa-class-form", () => act(async () => {
     await api(path("/classes"), "POST", { name: $("sa-class-name").value.trim(), level: $("sa-class-level").value, campusId: $("sa-class-campus").value, departmentId: $("sa-class-department").value, formTeacherId: $("sa-class-teacher").value || null });
     $("sa-class-name").value = "";
@@ -316,7 +323,7 @@
       if (joined) $("sa-invite-code").textContent = email + " is added. Give them a name and job title under Staff.";
       else $("sa-invite-code").replaceChildren("Send this to " + email + ": open " + location.origin + "/school, sign in with that email, choose Join a school and enter the code ",
         node("strong", token), ". It works once, for that email only, within 7 days. It won't be shown again.");
-      $("sa-invite-email").value = "";
+      $("sa-invite-form").reset(); // an emptied box alone would turn red
       await loadRecords();
     } catch (error) { say(error.message, "error"); }
   });

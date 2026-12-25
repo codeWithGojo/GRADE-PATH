@@ -171,11 +171,14 @@
       hidden.length ? more("Pages your school left out of the menu", h("ul", { className: "ws-list" }, hidden.map(i => h("li", {}, h("a", { href: "#" + i.id }, i.label))))) : null);
   }
   /* ---------- settings: this person's own choices, then the school's for those who manage it ---------- */
-  function settingsPage(page) {
+  async function settingsPage(page) {
     const go = (id, text, about) => find(id) ? h("li", {}, h("a", { href: "#" + id }, text), h("span", { className: "help ws-block" }, about)) : null, list = (...rows) => { const kept = rows.filter(Boolean); return kept.length ? h("ul", { className: "sb-settings" }, kept) : null; };
     const mine = list(go("notices", "Notifications", "What you are told about."), go("my-menu", "Edit menu", "Pin the pages you use most."));
-    const ours = list(go("setup", "School setup", "The school's name, and the parts of GradePath it uses."), go("look", "Badge and menu", "The school's logo and colour, and the menu everyone sees."), go("terms", "Year and terms", "The school year and the current term."), go("grading", "Assessment and grading", "How subjects are marked, and the grades."), go("roles", "Roles", "What each kind of staff can see and do."), go("plan", "GradePath plan", "What the school has and uses."));
-    page.append(...heading("Appearance"), window.GradePathSettings.appearance(), mine && h("h3", {}, "Just for you"), mine, ours && h("h3", {}, "For the whole school"), ours, h("h3", {}, "Your account"), h("p", {}, "Signed in as " + $("sb-who").textContent + "."), h("div", { className: "actions" }, h("a", { className: "button", href: "/account" }, "Password and account"), button("Sign out", () => $("sb-out").click())));
+    const ours = list(go("setup", "School setup", "The school's name and type, and the parts of GradePath it uses."), go("look", "Badge and menu", "The school's logo and colour, and the menu everyone sees."), go("terms", "Year and terms", "The school year and the current term."), go("grading", "Assessment and grading", "How subjects are marked, and the grades."), go("roles", "Roles", "What each kind of staff can see and do."), go("plan", "GradePath plan", "What the school has and uses."));
+    await find("setup")?.typeOf?.(page);
+    page.append(...heading("Appearance"), window.GradePathSettings.appearance(), mine && h("h3", {}, "Just for you"), mine, ours && h("h3", {}, "For the whole school"), ours);
+    if (here()) page.append(h("h3", {}, "On this computer"), h("p", {}, "This school is kept on this computer. To make a copy or put one back, open Backups in the main School Box window."));
+    else page.append(h("h3", {}, "Your account"), h("p", {}, "Signed in as " + $("sb-who").textContent + "."), h("div", { className: "actions" }, h("a", { className: "button", href: "/account" }, "Password and account"), button("Sign out", () => $("sb-out").click())));
   }
   const SETTINGS = { id: "settings", label: "Settings", render: settingsPage, group: "" };
   $("sb-settings").addEventListener("click", () => show("settings", { focus: true }));
