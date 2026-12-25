@@ -19,3 +19,18 @@ test("the answer is kept for ten minutes and survives GitHub being down", async 
   assert.equal((await downloads.schoolBox()).version, "0.2.1");
   await assert.rejects(createDownloads(async () => ({ ok: false })).schoolBox(), error => error.status === 503);
 });
+
+test("School Box needs the owner's code; the Student app doesn't", async () => {
+  const fetcher = async () => ({ ok: true, text: async () => yml });
+  const open = createDownloads(fetcher, { code: "test-24" });
+  const list = await open.list();
+  assert.equal(list.student.url, "https://github.com/codeWithGojo/GRADE-PATH/releases/download/school-box-v0.2.1/GradePath-Student-Setup-0.2.1.exe");
+  assert.ok(!JSON.stringify(list).includes("School-Box-Setup"), "the public list never carries the School Box address");
+  assert.equal(list.codeReady, true);
+  for (const wrong of ["test-25", "TEST-24", "test-2", { a: 1 }, 7]) await assert.rejects(open.withCode(wrong), error => [400, 403].includes(error.status));
+  await assert.rejects(open.withCode(""), error => error.status === 400);
+  assert.match((await open.withCode(" test-24 ")).url, /School-Box-Setup-0\.2\.1\.exe$/);
+  const closed = createDownloads(fetcher);
+  assert.equal((await closed.list()).codeReady, false);
+  for (const any of ["", undefined, "test-24"]) await assert.rejects(closed.withCode(any), error => error.status === 503);
+});

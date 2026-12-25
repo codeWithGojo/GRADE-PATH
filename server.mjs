@@ -142,7 +142,7 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
   const needSchools = () => { if (!tenancy) throw new AppError(503, "School accounts aren't switched on for this GradePath server yet."); };
   const billing = createBillingPlans(db, config.payment, fetcher);
   const tutor = createTutor(db, config.ai, billing, fetcher);
-  const downloads = createDownloads(fetcher);
+  const downloads = createDownloads(fetcher, { code: config.schoolBoxCode });
   const localBuild = Date.now().toString(36);
   const localLimit = limiter();
   async function limit(key, maximum, span) {
@@ -309,8 +309,14 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       json(response, ...result);
       return;
     }
-    if (pathname === "/api/download/school-box" && method === "GET") {
-      json(response, 200, await downloads.schoolBox());
+    if (pathname === "/api/download/apps" && method === "GET") {
+      json(response, 200, await downloads.list());
+      return;
+    }
+    /* The exam server's installer needs the owner's code. Few tries, so a short code can't be guessed here. */
+    if (pathname === "/api/download/school-box" && method === "POST") {
+      await limit("download-code-" + clientIp(request), 10, 3_600_000);
+      json(response, 200, await downloads.withCode((await jsonBody(request, 500)).code));
       return;
     }
     const user = await userFromSession(db, request);

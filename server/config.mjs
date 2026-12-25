@@ -39,6 +39,8 @@ export function settings(env = process.env) {
     /* GradePath's own admin screens on the student site. Off: they live in the separate Super Admin app (docs/SUPER_ADMIN.md). */
     siteAdmin: env.GRADEPATH_SITE_ADMIN === "on",
     inviteCode: env.SIGNUP_INVITE_CODE || "",
+    /* Typed on the download page to get School Box. Without it, that download stays closed. */
+    schoolBoxCode: (env.GRADEPATH_SCHOOL_BOX_CODE || "").replace(/\s/g, ""),
     ai: {
       key: env.OPENAI_API_KEY?.trim() || "", model: env.OPENAI_MODEL || "gpt-4.1-mini",
       freeLimit: int(env.AI_FREE_LIMIT, 3, 0, 1000, "AI_FREE_LIMIT"),
