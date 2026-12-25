@@ -72,6 +72,7 @@
   <script src="notes-ui.js" defer></script>
   <script src="plans-ui.js" defer></script>
   <script src="support-ui.js" defer></script>
+  <script src="university-ui.js" defer></script>
   <script src="programmes-ui.js" defer></script>
   <script src="documents-ui.js" defer></script>
   <script src="finder.js" defer></script>
@@ -339,19 +340,13 @@
         <button class="find-button" type="button" data-finder aria-label="Search GradePath" hidden><span>Search</span></button>
         <button class="menu-button" id="menu-toggle" data-repo-icon="menu" type="button" aria-expanded="false" aria-controls="workspace-menu"><span>Menu</span></button>
       </div>
-      <div class="mode-control">
-        <span class="mode-caption" id="mode-caption">Study path</span>
-        <div class="t-tabs mode-tabs" role="tablist" aria-label="Study mode">
-          <span class="t-tabs-pill" aria-hidden="true"></span>
-          <button class="t-tab" id="mode-university" role="tab" aria-controls="main" aria-selected="true" tabindex="0" data-mode="university">University</button>
-          <button class="t-tab" id="mode-secondary" role="tab" aria-controls="main" aria-selected="false" tabindex="-1" data-mode="secondary">Secondary</button>
-        </div>
-      </div>
       <div class="menu-panel" id="workspace-menu">
+        <p class="mode-now"><span id="mode-now">University mode</span><button type="button" class="text-button" data-settings="mode" aria-haspopup="dialog" aria-label="Change education mode">Change</button></p>
         <nav class="nav" id="workspace-navigation" aria-label="GradePath">
           <div class="nav-group">
             <p class="nav-label">Results</p>
             <a href="#overview" aria-current="page">Overview</a>
+            <a href="#courses" data-mode-only="university">My courses</a>
             <a href="#grades" data-mode-only="university">Grades &amp; targets</a>
             <a href="#school" data-mode-only="secondary" hidden>School results</a>
             <a href="#exams" data-mode-only="secondary" hidden>Exam preparation</a>
@@ -361,22 +356,22 @@
             <p class="nav-label">Study</p>
             <a href="#study">Study Room</a>
             <a href="#calendar">Study calendar</a>
-            <a href="#cbt">JAMB CBT mock</a>
-            <a href="#library">Question library</a>
+            <a href="#cbt" data-menu-mode="secondary">JAMB CBT mock</a>
+            <a href="#library" data-menu-mode="secondary">Question library</a>
             <a href="#practice">Practice</a>
             <a href="#coding">AI Testing Lab</a>
             <a href="#tutor">AI Study Pal</a>
           </div>
           <div class="nav-group">
             <p class="nav-label">Learn</p>
-            <a href="#topics">Study notes</a>
+            <a href="#topics" data-menu-mode="secondary">Study notes</a>
             <a href="#history">Nigerian History</a>
             <a href="#formulas">Formula library</a>
           </div>
           <div class="nav-group">
             <p class="nav-label">You</p>
             <a href="#account">Account &amp; Plus</a>
-            <a href="#myschool">My school</a>
+            <a href="#myschool" data-uni="My institution" data-sec="My school">My school</a>
             <a href="#parents">Parents</a>
           </div>
           <div class="nav-group">
@@ -396,7 +391,8 @@
       <a href="#school" data-mode-only="secondary" hidden>Results</a>
       <a href="#study">Study</a>
       <a href="#practice">Practice</a>
-      <a href="#topics">Notes</a>
+      <a href="#topics" data-menu-mode="secondary">Notes</a>
+      <a href="#courses" data-menu-mode="university">Courses</a>
     </nav>
 
     <dialog id="profile-sheet" class="phone-sheet" aria-label="Menu">
@@ -404,9 +400,9 @@
     </dialog>
     <dialog id="settings" class="settings-dialog" aria-labelledby="settings-title">
       <div class="sheet-head"><h2 id="settings-title" tabindex="-1">Settings</h2><button type="button" data-settings-close>Close</button></div>
+      <section id="settings-mode" aria-labelledby="settings-mode-title"><h3 id="settings-mode-title" tabindex="-1">Education mode</h3><div id="settings-mode-body"></div></section>
       <section><h3>Appearance</h3><div id="settings-theme"></div></section>
-      <section><h3>What you're studying</h3><div id="settings-mode"></div><p class="help">Changes the menu, the calculator and the practice you see. Your results for both are kept.</p></section>
-      <section data-create-account><h3>Account</h3><p id="settings-account" class="help"></p><div class="actions"><a class="button" id="settings-account-link" href="#account">Sign in</a></div></section>
+            <section data-create-account><h3>Account</h3><p id="settings-account" class="help"></p><div class="actions"><a class="button" id="settings-account-link" href="#account">Sign in</a></div></section>
       <section>
         <h3>Your study data</h3><p id="sidebar-mode" class="help">Saved on this device only.</p>
         <div class="actions"><button id="export-data" type="button">Download a backup</button><label class="button upload-label" for="import-data">Open a backup</label></div>
@@ -416,7 +412,7 @@
     <dialog id="entry-sheet" class="phone-sheet" aria-label="Enter results">
       <div class="sheet-head"><h2>Enter results</h2><button type="button" data-sheet-close data-repo-icon="close">Close</button></div>
     </dialog>
-    <main id="main" tabindex="-1" role="tabpanel" aria-labelledby="mode-university">
+    <main id="main" tabindex="-1">
       <div class="topbar">
         <div class="breadcrumbs"><span id="workspace-label">University</span><span aria-hidden="true">/</span><span id="breadcrumb">Overview</span></div>
         <div class="topbar-actions"><button class="settings-button" type="button" data-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h2m4 0h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></button><a class="account-link" href="#account" id="top-account">Free workspace</a></div>
@@ -452,6 +448,7 @@
             <div><span class="hs-label">This week</span><strong id="hs-week">0 / 120 min</strong><meter id="hs-meter" min="0" max="100" low="40" high="99" optimum="100" value="0"></meter><small id="hs-week-note"></small></div>
             <div><span class="hs-label">Exam countdown</span><strong id="hs-exam">No exam date</strong><small id="hs-exam-note"><a href="#exams">Add your exam date</a></small></div>
           </section>
+          <section id="home-semester" class="card" aria-label="This semester" data-mode-only="university" hidden></section>
           <div id="home-summary" class="home-summary" hidden>
             <a class="home-score" id="home-breakdown" href="#grades">
               <span id="hero-score-label">Current CGPA</span>
@@ -475,19 +472,26 @@
               <div id="priorities" class="list"></div>
             </section>
             <section class="card" aria-labelledby="strength-title">
-              <div class="section-head"><h2 id="strength-title">Subject strengths</h2><a id="strength-results-link" href="#grades">View results</a></div>
+              <div class="section-head"><h2 id="strength-title" data-uni="Course strengths" data-sec="Subject strengths">Subject strengths</h2><a id="strength-results-link" href="#grades">View results</a></div>
               <div id="strengths" class="list"></div>
             </section>
           </div>
           <section class="home-tools" aria-labelledby="home-tools-title">
             <h2 id="home-tools-title">Your study tools</h2>
             <div class="home-tool-grid">
+              <a class="home-tool" href="#courses" data-menu-mode="university"><strong>My courses</strong><span>Register courses, and keep your timetable and assignments.</span></a>
               <a class="home-tool" href="#grades" data-mode-only="university"><strong>Grades &amp; targets</strong><span>Calculate your CGPA and see what you need next.</span></a>
               <a class="home-tool" href="#school" data-mode-only="secondary" hidden><strong>School results</strong><span>Track your marks and see which subjects need attention.</span></a>
               <a class="home-tool" href="#study"><strong>Study Room</strong><span>Plan revision and keep track of study tasks.</span></a>
               <a class="home-tool" href="#practice"><strong>Practice</strong><span>Try a quiz and find topics to review.</span></a>
             </div>
           </section>
+        </section>
+
+        <!-- University courses, kept by the student. Drawn by university-ui.js; needs no institution on School Box. -->
+        <section class="page" id="courses" aria-labelledby="courses-heading" hidden>
+          <div class="page-heading"><h1 id="courses-heading" tabindex="-1">My courses</h1><p>Your semesters, course registration, timetable and assignments. You keep these yourself, whichever institution you attend.</p></div>
+          <section class="card ws" id="courses-body" aria-label="My courses"><p class="help">Loading…</p></section>
         </section>
 
         <section class="page" id="projects" aria-labelledby="projects-heading" hidden>
@@ -620,6 +624,7 @@
                   <label class="field">Personal target (%)<input id="school-target" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="75" required></label>
                   <label class="field full">Term name<input id="school-term" maxlength="60" placeholder="SS 3, First Term" required></label>
                 </div>
+                <label class="check"><input id="school-split" type="checkbox"> Enter continuous assessment (CA) and exam marks separately</label>
                 <div id="school-subjects" class="list"></div>
                 <p class="help">Use your final subject marks. The term average gives each subject equal weight. Enter terms in order.</p>
                 <div class="actions"><button id="add-school-subject" type="button">Add subject</button><button id="save-school-term" type="submit" class="primary">Save term</button><button id="cancel-school-edit" type="button" class="quiet" hidden>Cancel edit</button></div>
@@ -688,7 +693,7 @@
 
         <!-- Study Room -->
         <section class="page" id="study" aria-labelledby="study-heading" hidden>
-          <div class="page-heading"><h1 id="study-heading" tabindex="-1">Study Room</h1><p>Keep subjects, materials and revision sessions in one place. University and Secondary share the same Study Room.</p></div>
+          <div class="page-heading"><h1 id="study-heading" tabindex="-1">Study Room</h1><p data-uni="Keep your courses, materials and revision sessions in one place." data-sec="Keep your subjects, materials and revision sessions in one place.">Keep your courses, materials and revision sessions in one place.</p></div>
           <nav class="study-tools" aria-label="Study tools">
             <a href="#exams" data-mode-only="secondary" hidden>Exam preparation</a>
             <a href="#projects" data-mode-only="university">Final Year Projects</a>
@@ -698,11 +703,11 @@
           <div class="split">
             <div class="stack">
               <section class="card">
-                <h2>Subject &amp; assessment</h2>
+                <h2 data-uni="Course and assessment" data-sec="Subject and assessment">Course and assessment</h2>
                 <form id="profile-form">
                   <div class="fields two">
-                    <label class="field">Subject / course code <input id="profile-code" list="known-courses" maxlength="24" placeholder="CSC 304" required></label>
-                    <label class="field">Subject / course name <input id="profile-name" maxlength="80" placeholder="Operating Systems"></label>
+                    <label class="field"><span data-uni="Course code" data-sec="Subject code">Course code</span> <input id="profile-code" list="known-courses" maxlength="24" placeholder="CSC 304" required></label>
+                    <label class="field"><span data-uni="Course title" data-sec="Subject name">Course title</span> <input id="profile-name" maxlength="80" placeholder="Operating Systems"></label>
                     <label class="field">Topic to study <input id="profile-topic" maxlength="60" placeholder="CPU scheduling"></label>
                     <label class="field">Assessment date <input id="profile-date" type="date"></label>
                     <label class="field full">Confidence
@@ -713,7 +718,7 @@
                       </select>
                     </label>
                   </div>
-                  <button type="submit" class="primary">Save subject</button>
+                  <button type="submit" class="primary" data-uni="Save course" data-sec="Save subject">Save course</button>
                   <p id="profile-status" class="status" role="status"></p>
                 </form>
                 <div id="profiles" class="list"></div>
@@ -723,7 +728,7 @@
                 <form id="task-form">
                   <div class="fields two">
                     <label class="field full">Study task <input id="task-title" maxlength="120" placeholder="Solve five scheduling questions" required></label>
-                    <label class="field full">Subject or course (optional) <input id="task-course" list="known-courses" maxlength="24" placeholder="CSC 304"></label>
+                    <label class="field full"><span data-uni="Course (optional)" data-sec="Subject (optional)">Course (optional)</span> <input id="task-course" list="known-courses" maxlength="24" placeholder="CSC 304"></label>
                     <label class="field">Date <input id="task-date" type="date" required></label>
                     <label class="field">Minutes <input id="task-minutes" type="number" inputmode="decimal" min="5" max="300" value="25" required></label>
                   </div>
@@ -893,22 +898,25 @@
         </section>
 
         <section class="page" id="practice" aria-labelledby="practice-heading" hidden>
-          <div class="page-heading"><h1 id="practice-heading" tabindex="-1">Practice</h1><p>Test yourself, check the explanations, and revisit what you missed.</p></div>
+          <div class="page-heading"><h1 id="practice-heading" tabindex="-1">Practice</h1><p data-uni="Test yourself on your own course questions, and revisit what you missed." data-sec="Test yourself, check the explanations, and revisit what you missed.">Test yourself, check the explanations, and revisit what you missed.</p></div>
           <div id="practice-centre" class="ws"></div>
           <div id="practice-quizzes" class="split wide-left">
             <div class="stack">
               <section class="card">
-                <h2>Exam quizzes and your own questions</h2>
+                <h2 data-uni="Course practice and mock exams" data-sec="Exam quizzes and your own questions">Exam quizzes and your own questions</h2>
                 <form id="quiz-setup">
                   <div class="fields two">
-                    <label class="field full">Question set
+                    <label class="field full" data-mode-only="secondary">Question set
                       <select id="quiz-exam"><option value="">General &amp; university</option><option>WAEC</option><option>NECO</option><option>JAMB</option></select>
                     </label>
+                    <label class="field" data-mode-only="university">Course <select id="quiz-course"><option value="">All courses</option></select></label>
                     <label class="field">Topic <select id="quiz-topic"><option value="">All topics</option></select></label>
-                    <label class="field">Time limit <select id="quiz-duration"><option value="0">Untimed</option><option value="60">1 minute</option><option value="180">3 minutes</option><option value="300">5 minutes</option></select></label>
+                    <label class="field">Time limit <select id="quiz-duration"><option value="0">Untimed</option><option value="60">1 minute</option><option value="180">3 minutes</option><option value="300">5 minutes</option><option value="900">15 minutes</option><option value="1800">30 minutes</option><option value="3600">1 hour</option></select></label>
+                    <label class="field">Questions <select id="quiz-length"><option>5</option><option>10</option><option>20</option><option>40</option></select></label>
                   </div>
                   <button class="primary" type="submit">Start practice</button>
-                  <p class="help">Start with original practice questions, or add questions from material you can use.</p>
+                  <p class="help" data-mode-only="university">GradePath doesn't have official past questions for your courses. Add ones your lecturer or department allows, under Add your own question. For a mock exam, choose a course, 40 questions and a time limit.</p>
+                  <p class="help" data-mode-only="secondary">Start with original practice questions, or add questions from material you can use.</p>
                 </form>
                 <div id="quiz-player" hidden>
                   <div class="section-head"><h3 id="quiz-title" tabindex="-1">Practice set</h3><span id="quiz-clock" class="tag" hidden></span></div>
@@ -947,6 +955,7 @@
                 <div class="section-head"><h2>Quiz mistakes to review</h2><button id="review-mistakes" class="quiet" type="button">Review due</button></div>
                 <div id="mistakes" class="list"></div>
               </section>
+              <section class="card"><h2>Bookmarked questions</h2><div id="bookmarked-questions" class="list"></div></section>
               <section class="card"><h2>Recent quiz scores</h2><div id="recent-scores" class="list"></div></section>
             </div>
           </div>
@@ -1247,7 +1256,7 @@
         </section>
 
         <section class="page" id="myschool" aria-labelledby="myschool-heading" hidden>
-          <div class="page-heading"><h1 id="myschool-heading" tabindex="-1">My school</h1><p>Your timetable, work, attendance and results, shared by your school.</p></div>
+          <div class="page-heading"><h1 id="myschool-heading" tabindex="-1" data-uni="My institution" data-sec="My school">My school</h1><p data-uni="Course registration, timetable and results, if your institution uses GradePath School Box. You don't need it to use My courses." data-sec="Your timetable, work, attendance and results, shared by your school.">Your timetable, work, attendance and results, shared by your school.</p></div>
           <section class="card ws exam-live" aria-label="My school" id="myschool-body"><p class="help">Loading…</p></section>
         </section>
 

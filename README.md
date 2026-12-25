@@ -4,7 +4,7 @@ GradePath is a study workspace for university and secondary-school students. The
 
 **Live site:** https://gradepath-theta.vercel.app/
 
-GradePath supports separate **University** and **Secondary** modes. Switch modes in the sidebar; your choice is remembered, and neither mode overwrites the other's results. University mode uses weighted GPA/CGPA. Secondary mode uses subject marks and term averages for JSS 1–SS 3, with a separate WAEC, NECO and JAMB preparation page. Study Room, Practice and Coding Lab are shared.
+GradePath supports separate **University** and **Secondary** modes. Change the mode in Settings; your choice is remembered, and each mode keeps its own results and Study Room (`docs/EDUCATION_MODES.md`). University mode uses weighted GPA/CGPA. Secondary mode uses subject marks and term averages for JSS 1–SS 3, with a separate WAEC, NECO and JAMB preparation page. Study Room, Practice and Coding Lab are shared.
 
 The V4 interface uses a red / black / warm-white system defined in `tokens.css`: signal red for University, burgundy for Secondary, with light and dark themes. Headlines use Fraunces and body text uses Inter, both bundled locally under the SIL Open Font License in `vendor/fonts/`. Motion is reduced when the device requests it.
 

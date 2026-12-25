@@ -1,7 +1,7 @@
-/* Interaction polish: mode tabs, mobile navigation and native scrolling. */
+/* Interaction polish: mobile navigation and native scrolling. */
 (function () {
   "use strict";
-  const { byId, state, setMode, onPage, onChange } = GP;
+  const { byId, state, onPage, onChange } = GP;
   const root = document.documentElement;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const sidebar = document.querySelector(".sidebar");
@@ -12,19 +12,16 @@
   const profileButton = byId("menu-toggle");
   const panelAnchor = document.createComment("Profile tools");
   panel.before(panelAnchor);
-  const modes = document.querySelector(".mode-control"), modesAnchor = document.createComment("Study path");
-  modes.before(modesAnchor);
   sidebar.classList.add("enhanced-nav");
 
   profileButton.addEventListener("click", () => {
     if (!phone.matches) return;
-    profile.append(modes, panel); // on a phone, University or Secondary is chosen here or in Settings
+    profile.append(panel);
     profile.showModal();
     profileButton.setAttribute("aria-expanded", "true");
   });
   profile.addEventListener("close", () => {
     panelAnchor.after(panel);
-    modesAnchor.after(modes);
     profileButton.setAttribute("aria-expanded", "false");
   });
   for (const sheet of [profile, entry]) {
@@ -143,6 +140,7 @@
   }, { passive: true });
 
   const icons = {
+    courses: '<path d="M4 5h16v14H4zM4 9h16M9 9v10"/>',
     overview: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
     projects: '<path d="M3 7h7l2 2h9v11H3zM3 7V4h7l2 3h7v2"/>',
     grades: '<path d="M4 20V4m0 16h17M8 16v-5m5 5V7m5 9V3"/>',
@@ -191,30 +189,7 @@
     svg.append(path);
     control.prepend(svg);
   });
-  const bar = document.querySelector(".t-tabs");
-  const pill = bar.querySelector(".t-tabs-pill");
-  const tabs = [...bar.querySelectorAll(".t-tab")];
-  function moveTo(tab, animate) {
-    const prev = pill.style.transition;
-    if (!animate) pill.style.transition = "none";
-    pill.style.transform = `translateX(${tab.offsetLeft}px)`;
-    pill.style.width = `${tab.offsetWidth}px`;
-    if (!animate) { void pill.offsetWidth; pill.style.transition = prev; }
-  }
-  const active = () => tabs.find(tab => tab.getAttribute("aria-selected") === "true") || tabs[0];
-  tabs.forEach(tab => tab.addEventListener("click", () => { setMode(tab.dataset.mode); moveTo(active(), true); }));
-  bar.addEventListener("keydown", event => {
-    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-    event.preventDefault();
-    const index = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (tabs.indexOf(active()) + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
-    tabs[index].focus(); tabs[index].click();
-  });
-  requestAnimationFrame(() => moveTo(active(), false));
-  window.addEventListener("resize", () => moveTo(active(), false));
-  // The shell is hidden on the landing page, so measure again once it is shown.
-  if ("ResizeObserver" in window) new ResizeObserver(() => moveTo(active(), false)).observe(bar);
   window.addEventListener("gradepath-mode", () => {
-    moveTo(active(), true);
     byId("quiz-exam").value = state.mode === "secondary" ? state.selectedExam : "";
     byId("quiz-exam").dispatchEvent(new Event("change"));
   });
@@ -235,10 +210,8 @@
   window.addEventListener("scroll", () => { if (!pending) { pending = true; requestAnimationFrame(scrollState); } }, { passive: true });
   window.addEventListener("resize", scrollState);
   byId("back-to-top").addEventListener("click", () => { window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "instant" : "smooth" }); (byId("landing").hidden ? byId(GP.page()).querySelector("h1") : byId("landing-heading")).focus({ preventScroll: true }); });
-  let lastPage = "";
-  onPage(current => {
-    if (profile.open && current !== lastPage) profile.close(); // choosing University or Secondary keeps the menu open
-    lastPage = current;
+  onPage(() => {
+    if (profile.open) profile.close();
     if (entry.open) entry.close();
     requestAnimationFrame(scrollState);
   });

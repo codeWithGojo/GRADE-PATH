@@ -13,7 +13,8 @@ export function weekAhead(state, today) {
   const start = R.shift(R.monday(today), 7), end = R.shift(start, 6);
   const tasks = (state.tasks || []).filter(task => !task.completed && task.date >= start && task.date <= end)
     .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
-  const dates = { ...Object.fromEntries(Object.entries(state.exams || {}).map(([name, plan]) => [name, { date: plan?.date }])) };
+  const dates = { ...Object.fromEntries(Object.entries(state.mode === "university" ? {} : state.exams || {}).map(([name, plan]) => [name, { date: plan?.date }])) };
+  if (state.mode === "university") for (const item of state.university?.assignments || []) if (item.due && !item.done) dates[item.title] = { date: item.due };
   for (const profile of state.profiles || []) if (profile?.date) dates[profile.name || profile.code || "Assessment"] = { date: profile.date };
   const exam = R.nextExam(dates, today);
   const pace = R.weekPace(state.tasks || [], state.weeklyGoal || 120, today);

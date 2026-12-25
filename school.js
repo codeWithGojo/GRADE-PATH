@@ -11,14 +11,25 @@
     const scoreLabel = el("label", "Mark /100", "field");
     const score = el("input"); score.type = "number"; score.inputMode = "decimal"; score.min = "0"; score.max = "100"; score.step = "0.1"; score.required = true; score.value = subject.score ?? ""; score.className = "school-score";
     nameLabel.append(name); scoreLabel.append(score);
+    /* CA and exam are optional parts of the mark. Together they make it up. */
+    const part = (label, value, className) => { const box = el("label", label, "field school-part"), input = el("input"); input.type = "number"; input.inputMode = "decimal"; input.min = "0"; input.max = "100"; input.step = "0.1"; input.value = value ?? ""; input.className = className; box.append(input); input.addEventListener("input", () => { const a = ca.input.valueAsNumber, b = exam.input.valueAsNumber; score.value = Number.isFinite(a) && Number.isFinite(b) ? Math.round((a + b) * 10) / 10 : ""; }); return { box, input }; };
+    const ca = part("CA", subject.ca, "school-ca"), exam = part("Exam", subject.exam, "school-exam");
     const remove = clickButton("Remove", () => {
       if (subjects.children.length === 1) { status("school-status", "Keep at least one subject.", "error"); return; }
       const next = item.nextElementSibling || item.previousElementSibling;
       item.remove(); next?.querySelector("input").focus(); updateButtons();
     }, "quiet");
-    item.append(nameLabel, scoreLabel, remove); subjects.append(item); updateButtons();
+    item.append(nameLabel, ca.box, exam.box, scoreLabel, remove); subjects.append(item); updateButtons(); drawSplit();
     if (focus) name.focus();
   }
+  function drawSplit() {
+    const split = byId("school-split").checked; subjects.toggleAttribute("data-split", split);
+    for (const item of subjects.children) {
+      for (const box of item.querySelectorAll(".school-part")) { box.hidden = !split; box.querySelector("input").required = split; }
+      item.querySelector(".school-score").readOnly = split;
+    }
+  }
+  byId("school-split").addEventListener("change", drawSplit);
   function updateButtons() {
     byId("add-school-subject").disabled = subjects.children.length >= 20;
     [...subjects.children].forEach((item, index) => {
@@ -34,6 +45,7 @@
   }
   function edit(term) {
     editing = term.id; byId("school-term").value = term.name;
+    byId("school-split").checked = term.subjects.every(subject => subject.ca !== undefined);
     subjects.replaceChildren(); term.subjects.forEach(subject => addSubject(subject));
     byId("save-school-term").textContent = "Update term"; byId("cancel-school-edit").hidden = false;
     window.dispatchEvent(new CustomEvent("gradepath-edit-results", { detail: "school-form" }));
@@ -43,7 +55,7 @@
   byId("cancel-school-edit").addEventListener("click", () => { reset(); status("school-status", "Edit cancelled."); });
   byId("school-form").addEventListener("submit", event => {
     event.preventDefault();
-    const entries = [...subjects.children].map(item => ({name: item.querySelector(".school-name").value, score: item.querySelector(".school-score").valueAsNumber}));
+    const entries = [...subjects.children].map(item => ({name: item.querySelector(".school-name").value, score: item.querySelector(".school-score").valueAsNumber, ...(byId("school-split").checked ? {ca: item.querySelector(".school-ca").valueAsNumber, exam: item.querySelector(".school-exam").valueAsNumber} : {})}));
     const cleaned = C.schoolSubjects(entries);
     const name = byId("school-term").value.trim();
     if (!name || !cleaned.length || cleaned.length !== entries.length) { status("school-status", "Use a different name for each subject and marks between 0 and 100.", "error"); return; }

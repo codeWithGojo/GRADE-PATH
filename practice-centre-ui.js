@@ -566,6 +566,13 @@
     .filter(([id]) => id !== "leaderboard" || !(window.GradePathBox || window.GradePathApp)); // the leaderboard needs GradePath online
 
   function draw() {
+    /* These questions and records are JAMB, WAEC and NECO work. University practice is the section below, on the student's own courses. */
+    const university = window.GP.state.mode === "university";
+    host.hidden = university;
+    if (university) {
+      if (playing) { playing = false; stopClock(); saveSession(0); }
+      document.body.classList.remove("cbt-active"); page.classList.remove("pc-focus"); quizzes.hidden = false; return;
+    }
     document.body.classList.toggle("cbt-active", playing && !page.hidden);
     page.classList.toggle("pc-focus", playing || Boolean(resultId));
     if (playing && !state.session) playing = false;
@@ -588,6 +595,7 @@
     tabs.reload();
   }
 
+  window.addEventListener("gradepath-mode", () => { openTab = "practise"; draw(); });
   /* Exam pages start their quizzes in the section below, so bring it forward when one opens. */
   const quizPlayer = document.getElementById("quiz-player");
   new MutationObserver(() => {
