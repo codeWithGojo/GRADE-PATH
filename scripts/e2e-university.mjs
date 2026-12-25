@@ -58,7 +58,7 @@ try {
 
   /* A primary school never meets any of it */
   const primary = (await post("/schools", { name: "Hilltop Primary", slug: "hilltop" }, head)).school; await post("/schools/" + primary.id + "/settings", { name: "Hilltop Primary", kind: "primary" }, head);
-  const h = await open(head, "/school"); await h.locator("#school-ops").waitFor(); await settle(h); const names = (await h.locator("#sb-nav a").allInnerTexts()).join(", "); assert.doesNotMatch(names, /Programmes|Courses/); assert.match(names, /School setup/); step("a primary school sees no programmes or courses");
+  const h = await open(head, "/school"); await h.locator("#school-ops").waitFor(); await settle(h); const names = (await h.locator("#sb-nav a").allTextContents()).join(", "); assert.doesNotMatch(names, /Programmes|Courses/); assert.match(names, /School setup/); step("a primary school sees no programmes or courses");
 
   for (const [who, path, name, tabs] of [[vc, "/school", "phone-uni", ["Programmes", "Courses", "School setup"]], [ada, "/my-school", "phone-student", ["Courses"]]]) {
     const m = await open(who, path, { viewport: { width: 360, height: 780 }, colorScheme: "dark" }); await m.waitForTimeout(900); await settle(m);

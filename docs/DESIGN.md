@@ -7,7 +7,10 @@ One set of rules for GradePath Student, the parent page, School Box online and t
 - **Space:** 4, 8, 12, 16, 24, 32, 48, 64, 96. Nothing in between.
 - **Corners:** 2, 4, 8, 12, 16, or fully round for pills and dots.
 - **Text:** one typeface, Inter, in weights 400, 500 and 600. The public home page keeps its display face for headings, and formulas keep a serif so symbols stay clear.
-- **Colour:** neutral, with one accent. GradePath red on the study site; the school's own colour marks the open page in School Box, where buttons are ink.
+- **Colour:** neutral, with one accent. blue on the study site and in School management, teal in Super Admin; a school's own colour marks its badge and open page. Green, amber, red and blue are kept for meaning: done, look at this, wrong, for information. A button that takes something away is red.
+- **Waiting:** a page draws grey shapes of what is coming if it takes more than 150 ms (`skeleton()` and `waiting()` in `workspace-kit.js`, looks in `feedback.css`).
+- **Answers:** every save says it worked or why it didn't, beside its button. If that line is out of sight, the same words come up as a small message (`follow()`, `toast()`).
+- **Contacts:** phone numbers and emails are links (`phone()`, `email()`, `reach()`).
 - **Contrast:** at least 4.5 to 1 for text, light and dark. A state is always also written, never only coloured.
 - **Motion:** 150 to 300 ms, and none for people who ask their device for less.
 

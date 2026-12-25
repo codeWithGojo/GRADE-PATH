@@ -14,7 +14,7 @@
     async function render(panel, reload) {
       const d = await api("my-notices"), line = status(), at = window.GradePathShell; at.count("notices", d.unread);
       const mark = body => api("my-notices", "POST", body).then(r => at.count("notices", r.unread));
-      panel.append(d.unread ? h("div", { className: "actions" }, button("Mark all as read", e => act(line, () => mark({ all: true }), "", e.currentTarget).then(reload))) : null, line.el);
+      panel.append(d.unread ? h("div", { className: "actions" }, button("Mark all as read", e => act(line, () => mark({ all: true }), "All marked as read.", e.currentTarget).then(reload))) : null, line.el);
       panel.append(d.notices.length ? h("ul", { className: "sb-notices" }, d.notices.map(n => {
         const page = pageFor(n), title = at.has(page) ? h("a", { href: "#" + page, onclick: () => { if (!n.read) mark({ ids: [n.id] }).catch(() => {}); } }, n.title) : h("span", {}, n.title);
         return h("li", { className: n.read ? "" : "sb-new" }, h("div", {}, n.read ? null : h("span", { className: "tag" }, "New"), title), n.body ? h("p", {}, n.body) : null, h("p", { className: "help" }, when(n.createdAt)));

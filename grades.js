@@ -371,11 +371,11 @@
     canvas.height = 590;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    ctx.fillStyle = "#0b0b0c";
+    ctx.fillStyle = "#0f1b2d";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = "#c8102e";
+    ctx.fillStyle = "#4d7df0";
     ctx.fillRect(0, 0, canvas.width, 14);
-    ctx.fillStyle = "#f0596b";
+    ctx.fillStyle = "#f2b544";
     ctx.font = "700 38px system-ui";
     ctx.fillText("GradePath", 70, 98);
     ctx.fillStyle = "#ffffff";

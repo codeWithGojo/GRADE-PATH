@@ -52,7 +52,7 @@ was installed. The other inspiration sites were not studied in detail.
 
 ## Web app: school, student, centre and plan screens
 
-They keep the site's red, black and warm white tokens and share one toolkit, `workspace-kit.js`, styled by the `ws-` classes in
+They keep the site's navy, blue and amber tokens and share one toolkit, `workspace-kit.js`, styled by the `ws-` classes in
 `styles.css`.
 
 - **One card, tabs by task.** Tabs (the menu in School Box online) follow the person's role and duties. They wrap on desktop and scroll on phones; arrow keys work.

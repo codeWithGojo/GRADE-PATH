@@ -13,7 +13,7 @@
   const fmt = n => n === null || n === undefined ? "–" : String(Math.round(n * 100) / 100);
   let school = null, scheme = null, sheets = [], terms = [], sheet = null, board = null, approvalSteps = 0;
 
-  function say(message, tone = "") { $("sa-status").textContent = message; $("sa-status").dataset.tone = tone; }
+  function say(message, tone = "") { window.GradePathKit.tell($("sa-status"), message, tone); }
   const setsScheme = () => Boolean(school?.wide?.includes("assessment.manage")), publishes = () => Boolean(school?.permissions?.includes("results.publish"));
   const path = suffix => "/schools/" + school.id + suffix;
   const termId = () => $("ac-term").value;

@@ -10,7 +10,7 @@
 .dm-switch { display: flex; padding: 4px; gap: 2px; border: 1px solid var(--chrome-line); border-radius: var(--radius-pill); background: var(--chrome-2); }
 .dm-switch a { display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border-radius: var(--radius-pill); color: var(--chrome-muted); font-size: var(--text-sm); font-weight: 600; text-decoration: none; }
 .dm-switch a:hover { color: #fff; }
-.dm-switch a[aria-current="page"] { background: var(--chrome-ink); color: var(--black); }
+.dm-switch a[aria-current="page"] { background: var(--chrome-ink); color: var(--navy-900); }
 .dm-top-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .dm-top-actions .button { border-radius: var(--radius-pill); }
 #dm-theme { width: 44px; padding: 0; border-color: var(--chrome-line); border-radius: 50%; background: transparent; color: var(--chrome-ink); font-size: 1.125rem; }

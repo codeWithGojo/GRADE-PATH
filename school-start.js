@@ -6,7 +6,7 @@
 
   function gate(session) {
     const closed = session.online && session.schoolsOpen === false; // signing in would lead nowhere
-    $("sb-app").hidden = true; $("sb-gate").hidden = false; document.title = (closed ? "Not open yet" : "Sign in") + " | GradePath School Box";
+    $("sb-boot").hidden = true; $("sb-app").hidden = true; $("sb-gate").hidden = false; document.title = (closed ? "Not open yet" : "Sign in") + " | GradePath School Box";
     $("sb-gate-title").textContent = closed ? "School accounts aren't open yet" : "Sign in to your school";
     const body = closed ? [h("p", {}, "GradePath is still getting them ready. Until then, a school can run exams with School Box for Windows."), h("div", { className: "actions" }, h("a", { className: "button primary", href: "/download" }, "See School Box for Windows"))]
       : !session.online ? [h("p", { className: "notice" }, "School Box can't reach GradePath. Check your internet and try again."), h("div", { className: "actions" }, K.button("Try again", start, "primary"))]
@@ -19,7 +19,7 @@
     document.body.classList.toggle("sb-here", Boolean(session.thisComputer));
     if (session.thisComputer) document.querySelector("#sa-invite-form button[type=submit]").textContent = "Add";
     if (!session.account || session.schoolsOpen === false) { gate(session); return; }
-    $("sb-gate-body").replaceChildren(); $("sb-gate").hidden = true; $("sb-app").hidden = false;
+    $("sb-gate-body").replaceChildren(); $("sb-boot").hidden = true; $("sb-gate").hidden = true; $("sb-app").hidden = false;
     $("sb-who").textContent = session.account.name || session.account.email;
     announce(session);
   }

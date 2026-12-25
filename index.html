@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Calculate your CGPA on a 5.0 or 4.0 scale and see what GPA you need across your remaining units. Track school results, plan revision and practise offline. No signup required for local study tools.">
   <link rel="canonical" href="https://gradepath-theta.vercel.app/">
-  <meta name="theme-color" content="#0b0b0c">
+  <meta name="theme-color" content="#0f1b2d">
   <meta property="og:title" content="GradePath: CGPA calculator and study workspace">
   <meta property="og:description" content="Track grades, plan revision, practise and explore Nigerian History in one study space for Nigerian students.">
   <meta property="og:type" content="website">
@@ -21,6 +21,7 @@
   <!-- bundle: app-styles -->
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="feedback.css">
   <link rel="stylesheet" href="surfaces.css">
   <link rel="stylesheet" href="learn.css">
   <link rel="stylesheet" href="landing.css">
@@ -328,7 +329,7 @@
       <nav aria-label="Learning"><h2>Learning</h2><a href="#topics">Study notes</a><a href="#history">Nigerian History</a><a href="#formulas">Formula library</a><a href="#practice">Practice</a><a href="#coding">AI Testing Lab</a></nav>
       <nav aria-label="Official exam resources"><h2>Official resources</h2><a href="https://waeconline.org.ng/e-learning/" target="_blank" rel="noopener noreferrer">WAEC e-Learning</a><a href="https://neco.gov.ng/exams/ssce-internal" target="_blank" rel="noopener noreferrer">NECO SSCE</a><a href="https://ibass.jamb.gov.ng/" target="_blank" rel="noopener noreferrer">JAMB IBASS</a></nav>
       <nav aria-label="Account"><h2>Account</h2><a href="#account">Sign in</a><a href="#account" data-create-account>Create an account</a><a href="#account">Export or delete your data</a></nav>
-      <p class="lp-footer-base"><span>© GradePath. Developed by Dev Boyz</span><span>Practice content is original. Exam names belong to their bodies.</span></p>
+      <p class="lp-footer-base"><span>© <span data-year>2026</span> GradePath. Developed by Dev Boyz <span data-contact></span></span><span>Practice content is original. Exam names belong to their bodies.</span></p>
     </footer>
     <!-- ===== SECTION END: lp-footer ===== -->
   </div>
@@ -430,24 +431,7 @@
               <p id="overview-intro">Add a semester to see your CGPA and plan what grades you need next.</p>
               <div class="home-action"><a class="button primary" id="hero-results-link" href="#grades"><span id="hero-action-label">Calculate CGPA</span></a> <a class="button" id="home-sample" href="#grades" data-mode-only="university">Try a sample semester</a></div>
             </div>
-            <svg class="home-path" viewBox="0 0 420 222" aria-hidden="true" focusable="false">
-              <defs>
-                <pattern id="home-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path class="hp-grid" d="M24 0H0V24" fill="none"/></pattern>
-              </defs>
-              <rect class="hp-frame" x="6" y="14" width="406" height="192" rx="20" fill="url(#home-grid)"/>
-              <path class="home-path-line" pathLength="1" d="M49 162C115 162 123 107 194 107S257 52 344 52" fill="none" stroke-width="3" stroke-linecap="round"/>
-              <g class="home-path-node" stroke-width="2"><circle cx="49" cy="162" r="7"/><circle cx="194" cy="107" r="7"/></g>
-              <g class="home-path-node end"><circle cx="344" cy="52" r="20"/><circle cx="344" cy="52" r="9"/></g>
-              <g class="home-path-labels" font-size="14" font-weight="650">
-                <text x="35" y="190">Track</text><text x="181" y="134">Plan</text><text x="319" y="91">Practise</text>
-              </g>
-            </svg>
           </header>
-          <section class="home-streak" id="home-streak" aria-label="Streak, weekly goal and exam countdown">
-            <div><span class="hs-label">Study streak</span><strong id="hs-streak">0 days</strong><small id="hs-streak-note"></small></div>
-            <div><span class="hs-label">This week</span><strong id="hs-week">0 / 120 min</strong><meter id="hs-meter" min="0" max="100" low="40" high="99" optimum="100" value="0"></meter><small id="hs-week-note"></small></div>
-            <div><span class="hs-label">Exam countdown</span><strong id="hs-exam">No exam date</strong><small id="hs-exam-note"><a href="#exams">Add your exam date</a></small></div>
-          </section>
           <section id="home-semester" class="card" aria-label="This semester" data-mode-only="university" hidden></section>
           <div id="home-summary" class="home-summary" hidden>
             <a class="home-score" id="home-breakdown" href="#grades">
@@ -461,6 +445,21 @@
               <div><dt>Last quiz</dt><dd id="home-quiz"></dd></div>
             </dl>
           </div>
+          <section class="home-streak" id="home-streak" aria-label="Streak, weekly goal and exam countdown">
+            <div><span class="hs-label">Study streak</span><strong id="hs-streak">0 days</strong><small id="hs-streak-note"></small></div>
+            <div><span class="hs-label">This week</span><strong id="hs-week">0 / 120 min</strong><meter id="hs-meter" min="0" max="100" low="40" high="99" optimum="100" value="0"></meter><small id="hs-week-note"></small></div>
+            <div><span class="hs-label">Exam countdown</span><strong id="hs-exam">No exam date</strong><small id="hs-exam-note"><a href="#exams">Add your exam date</a></small></div>
+          </section>
+          <section class="home-tools" aria-labelledby="home-tools-title">
+            <h2 id="home-tools-title">Your study tools</h2>
+            <div class="home-tool-grid">
+              <a class="home-tool" href="#courses" data-menu-mode="university"><strong>My courses</strong><span>Register courses, and keep your timetable and assignments.</span></a>
+              <a class="home-tool" href="#grades" data-mode-only="university"><strong>Grades &amp; targets</strong><span>Calculate your CGPA and see what you need next.</span></a>
+              <a class="home-tool" href="#school" data-mode-only="secondary" hidden><strong>School results</strong><span>Track your marks and see which subjects need attention.</span></a>
+              <a class="home-tool" href="#study"><strong>Study Room</strong><span>Plan revision and keep track of study tasks.</span></a>
+              <a class="home-tool" href="#practice"><strong>Practice</strong><span>Try a quiz and find topics to review.</span></a>
+            </div>
+          </section>
           <section class="home-activity" id="home-activity" hidden>
             <h2>Study activity</h2>
             <p id="activity-label" class="secondary"></p>
@@ -476,22 +475,12 @@
               <div id="strengths" class="list"></div>
             </section>
           </div>
-          <section class="home-tools" aria-labelledby="home-tools-title">
-            <h2 id="home-tools-title">Your study tools</h2>
-            <div class="home-tool-grid">
-              <a class="home-tool" href="#courses" data-menu-mode="university"><strong>My courses</strong><span>Register courses, and keep your timetable and assignments.</span></a>
-              <a class="home-tool" href="#grades" data-mode-only="university"><strong>Grades &amp; targets</strong><span>Calculate your CGPA and see what you need next.</span></a>
-              <a class="home-tool" href="#school" data-mode-only="secondary" hidden><strong>School results</strong><span>Track your marks and see which subjects need attention.</span></a>
-              <a class="home-tool" href="#study"><strong>Study Room</strong><span>Plan revision and keep track of study tasks.</span></a>
-              <a class="home-tool" href="#practice"><strong>Practice</strong><span>Try a quiz and find topics to review.</span></a>
-            </div>
-          </section>
         </section>
 
         <!-- University courses, kept by the student. Drawn by university-ui.js; needs no institution on School Box. -->
         <section class="page" id="courses" aria-labelledby="courses-heading" hidden>
           <div class="page-heading"><h1 id="courses-heading" tabindex="-1">My courses</h1><p>Your semesters, course registration, timetable and assignments. You keep these yourself, whichever institution you attend.</p></div>
-          <section class="card ws" id="courses-body" aria-label="My courses"><p class="help">Loading…</p></section>
+          <section class="card ws" id="courses-body" aria-label="My courses"><div class="sk" role="status" aria-label="Loading your courses"><div class="sk-stats"><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span></div><div class="sk-table"><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span></div></div></section>
         </section>
 
         <section class="page" id="projects" aria-labelledby="projects-heading" hidden>
@@ -1049,7 +1038,7 @@
             </div>
             <figure class="history-map-figure">
               <svg id="history-map" viewBox="0 0 380 360" role="group" aria-label="Regions of Nigeria"></svg>
-              <figcaption>Schematic map, not to scale. The Niger and Benue meet at Lokoja (red dot). Select a region to filter the stories.</figcaption>
+              <figcaption>Schematic map, not to scale. The Niger and Benue meet at Lokoja (blue dot). Select a region to filter the stories.</figcaption>
             </figure>
           </header>
           <div class="history-filters">
@@ -1097,7 +1086,7 @@
           </div>
           <div class="formula-layout">
             <nav class="formula-index" aria-label="Formulas"><ul id="formula-list"></ul></nav>
-            <article class="card formula-detail" id="formula-detail"><p>Loading the calculators…</p></article>
+            <article class="card formula-detail" id="formula-detail"><div class="sk" role="status" aria-label="Loading the calculators"><div class="sk-head"><i></i><i></i></div><div class="sk-form"><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span></div></div></article>
           </div>
           </div>
         </section>
@@ -1214,6 +1203,7 @@
           <section class="card">
             <p id="pp-intro" class="help">Sign in with the email your child's school has for you.</p>
             <a class="button primary" id="pp-signin" href="#account" hidden>Sign in</a>
+            <div id="pp-wait"></div>
             <div id="pp-main" hidden>
               <form id="pp-code-form" class="inline-form" novalidate>
                 <label class="field">Got a code from the school? <input id="pp-code" maxlength="23" autocomplete="off" spellcheck="false" placeholder="ABCDE-FGHJK-MNPQR-STUVW" required></label>
@@ -1257,27 +1247,27 @@
 
         <section class="page" id="myschool" aria-labelledby="myschool-heading" hidden>
           <div class="page-heading"><h1 id="myschool-heading" tabindex="-1" data-uni="My institution" data-sec="My school">My school</h1><p data-uni="Course registration, timetable and results, if your institution uses GradePath School Box. You don't need it to use My courses." data-sec="Your timetable, work, attendance and results, shared by your school.">Your timetable, work, attendance and results, shared by your school.</p></div>
-          <section class="card ws exam-live" aria-label="My school" id="myschool-body"><p class="help">Loading…</p></section>
+          <section class="card ws exam-live" aria-label="My school" id="myschool-body"><div class="sk" role="status" aria-label="Loading your school"><div class="sk-head"><i></i><i></i></div><div class="sk-stats"><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span></div><div class="sk-table"><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span></div></div></section>
         </section>
 
         <section class="page" id="apply" aria-labelledby="apply-heading" hidden>
           <div class="page-heading"><h1 id="apply-heading" tabindex="-1">Apply to a school</h1><p>Send an application online and check the decision. You don't need an account.</p></div>
-          <section class="card ws" aria-label="Apply to a school" id="apply-body"><p class="help">Loading…</p></section>
+          <section class="card ws" aria-label="Apply to a school" id="apply-body"><div class="sk" role="status" aria-label="Loading the application page"><div class="sk-head"><i></i><i></i></div><div class="sk-form"><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span></div></div></section>
         </section>
 
         <section class="page" id="centres" aria-labelledby="centres-heading" hidden>
           <div class="page-heading"><h1 id="centres-heading" tabindex="-1">Run your CBT centre</h1><p>Labs, bookings, invigilators, live exams and results in one place.</p></div>
-          <section class="card ws" aria-label="Run your CBT centre" id="centres-body"><p class="help">Loading…</p></section>
+          <section class="card ws" aria-label="Run your CBT centre" id="centres-body"><div class="sk" role="status" aria-label="Loading your centre"><div class="sk-head"><i></i><i></i></div><div class="sk-stats"><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span></div><div class="sk-table"><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span></div></div></section>
         </section>
 
         <section class="page" id="exam" aria-labelledby="exam-heading" hidden>
           <div class="page-heading"><h1 id="exam-heading" tabindex="-1">Sit an exam</h1><p>Use the exam code from your CBT centre, or book a seat from the centre's link.</p></div>
-          <div class="ws stack exam-live" id="exam-body"><p class="help">Loading…</p></div>
+          <div class="ws stack exam-live" id="exam-body"><div class="sk" role="status" aria-label="Loading the exam hall"><div class="sk-head"><i></i><i></i></div><div class="sk-form"><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span></div></div></div>
         </section>
 
         <section class="page" id="account" aria-labelledby="account-heading" hidden>
           <header class="account-banner"><div><a class="account-back" href="#overview">Back to overview</a><h1 id="account-heading" tabindex="-1">Your account</h1><p id="flow-subtitle">Your study space, across devices.</p></div><div class="account-emblem" aria-hidden="true"><span><svg class="gp-mark" viewBox="4 4 56 56" aria-hidden="true"><path fill="currentColor" d="M58 17.8V18A14 14 0 0 0 44 4H20A14 14 0 0 0 6 18V42A12 12 0 0 0 11 51.73V57.5A2.5 2.5 0 0 0 13.5 60H18.7A2.5 2.5 0 0 0 21.1 58.3L23.1 54H40.9L42.9 58.3A2.5 2.5 0 0 0 45.3 60H50.5A2.5 2.5 0 0 0 53 57.5V51.73A12 12 0 0 0 58 42V26.5A2.5 2.5 0 0 0 55.5 24H32V32H50V39.7A6.3 6.3 0 0 1 43.7 46H20.3A6.3 6.3 0 0 1 14 39.7V18.3A6.3 6.3 0 0 1 20.3 12H43.7A6.3 6.3 0 0 1 50 18.3V17.8Z"/><path fill="#F2B544" d="M20.2 35.8h4.6a2.8 2.8 0 0 1 0 5.6h-4.6a2.8 2.8 0 0 1 0-5.6zM39.2 35.8h4.6a2.8 2.8 0 0 1 0 5.6h-4.6a2.8 2.8 0 0 1 0-5.6z"/></svg></span></div></header>
-          <div id="account-loading" aria-label="Loading account" role="status"><i></i><i></i><i></i></div>
+          <div id="account-loading"><div class="sk" role="status" aria-label="Loading your account"><div class="sk-head"><i></i><i></i></div><div class="sk-form"><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span></div><div class="sk-button"><i></i></div></div></div>
           <nav id="account-nav" class="account-nav" aria-label="Account settings" hidden></nav>
           <section id="lifecycle-stage" class="card lifecycle-stage" hidden></section>
           <div class="split">
@@ -1351,7 +1341,7 @@
           </div>
         </section>
       </div>
-    <footer class="workspace-footer"><span>GradePath. Developed by Dev Boyz</span><span>Your work is saved in this browser.</span></footer>
+    <footer class="workspace-footer"><span>© <span data-year>2026</span> GradePath. Developed by Dev Boyz <span data-contact></span></span><span>Your work is saved in this browser.</span></footer>
     </main>
   </div>
 

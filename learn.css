@@ -7,7 +7,7 @@
 .learn-hero-copy { display: grid; gap: 16px; justify-items: start; }
 .learn-hero-copy > p { max-width: 46ch; color: var(--chrome-muted); font-size: 1rem; }
 .learn-note { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border: 1px solid var(--chrome-line); border-radius: var(--radius); font-size: var(--text-sm); color: var(--chrome-ink) !important; }
-.learn-note::before { content: "!"; flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--chrome-accent); color: var(--black); font-weight: 600; font-size: var(--text-xs); }
+.learn-note::before { content: "!"; flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--chrome-accent); color: var(--navy-900); font-weight: 600; font-size: var(--text-xs); }
 .review-tag[data-review="draft"] { background: transparent; border: 1px dashed var(--line-strong); color: var(--muted); }
 .review-tag[data-review="reviewed"] { background: var(--ink); color: var(--bg); }
 .source-list { display: grid; gap: 8px; padding-left: 16px; margin: 8px 0 0; font-size: var(--text-sm); }
@@ -23,13 +23,13 @@
 .history-map-figure figcaption { color: var(--chrome-muted); font-size: var(--text-xs); }
 #history-map { width: 100%; height: auto; display: block; overflow: visible; }
 .map-land { fill: #ffffff08; stroke: #ffffff2e; stroke-width: 1.2; stroke-dasharray: 3 5; }
-.map-river { fill: none; stroke: #f5f2ec; stroke-width: 3; stroke-linecap: round; opacity: .85; }
+.map-river { fill: none; stroke: #f2f5fa; stroke-width: 3; stroke-linecap: round; opacity: .85; }
 .map-river.benue { stroke-width: 2.4; }
-.map-delta { fill: none; stroke: #f5f2ec; stroke-width: 1.6; stroke-linecap: round; opacity: .7; }
+.map-delta { fill: none; stroke: #f2f5fa; stroke-width: 1.6; stroke-linecap: round; opacity: .7; }
 .map-confluence { fill: var(--chrome-accent); }
 .map-caption { fill: var(--chrome-muted); font: 500 10px var(--font-body); }
 .map-region { cursor: pointer; outline: none; }
-.map-region text { fill: #f5f2ec; font: 600 11px var(--font-body); letter-spacing: .02em; pointer-events: none; }
+.map-region text { fill: #f2f5fa; font: 600 11px var(--font-body); letter-spacing: .02em; pointer-events: none; }
 .map-halo { fill: var(--chrome-accent); fill-opacity: 0; stroke: var(--chrome-accent); stroke-opacity: .5; transition: fill-opacity var(--dur-2) var(--ease-out), r var(--dur-3) var(--ease-spring); }
 .map-dot { fill: var(--chrome-accent); stroke: var(--chrome); stroke-width: 2; }
 .map-region:hover .map-halo, .map-region:focus-visible .map-halo { fill-opacity: .18; }
@@ -195,7 +195,7 @@
 /* History visuals: where map, drawn timeline, structure diagrams */
 .study-visuals { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 16px; align-items: start; margin: 16px 0 8px; }
 .where-map { width: 100%; height: auto; }
-.where-map .map-land { fill: var(--surface); stroke: var(--line-strong, #cfc8bd); }
+.where-map .map-land { fill: var(--surface); stroke: var(--line-strong, #c3cddc); }
 .where-map.is-national .map-land { fill: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
 .where-map .map-river { fill: none; stroke: #5b8fd1; stroke-width: 3; opacity: .7; }
 .where-map .map-delta { stroke: #5b8fd1; stroke-width: 2; fill: none; }
@@ -237,8 +237,8 @@
 .ailab-caught { background: #1f8a4c !important; color: #fff !important; }
 .ailab-spec { padding: 16px; background: var(--surface-2); border-radius: var(--radius); }
 .ailab-spec p { margin-top: 4px; }
-.ailab-code { margin: 0; border-radius: var(--radius); overflow: hidden; background: #111114; color: #f5f2ec; }
-.ailab-code figcaption { padding: 8px 12px; font-size: var(--text-sm); font-weight: 600; color: #ff9aa8; background: #1c1b20; }
+.ailab-code { margin: 0; border-radius: var(--radius); overflow: hidden; background: #0f1b2d; color: #f2f5fa; }
+.ailab-code figcaption { padding: 8px 12px; font-size: var(--text-sm); font-weight: 600; color: var(--blue-300); background: #17263c; }
 .ailab-code figcaption::before { content: "✦ "; }
 .ailab-code pre { margin: 0; padding: 16px; overflow-x: auto; font: 14px/1.55 ui-monospace, Consolas, monospace; }
 .ailab-chat p { padding: 16px; line-height: 1.6; }

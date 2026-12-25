@@ -27,9 +27,9 @@
     const classId = $("in-class").value, ticket = ++latest;
     $("in-area").hidden = true;
     if (!classId) return;
-    $("in-help").textContent = "Loading…";
+    $("in-help").textContent = ""; const K = window.GradePathKit, wait = $("in-wait"), calm = K.waiting(wait, "head", "table"), stop = () => { calm(); wait.replaceChildren(); };
     const termId = $("ac-term").value;
-    const data = await api("/insights?" + new URLSearchParams({ classId, ...(termId ? { termId } : {}) }));
+    let data; try { data = await api("/insights?" + new URLSearchParams({ classId, ...(termId ? { termId } : {}) })); } finally { stop(); }
     if (ticket !== latest) return; // the person has picked something else since
     const { rules } = data;
     $("in-help").textContent = "";

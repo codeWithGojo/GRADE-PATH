@@ -7,7 +7,7 @@
   const node = (tag, text, props = {}) => Object.assign(document.createElement(tag), text === undefined ? {} : { textContent: text }, props);
   let schools = [], adminId = null;
 
-  const say = (message, tone = "") => { $("pf-status").textContent = message; $("pf-status").dataset.tone = tone; };
+  const say = (message, tone = "") => { window.GradePathKit.tell($("pf-status"), message, tone); };
   const fail = error => say(error.message, "error");
 
   async function api(path, data) {

@@ -60,7 +60,7 @@
   /* ================= For schools: guardians, announcements, notices ================= */
 
   let school = null, students = [];
-  const sayStaff = (message, tone = "") => { $("sa-status").textContent = message; $("sa-status").dataset.tone = tone; };
+  const sayStaff = (message, tone = "") => { window.GradePathKit.tell($("sa-status"), message, tone); };
   const spath = suffix => "/schools/" + school.id + suffix;
   const may = key => Boolean(school?.permissions?.includes(key)), parentsOn = () => !school?.modulesOff?.includes("parents");
   const staffDo = async (work, done) => { try { await work(); if (done) sayStaff(done, "success"); } catch (error) { sayStaff(error.message, "error"); } };
@@ -93,7 +93,7 @@
     const list = (await api(spath("/guardians"))).guardians;
     $("pg-list").replaceChildren(...list.map(g => {
       const item = node("li"); item.dataset.record = g.id;
-      item.append(node("strong", g.fullName), " · " + g.email + (g.phone ? " · " + g.phone : "") + " · "
+      item.append(node("strong", g.fullName), " · ", ...window.GradePathKit.reach(g.email, g.phone), " · "
         + (g.status === "suspended" ? "suspended" : g.signedUp ? "joined" : g.inviteExpiresAt ? "code valid until " + day(g.inviteExpiresAt) : "code expired"));
       const kids = node("ul");
       for (const c of g.children) {
@@ -178,20 +178,20 @@
 
   if (!$("parents")) return;
   let loaded = false, pendingCode = "", openChild = null;
-  const say = (message, tone = "") => { $("pp-status").textContent = message; $("pp-status").dataset.tone = tone; };
+  const say = (message, tone = "") => { window.GradePathKit.tell($("pp-status"), message, tone); };
   const act = async (work, done) => { try { await work(); if (done) say(done, "success"); } catch (error) { say(error.message, "error"); } };
 
   async function load() {
     if (location.protocol === "file:") { say("The Parents page needs the GradePath website."); return; }
-    let data;
+    let data; const K = window.GradePathKit, calm = loaded ? () => {} : K.waiting($("pp-wait"), "head", "list");
     try { data = await api("/guardian/children"); }
     catch (error) {
-      $("pp-main").hidden = true;
+      calm(); $("pp-wait").replaceChildren(); $("pp-main").hidden = true;
       $("pp-signin").hidden = error.status !== 401;
       $("pp-intro").textContent = error.status === 401 ? "Sign in with the email your child's school has for you." : error.status === 503 ? "School accounts aren't available on this site, so there are no live records to show. You can open the example to see how it works." : error.message;
       return;
     }
-    loaded = true;
+    calm(); $("pp-wait").replaceChildren(); loaded = true;
     $("pp-signin").hidden = true;
     $("pp-main").hidden = false;
     $("pp-intro").textContent = data.children.length ? "Choose a child to see their published results." : "When your child's school gives you a code, enter it below to link your children.";

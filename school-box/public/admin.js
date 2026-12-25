@@ -627,7 +627,7 @@
     $("b-preview").replaceChildren(window.GradePathBrand.badge(brand), el("span", { className: "school-words" }, el("span", { className: "school-name", textContent: brand.name }), el("small", { textContent: "Powered by GradePath" })), button);
   }
   function drawBrand(state) {
-    const saved = state.design || { name: state.schoolName, colour: "#c8102e", shape: "tile", letters: "", logo: "" };
+    const saved = state.design || { name: state.schoolName, colour: "#1f4fd1", shape: "tile", letters: "", logo: "" };
     $("brand-card").hidden = !can("admin");
     $("b-name").value = saved.name || ""; $("b-colour").value = saved.colour; $("b-letters").value = saved.letters || ""; logo = saved.logo || ""; $("b-logo").value = "";
     document.querySelector("[name=b-shape][value=" + saved.shape + "]").checked = true;

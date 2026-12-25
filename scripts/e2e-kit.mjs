@@ -41,9 +41,15 @@ async function open(who, path, options = {}) {
 }
 const shot = async (page, name) => { if (shots) await page.screenshot({ path: shots + "/" + name + ".png", fullPage: true }); await audit(page, name, problems); };
 const settle = page => page.waitForFunction(() => !document.querySelector(".ws-panel[aria-busy], [aria-busy=true]") && ![...document.querySelectorAll(".status")].some(s => s.textContent === "Working…"));
+/* Clicks a page in the School Box menu, opening its group first when it is closed, as a person does. */
+async function menuLink(page, name) {
+  const link = page.locator("#sb-nav").getByRole("link", { name, exact: true, includeHidden: true }).first(); await link.waitFor({ state: "attached" });
+  if (!await link.isVisible()) await link.locator("xpath=ancestor::*[contains(@class,'sb-group')]").locator("> button").click();
+  await link.click();
+}
 /* A page of School Box online (its menu), or a tab anywhere else. On a phone the menu is opened first. */
 async function tab(page, name) {
-  if (await page.locator("#sb-app").count()) { if (await page.locator("#sb-menu").isVisible() && !await page.locator("#sb-nav").isVisible()) await page.locator("#sb-menu").click(); await page.locator("#sb-nav").getByRole("link", { name, exact: true }).first().click(); await page.waitForFunction(n => document.getElementById("sb-title").textContent === n, name); }
+  if (await page.locator("#sb-app").count()) { if (await page.locator("#sb-menu").isVisible() && !await page.locator("#sb-nav").isVisible()) await page.locator("#sb-menu").click(); await menuLink(page, name); await page.waitForFunction(n => document.getElementById("sb-title").textContent === n, name); }
   else await page.getByRole("tab", { name, exact: true }).first().click();
   await settle(page); const bad = await page.locator(".ws .status[data-tone=error]").allTextContents(); if (bad.length) problems.push(name + ": " + bad.join(" | ")); await tidy(page, name); }
 const tidy = async (page, name) => { const wrong = await page.locator("#sa-status[data-tone=error]").allTextContents(); if (wrong.length) problems.push(name + ": " + wrong.join());  const found = await page.locator(".ws:visible").evaluateAll(all => all.map(e => e.innerText).join("\n").match(/^.*\b(null|undefined|NaN|\[object)\b.*$/m)?.[0]); if (found) problems.push(name + " shows: " + found); };
@@ -58,4 +64,4 @@ async function finish(message) {
   if (problems.length) { console.error("\nProblems:\n" + problems.join("\n")); process.exit(1); }
   console.log("\n" + message); process.exit(0);
 }
-export { shots, charges, pg, accounts, base, call, person, problems, open, shot, settle, tab, pages, tidy, openMore, send, step, overflow, finish };
+export { shots, charges, pg, accounts, base, call, person, problems, open, shot, settle, tab, menuLink, pages, tidy, openMore, send, step, overflow, finish };

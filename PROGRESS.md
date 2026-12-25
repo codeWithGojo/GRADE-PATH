@@ -2,7 +2,14 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: starting a school without getting stuck (25 Dec 2026)
+## Latest checkpoint: redesign, and a hard question batch (25 Dec 2026)
+- **Branch:** `feat/phase-25-redesign`, cut from `main`. Committed, not pushed, not merged, not live. No database change.
+- **Done:** navy, blue and amber in place of red and black, with green, amber, red and blue kept for meaning; loading shapes in the student site, School management and Super Admin; School management's menu folds into groups with icons, and Super Admin's is grouped; a shorter student overview; favicon in Super Admin; copyright year; a 404 page for both sites; success and error messages everywhere, which follow the person if the line is out of sight; the logo, phone numbers and emails are links.
+- **Checked:** 458 site tests, 18 browser scripts, lint, build, smoke, contrast; light, dark, phone and PC pictures. School Box: its Windows tests passed; one server-start test timed out while other suites ran, and passed alone.
+- **Exact next step:** the question batch (`GradePath-Question-Bank/`), asked for as extremely hard and inside the JAMB syllabus.
+- **Open question:** GradePath's own public email and phone, for the footers (`CONTACT` in `workspace-kit.js`); nothing shows until they are given.
+
+## Earlier checkpoint: starting a school without getting stuck (25 Dec 2026)
 - **Branch:** `feat/phase-24-school-start`, cut from `feat/phase-23-school-on-this-pc`. Merged (`main` = `a402345`), live, and tag `school-box-v0.3.6` published, all on 25 Dec 2026. No database change.
 - **Reported by the owner on 0.3.5:** no session could be picked in Year and terms (none had been added, and the page didn't say so), and no way to change from university to secondary school was found (it was only in School setup).
 - **Done:** Year and terms asks for the school year first, filled in with this year's; the term form appears after it, and the first term becomes the current one. Settings starts with Type of school. On one computer, Settings no longer offers a password or signing out.

@@ -17,8 +17,8 @@ import { createAdminAuth, staffCheck } from "./admin-auth.mjs";
 import { createOffice } from "./admin-office.mjs";
 
 const root = new URL("../", import.meta.url);
-export const ADMIN_FILES = { "/": "admin/index.html", "/admin.css": "admin/admin.css", "/admin.js": "admin/admin.js", "/workspace-kit.js": "workspace-kit.js", "/fonts/inter.woff": "vendor/fonts/inter.woff" };
-const TYPES = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8", woff: "font/woff" };
+export const ADMIN_FILES = { "/": "admin/index.html", "/admin.css": "admin/admin.css", "/feedback.css": "feedback.css", "/404.html": "admin/404.html", "/favicon.svg": "favicon.svg", "/favicon.ico": "favicon.ico", "/admin.js": "admin/admin.js", "/workspace-kit.js": "workspace-kit.js", "/fonts/inter.woff": "vendor/fonts/inter.woff" };
+const TYPES = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8", woff: "font/woff", svg: "image/svg+xml", ico: "image/x-icon" };
 export const ADMIN_HEADERS = {
   "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
   "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer", "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
@@ -106,7 +106,11 @@ export function createAdminApp(config, { database, core, fetcher = globalThis.fe
       response.end(method === "HEAD" ? undefined : data);
       return;
     }
-    if (!path.startsWith("/api/")) throw new AppError(404, "Page not found.");
+    if (!path.startsWith("/api/")) {
+      if (!["GET", "HEAD"].includes(method)) throw new AppError(404, "Page not found.");
+      const data = await readFile(fileURLToPath(new URL("admin/404.html", root)));
+      response.writeHead(404, { "Content-Type": TYPES.html, "Content-Length": data.length }); response.end(method === "HEAD" ? undefined : data); return;
+    }
     const origin = method === "GET" ? "" : originOf(request), secure = origin.startsWith("https:"), name = path.slice(5), token = tokenOf(request);
     const ip = (config.trustProxy && String(request.headers["x-gradepath-client-ip"] || "").slice(0, 64)) || request.socket.remoteAddress || "unknown";
 
