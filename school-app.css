@@ -15,7 +15,7 @@ body.sb { background: var(--bg); }
 .sb-off { display: none !important; }
 .sb h1 { font-size: 1.5rem; letter-spacing: -.02em; line-height: 1.2; } .sb h2 { font-size: 1.125rem; letter-spacing: -.01em; }
 .sb h1:focus, .sb main:focus { outline: none; }
-.sb main a:not(.button), #sb-gate a { color: var(--accent-ink); }
+.sb main a:not(.button), #sb-gate a:not(.button) { color: var(--accent-ink); }
 
 /* Sign in */
 #sb-gate { min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; }
@@ -100,3 +100,5 @@ body.sb { background: var(--bg); }
 #sa-class-list button + button { margin-left: 12px; }
 @media (max-width: 640px) { .sb-cards td > input { margin-top: 8px; } }
 #ac-term-field { margin-bottom: 24px; } #sa-staff > li > button { display: block; margin-top: 12px; }
+/* The school kept on this computer: there is nobody to sign out, and the study site has its own place in School Box. */
+.sb-here .sb-foot-links { display: none; }

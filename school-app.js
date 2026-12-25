@@ -30,6 +30,8 @@
   /* ---------- the menu ---------- */
   const shown = item => !item.in || !$(item.in).hidden;
   const find = id => items.find(i => i.id === id && shown(i));
+  /* What a school on one computer can't use: these reach other people through GradePath online. */
+  const ONLINE = ["admissions", "guardians", "messages", "news", "jamb", "boxes", "plan", "organisation", "groups", "join", "help"], here = () => document.body.classList.contains("sb-here");
   function collect(pages) {
     const made = new Map(pages.map(p => [p.id, p])), list = [];
     for (const [group, ids] of GROUPS) for (const entry of ids) {
@@ -37,7 +39,8 @@
       if (item) list.push({ ...item, label: NAMES[item.id] || item.label, group });
       if (typeof entry === "string") made.delete(entry);
     }
-    return [...list, ...[...made.values()].map(p => ({ ...p, group: "School" }))];
+    const all = [...list, ...[...made.values()].map(p => ({ ...p, group: "School" }))];
+    return here() ? all.filter(i => !ONLINE.includes(i.id)).map(i => i.id === "invites" ? { ...i, label: "Add staff" } : i) : all;
   }
   function drawMenu() {
     const nav = $("sb-nav"), mine = pins(), link = i => h("a", { href: "#" + i.id, "aria-current": open === i.id ? "page" : null }, i.label, counts[i.id] ? h("span", { className: "sb-count" }, String(counts[i.id]), h("span", { className: "sr-only" }, " new")) : null);

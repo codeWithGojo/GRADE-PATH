@@ -9,7 +9,7 @@
   const clean = error => String(error.message).replace(/^Error invoking remote method '[^']+': (Error: )?/, "");
 
   /* One screen at a time; the address keeps the place. */
-  const titles = { school: "School management", server: "Exam server", cloud: "GradePath online", study: "Study room", backups: "Backups", access: "Admin access", settings: "Settings" };
+  const titles = { server: "Exam server", cloud: "GradePath online", study: "Study room", backups: "Backups", access: "Admin access", settings: "Settings" };
   function go() {
     const view = titles[location.hash.slice(1)] ? location.hash.slice(1) : "server";
     for (const panel of document.querySelectorAll("[data-panel]")) panel.hidden = panel.dataset.panel !== view;
@@ -80,7 +80,24 @@
     act(() => state?.running ? window.box.stop() : window.box.start());
   });
   $("copy-url").addEventListener("click", async () => say("server-status", await copyFrom("url") ? "Address copied." : "Couldn't copy. Select the address and copy it yourself."));
-  $("open-school").addEventListener("click", async () => { say("school-status", ""); try { await window.box.openSchool(); } catch (error) { say("school-status", clean(error), true); } });
+  /* School management opens straight into the school. The first time takes a few seconds longer. */
+  $("open-school").addEventListener("click", async () => {
+    const b = $("open-school"), text = $("open-school-text"); say("school-status", ""); b.disabled = true; text.textContent = "Opening…";
+    const slow = setTimeout(() => say("school-status", "Setting up your school on this computer. This happens once."), 2500);
+    try { await window.box.openSchool(); say("school-status", ""); } catch (error) { say("school-status", clean(error), true); }
+    clearTimeout(slow); b.disabled = false; text.textContent = "School management";
+  });
+  window.box.schoolInfo().then(info => { $("school-name").value = info.name; }).catch(() => {});
+  $("school-name-form").addEventListener("submit", async event => {
+    event.preventDefault(); const b = event.submitter; b.disabled = true; say("school-name-status", "Saving…");
+    try { $("school-name").value = (await window.box.nameSchool($("school-name").value)).name; say("school-name-status", "Saved."); } catch (error) { say("school-name-status", clean(error), true); }
+    b.disabled = false;
+  });
+  $("restore-school").addEventListener("click", async () => {
+    const b = $("restore-school"); b.disabled = true; say("restore-status", "");
+    try { const done = await window.box.restoreSchool(); if (done) { say("restore-status", done.name + " is back. Open School management to check it."); $("school-name").value = done.name; } } catch (error) { say("restore-status", clean(error), true); }
+    b.disabled = false;
+  });
   $("staff").addEventListener("click", () => act(async () => { await window.box.openStaff(); return window.box.status(); }, "server-status"));
   $("choose-backup").addEventListener("click", () => act(() => window.box.backup(true), "backup-status"));
   $("backup-now").addEventListener("click", () => act(() => window.box.backup(false), "backup-status"));

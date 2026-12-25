@@ -2,7 +2,15 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: education modes (25 Dec 2026)
+## Latest checkpoint: school management on this computer (25 Dec 2026)
+- **Branch:** `feat/phase-23-school-on-this-pc`, cut from `feat/phase-22-education-modes`. Committed, not pushed, not merged, not released. No change to the live database.
+- **Done:** in School Box for Windows, School management is a button at the top right of every screen. It opens the school's own records on that computer, already in, with no internet. School name in Settings, copies made automatically and under Backups, and a way to put a copy back. The unreadable button on the website's "not open yet" page is fixed too. Version set to 0.3.5. Details and limits: `docs/SCHOOL_ON_THIS_PC.md`.
+- **Checked:** 458 site and 94 Windows tests, both desktop window tests, 2 browser scripts (import, school app), lint, build. The packaged 0.3.5 app passed its own check and the School management window test (it failed once while three other suites ran at the same time, and passed alone). One small guard was added after packaging: an update can't install while School management is open.
+- **Not checked:** installing 0.3.5 over 0.3.4, printing from the window, another computer.
+- **Exact next step:** with the owner's yes, merge into `main`, push once, tag `school-box-v0.3.5`, and check the release and the live sites. The release also brings the education modes to the Windows apps.
+- **Open question:** should school management on one computer need a paid plan? It doesn't now.
+
+## Earlier checkpoint: education modes (25 Dec 2026)
 - **Branch:** `feat/phase-22-education-modes`, cut from `feat/phase-21-design-and-settings`. Merged (`main` = `8af10ec`) and live since 25 Dec 2026. No database change.
 - **Done:** the mode is chosen in Settings; each mode has its own dashboard, menu, words and Study Room; My courses gives University mode a semester without any institution; CA and exam marks in School results; course filter, set length and bookmarks in Practice. Details and limits: `docs/EDUCATION_MODES.md`.
 - **Checked:** 458 site and 91 Windows tests (the desktop window test is skipped by default), lint, build, smoke, 18 browser scripts. After those, a layout fix to the CA and exam boxes on phones; the modes script (phone and PC) and the design tests were run again.

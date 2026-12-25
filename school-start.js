@@ -15,6 +15,9 @@
     $("sb-gate-body").replaceChildren(...body);
   }
   function enter(session) {
+    /* A school kept on this computer (School Box for Windows): the owner is already in, and pages that need the internet are left out. */
+    document.body.classList.toggle("sb-here", Boolean(session.thisComputer));
+    if (session.thisComputer) document.querySelector("#sa-invite-form button[type=submit]").textContent = "Add";
     if (!session.account || session.schoolsOpen === false) { gate(session); return; }
     $("sb-gate-body").replaceChildren(); $("sb-gate").hidden = true; $("sb-app").hidden = false;
     $("sb-who").textContent = session.account.name || session.account.email;

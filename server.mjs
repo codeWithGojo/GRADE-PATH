@@ -185,7 +185,7 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
     const allowance = user ? await tutor.allowance(user.id) : null;
     return {
       online: true, workspaceBackup: true, mailConfigured: mailer.enabled, aiConfigured: Boolean(config.ai.key), billingMode: config.payment.enabled ? config.payment.mode : "", billingPlans: config.payment.enabled ? config.payment.plans.map(({ key, amount, interval }) => ({ key, amount, interval })) : [],
-      inviteRequired: Boolean(config.inviteCode), helpOpen: Boolean(support), schoolsOpen: Boolean(tenancy), siteAdmin: Boolean(config.siteAdmin),
+      inviteRequired: Boolean(config.inviteCode), helpOpen: Boolean(support), schoolsOpen: Boolean(tenancy), siteAdmin: Boolean(config.siteAdmin), ...(config.thisComputer ? { thisComputer: true } : {}),
       account: user ? {
         id: user.id, email: user.email, name: profile.display_name, role: profile.role, studyProfile: JSON.parse(profile.study_profile), emailVerified: Boolean(profile.email_verified),
         billing: allowance.access,
@@ -675,7 +675,13 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       };
       if (routes[key]) {
         const result = await routes[key]();
-        const [status, data] = Array.isArray(result) ? result : [200, result];
+        let [status, data] = Array.isArray(result) ? result : [200, result];
+        /* A school kept on one computer (School Box): people added there join at once, and no code is sent. */
+        if (options.joinNow && ["POST invites", "POST import-staff"].includes(key)) {
+          const invited = data.token ? [{ email: data.invite.email, token: data.token }] : (data.invites ?? []).map(i => ({ email: i.email, token: i.code }));
+          for (const person of invited) await options.joinNow(person, schoolCore.acceptInvite);
+          data = data.token ? { joined: true } : data.invites ? { ...data, invites: [], joined: true } : data;
+        }
         json(response, status, data);
         return;
       }
