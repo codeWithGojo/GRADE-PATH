@@ -3,11 +3,12 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: redesign, and a hard question batch (25 Dec 2026)
-- **Branch:** `feat/phase-25-redesign`, cut from `main`. Committed, not pushed, not merged, not live. No database change.
+- **Branch:** `feat/phase-25-redesign`, cut from `main`. Merged (`main` = `08063c1`) and live on both sites since 25 Dec 2026. No database change.
 - **Done:** navy, blue and amber in place of red and black, with green, amber, red and blue kept for meaning; loading shapes in the student site, School management and Super Admin; School management's menu folds into groups with icons, and Super Admin's is grouped; a shorter student overview; favicon in Super Admin; copyright year; a 404 page for both sites; success and error messages everywhere, which follow the person if the line is out of sight; the logo, phone numbers and emails are links.
 - **Checked:** 458 site tests, 18 browser scripts, lint, build, smoke, contrast; light, dark, phone and PC pictures. School Box: its Windows tests passed; one server-start test timed out while other suites ran, and passed alone.
 - **Questions:** 290 new ones, all marked hard, inside the JAMB 2027 syllabus map: Mathematics 51, Physics 50, Use of English 44, Chemistry 36, Biology 32, Economics 23, Principles of Accounts 21, Geography 17, Commerce 16. The bank has 2,818 of 20,000, **0 approved, 0 published**, so students on the website don't see them yet.
-- **Exact next step:** the owner looks at the redesign and says whether to merge it; then a named teacher checks the new batches (`node scripts/qbank/review.mjs sheet mathematics maths.csv`).
+- **After release:** the GitHub checks passed. Live: 6 style and icon files match, and 9 pages at 390 and 1280 px open with no errors, the 404 pages among them. Not checked live: signed-in screens. The Windows apps don't have this yet.
+- **Exact next step:** a named teacher checks the new batches (`node scripts/qbank/review.mjs sheet mathematics maths.csv`).
 - **Open question:** GradePath's own public email and phone, for the footers (`CONTACT` in `workspace-kit.js`); nothing shows until they are given.
 
 ## Earlier checkpoint: starting a school without getting stuck (25 Dec 2026)

@@ -7,7 +7,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 
 | Item | Status | Where |
 |---|---|---|
-| Phase 25: redesign, loading shapes, messages, 404 pages, contact links | Built and tested on `feat/phase-25-redesign`; not merged, not live | `DESIGN.md`, `docs/DESIGN.md` |
+| Phase 25: redesign, loading shapes, messages, 404 pages, contact links | Merged and live since 25 Dec 2026; not in the Windows apps yet | `DESIGN.md`, `docs/DESIGN.md` |
 | Phase 1: audit and plan | Done | `docs/ERP_AUDIT_AND_PLAN.md` |
 | Phase 2: roles, campuses, departments, modules, activity log | Done, merged and live; migrations 014 and 015 in production since 23 Dec; school accounts still off | `docs/ROLES_AND_CAMPUSES.md` |
 | Phase 3a: programmes, courses, semesters, CGPA, own names | Done, merged and live since 24 Dec (migration 016); school accounts still off | `docs/PROGRAMMES_AND_COURSES.md` |
