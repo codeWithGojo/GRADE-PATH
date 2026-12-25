@@ -7,6 +7,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 
 | Item | Status | Where |
 |---|---|---|
+| Phase 25: redesign, loading shapes, messages, 404 pages, contact links | Built and tested on `feat/phase-25-redesign`; not merged, not live | `DESIGN.md`, `docs/DESIGN.md` |
 | Phase 1: audit and plan | Done | `docs/ERP_AUDIT_AND_PLAN.md` |
 | Phase 2: roles, campuses, departments, modules, activity log | Done, merged and live; migrations 014 and 015 in production since 23 Dec; school accounts still off | `docs/ROLES_AND_CAMPUSES.md` |
 | Phase 3a: programmes, courses, semesters, CGPA, own names | Done, merged and live since 24 Dec (migration 016); school accounts still off | `docs/PROGRAMMES_AND_COURSES.md` |
@@ -114,7 +115,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Shorter homepage + More tools grid | Done | Order: hero, paths, grades, practice/CBT, planner, More tools, CTA. Pricing not added (Phase 2, needs your copy sign-off). |
 | Lighter hero image on mobile | Done | Canvas drawn at 1x on phones (¼ of the pixels) |
 | Live mini GPA calculator in hero | Done | `#lp-mini-gpa`, `core.miniGpa`, `test/landing-mini-gpa.test.mjs` |
-| JAMB question bank, 800 per subject in 25 subjects | Partial (`feat/jamb-question-bank`) | 2,528 written, 0 approved. In School Box as drafts (`feat/school-box-question-bank`). `GradePath-Question-Bank/reports/tracker.md` |
+| JAMB question bank, 800 per subject in 25 subjects | Partial (`feat/jamb-question-bank`) | 2,818 written, 0 approved. In School Box as drafts (`feat/school-box-question-bank`). `GradePath-Question-Bank/reports/tracker.md` |
 
 ## Site redesign (owner request, 17 Dec, `feat/site-redesign`)
 

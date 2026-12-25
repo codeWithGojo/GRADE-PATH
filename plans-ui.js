@@ -52,8 +52,8 @@
     history.replaceState(null, "", location.pathname);
     const note = document.getElementById("global-status");
     note.hidden = false;
-    try { const r = await api(saved.path + "/verify", "POST", { reference }); note.textContent = r.status === "paid" ? "Payment confirmed. Your plan is active." : r.status === "failed" ? "That payment failed. Your plan hasn't changed." : "We haven't received that payment yet. Check again from your plan."; }
-    catch (error) { note.textContent = error.message; }
+    try { const r = await api(saved.path + "/verify", "POST", { reference }); note.dataset.tone = r.status === "paid" ? "success" : r.status === "failed" ? "error" : "info"; note.textContent = r.status === "paid" ? "Payment confirmed. Your plan is active." : r.status === "failed" ? "That payment failed. Your plan hasn't changed." : "We haven't received that payment yet. Check again from your plan."; }
+    catch (error) { note.dataset.tone = "error"; note.textContent = error.message; }
   }
   window.addEventListener("gradepath-session", event => { if (event.detail?.account) returned(); }, { once: true });
 
@@ -86,7 +86,7 @@
   }
   async function orgPeople(panel, o, reload) {
     const [{ members }, d] = await Promise.all([api("/organisations/" + o.id + "/people"), api("/organisations/" + o.id + "/dashboard")]), line = status(), codes = h("div", {}), name = id => d.campuses.find(c => c.schoolId === id)?.name || "Former campus";
-    panel.append(line.el, table([["Person", m => m.email], ["Role", m => tag(m.role)], ["Sees", m => m.allCampuses ? "Every campus" : m.campuses.map(name).join(", ")], ["", m => d.role === "owner" && m.role !== "owner" ? button("Remove", e => act(line, () => api("/organisations/" + o.id + "/people/" + m.userId + "/remove", "POST"), "Removed.", e.currentTarget).then(ok => ok && reload()), "quiet") : ""]], members, { caption: "People" }));
+    panel.append(line.el, table([["Person", m => K.email(m.email)], ["Role", m => tag(m.role)], ["Sees", m => m.allCampuses ? "Every campus" : m.campuses.map(name).join(", ")], ["", m => d.role === "owner" && m.role !== "owner" ? button("Remove", e => act(line, () => api("/organisations/" + o.id + "/people/" + m.userId + "/remove", "POST"), "Removed.", e.currentTarget).then(ok => ok && reload()), "quiet") : ""]], members, { caption: "People" }));
     if (d.role === "owner") panel.append(more("Invite someone", form({ submit: "Get an invite code", done: "", fields: [{ name: "email", label: "Email", type: "email", required: true }, { name: "role", label: "Role", type: "select", options: [["viewer", "Viewer: sees totals"], ["admin", "Admin: adds campuses and pays"]] }, { name: "campuses", label: "Limit a viewer to these campuses", type: "select", multiple: true, options: d.campuses.map(c => [c.schoolId, c.name]), hint: "Choose none for every campus" }], onsubmit: async v => { const r = await api("/organisations/" + o.id + "/people", "POST", v); codes.replaceChildren(K.secret("Invite code for " + r.email, r.code, "They sign in with that email and enter the code here. Works once.")); } }), codes));
   }
   K.onPage("schools", loadOrganisations);
@@ -125,7 +125,7 @@
     if (!list.length) panel.append(h("p", { className: "empty" }, "No centres yet."));
     for (const c of list) {
       const note = h("input", { type: "text", maxLength: 500, "aria-label": "Note to " + c.name, placeholder: "Reason (needed to refuse or suspend)" }), go = (next, done) => e => act(line, () => api("/platform/centres/" + c.id, "POST", { status: next, note: note.value }), done, e.currentTarget).then(ok => ok && reload());
-      panel.append(more(c.name + " · " + (c.state || "No state") + " · " + words(c.status), table([["Detail", r => r[0]], ["", r => r[1]]], [["Address", [c.address, c.city, c.state].filter(Boolean).join(", ") || "–"], ["Contact", [c.contactName, c.phone, c.email].filter(Boolean).join(" · ") || "–"], ["Registration number", c.registrationNo || "–"], ["Owner", c.ownerEmail], ["Labs and bookings", c.labs + " labs, " + c.bookings + " bookings"], ["Last note", c.reviewNote || "–"]], { caption: "Centre details" }),
+      panel.append(more(c.name + " · " + (c.state || "No state") + " · " + words(c.status), table([["Detail", r => r[0]], ["", r => r[1]]], [["Address", [c.address, c.city, c.state].filter(Boolean).join(", ") || "–"], ["Contact", K.reach(c.contactName, c.phone, c.email)], ["Registration number", c.registrationNo || "–"], ["Owner", c.ownerEmail], ["Labs and bookings", c.labs + " labs, " + c.bookings + " bookings"], ["Last note", c.reviewNote || "–"]], { caption: "Centre details" }),
         h("div", { className: "actions" }, note, c.status === "pending" ? [button("Approve", go("approved", "Approved."), "primary"), button("Refuse", go("rejected", "Refused."))] : c.status === "approved" ? button("Suspend", go("suspended", "Suspended.")) : c.status === "suspended" ? button("Reactivate", go("approved", "Reactivated."), "primary") : h("span", { className: "help" }, "Waiting for the centre to send its details."))));
     }
   }

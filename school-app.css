@@ -1,15 +1,13 @@
-/* GradePath School Box online. The same quiet, neutral look as School Box for Windows (school-box/public/theme.css): ink for actions,
-   and the school's own colour only for its badge and the page you are on. Loaded after tokens.css and styles.css. */
+/* GradePath School Box online. Colours mean what tokens.css says they mean; the school's own colour is only for its badge and the
+   page you are on, so a school with a red badge never looks like an error. Loaded after tokens.css and styles.css. */
 :root, :root[data-mode] {
   --font-display: "Inter", system-ui, "Segoe UI", sans-serif;
-  --bg: #f5f5f6; --surface: #fff; --surface-2: #f0f0f2; --surface-sunk: #e6e6ea; --line: #e2e2e6; --line-strong: #8b8b96; --ink: #1b1b1f; --ink-2: #3c3c44; --muted: #5f5f6a;
-  --accent: #1f1f24; --accent-hover: #35353c; --accent-active: #000; --accent-ink: #1b1b1f; --on-accent: #fff; --accent-soft: #f0f0f2; --accent-soft-2: #d9d9df; --focus: #1b1b1f; --good: #146c43; --bad: #b00d27; --warn: #7a4d00;
-  --brand: #c8102e; --brand-ink: #b00d27; --radius-lg: 12px;
+  --accent: #1f4fd1; --accent-hover: #1a43b3; --accent-active: #153690; --accent-ink: #1a43b3; --accent-soft: #eef3ff; --accent-soft-2: #dbe5ff; --focus: #1f4fd1;
+  --brand: #1f4fd1; --brand-ink: #1a43b3;
 }
 :root[data-theme="dark"], :root[data-theme="dark"][data-mode] {
-  --bg: #151619; --surface: #1d1e22; --surface-2: #26282d; --surface-sunk: #31333a; --line: #303239; --line-strong: #7b7e89; --ink: #ededf0; --ink-2: #cfd0d6; --muted: #a5a7b1;
-  --accent: #ededf0; --accent-hover: #fff; --accent-active: #fff; --accent-ink: #ededf0; --on-accent: #1b1b1f; --accent-soft: #26282d; --accent-soft-2: #3a3d45; --focus: #ededf0; --good: #7fd6a4; --bad: #ff93a1; --warn: #f0c36a;
-  --brand: #e5405a; --brand-ink: #ff8c9b;
+  --accent: #3568e8; --accent-hover: #4a79ee; --accent-active: #1f4fd1; --accent-ink: #93b4ff; --accent-soft: #172a4d; --accent-soft-2: #213a68; --focus: #93b4ff;
+  --brand: #7aa2ff; --brand-ink: #93b4ff;
 }
 body.sb { background: var(--bg); }
 .sb-off { display: none !important; }
@@ -21,28 +19,34 @@ body.sb { background: var(--bg); }
 #sb-gate { min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; }
 .sb-gate-box { width: min(100%, 420px); padding: 32px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
 .sb-gate-box .ws-fields { grid-template-columns: 1fr; } .sb-gate-box > * + * { margin-top: 16px; }
-.sb-mark { display: flex; align-items: center; gap: 12px; font-weight: 600; } .sb-mark span { font-weight: 400; color: var(--muted); }
+.sb-mark { display: flex; } .sb-mark a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 600; color: var(--ink) !important; text-decoration: none; } .sb-mark a:hover { text-decoration: underline; } .sb-mark span { font-weight: 400; color: var(--muted); }
 
 /* Frame */
 #sb-app { min-height: 100dvh; }
 .sb-rail { background: var(--surface); border-right: 1px solid var(--line); }
-.sb-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.sb-brand { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 44px; color: inherit; text-decoration: none; } .sb-brand:hover strong { text-decoration: underline; }
 .sb-brand .school-badge, .sb-brand img { width: 38px; height: 38px; object-fit: contain; flex: none; border-radius: 8px; }
 .sb-brand div { display: grid; min-width: 0; line-height: 1.25; } .sb-brand strong { overflow-wrap: anywhere; } .sb-brand span { font-size: var(--text-sm); color: var(--muted); }
 #sb-side > .field { margin: 0 0 16px; }
-#sb-nav { display: grid; gap: 16px; align-content: start; }
-.sb-group { display: grid; gap: 1px; } .sb-group > p { margin: 0 0 4px; padding: 0 12px; font-size: var(--text-sm); font-weight: 600; color: var(--muted); }
+/* The menu shows headings; the one you are in is open. About forty pages never stand in one list. */
+#sb-nav { display: grid; gap: 4px; align-content: start; }
+.sb-group { display: grid; } .sb-group > button { display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 8px; background: none; color: var(--ink-2); font-size: 1rem; font-weight: 500; text-align: left; }
+.sb-group > button:hover { background: var(--surface-2); color: var(--ink); } .sb-group > button > svg { flex: none; color: var(--muted); } .sb-group[data-here] > button { color: var(--ink); font-weight: 600; } .sb-group[data-here] > button > svg { color: var(--brand-ink); }
+.sb-group > button::after { content: ""; flex: none; width: 8px; height: 8px; margin: 0 4px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-2px, -2px); } .sb-group > button > .sb-name { flex: 1; } .sb-group > button[aria-expanded="true"]::after { transform: rotate(225deg) translate(-2px, -2px); } .sb-group > button > .sb-count { margin: 0; }
+.sb-group > button[aria-expanded="false"] + div { display: none; } .sb-group > div { display: grid; gap: 1px; margin: 0 0 8px 16px; padding-left: 12px; border-left: 1px solid var(--line); }
 #sb-nav a { display: flex; align-items: center; min-height: 36px; padding: 8px 12px; border-radius: 8px; color: var(--ink-2); font-size: 1rem; text-decoration: none; }
 #sb-nav a:hover { background: var(--surface-2); color: var(--ink); }
-#sb-nav a[aria-current="page"] { background: var(--surface-2); color: var(--ink); font-weight: 600; box-shadow: inset 3px 0 0 var(--brand); }
+#sb-nav a[aria-current="page"] { background: var(--accent-soft); color: var(--ink); font-weight: 600; box-shadow: inset 3px 0 0 var(--brand); }
+@media (prefers-reduced-motion: no-preference) { .sb-group > button::after { transition: transform .18s ease-out; } }
 #sb-settings { display: flex; width: 100%; justify-content: flex-start; gap: 12px; margin-bottom: 24px; } #sb-settings[data-open] { background: var(--surface-2); }
 .sb-settings { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line); } .sb-settings li { padding: 16px 0; border-bottom: 1px solid var(--line); } .sb-settings a { font-weight: 600; }
 .sb-foot { margin-top: 24px; padding: 16px 12px 0; border-top: 1px solid var(--line); font-size: var(--text-sm); overflow-wrap: anywhere; }
 .sb-foot-links { display: grid; justify-items: start; margin-top: 8px; } .sb-foot-links > * { min-height: 36px; padding: 8px 0; font-size: var(--text-sm); font-weight: 500; color: var(--ink-2); text-decoration: none; display: inline-flex; align-items: center; }
 .sb-foot-links > *:hover { color: var(--ink); text-decoration: underline; }
 .sb main { min-width: 0; padding: 32px clamp(16px, 3vw, 48px) 64px; max-width: 1240px; }
+.sb-foot .copyright { margin-top: 8px; } .sb-gate-box .copyright { padding-top: 16px; border-top: 1px solid var(--line); }
 #sb-crumb { margin: 0; font-size: var(--text-sm); color: var(--muted); } #sb-crumb:empty { display: none; } #sb-crumb + #sb-title { margin-top: 4px; }
-@media (pointer: coarse) { #sb-nav a, .sb-foot-links > * { min-height: 48px; } }
+@media (pointer: coarse) { #sb-nav a, .sb-group > button, .sb-foot-links > * { min-height: 48px; } }
 .sb main > * + *, #schools > section { margin-top: 16px; } #schools > section:first-child { margin-top: 0; }
 #sb-menu { display: none; }
 @media (min-width: 900px) {

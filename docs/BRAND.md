@@ -29,7 +29,7 @@ All of them, and the logos inside the pages, come from one drawing in `scripts/b
 | Warm white | `#F8F7F3` | Logo on dark |
 | Slate | `#667085` | Supporting text beside the logo, never the logo |
 
-These are logo colours. The app's own red, black and white theme is unchanged.
+These are logo colours. The study site and School management use navy, blue and amber, which match them (`tokens.css`).
 
 ## Rules
 

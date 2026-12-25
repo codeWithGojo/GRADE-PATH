@@ -223,8 +223,8 @@
     const ctx = canvas.getContext("2d");
     if (!ctx) return null;
     const display = "Fraunces, Georgia, serif", body = "Inter, system-ui, sans-serif";
-    ctx.fillStyle = "#0b0b0c"; ctx.fillRect(0, 0, 1080, 1920);
-    ctx.fillStyle = "#c8102e"; ctx.fillRect(0, 0, 1080, 18);
+    ctx.fillStyle = "#0f1b2d"; ctx.fillRect(0, 0, 1080, 1920);
+    ctx.fillStyle = "#4d7df0"; ctx.fillRect(0, 0, 1080, 18);
     ctx.fillStyle = "#ff6b7c"; ctx.font = "700 44px " + body; ctx.fillText(card.kicker, 90, 170);
     ctx.fillStyle = "#f5f2ec"; ctx.font = "500 78px " + display; ctx.fillText(card.title, 90, 330, 900);
     ctx.fillStyle = "#ffffff"; ctx.font = "500 190px " + display; ctx.fillText(card.headline, 90, 560, 900);
@@ -233,7 +233,7 @@
       ctx.fillStyle = "#b1aca4"; ctx.font = "500 40px " + body; ctx.fillText(bar.name, 90, y, 640);
       ctx.fillStyle = "#f5f2ec"; ctx.textAlign = "right"; ctx.fillText(bar.text, 990, y); ctx.textAlign = "left";
       ctx.fillStyle = "#262529"; ctx.fillRect(90, y + 28, 900, 26);
-      ctx.fillStyle = "#c8102e"; ctx.fillRect(90, y + 28, Math.round(900 * Math.max(0, Math.min(100, bar.value)) / 100), 26);
+      ctx.fillStyle = "#4d7df0"; ctx.fillRect(90, y + 28, Math.round(900 * Math.max(0, Math.min(100, bar.value)) / 100), 26);
       y += 150;
     }
     ctx.fillStyle = "#f5f2ec"; ctx.font = "500 52px " + display;

@@ -2,7 +2,7 @@
 // Run: node scripts/e2e-design.mjs [screenshot-folder]
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { base, call, person, open, shot, settle, tab, step, overflow, send, finish } from "./e2e-kit.mjs";
+import { base, call, person, open, shot, settle, tab, menuLink, step, overflow, send, finish } from "./e2e-kit.mjs";
 const owner = await person("owner@example.com"), post = async (path, body) => (await call(path, { method: "POST", body, cookie: owner.cookie })).data;
 const made = await post("/schools", { name: "Unity College", slug: "unity" }), at = "/schools/" + (made.school || made).id;
 const session = await post(at + "/sessions", { name: "2026/2027" }), term = await post(at + "/terms", { sessionId: (session.session || session).id, number: 1 });
@@ -26,7 +26,7 @@ assert.equal(await wrong.evaluate(e => document.getElementById(e.getAttribute("a
 await wrong.fill("Prize day"); assert.equal(await wrong.getAttribute("aria-invalid"), null); step("an error is written beside its field and goes when it is put right");
 
 await page.evaluate(() => { window.asked = 0; window.confirm = () => { window.asked++; return false; }; });
-await page.locator("#sb-nav").getByRole("link", { name: "Today", exact: true }).click(); await page.waitForFunction(() => window.asked === 1);
+await menuLink(page, "Today"); await page.waitForFunction(() => window.asked === 1);
 assert.equal(new URL(page.url()).hash, "#calendar"); assert.equal(await wrong.inputValue(), "Prize day");
 await page.evaluate(() => { window.confirm = () => true; }); await tab(page, "Today"); step("leaving with something unsaved asks first, and staying keeps it");
 

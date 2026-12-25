@@ -1,0 +1,1450 @@
+{
+ "subject": "Physics",
+ "batch": 3,
+ "passages": {},
+ "questions": [
+  {
+   "id": "PHY-1-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-1",
+   "topic": "Measurements and units",
+   "subtopic": "Dimensions",
+   "question": "The product of pressure and volume divided by time has the same dimensions as",
+   "options": {
+    "A": "power",
+    "B": "work",
+    "C": "force",
+    "D": "momentum"
+   },
+   "correct_answer": "A",
+   "explanation": "Pressure times volume has the dimensions of work, since (N m⁻²)(m³) = N m. Dividing work by time gives joules per second, which is power.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Identify a quantity from its dimensions",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: MEASUREMENTS AND UNITS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-1-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-1",
+   "topic": "Measurements and units",
+   "subtopic": "Micrometer screw gauge",
+   "question": "A micrometer screw gauge of pitch 0.5 mm has 50 divisions on its thimble and a zero error of +0.03 mm. The sleeve reads 5.5 mm and the 28th thimble division is in line. Find the true diameter of the wire.",
+   "options": {
+    "A": "5.81 mm",
+    "B": "5.78 mm",
+    "C": "5.75 mm",
+    "D": "5.25 mm"
+   },
+   "correct_answer": "C",
+   "explanation": "Each thimble division is 0.01 mm, so the gauge reads 5.5 + 0.28 = 5.78 mm. A positive zero error is taken away: 5.78 - 0.03 = 5.75 mm.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Correct a reading for zero error",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: MEASUREMENTS AND UNITS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-2-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-2",
+   "topic": "Scalars and vectors",
+   "subtopic": "Resultant of two forces",
+   "question": "Two forces of 3P and 5P have a resultant of 7P. Find the angle between the two forces.",
+   "options": {
+    "A": "120°",
+    "B": "60°",
+    "C": "30°",
+    "D": "90°"
+   },
+   "correct_answer": "B",
+   "explanation": "R² = A² + B² + 2AB cos θ gives 49 = 9 + 25 + 30 cos θ, so cos θ = 1/2 and θ = 60°. Using a minus sign, as in the cosine rule for the triangle, gives 120°.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the angle between two forces",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Scalars and Vectors (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "acos((49-34)/30)"
+   }
+  },
+  {
+   "id": "PHY-2-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-2",
+   "topic": "Scalars and vectors",
+   "subtopic": "Relative velocity",
+   "question": "A boat can travel at 5 m s⁻¹ in still water. It must cross a river 120 m wide, flowing at 3 m s⁻¹, and land directly opposite its starting point. How long does the crossing take?",
+   "options": {
+    "A": "24 s",
+    "B": "30 s",
+    "C": "40 s",
+    "D": "15 s"
+   },
+   "correct_answer": "B",
+   "explanation": "The boat must head upstream so that part of its velocity cancels the current. The velocity across is √(5² - 3²) = 4 m s⁻¹, and 120 ÷ 4 = 30 s. The time of 24 s is for heading straight across and being carried downstream.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the time to cross a river straight",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Scalars and Vectors (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "120/sqrt(25-9)"
+   }
+  },
+  {
+   "id": "PHY-3-0010",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Free fall",
+   "question": "A stone is dropped from a height of 45 m. A second stone is thrown vertically downwards from the same point 1 s later, and both reach the ground together. Find the initial speed of the second stone. [g = 10 m s⁻²]",
+   "options": {
+    "A": "15.0 m s⁻¹",
+    "B": "22.5 m s⁻¹",
+    "C": "10.0 m s⁻¹",
+    "D": "12.5 m s⁻¹"
+   },
+   "correct_answer": "D",
+   "explanation": "The first stone takes √(2 × 45 ÷ 10) = 3 s, so the second has 2 s. From 45 = 2u + ½ × 10 × 2², u = 25 ÷ 2 = 12.5 m s⁻¹.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Compare two bodies that land together",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(45-5*4)/2"
+   }
+  },
+  {
+   "id": "PHY-3-0011",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Projectiles",
+   "question": "The greatest height reached by a projectile is equal to its horizontal range. Find the angle of projection to the nearest degree.",
+   "options": {
+    "A": "45°",
+    "B": "63°",
+    "C": "76°",
+    "D": "14°"
+   },
+   "correct_answer": "C",
+   "explanation": "H = u² sin² θ/2g and R = 2u² sin θ cos θ/g, so H/R = tan θ/4. With H = R, tan θ = 4 and θ = 76°.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Link the greatest height and the range",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "atan(4)"
+   }
+  },
+  {
+   "id": "PHY-3-0012",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Uniform acceleration",
+   "question": "A body starts from rest with uniform acceleration and covers 27 m in the fifth second of its motion. Find the total distance it covers in the first five seconds.",
+   "options": {
+    "A": "75 m",
+    "B": "135 m",
+    "C": "54 m",
+    "D": "150 m"
+   },
+   "correct_answer": "A",
+   "explanation": "The distance in the fifth second is ½a(5² - 4²) = 4.5a, so a = 6 m s⁻². In five seconds the body covers ½ × 6 × 25 = 75 m.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Use the distance covered in one particular second",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.5*(27/4.5)*25"
+   }
+  },
+  {
+   "id": "PHY-3-0013",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Circular motion",
+   "question": "A 0.5 kg mass on a string of length 0.8 m moves in a vertical circle. Its speed at the lowest point is 6 m s⁻¹. Find the tension in the string at that point. [g = 10 m s⁻²]",
+   "options": {
+    "A": "22.5 N",
+    "B": "27.5 N",
+    "C": "17.5 N",
+    "D": "5.0 N"
+   },
+   "correct_answer": "B",
+   "explanation": "At the lowest point the tension supports the weight and also provides the centripetal force: T = mv²/r + mg = 22.5 + 5 = 27.5 N. Taking the weight away gives the tension at the top for the same speed.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a tension at the lowest point of a vertical circle",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.5*36/0.8+5"
+   }
+  },
+  {
+   "id": "PHY-4-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-4",
+   "topic": "Gravitational field",
+   "subtopic": "Variation of gravity",
+   "question": "A body weighs 800 N on the surface of the earth, which has radius R. What is its weight at a height 3R above the surface?",
+   "options": {
+    "A": "200 N",
+    "B": "89 N",
+    "C": "267 N",
+    "D": "50 N"
+   },
+   "correct_answer": "D",
+   "explanation": "Its distance from the centre of the earth is R + 3R = 4R, so its weight is 800 ÷ 4² = 50 N. Using 3R, the height above the surface, gives 89 N.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a weight at a height above the earth",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Gravitational field (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "800/16"
+   }
+  },
+  {
+   "id": "PHY-4-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-4",
+   "topic": "Gravitational field",
+   "subtopic": "Escape velocity",
+   "question": "The escape velocity from a planet is v. What is the escape velocity from another planet that has twice the mass and half the radius?",
+   "options": {
+    "A": "4v",
+    "B": "v",
+    "C": "2v",
+    "D": "$\\sqrt{2}$v"
+   },
+   "correct_answer": "C",
+   "explanation": "Escape velocity is √(2GM/R). Doubling M and halving R makes M/R four times as large, and the square root of 4 is 2.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Compare the escape velocities of two planets",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Gravitational field (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-5-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-5",
+   "topic": "Equilibrium of forces",
+   "subtopic": "Principle of moments",
+   "question": "A uniform rod AB, 5 m long and of weight 40 N, is pivoted 1 m from A. What weight must be hung at A to keep it horizontal?",
+   "options": {
+    "A": "100 N",
+    "B": "60 N",
+    "C": "24 N",
+    "D": "40 N"
+   },
+   "correct_answer": "B",
+   "explanation": "The weight of the rod acts at its centre, 2.5 m from A and so 1.5 m from the pivot. W × 1 = 40 × 1.5, which gives W = 60 N.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Balance a uniform rod on an off-centre pivot",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Equilibrium of Forces (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "40*1.5/1"
+   }
+  },
+  {
+   "id": "PHY-6-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-6",
+   "topic": "Work, energy and power",
+   "subtopic": "Conservation of energy and momentum",
+   "question": "A bullet of mass 0.02 kg moving at 400 m s⁻¹ embeds itself in a suspended block of mass 1.98 kg. To what height does the block rise? [g = 10 m s⁻²]",
+   "options": {
+    "A": "1.6 m",
+    "B": "0.8 m",
+    "C": "80.0 m",
+    "D": "0.4 m"
+   },
+   "correct_answer": "B",
+   "explanation": "Momentum is conserved in the collision: v = 0.02 × 400 ÷ 2 = 4 m s⁻¹. Then v² = 2gh gives h = 16 ÷ 20 = 0.8 m. Kinetic energy cannot be used through the collision because most of it is lost as heat; doing so gives 80 m.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Combine momentum and energy in a ballistic pendulum",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Work, Energy and Power (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(0.02*400/2)**2/20"
+   }
+  },
+  {
+   "id": "PHY-6-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-6",
+   "topic": "Work, energy and power",
+   "subtopic": "Power and efficiency",
+   "question": "A pump raises 200 kg of water per minute through 12 m and delivers it at 10 m s⁻¹. If its efficiency is 80%, find the power supplied to it. [g = 10 m s⁻²]",
+   "options": {
+    "A": "708 W",
+    "B": "567 W",
+    "C": "500 W",
+    "D": "453 W"
+   },
+   "correct_answer": "A",
+   "explanation": "Each minute the water gains 200 × 10 × 12 + ½ × 200 × 10² = 34,000 J, which is 567 W. The power supplied is 567 ÷ 0.8 = 708 W. Leaving out the kinetic energy gives 500 W.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the input power of a pump",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Work, Energy and Power (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "200*(120+50)/60/0.8"
+   }
+  },
+  {
+   "id": "PHY-7-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-7",
+   "topic": "Friction",
+   "subtopic": "Motion on a rough slope",
+   "question": "A block slides down a plane inclined at 30° to the horizontal. If the coefficient of kinetic friction is 0.25, find its acceleration. [g = 10 m s⁻²]",
+   "options": {
+    "A": "2.83 m s⁻²",
+    "B": "5.00 m s⁻²",
+    "C": "7.17 m s⁻²",
+    "D": "2.17 m s⁻²"
+   },
+   "correct_answer": "A",
+   "explanation": "The acceleration is g(sin 30° - μ cos 30°) = 10(0.500 - 0.217) = 2.83 m s⁻². The mass cancels. Adding the friction term gives 7.17, and leaving it out gives 5.00.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find an acceleration down a rough incline",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Friction (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "10*(sin(30)-0.25*cos(30))"
+   }
+  },
+  {
+   "id": "PHY-8-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-8",
+   "topic": "Simple machines",
+   "subtopic": "Screw jack",
+   "question": "A screw jack of pitch 4 mm is turned by an arm 14 cm long. If its efficiency is 40%, what effort raises a load of 4,400 N? [π = 22/7]",
+   "options": {
+    "A": "20 N",
+    "B": "50 N",
+    "C": "125 N",
+    "D": "80 N"
+   },
+   "correct_answer": "B",
+   "explanation": "The velocity ratio is 2πa/p = 2 × 22/7 × 140 ÷ 4 = 220. The mechanical advantage is 0.4 × 220 = 88, and 4,400 ÷ 88 = 50 N. An effort of 20 N would need a perfect machine.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the effort for a screw of known efficiency",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Simple Machines (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "4400/(0.4*2*22/7*140/4)"
+   }
+  },
+  {
+   "id": "PHY-9-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-9",
+   "topic": "Elasticity",
+   "subtopic": "Work done in stretching",
+   "question": "A spring has a force constant of 200 N m⁻¹. How much work is done in increasing its extension from 5 cm to 10 cm?",
+   "options": {
+    "A": "0.25 J",
+    "B": "0.75 J",
+    "C": "1.00 J",
+    "D": "1.50 J"
+   },
+   "correct_answer": "B",
+   "explanation": "Work done is ½k(e₂² - e₁²) = 100 × (0.0100 - 0.0025) = 0.75 J. Squaring the difference of 5 cm instead gives the wrong 0.25 J.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the work done between two extensions",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Elasticity (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.5*200*(0.1**2-0.05**2)"
+   }
+  },
+  {
+   "id": "PHY-9-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-9",
+   "topic": "Elasticity",
+   "subtopic": "Combinations of springs",
+   "question": "Two identical light springs side by side share a load and each extends by e. If they are joined end to end and carry the same load, the total extension is",
+   "options": {
+    "A": "2e",
+    "B": "e/2",
+    "C": "4e",
+    "D": "e/4"
+   },
+   "correct_answer": "C",
+   "explanation": "Side by side, each spring carries half the load and extends by e. End to end, each carries the whole load and extends by 2e, so together they extend by 4e.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Compare springs in series and in parallel",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Elasticity (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-10-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-10",
+   "topic": "Pressure",
+   "subtopic": "Atmospheric pressure",
+   "question": "A mercury barometer reads 76 cm at the foot of a hill and 70 cm at the top. Find the height of the hill, taking the density of air as constant. [Density of mercury = 13,600 kg m⁻³, density of air = 1.25 kg m⁻³]",
+   "options": {
+    "A": "653 m",
+    "B": "6,528 m",
+    "C": "762 m",
+    "D": "827 m"
+   },
+   "correct_answer": "A",
+   "explanation": "The pressure difference of 6 cm of mercury equals that of the column of air: 0.06 × 13,600 = h × 1.25, so h = 653 m. Only the difference counts, not either reading alone.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Estimate a height from two barometer readings",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Pressure (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.06*13600/1.25"
+   }
+  },
+  {
+   "id": "PHY-11-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-11",
+   "topic": "Liquids at rest",
+   "subtopic": "Floating bodies",
+   "question": "A block floats in water with 3/5 of its volume submerged and in an oil with 3/4 of its volume submerged. Find the density of the oil. [Density of water = 1,000 kg m⁻³]",
+   "options": {
+    "A": "800 kg m⁻³",
+    "B": "600 kg m⁻³",
+    "C": "1,250 kg m⁻³",
+    "D": "450 kg m⁻³"
+   },
+   "correct_answer": "A",
+   "explanation": "The upthrust equals the same weight in both liquids: 1,000 × 3/5 = ρ × 3/4, so ρ = 800 kg m⁻³. The figure 600 is the density of the block.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Compare two liquids using one floating body",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Liquids At Rest (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1000*(3/5)/(3/4)"
+   }
+  },
+  {
+   "id": "PHY-11-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-11",
+   "topic": "Liquids at rest",
+   "subtopic": "Archimedes' principle",
+   "question": "A solid weighs 10.0 N in air, 8.0 N in water and 7.5 N in another liquid. Find the relative density of the liquid.",
+   "options": {
+    "A": "1.25",
+    "B": "0.80",
+    "C": "4.00",
+    "D": "5.00"
+   },
+   "correct_answer": "A",
+   "explanation": "The relative density of the liquid is its upthrust divided by the upthrust in water: 2.5 ÷ 2.0 = 1.25. The figure 5.00 is the relative density of the solid.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the relative density of a liquid",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Liquids At Rest (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(10-7.5)/(10-8)"
+   }
+  },
+  {
+   "id": "PHY-12-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-12",
+   "topic": "Temperature and its measurement",
+   "subtopic": "Faulty thermometers",
+   "question": "A faulty thermometer reads 2° in melting ice and 97° in steam at standard pressure. What is the true temperature when it reads 59°?",
+   "options": {
+    "A": "57 °C",
+    "B": "59 °C",
+    "C": "60 °C",
+    "D": "62 °C"
+   },
+   "correct_answer": "C",
+   "explanation": "The fundamental interval has 97 - 2 = 95 divisions. The true temperature is (59 - 2) ÷ 95 × 100 = 60 °C. Taking away the 2 without allowing for the short interval gives 57 °C.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Correct the reading of a badly marked thermometer",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Temperature and Its Measurement (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(59-2)/(97-2)*100"
+   }
+  },
+  {
+   "id": "PHY-13-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-13",
+   "topic": "Thermal expansion",
+   "subtopic": "Apparent expansion",
+   "question": "A glass flask is filled with 500 cm³ of mercury at 20 °C and heated to 80 °C. Find the volume of mercury that overflows. [Cubic expansivity of mercury = 1.8 × 10⁻⁴ K⁻¹, linear expansivity of glass = 1.0 × 10⁻⁵ K⁻¹]",
+   "options": {
+    "A": "5.4 cm³",
+    "B": "5.1 cm³",
+    "C": "4.5 cm³",
+    "D": "0.9 cm³"
+   },
+   "correct_answer": "C",
+   "explanation": "The cubic expansivity of the glass is 3 × 10⁻⁵ K⁻¹, so the apparent expansivity is 1.5 × 10⁻⁴ K⁻¹. The overflow is 500 × 1.5 × 10⁻⁴ × 60 = 4.5 cm³. Using the linear value for the glass gives 5.1.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the volume of liquid that overflows",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Thermal Expansion (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "500*(1.8e-4-3e-5)*60"
+   }
+  },
+  {
+   "id": "PHY-14-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-14",
+   "topic": "Gas laws",
+   "subtopic": "General gas law",
+   "question": "An air bubble of volume 2.0 cm³ is released 20 m below the surface of a lake, where the temperature is 7 °C. Find its volume just below the surface, where the temperature is 27 °C. [Atmospheric pressure = 10 m of water]",
+   "options": {
+    "A": "6.0 cm³",
+    "B": "6.4 cm³",
+    "C": "5.6 cm³",
+    "D": "4.3 cm³"
+   },
+   "correct_answer": "B",
+   "explanation": "The pressure falls from 30 m to 10 m of water and the temperature rises from 280 K to 300 K. The volume is 2.0 × 3 × 300/280 = 6.4 cm³. Forgetting the atmosphere gives 4.3.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Follow a bubble through changes of pressure and temperature",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Gas Laws (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2*(30/10)*(300/280)"
+   }
+  },
+  {
+   "id": "PHY-14-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-14",
+   "topic": "Gas laws",
+   "subtopic": "Mixing gases",
+   "question": "A 2 litre vessel holds a gas at 3 atm and a 3 litre vessel holds the same gas at 1 atm. They are joined by a narrow tube at constant temperature. Find the final pressure.",
+   "options": {
+    "A": "2.0 atm",
+    "B": "4.0 atm",
+    "C": "1.2 atm",
+    "D": "1.8 atm"
+   },
+   "correct_answer": "D",
+   "explanation": "At constant temperature the products of pressure and volume add: 3 × 2 + 1 × 3 = 9 = P × 5, so P = 1.8 atm. The plain average of 2.0 ignores the different volumes.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the pressure after two vessels are joined",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Gas Laws (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(3*2+1*3)/5"
+   }
+  },
+  {
+   "id": "PHY-16-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-16",
+   "topic": "Change of state",
+   "subtopic": "Method of mixtures with melting",
+   "question": "0.1 kg of ice at 0 °C is added to 0.4 kg of water at 60 °C in a container of negligible heat capacity. Find the final temperature. [Specific heat capacity of water = 4,200 J kg⁻¹ K⁻¹, specific latent heat of fusion of ice = 336,000 J kg⁻¹]",
+   "options": {
+    "A": "48 °C",
+    "B": "40 °C",
+    "C": "16 °C",
+    "D": "32 °C"
+   },
+   "correct_answer": "D",
+   "explanation": "Cooling the water to 0 °C would release 100,800 J. Melting the ice takes 33,600 J, leaving 67,200 J to warm 0.5 kg: 67,200 ÷ 2,100 = 32 °C. Forgetting the latent heat gives 48 °C.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a final temperature when ice melts",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Change of State (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(0.4*4200*60-0.1*336000)/(0.5*4200)"
+   }
+  },
+  {
+   "id": "PHY-16-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-16",
+   "topic": "Change of state",
+   "subtopic": "Heating and boiling",
+   "question": "A 2 kW heater warms 1.5 kg of water from 28 °C to boiling point and then boils away 0.5 kg of it. How long does this take, if no heat is lost? [Specific heat capacity of water = 4,200 J kg⁻¹ K⁻¹, specific latent heat of vaporization = 2.26 × 10⁶ J kg⁻¹]",
+   "options": {
+    "A": "3.8 minutes",
+    "B": "9.4 minutes",
+    "C": "32.0 minutes",
+    "D": "13.2 minutes"
+   },
+   "correct_answer": "D",
+   "explanation": "Heating takes 1.5 × 4,200 × 72 = 453,600 J and boiling takes 0.5 × 2.26 × 10⁶ = 1,130,000 J. The total of 1,583,600 J at 2,000 W takes 792 s, or 13.2 minutes.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the time to heat and partly boil away water",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Change of State (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(1.5*4200*72+0.5*2.26e6)/2000/60"
+   }
+  },
+  {
+   "id": "PHY-17-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-17",
+   "topic": "Vapours",
+   "subtopic": "Relative humidity",
+   "question": "The air temperature is 25 °C and the dew point is 10 °C. Find the relative humidity. [Saturated vapour pressure of water: 9.2 mmHg at 10 °C, 23.8 mmHg at 25 °C]",
+   "options": {
+    "A": "38.7%",
+    "B": "61.3%",
+    "C": "28.0%",
+    "D": "72.0%"
+   },
+   "correct_answer": "A",
+   "explanation": "Relative humidity is the saturated vapour pressure at the dew point over that at the air temperature: 9.2 ÷ 23.8 × 100 = 38.7%. The ratio of the two temperatures, 40%, has no meaning here.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find relative humidity from the dew point",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Vapours (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "9.2/23.8*100"
+   }
+  },
+  {
+   "id": "PHY-20-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-20",
+   "topic": "Waves",
+   "subtopic": "Progressive wave equation",
+   "question": "A progressive wave is given by y = 0.5 sin(40πt - 5πx), where x and y are in metres and t is in seconds. Find the speed of the wave.",
+   "options": {
+    "A": "200 m s⁻¹",
+    "B": "8 m s⁻¹",
+    "C": "20 m s⁻¹",
+    "D": "2.5 m s⁻¹"
+   },
+   "correct_answer": "B",
+   "explanation": "The speed is the coefficient of t divided by the coefficient of x: 40π ÷ 5π = 8 m s⁻¹. As a check, the frequency is 20 Hz and the wavelength is 0.4 m, and 20 × 0.4 = 8.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the speed of a wave from its equation",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Waves (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "40/5"
+   }
+  },
+  {
+   "id": "PHY-21-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-21",
+   "topic": "Propagation of sound waves",
+   "subtopic": "Echoes",
+   "question": "A man standing between two parallel cliffs fires a gun and hears the first echo after 2 s and the second after 3 s. Find the distance between the cliffs. [Speed of sound in air = 340 m s⁻¹]",
+   "options": {
+    "A": "1,700 m",
+    "B": "340 m",
+    "C": "850 m",
+    "D": "425 m"
+   },
+   "correct_answer": "C",
+   "explanation": "Each echo travels to a cliff and back, so the cliffs are 340 × 2 ÷ 2 = 340 m and 340 × 3 ÷ 2 = 510 m from him, on opposite sides. The total is 850 m.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a distance from two echoes",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Propagation of Sound Waves (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "340*(2+3)/2"
+   }
+  },
+  {
+   "id": "PHY-22-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-22",
+   "topic": "Characteristics of sound waves",
+   "subtopic": "Overtones of pipes",
+   "question": "The first overtone of a closed pipe has the same frequency as the first overtone of an open pipe. The ratio of the length of the closed pipe to that of the open pipe is",
+   "options": {
+    "A": "3 : 4",
+    "B": "4 : 3",
+    "C": "1 : 2",
+    "D": "3 : 2"
+   },
+   "correct_answer": "A",
+   "explanation": "The first overtone of a closed pipe is 3v/4L and that of an open pipe is 2v/2L. Setting 3v/4L₁ = v/L₂ gives L₁ : L₂ = 3 : 4. The ratio 1 : 2 applies to the fundamentals.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Compare the lengths of closed and open pipes",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Characteristics of Sound Waves (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-22-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-22",
+   "topic": "Characteristics of sound waves",
+   "subtopic": "Vibrating strings",
+   "question": "A sonometer wire vibrates at 256 Hz. Its tension is increased to 9/4 of its first value and its vibrating length is reduced to 3/4. Find the new frequency.",
+   "options": {
+    "A": "384 Hz",
+    "B": "341 Hz",
+    "C": "512 Hz",
+    "D": "768 Hz"
+   },
+   "correct_answer": "C",
+   "explanation": "Frequency varies as the square root of the tension and inversely as the length: 256 × √(9/4) ÷ (3/4) = 256 × 1.5 ÷ 0.75 = 512 Hz. Forgetting the square root gives 768 Hz.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Combine changes of length and tension",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Characteristics of Sound Waves (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "256*sqrt(9/4)/(3/4)"
+   }
+  },
+  {
+   "id": "PHY-24-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-24",
+   "topic": "Reflection of light at plane and curved surfaces",
+   "subtopic": "Concave mirrors",
+   "question": "A concave mirror of focal length 15 cm forms a real image three times as large as the object. How far apart are the object and the image?",
+   "options": {
+    "A": "80 cm",
+    "B": "40 cm",
+    "C": "20 cm",
+    "D": "60 cm"
+   },
+   "correct_answer": "B",
+   "explanation": "For a real image v = 3u, so 1/u + 1/3u = 1/15 gives u = 20 cm and v = 60 cm. Both are in front of the mirror, so they are 60 - 20 = 40 cm apart.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the separation of an object and its real image",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Reflection of Light at Plane and Curved (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "3*20-15*4/3"
+   }
+  },
+  {
+   "id": "PHY-25-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-25",
+   "topic": "Refraction of light",
+   "subtopic": "Apparent depth",
+   "question": "A layer of water 12 cm deep lies on a glass block 9 cm thick. A mark at the bottom of the block is viewed vertically from above. By how much does the mark appear to be raised? [Refractive index of water = 4/3, of glass = 3/2]",
+   "options": {
+    "A": "6 cm",
+    "B": "15 cm",
+    "C": "7 cm",
+    "D": "5 cm"
+   },
+   "correct_answer": "A",
+   "explanation": "The apparent depth is 12 ÷ 4/3 + 9 ÷ 3/2 = 9 + 6 = 15 cm. The real depth is 21 cm, so the mark appears raised by 6 cm.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the displacement through two layers",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Refraction of Light Through (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "21-(12*3/4+9*2/3)"
+   }
+  },
+  {
+   "id": "PHY-25-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-25",
+   "topic": "Refraction of light",
+   "subtopic": "Critical angle",
+   "question": "Find the critical angle for light passing from glass of refractive index 1.50 into water of refractive index 1.33.",
+   "options": {
+    "A": "62.5°",
+    "B": "41.8°",
+    "C": "48.8°",
+    "D": "27.5°"
+   },
+   "correct_answer": "A",
+   "explanation": "The critical angle satisfies sin c = 1.33 ÷ 1.50 = 0.887, so c = 62.5°. The values 41.8° and 48.8° are for glass to air and water to air.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a critical angle between glass and water",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Refraction of Light Through (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "asin(1.33/1.5)"
+   }
+  },
+  {
+   "id": "PHY-26-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-26",
+   "topic": "Optical instruments",
+   "subtopic": "Eye defects",
+   "question": "The near point of a man is 75 cm from his eyes. What is the power of the lens he needs to read a book held 25 cm away?",
+   "options": {
+    "A": "+1.33 D",
+    "B": "-2.67 D",
+    "C": "+5.33 D",
+    "D": "+2.67 D"
+   },
+   "correct_answer": "D",
+   "explanation": "The lens must form a virtual image at 75 cm of an object at 25 cm. 1/f = 1/0.25 - 1/0.75 = 4 - 1.33 = +2.67 D. It is a converging lens because he is long-sighted.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the power of a correcting lens",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Optical Instruments (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1/0.25-1/0.75"
+   }
+  },
+  {
+   "id": "PHY-26-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-26",
+   "topic": "Optical instruments",
+   "subtopic": "Astronomical telescope",
+   "question": "An astronomical telescope in normal adjustment is 105 cm long and has a magnifying power of 20. Find the focal length of its objective lens.",
+   "options": {
+    "A": "5 cm",
+    "B": "84 cm",
+    "C": "100 cm",
+    "D": "95 cm"
+   },
+   "correct_answer": "C",
+   "explanation": "In normal adjustment the length is the sum of the focal lengths and the magnifying power is their ratio. With the objective 20 times the eyepiece, 21 parts make 105 cm, so the objective is 100 cm.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find focal lengths from the length and magnification",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Optical Instruments (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "105*20/21"
+   }
+  },
+  {
+   "id": "PHY-28-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-28",
+   "topic": "Electrostatics",
+   "subtopic": "Electric field",
+   "question": "Point charges of +4 μC and +9 μC are 50 cm apart in air. At what distance from the +4 μC charge, on the line joining them, is the electric field zero?",
+   "options": {
+    "A": "30 cm",
+    "B": "20 cm",
+    "C": "25 cm",
+    "D": "15 cm"
+   },
+   "correct_answer": "B",
+   "explanation": "The fields are equal and opposite where 4/x² = 9/(50 - x)². Taking square roots, 2(50 - x) = 3x, so x = 20 cm, nearer to the smaller charge.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the point where the resultant field is zero",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electrostatics (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "50*2/(2+3)"
+   }
+  },
+  {
+   "id": "PHY-29-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-29",
+   "topic": "Capacitors",
+   "subtopic": "Capacitors in series",
+   "question": "Capacitors of 3 μF and 6 μF are connected in series across a 90 V supply. Find the potential difference across the 3 μF capacitor.",
+   "options": {
+    "A": "30 V",
+    "B": "45 V",
+    "C": "60 V",
+    "D": "90 V"
+   },
+   "correct_answer": "C",
+   "explanation": "The capacitors carry equal charge, so the potential difference is shared in the inverse ratio of the capacitances, 6 : 3. The 3 μF capacitor has 90 × 6/9 = 60 V.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find how a potential difference is shared",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Capacitors (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "90*6/9"
+   }
+  },
+  {
+   "id": "PHY-29-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-29",
+   "topic": "Capacitors",
+   "subtopic": "Sharing charge",
+   "question": "A 4 μF capacitor is charged to 100 V, disconnected from the supply and joined across an uncharged 6 μF capacitor. Find the energy lost.",
+   "options": {
+    "A": "0.012 J",
+    "B": "0.008 J",
+    "C": "0.020 J",
+    "D": "0.032 J"
+   },
+   "correct_answer": "A",
+   "explanation": "The charge of 400 μC is shared over 10 μF, giving 40 V. The energy falls from ½ × 4 × 10⁻⁶ × 100² = 0.020 J to ½ × 10 × 10⁻⁶ × 40² = 0.008 J, a loss of 0.012 J.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the energy lost when charge is shared",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Capacitors (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.5*4e-6*100**2-0.5*10e-6*40**2"
+   }
+  },
+  {
+   "id": "PHY-31-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-31",
+   "topic": "Current electricity",
+   "subtopic": "E.m.f. and internal resistance",
+   "question": "A cell drives a current of 0.50 A through a 2 Ω resistor and 0.25 A through a 5 Ω resistor. Find the e.m.f. of the cell.",
+   "options": {
+    "A": "1.00 V",
+    "B": "2.00 V",
+    "C": "1.50 V",
+    "D": "1.25 V"
+   },
+   "correct_answer": "C",
+   "explanation": "E = 0.5(2 + r) = 0.25(5 + r) gives r = 1 Ω and E = 0.5 × 3 = 1.50 V. The products 0.5 × 2 and 0.25 × 5 are only the terminal potential differences.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find an e.m.f. from two readings",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Current Electricity (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.5*(2+1)"
+   }
+  },
+  {
+   "id": "PHY-31-0008",
+   "subject": "Physics",
+   "topic_code": "PHY-31",
+   "topic": "Current electricity",
+   "subtopic": "Resistance of a wire",
+   "question": "A wire of resistance R is stretched uniformly to twice its length. It is then cut into two equal parts, which are joined in parallel. The final resistance is",
+   "options": {
+    "A": "R",
+    "B": "4R",
+    "C": "2R",
+    "D": "R/4"
+   },
+   "correct_answer": "A",
+   "explanation": "Doubling the length at constant volume halves the area, so the resistance becomes 4R. Each half is 2R, and two of 2R in parallel give R.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Follow a wire that is stretched and then cut",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Current Electricity (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-31-0009",
+   "subject": "Physics",
+   "topic_code": "PHY-31",
+   "topic": "Current electricity",
+   "subtopic": "Conversion of a galvanometer",
+   "question": "A galvanometer of resistance 50 Ω gives full-scale deflection for 10 mA. What shunt converts it to an ammeter reading up to 5 A?",
+   "options": {
+    "A": "0.2505 Ω",
+    "B": "10.02 Ω",
+    "C": "450.0 Ω",
+    "D": "0.1002 Ω"
+   },
+   "correct_answer": "D",
+   "explanation": "The shunt has the same potential difference as the meter, 0.01 × 50 = 0.5 V, and carries 5 - 0.01 = 4.99 A. Its resistance is 0.5 ÷ 4.99 = 0.1002 Ω.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the shunt for an ammeter",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Current Electricity (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.01*50/4.99"
+   }
+  },
+  {
+   "id": "PHY-32-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-32",
+   "topic": "Electrical energy and power",
+   "subtopic": "Lamps in series",
+   "question": "Two lamps marked 60 W, 240 V and 40 W, 240 V are connected in series across a 240 V supply. Find the total power they take, assuming constant resistance.",
+   "options": {
+    "A": "100 W",
+    "B": "50 W",
+    "C": "20 W",
+    "D": "24 W"
+   },
+   "correct_answer": "D",
+   "explanation": "Their resistances are 960 Ω and 1,440 Ω, a total of 2,400 Ω in series. The power is 240² ÷ 2,400 = 24 W. The sum of 100 W applies only when they are in parallel.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the total power of two lamps in series",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electrical Energy and Power (PDF page 15)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "240**2/(240**2/60+240**2/40)"
+   }
+  },
+  {
+   "id": "PHY-35-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-35",
+   "topic": "Electromagnetic induction",
+   "subtopic": "Transformers",
+   "question": "A transformer connected to a 240 V supply delivers 15 A at 12 V. If its efficiency is 75%, find the current in the primary coil.",
+   "options": {
+    "A": "0.75 A",
+    "B": "0.56 A",
+    "C": "20.0 A",
+    "D": "1.00 A"
+   },
+   "correct_answer": "D",
+   "explanation": "The output power is 12 × 15 = 180 W and the input is 180 ÷ 0.75 = 240 W. The primary current is 240 ÷ 240 = 1.00 A. Ignoring the losses gives 0.75 A.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a primary current with energy losses",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electromagnetic Induction (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "12*15/0.75/240"
+   }
+  },
+  {
+   "id": "PHY-35-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-35",
+   "topic": "Electromagnetic induction",
+   "subtopic": "A.c. generator",
+   "question": "A coil of 100 turns and area 0.02 m² rotates at 50 revolutions per second in a uniform field of 0.5 T. Find the peak e.m.f. [π = 3.14]",
+   "options": {
+    "A": "50 V",
+    "B": "222 V",
+    "C": "628 V",
+    "D": "314 V"
+   },
+   "correct_answer": "D",
+   "explanation": "The peak e.m.f. is NBAω, where ω = 2π × 50 = 314 rad s⁻¹. This gives 100 × 0.5 × 0.02 × 314 = 314 V. The figure 222 V is the root mean square value.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the peak e.m.f. of a rotating coil",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electromagnetic Induction (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "100*0.5*0.02*2*3.14*50"
+   }
+  },
+  {
+   "id": "PHY-36-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-36",
+   "topic": "Simple a.c. circuits",
+   "subtopic": "Power in a.c. circuits",
+   "question": "A 30 Ω resistor, an inductor of reactance 80 Ω and a capacitor of reactance 40 Ω are in series across a 100 V a.c. supply. Find the power dissipated.",
+   "options": {
+    "A": "200 W",
+    "B": "160 W",
+    "C": "120 W",
+    "D": "333 W"
+   },
+   "correct_answer": "C",
+   "explanation": "The impedance is √(30² + 40²) = 50 Ω, so the current is 2 A. Only the resistor uses power on average: 2² × 30 = 120 W. The product 100 × 2 = 200 ignores the power factor of 0.6.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the power dissipated in a series circuit",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Simple A. C. Circuits (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(100/sqrt(900+1600))**2*30"
+   }
+  },
+  {
+   "id": "PHY-37-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-37",
+   "topic": "Conduction of electricity through liquids and gases",
+   "subtopic": "Electroplating",
+   "question": "A current of 2 A flows for 1 hour to plate copper evenly on a surface of total area 0.01 m². Find the thickness of the copper. [Electrochemical equivalent of copper = 3.3 × 10⁻⁷ kg C⁻¹, density of copper = 8,900 kg m⁻³]",
+   "options": {
+    "A": "$2.4 \\times 10^{-5}$ m",
+    "B": "$2.7 \\times 10^{-5}$ m",
+    "C": "$2.7 \\times 10^{-7}$ m",
+    "D": "$4.4 \\times 10^{-7}$ m"
+   },
+   "correct_answer": "B",
+   "explanation": "The mass deposited is 3.3 × 10⁻⁷ × 2 × 3,600 = 2.376 × 10⁻³ kg. Dividing by density and area gives 2.376 × 10⁻³ ÷ (8,900 × 0.01) = 2.67 × 10⁻⁵ m, or 2.7 × 10⁻⁵ m.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the thickness of a plated layer",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Conduction of Electricity Through (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-38-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-38",
+   "topic": "Elementary modern physics",
+   "subtopic": "Radioactive decay",
+   "question": "The activity of a source falls from 6,400 to 200 counts per second in 30 days. What will it be after a further 12 days?",
+   "options": {
+    "A": "100 counts per second",
+    "B": "50 counts per second",
+    "C": "25 counts per second",
+    "D": "80 counts per second"
+   },
+   "correct_answer": "B",
+   "explanation": "6,400 ÷ 200 = 32 = 2⁵, so 30 days is five half-lives and the half-life is 6 days. A further 12 days is two half-lives, and 200 ÷ 4 = 50.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Use one decay interval to predict another",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Elementary Modern Physics (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "200/2**(12/6)"
+   }
+  },
+  {
+   "id": "PHY-38-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-38",
+   "topic": "Elementary modern physics",
+   "subtopic": "Photoelectric effect",
+   "question": "Light of wavelength $3.3 \\times 10^{-7}$ m falls on a metal of work function 2.00 eV. Find the maximum kinetic energy of the photoelectrons. [h = 6.6 × 10⁻³⁴ J s, c = 3.0 × 10⁸ m s⁻¹, e = 1.6 × 10⁻¹⁹ C]",
+   "options": {
+    "A": "5.75 eV",
+    "B": "3.75 eV",
+    "C": "2.00 eV",
+    "D": "1.75 eV"
+   },
+   "correct_answer": "D",
+   "explanation": "The photon energy is hc/λ = 6.0 × 10⁻¹⁹ J, which is 3.75 eV. Taking away the work function of 2.00 eV leaves 1.75 eV.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the greatest kinetic energy of photoelectrons",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Elementary Modern Physics (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "6.6e-34*3e8/3.3e-7/1.6e-19-2"
+   }
+  },
+  {
+   "id": "PHY-38-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-38",
+   "topic": "Elementary modern physics",
+   "subtopic": "Energy levels",
+   "question": "An electron in an atom falls from an energy level of -1.5 eV to one of -3.4 eV. Find the wavelength of the radiation emitted. [h = 6.6 × 10⁻³⁴ J s, c = 3.0 × 10⁸ m s⁻¹, e = 1.6 × 10⁻¹⁹ C]",
+   "options": {
+    "A": "$2.5 \\times 10^{-7}$ m",
+    "B": "$3.6 \\times 10^{-7}$ m",
+    "C": "$1.5 \\times 10^{-6}$ m",
+    "D": "$6.5 \\times 10^{-7}$ m"
+   },
+   "correct_answer": "D",
+   "explanation": "The energy released is 1.9 eV = 3.04 × 10⁻¹⁹ J. The wavelength is hc/E = 1.98 × 10⁻²⁵ ÷ 3.04 × 10⁻¹⁹ = 6.5 × 10⁻⁷ m. Adding the two energies gives 2.5 × 10⁻⁷ m.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the wavelength emitted in a transition",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Elementary Modern Physics (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-25"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "6.6e-34*3e8/(1.9*1.6e-19)"
+   }
+  }
+ ]
+}

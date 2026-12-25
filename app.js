@@ -23,16 +23,23 @@
     return element;
   }
 
+  let pressed = false;
+  for (const type of ["click", "submit", "input"]) document.addEventListener(type, () => { pressed = type !== "input"; }, true);
+
   function status(id, message, tone = "") {
     const element = byId(id);
     element.textContent = message;
     element.dataset.tone = tone;
+    /* Totals that change while someone types stay where they are. The answer to a button comes to them if its line is out of sight. */
+    if (message && tone && pressed && element.getClientRects().length) window.GradePathKit?.follow(element, message, tone);
   }
 
-  function notify(message) {
+  function notify(message, tone = "info") {
     const notice = byId("global-status");
     notice.textContent = message;
     notice.hidden = !message;
+    notice.dataset.tone = tone;
+    if (message) window.GradePathKit?.follow(notice, message, tone);
   }
 
   try {
@@ -43,7 +50,7 @@
       state = C.normalizeState(C.keepFromOlder(kept, JSON.parse(backup)));
     }
   } catch {
-    notify("Saved data could not be loaded. Import a GradePath backup if you have one.");
+    notify("Saved data could not be loaded. Import a GradePath backup if you have one.", "error");
   }
 
   function commit(render = true) {
@@ -56,7 +63,7 @@
       window.dispatchEvent(new Event("gradepath-saved"));
     } catch {
       storageError = true;
-      notify("Browser storage could not save this change. Export study data before you refresh.");
+      notify("Browser storage could not save this change. Export study data before you refresh.", "error");
     }
     if (render) listeners.forEach(fn => fn());
     return !storageError;
@@ -390,9 +397,9 @@
       const stored = commit();
       route();
       window.dispatchEvent(new Event("gradepath-mode"));
-      if (stored) notify("GradePath backup imported.");
+      if (stored) notify("GradePath backup imported.", "success");
     } catch {
-      notify("Import failed. Choose a GradePath JSON backup.");
+      notify("Import failed. Choose a GradePath JSON backup.", "error");
     } finally {
       importInput.value = "";
     }
@@ -420,7 +427,7 @@
   window.addEventListener("load", () => setTimeout(loadReading, 1500));
   /* The practice and school tools come in one file after this one. If it was lost on the way, say so. */
   document.addEventListener("DOMContentLoaded", () => {
-    if (!window.GradePathKit) notify("Some tools didn't load. Your saved work is safe. Check your connection, then refresh this page.");
+    if (!window.GradePathKit) notify("Some tools didn't load. Your saved work is safe. Check your connection, then refresh this page.", "error");
   });
   /* A link to the other mode's page opens in that mode. It isn't saved until they change something: a visitor only followed a link. */
   const ledHere = C.enterMode(state, Routes.modeFor(opened()) || state.mode) && localStorageHas(C.storageKey);

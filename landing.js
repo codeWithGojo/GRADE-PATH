@@ -17,7 +17,7 @@
   function drawArt() {
     ctx.setTransform(artScale, 0, 0, artScale, 0, 0);
     ctx.clearRect(0, 0, art.width, art.height);
-    const ink = "#0b0b0c", red = "#c8102e", redLight = "#f0596b", paper = "#f6f3ee", line = "#262529";
+    const ink = "#0f1b2d", red = "#1f4fd1", redLight = "#f2b544", paper = "#f6f7f9", line = "#24344b";
     const path = (points, stroke, weight = 1, fill) => {
       ctx.beginPath();
       points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));

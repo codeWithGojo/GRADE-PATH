@@ -42,10 +42,18 @@
     const all = [...list, ...[...made.values()].map(p => ({ ...p, group: "School" }))];
     return here() ? all.filter(i => !ONLINE.includes(i.id)).map(i => i.id === "invites" ? { ...i, label: "Add staff" } : i) : all;
   }
+  const PICTURES = { Home: "home", Pinned: "pin", Students: "people", Teaching: "teach", Results: "results", Exams: "exam", Finance: "money", Documents: "papers", Staff: "staff", Communication: "talk", School: "school" }, folds = new Map();
   function drawMenu() {
     const nav = $("sb-nav"), mine = pins(), link = i => h("a", { href: "#" + i.id, "aria-current": open === i.id ? "page" : null }, i.label, counts[i.id] ? h("span", { className: "sb-count" }, String(counts[i.id]), h("span", { className: "sr-only" }, " new")) : null);
     const visible = items.filter(i => shown(i) && !look.menu.hidden.includes(i.id)), top = mine.map(id => visible.find(i => i.id === id)).filter(Boolean);
-    const group = (name, list, n) => list.length ? h("div", { className: "sb-group", role: "group", "aria-labelledby": "sb-g" + n }, h("p", { id: "sb-g" + n }, name), list.map(link)) : null;
+    /* Home, the pinned pages and the group you are in are open. A group someone opened or closed stays that way until they leave the page. */
+    const group = (name, list, n) => {
+      if (!list.length) return null;
+      const current = list.some(i => i.id === open), on = folds.get(name) ?? (current || ["Home", "Pinned"].includes(name)), fresh = list.reduce((sum, i) => sum + (counts[i.id] || 0), 0);
+      return h("div", { className: "sb-group", role: "group", "aria-labelledby": "sb-g" + n, "data-here": current ? "" : null },
+        h("button", { type: "button", id: "sb-g" + n, "aria-expanded": String(on), "aria-controls": "sb-l" + n, onclick: () => { folds.set(name, !on); drawMenu(); $("sb-g" + n).focus(); } }, K.icon(PICTURES[name] || "pin"), h("span", { className: "sb-name" }, name), !on && fresh ? h("span", { className: "sb-count" }, String(fresh), h("span", { className: "sr-only" }, " new")) : null),
+        h("div", { id: "sb-l" + n }, list.map(link)));
+    };
     $("sb-settings").toggleAttribute("data-open", ["settings", "my-menu"].includes(open));
     nav.replaceChildren(...[top.length ? ["Pinned", top] : null, ...GROUPS.map(([name]) => [name, visible.filter(i => i.group === name && !top.includes(i))])].filter(Boolean).map(([name, list], n) => group(name, list, n)).filter(Boolean));
   }
@@ -57,11 +65,14 @@
   function only(id) {
     for (const part of ["school-ops", "school-admin", "organisations", "join-school", "help-desk"]) $(part).classList.toggle("sb-off", part !== id);
   }
+  /* The shape each page will have, for the wait before it. Anything not named is a heading and a table. */
+  const SHAPES = { today: ["stats", "list", "table"], notices: ["list"], approvals: ["list", "table"], trends: ["head", "chart", "chart"], attendance: ["form", "table"], assignments: ["button", "list"], messages: ["list"], calendar: ["head", "list"], fees: ["stats", "table"], money: ["stats", "table"], accounting: ["stats", "table"], payroll: ["stats", "table"], jamb: ["button", "list"], documents: ["cards"], setup: ["head", "form"], look: ["head", "form"], plan: ["stats", "cards"], settings: ["list"], "my-menu": ["cards"], roles: ["cards"] }; let settle = () => {};
   async function show(id, { focus = false } = {}) {
     const item = find(id) || find("today") || items.find(shown);
     if (!item) return;
     if (open && item.id !== open && K.unsaved() && !window.confirm("What you typed on this page isn't saved. Leave without saving it?")) { history.replaceState(null, "", "#" + open); return; }
     const mine = ++turn, moved = item.id !== open;
+    if (moved) folds.clear();
     open = item.id; drawMenu(); closeMenu();
     $("sb-title").textContent = item.label; $("sb-crumb").textContent = item.group && item.group !== "Home" ? item.group : ""; document.title = item.label + " | " + (school?.name || "School Box");
     if (location.hash.slice(1) !== open) history.replaceState(null, "", "#" + open);
@@ -75,7 +86,8 @@
       }
     } else {
       only("school-ops"); panel.setAttribute("aria-busy", "true");
-      const wait = moved && setTimeout(() => { if (mine === turn) panel.replaceChildren(K.skeleton()); }, 150);
+      const calm = moved ? K.waiting(panel, ...(SHAPES[item.id] || ["head", "table"])) : () => {};
+      settle(); settle = calm; // the last page's wait is over
       const next = h("div", { className: "ws-stack" });
       next.append = (...parts) => Element.prototype.append.apply(next, parts.flat().filter(Boolean)); // skip parts a role doesn't see
       try { await item.render(next, () => show(item.id)); }
@@ -83,7 +95,7 @@
         const term = /current term/i.test(error.message) && find("terms"); // a new school hasn't set one yet: say where
         next.replaceChildren(...(term ? [h("p", { className: "notice" }, "This page needs a current term. ", h("a", { href: "#terms" }, "Open Year and terms"), " to add the school year and choose one.")] : [h("p", { className: "status", role: "alert", "data-tone": "error" }, error.message), button("Try again", () => show(item.id))]));
       }
-      clearTimeout(wait);
+      calm();
       if (mine !== turn) return; // a later page was opened while this one loaded
       panel.replaceChildren(next); panel.removeAttribute("aria-busy");
     }
@@ -92,6 +104,7 @@
     if (focus) { $("sb-title").focus({ preventScroll: true }); window.scrollTo(0, 0); }
   }
   window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (id === "main") return; if (school && id !== open) show(id, { focus: true }); });
+  $("sb-brand").addEventListener("click", event => { event.preventDefault(); show("today", { focus: true }); });
   $("sb-nav").addEventListener("click", event => { const a = event.target.closest("a"); if (a && a.hash.slice(1) === open) { event.preventDefault(); show(open, { focus: true }); } });
   $("sb-menu").addEventListener("click", () => $("sb-menu").setAttribute("aria-expanded", String($("sb-app").classList.toggle("open"))));
   document.addEventListener("keydown", event => { if (event.key === "Escape" && $("sb-app").classList.contains("open")) { closeMenu(); $("sb-menu").focus(); } });
@@ -128,6 +141,7 @@
     const dark = document.documentElement.dataset.theme === "dark", colour = d && Brand.shades(d.colour, dark);
     for (const [key, value] of [["--brand", colour?.accent], ["--brand-ink", colour?.ink]]) value ? document.documentElement.style.setProperty(key, value) : document.documentElement.style.removeProperty(key);
     brand.replaceChildren(d ? Brand.badge(d) : h("img", { src: "/favicon.svg", alt: "", width: 34, height: 34 }), h("div", {}, h("strong", {}, name || "GradePath"), h("span", {}, "School Box")));
+    brand.setAttribute("aria-label", (name || "GradePath") + ", School Box. Go to " + (find("today") ? "Today" : "the first page"));
     if (items.length) drawMenu();
   }
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
@@ -145,7 +159,7 @@
     return best;
   }
   function lookPage(page, reload) {
-    const d = look.design || { colour: "#c8102e", shape: "tile", letters: "", logo: "", shown: true }, preview = h("div", { className: "sb-preview" }), line = status(); let logo = d.logo;
+    const d = look.design || { colour: "#1f4fd1", shape: "tile", letters: "", logo: "", shown: true }, preview = h("div", { className: "sb-preview" }), line = status(); let logo = d.logo;
     const pick = h("input", { type: "file", accept: "image/png,image/jpeg,image/webp" }), remove = button("Remove picture", () => { logo = ""; pick.value = ""; draw(); }, "quiet");
     const f = form({ submit: "Save badge", keep: true, fields: [{ name: "shown", label: "Show our badge and colour in School Box", type: "checkbox", value: d.shown }, { name: "colour", label: "School colour", type: "color", value: d.colour }, { name: "shape", label: "Badge shape", type: "select", value: d.shape, options: [["tile", "Square"], ["shield", "Shield"], ["circle", "Circle"]] },
       { name: "letters", label: "Letters on the badge (up to 3)", max: 3, value: d.letters, placeholder: Brand.letterFor(school.name) }], onsubmit: async v => { look = await api("look", "POST", { ...v, logo }); paint(); reload(); } });

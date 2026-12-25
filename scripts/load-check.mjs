@@ -4,7 +4,7 @@
 // The database is PGlite, one connection inside this process, so times are for comparing pages, not a promise about Neon.
 // Usage: node scripts/load-check.mjs   (LOAD_REPORT=file.json keeps the numbers)
 import { writeFileSync } from "node:fs";
-import { pg, base, call, person, problems, open, settle, pages, step, finish } from "./e2e-kit.mjs";
+import { pg, base, call, person, problems, open, settle, pages, menuLink, step, finish } from "./e2e-kit.mjs";
 const report = process.env.LOAD_REPORT;
 const SLOW = 1000, times = new Map(), took = async work => { const t = performance.now(); await work(); return Math.round(performance.now() - t); };
 const middle = (list, at = .5) => [...list].sort((a, b) => a - b)[Math.min(list.length - 1, Math.floor(list.length * at))];
@@ -40,7 +40,7 @@ async function tour(who, label) {
     const key = label + " | " + where + " | " + r.method() + " " + new URL(r.url()).pathname.replace(/[0-9a-f-]{20,}|[ab][a-z]\d+/g, ":id"); const old = times.get(key); if (!old || old.ms < ms) times.set(key, { ms, kb: Math.round(size / 1024), status: res.status() }); });
   const shown = [], ready = async () => { await page.waitForFunction(() => document.querySelector("#sb-nav a[aria-current]")); await settle(page); };
   shown.push(["opening", await took(ready)]);
-  for (const name of await pages(page)) { where = name; shown.push([name, await took(async () => { await page.locator("#sb-nav").getByRole("link", { name, exact: true }).click(); await settle(page); })]); }
+  for (const name of await pages(page)) { where = name; shown.push([name, await took(async () => { await menuLink(page, name); await settle(page); })]); }
   await page.context().close(); return shown;
 }
 

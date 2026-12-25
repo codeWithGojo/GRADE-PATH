@@ -60,7 +60,7 @@
 
   async function start() {
     restore();
-    host.replaceChildren(h("p", { role: "status" }, "Opening the notes…"));
+    Kit.waiting(host, "button", "head", "list");
     try { index = (await load("index")).subjects; } catch (error) { host.replaceChildren(problem(error, start)); return; }
     if (!index.some(s => s.slug === state.subject)) state.subject = index.some(s => s.slug === "use-of-english") ? "use-of-english" : index[0].slug;
     openSubject(state.subject);

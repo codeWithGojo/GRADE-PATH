@@ -38,7 +38,7 @@
 
   /* ---------- signing in ---------- */
   function gate(note = "") {
-    $("office").hidden = true; $("gate").hidden = false; $("gate-title").textContent = "Sign in";
+    $("boot").hidden = true; $("office").hidden = true; $("gate").hidden = false; $("gate-title").textContent = "Sign in";
     let first = false;
     const draw = () => {
       const f = form([{ name: "email", label: "Email", type: "email", required: true }, { name: "password", label: "Password", type: "password", required: true },
@@ -67,19 +67,26 @@
   }
 
   /* ---------- pages ---------- */
-  const PAGES = [["overview", "Overview", "overview", overview], ["growth", "Growth", "growth", growth], ["schools", "Schools", "schools", schools], ["centres", "CBT centres", "centres", centres], ["support", "Support", "support", tickets], ["users", "Accounts", "users", users], ["billing", "Plans and income", "billing", billing],
-    ["announcements", "Announcements", "announcements", announcements], ["health", "Health", "health", health], ["activity", "Activity", "activity", activity], ["staff", "Staff", "staff", staff], ["settings", "Settings", "settings", settings]];
+  /* address, name, what a person needs to open it, what draws it, picture, group, and the shape shown while it loads */
+  const PAGES = [["overview", "Overview", "overview", overview, "home", "", ["list", "stats", "table"]],
+    ["schools", "Schools", "schools", schools, "school", "Customers", ["form", "table"]], ["centres", "CBT centres", "centres", centres, "screens", "Customers", ["form", "table"]], ["users", "Accounts", "users", users, "people", "Customers", ["form", "table"]], ["support", "Support", "support", tickets, "talk", "Customers", ["form", "table"]],
+    ["growth", "Growth", "growth", growth, "growth", "Business", ["stats", "chart", "table"]], ["billing", "Plans and income", "billing", billing, "money", "Business", ["stats", "table"]], ["announcements", "Announcements", "announcements", announcements, "megaphone", "Business", ["form", "table"]],
+    ["health", "Health", "health", health, "pulse", "System", ["head", "table"]], ["activity", "Activity", "activity", activity, "clock", "System", ["form", "table"]], ["staff", "Staff", "staff", staff, "staff", "System", ["head", "table"]], ["settings", "Settings", "settings", settings, "settings", "System", ["list", "form"]]];
+  let shown = "";
+  let settle = () => {};
   async function route() {
     if (!me) return;
     const [name, id = ""] = decodeURIComponent(location.hash.slice(1)).split("/"), page = PAGES.find(p => p[0] === name && can(p[2])) || PAGES[0], mine = ++turn;
-    for (const a of $("nav").children) { if (a.dataset.page === page[0]) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
+    for (const a of $("nav").querySelectorAll("a")) { if (a.dataset.page === page[0]) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
     document.querySelector(".rail").classList.remove("open"); $("menu").setAttribute("aria-expanded", "false");
     title(page[1]); view.setAttribute("aria-busy", "true");
+    /* Another page: its shape after a moment. The same page again: what is there stays until the new copy is ready. */
+    const at = page[0] + "/" + id, calm = at === shown ? () => {} : K.waiting(view, ...(id ? ["head", "stats", "table"] : page[6])); shown = at; settle(); settle = calm;
     const next = h("div", { className: "ws-stack" });
     next.append = (...parts) => Element.prototype.append.apply(next, parts.flat().filter(Boolean));
     try { await page[3](next, id, route); }
     catch (error) { if (!me) return; next.replaceChildren(h("p", { className: "status", role: "alert", "data-tone": "error" }, error.message), button("Try again", route)); }
-    if (mine !== turn) return;
+    calm(); if (mine !== turn) return;
     view.replaceChildren(next); view.removeAttribute("aria-busy");
   }
   const title = text => { $("title").textContent = text; document.title = text + " | GradePath Super Admin"; };
@@ -116,8 +123,8 @@
   /* A searchable, paged list. `load` gets { q, status, offset }. */
   function browse(box, { label, states, first = "", load, columns, empty, size = 25 }) {
     const q = h("input", { type: "search", maxLength: 60 }), pick = h("select", {}, states.map(([v, t]) => h("option", { value: v, selected: v === first }, t))), list = h("div"), line = status(); let offset = 0, n = 0, timer;
-    const run = async () => { const mine = ++n; try { const r = await load(new URLSearchParams({ q: q.value.trim(), status: pick.value, limit: size, offset })); if (mine !== n) return; line.say("");
-      list.replaceChildren(table(columns, r.list, { empty, caption: label }), h("div", { className: "actions" }, h("span", { className: "help" }, r.total ? offset + 1 + " to " + (offset + r.list.length) + " of " + r.total : ""), offset ? button("Earlier", () => { offset -= size; run(); }) : "", offset + size < r.total ? button("Next", () => { offset += size; run(); }) : "")); } catch (e) { line.say(e.message, "error"); } };
+    const run = async () => { const mine = ++n, calm = K.waiting(list, "table"); try { const r = await load(new URLSearchParams({ q: q.value.trim(), status: pick.value, limit: size, offset })); calm(); if (mine !== n) return; line.say("");
+      list.replaceChildren(table(columns, r.list, { empty, caption: label }), h("div", { className: "actions" }, h("span", { className: "help" }, r.total ? offset + 1 + " to " + (offset + r.list.length) + " of " + r.total : ""), offset ? button("Earlier", () => { offset -= size; run(); }) : "", offset + size < r.total ? button("Next", () => { offset += size; run(); }) : "")); } catch (e) { calm(); list.replaceChildren(); line.say(e.message, "error"); } };
     q.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { offset = 0; run(); }, 250); }); pick.addEventListener("change", () => { offset = 0; run(); });
     box.append(h("div", { className: "filters" }, h("label", { className: "field" }, "Search", q), h("label", { className: "field" }, "Show", pick)), line.el, list);
     return run();
@@ -131,31 +138,31 @@
   async function school(box, id, reload) {
     const { school: s, people, modules } = await api("/schools/" + id), line = status(); title(s.name);
     box.append(back("schools", "Schools"), h("p", {}, place(s.status)));
-    const said = status(), step = (name, label, tone) => button(label, e => act(said, async () => { await post("/schools/" + id + "/review", { step: name }); reload(); }, "", e), tone), r = s.review, other = r && r.by && !r.mine, again = ["pending", "reviewing"].includes(s.status);
+    const said = status(), step = (name, label, tone) => button(label, e => act(said, async () => { await post("/schools/" + id + "/review", { step: name }); reload(); }, { start: "You're checking this school now.", take_over: "You've taken over this check.", put_back: "Put back. Anyone can check it now." }[name], e), tone), r = s.review, other = r && r.by && !r.mine, again = ["pending", "reviewing"].includes(s.status);
     if (other) box.append(h("div", { className: "ws-box" }, h("h3", {}, "Under review"), h("p", {}, r.by + " has been checking this school since " + when(r.since) + "."),
       can("decide") && h("p", { className: "help" }, "Only they can approve or refuse it. Take over if they can't finish."), can("decide") && h("div", { className: "actions" }, step("take_over", "Take over")), said.el));
     else if (again && can("decide")) box.append(h("div", { className: "ws-box" }, h("h3", {}, r?.mine ? "You're checking this school" : "Check this school"), h("p", { className: "help" }, "Call the number, or look the school up, before you approve it. Its owner sees your reason if you refuse."),
       r?.mine ? h("div", { className: "actions" }, h("span", { className: "help" }, "Started " + when(r.since) + ". Nobody else can decide while you do."), step("put_back", "Put back"))
         : h("div", { className: "actions" }, h("span", { className: "help" }, r ? "The person checking it has left." : "Need time to check? Put your name on it first."), step("start", "Start review")), said.el,
-      form([{ name: "note", label: "Note or reason", type: "textarea", rows: 2, max: 400, wide: true }], "Approve", async v => { await post("/schools/" + id + "/decision", { decision: "approve", note: v.note }); reload(); }, { done: "" })));
-    const f = box.querySelector("form"); if (f) f.querySelector(".actions").append(button("Refuse", e => act(f.line, async () => { await post("/schools/" + id + "/decision", { decision: "reject", note: f.inputs.note.value }); reload(); }, "", e), "danger"));
-    box.append(h("div", { className: "ws-box" }, facts([["Kind", words(s.kind)], ["Address on GradePath", s.slug], ["Phone", s.phone], ["Place", s.place], ["About", s.about], ["Sent in", when(s.submittedAt || s.createdAt)], s.reviewedAt && [again ? "Last decided" : "Decided", when(s.reviewedAt) + " by " + (s.reviewer || "someone who has left")], s.reviewNote && [again ? "Last note" : "Note", s.reviewNote], ["Plan", s.plan]])),
+      form([{ name: "note", label: "Note or reason", type: "textarea", rows: 2, max: 400, wide: true }], "Approve", async v => { await post("/schools/" + id + "/decision", { decision: "approve", note: v.note }); reload(); }, { done: "School approved." })));
+    const f = box.querySelector("form"); if (f) f.querySelector(".actions").append(button("Refuse", e => act(f.line, async () => { await post("/schools/" + id + "/decision", { decision: "reject", note: f.inputs.note.value }); reload(); }, "School refused.", e), "danger"));
+    box.append(h("div", { className: "ws-box" }, facts([["Kind", words(s.kind)], ["Address on GradePath", s.slug], ["Phone", K.phone(s.phone)], ["Place", s.place], ["About", s.about], ["Sent in", when(s.submittedAt || s.createdAt)], s.reviewedAt && [again ? "Last decided" : "Decided", when(s.reviewedAt) + " by " + (s.reviewer || "someone who has left")], s.reviewNote && [again ? "Last note" : "Note", s.reviewNote], ["Plan", s.plan]])),
       stats([["Students", s.students], ["Staff", s.staff], ["Campuses", s.campuses], ["Classes", s.classes], ["School Boxes", s.boxes, s.lastSyncAt ? "Last upload " + date(s.lastSyncAt) : ""], ["Last used", s.lastUsedAt ? date(s.lastUsedAt) : "Not yet"]]),
-      ...heading("Who runs it"), table([["Email", p => can("users") ? go("users/" + p.id, p.email) : p.email], ["Name", p => p.name || "–"], ["Role", p => words(p.role)]], people));
+      ...heading("Who runs it"), table([["Email", p => can("users") ? go("users/" + p.id, p.email) : K.email(p.email)], ["Name", p => p.name || "–"], ["Role", p => words(p.role)]], people));
     if (can("billing")) box.append(...heading("Modules", "What the plan includes, unless you choose otherwise for this school. JAMB practice is never part of this."), table([["Module", m => m.name], ["Now", m => tag(m.on ? "On" : m.included ? "Off, the school's choice" : "Not in plan", m.on ? "good" : "")], ["For this school", m => { const pick = h("select", { "aria-label": m.name + " for this school" }, [["", "Follow the plan"], ["true", "Always include"], ["false", "Leave out"]].map(([v, t]) => h("option", { value: v, selected: String(m.own ?? "") === v }, t)));
       pick.addEventListener("change", () => act(line, async () => { await post("/schools/" + id + "/modules", { module: m.key, allowed: pick.value === "" ? null : pick.value === "true" }); reload(); }, "Saved.")); return pick; }]], modules), line.el);
     if (can("decide") && ["active", "suspended"].includes(s.status)) { const off = s.status === "suspended";
       box.append(...heading(off ? "Reopen this school" : "Suspend this school", off ? "Its staff, parents and School Boxes get back in." : "Its staff, parents and School Boxes lose access until someone here reopens it. Nothing is deleted."),
-        form(off ? [] : [{ name: "reason", label: "Reason", required: true, max: 200 }], off ? "Reopen" : "Suspend", async v => { await post("/schools/" + id + "/status", { status: off ? "active" : "suspended", reason: v.reason || "" }); reload(); }, { done: "" })); }
+        form(off ? [] : [{ name: "reason", label: "Reason", required: true, max: 200 }], off ? "Reopen" : "Suspend", async v => { await post("/schools/" + id + "/status", { status: off ? "active" : "suspended", reason: v.reason || "" }); reload(); }, { done: off ? "School reopened." : "School suspended." })); }
   }
 
   async function centres(box, id, reload) {
     await browse(box, { label: "CBT centres", states: [["", "All centres"], ["pending", "Waiting to be checked"], ["approved", "Open"], ["suspended", "Suspended"], ["rejected", "Refused"]], empty: "No centre matches.", load: async p => { const r = await api("/centres?" + p), at = Number(p.get("offset")), q = p.get("q").toLowerCase(), list = r.centres.filter(c => (c.name + " " + c.ownerEmail).toLowerCase().includes(q)); return { total: at + list.length + (r.centres.length === 25 ? 1 : 0), list }; },
-      columns: [["Centre", c => c.name], ["Status", c => place(c.status)], ["Owner", c => c.ownerEmail || "–"], ["Labs", c => c.labs, { num: 1 }], ["Bookings", c => c.bookings, { num: 1 }], ["", c => more("Decide", decide(c, reload))]] });
+      columns: [["Centre", c => c.name], ["Status", c => place(c.status)], ["Owner", c => K.email(c.ownerEmail)], ["Labs", c => c.labs, { num: 1 }], ["Bookings", c => c.bookings, { num: 1 }], ["", c => more("Decide", decide(c, reload))]] });
   }
   function decide(c, reload) {
     const options = { pending: [["approved", "Approve"], ["rejected", "Refuse"]], approved: [["suspended", "Suspend"]], suspended: [["approved", "Reopen"]] }[c.status];
-    return options ? form([{ name: "status", label: "Decision", type: "select", options }, { name: "note", label: "Reason, which the centre sees", max: 500 }], "Save", async v => { await post("/centres/" + c.id, v); reload(); }, { done: "" }) : h("p", { className: "help" }, "Nothing to decide.");
+    return options ? form([{ name: "status", label: "Decision", type: "select", options }, { name: "note", label: "Reason, which the centre sees", max: 500 }], "Save", async v => { await post("/centres/" + c.id, v); reload(); }, { done: "Decision saved." }) : h("p", { className: "help" }, "Nothing to decide.");
   }
 
   async function tickets(box, id, reload) {
@@ -166,9 +173,9 @@
   async function ticket(box, id, reload) {
     const { ticket: t, messages, staff: team } = await api("/tickets/" + id); title(t.subject);
     box.append(back("support", "Support"), h("p", {}, t.number, " ", chip(t.status), " ", t.priority === "urgent" ? tag("Urgent", "bad") : ""),
-      h("div", { className: "ws-box" }, facts([["From", can("users") ? go("users/" + t.userId, t.email) : t.email], ["About", t.topicName], ["School", t.schoolId ? go("schools/" + t.schoolId, t.school) : "–"], ["Sent", when(t.createdAt)]])),
+      h("div", { className: "ws-box" }, facts([["From", can("users") ? go("users/" + t.userId, t.email) : K.email(t.email)], ["About", t.topicName], ["School", t.schoolId ? go("schools/" + t.schoolId, t.school) : "–"], ["Sent", when(t.createdAt)]])),
       h("ul", { className: "ws-chat" }, messages.map(m => h("li", { className: m.internal ? "staff internal" : m.staff ? "staff" : "" }, h("strong", {}, m.staff ? m.by || "GradePath" : t.name || t.email), " ", h("span", { className: "help" }, when(m.at) + (m.internal ? " · Staff note, not shown to them" : "")), h("p", {}, m.body)))),
-      form([{ name: "message", label: "Reply", type: "textarea", max: 4000, wide: true }, { name: "assignedTo", label: "With", type: "select", value: t.assignedTo, options: [["", "Nobody yet"], ...team.map(s => [s.id, s.email])] }, { name: "priority", label: "Priority", type: "select", value: t.priority, options: [["normal", "Normal"], ["urgent", "Urgent"]] }, { name: "status", label: "Afterwards", type: "select", options: [["", "Mark answered if I reply"], ["open", "Keep open"], ["closed", "Close it"]] }, { name: "internal", label: "Staff note only: don't show it to them", type: "checkbox" }], "Save", async v => { await post("/tickets/" + id, v); reload(); }, { done: "" }));
+      form([{ name: "message", label: "Reply", type: "textarea", max: 4000, wide: true }, { name: "assignedTo", label: "With", type: "select", value: t.assignedTo, options: [["", "Nobody yet"], ...team.map(s => [s.id, s.email])] }, { name: "priority", label: "Priority", type: "select", value: t.priority, options: [["normal", "Normal"], ["urgent", "Urgent"]] }, { name: "status", label: "Afterwards", type: "select", options: [["", "Mark answered if I reply"], ["open", "Keep open"], ["closed", "Close it"]] }, { name: "internal", label: "Staff note only: don't show it to them", type: "checkbox" }], "Save", async v => { await post("/tickets/" + id, v); reload(); }, { done: "Saved." }));
   }
 
   async function users(box, id, reload) {
@@ -178,12 +185,12 @@
   }
   async function person(box, id, reload) {
     const { user: u, schools: list, tickets: asked } = await api("/users/" + id), line = status(); title(u.name || u.email);
-    box.append(back("users", "Accounts"), h("div", { className: "ws-box" }, facts([["Email", u.email + (u.verified ? "" : " (not checked)")], ["Joined", date(u.createdAt)], ["Signed in on", u.sessions + (u.sessions === 1 ? " device" : " devices")], u.suspendedAt && ["Suspended", when(u.suspendedAt) + ". " + u.suspendReason]])),
+    box.append(back("users", "Accounts"), h("div", { className: "ws-box" }, facts([["Email", h("span", {}, K.email(u.email), u.verified ? "" : " (not checked)")], ["Joined", date(u.createdAt)], ["Signed in on", u.sessions + (u.sessions === 1 ? " device" : " devices")], u.suspendedAt && ["Suspended", when(u.suspendedAt) + ". " + u.suspendReason]])),
       h("p", { className: "help" }, "Study records, results and messages aren't shown here. Opening this page is recorded."),
       h("div", { className: "actions" }, button("Sign out everywhere", e => act(line, () => post("/users/" + id + "/sign-out"), r => "Signed out on " + r.signedOut + (r.signedOut === 1 ? " device." : " devices."), e)), u.canEmail ? button("Email a password reset link", e => act(line, () => post("/users/" + id + "/reset"), "Sent.", e)) : h("span", { className: "help" }, "Reset links need email to be set up.")), line.el,
       ...heading("Schools"), table([["School", s => go("schools/" + s.id, s.name)], ["Role", s => words(s.role)], ["Status", s => words(s.status)]], list, { empty: "Not in a school." }),
       ...(can("support") ? [...heading("Support messages"), table([["Number", t => go("support/" + t.id, t.number)], ["Subject", t => t.subject], ["Status", t => chip(t.status)]], asked, { empty: "None." })] : []));
-    if (!u.staff) box.append(...heading(u.suspendedAt ? "Give this account back" : "Suspend this account", u.suspendedAt ? "They can sign in again." : "They're signed out and can't sign in. Nothing is deleted. They see your reason."), form(u.suspendedAt ? [] : [{ name: "reason", label: "Reason", required: true, max: 200 }], u.suspendedAt ? "Give back" : "Suspend", async v => { await post("/users/" + id + "/suspend", { suspended: !u.suspendedAt, reason: v.reason }); reload(); }, { done: "" }));
+    if (!u.staff) box.append(...heading(u.suspendedAt ? "Give this account back" : "Suspend this account", u.suspendedAt ? "They can sign in again." : "They're signed out and can't sign in. Nothing is deleted. They see your reason."), form(u.suspendedAt ? [] : [{ name: "reason", label: "Reason", required: true, max: 200 }], u.suspendedAt ? "Give back" : "Suspend", async v => { await post("/users/" + id + "/suspend", { suspended: !u.suspendedAt, reason: v.reason }); reload(); }, { done: u.suspendedAt ? "Account given back." : "Account suspended." }));
   }
 
   async function billing(box) {
@@ -198,8 +205,8 @@
   }
   async function customers(panel, reload) {
     const { customers: list } = await api("/customers?limit=100"), line = status();
-    panel.append(line.el, table([["Customer", c => c.name], ["Type", c => words(c.category)], ["Plan", c => c.plan], ["State", c => chip(c.state)], ["Until", c => date(c.periodEnd) || "–"], ["", c => c.state === "suspended" ? button("Give plan back", e => act(line, async () => { await post("/customers/" + c.id, { suspended: false }); reload(); }, "", e))
-      : more("Suspend plan", form([{ name: "reason", label: "Reason, which they see", required: true, max: 200 }], "Suspend", async v => { await post("/customers/" + c.id, { suspended: true, reason: v.reason }); reload(); }, { done: "" }))]], list, { empty: "No customers yet." }));
+    panel.append(line.el, table([["Customer", c => c.name], ["Type", c => words(c.category)], ["Plan", c => c.plan], ["State", c => chip(c.state)], ["Until", c => date(c.periodEnd) || "–"], ["", c => c.state === "suspended" ? button("Give plan back", e => act(line, async () => { await post("/customers/" + c.id, { suspended: false }); reload(); }, "Plan given back.", e))
+      : more("Suspend plan", form([{ name: "reason", label: "Reason, which they see", required: true, max: 200 }], "Suspend", async v => { await post("/customers/" + c.id, { suspended: true, reason: v.reason }); reload(); }, { done: "Plan suspended." }))]], list, { empty: "No customers yet." }));
   }
   async function plans(panel, reload) {
     const { plans: list, quotas, modules } = await api("/plans");
@@ -207,15 +214,15 @@
       ...Object.entries(quotas[category]).map(([key, label]) => ({ name: "limit-" + key, label: label + " limit", type: "number", min: 0, value: p.limits?.[key] ?? "", hint: "Blank means no limit" })), { name: "description", label: "Description", type: "textarea", rows: 2, max: 300, value: p.description, wide: true }, ...(interval === "free" ? [] : [{ name: "onSale", label: "On sale: customers can choose it", type: "checkbox", value: p.onSale }])];
     const pack = (v, category, extra = {}) => ({ ...extra, name: v.name, amount: v.amount, trialDays: v.trialDays, description: v.description, onSale: v.onSale, limits: Object.fromEntries(Object.keys(quotas[category]).map(k => [k, v["limit-" + k]])) });
     panel.append(h("p", { className: "help" }, "Limits apply as soon as you save. Nothing is deleted when a customer is over a limit; they just can't add more."));
-    for (const p of list) panel.append(more(words(p.category) + ": " + p.name + (p.interval === "free" ? "" : ", ") + (p.interval === "free" ? "" : p.amount ? money(p.amount) + " " + EVERY[p.interval] : "no price set") + (p.onSale ? ", on sale" : ""), form(fields(p, p.category, p.interval), "Save plan", async v => { await post("/plans/" + p.code, pack(v, p.category)); reload(); }, { done: "" }),
-      ...(p.modulesOff ? [...heading("Modules this plan includes", "Untick a module to leave it out for every customer on this plan."), form(Object.entries(modules).map(([key, label]) => ({ name: key, label, type: "checkbox", value: !p.modulesOff.includes(key) })), "Save modules", async v => { await post("/plans/" + p.code + "/modules", { modulesOff: Object.keys(modules).filter(m => !v[m]) }); reload(); }, { done: "" })] : [])));
-    panel.append(more("Add a plan", form([{ name: "code", label: "Short code", required: true, max: 40, hint: "Letters, numbers and hyphens, such as school-term" }, { name: "category", label: "For", type: "select", options: Object.keys(quotas).map(c => [c, words(c)]) }, { name: "interval", label: "Paid", type: "select", options: [["monthly", "Every month"], ["annual", "Every year"], ["weekly", "Every week"]] }, { name: "name", label: "Name", required: true, max: 60 }], "Add plan", async v => { await post("/plans/" + v.code.trim().toLowerCase(), { name: v.name, category: v.category, interval: v.interval }); reload(); }, { done: "" }), h("p", { className: "help" }, "It starts without a price and off sale. Set those next.")));
+    for (const p of list) panel.append(more(words(p.category) + ": " + p.name + (p.interval === "free" ? "" : ", ") + (p.interval === "free" ? "" : p.amount ? money(p.amount) + " " + EVERY[p.interval] : "no price set") + (p.onSale ? ", on sale" : ""), form(fields(p, p.category, p.interval), "Save plan", async v => { await post("/plans/" + p.code, pack(v, p.category)); reload(); }, { done: "Plan saved." }),
+      ...(p.modulesOff ? [...heading("Modules this plan includes", "Untick a module to leave it out for every customer on this plan."), form(Object.entries(modules).map(([key, label]) => ({ name: key, label, type: "checkbox", value: !p.modulesOff.includes(key) })), "Save modules", async v => { await post("/plans/" + p.code + "/modules", { modulesOff: Object.keys(modules).filter(m => !v[m]) }); reload(); }, { done: "Modules saved." })] : [])));
+    panel.append(more("Add a plan", form([{ name: "code", label: "Short code", required: true, max: 40, hint: "Letters, numbers and hyphens, such as school-term" }, { name: "category", label: "For", type: "select", options: Object.keys(quotas).map(c => [c, words(c)]) }, { name: "interval", label: "Paid", type: "select", options: [["monthly", "Every month"], ["annual", "Every year"], ["weekly", "Every week"]] }, { name: "name", label: "Name", required: true, max: 60 }], "Add plan", async v => { await post("/plans/" + v.code.trim().toLowerCase(), { name: v.name, category: v.category, interval: v.interval }); reload(); }, { done: "Plan added." }), h("p", { className: "help" }, "It starts without a price and off sale. Set those next.")));
   }
 
   async function announcements(box, id, reload) {
     const { announcements: list } = await api("/announcements"), line = status(), local = ms => new Date(ms - new Date(ms).getTimezoneOffset() * 60_000).toISOString().slice(0, 16), now = Date.now();
-    box.append(h("div", { className: "ws-box" }, h("h3", {}, "New announcement"), form([{ name: "title", label: "Title", required: true, max: 100, wide: true }, { name: "body", label: "Message", type: "textarea", rows: 3, required: true, max: 600, wide: true }, { name: "audience", label: "Who sees it", type: "select", options: [["everyone", "Everyone on GradePath"], ["schools", "School staff only"]] }, { name: "tone", label: "Kind", type: "select", options: [["info", "Information"], ["warning", "Warning"]] }, { name: "startsAt", label: "Starts", type: "datetime-local", value: local(now), required: true }, { name: "endsAt", label: "Ends", type: "datetime-local", value: local(now + 86_400_000), required: true }], "Publish", async v => { await post("/announcements", v); reload(); }, { done: "" })),
-      ...heading("Earlier"), line.el, table([["Title", a => a.title], ["State", a => chip(a.state)], ["For", a => a.audience === "schools" ? "School staff" : "Everyone"], ["Shows", a => when(a.startsAt) + " to " + when(a.endsAt)], ["By", a => a.by || "–"], ["", a => ["showing", "scheduled"].includes(a.state) ? button("Take down", e => act(line, async () => { await post("/announcements/" + a.id + "/withdraw"); reload(); }, "", e)) : ""]], list, { empty: "No announcements yet." }));
+    box.append(h("div", { className: "ws-box" }, h("h3", {}, "New announcement"), form([{ name: "title", label: "Title", required: true, max: 100, wide: true }, { name: "body", label: "Message", type: "textarea", rows: 3, required: true, max: 600, wide: true }, { name: "audience", label: "Who sees it", type: "select", options: [["everyone", "Everyone on GradePath"], ["schools", "School staff only"]] }, { name: "tone", label: "Kind", type: "select", options: [["info", "Information"], ["warning", "Warning"]] }, { name: "startsAt", label: "Starts", type: "datetime-local", value: local(now), required: true }, { name: "endsAt", label: "Ends", type: "datetime-local", value: local(now + 86_400_000), required: true }], "Publish", async v => { await post("/announcements", v); reload(); }, { done: "Announcement published." })),
+      ...heading("Earlier"), line.el, table([["Title", a => a.title], ["State", a => chip(a.state)], ["For", a => a.audience === "schools" ? "School staff" : "Everyone"], ["Shows", a => when(a.startsAt) + " to " + when(a.endsAt)], ["By", a => a.by || "–"], ["", a => ["showing", "scheduled"].includes(a.state) ? button("Take down", e => act(line, async () => { await post("/announcements/" + a.id + "/withdraw"); reload(); }, "Announcement taken down.", e)) : ""]], list, { empty: "No announcements yet." }));
   }
   async function health(box, id, reload) {
     const { checks, at } = await api("/health"), bad = checks.filter(c => c.state === "problem").length;
@@ -242,8 +249,8 @@
   async function staff(box, id, reload) {
     const { staff: list } = await api("/staff"), line = status(), shown = h("div"), levels = Object.entries(LEVEL);
     const code = r => shown.replaceChildren(secret("Setup code", r.setupCode, "Give this to them privately. It works once, with their own password, until " + when(r.expiresAt) + ". It won't be shown again."));
-    box.append(h("p", { className: "help" }, "Super Admins can do everything. Support looks after schools, centres, accounts, messages and announcements. Billing looks after plans, customers and modules."), line.el, shown, table([["Email", s => s.email], ["Can do", s => s.me ? LEVEL[s.level] + " (you)" : h("select", { "aria-label": "Level for " + s.email, onchange: e => act(line, async () => { await post("/staff/" + s.id, { level: e.target.value }); }, "Saved.").then(ok => ok === undefined && reload()) }, levels.map(([v, t]) => h("option", { value: v, selected: v === s.level }, t)))], ["Sign-in", s => s.ready ? tag("Ready", "good") : tag("Not set up yet", "warn")], ["Last here", s => when(s.seenAt) || "–"],
-      ["", s => s.me ? "" : [button("New setup code", e => act(line, async () => { code(await post("/staff/" + s.id, { action: "reset" })); }, "Their old codes and sessions have ended.", e)), " ", button("Remove", e => act(line, async () => { await post("/staff/" + s.id, { action: "remove" }); reload(); }, "", e), "danger")]]], list),
+    box.append(h("p", { className: "help" }, "Super Admins can do everything. Support looks after schools, centres, accounts, messages and announcements. Billing looks after plans, customers and modules."), line.el, shown, table([["Email", s => K.email(s.email)], ["Can do", s => s.me ? LEVEL[s.level] + " (you)" : h("select", { "aria-label": "Level for " + s.email, onchange: e => act(line, async () => { await post("/staff/" + s.id, { level: e.target.value }); }, "Saved.").then(ok => ok === undefined && reload()) }, levels.map(([v, t]) => h("option", { value: v, selected: v === s.level }, t)))], ["Sign-in", s => s.ready ? tag("Ready", "good") : tag("Not set up yet", "warn")], ["Last here", s => when(s.seenAt) || "–"],
+      ["", s => s.me ? "" : [button("New setup code", e => act(line, async () => { code(await post("/staff/" + s.id, { action: "reset" })); }, "Their old codes and sessions have ended.", e)), " ", button("Remove", e => act(line, async () => { await post("/staff/" + s.id, { action: "remove" }); reload(); }, "Removed.", e), "danger")]]], list),
       h("div", { className: "ws-box" }, h("h3", {}, "Add someone"), form([{ name: "email", label: "Their GradePath email", type: "email", required: true, hint: "They need a GradePath account first." }, { name: "level", label: "Can do", type: "select", options: levels.slice(1).concat([levels[0]]) }], "Add", async v => { const r = await post("/staff", v); await reload(); $("view").querySelector(".ws-stack > div").replaceChildren(secret("Setup code for " + v.email, r.setupCode, "Give this to them privately. It works once, with their own password, until " + when(r.expiresAt) + ". It won't be shown again.")); }, { done: "" })));
   }
   async function settings(box) {
@@ -256,9 +263,10 @@
   async function start() {
     try { me = (await K.api("/me")).me; } catch (error) { gate(error.message); return; }
     if (!me) { gate(); return; }
-    $("gate").hidden = true; $("gate-body").replaceChildren(); $("office").hidden = false;
+    $("boot").hidden = true; $("gate").hidden = true; $("gate-body").replaceChildren(); $("office").hidden = false;
     $("who").textContent = me.email + " · " + LEVEL[me.level];
-    $("nav").replaceChildren(...PAGES.filter(p => can(p[2])).map(([id, name]) => h("a", { href: "#" + id, "data-page": id }, name)));
+    const mine = PAGES.filter(p => can(p[2])), groups = [...new Set(mine.map(p => p[5]))];
+    $("nav").replaceChildren(...groups.map((group, n) => h("div", { className: "nav-group", role: group ? "group" : null, "aria-labelledby": group ? "nav-g" + n : null }, group ? h("p", { id: "nav-g" + n }, group) : null, mine.filter(p => p[5] === group).map(([id, name, , , picture]) => h("a", { href: "#" + id, "data-page": id }, K.icon(picture), h("span", {}, name))))));
     await route();
   }
   window.addEventListener("hashchange", () => { if (me) route().then(() => { $("title").focus(); window.scrollTo(0, 0); }); });

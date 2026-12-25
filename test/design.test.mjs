@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const FILES = ["styles", "surfaces", "learn", "landing", "cbt", "practice", "notes", "demo", "school-app"];
+const FILES = ["styles", "feedback", "404", "surfaces", "learn", "landing", "cbt", "practice", "notes", "demo", "school-app"];
 const css = name => readFileSync(new URL("../" + name + ".css", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 const each = (pattern, check) => { const wrong = []; for (const f of FILES) for (const m of css(f).matchAll(pattern)) { const bad = check(m[1]); if (bad) wrong.push(f + ".css: " + m[0].trim() + " (" + bad + ")"); } assert.deepEqual(wrong, []); };
 

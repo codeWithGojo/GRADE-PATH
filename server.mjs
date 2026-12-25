@@ -39,8 +39,8 @@ import { createPractice } from "./server/practice.mjs";
 export const staticFiles = new Map([
   ...Routes.routes.map(route => [route.path, "index.html"]),
   ...Routes.demos.map(route => [route.path, "demo.html"]), ["/demo.css", "demo.css"], ["/demo-data.js", "demo-data.js"], ["/demo.js", "demo.js"],
-  ["/school", "school.html"], ["/school-app.css", "school-app.css"], ["/", "index.html"], ["/index.html", "index.html"], ["/sw.js","sw.js"], ["/surfaces.js","surfaces.js"], ["/pal-mascot.js","pal-mascot.js"], ["/robots.txt", "robots.txt"], ["/sitemap.xml", "sitemap.xml"],
-  ...["tokens", "styles", "surfaces", "learn", "landing", "cbt", "practice", "notes"].map(name => ["/" + name + ".css", name + ".css"]),
+  ["/school", "school.html"], ["/school-app.css", "school-app.css"], ["/404.html", "404.html"], ["/404.css", "404.css"], ["/", "index.html"], ["/index.html", "index.html"], ["/sw.js","sw.js"], ["/surfaces.js","surfaces.js"], ["/pal-mascot.js","pal-mascot.js"], ["/robots.txt", "robots.txt"], ["/sitemap.xml", "sitemap.xml"],
+  ...["tokens", "styles", "feedback", "surfaces", "learn", "landing", "cbt", "practice", "notes"].map(name => ["/" + name + ".css", name + ".css"]),
   ...["routes", "core", "catalog", "learn-core", "learn-content", "history-study", "history-extra", "history-peoples", "history-modern", "history-diagrams", "formulas-more", "languages-content", "learn", "landing", "account-lifecycle-ui", "app", "grades", "study", "exams", "ai-lab", "ai-lab-ui", "online", "school", "project-ideas", "projects", "experience", "appearance",
     "errors", "bank", "bank-jamb", "bank-content", "qbank", "frequency", "cbt", "cbt-ui", "library-ui", "practice-centre-core", "practice-centre-ui", "notes-ui", "retention", "quota", "schools", "schools-ui", "school-admin-ui", "academics-ui", "insights-ui", "platform-ui", "settings-ui", "university-ui", "parents-ui", "workspace-kit", "school-brand", "school-parts", "school-app", "school-start", "finance-ui", "accounting-ui", "people-ui", "support-ui", "approvals-ui", "programmes-ui", "documents-ui", "sheets", "import-ui", "finder", "trends-ui", "notices-ui", "school-setup-ui", "school-ops-ui", "plans-ui", "exam-screen", "jamb-ui", "student-ui", "centre-ui"].map(name => ["/" + name + ".js", name + ".js"]),
   ...["fraunces.woff2", "fraunces-italic.woff2", "inter.woff"].map(name => ["/vendor/fonts/" + name, "vendor/fonts/" + name]), ...["favicon.svg", "favicon.ico", "site.webmanifest", "brand/app-icon.svg", "brand/icon-192.png", "brand/icon-512.png", "brand/icon-maskable-512.png", "brand/apple-touch-icon.png"].map(name => ["/" + name, name]), ["/vendor/pdf.min.mjs", "vendor/pdf.min.mjs"],
@@ -234,7 +234,12 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       json(response, 200, found);
       return;
     }
-    if (!pathname.startsWith("/api/")) throw new AppError(404, "Page not found.");
+    if (!pathname.startsWith("/api/")) {
+      if (method !== "GET" || !String(request.headers.accept || "").includes("text/html")) throw new AppError(404, "Page not found.");
+      const page = await readFile(resolve(root, "404.html"));
+      response.writeHead(404, { "Content-Type": contentTypes.html, "Content-Security-Policy": mainPolicy, "Cache-Control": "no-cache", "Content-Length": page.length });
+      return response.end(page);
+    }
 
     if (pathname === "/api/webhooks/paystack" && method === "POST") {
       const raw = await body(request, 250_000), signature = request.headers["x-paystack-signature"];

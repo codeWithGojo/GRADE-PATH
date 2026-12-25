@@ -93,7 +93,7 @@ try {
   await visit(page, "Staff"); await page.getByLabel("Their GradePath email").fill("helper@gp.example"); await page.getByRole("button", { name: "Add", exact: true }).click(); await shot(page, "admin-confirm"); await confirm(page, secret);
   const code = await page.locator(".ws-code code").textContent(); await shot(page, "admin-staff");
   const helper = await open(adminBase); await enrol(helper, "helper@gp.example", code);
-  assert.deepEqual(await helper.getByRole("navigation").getByRole("link").allTextContents(), ["Overview", "Schools", "CBT centres", "Support", "Accounts", "Announcements", "Health"]); step("a support person joins with a one-time code and sees only their part");
+  assert.deepEqual(await helper.getByRole("navigation").getByRole("link").allTextContents(), ["Overview", "Schools", "CBT centres", "Accounts", "Support", "Announcements", "Health"]); step("a support person joins with a one-time code and sees only their part");
 
   await visit(helper, "Announcements"); await helper.getByLabel("Title").fill("Short break tonight"); await helper.getByLabel("Message").fill("GradePath will be off from 10 pm to 10:15 pm."); await helper.getByLabel("Kind").selectOption("warning"); await helper.getByRole("button", { name: "Publish" }).click(); await helper.locator("td", { hasText: "Short break tonight" }).waitFor(); await shot(helper, "admin-announcements");
   await pg.exec("RESET ROLE"); await pg.query("UPDATE gradepath.platform_announcements SET starts_at = $1", [Date.now() - 1000]); await pg.exec("SET ROLE gradepath_app");
@@ -116,7 +116,7 @@ try {
   await visit(page, "Activity"); await page.getByText(/Was on, now off/).first().waitFor(); await shot(page, "admin-activity-changes"); step("the activity log says what a setting was before");
 
   const phone = await open(adminBase, { viewport: { width: 360, height: 740 }, colorScheme: "dark" }); await shot(phone, "admin-phone-sign-in"); await phone.getByLabel("Email").fill("boss@gp.example"); await phone.getByLabel("Password").fill(PASSWORD); await phone.getByLabel(/Code/).fill(next(secret)); await phone.getByRole("button", { name: "Sign in", exact: true }).click(); await phone.locator("#office").waitFor(); await settled(phone);
-  for (const name of ["Overview", "Growth", "Schools", "CBT centres", "Support", "Accounts", "Plans and income", "Announcements", "Health", "Activity", "Staff", "Settings"]) {
+  for (const name of ["Overview", "Growth", "Schools", "CBT centres", "Accounts", "Support", "Plans and income", "Announcements", "Health", "Activity", "Staff", "Settings"]) {
     await phone.getByRole("button", { name: "Menu" }).click(); await visit(phone, name);
     const wide = await phone.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (wide > 1) problems.push(name + " is " + wide + "px too wide on a phone");
     if (["Overview", "Growth", "Schools", "Staff"].includes(name)) await shot(phone, "admin-phone-" + name.toLowerCase());

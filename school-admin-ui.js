@@ -7,7 +7,7 @@
   const when = ms => ms ? new Date(ms).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" }) : "never";
   let schools = [], current = null, loaded = false;
 
-  function say(message, tone = "") { $("sa-status").textContent = message; $("sa-status").dataset.tone = tone; }
+  function say(message, tone = "") { window.GradePathKit.tell($("sa-status"), message, tone); }
 
   async function api(path, method = "GET", data) {
     const response = await fetch("/api" + path, {
@@ -245,7 +245,7 @@
       $("sa-invite-role").replaceChildren(option("", "Teacher or other staff"), ...(owner ? [option("admin", "Administrator, whole school")] : []), ...roles.filter(r => r.id !== "teacher").map(r => option(r.id, r.name)));
       show("sa-invite-campus-field", many); $("sa-invite-campus").replaceChildren(...campusOptions(wide("staff.manage") ? "Every campus" : ""));
       $("sa-staff").replaceChildren(...records.staff.map(person => {
-        const item = node("li"); item.append(node("strong", person.name || person.email), (person.name && person.email ? " · " + person.email : "") + " · " + person.roles.map(role => role === "teacher" ? "staff" : role).join(", "));
+        const item = node("li"); item.append(node("strong", person.name || person.email), person.name && person.email ? " · " : "", person.name && person.email ? window.GradePathKit.email(person.email) : "", " · " + person.roles.map(role => role === "teacher" ? "staff" : role).join(", "));
         for (const role of person.roles.filter(r => r === "teacher" || (r === "admin" && owner))) {
           item.append(" ", button("Remove as " + (role === "teacher" ? "staff" : role), () => {
             if (window.confirm("Remove " + (person.name || person.email) + " as " + (role === "teacher" ? "staff" : role) + "? They lose access straight away.")) act(() => api(path("/staff/" + person.userId + "/remove"), "POST", { role }), "Removed.");
@@ -255,7 +255,7 @@
       }));
       const invites = (await api(path("/invites"))).invites.filter(i => !i.acceptedAt && !i.revokedAt && i.expiresAt > Date.now());
       $("sa-invites").replaceChildren(...invites.map(i => {
-        const item = node("li", "Invited " + (i.name ? i.name + ", " : "") + i.email + " as " + roleName(i) + (many && i.campusId ? " at " + campusName(i.campusId) : "") + " · expires " + when(i.expiresAt) + " ");
+        const item = node("li"); item.append("Invited " + (i.name ? i.name + ", " : ""), window.GradePathKit.email(i.email), " as " + roleName(i) + (many && i.campusId ? " at " + campusName(i.campusId) : "") + " · expires " + when(i.expiresAt) + " ");
         item.append(button("Cancel invite", () => act(() => api(path("/invites/" + i.id + "/revoke"), "POST", {}), "Invite cancelled.")));
         return item;
       }));

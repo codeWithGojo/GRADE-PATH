@@ -30,7 +30,7 @@ but school accounts are switched off there, so schools can't use theirs yet.
 | Plans | Basic, Professional and Enterprise, with prices from the owner |
 | Audit logs | The value before each change |
 | Platform configuration | Secrets stay in Vercel, on purpose |
-| JAMB question bank | 2,528 of 20,000 written, 0 approved by a teacher |
+| JAMB question bank | 2,818 of 20,000 written, 0 approved by a teacher |
 | Navigation and widgets | Rearranging the parts of Today |
 
 ## Not started

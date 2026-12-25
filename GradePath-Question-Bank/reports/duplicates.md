@@ -1,4 +1,4 @@
-# Duplicate detection report (2026-12-22)
+# Duplicate detection report (2026-12-25)
 
 Compares every question with the rest of its subject and with GradePath's older questions: exact repeats, the same question with different numbers, and close rewordings (80% shared words or more).
 

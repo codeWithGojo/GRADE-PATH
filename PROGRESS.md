@@ -2,12 +2,21 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: starting a school without getting stuck (25 Dec 2026)
-- **Branch:** `feat/phase-24-school-start`, cut from `feat/phase-23-school-on-this-pc`. Committed, not pushed, not merged, not released. No database change. Version set to 0.3.6.
+## Latest checkpoint: redesign, and a hard question batch (25 Dec 2026)
+- **Branch:** `feat/phase-25-redesign`, cut from `main`. Committed, not pushed, not merged, not live. No database change.
+- **Done:** navy, blue and amber in place of red and black, with green, amber, red and blue kept for meaning; loading shapes in the student site, School management and Super Admin; School management's menu folds into groups with icons, and Super Admin's is grouped; a shorter student overview; favicon in Super Admin; copyright year; a 404 page for both sites; success and error messages everywhere, which follow the person if the line is out of sight; the logo, phone numbers and emails are links.
+- **Checked:** 458 site tests, 18 browser scripts, lint, build, smoke, contrast; light, dark, phone and PC pictures. School Box: its Windows tests passed; one server-start test timed out while other suites ran, and passed alone.
+- **Questions:** 290 new ones, all marked hard, inside the JAMB 2027 syllabus map: Mathematics 51, Physics 50, Use of English 44, Chemistry 36, Biology 32, Economics 23, Principles of Accounts 21, Geography 17, Commerce 16. The bank has 2,818 of 20,000, **0 approved, 0 published**, so students on the website don't see them yet.
+- **Exact next step:** the owner looks at the redesign and says whether to merge it; then a named teacher checks the new batches (`node scripts/qbank/review.mjs sheet mathematics maths.csv`).
+- **Open question:** GradePath's own public email and phone, for the footers (`CONTACT` in `workspace-kit.js`); nothing shows until they are given.
+
+## Earlier checkpoint: starting a school without getting stuck (25 Dec 2026)
+- **Branch:** `feat/phase-24-school-start`, cut from `feat/phase-23-school-on-this-pc`. Merged (`main` = `a402345`), live, and tag `school-box-v0.3.6` published, all on 25 Dec 2026. No database change.
 - **Reported by the owner on 0.3.5:** no session could be picked in Year and terms (none had been added, and the page didn't say so), and no way to change from university to secondary school was found (it was only in School setup).
 - **Done:** Year and terms asks for the school year first, filled in with this year's; the term form appears after it, and the first term becomes the current one. Settings starts with Type of school. On one computer, Settings no longer offers a password or signing out.
 - **Checked:** 458 site and 94 Windows tests, 17 browser scripts, lint, build, and the School management window test, which now does both of these. The Student app packaged from 0.3.5 switches modes both ways and keeps the choice.
-- **Exact next step:** with the owner's yes, merge into `main`, push once, tag `school-box-v0.3.6`, and check the release and the live sites.
+- **After release:** 458 site and 94 Windows tests passed on the merge, and the GitHub checks passed. Both sites deployed and answer, and `/school` carries the new code. The release has both installers and update files at 0.3.6. The published installers were not opened.
+- **Exact next step:** the owner updates the installed apps. Push this note with the next piece of work, to save a Vercel deployment.
 - **Open question:** none new.
 
 ## Earlier checkpoint: school management on this computer (25 Dec 2026)

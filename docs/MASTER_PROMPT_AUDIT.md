@@ -17,7 +17,7 @@ the pages and the migrations found nothing. School features are live but switche
 | 8 | 10, 11 | Notification choices for staff; rearranging Today (`docs/STAFF_CHOICES.md`) | Live since 24 Dec 2026, school accounts off |
 | 9 | 12.3 | An "under review" step for new schools (`docs/SUPER_ADMIN.md`) | Live since 24 Dec 2026 |
 | 10 | 12.4, 14 | Basic, Professional and Enterprise: the machinery works; prices are the owner's | Blocked |
-| 11 | 13.2 | Questions: 2,528 written, 0 approved by a teacher | Blocked |
+| 11 | 13.2 | Questions: 2,818 written, 0 approved by a teacher | Blocked |
 | 12 | 10 | Email key, SMS provider, longer backups | Blocked |
 
 Library, transport, hostel, clinic and welfare are "may include", so they are not planned.

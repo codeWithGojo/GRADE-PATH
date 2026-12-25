@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#f5f5f6">
+  <meta name="theme-color" content="#f6f7f9">
   <title>GradePath School Box</title>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,6 +13,7 @@
   <!-- bundle: school-styles -->
   <link rel="stylesheet" href="/tokens.css">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/feedback.css">
   <link rel="stylesheet" href="/school-app.css">
   <!-- /bundle -->
   <!-- bundle: school-tools -->
@@ -48,15 +49,17 @@
   <a class="skip" href="#main">Skip to content</a>
   <section id="sb-gate" aria-labelledby="sb-gate-title" hidden>
     <div class="sb-gate-box">
-      <p class="sb-mark"><img src="/favicon.svg" alt="" width="28" height="28"> GradePath <span>School Box</span></p>
+      <p class="sb-mark"><a href="/" aria-label="GradePath home"><img src="/favicon.svg" alt="" width="28" height="28"> GradePath <span>School Box</span></a></p>
       <h1 id="sb-gate-title" tabindex="-1">Sign in to your school</h1>
       <div id="sb-gate-body" class="ws"></div>
       <p class="help">For school staff. Students use <a href="/my-school">My school</a> and parents use <a href="/parents">Parents</a>.</p>
+      <p class="copyright">© <span data-year>2026</span> GradePath <span data-contact></span></p>
     </div>
   </section>
+  <div id="sb-boot" class="sk sk-frame" role="status" aria-label="Opening School Box"><div><i></i><i></i><i></i><i></i><i></i><i></i></div><div><div class="sk-head"><i></i><i></i></div><div class="sk-stats"><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span></div><div class="sk-table"><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span></div></div></div>
   <div id="sb-app" hidden>
     <header class="sb-rail">
-      <div class="sb-brand" id="sb-brand"></div>
+      <a class="sb-brand" id="sb-brand" href="#today"></a>
       <button id="sb-find" class="find-button" type="button" hidden><span>Search</span></button>
       <button id="sb-menu" type="button" aria-expanded="false" aria-controls="sb-side">Menu</button>
       <div id="sb-side">
@@ -67,6 +70,7 @@
           <p id="sb-who"></p>
           <p id="sa-role" class="help" hidden></p>
           <div class="sb-foot-links"><a href="/workspace">Study site</a><button type="button" class="quiet" id="sb-out">Sign out</button></div>
+          <p class="copyright">© <span data-year>2026</span> GradePath <span data-contact></span></p>
         </div>
       </div>
     </header>
@@ -213,6 +217,7 @@
                 <summary>Class insights</summary>
                 <label class="field">Class <select id="in-class"></select></label>
                 <p id="in-help" class="help"></p>
+                <div id="in-wait"></div>
                 <div id="in-area" hidden>
                   <p id="in-state" class="help"></p>
                   <h4>Students who need attention</h4>
