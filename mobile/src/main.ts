@@ -1,6 +1,6 @@
 /* Opening the app: read what is on the phone, show the right screens at once, then ask GradePath for news. */
 import "./app.css";
-import { back, checkStatus, me, openAlone, openSession, openTabs, owner, practice, setStart, showConnection, store, toTab, type Tab } from "./app.ts";
+import { again, back, checkStatus, me, openAlone, openSession, openTabs, owner, practice, setStart, showConnection, store, toTab, updatePlaces, type Tab } from "./app.ts";
 import * as phone from "./native.ts";
 import { older, readLink, type Target } from "./links.ts";
 import { applyLook, lockOn } from "./settings.ts";
@@ -55,7 +55,8 @@ async function catchUp() {
     if (older(version, me.status?.mobileApp?.minimum)) { begin(); return; }
     if (!owner()) return;
     const sent = await sendExams(); if (sent) toast("Your saved mock answers were sent.", "good");
-    await sendDrafts(); await practice.sync(); await countNotices();
+    if (await sendDrafts()) again();
+    await practice.sync(); await updatePlaces().catch(() => {}); await countNotices();
   } finally { catching = false; }
 }
 function lock() {

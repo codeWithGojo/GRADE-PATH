@@ -50,13 +50,14 @@ export async function sendDraft(d: Draft) {
 let sending = false;
 /* When the connection returns: work the student has already handed in on the phone goes now. */
 export async function sendDrafts() {
-  if (sending) return; sending = true;
+  if (sending) return 0; sending = true; let sent = 0;
   try {
     for (const key of store.keys(`draft:${owner()}:`)) {
       const d = store.read<Draft | null>(key, null);
       if (!d?.sending) continue;
-      try { await sendDraft(d); toast(`“${d.title}” was handed in.`, "good"); }
+      try { await sendDraft(d); sent++; toast(`“${d.title}” was handed in.`, "good"); }
       catch (error) { if ([0, 401, 429, 502, 504].includes((error as ApiError).status)) break; writeDraft({ ...d, sending: false, problem: (error as Error).message }); toast(`“${d.title}” wasn't accepted: ${(error as Error).message}`, "bad"); }
     }
   } finally { sending = false; }
+  return sent;
 }

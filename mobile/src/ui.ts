@@ -94,7 +94,7 @@ export function row({ title, text, end, icon: name, onclick }: Row) {
 }
 export const list = (rows: Child[]) => h("div", { class: "list" }, ...rows);
 export const stat = (label: string, value: Child, text?: Child) => h("div", { class: "stat" }, h("span", { class: "stat-label" }, label), h("strong", {}, value), text ? small(text) : null);
-export const stats = (...items: Child[]) => h("div", { class: "stats" }, ...items);
+export const stats = (...items: Child[]) => { const shown = items.filter(Boolean) as HTMLElement[]; return h("div", { class: "stats" + (shown.length === 3 && shown.every(s => (s.textContent || "").length < 30 && (s.querySelector("strong")?.textContent || "").length < 7) ? " three" : "") }, ...shown); };
 /* A plain length for a percentage. The number is always written beside it. */
 export const bar = (percent: number, label: string, tone: Tone = "info") => { const fillIn = h("span", { class: tone }); fillIn.style.width = Math.max(0, Math.min(100, percent)) + "%"; return h("div", { class: "bar", role: "img", "aria-label": label }, fillIn); };
 export const measure = (name: string, percent: number, text: string, tone?: Tone) => h("div", { class: "measure" }, h("div", {}, h("span", {}, name), h("span", { class: "num" }, text)), bar(percent, name + ": " + text, tone ?? (percent >= 65 ? "good" : percent >= 50 ? "info" : "warn")));
@@ -133,7 +133,7 @@ export function form(fields: Child[], submit: string, onsubmit: (button: HTMLBut
 const lagos = { timeZone: "Africa/Lagos" } as const;
 export const naira = (kobo: number) => "₦" + (kobo / 100).toLocaleString("en-NG", { minimumFractionDigits: kobo % 100 ? 2 : 0, maximumFractionDigits: 2 });
 export const day = (value: string | number) => new Date(typeof value === "string" ? value + "T12:00:00+01:00" : value).toLocaleDateString("en-NG", { ...lagos, weekday: "short", day: "numeric", month: "short" });
-export const time = (at: number) => new Date(at).toLocaleTimeString("en-NG", { ...lagos, hour: "numeric", minute: "2-digit" });
+export const time = (at: number) => new Date(at).toLocaleTimeString("en-GB", { ...lagos, hour: "numeric", minute: "2-digit", hour12: true });
 export const when = (at: number) => day(at) + ", " + time(at);
 export const many = (n: number, one: string, more = one + "s") => n.toLocaleString("en-NG") + " " + (n === 1 ? one : more);
 export function ago(at: number, now = Date.now()) { const m = Math.round((now - at) / 60_000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? many(Math.round(m / 60), "hour") + " ago" : m < 10_080 ? many(Math.round(m / 1440), "day") + " ago" : day(at); }

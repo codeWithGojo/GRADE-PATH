@@ -40,7 +40,7 @@ function cgpa() {
 }
 
 /* ---------- notices to a student or parent ---------- */
-export async function countNotices() { if (!owner() || !me.status?.schoolsOpen) { unread.count = 0; return; } try { unread.count = (await api<{ unread: number }>("/notifications")).unread; } catch { /* the number is a nicety */ } drawTabs(); }
+export async function countNotices() { if (!owner() || !me.status?.schoolsOpen) { unread.count = 0; drawTabs(); return; } try { unread.count = (await api<{ unread: number }>("/notifications")).unread; } catch { /* the number is a nicety */ } drawTabs(); }
 export function inbox(): View {
   const data = live<{ notifications: Notice[]; unread: number }>("/notifications", (d, reload) => {
     unread.count = d.unread; drawTabs();
@@ -72,7 +72,7 @@ function remove(): View {
   const pass = input({ type: "password", autocomplete: "current-password" });
   return page("Delete my account", note("bad", h("p", {}, "This removes your account, practice and saved work for good. It can't be undone. Records your school keeps about you stay with the school.")), form([field("Your password", pass)], "Delete my account", async () => {
     if (!pass.value) throw new Error("Enter your password."); if (!await ask("Delete for good?", "There is no way to get this account back.", "Delete my account", { danger: true })) return;
-    await api<Status>("/account", { method: "DELETE", body: { confirm: true, password: pass.value } }); pass.value = ""; toast("Your account is deleted.", "good"); await signOut();
+    await api<Status>("/account", { method: "DELETE", password: true, body: { confirm: true, password: pass.value } }); pass.value = ""; toast("Your account is deleted.", "good"); await signOut(false, true);
   }));
 }
 function help(): View {

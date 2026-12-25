@@ -113,7 +113,8 @@ export function assignment(source: Source, id: string): View {
       !source.child && a.open && !marked && answerForm(source, a, reload)];
   });
 }
-function answerForm(source: Source, a: Assignment, reload: () => Promise<void>) {
+function answerForm(source: Source, a: Assignment, reload: () => Promise<void>) { const box = h("div", {}), draw = (): void => fill(box, answer(source, a, reload, draw)); draw(); return box; }
+function answer(source: Source, a: Assignment, reload: () => Promise<void>, redraw: () => void) {
   const blank = (): Draft => ({ student: source.id, assignment: a.id, title: a.title, answer: "", file: null, sending: false, problem: "" });
   let d = readDraft(source.id, a.id) || { ...blank(), answer: a.submission?.answer || "" };
   const words = textarea({ rows: 6, maxlength: 20000, oninput: () => { d = { ...d, answer: words.value, sending: false }; writeDraft(d); } }, d.answer), attached = h("div", {}), pick = h("input", { type: "file", accept: "application/pdf,image/jpeg,image/png", hidden: true, onchange: () => void act(null, async () => { const f = pick.files?.[0]; pick.value = ""; if (f) await attach(await phone.readUpload(f)); }) });
@@ -125,7 +126,7 @@ function answerForm(source: Source, a: Assignment, reload: () => Promise<void>) 
       if (!d.answer.trim() && !d.file) throw new Error("Write an answer or attach a file.");
       writeDraft({ ...d, problem: "" });
       try { await sendDraft(d); toast("Handed in", "good"); await reload(); }
-      catch (error) { if ((error as ApiError).status !== 0) throw error; d = { ...d, sending: true, problem: "" }; writeDraft(d); toast("No connection. Your work is kept and will be handed in when it returns."); await reload(); }
+      catch (error) { if ((error as ApiError).status !== 0) throw error; d = { ...d, sending: true, problem: "" }; writeDraft(d); toast("No connection. Your work is kept and will be handed in when it returns."); redraw(); }
     }), readDraft(source.id, a.id) && !d.sending ? button("Clear this draft", e => void act(e, async () => { await dropDraft(d); d = blank(); words.value = a.submission?.answer || ""; draw(); }), "quiet") : null);
 }
 

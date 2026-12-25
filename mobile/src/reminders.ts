@@ -3,7 +3,7 @@ import type { Assignment, CalendarEvent, MockInfo } from "./types.ts";
 export interface Reminder { id: number; at: number; title: string; body: string; open: string }
 const HOUR = 3_600_000, MOST = 30; // an iPhone keeps 64 at most
 const number = (text: string) => { let n = 7; for (const ch of text) n = (Math.imul(n, 31) + ch.charCodeAt(0)) | 0; return Math.abs(n) || 1; };
-const time = (at: number) => new Date(at).toLocaleTimeString("en-NG", { hour: "numeric", minute: "2-digit" });
+const time = (at: number) => new Date(at).toLocaleTimeString("en-GB", { timeZone: "Africa/Lagos", hour: "numeric", minute: "2-digit", hour12: true });
 
 export function planReminders({ assignments = [], mocks = [], events = [] }: { assignments?: Assignment[]; mocks?: MockInfo[]; events?: CalendarEvent[] }, now = Date.now()): Reminder[] {
   const list: Reminder[] = [], add = (key: string, at: number, title: string, body: string, open: string) => { if (at > now + 60_000) list.push({ id: number(key), at, title, body, open }); };

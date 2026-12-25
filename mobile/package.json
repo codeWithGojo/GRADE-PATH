@@ -11,7 +11,7 @@
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node --test \"test/*.test.ts\"",
+    "test": "node scripts/test.mjs",
     "e2e": "node scripts/e2e.mjs",
     "assets": "node scripts/assets.mjs",
     "sync": "npm run build && cap sync",

@@ -35,6 +35,8 @@ export class Practice {
   get unsent() { return this.state.attempts.filter(a => !a.synced && !a.skipped).length; }
 
   /* A signed-in person's practice is kept apart from the phone's own, because phones are shared. */
+  /* The phone's storage opens a moment after this object is made. */
+  open() { this.state = Core.load(this.store, this.owner); this.closeStale(); }
   use(owner: string, plus = false) {
     this.signedIn = Boolean(owner); this.plus = plus;
     if (owner !== this.owner) { this.owner = owner; this.state = Core.load(this.store, owner); this.notice = ""; this.playing = false; this.closeStale(); this.tell(); }

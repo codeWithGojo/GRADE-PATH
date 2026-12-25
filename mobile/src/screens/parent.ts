@@ -19,7 +19,7 @@ function child(id: string, name: string): View {
 }
 /* One conversation. The school side uses it too (school: true), with the guardian it is writing to. */
 export function messages(path: string, title: string, school: boolean, send: object = {}): View {
-  const words = textarea({ rows: 2, maxlength: 2000, "aria-label": "Message" }), thread = h("div", { class: "stack" });
+  const words = textarea({ rows: 2, maxlength: 2000 }), thread = h("div", { class: "stack" });
   const data = live<{ messages: Message[] }>(path, d => { thread.replaceChildren(...(d.messages.length ? d.messages.map(m => h("div", { class: "bubble" + (m.fromSchool === school ? " mine" : "") }, h("p", { class: "prewrap" }, m.body), small(`${m.sender}, ${ago(m.createdAt)}`))) : [empty("talk", "No messages yet", school ? "Write to this family below." : "Write to the class teacher or school office below.")])); return thread; });
   return { title, el: h("div", { class: "stack" }, data.el, form([field("Write a message", words)], "Send", async () => { if (!words.value.trim()) throw new Error("Write a message first."); await api(path.split("?")[0], { method: "POST", body: { ...send, body: words.value } }); words.value = ""; toast("Sent", "good"); await data.load(); })), show: () => void data.load() };
 }

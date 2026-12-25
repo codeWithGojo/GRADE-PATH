@@ -40,14 +40,15 @@ export async function get<T>(path: string): Promise<Kept<T>> {
 }
 
 /* Where this account belongs: their own study, schools they learn or work at, children, and CBT centres. The server answers each one for itself. */
-async function findPlaces(): Promise<void> {
-  const none = async <T>(path: string, otherwise: T) => { try { return (await get<T>(path)).data; } catch (error) { if ([403, 404, 503].includes((error as ApiError).status)) return otherwise; throw error; } };
+async function findPlaces(quick = false): Promise<void> {
+  const read = async <T>(path: string) => (quick && copies.read<T>(owner(), path)) || get<T>(path);
+  const none = async <T>(path: string, otherwise: T) => { try { return (await read<T>(path)).data; } catch (error) { if ([403, 404, 503].includes((error as ApiError).status)) return otherwise; throw error; } };
   if (!me.status?.schoolsOpen) { me.places = [STUDY]; me.linked = []; return; }
   const [mine, schools, family, centres] = await Promise.all([none<{ students: Linked[] }>("/student", { students: [] }), none<{ schools: School[] }>("/schools", { schools: [] }), none<Partial<Children>>("/guardian/children", {}), none<{ centres: Centre[] }>("/centres", { centres: [] })]);
   const places: Place[] = [];
   for (const s of schools.schools.filter(s => s.status === "active")) {
     let leads = s.roles.some(r => r === "owner" || r === "admin");
-    if (!leads) try { leads = (await get<{ permissions: string[] }>("/schools/" + s.id + "/dashboard")).data.permissions.length > 0; } catch { /* treated as a teacher until the school answers; the server still decides everything */ }
+    if (!leads) try { leads = (await read<{ permissions: string[] }>("/schools/" + s.id + "/dashboard")).data.permissions.length > 0; } catch { /* treated as a teacher until the school answers; the server still decides everything */ }
     places.push({ kind: leads ? "admin" : "teacher", id: s.id, name: s.name, text: leads ? "School office" : "Teacher" });
     if (leads && s.roles.includes("teacher")) places.push({ kind: "teacher", id: s.id, name: s.name, text: "Teacher" });
   }
@@ -66,12 +67,20 @@ function settle() {
 export function choosePlace(p: Place) { store.setItem("place:" + owner(), placeKey(p)); me.place = p; start(); }
 export async function refreshPlaces() { await findPlaces(); settle(); }
 
+/* What was opened from saved copies, checked with the server. The screen changes only if this person no longer belongs where they are. */
+export async function updatePlaces() {
+  const at = placeKey(me.place); await findPlaces();
+  const still = me.places.find(p => placeKey(p) === at);
+  if (still) me.place = still; else { settle(); start(); }
+}
+
 export async function openSession() {
+  practice.open();
   const saved = await phone.readToken();
   if (!saved) return;
   if (saved.expires < Date.now()) { me.expired = store.read<Account | null>("account", null)?.email || ""; await phone.dropToken(); return; }
   token = saved.token; me.account = store.read<Account | null>("account", null); me.status = store.read<Status | null>("status", null);
-  if (me.account) { await findPlaces().catch(() => {}); settle(); } // opens from saved copies when there's no internet
+  if (me.account) { await findPlaces(true).catch(() => {}); settle(); } // opens from saved copies at once; updatePlaces asks again afterwards
 }
 export async function checkStatus() {
   const status = await api<Status>("/status");
@@ -88,7 +97,7 @@ export async function signIn(path: "/login" | "/register", body: Record<string, 
 }
 /* The server ended this session: a password change, signing out everywhere, or two weeks. Unsent work stays for the next sign-in. */
 async function ended() {
-  if (!token) return;
+  if (!token || going) return;
   me.expired = me.account?.email || ""; await leave(false);
 }
 /* wipe: also take away this person's saved copies and files, as signing out must on a shared phone. Unsent answers are never taken away. */
@@ -99,9 +108,14 @@ async function leave(wipe: boolean) {
   await phone.setReminders([]); await store.flush(); start();
 }
 export const unsentCount = () => { const who = owner(); return store.keys(`exam:${who}:`).length + store.keys(`draft:${who}:`).length + (who ? practice.unsent : 0); };
-export async function signOut(everywhere = false) {
-  if (everywhere) await api("/account/sign-out-everywhere", { method: "POST" }); else await api("/logout", { method: "POST", timeout: 6000 }).catch(() => {}); // with no internet the token is still removed from this phone
-  await leave(true);
+let going = false;
+/* gone: the account itself has just been deleted, so there is nothing left to sign out of. */
+export async function signOut(everywhere = false, gone = false) {
+  going = true; // a refusal while signing out must not count as an expired session, which keeps the saved copies
+  try {
+    if (gone) { /* nothing to tell the server */ } else if (everywhere) await api("/account/sign-out-everywhere", { method: "POST" }); else await api("/logout", { method: "POST", timeout: 6000 }).catch(() => {}); store.removeItem("guest"); // with no internet the token is still removed from this phone
+    await leave(true);
+  } finally { going = false; }
 }
 
 /* ---------- screens ---------- */
@@ -117,6 +131,8 @@ export const start = () => begin();
 export function openTabs(list: Tab[], first = list[0].id) { for (const s of stacks.values()) s.at(-1)?.hide?.(); current = null; tabs = list; stacks = new Map(); tab = ""; toTab(first); }
 export function openAlone(view: View) { current?.hide?.(); current = null; tabs = []; stacks = new Map([["", [view]]]); tab = ""; draw(); }
 const stack = () => { let s = stacks.get(tab); if (!s) { s = [tabs.find(t => t.id === tab)!.view()]; stacks.set(tab, s); } return s; };
+/* Reads the screen in front again, after something was sent in the background. */
+export const again = () => current?.show?.();
 export function toTab(id: string) {
   if (!tabs.some(t => t.id === id)) return false;
   if (id === tab) { const s = stack(); if (s.length > 1) { s.splice(1); draw(); } else main?.scrollTo({ top: 0, behavior: "smooth" }); return true; }

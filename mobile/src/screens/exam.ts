@@ -5,7 +5,7 @@ import { api, back, go, live, me, owner, page, store, swapView, type View } from
 import * as phone from "../native.ts";
 import { ExamSheet, lateAnswers, resend, waitingKey, type Send } from "../exam-sheet.ts";
 import type { ExamQuestion, Finished, MockInfo, Paper, Saved, StudentRecord } from "../types.ts";
-import { act, ask, button, card, clock, empty, fill, h, icon, iconButton, list, many, measure, note, rich, row, said, section, sheet, small, stat, stats, tag, toast, when } from "../ui.ts";
+import { act, ask, button, card, clock, day, empty, fill, h, icon, iconButton, list, many, measure, note, rich, row, said, section, sheet, small, stat, stats, tag, toast, when } from "../ui.ts";
 
 const at = (student: string, mock: string) => `/student/${student}/jamb/${mock}`;
 const sender = (student: string, mock: string): Send => (answers, submit) => api<Saved | Finished>(at(student, mock), { method: "POST", body: { answers, submit }, timeout: 25_000 });
@@ -108,7 +108,7 @@ export function exams(): View {
   const id = me.place.id, data = live<StudentRecord>("/student/" + id, d => {
     const mocks = d.jamb?.mocks || [], open = mocks.filter(m => !m.done && (m.writing || m.phase === "open")), coming = mocks.filter(m => !m.done && !m.writing && m.phase === "coming"), past = mocks.filter(m => m.done || (m.phase === "closed" && !m.writing)), dates = d.calendar.filter(e => e.kind === "exam");
     return [open.length ? section("Open now", list(open.map(m => mockRow(id, m)))) : null, coming.length ? section("Coming up", list(coming.map(m => mockRow(id, m)))) : null,
-      dates.length ? section("Exam dates", list(dates.map(e => row({ icon: "calendar", title: e.title, text: e.detail || null, end: when(Date.parse(e.startsOn + "T12:00:00+01:00")).split(",").slice(0, 2).join(",") })))) : null,
+      dates.length ? section("Exam dates", list(dates.map(e => row({ icon: "calendar", title: e.title, text: e.detail || null, end: day(e.startsOn) })))) : null,
       past.length ? section("Past mocks", list(past.map(m => mockRow(id, m)))) : null, !mocks.length && !dates.length ? empty("exam", "Nothing scheduled", "Your school's mocks and exam dates will show here.") : null,
       d.jamb ? card(h("h2", {}, "Your JAMB plan"), small(`JAMB ${d.jamb.examYear}. Your school sets your subjects.`), h("div", { class: "tags" }, d.jamb.subjects.map(s => tag(s, "info"))), d.jamb.target ? small("Target: " + d.jamb.target + " of 400") : null) : null,
       note("plain", h("p", {}, "Exams at a CBT centre are written on the centre's computers, not in this app."))].filter(n => n !== null);

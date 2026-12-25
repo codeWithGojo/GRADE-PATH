@@ -1,12 +1,12 @@
 /* Talking to GradePath. Every request carries the app's header and, once signed in, the token; the server decides what each person may see or do. */
 export class ApiError extends Error { status: number; constructor(message: string, status: number) { super(message); this.status = status; } }
 export type Transport = (request: { method: string; url: string; headers: Record<string, string>; body?: string; timeout: number }) => Promise<{ status: number; data: unknown }>;
-export interface Options { method?: "GET" | "POST" | "PUT" | "DELETE"; body?: unknown; timeout?: number }
+export interface Options { method?: "GET" | "POST" | "PUT" | "DELETE"; body?: unknown; timeout?: number; /* This request carries a password, so a 401 means the password was wrong, not that the session ended. */ password?: boolean }
 export const NO_CONNECTION = "No connection. Check your internet and try again.";
 
 export function createApi({ base, transport, token, expired, wait = ms => new Promise(r => setTimeout(r, ms)) }: { base: string; transport: Transport; token: () => string | null; expired: () => void; wait?: (ms: number) => Promise<unknown> }) {
   const going = new Map<string, Promise<unknown>>();
-  async function once(path: string, { method = "GET", body, timeout }: Options) {
+  async function once(path: string, { method = "GET", body, timeout, password }: Options) {
     const used = token(), headers: Record<string, string> = { Accept: "application/json", "X-GradePath-Client": "mobile" };
     if (body !== undefined) headers["Content-Type"] = "application/json";
     if (used) headers.Authorization = "Bearer " + used;
@@ -19,7 +19,7 @@ export function createApi({ base, transport, token, expired, wait = ms => new Pr
       if (data === null || typeof data !== "object") throw new ApiError("GradePath sent something the app couldn't read. Try again.", 502); // a hotel or school sign-in page, usually
       return data;
     }
-    if (reply.status === 401 && used && used === token()) expired();
+    if (reply.status === 401 && !password && used && used === token()) expired();
     const said = (data as { error?: unknown } | null)?.error;
     throw new ApiError(typeof said === "string" && said ? said : reply.status >= 500 ? "GradePath isn't answering just now. Try again in a moment." : "That didn't work. Try again.", reply.status);
   }

@@ -18,7 +18,7 @@ function password(autocomplete: string) {
   return { el, show };
 }
 const need = (el: HTMLInputElement, text: string) => { if (!el.value.trim()) { el.focus(); throw new Error(text); } };
-async function into() { store.setItem("guest", "1"); start(); await offerGuestSets(); }
+async function into() { start(); await offerGuestSets(); }
 async function offerGuestSets() {
   const n = practice.guestSets;
   if (n && await ask("Add this phone's practice?", `${n === 1 ? "One practice set was" : n + " practice sets were"} done here before you signed in. If ${n === 1 ? "it is" : "they are"} yours, add ${n === 1 ? "it" : "them"} to your account.`, "Add to my account", { no: "Not mine" })) practice.takeGuest();
