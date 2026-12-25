@@ -1,20 +1,22 @@
-/* WAEC, NECO, and JAMB subject plans, mock marks, and practice. */
+/* WAEC, NECO, JAMB and BECE subject plans, mock marks, and practice. */
 (function () {
   "use strict";
   const { C, catalog, byId, value, number, el, status, state, commit, onChange, clickButton, row, renderList, link, replaceOptions } = GP;
-  const labels = { WAEC: "WAEC", NECO: "NECO", JAMB: "JAMB" };
+  const labels = { WAEC: "WAEC", NECO: "NECO", JAMB: "JAMB", BECE: "BECE" };
   const subjects = byId("exam-subjects");
   const template = byId("exam-subject-template");
   const subjectOptions = ["English Language", "Use of English", "Mathematics", "Physics", "Chemistry", "Biology",
     "Economics", "Government", "Literature in English", "Geography", "Agricultural Science", "Civic Education", "Commerce", "Further Mathematics"];
-  const prepOptions = [...new Set(catalog.examQuestions.map(question => question.subject))];
+  const juniorOptions = ["English Studies", "Mathematics", "Basic Science and Technology", "National Values", "Prevocational Studies", "Business Studies",
+    "Cultural and Creative Arts", "Christian Religious Studies", "Islamic Studies", "History", "French", "Hausa", "Igbo", "Yoruba"];
+  const prepOptions = exam => [...new Set(catalog.examQuestions.filter(question => question.exams.includes(exam)).map(question => question.subject))];
   let active = state.selectedExam;
   let dirty = false;
 
   function initialSubjects(exam) {
     return exam === "JAMB"
       ? [{ name: "Use of English" }, {}, {}, {}]
-      : [{ name: "English Language" }, { name: "Mathematics" }];
+      : [{ name: exam === "BECE" ? "English Studies" : "English Language" }, { name: "Mathematics" }];
   }
 
   function numberSubjects() {
@@ -93,11 +95,11 @@
       clickButton("Plan revision", () => addRevisionTask(subject), "quiet"));
     }), "Save your subject plan to see a revision breakdown.");
 
-    const set = new Set([...prepOptions, ...state.questions.filter(question => question.exams.includes(active)).map(question => question.subject).filter(Boolean)]);
+    const set = new Set([...prepOptions(active), ...state.questions.filter(question => question.exams.includes(active)).map(question => question.subject).filter(Boolean)]);
     for (const name of current?.subjects.map(subject => subject.name) || []) set.add(name);
     const options = [...set].filter(name => name !== "English Language" && name !== "Use of English");
-    const first = active === "JAMB" ? "Use of English" : "English";
-    const unique = [first, ...options.filter(name => name !== "English").sort()];
+    const first = active === "JAMB" ? "Use of English" : active === "BECE" ? "English Studies" : "English";
+    const unique = [first, ...options.filter(name => name !== "English" && name !== first).sort()];
     replaceOptions(byId("exam-practice-subject"), unique.map(name => [name, name]), "Mixed subjects");
 
     const official = catalog.examResources[active];
@@ -116,6 +118,7 @@
     byId("exam-score-target").value = current?.target ?? "";
     byId("exam-date").value = current?.date || "";
     document.querySelectorAll("button[data-exam]").forEach(button => button.setAttribute("aria-pressed", button.dataset.exam === active));
+    byId("exam-subject-options").replaceChildren(...(active === "BECE" ? juniorOptions : subjectOptions).map(subject => new Option(subject, subject)));
     subjects.replaceChildren();
     const input = current?.subjects.length ? current.subjects : initialSubjects(active);
     if (active === "JAMB") {
@@ -196,7 +199,6 @@
     GP.askAboutExam(active, subject, topic);
   });
 
-  byId("exam-subject-options").replaceChildren(...subjectOptions.map(subject => new Option(subject, subject)));
   fillExam();
   onChange(renderExam);
   window.addEventListener("gradepath-import", () => { active = state.selectedExam; fillExam(); });

@@ -77,7 +77,8 @@ window.GradePathCatalog = {
 window.GradePathCatalog.examResources = {
   WAEC: ["WAEC e-Learning", "Subject resources and Chief Examiners’ reports.", "https://waeconline.org.ng/e-learning/"],
   NECO: ["NECO SSCE Internal", "Exam information from the National Examinations Council.", "https://neco.gov.ng/exams/ssce-internal"],
-  JAMB: ["JAMB IBASS", "Check the syllabus and subject combination for your intended programme.", "https://ibass.jamb.gov.ng/"]
+  JAMB: ["JAMB IBASS", "Check the syllabus and subject combination for your intended programme.", "https://ibass.jamb.gov.ng/"],
+  BECE: ["NECO BECE", "Exam information for the Basic Education Certificate. Some states run their own BECE, so ask your school too.", "https://neco.gov.ng/exams/bece"]
 };
 window.GradePathCatalog.examQuestions = [
   ["eng-agree", "English", "Choose the correct verb: Each of the students ___ a notebook.", ["have", "has", "having", "are having"], 1, "Each is singular, so use has."],
@@ -116,3 +117,73 @@ window.GradePathCatalog.examQuestions = [
 ].map(([id, subject, prompt, options, answer, explanation]) => ({
   id: "exam-" + id, subject, topic: subject, exams: ["WAEC", "NECO", "JAMB"], prompt, options, answer, explanation, course: ""
 }));
+/* BECE (Junior WAEC), for JSS 3. Original GradePath questions written to the junior secondary syllabus, not past papers. */
+window.GradePathCatalog.examQuestions.push(...[
+  ["eng-1", "English Studies", "Concord", "Choose the correct option: Neither of the girls ___ her homework.", ["has done", "have done", "are doing", "were doing"], 0, "Neither is singular, so it takes has."],
+  ["eng-2", "English Studies", "Tenses", "Choose the correct option: She ___ to school when the rain started.", ["is walking", "was walking", "walks", "has walked"], 1, "An action going on when another happened in the past uses the past continuous: was walking."],
+  ["eng-3", "English Studies", "Parts of speech", "In \"The tired farmer slept soundly\", which word is an adverb?", ["tired", "farmer", "soundly", "slept"], 2, "Soundly tells us how the farmer slept, so it is an adverb."],
+  ["eng-4", "English Studies", "Plurals", "What is the plural of \"thief\"?", ["thiefs", "thief's", "thievs", "thieves"], 3, "Thief changes f to v and adds es: thieves."],
+  ["eng-5", "English Studies", "Vocabulary", "Choose the word nearest in meaning to \"generous\".", ["giving", "wealthy", "polite", "honest"], 0, "A generous person gives freely."],
+  ["eng-6", "English Studies", "Vocabulary", "Choose the word opposite in meaning to \"ancient\".", ["old", "modern", "broken", "famous"], 1, "Ancient means very old, so its opposite is modern."],
+  ["eng-7", "English Studies", "Prepositions", "Choose the correct option: Musa is good ___ drawing.", ["in", "on", "at", "with"], 2, "We say good at an activity."],
+  ["eng-8", "English Studies", "Punctuation", "Which sentence is punctuated correctly?", ["Where are you going!?", "Where are you going.", "where are you going?", "Where are you going?"], 3, "A question starts with a capital letter and ends with one question mark."],
+  ["eng-9", "English Studies", "Reported speech", "Ada said, \"I am hungry.\" In reported speech this is: Ada said that she ___ hungry.", ["was", "is", "will be", "has been"], 0, "After a past reporting verb, am changes to was."],
+  ["eng-10", "English Studies", "Letter writing", "Which part appears in a formal letter but not in a letter to a friend?", ["The writer's address", "The receiver's address", "The date", "The greeting"], 1, "A formal letter also carries the address of the person or office receiving it."],
+
+  ["math-1", "Mathematics", "Fractions", "What is 3/4 + 1/8?", ["4/12", "7/8", "1/2", "5/8"], 1, "3/4 is 6/8, and 6/8 + 1/8 = 7/8."],
+  ["math-2", "Mathematics", "Number bases", "Convert 1011 in base two to base ten.", ["9", "10", "11", "13"], 2, "8 + 0 + 2 + 1 = 11."],
+  ["math-3", "Mathematics", "Simple equations", "Solve 2x − 7 = 9.", ["1", "4", "8", "16"], 2, "Add 7 to both sides: 2x = 16, so x = 8."],
+  ["math-4", "Mathematics", "Simple interest", "Find the simple interest on ₦20,000 for 3 years at 5% a year.", ["₦1,000", "₦3,000", "₦6,000", "₦23,000"], 1, "Interest = P × R × T ÷ 100 = 20,000 × 5 × 3 ÷ 100 = ₦3,000."],
+  ["math-5", "Mathematics", "Angles", "Two angles of a triangle are 50° and 60°. What is the third?", ["60°", "70°", "80°", "110°"], 1, "Angles in a triangle add up to 180°: 180 − 50 − 60 = 70°."],
+  ["math-6", "Mathematics", "Area", "What is the area of a triangle with base 10 cm and height 6 cm?", ["16 cm²", "30 cm²", "32 cm²", "60 cm²"], 1, "Area = half × base × height = ½ × 10 × 6 = 30 cm²."],
+  ["math-7", "Mathematics", "Averages", "What is the mean of 4, 6, 8 and 10?", ["6", "7", "8", "28"], 1, "The total is 28, and 28 ÷ 4 = 7."],
+  ["math-8", "Mathematics", "Ratio", "₦1,200 is shared between Ben and Zainab in the ratio 1 : 3. How much does Zainab get?", ["₦300", "₦400", "₦800", "₦900"], 3, "There are 4 parts of ₦300. Zainab gets 3 parts: ₦900."],
+  ["math-9", "Mathematics", "Standard form", "Write 45,000 in standard form.", ["4.5 × 10³", "4.5 × 10⁴", "45 × 10³", "0.45 × 10⁵"], 1, "The first number must be from 1 up to but not including 10: 4.5 × 10,000 = 4.5 × 10⁴."],
+  ["math-10", "Mathematics", "Pythagoras", "A right-angled triangle has short sides 3 cm and 4 cm. How long is the longest side?", ["5 cm", "7 cm", "12 cm", "25 cm"], 0, "3² + 4² = 9 + 16 = 25, and the square root of 25 is 5."],
+
+  ["bst-1", "Basic Science and Technology", "Living things", "Which process do green plants use to make their food?", ["Respiration", "Digestion", "Excretion", "Photosynthesis"], 3, "Green plants use sunlight, water and carbon dioxide to make food by photosynthesis."],
+  ["bst-2", "Basic Science and Technology", "Human body", "Which organ pumps blood round the body?", ["Heart", "Liver", "Lung", "Kidney"], 0, "The heart is a muscle that pumps blood through the blood vessels."],
+  ["bst-3", "Basic Science and Technology", "Energy", "What energy change happens in a torch that is switched on?", ["Sound to electrical", "Light to chemical", "Chemical to electrical to light", "Heat to chemical"], 2, "Chemical energy in the battery becomes electrical energy, then light."],
+  ["bst-4", "Basic Science and Technology", "Simple machines", "A wheelbarrow is an example of which simple machine?", ["Pulley", "Inclined plane", "Screw", "Lever"], 3, "A wheelbarrow is a second-class lever: the load lies between the wheel and your hands."],
+  ["bst-5", "Basic Science and Technology", "Drug abuse", "What is drug abuse?", ["Using a drug wrongly or without need", "Taking a drug as the doctor directs", "Buying a drug from a pharmacy", "Reading a drug's label"], 0, "Using drugs in the wrong way, in the wrong amount or without need is drug abuse."],
+  ["bst-6", "Basic Science and Technology", "Tools", "Which tool is used to drive a nail into wood?", ["Spanner", "Chisel", "Hammer", "Hacksaw"], 2, "A hammer drives nails. A chisel cuts wood and a spanner turns nuts."],
+  ["bst-7", "Basic Science and Technology", "Information technology", "Which of these is an input device?", ["Monitor", "Printer", "Speaker", "Keyboard"], 3, "A keyboard sends information into the computer. The others give information out."],
+  ["bst-8", "Basic Science and Technology", "Matter", "What is the change from liquid to gas at the surface of a liquid called?", ["Evaporation", "Freezing", "Melting", "Condensation"], 0, "Evaporation turns liquid at the surface into gas, even below boiling point."],
+  ["bst-9", "Basic Science and Technology", "Physical education", "How many players does one football team have on the pitch at the start of a match?", ["7", "9", "11", "12"], 2, "Each team starts with 11 players, including the goalkeeper."],
+  ["bst-10", "Basic Science and Technology", "Environment", "Which action helps to prevent soil erosion?", ["Burning bushes", "Digging sand from slopes", "Clearing all plants", "Planting trees and grass"], 3, "Plant roots hold the soil together, and leaves slow the rain."],
+
+  ["nv-1", "National Values", "Citizenship", "Which of these is a duty of a Nigerian citizen?", ["Paying taxes", "Receiving a pension", "Living in another country", "Owning a car"], 0, "Citizens pay taxes so that government can provide services."],
+  ["nv-2", "National Values", "Government", "Which arm of government makes laws?", ["Executive", "Judiciary", "Legislature", "Police"], 2, "The legislature makes laws, the executive carries them out and the judiciary interprets them."],
+  ["nv-3", "National Values", "National symbols", "What does the white in the Nigerian flag stand for?", ["Farmland", "Oil", "Courage", "Peace"], 3, "White stands for peace and unity. Green stands for the land and its farming."],
+  ["nv-4", "National Values", "Security", "What should you do first if you see a fire start in a building?", ["Warn people and get out", "Hide in a room", "Collect your belongings", "Take a photograph"], 0, "Warn others and leave quickly, then call for help from a safe place."],
+  ["nv-5", "National Values", "Family", "A family of a father, a mother and their children only is called", ["an extended family", "a polygamous family", "a nuclear family", "a clan"], 2, "A nuclear family is the parents and their children."],
+  ["nv-6", "National Values", "Honesty", "Bola finds a wallet in class and hands it to the teacher. Which value does this show?", ["Patriotism", "Courage", "Tolerance", "Honesty"], 3, "Returning what isn't yours is honesty."],
+  ["nv-7", "National Values", "Human rights", "Which of these is a fundamental human right?", ["The right to life", "The right to free cars", "The right to disobey the law", "The right to other people's property"], 0, "The right to life is protected by the Nigerian constitution."],
+  ["nv-8", "National Values", "Elections", "Which body conducts federal elections in Nigeria?", ["NAFDAC", "INEC", "EFCC", "NDLEA"], 1, "INEC is the Independent National Electoral Commission."],
+  ["nv-9", "National Values", "Drug control", "Which agency fights the trade in illegal drugs in Nigeria?", ["INEC", "FRSC", "NDLEA", "NIMC"], 2, "NDLEA is the National Drug Law Enforcement Agency."],
+  ["nv-10", "National Values", "Peaceful living", "What is the best way to settle a quarrel between two classmates?", ["Fighting", "Spreading rumours", "Ignoring each other for ever", "Talking it over with someone fair to help"], 3, "Dialogue, with a fair person to guide it, settles a quarrel without harm."],
+
+  ["pv-1", "Prevocational Studies", "Crops", "Which of these is a root or tuber crop?", ["Cassava", "Maize", "Cowpea", "Millet"], 0, "Cassava is grown for its swollen roots. Maize and millet are cereals, and cowpea is a legume."],
+  ["pv-2", "Prevocational Studies", "Farm animals", "Which of these animals is a ruminant?", ["Pig", "Goat", "Rabbit", "Chicken"], 1, "A goat has a stomach with four parts and chews the cud."],
+  ["pv-3", "Prevocational Studies", "Farm tools", "Which tool is used for making ridges on a small farm?", ["Cutlass", "Watering can", "Hoe", "Sickle"], 2, "A hoe is used for making ridges and heaps, and for weeding."],
+  ["pv-4", "Prevocational Studies", "Soil", "Which soil holds the most water?", ["Sandy soil", "Loamy soil", "Gravel", "Clay soil"], 3, "Clay has very tiny particles and spaces, so it holds water most."],
+  ["pv-5", "Prevocational Studies", "Nutrition", "Which food is a rich source of protein?", ["Beans", "Yam", "Garri", "Sugar"], 0, "Beans supply protein. Yam, garri and sugar mainly supply energy."],
+  ["pv-6", "Prevocational Studies", "Nutrition", "Lack of which nutrient causes kwashiorkor in children?", ["Fat", "Protein", "Water", "Sugar"], 1, "Kwashiorkor is caused by too little protein in a child's food."],
+  ["pv-7", "Prevocational Studies", "Food hygiene", "What should you do before handling food?", ["Dry your hair", "Taste the food", "Wash your hands with soap", "Open the windows"], 2, "Washing hands with soap removes germs that could get into the food."],
+  ["pv-8", "Prevocational Studies", "Clothing care", "Why do we sort clothes before washing?", ["To make them heavier", "To shrink them", "To use more soap", "To stop colours running onto others"], 3, "Sorting by colour and fabric stops dyes staining other clothes."],
+  ["pv-9", "Prevocational Studies", "Food preservation", "Which method preserves fish by removing water from it?", ["Drying", "Boiling", "Soaking", "Slicing"], 0, "Germs need water to grow, so drying helps fish to keep."],
+  ["pv-10", "Prevocational Studies", "Animal health", "What is keeping a sick animal away from healthy ones called?", ["Vaccination", "Isolation", "Castration", "Dehorning"], 1, "Isolation stops a disease spreading through the herd."],
+
+  ["bus-1", "Business Studies", "Commerce", "Who buys in bulk from the producer and sells to retailers?", ["Consumer", "Hawker", "Wholesaler", "Banker"], 2, "The wholesaler stands between the producer and the retailer."],
+  ["bus-2", "Business Studies", "Office practice", "Which office worker usually receives visitors?", ["Cleaner", "Driver", "Cashier", "Receptionist"], 3, "The receptionist welcomes visitors and directs them."],
+  ["bus-3", "Business Studies", "Book-keeping", "In double entry, every debit entry must have a matching", ["credit entry", "receipt", "invoice", "balance"], 0, "Double entry records each transaction twice: once as a debit and once as a credit."],
+  ["bus-4", "Business Studies", "Cash book", "A trader has ₦5,000, receives ₦3,000 and pays out ₦2,500. How much cash is left?", ["₦500", "₦5,500", "₦8,000", "₦10,500"], 1, "5,000 + 3,000 − 2,500 = ₦5,500."],
+  ["bus-5", "Business Studies", "Production", "Which of these is a factor of production?", ["Price", "Profit", "Labour", "Tax"], 2, "The factors of production are land, labour, capital and the entrepreneur."],
+  ["bus-6", "Business Studies", "Profit", "Goods bought for ₦4,000 are sold for ₦5,000. What is the profit?", ["₦500", "₦1,000", "₦4,000", "₦9,000"], 1, "Profit = selling price − cost price = 5,000 − 4,000 = ₦1,000."],
+  ["bus-7", "Business Studies", "Consumer protection", "Which agency checks the safety of packaged food and drugs in Nigeria?", ["FRSC", "INEC", "NIMASA", "NAFDAC"], 3, "NAFDAC is the National Agency for Food and Drug Administration and Control."],
+  ["bus-8", "Business Studies", "Source documents", "Which document shows that money has been paid?", ["Receipt", "Catalogue", "Quotation", "Order form"], 0, "A receipt is written proof of payment."],
+  ["bus-9", "Business Studies", "Keyboarding", "On a standard keyboard, on which keys do the left-hand fingers rest?", ["Q W E R", "A S D F", "Z X C V", "J K L ;"], 1, "A S D F are the left-hand home keys. J K L ; are for the right hand."],
+  ["bus-10", "Business Studies", "Entrepreneurship", "What do we call a person who starts a business and takes its risks?", ["Employee", "Customer", "Entrepreneur", "Apprentice"], 2, "An entrepreneur brings the resources together and bears the risk."]
+].map(([id, subject, topic, prompt, options, answer, explanation]) => ({
+  id: "exam-bece-" + id, subject, topic, exams: ["BECE"], prompt, options, answer, explanation, course: ""
+})));

@@ -3,7 +3,7 @@
 (function (root) {
   "use strict";
 
-  const EXAMS = ["JAMB", "WAEC", "NECO"];
+  const EXAMS = ["JAMB", "WAEC", "NECO", "BECE"];
   const TYPES = ["objective", "theory", "practical"];
   const REVIEW = ["draft", "reviewed", "retired"];
   const SOURCES = ["original", "sample", "licensed", "school"]; // school = written by the school using School Box

@@ -44,7 +44,7 @@ function openMain() {
 
 app.whenReady().then(async () => {
   const updates = createUpdates({ updater: updaterPackage.autoUpdater, enabled: app.isPackaged && !process.env.PORTABLE_EXECUTABLE_DIR, isServerRunning: () => Boolean(exam), busy: "Close the school exam window first." });
-  const student = createStudentApp({ store: fileStore(join(app.getPath("userData"), "school.json")), openExam, openOnline: () => shell.openExternal(ONLINE), updates });
+  const student = createStudentApp({ store: fileStore(join(app.getPath("userData"), "school.json")), openExam, openOnline: () => shell.openExternal(ONLINE), updates, version: app.getVersion() });
   if (process.argv.includes("--verify")) {
     const page = await student.respond(new Request(ORIGIN + "/study-notes")), notes = await student.respond(new Request(ORIGIN + "/notes/physics.json"));
     if (!page.ok || !notes.ok) throw new Error("The study site didn't load.");

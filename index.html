@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Calculate your CGPA on a 5.0 or 4.0 scale and see what GPA you need across your remaining units. Track school results, plan revision and practise offline. No signup required for local study tools.">
+  <meta name="description" content="Offline CBT exams, results, report cards and school fees for Nigerian schools. Free JAMB, WAEC, NECO and BECE practice and a CGPA calculator for students.">
   <link rel="canonical" href="https://gradepath-theta.vercel.app/">
   <meta name="theme-color" content="#0f1b2d">
-  <meta property="og:title" content="GradePath: CGPA calculator and study workspace">
-  <meta property="og:description" content="Track grades, plan revision, practise and explore Nigerian History in one study space for Nigerian students.">
+  <meta property="og:title" content="GradePath: school management, CBT exams and exam practice">
+  <meta property="og:description" content="Offline CBT exams, results, report cards and fees for schools. Free exam practice and a CGPA calculator for students.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://gradepath-theta.vercel.app/">
   <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -17,7 +17,7 @@
   <link rel="preload" href="vendor/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <script src="errors.js"></script>
   <script src="appearance.js"></script>
-  <title>CGPA Calculator for Nigerian Universities (5.0 and 4.0) | GradePath</title>
+  <title>GradePath: school management, CBT exams and exam practice for Nigeria</title>
   <!-- bundle: app-styles -->
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
@@ -106,12 +106,21 @@
     <header class="lp-header" id="lp-header">
       <a class="wordmark" href="#" data-lp-top aria-label="GradePath home"><svg class="gp-logo" viewBox="6 4 278.6 56" aria-hidden="true"><path fill="currentColor" d="M58 17.8V18A14 14 0 0 0 44 4H20A14 14 0 0 0 6 18V42A12 12 0 0 0 11 51.73V57.5A2.5 2.5 0 0 0 13.5 60H18.7A2.5 2.5 0 0 0 21.1 58.3L23.1 54H40.9L42.9 58.3A2.5 2.5 0 0 0 45.3 60H50.5A2.5 2.5 0 0 0 53 57.5V51.73A12 12 0 0 0 58 42V26.5A2.5 2.5 0 0 0 55.5 24H32V32H50V39.7A6.3 6.3 0 0 1 43.7 46H20.3A6.3 6.3 0 0 1 14 39.7V18.3A6.3 6.3 0 0 1 20.3 12H43.7A6.3 6.3 0 0 1 50 18.3V17.8Z"/><path fill="#F2B544" d="M20.2 35.8h4.6a2.8 2.8 0 0 1 0 5.6h-4.6a2.8 2.8 0 0 1 0-5.6zM39.2 35.8h4.6a2.8 2.8 0 0 1 0 5.6h-4.6a2.8 2.8 0 0 1 0-5.6z"/><path fill="currentColor" transform="translate(69 48.6) scale(.46)" d="M37.65 1.17Q27.49 1.17 19.73-3.54Q11.96-8.25 7.62-16.70Q3.27-25.15 3.27-36.33Q3.27-47.85 7.71-56.30Q12.16-64.75 19.92-69.34Q27.69-73.93 37.50-73.93Q43.65-73.93 49.12-72.09Q54.59-70.26 58.81-66.87Q63.04-63.48 65.77-58.84Q68.51-54.20 69.24-48.49L54.83-48.49Q54.20-51.37 52.73-53.74Q51.27-56.10 49.07-57.81Q46.88-59.52 44.07-60.45Q41.26-61.38 37.89-61.38Q31.59-61.38 27.03-58.28Q22.46-55.18 20-49.58Q17.53-43.99 17.53-36.33Q17.53-28.71 20.02-23.12Q22.51-17.53 27.10-14.45Q31.69-11.38 37.99-11.38Q43.26-11.38 47.27-13.45Q51.27-15.53 53.54-19.19Q55.81-22.85 55.81-27.69L59.28-27.44L39.55-27.44L39.55-38.38L69.73-38.38L69.73-29.30Q69.73-20.31 65.60-13.45Q61.47-6.59 54.25-2.71Q47.02 1.17 37.65 1.17M90.29 0L76.71 0L76.71-51.56L89.80-51.56L89.80-42.82L89.94-42.82Q91.36-47.41 94.39-49.68Q97.41-51.95 102.49-51.95Q103.76-51.95 104.79-51.90Q105.81-51.86 106.64-51.81L106.64-40.09Q105.91-40.19 104.18-40.28Q102.44-40.38 100.64-40.38Q97.66-40.38 95.31-39.06Q92.97-37.74 91.63-35.08Q90.29-32.42 90.29-28.47M126.70 0.83Q121.58 0.83 117.57-0.88Q113.57-2.59 111.25-6.03Q108.93-9.47 108.93-14.55Q108.93-18.95 110.57-21.85Q112.20-24.76 115.01-26.51Q117.82-28.27 121.45-29.17Q125.09-30.08 129.14-30.47Q133.88-30.96 136.69-31.37Q139.50-31.79 140.69-32.62Q141.89-33.45 141.89-35.16L141.89-35.50Q141.89-37.55 140.84-39.09Q139.79-40.62 137.79-41.50Q135.79-42.38 133.10-42.38Q130.27-42.38 128.17-41.50Q126.07-40.62 124.82-39.01Q123.58-37.40 123.38-35.35L110.49-35.35Q110.83-40.62 113.62-44.48Q116.40-48.34 121.43-50.49Q126.46-52.64 133.44-52.64Q138.57-52.64 142.67-51.42Q146.77-50.20 149.56-47.90Q152.34-45.61 153.83-42.36Q155.32-39.11 155.32-35.06L155.32 0L142.04 0L142.04-7.28L141.84-7.28Q140.52-4.88 138.52-3.03Q136.52-1.17 133.64-0.17Q130.76 0.83 126.70 0.83M130.32-8.79Q133.98-8.79 136.62-10.13Q139.25-11.47 140.62-13.77Q141.99-16.06 141.99-18.95L141.99-24.32Q141.40-23.93 140.30-23.61Q139.20-23.29 137.79-23Q136.37-22.71 134.69-22.41Q133-22.12 131.20-21.87Q128.66-21.48 126.58-20.65Q124.51-19.82 123.24-18.41Q121.97-16.99 121.97-14.89Q121.97-12.94 122.99-11.60Q124.02-10.25 125.90-9.52Q127.78-8.79 130.32-8.79M183.69 1.07Q176.95 1.07 171.92-2.29Q166.89-5.66 164.11-11.72Q161.32-17.77 161.32-25.83Q161.32-33.74 164.15-39.79Q166.99-45.85 171.99-49.24Q177-52.64 183.59-52.64Q186.96-52.64 189.81-51.73Q192.67-50.83 194.96-49Q197.26-47.17 198.92-44.34L198.97-44.34L198.97-72.75L212.54-72.75L212.54 0L199.16 0L199.16-7.91L199.12-7.91Q197.60-4.88 195.28-2.91Q192.96-0.93 190.03 0.07Q187.10 1.07 183.69 1.07M187.10-10.06Q190.91-10.06 193.72-12.01Q196.53-13.96 198.09-17.50Q199.65-21.04 199.65-25.83Q199.65-30.62 198.09-34.13Q196.53-37.65 193.70-39.60Q190.86-41.55 187.10-41.55Q183.44-41.55 180.76-39.72Q178.07-37.89 176.56-34.40Q175.04-30.91 175.04-25.83Q175.04-20.80 176.53-17.29Q178.02-13.77 180.73-11.91Q183.44-10.06 187.10-10.06M244.03 1.17Q236.27 1.17 230.51-2.29Q224.75-5.76 221.60-11.84Q218.45-17.92 218.45-25.73Q218.45-33.59 221.67-39.70Q224.89-45.80 230.56-49.27Q236.22-52.73 243.55-52.73Q249.21-52.73 253.82-50.81Q258.44-48.88 261.76-45.29Q265.08-41.70 266.86-36.79Q268.64-31.88 268.64-25.98L268.64-22.31L223.53-22.31L223.53-31.25L262.05-31.25L255.95-29.05Q255.95-33.11 254.43-36.06Q252.92-39.01 250.24-40.62Q247.55-42.24 243.79-42.24Q240.13-42.24 237.42-40.62Q234.71-39.01 233.22-36.06Q231.73-33.11 231.73-29L231.73-23.10Q231.73-18.95 233.19-15.80Q234.66-12.65 237.52-10.91Q240.37-9.18 244.43-9.18Q247.31-9.18 249.58-10.03Q251.85-10.89 253.38-12.45Q254.92-14.01 255.61-16.11L268.11-16.11Q267.13-11.04 263.76-7.15Q260.39-3.27 255.31-1.05Q250.24 1.17 244.03 1.17M290.05 0L275.84 0L275.84-72.75L304.16-72.75Q312.32-72.75 318.23-69.87Q324.13-66.99 327.36-61.69Q330.58-56.40 330.58-49.12Q330.58-41.89 327.33-36.57Q324.08-31.25 318.10-28.37Q312.12-25.49 303.97-25.49L283.65-25.49L283.65-37.45L303.33-37.45Q307.48-37.45 310.44-38.87Q313.39-40.28 315.03-42.92Q316.66-45.56 316.66-49.12Q316.66-52.73 315.03-55.35Q313.39-57.96 310.41-59.37Q307.43-60.79 303.33-60.79L290.05-60.79M350.46 0.83Q345.34 0.83 341.33-0.88Q337.33-2.59 335.01-6.03Q332.69-9.47 332.69-14.55Q332.69-18.95 334.33-21.85Q335.96-24.76 338.77-26.51Q341.58-28.27 345.22-29.17Q348.85-30.08 352.91-30.47Q357.64-30.96 360.45-31.37Q363.26-31.79 364.45-32.62Q365.65-33.45 365.65-35.16L365.65-35.50Q365.65-37.55 364.60-39.09Q363.55-40.62 361.55-41.50Q359.55-42.38 356.86-42.38Q354.03-42.38 351.93-41.50Q349.83-40.62 348.58-39.01Q347.34-37.40 347.14-35.35L334.25-35.35Q334.60-40.62 337.38-44.48Q340.16-48.34 345.19-50.49Q350.22-52.64 357.20-52.64Q362.33-52.64 366.43-51.42Q370.53-50.20 373.32-47.90Q376.10-45.61 377.59-42.36Q379.08-39.11 379.08-35.06L379.08 0L365.80 0L365.80-7.28L365.60-7.28Q364.28-4.88 362.28-3.03Q360.28-1.17 357.40-0.17Q354.52 0.83 350.46 0.83M354.08-8.79Q357.74-8.79 360.38-10.13Q363.01-11.47 364.38-13.77Q365.75-16.06 365.75-18.95L365.75-24.32Q365.16-23.93 364.06-23.61Q362.96-23.29 361.55-23Q360.13-22.71 358.45-22.41Q356.76-22.12 354.96-21.87Q352.42-21.48 350.34-20.65Q348.27-19.82 347-18.41Q345.73-16.99 345.73-14.89Q345.73-12.94 346.75-11.60Q347.78-10.25 349.66-9.52Q351.54-8.79 354.08-8.79M382.53-51.56L415.59-51.56L415.59-40.82L382.53-40.82L382.53-51.56M391.52-13.43L391.52-65.62L405.09-65.62L405.09-15.48Q405.09-12.79 406.17-11.77Q407.24-10.74 410.22-10.74Q411.39-10.74 413.03-10.74Q414.66-10.74 415.59-10.74L415.59 0Q414.27 0 412.05 0Q409.83 0 407.63 0Q399.28 0 395.40-3.25Q391.52-6.49 391.52-13.43M434.39-28.86L434.39 0L420.81 0L420.81-72.75L434.39-72.75L434.39-38.28L431.75-38.28Q434.24-45.12 438.76-48.88Q443.27-52.64 450.16-52.64Q455.67-52.64 459.73-50.27Q463.78-47.90 466.07-43.38Q468.37-38.87 468.37-32.28L468.37 0L454.80 0L454.80-29.93Q454.80-35.25 452.23-38.04Q449.67-40.82 444.98-40.82Q441.91-40.82 439.51-39.58Q437.12-38.33 435.75-35.69Q434.39-33.06 434.39-28.86"/></svg></a>
       <nav class="lp-links" id="lp-links" aria-label="On this page">
-        <a href="#" data-lp-scroll="lp-paths">Study paths</a>
-        <a href="#" data-lp-scroll="lp-grades">Grades</a>
-        <a href="#" data-lp-scroll="lp-practice">JAMB CBT</a>
-        <a href="#" data-lp-scroll="lp-study">Planning</a>
-        <a href="#" data-lp-scroll="lp-more">More tools</a>
+        <details class="lp-drop" id="lp-drop">
+          <summary>Features</summary>
+          <div class="lp-drop-list">
+            <a href="#" data-lp-scroll="lp-practice">CBT exams</a>
+            <a href="#" data-lp-scroll="lp-results">Results and report cards</a>
+            <a href="#" data-lp-scroll="lp-office">Fees and records</a>
+            <a href="#" data-lp-scroll="lp-parents">Parents</a>
+            <a href="#" data-lp-scroll="lp-grades">CGPA calculator</a>
+            <a href="#" data-lp-scroll="lp-more">Study tools</a>
+          </div>
+        </details>
+        <a href="#" data-lp-scroll="lp-exams">Exam practice</a>
         <a href="#schools">For schools</a>
+        <a href="#" data-lp-scroll="lp-apps">Download apps</a>
+        <a href="#" data-lp-scroll="lp-faq">Questions</a>
         <a class="lp-links-extra" href="#account">Sign in</a>
         <a class="lp-links-extra lp-links-cta" href="#overview">Open workspace</a>
       </nav>
@@ -126,206 +135,215 @@
       <!-- ===== SECTION START: lp-hero ===== -->
       <section class="lp-section lp-hero" id="lp-hero" aria-labelledby="landing-heading">
         <div class="lp-hero-copy">
-          <p class="lp-kicker">For Nigerian university and secondary students</p>
-          <h1 id="landing-heading" tabindex="-1" class="lp-hero-title"><span class="lp-line">Pass your exam</span> <em class="lp-line">or hit your CGPA target.</em></h1>
-          <p class="lp-hero-lead">Practise JAMB in a real CBT layout, plan revision around the topics that keep coming back, and see exactly what grades get you to your target CGPA. Free in your browser, no signup needed.</p>
+          <p class="lp-kicker">For Nigerian schools, students and parents</p>
+          <h1 id="landing-heading" tabindex="-1" class="lp-hero-title"><span class="lp-line">Run the school.</span> <em class="lp-line">Pass the exam.</em></h1>
+          <p class="lp-hero-lead">CBT exams with no internet, results and report cards, school fees and student records in one app for schools. JAMB, WAEC, NECO and BECE practice, and a CGPA calculator, free for every student.</p>
           <div class="lp-hero-actions">
-            <a class="button primary lp-cta" href="#overview" data-magnetic>Open workspace</a>
-            <a class="lp-text-link" href="/demo/student">See an example dashboard</a>
+            <a class="button primary lp-cta" href="#overview" data-magnetic>Open student workspace</a>
+            <a class="button lp-cta-2" href="#" data-lp-scroll="lp-apps">Get the apps</a>
           </div>
+          <p class="lp-hero-demos">Look around first: <a class="lp-text-link" href="/demo/student">student demo</a> <a class="lp-text-link" href="/demo/parent">parent demo</a></p>
         </div>
-        <form class="lp-mini-gpa" id="lp-mini-gpa" aria-labelledby="lp-mini-title">
-          <p class="lp-mini-head"><strong id="lp-mini-title">Try it: this semester's GPA</strong><label>Scale <select id="lp-mini-scale"><option value="5">5.0</option><option value="4">4.0</option></select></label></p>
-          <div class="lp-mini-rows" id="lp-mini-rows"></div>
-          <p class="lp-mini-out" aria-live="polite"><span>GPA</span> <output id="lp-mini-result" for="lp-mini-rows">4.63 / 5.0</output></p>
-          <a class="lp-text-link" href="#grades" data-enter="university">Add every semester for your CGPA</a>
-        </form>
-        <div class="lp-hero-art" aria-hidden="true"><canvas id="study-art" width="960" height="820"></canvas></div>
-        <ul class="lp-hero-facts" aria-label="What GradePath covers" data-reveal>
-          <li><strong>5.0 &amp; 4.0</strong><span>CGPA scales</span></li>
-          <li><strong>JSS 1–SS 3</strong><span>term results</span></li>
-          <li><strong>WAEC · NECO · JAMB</strong><span>practice plans</span></li>
-          <li><strong>Offline-ready</strong><span>after first visit</span></li>
+        <div class="lp-devices">
+          <figure class="lp-laptop"><div class="lp-window"><img src="/brand/site/school-results.webp" width="1280" height="800" alt="A class's results in GradePath: positions, subject scores, totals and averages, with a report card button for each student" fetchpriority="high"></div></figure>
+          <figure class="lp-phone"><img src="/brand/site/parent-phone.webp" width="780" height="1560" alt="A parent's phone showing a child's term average, JAMB mock score and attendance"></figure>
+        </div>
+        <ul class="lp-hero-facts" aria-label="What GradePath covers">
+          <li><strong>No internet</strong><span>needed during a CBT exam</span></li>
+          <li><strong>JSS 1 to SS 3</strong><span>results and report cards</span></li>
+          <li><strong>4 exams</strong><span>JAMB, WAEC, NECO and BECE</span></li>
+          <li><strong>5.0 and 4.0</strong><span>CGPA scales for university</span></li>
         </ul>
       </section>
       <!-- ===== SECTION END: lp-hero ===== -->
 
-      <!-- ===== SECTION START: lp-paths (product orientation) ===== -->
-      <section class="lp-section lp-paths" id="lp-paths" aria-labelledby="lp-paths-title">
-        <header class="lp-section-head" data-reveal>
-          <p class="lp-index">01 · Choose your path</p>
-          <h2 id="lp-paths-title">Two study paths.<br>One workspace.</h2>
-          <p>University and secondary results are stored separately. Switching paths never overwrites the other's work.</p>
-        </header>
+      <!-- ===== SECTION START: lp-paths (who it is for) ===== -->
+      <section class="lp-section lp-light lp-paths" id="lp-paths" aria-labelledby="lp-paths-title">
+        <header class="lp-section-head" data-reveal><h2 id="lp-paths-title">Who are you here for?</h2></header>
         <div class="lp-path-grid">
-          <article class="lp-path" data-path="university" data-reveal>
-            <p class="lp-path-label">University</p>
-            <h3>Weighted GPA, CGPA and the grade you need next.</h3>
-            <ul>
-              <li>5.0 or 4.0 scale, with editable grade points</li>
-              <li>Optional latest-attempt rule for retakes</li>
-              <li>Graduation target and exam-mark planner</li>
-              <li>Final Year Project ideas and milestones</li>
-            </ul>
-            <a class="button lp-path-go" href="#overview" data-enter="university">Start in University</a>
+          <article class="lp-path" data-reveal>
+            <h3>A school or tutorial centre</h3>
+            <p>Run exams on your own Wi-Fi, enter scores, print report cards and record fees.</p>
+            <p class="lp-path-go"><a class="lp-text-link" href="#schools">See GradePath for schools</a></p>
           </article>
-          <article class="lp-path" data-path="secondary" data-reveal>
-            <p class="lp-path-label">Secondary</p>
-            <h3>Term results, personal targets and exam plans.</h3>
-            <ul>
-              <li>JSS 1 to SS 3 subject marks by term</li>
-              <li>Strongest subjects and what's below target</li>
-              <li>WAEC, NECO and JAMB subject plans</li>
-              <li>JAMB mock totals out of 400</li>
-            </ul>
-            <a class="button lp-path-go" href="#overview" data-enter="secondary">Start in Secondary</a>
+          <article class="lp-path" data-reveal>
+            <h3>Myself, a student</h3>
+            <p>Practise for your exam, plan the week and know the grades you need. No account needed.</p>
+            <p class="lp-path-go"><a class="lp-text-link" href="#overview" data-enter="secondary">I'm in secondary school</a><a class="lp-text-link" href="#overview" data-enter="university">I'm in university</a></p>
+          </article>
+          <article class="lp-path" data-reveal>
+            <h3>My child</h3>
+            <p>See the results, attendance and notices the school has shared with you.</p>
+            <p class="lp-path-go"><a class="lp-text-link" href="/demo/parent">See what parents see</a></p>
           </article>
         </div>
       </section>
       <!-- ===== SECTION END: lp-paths ===== -->
 
-      <!-- ===== SECTION START: lp-demos (example dashboards) ===== -->
-      <section class="lp-section lp-demos" id="lp-demos" aria-labelledby="lp-demos-title">
-        <h2 id="lp-demos-title" data-reveal>See it filled in first.</h2>
-        <div class="lp-demo-links" data-reveal>
-          <a href="/demo/student"><strong>Student dashboard</strong><span>CGPA and JAMB targets, this week's revision, quiz scores and what to do next.</span><span class="lp-demo-go">Open the student demo</span></a>
-          <a href="/demo/parent"><strong>Parent dashboard</strong><span>Report cards, attendance, school notices, and exactly what the school shares.</span><span class="lp-demo-go">Open the parent demo</span></a>
-        </div>
-        <p data-reveal>Sample data, no sign-in needed.</p>
-      </section>
-      <!-- ===== SECTION END: lp-demos ===== -->
-
-      <!-- ===== SECTION START: lp-grades (grades and academic planning) ===== -->
-      <section class="lp-section lp-grades" id="lp-grades" aria-labelledby="lp-grades-title">
-        <div class="lp-grades-copy" data-reveal>
-          <p class="lp-index">02 · Grades &amp; targets</p>
-          <h2 id="lp-grades-title">Know what next semester needs.</h2>
-          <p>Enter your courses, units and grades. GradePath works out your GPA and CGPA, lets you preview a semester before saving it, and tells you the average you need on your remaining units to reach a target.</p>
-          <dl class="lp-grades-list">
-            <div><dt>Preview before saving</dt><dd>See how a draft semester moves your CGPA.</dd></div>
-            <div><dt>Graduation target</dt><dd>The GPA needed on your remaining units.</dd></div>
-            <div><dt>Exam mark needed</dt><dd>From your CA score and its weight.</dd></div>
-          </dl>
-          <p class="lp-fineprint">Results follow the grade points and retake rule you set. Check your school's handbook. GradePath is not an official transcript.</p>
-        </div>
-        <figure class="lp-preview lp-gpa" data-reveal aria-labelledby="lp-gpa-caption">
-          <div class="lp-preview-bar"><span>Example semester</span><span>5.0 scale</span></div>
-          <table>
-            <thead><tr><th scope="col">Course</th><th scope="col">Units</th><th scope="col">Grade</th><th scope="col">Points</th></tr></thead>
-            <tbody>
-              <tr><td>CSC101</td><td>3</td><td>A</td><td>15</td></tr>
-              <tr><td>CSC102</td><td>2</td><td>B</td><td>8</td></tr>
-              <tr><td>MAT101</td><td>1</td><td>C</td><td>3</td></tr>
-            </tbody>
-          </table>
-          <div class="lp-gpa-result"><span>GPA = 26 ÷ 6 units</span><strong>4.33</strong></div>
-          <figcaption id="lp-gpa-caption">This is the sample semester built into the calculator. Try it yourself under <a href="#grades" data-enter="university">Grades &amp; targets</a>.</figcaption>
-        </figure>
-      </section>
-      <!-- ===== SECTION END: lp-grades ===== -->
-
-
-      <!-- ===== SECTION START: lp-practice (Practice and JAMB CBT mock) ===== -->
-      <section class="lp-section lp-practice" id="lp-practice" aria-labelledby="lp-practice-title">
-        <div class="lp-practice-copy" data-reveal>
-          <p class="lp-index">03 · Practice &amp; JAMB CBT</p>
-          <h2 id="lp-practice-title">Sit a JAMB mock before the real one.</h2>
-          <p>Four subjects, two hours, a question grid, an on-screen calculator and the same keyboard shortcuts. Every answer saves as you go, so a refresh or power cut doesn't cost you the attempt. You get a score out of 400 and the topics to revise first.</p>
-          <ul class="lp-numbers">
-            <li><strong>400</strong><span>marks, scored per subject</span></li>
-            <li><strong>2 h</strong><span>timer with auto-submit</span></li>
-            <li><strong>A–D</strong><span>N, P and S keys, like the CBT centre</span></li>
+      <!-- ===== SECTION START: lp-practice (CBT exams) ===== -->
+      <section class="lp-section lp-dark lp-split" id="lp-practice" aria-labelledby="lp-practice-title">
+        <div class="lp-copy" data-reveal>
+          <h2 id="lp-practice-title">CBT exams that survive a power cut.</h2>
+          <p>One Windows computer runs the exam. Students join from lab computers, tablets or phones on the school's own Wi-Fi. Every answer saves as they go, and objective papers are marked for you.</p>
+          <ul class="lp-ticks">
+            <li>JAMB mocks, WAEC objectives, term exams and weekly tests</li>
+            <li>Watch who is online, who has submitted and who left full screen</li>
+            <li>Import students from Excel and print their login cards</li>
           </ul>
-          <div class="lp-hero-actions"><a class="button primary" href="#cbt" data-magnetic>Start a free mock</a><a class="lp-text-link" href="#library">Browse the question library</a></div>
-          <p class="lp-fineprint">Questions are written for GradePath and labelled that way. They are not official or licensed past papers, and mock scores are practice estimates.</p>
+          <div class="lp-hero-actions"><a class="button primary" href="#download">Get School Box</a><a class="lp-text-link" href="#cbt">Try a mock in your browser</a></div>
         </div>
-        <figure class="lp-cbt-preview" data-reveal aria-label="Preview of the JAMB CBT mock screen">
-          <div class="lp-preview-bar"><span>Use of English · Mathematics · Physics · Chemistry</span><span class="lp-pass">1:42:08</span></div>
-          <div class="lp-cbt-body">
-            <p class="lp-cbt-q">Question 12 of 40 · Mathematics</p>
-            <p class="lp-cbt-stem">Find the roots of x² − 5x + 6 = 0.</p>
-            <ol class="lp-cbt-opts" type="A"><li class="is-on">2 and 3</li><li>−2 and −3</li><li>1 and 6</li><li>−1 and 6</li></ol>
-            <div class="lp-cbt-grid" aria-hidden="true"><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="f"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-          <figcaption>Answered questions fill in on the grid; flagged ones are marked in red.</figcaption>
-        </figure>
+        <figure class="lp-window" data-reveal><img src="/brand/site/cbt.webp" width="1280" height="800" loading="lazy" alt="The CBT screen: a question, four options, a two-hour timer and a grid showing the questions already answered"></figure>
       </section>
       <!-- ===== SECTION END: lp-practice ===== -->
 
-      <!-- ===== SECTION START: lp-study (Study Room and calendar) ===== -->
-      <section class="lp-section lp-study" id="lp-study" aria-labelledby="lp-study-title">
-        <header class="lp-section-head" data-reveal>
-          <p class="lp-index">04 · Study Room &amp; calendar</p>
-          <h2 id="lp-study-title">Plan the week. Then actually do it.</h2>
-        </header>
-        <div class="lp-study-grid">
-          <ol class="lp-steps" data-reveal>
-            <li><strong>Add a course and a topic</strong><span>Rate your confidence from 1 to 5 and save the assessment date.</span></li>
-            <li><strong>Get suggested sessions</strong><span>Low confidence and close dates come first. These are simple rules you can see, not AI.</span></li>
-            <li><strong>Work through your week</strong><span>Tick off tasks, track minutes against a weekly goal and download reminders.</span></li>
-            <li><strong>See it on the calendar</strong><span>Revision, assessments and exam dates appear together, day by day.</span></li>
-          </ol>
-          <figure class="lp-preview lp-week" data-reveal aria-label="Example week in the study calendar">
-            <div class="lp-preview-bar"><span>Study calendar</span><span>Example week</span></div>
-            <div class="lp-week-grid" aria-hidden="true">
-              <div><b>Mon</b><i data-kind="revision">CSC 304 · Scheduling</i></div>
-              <div><b>Tue</b></div>
-              <div><b>Wed</b><i data-kind="revision">Past questions</i><i data-kind="assessment">CSC 304 test</i></div>
-              <div><b>Thu</b><i data-kind="revision">MTH 201 · Limits</i></div>
-              <div><b>Fri</b></div>
-              <div><b>Sat</b><i data-kind="exam">Mock exam</i></div>
-              <div><b>Sun</b><i data-kind="revision">Review mistakes</i></div>
-            </div>
-            <figcaption class="lp-legend"><span data-kind="revision">Revision</span><span data-kind="assessment">Assessment</span><span data-kind="exam">Exam</span></figcaption>
-          </figure>
+      <!-- ===== SECTION START: lp-exams (exam preparation) ===== -->
+      <section class="lp-section lp-light lp-exams" id="lp-exams" aria-labelledby="lp-exams-title">
+        <header class="lp-section-head" data-reveal><h2 id="lp-exams-title">Pick your exam.</h2><p>Free practice with an explanation for every answer. Wrong answers come back later until you get them right.</p></header>
+        <div class="lp-exam-grid" data-reveal>
+          <a class="lp-exam" href="#exams" data-enter="secondary" data-open-exam="BECE"><strong>BECE</strong><span>Junior WAEC, for JSS&nbsp;3</span></a>
+          <a class="lp-exam" href="#exams" data-enter="secondary" data-open-exam="WAEC"><strong>WAEC</strong><span>Subject plans and practice, for SS&nbsp;3</span></a>
+          <a class="lp-exam" href="#exams" data-enter="secondary" data-open-exam="NECO"><strong>NECO</strong><span>Subject plans and practice, for SS&nbsp;3</span></a>
+          <a class="lp-exam" href="#cbt"><strong>JAMB</strong><span>Four subjects, two hours, scored out of 400</span></a>
         </div>
+        <p class="lp-fineprint">Questions are written for GradePath and labelled that way. They are not official past papers, many still wait for a teacher's review, and some mocks are shorter than the real exam while we write more.</p>
       </section>
-      <!-- ===== SECTION END: lp-study ===== -->
+      <!-- ===== SECTION END: lp-exams ===== -->
 
-      <!-- ===== SECTION START: lp-more (More tools grid: Study Pal, History, Formulas, AI Testing Lab) ===== -->
-      <section class="lp-section lp-more lp-dark" id="lp-more" aria-labelledby="lp-more-title">
-        <header class="lp-section-head" data-reveal>
-          <p class="lp-index">05 · More tools</p>
-          <h2 id="lp-more-title">More tools, free to use.</h2>
-        </header>
-        <div class="lp-more-grid">
-          <a class="lp-more-card" href="#tutor"><strong>AI Study Pal</strong><span>Explains topics using your own notes and shows its sources.</span><span class="lp-pal-status" id="lp-pal-status" data-state="checking"><span class="lp-dot" aria-hidden="true"></span><span id="lp-pal-status-text">Checking whether Study Pal is on…</span></span></a>
-          <a class="lp-more-card" href="#topics"><strong>Study notes</strong><span>Summaries, definitions, formulas and must-know points for each JAMB topic.</span></a>
-          <a class="lp-more-card" href="#formulas"><strong>Formula library</strong><span>Formulas and laws by topic, with worked examples and calculators.</span></a>
-          <a class="lp-more-card" href="#history"><strong>Nigerian History</strong><span>Source-cited stories across five eras. Drafts awaiting historian review.</span></a>
-          <a class="lp-more-card" href="#coding"><strong>AI Testing Lab</strong><span>Catch the bugs in software an AI wrote. No coding needed: just think like a tester.</span></a>
-          <a class="lp-more-card" href="#calendar"><strong>Study calendar</strong><span>Assessments, exams and revision sessions in one month view.</span></a>
-          <a class="lp-more-card" href="#practice"><strong>Mistake notebook</strong><span>Wrong answers come back for spaced review.</span></a>
-          <a class="lp-more-card" href="#download"><strong>School Box for Windows</strong><span>Run CBT exams on your school's own network, without internet.</span></a>
+      <!-- ===== SECTION START: lp-results (results and report cards) ===== -->
+      <section class="lp-section lp-paper lp-split lp-flip" id="lp-results" aria-labelledby="lp-results-title">
+        <div class="lp-copy" data-reveal>
+          <h2 id="lp-results-title">Report cards without the late nights.</h2>
+          <p>Teachers enter test and exam scores once. GradePath adds them up, works out grades, positions and class averages, and fills in every report card.</p>
+          <ul class="lp-ticks">
+            <li>Your own grading scale and assessment marks</li>
+            <li>Lock scores, then publish when the head is happy</li>
+            <li>Print a report card in one click</li>
+          </ul>
+        </div>
+        <figure class="lp-window" data-reveal><img src="/brand/site/school-report-card.webp" width="1280" height="800" loading="lazy" alt="A report card with subject scores, grade, position, class average and remark, ready to print"></figure>
+      </section>
+      <!-- ===== SECTION END: lp-results ===== -->
+
+      <!-- ===== SECTION START: lp-office (fees and records) ===== -->
+      <section class="lp-section lp-light lp-split" id="lp-office" aria-labelledby="lp-office-title">
+        <div class="lp-copy" data-reveal>
+          <h2 id="lp-office-title">Know who has paid, and who hasn't.</h2>
+          <p>Bill a whole class at once, record each payment and give a numbered receipt. Families pay the school directly: GradePath never holds the money.</p>
+          <ul class="lp-ticks">
+            <li>Fees, part payments and balances for every student</li>
+            <li>Attendance, timetable, assignments and the school calendar</li>
+            <li>Expenses, salaries and accounts in the same place</li>
+          </ul>
+        </div>
+        <figure class="lp-window" data-reveal><img src="/brand/site/school-fees.webp" width="1280" height="800" loading="lazy" alt="School fees for a term: billed, paid and outstanding totals, with each student's balance"></figure>
+      </section>
+      <!-- ===== SECTION END: lp-office ===== -->
+
+      <!-- ===== SECTION START: lp-parents ===== -->
+      <section class="lp-section lp-paper lp-split lp-flip" id="lp-parents" aria-labelledby="lp-parents-title">
+        <div class="lp-copy" data-reveal>
+          <h2 id="lp-parents-title">Parents see progress, not surprises.</h2>
+          <p>Published results, attendance, fees and school notices on any phone. A parent sees only their own child, and only what the school has shared.</p>
+          <p class="lp-soon"><strong>Opening soon.</strong> Parents join through their school's online account, and those are not open yet. School management on the school's own computer works today.</p>
+          <p><a class="lp-text-link" href="/demo/parent">Open the parent demo</a></p>
+        </div>
+        <figure class="lp-phone lp-phone-solo" data-reveal><img src="/brand/site/parent-phone.webp" width="780" height="1560" loading="lazy" alt="The parent demo on a phone, with a child's average, latest mock, attendance and next assessment"></figure>
+      </section>
+      <!-- ===== SECTION END: lp-parents ===== -->
+
+      <!-- ===== SECTION START: lp-grades (university) ===== -->
+      <section class="lp-section lp-dark lp-split" id="lp-grades" aria-labelledby="lp-grades-title">
+        <div class="lp-copy" data-reveal>
+          <h2 id="lp-grades-title">In university? Know your CGPA before the school tells you.</h2>
+          <p>Add your courses, units and grades. Preview a semester before you save it, and see the average you need on your remaining units to reach a target.</p>
+          <div class="lp-hero-actions"><a class="button primary" href="#grades" data-enter="university">Open the CGPA calculator</a><a class="lp-text-link" href="/demo/student">See a student's dashboard</a></div>
+          <p class="lp-fineprint">Results follow the grade points and retake rule you set. Check your school's handbook. GradePath is not an official transcript.</p>
+        </div>
+        <form class="lp-mini-gpa" id="lp-mini-gpa" aria-labelledby="lp-mini-title" data-reveal>
+          <p class="lp-mini-head"><strong id="lp-mini-title">Try it: this semester's GPA</strong><label>Scale <select id="lp-mini-scale"><option value="5">5.0</option><option value="4">4.0</option></select></label></p>
+          <div class="lp-mini-rows" id="lp-mini-rows"></div>
+          <p class="lp-mini-out" aria-live="polite"><span>GPA</span> <output id="lp-mini-result" for="lp-mini-rows">4.63 / 5.0</output></p>
+        </form>
+      </section>
+      <!-- ===== SECTION END: lp-grades ===== -->
+
+      <!-- ===== SECTION START: lp-more (study tools) ===== -->
+      <section class="lp-section lp-light" id="lp-more" aria-labelledby="lp-more-title">
+        <header class="lp-section-head" data-reveal><h2 id="lp-more-title">Free tools for every student.</h2></header>
+        <div class="lp-more-grid" data-reveal>
+          <a class="lp-more-card" href="#topics"><strong>Study notes</strong><span>Summaries, definitions and must-know points for each JAMB topic.</span></a>
+          <a class="lp-more-card" href="#formulas"><strong>Formula library</strong><span>Formulas by topic, with worked examples and calculators.</span></a>
+          <a class="lp-more-card" href="#library"><strong>Question library</strong><span>Browse by exam, subject and topic, and see what comes up most.</span></a>
+          <a class="lp-more-card" href="#practice"><strong>Mistake notebook</strong><span>The questions you missed, brought back for review.</span></a>
+          <a class="lp-more-card" href="#calendar"><strong>Study calendar</strong><span>Tests, exams and revision in one month view.</span></a>
+          <a class="lp-more-card" href="#history"><strong>Nigerian History</strong><span>Source-cited stories across five eras. Drafts awaiting a historian's review.</span></a>
+          <a class="lp-more-card" href="#coding"><strong>AI Testing Lab</strong><span>Catch the bugs in software an AI wrote. No coding needed.</span></a>
+          <a class="lp-more-card" href="#tutor"><strong>AI Study Pal</strong><span>Explains topics from your own notes and shows its sources.</span><span class="lp-pal-status" id="lp-pal-status" data-state="checking"><span class="lp-dot" aria-hidden="true"></span><span id="lp-pal-status-text">Checking whether Study Pal is on…</span></span></a>
         </div>
       </section>
       <!-- ===== SECTION END: lp-more ===== -->
 
-      <!-- ===== SECTION START: lp-start (how to get started / final CTA) ===== -->
+      <!-- ===== SECTION START: lp-apps (downloads) ===== -->
+      <section class="lp-section lp-dark" id="lp-apps" aria-labelledby="lp-apps-title">
+        <header class="lp-section-head" data-reveal><h2 id="lp-apps-title">Get the apps.</h2></header>
+        <div class="lp-app-grid">
+          <article class="lp-app" data-reveal>
+            <h3>GradePath Student</h3>
+            <p class="lp-app-for">Windows 10 or 11. Free for anyone.</p>
+            <p>Notes, practice and JAMB mocks with no internet, and a way into your school's exams on its Wi-Fi.</p>
+            <a class="button primary" href="#download">Download for Windows</a>
+          </article>
+          <article class="lp-app" data-reveal>
+            <h3>School Box, the exam server</h3>
+            <p class="lp-app-for">Windows 10 or 11. Needs a code from GradePath.</p>
+            <p>Runs your exams and keeps your school's records on one computer.</p>
+            <a class="button" href="#download" data-open-code>Enter your code</a>
+          </article>
+          <article class="lp-app" data-reveal>
+            <h3>On a phone or tablet</h3>
+            <p class="lp-app-for">Android, iPhone and iPad. Nothing to download.</p>
+            <p>Open the workspace, then choose "Add to Home screen" in your browser's menu. Study tools keep working offline after your first visit.</p>
+            <a class="button" href="#overview">Open the workspace</a>
+          </article>
+        </div>
+      </section>
+      <!-- ===== SECTION END: lp-apps ===== -->
+
+      <!-- ===== SECTION START: lp-faq ===== -->
+      <section class="lp-section lp-light lp-faq" id="lp-faq" aria-labelledby="lp-faq-title">
+        <h2 id="lp-faq-title" data-reveal>Questions people ask</h2>
+        <div class="lp-faq-list">
+          <details><summary>Does an exam need internet?</summary><p>No. The School Box computer and the students' devices only need to be on the same Wi-Fi or cable network. Internet is used for updates and online extras.</p></details>
+          <details><summary>What happens if the light goes during an exam?</summary><p>Answers are saved as each student works. Start the computer again and students carry on from where they stopped.</p></details>
+          <details><summary>How do we get the School Box code?</summary><p>GradePath gives it to schools directly. Type it on the <a href="#download">download page</a> and the installer opens to you.</p></details>
+          <details><summary>Is it free for students?</summary><p>The student workspace and GradePath Student are free, and you don't need an account. Make one only if you want your work on more than one device.</p></details>
+          <details><summary>Are these real past questions?</summary><p>No. They are original questions in the style of each exam, and every one is labelled. Many are drafts that no teacher has reviewed yet.</p></details>
+          <details><summary>Where are our school's records kept?</summary><p>On your own School Box computer, with copies made automatically. A student's study data stays in their browser unless they sign in and choose to sync it.</p></details>
+        </div>
+      </section>
+      <!-- ===== SECTION END: lp-faq ===== -->
+
+      <!-- ===== SECTION START: lp-start (final CTA) ===== -->
       <section class="lp-section lp-start" id="lp-start" aria-labelledby="lp-start-title">
-        <h2 id="lp-start-title" data-reveal>Start with one semester.</h2>
-        <ol class="lp-start-steps" data-reveal>
-          <li><span>1</span>Choose University or Secondary.</li>
-          <li><span>2</span>Add your results, or try the example.</li>
-          <li><span>3</span>Plan this week's revision.</li>
-        </ol>
+        <h2 id="lp-start-title" data-reveal>Start with one class, or one subject.</h2>
         <div class="lp-start-actions" data-reveal>
-          <a class="button lp-cta-light" href="#overview" data-magnetic>Open workspace</a>
+          <a class="button lp-cta-light" href="#overview" data-magnetic>Open student workspace</a>
+          <a class="lp-text-link" href="#schools">Set up a school</a>
           <a class="lp-text-link" href="#account" data-create-account>Create an account to sync across devices</a>
         </div>
       </section>
       <!-- ===== SECTION END: lp-start ===== -->
     </main>
 
-    <a class="button primary lp-sticky-cta" href="#overview">Open workspace</a>
+    <a class="button primary lp-sticky-cta" href="#overview">Open student workspace</a>
     <!-- ===== SECTION START: lp-footer ===== -->
     <footer class="lp-footer" id="lp-footer">
       <div class="lp-footer-brand">
         <a class="wordmark" href="#" data-lp-top aria-label="GradePath home"><svg class="gp-logo" viewBox="6 4 278.6 56" aria-hidden="true"><path fill="currentColor" d="M58 17.8V18A14 14 0 0 0 44 4H20A14 14 0 0 0 6 18V42A12 12 0 0 0 11 51.73V57.5A2.5 2.5 0 0 0 13.5 60H18.7A2.5 2.5 0 0 0 21.1 58.3L23.1 54H40.9L42.9 58.3A2.5 2.5 0 0 0 45.3 60H50.5A2.5 2.5 0 0 0 53 57.5V51.73A12 12 0 0 0 58 42V26.5A2.5 2.5 0 0 0 55.5 24H32V32H50V39.7A6.3 6.3 0 0 1 43.7 46H20.3A6.3 6.3 0 0 1 14 39.7V18.3A6.3 6.3 0 0 1 20.3 12H43.7A6.3 6.3 0 0 1 50 18.3V17.8Z"/><path fill="#F2B544" d="M20.2 35.8h4.6a2.8 2.8 0 0 1 0 5.6h-4.6a2.8 2.8 0 0 1 0-5.6zM39.2 35.8h4.6a2.8 2.8 0 0 1 0 5.6h-4.6a2.8 2.8 0 0 1 0-5.6z"/><path fill="currentColor" transform="translate(69 48.6) scale(.46)" d="M37.65 1.17Q27.49 1.17 19.73-3.54Q11.96-8.25 7.62-16.70Q3.27-25.15 3.27-36.33Q3.27-47.85 7.71-56.30Q12.16-64.75 19.92-69.34Q27.69-73.93 37.50-73.93Q43.65-73.93 49.12-72.09Q54.59-70.26 58.81-66.87Q63.04-63.48 65.77-58.84Q68.51-54.20 69.24-48.49L54.83-48.49Q54.20-51.37 52.73-53.74Q51.27-56.10 49.07-57.81Q46.88-59.52 44.07-60.45Q41.26-61.38 37.89-61.38Q31.59-61.38 27.03-58.28Q22.46-55.18 20-49.58Q17.53-43.99 17.53-36.33Q17.53-28.71 20.02-23.12Q22.51-17.53 27.10-14.45Q31.69-11.38 37.99-11.38Q43.26-11.38 47.27-13.45Q51.27-15.53 53.54-19.19Q55.81-22.85 55.81-27.69L59.28-27.44L39.55-27.44L39.55-38.38L69.73-38.38L69.73-29.30Q69.73-20.31 65.60-13.45Q61.47-6.59 54.25-2.71Q47.02 1.17 37.65 1.17M90.29 0L76.71 0L76.71-51.56L89.80-51.56L89.80-42.82L89.94-42.82Q91.36-47.41 94.39-49.68Q97.41-51.95 102.49-51.95Q103.76-51.95 104.79-51.90Q105.81-51.86 106.64-51.81L106.64-40.09Q105.91-40.19 104.18-40.28Q102.44-40.38 100.64-40.38Q97.66-40.38 95.31-39.06Q92.97-37.74 91.63-35.08Q90.29-32.42 90.29-28.47M126.70 0.83Q121.58 0.83 117.57-0.88Q113.57-2.59 111.25-6.03Q108.93-9.47 108.93-14.55Q108.93-18.95 110.57-21.85Q112.20-24.76 115.01-26.51Q117.82-28.27 121.45-29.17Q125.09-30.08 129.14-30.47Q133.88-30.96 136.69-31.37Q139.50-31.79 140.69-32.62Q141.89-33.45 141.89-35.16L141.89-35.50Q141.89-37.55 140.84-39.09Q139.79-40.62 137.79-41.50Q135.79-42.38 133.10-42.38Q130.27-42.38 128.17-41.50Q126.07-40.62 124.82-39.01Q123.58-37.40 123.38-35.35L110.49-35.35Q110.83-40.62 113.62-44.48Q116.40-48.34 121.43-50.49Q126.46-52.64 133.44-52.64Q138.57-52.64 142.67-51.42Q146.77-50.20 149.56-47.90Q152.34-45.61 153.83-42.36Q155.32-39.11 155.32-35.06L155.32 0L142.04 0L142.04-7.28L141.84-7.28Q140.52-4.88 138.52-3.03Q136.52-1.17 133.64-0.17Q130.76 0.83 126.70 0.83M130.32-8.79Q133.98-8.79 136.62-10.13Q139.25-11.47 140.62-13.77Q141.99-16.06 141.99-18.95L141.99-24.32Q141.40-23.93 140.30-23.61Q139.20-23.29 137.79-23Q136.37-22.71 134.69-22.41Q133-22.12 131.20-21.87Q128.66-21.48 126.58-20.65Q124.51-19.82 123.24-18.41Q121.97-16.99 121.97-14.89Q121.97-12.94 122.99-11.60Q124.02-10.25 125.90-9.52Q127.78-8.79 130.32-8.79M183.69 1.07Q176.95 1.07 171.92-2.29Q166.89-5.66 164.11-11.72Q161.32-17.77 161.32-25.83Q161.32-33.74 164.15-39.79Q166.99-45.85 171.99-49.24Q177-52.64 183.59-52.64Q186.96-52.64 189.81-51.73Q192.67-50.83 194.96-49Q197.26-47.17 198.92-44.34L198.97-44.34L198.97-72.75L212.54-72.75L212.54 0L199.16 0L199.16-7.91L199.12-7.91Q197.60-4.88 195.28-2.91Q192.96-0.93 190.03 0.07Q187.10 1.07 183.69 1.07M187.10-10.06Q190.91-10.06 193.72-12.01Q196.53-13.96 198.09-17.50Q199.65-21.04 199.65-25.83Q199.65-30.62 198.09-34.13Q196.53-37.65 193.70-39.60Q190.86-41.55 187.10-41.55Q183.44-41.55 180.76-39.72Q178.07-37.89 176.56-34.40Q175.04-30.91 175.04-25.83Q175.04-20.80 176.53-17.29Q178.02-13.77 180.73-11.91Q183.44-10.06 187.10-10.06M244.03 1.17Q236.27 1.17 230.51-2.29Q224.75-5.76 221.60-11.84Q218.45-17.92 218.45-25.73Q218.45-33.59 221.67-39.70Q224.89-45.80 230.56-49.27Q236.22-52.73 243.55-52.73Q249.21-52.73 253.82-50.81Q258.44-48.88 261.76-45.29Q265.08-41.70 266.86-36.79Q268.64-31.88 268.64-25.98L268.64-22.31L223.53-22.31L223.53-31.25L262.05-31.25L255.95-29.05Q255.95-33.11 254.43-36.06Q252.92-39.01 250.24-40.62Q247.55-42.24 243.79-42.24Q240.13-42.24 237.42-40.62Q234.71-39.01 233.22-36.06Q231.73-33.11 231.73-29L231.73-23.10Q231.73-18.95 233.19-15.80Q234.66-12.65 237.52-10.91Q240.37-9.18 244.43-9.18Q247.31-9.18 249.58-10.03Q251.85-10.89 253.38-12.45Q254.92-14.01 255.61-16.11L268.11-16.11Q267.13-11.04 263.76-7.15Q260.39-3.27 255.31-1.05Q250.24 1.17 244.03 1.17M290.05 0L275.84 0L275.84-72.75L304.16-72.75Q312.32-72.75 318.23-69.87Q324.13-66.99 327.36-61.69Q330.58-56.40 330.58-49.12Q330.58-41.89 327.33-36.57Q324.08-31.25 318.10-28.37Q312.12-25.49 303.97-25.49L283.65-25.49L283.65-37.45L303.33-37.45Q307.48-37.45 310.44-38.87Q313.39-40.28 315.03-42.92Q316.66-45.56 316.66-49.12Q316.66-52.73 315.03-55.35Q313.39-57.96 310.41-59.37Q307.43-60.79 303.33-60.79L290.05-60.79M350.46 0.83Q345.34 0.83 341.33-0.88Q337.33-2.59 335.01-6.03Q332.69-9.47 332.69-14.55Q332.69-18.95 334.33-21.85Q335.96-24.76 338.77-26.51Q341.58-28.27 345.22-29.17Q348.85-30.08 352.91-30.47Q357.64-30.96 360.45-31.37Q363.26-31.79 364.45-32.62Q365.65-33.45 365.65-35.16L365.65-35.50Q365.65-37.55 364.60-39.09Q363.55-40.62 361.55-41.50Q359.55-42.38 356.86-42.38Q354.03-42.38 351.93-41.50Q349.83-40.62 348.58-39.01Q347.34-37.40 347.14-35.35L334.25-35.35Q334.60-40.62 337.38-44.48Q340.16-48.34 345.19-50.49Q350.22-52.64 357.20-52.64Q362.33-52.64 366.43-51.42Q370.53-50.20 373.32-47.90Q376.10-45.61 377.59-42.36Q379.08-39.11 379.08-35.06L379.08 0L365.80 0L365.80-7.28L365.60-7.28Q364.28-4.88 362.28-3.03Q360.28-1.17 357.40-0.17Q354.52 0.83 350.46 0.83M354.08-8.79Q357.74-8.79 360.38-10.13Q363.01-11.47 364.38-13.77Q365.75-16.06 365.75-18.95L365.75-24.32Q365.16-23.93 364.06-23.61Q362.96-23.29 361.55-23Q360.13-22.71 358.45-22.41Q356.76-22.12 354.96-21.87Q352.42-21.48 350.34-20.65Q348.27-19.82 347-18.41Q345.73-16.99 345.73-14.89Q345.73-12.94 346.75-11.60Q347.78-10.25 349.66-9.52Q351.54-8.79 354.08-8.79M382.53-51.56L415.59-51.56L415.59-40.82L382.53-40.82L382.53-51.56M391.52-13.43L391.52-65.62L405.09-65.62L405.09-15.48Q405.09-12.79 406.17-11.77Q407.24-10.74 410.22-10.74Q411.39-10.74 413.03-10.74Q414.66-10.74 415.59-10.74L415.59 0Q414.27 0 412.05 0Q409.83 0 407.63 0Q399.28 0 395.40-3.25Q391.52-6.49 391.52-13.43M434.39-28.86L434.39 0L420.81 0L420.81-72.75L434.39-72.75L434.39-38.28L431.75-38.28Q434.24-45.12 438.76-48.88Q443.27-52.64 450.16-52.64Q455.67-52.64 459.73-50.27Q463.78-47.90 466.07-43.38Q468.37-38.87 468.37-32.28L468.37 0L454.80 0L454.80-29.93Q454.80-35.25 452.23-38.04Q449.67-40.82 444.98-40.82Q441.91-40.82 439.51-39.58Q437.12-38.33 435.75-35.69Q434.39-33.06 434.39-28.86"/></svg></a>
         <p class="lp-tagline">Smarter Academic Progress</p>
-        <p>A study workspace for Nigerian students. Your study data stays in this browser unless you sign in and choose to sync it.</p>
+        <p>School management, CBT exams and study tools for Nigerian schools and students. Your study data stays in this browser unless you sign in and choose to sync it.</p>
       </div>
-      <nav aria-label="Product"><h2>Product</h2><a href="#overview">Workspace</a><a href="/demo/student">Student demo</a><a href="/demo/parent">Parent demo</a><a href="#schools">For schools</a><a href="#download">Download for Windows</a><a href="#grades" data-enter="university">CGPA calculator</a><a href="#calendar">Study calendar</a><a href="#tutor">AI Study Pal</a></nav>
+      <nav aria-label="Product"><h2>Product</h2><a href="#overview">Workspace</a><a href="/demo/student">Student demo</a><a href="/demo/parent">Parent demo</a><a href="#schools">For schools</a><a href="#download">Download apps</a><a href="#grades" data-enter="university">CGPA calculator</a><a href="#calendar">Study calendar</a><a href="#tutor">AI Study Pal</a></nav>
       <nav aria-label="Learning"><h2>Learning</h2><a href="#topics">Study notes</a><a href="#history">Nigerian History</a><a href="#formulas">Formula library</a><a href="#practice">Practice</a><a href="#coding">AI Testing Lab</a></nav>
       <nav aria-label="Official exam resources"><h2>Official resources</h2><a href="https://waeconline.org.ng/e-learning/" target="_blank" rel="noopener noreferrer">WAEC e-Learning</a><a href="https://neco.gov.ng/exams/ssce-internal" target="_blank" rel="noopener noreferrer">NECO SSCE</a><a href="https://ibass.jamb.gov.ng/" target="_blank" rel="noopener noreferrer">JAMB IBASS</a></nav>
       <nav aria-label="Account"><h2>Account</h2><a href="#account">Sign in</a><a href="#account" data-create-account>Create an account</a><a href="#account">Export or delete your data</a></nav>
@@ -379,7 +397,7 @@
             <p class="nav-label">Schools and centres</p>
             <a href="#schools">For schools</a>
             <a href="#centres">CBT centres</a>
-            <a href="#download">Download School Box</a>
+            <a href="#download">Download apps</a>
           </div>
         </nav>
         <div class="sidebar-foot"><button class="text-button" type="button" data-settings aria-haspopup="dialog">Settings</button></div>
@@ -630,11 +648,12 @@
 
         <!-- Secondary school exam preparation -->
         <section class="page" id="exams" aria-labelledby="exams-heading" hidden>
-          <div class="page-heading"><h1 id="exams-heading" tabindex="-1">WAEC, NECO &amp; JAMB</h1><p>Choose your subjects, track mock scores, and plan what to revise before exam day.</p></div>
+          <div class="page-heading"><h1 id="exams-heading" tabindex="-1">WAEC, NECO, JAMB &amp; BECE</h1><p>Choose your subjects, track mock scores, and plan what to revise before exam day.</p></div>
           <div class="exam-tabs" role="group" aria-label="Choose an exam">
             <button type="button" data-exam="WAEC" aria-pressed="true">WAEC</button>
             <button type="button" data-exam="NECO" aria-pressed="false">NECO</button>
             <button type="button" data-exam="JAMB" aria-pressed="false">JAMB</button>
+            <button type="button" data-exam="BECE" aria-pressed="false">BECE (JSS 3)</button>
           </div>
           <div class="split wide-left">
             <section class="card">
@@ -794,6 +813,22 @@
           <div class="page-heading"><h1 id="cbt-heading" tabindex="-1">JAMB CBT mock</h1><p>Four subjects, two hours, the real screen layout. Every answer saves on this device as you go, so a refresh or power cut will not lose your work.</p></div>
           <section class="card cbt-setup" id="cbt-setup">
             <h2>Set up your mock</h2>
+            <fieldset class="cbt-kind" id="cbt-kind">
+              <legend class="sr-only">Kind of mock</legend>
+              <label><input type="radio" name="cbt-kind" value="full" checked><span><strong>Full mock</strong> Four subjects against the clock, scored out of 400.</span></label>
+              <label><input type="radio" name="cbt-kind" value="practice"><span><strong>Practice mock</strong> Your own subjects and number of questions, with the answer explained after each one if you like.</span></label>
+            </fieldset>
+            <form id="cbt-practice" hidden>
+              <fieldset class="cbt-subjects"><legend>Subjects (choose 1 to 4)</legend><div id="cbt-practice-subjects"></div></fieldset>
+              <div class="fields two">
+                <label class="field">Questions in each subject <select id="cbt-practice-count"><option>10</option><option selected>20</option><option>40</option></select></label>
+                <label class="field">Time <select id="cbt-practice-minutes"><option value="1">1 minute a question</option><option value="2">2 minutes a question</option><option value="0.7">JAMB speed, about 40 seconds a question</option></select></label>
+              </div>
+              <label class="check"><input type="checkbox" id="cbt-practice-explain" checked> Show the answer and why after each question</label>
+              <button class="primary" type="submit">Start practice mock</button>
+              <p class="help">Questions are GradePath originals and sample papers, not official JAMB questions. The score is a practice estimate.</p>
+              <p id="cbt-practice-status" class="status" role="status"></p>
+            </form>
             <form id="cbt-form">
               <div class="fields two">
                 <label class="field">Subject 1 <input value="Use of English" readonly id="cbt-s0"></label>
@@ -896,7 +931,7 @@
                 <form id="quiz-setup">
                   <div class="fields two">
                     <label class="field full" data-mode-only="secondary">Question set
-                      <select id="quiz-exam"><option value="">General &amp; university</option><option>WAEC</option><option>NECO</option><option>JAMB</option></select>
+                      <select id="quiz-exam"><option value="">General &amp; university</option><option>WAEC</option><option>NECO</option><option>JAMB</option><option>BECE</option></select>
                     </label>
                     <label class="field" data-mode-only="university">Course <select id="quiz-course"><option value="">All courses</option></select></label>
                     <label class="field">Topic <select id="quiz-topic"><option value="">All topics</option></select></label>
@@ -923,7 +958,7 @@
                   <div class="fields two">
                     <label class="field full">Question <textarea id="question-prompt" rows="3" maxlength="420" required></textarea></label>
                     <label class="field">Topic <input id="question-topic" maxlength="60" required></label>
-                    <label class="field">Question set <select id="question-exam"><option value="">General &amp; university</option><option>WAEC</option><option>NECO</option><option>JAMB</option></select></label>
+                    <label class="field">Question set <select id="question-exam"><option value="">General &amp; university</option><option>WAEC</option><option>NECO</option><option>JAMB</option><option>BECE</option></select></label>
                     <label class="field">Exam subject (optional) <input id="question-subject" list="exam-subject-options" maxlength="55"></label>
                     <label class="field">Course (optional) <input id="question-course" list="known-courses" maxlength="24"></label>
                     <label class="field">Option A <input class="question-option" maxlength="220" required></label>
@@ -1093,46 +1128,47 @@
 
         <!-- Account -->
         <section class="page" id="download" aria-labelledby="download-heading" hidden>
-          <div class="page-heading"><h1 id="download-heading" tabindex="-1">Download School Box for Windows</h1><p>Turn one Windows computer into your school's exam server. Students join from phones and lab computers on the same Wi-Fi or LAN.</p></div>
-          <div class="split wide-left">
+          <div class="page-heading"><h1 id="download-heading" tabindex="-1">Download GradePath</h1><p>Two apps for Windows. Students can download theirs now. Schools need a code for the exam server.</p></div>
+          <p class="help" id="dl-version" role="status"></p>
+          <div class="split dl-apps">
+            <section class="card" aria-labelledby="dl-student-title">
+              <h2 id="dl-student-title">GradePath Student</h2>
+              <p>For a student's own computer. Read the notes, practise and take JAMB mocks with no internet, and join your school's exams on its Wi-Fi.</p>
+              <p><button type="button" class="primary" id="dl-student">Download for Windows</button></p>
+              <p class="help">Free. No code and no account needed.</p>
+              <p id="dl-student-status" class="status" role="status"></p>
+            </section>
+            <section class="card stack" aria-labelledby="dl-title">
+              <h2 id="dl-title">School Box, the exam server</h2>
+              <p>Turns one Windows computer into your school's exam server and keeps your school's records. Students join from phones and lab computers on the same Wi-Fi or LAN.</p>
+              <form id="dl-code-form" class="stack" novalidate>
+                <label class="field">Code from GradePath <input id="dl-code" name="code" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-describedby="dl-code-help"></label>
+                <p class="help" id="dl-code-help">GradePath gives this code to schools directly.</p>
+                <button type="submit" id="dl-code-send">Check code</button>
+              </form>
+              <p id="dl-box" hidden><a class="button primary" id="dl-link">Download School Box for Windows</a></p>
+              <p id="dl-code-status" class="status" role="status"></p>
+            </section>
+          </div>
+          <p class="notice"><strong>Windows may warn you first.</strong> The installers aren't signed with a paid certificate yet, so Windows can say "Windows protected your PC". Only continue if you downloaded the file from this page: choose More info, then Run anyway.</p>
+          <div class="split">
+            <section class="card">
+              <h2>Set up School Box</h2>
+              <ol class="schools-steps">
+                <li><strong>Install and open School Box.</strong> Create the first admin with a staff ID and PIN.</li>
+                <li><strong>Allow it on private networks.</strong> Windows Firewall asks the first time. Without this, students can't connect.</li>
+                <li><strong>Add your students.</strong> Import a class list and print their login cards.</li>
+                <li><strong>Share the address.</strong> Students scan the QR code or type the address shown in the window.</li>
+              </ol>
+            </section>
             <div class="stack">
-              <section class="card" aria-labelledby="dl-title">
-                <h2 id="dl-title">Get the installer</h2>
-                <p><a class="button primary" id="dl-link" href="https://github.com/codeWithGojo/GRADE-PATH/releases/latest" rel="noopener">Download for Windows</a></p>
-                <p class="help" id="dl-version" role="status">The newest version is on our releases page.</p>
-                <p class="notice"><strong>Windows may warn you first.</strong> The installer isn't signed with a paid certificate yet, so Windows can say "Windows protected your PC". Only continue if you downloaded it from this page: choose More info, then Run anyway.</p>
-              </section>
-              <section class="card">
-                <h2>Set it up</h2>
-                <ol class="schools-steps">
-                  <li><strong>Install and open School Box.</strong> Create the first admin with a staff ID and PIN.</li>
-                  <li><strong>Allow it on private networks.</strong> Windows Firewall asks the first time. Without this, students can't connect.</li>
-                  <li><strong>Add your students.</strong> Import a class list and print their login cards.</li>
-                  <li><strong>Share the address.</strong> Students scan the QR code or type the address shown in the window.</li>
-                </ol>
-              </section>
-            </div>
-            <div class="stack">
-              <section class="card" data-from="0.3.2" aria-labelledby="dl-student-title" hidden>
-                <h2 id="dl-student-title">GradePath Student</h2>
-                <p>For a student's own computer. Read the notes, practise and take JAMB mocks with no internet, and join your school's exams on its Wi-Fi.</p>
-                <p><a class="button" id="dl-student" href="https://github.com/codeWithGojo/GRADE-PATH/releases/latest" rel="noopener">Download GradePath Student</a></p>
-              </section>
-              <section class="card">
-                <h2>What's inside</h2>
-                <ul class="schools-list">
-                  <li>JAMB mocks, WAEC objectives, term exams and weekly tests</li>
-                  <li>A live room, timed papers, automatic marking and results</li>
-                  <li data-from="0.3.0" hidden>Results by subject, with marked papers for corrections</li>
-                  <li data-from="0.3.0" hidden>A Study room with practice, notes, formulas and history</li>
-                  <li data-from="0.3.0" hidden>A study assistant: AI answers when connected, library answers offline</li>
-                  <li data-from="0.3.2" hidden>Study notes for 16 JAMB subjects, with laws, formulas and a cram sheet</li>
-                </ul>
-                <p class="help">Practice questions are GradePath originals. Many are drafts no teacher has reviewed yet, and they are labelled.</p>
-              </section>
               <section class="card">
                 <h2>What you need</h2>
-                <ul class="schools-list"><li>A 64-bit Windows 10 or 11 computer</li><li>About 1 GB of free space</li><li>A Wi-Fi router or LAN. Internet is only needed for updates and online extras.</li></ul>
+                <ul class="schools-list"><li>A 64-bit Windows 10 or 11 computer</li><li>About 1 GB of free space</li><li>For exams, a Wi-Fi router or LAN. Internet is only needed for updates and online extras.</li></ul>
+              </section>
+              <section class="card">
+                <h2>On a phone, tablet or Mac</h2>
+                <p>There is nothing to download. Open <a href="#overview">your workspace</a>, then choose "Add to Home screen" or "Install" in your browser's menu.</p>
               </section>
             </div>
           </div>
@@ -1144,7 +1180,7 @@
             <p>Records, attendance, results, fees, staff and messages to parents, each seen only by the people you choose.</p>
             <div class="actions"><a class="button primary" href="/school">Open School Box online</a></div>
           </section>
-          <p class="notice"><strong>School Box is ready to try.</strong> <a href="#download">Download it for Windows</a><span data-booking>, or book a free SS3 mock day and we'll help you run it</span>. Nothing below is for sale yet<span data-booking>, and there is no charge for a mock day</span>.</p>
+          <p class="notice"><strong>School Box is ready to try.</strong> <a href="#download">Download it with your code from GradePath</a><span data-booking>, or book a free SS3 mock day and we'll help you run it</span>. Nothing below is for sale yet<span data-booking>, and there is no charge for a mock day</span>.</p>
           <div class="split wide-left">
             <div class="stack">
               <section class="card">

@@ -8,7 +8,7 @@
     4: { A: 4, B: 3, C: 2, D: 1, E: 0, F: 0 }
   };
   const storageKey = "gradepath-v2";
-  const exams = ["WAEC", "NECO", "JAMB"];
+  const exams = ["WAEC", "NECO", "JAMB", "BECE"];
   const collator = new Intl.Collator(undefined, { sensitivity: "base" });
 
   function id() {
@@ -99,7 +99,7 @@
     return {
       id: clean(question.id, 90) || id(), course: courseCode(question.course),
       topic: clean(question.topic, 60) || "General", prompt, options, answer: question.answer,
-      exams: shortList(question.exams, 3).filter(exam => exams.includes(exam)), subject: clean(question.subject, 55),
+      exams: shortList(question.exams, exams.length).filter(exam => exams.includes(exam)), subject: clean(question.subject, 55),
       explanation: clean(question.explanation, 550) || "Review this topic and try the question again."
     };
   }

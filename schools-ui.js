@@ -2,20 +2,38 @@
 (function () {
   "use strict";
   const { byId, status } = GP;
-  /* Download page: link straight to the newest installer. If this fails, the releases page link still works. */
-  let asked = false;
-  GP.onPage?.(page => {
-    if (page !== "download" || asked || location.protocol === "file:") return;
+  /* Download page. The Student app is open to anyone; School Box's address is only sent back for the right code. */
+  const safe = url => /^https:\/\/github\.com\/codeWithGojo\/GRADE-PATH\/releases\/download\//.test(url);
+  const student = byId("dl-student"), box = byId("dl-box");
+  let asked = false, studentUrl = "";
+  async function findApps() {
     asked = true;
-    fetch("/api/download/school-box").then(response => response.ok ? response.json() : Promise.reject()).then(({ version, size, url }) => {
-      if (!/^https:\/\/github\.com\/codeWithGojo\/GRADE-PATH\/releases\/download\//.test(url)) return;
-      byId("dl-link").href = url;
-      byId("dl-student").href = url.slice(0, url.lastIndexOf("/") + 1) + "GradePath-Student-Setup-" + version + ".exe"; // same release
-      /* Features are listed only once the published version has them. */
-      const number = text => text.split(".").reduce((total, part) => total * 1000 + Number(part), 0);
-      for (const item of document.querySelectorAll("#download [data-from]")) item.hidden = number(version) < number(item.dataset.from);
-      byId("dl-version").textContent = "Version " + version + (size ? " · " + Math.round(size / 1e6) + " MB" : "") + " · 64-bit Windows 10 or 11";
-    }).catch(() => { asked = false; });
+    status("dl-student-status", "");
+    try {
+      const response = await fetch("/api/download/apps"), data = await response.json();
+      if (!response.ok || !safe(data.student?.url)) throw new Error();
+      studentUrl = data.student.url;
+      byId("dl-version").textContent = "Version " + data.version + " · 64-bit Windows 10 or 11";
+    } catch { asked = false; status("dl-student-status", "Couldn't reach the download just now. Check your internet, then press the button to try again.", "error"); }
+  }
+  student.addEventListener("click", async () => { if (!studentUrl) await findApps(); if (studentUrl) location.assign(studentUrl); });
+  GP.onPage?.(page => { if (page === "download" && !asked && location.protocol !== "file:") findApps(); });
+  byId("dl-code").addEventListener("input", () => { box.hidden = true; status("dl-code-status", ""); });
+  byId("dl-code-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const field = byId("dl-code"), send = byId("dl-code-send"), code = field.value.trim();
+    box.hidden = true;
+    if (!code) { status("dl-code-status", "Type the code GradePath gave you.", "error"); field.focus(); return; }
+    send.disabled = true; status("dl-code-status", "Checking…");
+    try {
+      const response = await fetch("/api/download/school-box", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code }) });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !safe(data.url)) throw new Error(data.error || "That didn't work. Try again in a moment.");
+      byId("dl-link").href = data.url; box.hidden = false;
+      status("dl-code-status", "Code accepted. Version " + data.version + (data.size ? ", " + Math.round(data.size / 1e6) + " MB." : "."), "success");
+      byId("dl-link").focus();
+    } catch (error) { status("dl-code-status", error instanceof TypeError ? "Couldn't reach GradePath. Check your internet and try again." : error.message, "error"); field.focus(); }
+    finally { send.disabled = false; }
   });
   const S = window.GradePathSchools;
   const submit = byId("md-submit");

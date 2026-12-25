@@ -2,12 +2,21 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: redesign, and a hard question batch (25 Dec 2026)
+## Latest checkpoint: school-first website, downloads, practice mock, BECE (25 Dec 2026)
+- **Branch:** `feat/phase-26-school-site`, cut from `main`. Committed, not pushed, not merged, not live. No database change.
+- **Done:** a new home page led by the school (`docs/LANDING_SECTIONS.md`); GradePath Student open to download and School Box behind the owner's code (`docs/DOWNLOADS.md`); a **Check for updates** button in GradePath Student; a practice mock on the JAMB mock page (1 to 4 subjects, 10, 20 or 40 questions each, answers explained as you go; counts as a practice set, not the weekly mock); BECE with 60 original questions in 6 subjects, not yet checked by a teacher; seven made-up visitors (`scripts/site-testers.mjs`).
+- **Put aside at the owner's word:** result-checking PINs, unfinished and untested, on the local branch `parked/result-pins`.
+- **Checked:** 460 site and 95 Windows tests (2 slower window tests are skipped by default), lint, build, smoke, contrast, the pages and modes browser scripts, and all seven visitors. The update button was tried against a pretend updater.
+- **Not checked:** real Safari and Firefox; an installed Student app updating itself with the new button.
+- **Exact next step:** with the owner's yes: set `GRADEPATH_SCHOOL_BOX_CODE` in Vercel, merge into `main`, check the live site, then release the Windows apps as 0.3.8 so students get the update button, practice mock and BECE.
+- **Open question:** School Box's installer is still public on GitHub for anyone with the direct link. Close that too?
+
+## Earlier checkpoint: redesign, and a hard question batch (25 Dec 2026)
 - **Branch:** `feat/phase-25-redesign`, cut from `main`. Merged (`main` = `08063c1`) and live on both sites since 25 Dec 2026. No database change.
 - **Done:** navy, blue and amber in place of red and black, with green, amber, red and blue kept for meaning; loading shapes in the student site, School management and Super Admin; School management's menu folds into groups with icons, and Super Admin's is grouped; a shorter student overview; favicon in Super Admin; copyright year; a 404 page for both sites; success and error messages everywhere, which follow the person if the line is out of sight; the logo, phone numbers and emails are links.
 - **Checked:** 458 site tests, 18 browser scripts, lint, build, smoke, contrast; light, dark, phone and PC pictures. School Box: its Windows tests passed; one server-start test timed out while other suites ran, and passed alone.
 - **Questions:** 290 new ones, all marked hard, inside the JAMB 2027 syllabus map: Mathematics 51, Physics 50, Use of English 44, Chemistry 36, Biology 32, Economics 23, Principles of Accounts 21, Geography 17, Commerce 16. The bank has 2,818 of 20,000, **0 approved, 0 published**, so students on the website don't see them yet.
-- **After release:** the GitHub checks passed. Live: 6 style and icon files match, and 9 pages at 390 and 1280 px open with no errors, the 404 pages among them. Not checked live: signed-in screens. The Windows apps don't have this yet.
+- **After release:** the GitHub checks passed. Live: 6 style and icon files match, and 9 pages at 390 and 1280 px open with no errors, the 404 pages among them. Not checked live: signed-in screens. Windows apps 0.3.7 published the same day (tag `school-box-v0.3.7`, `main` = `4a9dede`): School Box and Student installers, with matching sizes in the update files. Both were opened when packaged on this PC. School Box's own screens are now blue instead of red. Not tried: the downloaded installers, or updating an installed copy.
 - **Exact next step:** a named teacher checks the new batches (`node scripts/qbank/review.mjs sheet mathematics maths.csv`).
 - **Open question:** GradePath's own public email and phone, for the footers (`CONTACT` in `workspace-kit.js`); nothing shows until they are given.
 

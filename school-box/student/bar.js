@@ -14,7 +14,8 @@
   document.addEventListener("DOMContentLoaded", () => {
     window.GradePathBrand.apply(app.brand, { tokens: "site", logos: ".sidebar .wordmark" });
     const note = h("span", { role: "status" }), exam = button("School exam", openExam), online = button("GradePath online", () => call("online", {}).catch(() => {}));
-    const bar = h("div", { className: "box-bar" }, h("strong", { textContent: app.brand ? app.brand.name : "GradePath Student" }), note, exam, online);
+    const renew = button("Check for updates", pressUpdate);
+    const bar = h("div", { className: "box-bar" }, h("strong", { textContent: app.brand ? app.brand.name : "GradePath Student" }), note, exam, online, renew);
     bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "GradePath Student");
     document.body.prepend(bar);
 
@@ -47,9 +48,33 @@
     const foot = document.querySelector(".workspace-footer span:last-child");
     if (foot) foot.textContent = "Your work is saved on this computer.";
 
-    async function update() {
-      try { const { update: state } = await call("state"); if (state?.status === "ready" && !bar.querySelector(".app-update")) bar.insertBefore(button("Restart to update", () => call("update", {}).catch(error => { note.textContent = error.message; }), "app-update"), exam); } catch { /* try again later */ }
+    /* ---------- updates: found and downloaded by themselves, and whenever the student asks ---------- */
+    let asked = false, latest = null, timer = 0;
+    function showUpdate(state) {
+      latest = state;
+      const status = state?.status || "unavailable", busy = status === "checking" || status === "downloading";
+      renew.textContent = status === "ready" ? "Restart to update" : status === "checking" ? "Checking…" : status === "downloading" ? "Downloading update" : "Check for updates";
+      renew.classList.toggle("app-update", status === "ready");
+      renew.disabled = busy;
+      if (asked) note.textContent = {
+        ready: "Version " + state?.version + " is ready. Your work stays on this computer.",
+        checking: "Looking for a new version…",
+        downloading: "Downloading version " + state?.version + ": " + state?.percent + "%",
+        current: "You have the newest version" + (app.version ? " (" + app.version + ")" : "") + ".",
+        unavailable: "This copy can't update itself. Get the newest one from the GradePath download page."
+      }[status] || state.error || "";
+      clearTimeout(timer);
+      timer = setTimeout(poll, busy ? 1500 : 10 * 60_000);
     }
-    update(); setInterval(update, 10 * 60_000);
+    async function poll() { try { showUpdate((await call("state")).update); } catch { timer = setTimeout(poll, 60_000); } }
+    async function pressUpdate() {
+      asked = true;
+      try {
+        if (latest?.status === "ready") return void await call("update", {});
+        showUpdate({ ...latest, status: "checking" });
+        showUpdate((await call("check-update", {})).update);
+      } catch (error) { note.textContent = error.message; renew.disabled = false; }
+    }
+    poll();
   });
 })();

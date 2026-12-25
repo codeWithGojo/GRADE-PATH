@@ -42,6 +42,7 @@
       if (names.includes(before[i])) select.value = before[i];
       else select.selectedIndex = Math.min(i, names.length - 1);
     });
+    fillPractice();
     describePool();
   }
 
@@ -55,6 +56,46 @@
       : "Full mock: 60 Use of English questions and 40 in each of your other subjects, 180 in all.");
   }
   selects.forEach(select => select.addEventListener("change", describePool));
+
+  /* ---------- practice mock: any 1 to 4 subjects, a chosen length, and answers explained along the way ---------- */
+  const kind = () => document.querySelector('[name="cbt-kind"]:checked').value;
+  const practiceNames = () => [...document.querySelectorAll("#cbt-practice-subjects input:checked")].map(box => box.value);
+  function fillPractice() {
+    const kept = byId("cbt-practice-subjects").childElementCount ? practiceNames() : [QB.ENGLISH];
+    byId("cbt-practice-subjects").replaceChildren(...subjectNames().map(name => {
+      const label = document.createElement("label"), box = Object.assign(document.createElement("input"), { type: "checkbox", value: name, checked: kept.includes(name) });
+      label.className = "check"; label.append(box, " " + name);
+      return label;
+    }));
+  }
+  function showForms() {
+    const saved = !byId("cbt-resume").hidden;
+    byId("cbt-kind").hidden = saved;
+    byId("cbt-form").hidden = saved || kind() !== "full";
+    byId("cbt-practice").hidden = saved || kind() !== "practice";
+  }
+  byId("cbt-kind").addEventListener("change", showForms);
+  byId("cbt-practice").addEventListener("submit", async event => {
+    event.preventDefault();
+    const say = (text, tone) => GP.status("cbt-practice-status", text, tone), names = practiceNames();
+    if (!names.length || names.length > 4) return say(names.length ? "Choose no more than 4 subjects." : "Choose at least one subject.", "error");
+    const button = event.target.querySelector('[type="submit"]');
+    button.disabled = true;
+    try { await loadSubjects(names); }
+    catch (error) { return say(error.message, "error"); }
+    finally { button.disabled = false; }
+    const seed = Date.now() % 2147483647, count = Number(byId("cbt-practice-count").value);
+    const subjects = names.map((name, i) => ({ name, questionIds: subjectQuestions(name, seed + i, count) }));
+    const total = subjects.reduce((sum, subject) => sum + subject.questionIds.length, 0);
+    let next;
+    try { next = CBT.createSession({ mode: "practice", label: "Practice mock", subjects, minutes: Math.max(5, Math.round(total * Number(byId("cbt-practice-minutes").value))) }); }
+    catch (error) { return say(error.message, "error"); }
+    next.explain = byId("cbt-practice-explain").checked;
+    const quota = GP.useQuota("set");
+    if (!quota.allowed) return say(quota.message, "error");
+    say("");
+    begin(next);
+  });
   fillSubjects();
 
   function history() {
@@ -62,8 +103,8 @@
   }
 
   /* Seeded per attempt so a refresh rebuilds the same order from the saved ids. */
-  function subjectQuestions(name, seed) {
-    const picked = B.shuffle(pool(name), seed).slice(0, QB.questionsFor(name));
+  function subjectQuestions(name, seed, count = QB.questionsFor(name)) {
+    const picked = B.shuffle(pool(name), seed).slice(0, count);
     /* Questions on the same passage stay together, in the order they were written. */
     const order = new Map(questions.map((q, i) => [q.id, i])), done = new Set(), out = [];
     for (const q of picked) {
@@ -94,6 +135,12 @@
     draw();
   }
 
+  /* With explanations on, the first answer stands: the right one is on screen by then. */
+  function choose(index) {
+    if (session.explain && session.answers[CBT.currentId(session)] !== undefined) return;
+    update(CBT.answer(session, index));
+  }
+
   function draw() {
     const id = CBT.currentId(session);
     const q = byId_[id];
@@ -109,7 +156,7 @@
       return tab;
     }));
     const passage = q.passageId && content.passages[q.passageId];
-    const chosen = session.answers[id];
+    const chosen = session.answers[id], told = Boolean(session.explain) && chosen !== undefined;
     byId("cbt-question").innerHTML =
       '<p class="cbt-meta">' + B.escapeHtml(subject.name) + " · Question " + (i + 1) + " of " + subject.questionIds.length +
       ' <span class="source-label">' + B.escapeHtml(B.sourceLabel(q.source)) + "</span></p>" +
@@ -117,10 +164,11 @@
       '<p class="cbt-stem">' + B.richHtml(q.stem) + "</p>" +
       (q.image ? '<img class="cbt-figure" alt="' + B.escapeHtml(q.image.alt) + '" src="' + B.escapeHtml(q.image.src) + '" loading="lazy">' : "") +
       '<div class="cbt-options" role="radiogroup" aria-label="Options">' + q.options.map((option, index) =>
-        '<button type="button" role="radio" class="cbt-option" data-index="' + index + '" aria-checked="' + (chosen === index) + '"><span class="cbt-letter">' +
-        "ABCDE"[index] + "</span><span>" + B.richHtml(option) + "</span></button>").join("") + "</div>";
+        '<button type="button" role="radio" class="cbt-option" data-index="' + index + '" aria-checked="' + (chosen === index) + '"' + (told ? ' aria-disabled="true"' + (index === q.answer ? ' data-mark="right"' : index === chosen ? ' data-mark="wrong"' : "") : "") + '><span class="cbt-letter">' +
+        "ABCDE"[index] + "</span><span>" + B.richHtml(option) + "</span></button>").join("") + "</div>" +
+      (told ? '<div class="cbt-why" role="status"><p><strong>' + (chosen === q.answer ? "Correct." : "Not quite. The answer is " + "ABCDE"[q.answer] + ".") + "</strong></p><p>" + B.richHtml(q.explanation) + '</p><p class="review-label">' + B.escapeHtml(B.reviewLabel(q.review)) + "</p></div>" : "");
     byId("cbt-question").querySelectorAll(".cbt-option").forEach(button =>
-      button.addEventListener("click", () => update(CBT.answer(session, Number(button.dataset.index)))));
+      button.addEventListener("click", () => choose(Number(button.dataset.index))));
     const grid = CBT.progress(session)[s];
     byId("cbt-grid").replaceChildren(...grid.items.map(item => {
       const cell = document.createElement("button");
@@ -270,7 +318,7 @@
   function offerResume() {
     const saved = CBT.load(store);
     byId("cbt-resume").hidden = !saved;
-    byId("cbt-form").hidden = Boolean(saved);
+    showForms();
     if (saved) {
       const answered = Object.keys(saved.answers).length;
       byId("cbt-resume-detail").textContent = answered + " answered · " + CBT.formatTime(saved.remainingMs) + " left" + (saved.label ? " · " + saved.label : "");
@@ -325,7 +373,7 @@
     if (!action) return;
     event.preventDefault();
     if (action.type === "answer") {
-      if (action.index < byId_[CBT.currentId(session)].options.length) update(CBT.answer(session, action.index));
+      if (action.index < byId_[CBT.currentId(session)].options.length) choose(action.index);
     } else if (action.type === "next") update(CBT.step(session, 1));
     else if (action.type === "prev") update(CBT.step(session, -1));
     else if (action.type === "flag") update(CBT.toggleFlag(session));

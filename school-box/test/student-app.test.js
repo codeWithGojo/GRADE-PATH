@@ -82,3 +82,22 @@ test("joining a school opens its exam page and takes on its look, which is remem
     assert.equal(app.view().school, null);
   } finally { await box.close(); done(); }
 });
+
+test("a student can check for an update and restart into it, but not during a school exam", async () => {
+  const state = { status: "idle", version: null, percent: 0, error: null };
+  let exam = true, installed = 0;
+  const updates = { state: () => ({ ...state }), check: async () => { Object.assign(state, { status: "ready", version: "9.9.9" }); return { ...state }; }, install() { if (exam) throw new Error("Close the school exam window first."); installed += 1; return { ...state }; } };
+  const { ask, done } = setup({ updates, version: "9.9.8" });
+  try {
+    const before = await (await ask("/api/app/state")).json();
+    assert.deepEqual([before.version, before.update.status], ["9.9.8", "idle"]);
+    const found = await (await ask("/api/app/check-update", {})).json();
+    assert.deepEqual([found.update.status, found.update.version], ["ready", "9.9.9"]);
+    const refused = await ask("/api/app/update", {});
+    assert.equal(refused.status, 409); assert.match((await refused.json()).error, /exam window/);
+    exam = false;
+    assert.equal((await ask("/api/app/update", {})).status, 200); assert.equal(installed, 1);
+  } finally { done(); }
+  const plain = setup();
+  try { assert.equal((await (await plain.ask("/api/app/check-update", {})).json()).update, null); } finally { plain.done(); }
+});
