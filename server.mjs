@@ -10,7 +10,7 @@ import Core from "./core.js";
 import { settings } from "./server/config.mjs";
 import { postgres } from "./server/postgres.mjs";
 import {
-  AppError, clean, createDatabase, createUser, verifyUser, issueSession, userFromSession,
+  AppError, clean, createDatabase, createUser, verifyUser, issueSession, issueAppSession, endAllSessions, fromApp, userFromSession,
   clearSession, saveBenchmark, getBenchmark, digest, setPassword, transaction
 } from "./server/store.mjs";
 import { createTutor } from "./server/ai.mjs";
@@ -186,7 +186,7 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
     const allowance = user ? await tutor.allowance(user.id) : null;
     return {
       online: true, workspaceBackup: true, mailConfigured: mailer.enabled, aiConfigured: Boolean(config.ai.key), billingMode: config.payment.enabled ? config.payment.mode : "", billingPlans: config.payment.enabled ? config.payment.plans.map(({ key, amount, interval }) => ({ key, amount, interval })) : [],
-      inviteRequired: Boolean(config.inviteCode), helpOpen: Boolean(support), schoolsOpen: Boolean(tenancy), siteAdmin: Boolean(config.siteAdmin), ...(config.thisComputer ? { thisComputer: true } : {}),
+      inviteRequired: Boolean(config.inviteCode), helpOpen: Boolean(support), schoolsOpen: Boolean(tenancy), siteAdmin: Boolean(config.siteAdmin), ...(config.thisComputer ? { thisComputer: true } : {}), ...(config.mobileApp?.latest || config.mobileApp?.minimum ? { mobileApp: config.mobileApp } : {}),
       account: user ? {
         id: user.id, email: user.email, name: profile.display_name, role: profile.role, studyProfile: JSON.parse(profile.study_profile), emailVerified: Boolean(profile.email_verified),
         billing: allowance.access,
@@ -291,7 +291,10 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       throw new AppError(404, "Page not found.");
     }
 
-    const origin = ["POST", "DELETE", "PUT"].includes(method) ? sameOrigin(request, config.publicOrigin) : "";
+    const app = fromApp(request);
+    /* The app has no page, so no Origin: its header and token stand in for one (server/store.mjs). Links in emails still need the site's address. */
+    const origin = !["POST", "DELETE", "PUT"].includes(method) ? "" : !app ? sameOrigin(request, config.publicOrigin)
+      : config.publicOrigin || (config.trustProxy ? "https://" : "http://") + request.headers.host;
     /* Browser errors (errors.js). Limited per IP; logged as one JSON line; nothing stored in the database. */
     if (pathname === "/api/client-error" && method === "POST") {
       await limit("client-error-" + clientIp(request), 30, 600_000);
@@ -305,6 +308,8 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
     /* So does booking a CBT seat and sitting the exam (server/institution-routes.mjs). */
     if (pathname.startsWith("/api/admissions/") || pathname.startsWith("/api/applications/") || PUBLIC_INSTITUTION.test(pathname)) {
       needSchools();
+      /* A CBT centre's exam is watched by an invigilator on the centre's own computers. A phone can't give that, so the app may not sit one. */
+      if (app && /^\/api\/exam\/(start|save)$/.test(pathname)) throw new AppError(403, "This exam is written on the centre's computers, not in the GradePath app.");
       const result = await (PUBLIC_INSTITUTION.test(pathname) ? institutions : features).publicRoute({ pathname, method, ip: clientIp(request), body: size => jsonBody(request, size), limit });
       if (!result) throw new AppError(404, "Page not found.");
       json(response, ...result);
@@ -347,6 +352,7 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       const signedIn = register ? await createUser(db, email, password) : await verifyUser(db, email, password);
       if (register && mailer.enabled) await sendLink(signedIn, "verify", origin).catch(() => {});
       if (user) await clearSession(db, request, origin.startsWith("https:"));
+      if (app) { json(response, register ? 201 : 200, { ...await serviceStatus(signedIn), session: await issueAppSession(db, signedIn) }); return; }
       response.setHeader("Set-Cookie", await issueSession(db, signedIn, origin.startsWith("https:")));
       json(response, register ? 201 : 200, await serviceStatus(signedIn));
       return;
@@ -483,6 +489,14 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       if (owned.length) throw new AppError(409, "You're the only owner of " + owned.slice(0, 3).join(", ") + ". Ask GradePath to pass it to someone else, then delete your account.");
       await deleteAccount(db, user.id);
       response.setHeader("Set-Cookie", await clearSession(db, request, origin.startsWith("https:")));
+      json(response, 200, await serviceStatus(null));
+      return;
+    }
+    /* For a lost phone: ends every session of this account, on every device, this one included. */
+    if (pathname === "/api/account/sign-out-everywhere" && method === "POST") {
+      await limit("sign-out-all-" + user.id, 10, 3_600_000);
+      await endAllSessions(db, user.id);
+      if (!app) response.setHeader("Set-Cookie", await clearSession(db, request, origin.startsWith("https:")));
       json(response, 200, await serviceStatus(null));
       return;
     }

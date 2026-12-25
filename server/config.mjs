@@ -7,6 +7,12 @@ function int(raw, fallback, min, max, name) {
   return value;
 }
 
+function appVersion(raw, name) {
+  const value = raw?.trim() || "";
+  if (value && !/^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(value)) throw new Error("Set " + name + " like 1.2.0.");
+  return value;
+}
+
 export function settings(env = process.env) {
   const port = int(env.PORT, 3000, 1, 65535, "PORT");
   const host = env.BIND_HOST || "127.0.0.1";
@@ -36,6 +42,8 @@ export function settings(env = process.env) {
     /* School accounts and School Box sync. Off until the owner has applied migrations 004+005 and switched
        DATABASE_URL to the restricted gradepath_app role (docs/TENANCY.md, docs/PHASE_3_SCHOOL_BOX_SYNC.md). */
     schools: env.GRADEPATH_SCHOOLS === "on",
+    /* GradePath Mobile: the newest version in the stores, and the oldest one that may still be used. Unset: the app says nothing. */
+    mobileApp: { latest: appVersion(env.GRADEPATH_MOBILE_LATEST, "GRADEPATH_MOBILE_LATEST"), minimum: appVersion(env.GRADEPATH_MOBILE_MINIMUM, "GRADEPATH_MOBILE_MINIMUM") },
     /* GradePath's own admin screens on the student site. Off: they live in the separate Super Admin app (docs/SUPER_ADMIN.md). */
     siteAdmin: env.GRADEPATH_SITE_ADMIN === "on",
     inviteCode: env.SIGNUP_INVITE_CODE || "",
