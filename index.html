@@ -444,15 +444,10 @@
 
         <!-- Overview -->
         <section class="page" id="overview" aria-labelledby="overview-heading">
-          <header class="home-hero">
-            <div class="home-header">
-              <h1 id="overview-heading" tabindex="-1">CGPA calculator</h1>
-              <p id="today-label"></p>
-              <p id="overview-intro">Add a semester to see your CGPA and plan what grades you need next.</p>
-              <div class="home-action"><a class="button primary" id="hero-results-link" href="#grades"><span id="hero-action-label">Calculate CGPA</span></a> <a class="button" id="home-sample" href="#grades" data-mode-only="university">Try a sample semester</a></div>
-            </div>
+          <header class="page-heading home-heading">
+            <div><h1 id="overview-heading" tabindex="-1">CGPA calculator</h1><p id="overview-intro">Add a semester to see your CGPA and plan what grades you need next.</p></div>
+            <div class="actions"><a class="button primary" id="hero-results-link" href="#grades"><span id="hero-action-label">Calculate CGPA</span></a> <a class="button" id="home-sample" href="#grades" data-mode-only="university">Try a sample semester</a></div>
           </header>
-          <section id="home-semester" class="card" aria-label="This semester" data-mode-only="university" hidden></section>
           <div id="home-summary" class="home-summary" hidden>
             <a class="home-score" id="home-breakdown" href="#grades">
               <span id="hero-score-label">Current CGPA</span>
@@ -465,13 +460,13 @@
               <div><dt>Last quiz</dt><dd id="home-quiz"></dd></div>
             </dl>
           </div>
-          <section class="home-streak" id="home-streak" aria-label="Streak, weekly goal and exam countdown">
+          <section id="home-semester" class="card" aria-label="This semester" data-mode-only="university" hidden></section>
+          <section class="home-streak" id="home-streak" aria-label="Streak and weekly goal">
             <div><span class="hs-label">Study streak</span><strong id="hs-streak">0 days</strong><small id="hs-streak-note"></small></div>
             <div><span class="hs-label">This week</span><strong id="hs-week">0 / 120 min</strong><meter id="hs-meter" min="0" max="100" low="40" high="99" optimum="100" value="0"></meter><small id="hs-week-note"></small></div>
-            <div><span class="hs-label">Exam countdown</span><strong id="hs-exam">No exam date</strong><small id="hs-exam-note"><a href="#exams">Add your exam date</a></small></div>
           </section>
           <section class="home-tools" aria-labelledby="home-tools-title">
-            <h2 id="home-tools-title">Your study tools</h2>
+            <h2 id="home-tools-title">Start here</h2>
             <div class="home-tool-grid">
               <a class="home-tool" href="#courses" data-menu-mode="university"><strong>My courses</strong><span>Register courses, and keep your timetable and assignments.</span></a>
               <a class="home-tool" href="#grades" data-mode-only="university"><strong>Grades &amp; targets</strong><span>Calculate your CGPA and see what you need next.</span></a>
@@ -479,11 +474,6 @@
               <a class="home-tool" href="#study"><strong>Study Room</strong><span>Plan revision and keep track of study tasks.</span></a>
               <a class="home-tool" href="#practice"><strong>Practice</strong><span>Try a quiz and find topics to review.</span></a>
             </div>
-          </section>
-          <section class="home-activity" id="home-activity" hidden>
-            <h2>Study activity</h2>
-            <p id="activity-label" class="secondary"></p>
-            <div id="activity-grid" aria-hidden="true"></div>
           </section>
           <div class="split home-details" id="home-details" hidden>
             <section class="card" aria-labelledby="priority-title">
@@ -499,14 +489,13 @@
 
         <!-- University courses, kept by the student. Drawn by university-ui.js; needs no institution on School Box. -->
         <section class="page" id="courses" aria-labelledby="courses-heading" hidden>
-          <div class="page-heading"><h1 id="courses-heading" tabindex="-1">My courses</h1><p>Your semesters, course registration, timetable and assignments. You keep these yourself, whichever institution you attend.</p></div>
+          <div class="page-heading"><h1 id="courses-heading" tabindex="-1">My courses</h1><p>You keep these yourself, whichever institution you attend.</p></div>
           <section class="card ws" id="courses-body" aria-label="My courses"><div class="sk" role="status" aria-label="Loading your courses"><div class="sk-stats"><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span></div><div class="sk-table"><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span></div></div></section>
         </section>
 
         <section class="page" id="projects" aria-labelledby="projects-heading" hidden>
           <div class="page-heading">
             <h1 id="projects-heading" tabindex="-1">Final Year Projects</h1>
-            <p>Find a topic for IT, Computer Science or Software Engineering and plan your build.</p>
           </div>
           <div class="split wide-left">
             <section class="card">
@@ -535,7 +524,7 @@
 
         <!-- Grades -->
         <section class="page" id="grades" aria-labelledby="grades-heading" hidden>
-          <div class="page-heading"><h1 id="grades-heading" tabindex="-1">Grades &amp; targets</h1><p>Record results, spot a trend, and see what grades you need next.</p></div>
+          <div class="page-heading"><h1 id="grades-heading" tabindex="-1">Grades &amp; targets</h1></div>
           <div class="split wide-left">
             <div class="stack">
               <section class="card">
@@ -543,7 +532,7 @@
                 <button class="primary open-entry" type="button" data-entry="grade-form">Add grades</button>
                 <form id="grade-form">
                   <label class="field">Semester name <input id="term-name" maxlength="60" placeholder="e.g. 200 Level, First Semester"></label>
-                  <p class="help">Name the semester to save it. Enter completed semesters in order.</p>
+                  <p class="help">Needed to save. Enter completed semesters in order.</p>
                   <div id="grade-courses" class="list"></div>
                   <datalist id="subjects"></datalist>
                   <div class="actions">
@@ -568,7 +557,7 @@
                   <p class="help" id="scale-hint">Set grade points to match your school. Changes recalculate saved results.</p>
                   <label class="check"><input id="retake" type="checkbox"> Latest attempt replaces earlier grades in CGPA</label>
                   <p class="help">Use the same course code for each attempt when this rule applies.</p>
-                  <button class="primary" type="submit">Apply settings</button>
+                  <button type="submit">Save grading settings</button>
                   <p id="settings-status" class="status" role="status"></p>
                 </form>
               </details>
@@ -576,31 +565,30 @@
 
             <div class="stack">
               <section class="card">
-                <div class="section-head"><h2>CGPA trajectory</h2><span class="tag" id="current-scale">5.0 scale</span></div>
-                <p id="grade-history-value" class="big-number">No semesters yet</p>
+                <h2>Your CGPA</h2>
+                <p id="grade-history-value" class="big-number" hidden></p>
                 <canvas id="trajectory" height="170" aria-hidden="true" hidden></canvas>
                 <div id="semester-history" class="list"></div>
                 <details id="share-panel" class="sub-detail" hidden>
-                  <summary>Share progress</summary>
+                  <summary>Download as a picture</summary>
                   <form id="share-form">
                     <label class="field">Display name (optional) <input id="share-name" maxlength="45"></label>
-                    <p class="help">The PNG shows your CGPA journey and semester count.</p>
-                    <button type="submit">Download PNG</button>
+                    
+                    <button type="submit">Download picture</button>
                   </form>
                 </details>
               </section>
               <section class="card">
                 <h2>Graduation target</h2>
-                <p class="help">Estimate your finish using additional units and an average GPA for those units.</p>
                 <form id="target-form">
-                  <label class="field">Try a future GPA <input type="range" id="future-slider" min="0" max="5" step="0.01" value="3.5"></label>
-                  <p class="help" id="future-live">Enter remaining units to see your projected CGPA.</p>
                   <div class="fields two">
                     <label class="field">Target CGPA <input id="target-cgpa" type="number" inputmode="decimal" min="0" max="5" step=".01" placeholder="3.50" required></label>
                     <label class="field">New units left <input id="target-units" type="number" inputmode="decimal" min="1" max="400" placeholder="24" required></label>
                     <label class="field full">Expected GPA on new units <input id="future-gpa" type="number" inputmode="decimal" min="0" max="5" step=".01" placeholder="4.00" required></label>
                   </div>
-                  <button type="submit" class="primary">Check my target</button>
+                  <input type="range" id="future-slider" min="0" max="5" step="0.01" value="3.5" aria-label="Expected GPA on new units">
+                  <p class="help" id="future-live">Enter remaining units to see your projected CGPA.</p>
+                  <button type="submit">Check my target</button>
                   <output id="target-result" class="status" aria-live="polite"></output>
                 </form>
               </section>
@@ -612,7 +600,7 @@
                     <label class="field">CA weight (%) <input id="ca-weight" type="number" inputmode="decimal" min="0" max="99.99" step=".01" placeholder="30" required></label>
                     <label class="field full">Target overall mark (%) <input id="exam-target" type="number" inputmode="decimal" min="0" max="100" step=".01" placeholder="70" required></label>
                   </div>
-                  <button type="submit" class="primary">Check exam mark</button>
+                  <button type="submit">Check exam mark</button>
                   <output id="assessment-result" class="status" aria-live="polite"></output>
                 </form>
               </section>
@@ -622,10 +610,10 @@
 
         <!-- Secondary school term results remain separate from university grades. -->
         <section class="page" id="school" aria-labelledby="school-heading" hidden>
-          <div class="page-heading"><h1 id="school-heading" tabindex="-1">School results</h1><p>Track your subjects by term and find where to focus next.</p></div>
+          <div class="page-heading"><h1 id="school-heading" tabindex="-1">School results</h1></div>
           <div class="split wide-left">
             <section class="card">
-              <div class="section-head"><h2>Term results</h2><span class="tag">Marks out of 100</span></div>
+              <h2>Term results</h2>
               <button class="primary open-entry" type="button" data-entry="school-form">Add term results</button>
               <form id="school-form">
                 <div class="fields two">
@@ -635,22 +623,20 @@
                 </div>
                 <label class="check"><input id="school-split" type="checkbox"> Enter continuous assessment (CA) and exam marks separately</label>
                 <div id="school-subjects" class="list"></div>
-                <p class="help">Use your final subject marks. The term average gives each subject equal weight. Enter terms in order.</p>
+                <p class="help">Every subject counts equally in the average. Enter terms in order.</p>
                 <div class="actions"><button id="add-school-subject" type="button">Add subject</button><button id="save-school-term" type="submit" class="primary">Save term</button><button id="cancel-school-edit" type="button" class="quiet" hidden>Cancel edit</button></div>
                 <p id="school-status" class="status" role="status"></p>
               </form>
             </section>
             <div class="stack">
-              <section class="card"><h2>Your terms</h2><p id="school-average" class="big-number">No terms yet</p><p id="school-change" class="help">Save your first term to get started.</p><div id="school-history" class="list"></div></section>
-              <section class="card exam-invitation"><span class="tag">WAEC · NECO · JAMB</span><h2>Exam preparation</h2><p class="secondary">Set your subject targets, record mock marks and practise against the clock.</p><a class="button primary" href="#exams">Open exam preparation</a></section>
-              <section class="card"><h2>What the scores mean</h2><p class="secondary">Your personal target helps you plan. These averages are not an official WAEC, NECO or school grade classification.</p></section>
+              <section class="card"><h2>Your terms</h2><p id="school-average" class="big-number" hidden></p><p id="school-change" class="help" hidden></p><div id="school-history" class="list"></div><p class="help">These averages are for your own planning. They are not official grades.</p></section>
             </div>
           </div>
         </section>
 
         <!-- Secondary school exam preparation -->
         <section class="page" id="exams" aria-labelledby="exams-heading" hidden>
-          <div class="page-heading"><h1 id="exams-heading" tabindex="-1">WAEC, NECO, JAMB &amp; BECE</h1><p>Choose your subjects, track mock scores, and plan what to revise before exam day.</p></div>
+          <div class="page-heading"><h1 id="exams-heading" tabindex="-1">Exam preparation</h1></div>
           <div class="exam-tabs" role="group" aria-label="Choose an exam">
             <button type="button" data-exam="WAEC" aria-pressed="true">WAEC</button>
             <button type="button" data-exam="NECO" aria-pressed="false">NECO</button>
@@ -678,20 +664,20 @@
             <div class="stack">
               <section class="card">
                 <h2>Mock results</h2>
-                <p id="exam-mock" class="big-number">No mock scores yet</p>
+                <p id="exam-mock" class="big-number" hidden></p>
                 <div class="list" id="exam-trend" aria-label="Recent timed practice scores"></div>
-                <p id="exam-mock-detail" class="help">Enter mock marks to see your strongest subjects and revision priorities.</p>
+                <p id="exam-mock-detail" class="help"></p>
                 <div id="exam-insights" class="list"></div>
               </section>
               <section class="card">
                 <h2>Timed practice</h2>
-                <p class="help">GradePath’s questions are original practice. Use the official links for exam requirements and materials.</p>
+                <p class="help">Questions are GradePath originals, not official papers.</p>
                 <form id="exam-practice">
                   <div class="fields two">
                     <label class="field">Subject <select id="exam-practice-subject"></select></label>
                     <label class="field">Time limit <select id="exam-practice-time"><option value="180">3 minutes</option><option value="300">5 minutes</option><option value="0">Untimed</option></select></label>
                   </div>
-                  <div class="actions"><button class="primary" type="submit">Start practice</button><button id="ask-exam-tutor" type="button">Ask Study Pal</button></div>
+                  <div class="actions"><button type="submit">Start practice</button><button id="ask-exam-tutor" type="button" hidden>Ask Study Pal</button></div>
                 </form>
                 <button type="button" id="jamb-mock" hidden>Start a four-subject mini mock</button>
                 <p id="exam-practice-status" class="status" role="status"></p>
@@ -703,13 +689,7 @@
 
         <!-- Study Room -->
         <section class="page" id="study" aria-labelledby="study-heading" hidden>
-          <div class="page-heading"><h1 id="study-heading" tabindex="-1">Study Room</h1><p data-uni="Keep your courses, materials and revision sessions in one place." data-sec="Keep your subjects, materials and revision sessions in one place.">Keep your courses, materials and revision sessions in one place.</p></div>
-          <nav class="study-tools" aria-label="Study tools">
-            <a href="#exams" data-mode-only="secondary" hidden>Exam preparation</a>
-            <a href="#projects" data-mode-only="university">Final Year Projects</a>
-            <a href="#coding">AI Testing Lab</a>
-            <a href="#tutor">AI Study Pal</a>
-          </nav>
+          <div class="page-heading"><h1 id="study-heading" tabindex="-1">Study Room</h1></div>
           <div class="split">
             <div class="stack">
               <section class="card">
@@ -742,7 +722,7 @@
                     <label class="field">Date <input id="task-date" type="date" required></label>
                     <label class="field">Minutes <input id="task-minutes" type="number" inputmode="decimal" min="5" max="300" value="25" required></label>
                   </div>
-                  <button type="submit" class="primary">Add to plan</button>
+                  <button type="submit">Add to plan</button>
                   <p id="task-status" class="status" role="status"></p>
                 </form>
                 <label class="field week-control">Week of <input id="plan-week" type="date"></label>
@@ -773,7 +753,7 @@
                       <label class="field">Course (optional) <input id="material-course" list="known-courses" maxlength="24"></label>
                       <label class="field">Topic (optional) <input id="material-topic" maxlength="60"></label>
                     </div>
-                    <button class="primary" type="submit">Save material</button>
+                    <button type="submit">Save material</button>
                   </form>
                 </details>
                 <p id="material-status" class="status" role="status"></p>
@@ -781,7 +761,7 @@
               </section>
               <section class="card">
                 <h2>My notes</h2>
-                <p class="help">Keep notes on this device. Choose which notes to use when asking the tutor.</p>
+                <p class="help">Notes stay on this device.</p>
                 <details class="sub-detail">
                   <summary>Add notes</summary>
                   <form id="note-form">
@@ -791,7 +771,7 @@
                       <label class="field full">Upload a PDF, TXT, or Markdown file <input id="note-file" type="file" accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown"></label>
                       <label class="field full">Or paste your notes <textarea id="note-text" rows="4" maxlength="65000"></textarea></label>
                     </div>
-                    <button class="primary" type="submit">Save notes</button>
+                    <button type="submit">Save notes</button>
                   </form>
                 </details>
                 <p id="note-status" class="status" role="status"></p>
@@ -804,7 +784,7 @@
         </section>
 
         <section class="page" id="calendar" aria-labelledby="calendar-heading" hidden>
-          <div class="page-heading"><h1 id="calendar-heading" tabindex="-1">Study calendar</h1><p>Your revision sessions and assessments, day by day.</p></div>
+          <div class="page-heading"><h1 id="calendar-heading" tabindex="-1">Study calendar</h1></div>
           <div class="calendar-layout"><section class="card cal-main"><div class="cal-controls"><div class="cal-month"><button id="cal-prev" aria-label="Previous month">‹</button><h2 id="cal-month" aria-live="polite"></h2><button id="cal-next" aria-label="Next month">›</button></div><button id="cal-today">Today</button></div>
           <div class="cal-weekdays" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="cal-days" id="cal-days" aria-label="Choose a day"></div></section>
           <aside class="card cal-agenda"><h2 id="cal-day-title">Upcoming study dates</h2><div id="cal-agenda"></div><button id="cal-add" class="primary">Add study session</button>
@@ -812,7 +792,7 @@
         </section>
         <!-- Practice -->
         <section class="page" id="cbt" aria-labelledby="cbt-heading" hidden>
-          <div class="page-heading"><h1 id="cbt-heading" tabindex="-1">JAMB CBT mock</h1><p>Four subjects, two hours, the real screen layout. Every answer saves on this device as you go, so a refresh or power cut will not lose your work.</p></div>
+          <div class="page-heading"><h1 id="cbt-heading" tabindex="-1">JAMB CBT mock</h1><p>Every answer is saved on this device as you go.</p></div>
           <section class="card cbt-setup" id="cbt-setup">
             <h2>Set up your mock</h2>
             <fieldset class="cbt-kind" id="cbt-kind">
@@ -828,7 +808,6 @@
               </div>
               <label class="check"><input type="checkbox" id="cbt-practice-explain" checked> Show the answer and why after each question</label>
               <button class="primary" type="submit">Start practice mock</button>
-              <p class="help">Questions are GradePath originals and sample papers, not official JAMB questions. The score is a practice estimate.</p>
               <p id="cbt-practice-status" class="status" role="status"></p>
             </form>
             <form id="cbt-form">
@@ -841,9 +820,10 @@
               </div>
               <button class="primary" type="submit">Start mock</button>
               <p class="help" id="cbt-pool" role="status"></p>
-              <p class="help">Check the subjects your course needs on <a href="https://ibass.jamb.gov.ng/" target="_blank" rel="noopener">JAMB IBASS</a> before you choose. Questions are GradePath originals and sample papers, not official JAMB questions. The score is a practice estimate.</p>
+              <p class="help">Check the subjects your course needs on <a href="https://ibass.jamb.gov.ng/" target="_blank" rel="noopener">JAMB IBASS</a> before you choose.</p>
               <p id="cbt-setup-status" class="status" role="status"></p>
             </form>
+            <p class="help">Questions are GradePath originals, not official JAMB questions. The score is a practice estimate.</p>
             <div id="cbt-resume" class="cbt-resume" hidden><p><strong>You have a mock in progress.</strong> <span id="cbt-resume-detail"></span></p><div class="actions"><button class="primary" type="button" id="cbt-resume-go">Resume</button><button type="button" id="cbt-resume-discard">Discard it</button></div></div>
           </section>
           <section class="cbt-screen" id="cbt-screen" hidden aria-label="Exam in progress">
@@ -890,8 +870,8 @@
         </section>
 
         <section class="page" id="library" aria-labelledby="library-heading" hidden>
-          <div class="page-heading"><h1 id="library-heading" tabindex="-1">Question library</h1><p>Find questions by exam, year, subject or topic, then practise them.</p></div>
-          <p class="notice" id="library-notice"><strong>Sample content.</strong> Every question here is a GradePath original. Questions grouped by year belong to GradePath sample papers, which show how the library and frequency tools work. They are not official JAMB, WAEC or NECO papers, and the topic counts below describe those sample papers only.</p>
+          <div class="page-heading"><h1 id="library-heading" tabindex="-1">Question library</h1></div>
+          <p class="notice" id="library-notice"><strong>These are GradePath sample papers,</strong> not official JAMB, WAEC or NECO papers. Topic counts describe the sample papers only.</p>
           <div class="split wide-left">
             <div class="stack">
               <section class="card">
@@ -914,7 +894,7 @@
               </section>
             </div>
             <div class="stack">
-              <section class="card"><h2>Frequently tested</h2><p class="help">Hot topics appear in most papers, including recent ones.</p><div id="lib-hot" class="list"></div></section>
+              <section class="card"><h2>Frequently tested</h2><div id="lib-hot" class="list"></div></section>
               <section class="card"><h2>Topic by year</h2><div id="lib-heat" class="heat-strip"></div></section>
               <section class="card"><h2>Asked again</h2><div id="lib-repeats" class="list"></div></section>
               <section class="card"><h2>One revision, two exams</h2><p class="help">Topics that appear in JAMB and in WAEC or NECO.</p><div id="lib-cross" class="list"></div></section>
@@ -924,7 +904,7 @@
         </section>
 
         <section class="page" id="practice" aria-labelledby="practice-heading" hidden>
-          <div class="page-heading"><h1 id="practice-heading" tabindex="-1">Practice</h1><p data-uni="Test yourself on your own course questions, and revisit what you missed." data-sec="Test yourself, check the explanations, and revisit what you missed.">Test yourself, check the explanations, and revisit what you missed.</p></div>
+          <div class="page-heading"><h1 id="practice-heading" tabindex="-1">Practice</h1></div>
           <div id="practice-centre" class="ws"></div>
           <div id="practice-quizzes" class="split wide-left">
             <div class="stack">
@@ -941,14 +921,14 @@
                     <label class="field">Questions <select id="quiz-length"><option>5</option><option>10</option><option>20</option><option>40</option></select></label>
                   </div>
                   <button class="primary" type="submit">Start practice</button>
-                  <p class="help" data-mode-only="university">GradePath doesn't have official past questions for your courses. Add ones your lecturer or department allows, under Add your own question. For a mock exam, choose a course, 40 questions and a time limit.</p>
-                  <p class="help" data-mode-only="secondary">Start with original practice questions, or add questions from material you can use.</p>
+                  <p class="help" data-mode-only="university">There are no official past questions for your courses. Add ones your lecturer or department allows.</p>
+                  <p class="help" data-mode-only="secondary">Questions are GradePath originals. You can add your own below.</p>
                 </form>
                 <div id="quiz-player" hidden>
                   <div class="section-head"><h3 id="quiz-title" tabindex="-1">Practice set</h3><span id="quiz-clock" class="tag" hidden></span></div>
                   <form id="quiz-answer-form">
                     <div id="quiz-questions" class="list"></div>
-                    <div class="actions"><button class="primary" type="submit">Submit answers</button><button id="cancel-quiz" type="button">End practice</button></div>
+                    <div class="actions"><button class="primary" type="submit">Mark my answers</button><button id="cancel-quiz" type="button">End practice</button></div>
                   </form>
                 </div>
                 <p id="quiz-status" class="status" role="status"></p>
@@ -989,7 +969,7 @@
 
         <!-- AI Testing Lab -->
         <section class="page" id="coding" aria-labelledby="coding-heading" hidden>
-          <div class="page-heading"><h1 id="coding-heading" tabindex="-1">AI Testing Lab</h1><p>AI writes software fast, but it makes mistakes that look right. Your job is to catch them. Each mission gives you a specification and code an AI wrote. Write test cases until one exposes the bug.</p></div>
+          <div class="page-heading"><h1 id="coding-heading" tabindex="-1">AI Testing Lab</h1><p>Each mission gives you a specification and code an AI wrote. Write tests until one shows the mistake.</p></div>
           <div class="ailab">
             <aside class="ailab-missions" aria-label="Missions">
               <p class="ailab-progress" id="ailab-progress" role="status"></p>
@@ -1059,8 +1039,7 @@
         <!-- Study notes (content: notes/*.txt → /notes/<subject>.json; rendering: notes-ui.js) -->
         <section class="page" id="topics" aria-labelledby="topics-heading" hidden>
           <div class="page-heading">
-            <h1 id="topics-heading" tabindex="-1">Study notes</h1>
-            <p>A short summary of each topic, with the definitions, laws, formulas and facts to know by heart. Use the cram sheet the week before your exam.</p>
+            <h1 id="topics-heading" tabindex="-1">Study notes</h1><p>Use the cram sheet the week before your exam.</p>
           </div>
           <div id="notes-host"></div>
         </section>
@@ -1069,13 +1048,12 @@
         <section class="page learn-page" id="history" aria-labelledby="history-heading" hidden>
           <header class="learn-hero">
             <div class="learn-hero-copy">
-              <h1 id="history-heading" tabindex="-1">Nigerian <em>History</em></h1>
-              <p>Stories from the land between the Niger and the Benue, read through the evidence behind them. Filter by era, or choose a region on the map.</p>
-              <p class="learn-note">These stories are drafts written from published histories. Each is waiting for a historian's review and is labelled until then.</p>
+              <h1 id="history-heading" tabindex="-1">Nigerian History</h1>
+              <p>These stories are drafts written from published histories. Each is labelled until a historian has reviewed it.</p>
             </div>
             <figure class="history-map-figure">
               <svg id="history-map" viewBox="0 0 380 360" role="group" aria-label="Regions of Nigeria"></svg>
-              <figcaption>Schematic map, not to scale. The Niger and Benue meet at Lokoja (blue dot). Select a region to filter the stories.</figcaption>
+              <figcaption>Select a region to filter the stories. Not to scale. The blue dot is Lokoja, where the Niger and Benue meet.</figcaption>
             </figure>
           </header>
           <div class="history-filters">
@@ -1085,7 +1063,7 @@
               <p id="history-count" role="status">Loading the stories…</p>
             </div>
           </div>
-          <div class="evidence-key" id="evidence-key" aria-label="Kinds of evidence"></div>
+          <details class="evidence-about"><summary>What the evidence labels mean</summary><div class="evidence-key" id="evidence-key"></div></details>
           <p class="history-notes-link"><strong>Writing JAMB History or Government?</strong> <button type="button" data-notes-subject="history">Read the History topics</button> <button type="button" data-notes-subject="government">Read the Government topics</button></p>
           <ol class="history-timeline" id="history-timeline" aria-label="Stories in time order"></ol>
           <section class="card languages-card" aria-labelledby="languages-heading">
@@ -1112,7 +1090,6 @@
         <section class="page learn-page" id="formulas" aria-labelledby="formulas-heading" hidden>
           <div class="page-heading">
             <h1 id="formulas-heading" tabindex="-1">Formula library</h1>
-            <p>Formulas and laws grouped under their topics, for revision. The calculators explain each symbol, show a worked example and solve it with your own numbers.</p>
           </div>
           <div class="level-switch" id="formula-views" role="group" aria-label="What to show"></div>
           <div id="formula-sheet"></div>
@@ -1130,7 +1107,7 @@
 
         <!-- Account -->
         <section class="page" id="download" aria-labelledby="download-heading" hidden>
-          <div class="page-heading"><h1 id="download-heading" tabindex="-1">Download GradePath</h1><p>Two apps for Windows. Students can download theirs now. Schools need a code for the exam server.</p></div>
+          <div class="page-heading"><h1 id="download-heading" tabindex="-1">Download GradePath</h1><p>Two apps for Windows. The exam server needs a code from GradePath.</p></div>
           <p class="help" id="dl-version" role="status"></p>
           <div class="split dl-apps">
             <section class="card" aria-labelledby="dl-student-title">
@@ -1176,7 +1153,7 @@
           </div>
         </section>
         <section class="page" id="schools" aria-labelledby="schools-heading" hidden>
-          <div class="page-heading"><h1 id="schools-heading" tabindex="-1">For schools and tutorial centres</h1><p>Run JAMB-style CBT mocks on your own Wi-Fi or computer lab, with no internet needed during the exam, and get results the same day.</p></div>
+          <div class="page-heading"><h1 id="schools-heading" tabindex="-1">For schools and tutorial centres</h1><p>Run JAMB-style mocks on your own Wi-Fi, with no internet during the exam and results the same day.</p></div>
           <section class="card" id="school-app" aria-labelledby="school-app-title">
             <h2 id="school-app-title">Run your school online</h2>
             <p>Records, attendance, results, fees, staff and messages to parents, each seen only by the people you choose.</p>
@@ -1304,7 +1281,7 @@
         </section>
 
         <section class="page" id="account" aria-labelledby="account-heading" hidden>
-          <header class="account-banner"><div><a class="account-back" href="#overview">Back to overview</a><h1 id="account-heading" tabindex="-1">Your account</h1><p id="flow-subtitle">Your study space, across devices.</p></div><div class="account-emblem" aria-hidden="true"><span><svg class="gp-mark" viewBox="4 4 56 56" aria-hidden="true"><path fill="currentColor" d="M58 17.8V18A14 14 0 0 0 44 4H20A14 14 0 0 0 6 18V42A12 12 0 0 0 11 51.73V57.5A2.5 2.5 0 0 0 13.5 60H18.7A2.5 2.5 0 0 0 21.1 58.3L23.1 54H40.9L42.9 58.3A2.5 2.5 0 0 0 45.3 60H50.5A2.5 2.5 0 0 0 53 57.5V51.73A12 12 0 0 0 58 42V26.5A2.5 2.5 0 0 0 55.5 24H32V32H50V39.7A6.3 6.3 0 0 1 43.7 46H20.3A6.3 6.3 0 0 1 14 39.7V18.3A6.3 6.3 0 0 1 20.3 12H43.7A6.3 6.3 0 0 1 50 18.3V17.8Z"/><path fill="#F2B544" d="M20.2 35.8h4.6a2.8 2.8 0 0 1 0 5.6h-4.6a2.8 2.8 0 0 1 0-5.6zM39.2 35.8h4.6a2.8 2.8 0 0 1 0 5.6h-4.6a2.8 2.8 0 0 1 0-5.6z"/></svg></span></div></header>
+          <div class="page-heading"><h1 id="account-heading" tabindex="-1">Your account</h1><p id="flow-subtitle"></p></div>
           <div id="account-loading"><div class="sk" role="status" aria-label="Loading your account"><div class="sk-head"><i></i><i></i></div><div class="sk-form"><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span></div><div class="sk-button"><i></i></div></div></div>
           <nav id="account-nav" class="account-nav" aria-label="Account settings" hidden></nav>
           <section id="lifecycle-stage" class="card lifecycle-stage" hidden></section>
@@ -1321,7 +1298,6 @@
                   </div>
                   <p class="help">Use a nickname if you prefer. Keep addresses, school IDs and contact details out of shared study notes. If you are under your school’s age for independent sign-up, ask a parent or guardian to help.</p>
                   <div class="auth-actions"><button class="primary" id="auth-primary" type="submit" value="login">Sign in</button><button type="button" id="auth-switch" class="link-action">Create an account</button><button type="button" id="auth-forgot" class="link-action">Forgot password?</button></div>
-                  <p class="brand-credit">Developed by Dev Boyz</p>
                 </form>
                 <div id="cloud-backup" hidden>
                   <div class="profile-hero" aria-label="Your profile">
@@ -1349,9 +1325,9 @@
                 <div id="help-body" class="ws"></div>
               </section>
               <section class="card benchmark-card" data-mode-only="university">
-                <div class="section-head"><h2>Peer benchmark</h2><span class="tag">Opt-in</span></div>
-                <p class="help">Compare with participating students in the same school, programme, level, and grading setup. Results use self-reported grades.</p>
-                <p class="help">Joining is optional. Your CGPA and cohort details are used to calculate your comparison. Ranks appear when at least 25 students participate. Use Leave benchmark to remove your entry.</p>
+                <h2>Peer benchmark</h2>
+                <p class="help">Compare your CGPA with students in the same school, programme and level. Everyone enters their own grades.</p>
+                <p class="help">Ranks appear once 25 students have joined. Leaving removes your entry.</p>
                 <form id="cohort-form">
                   <div class="fields">
                     <label class="field">School <input id="cohort-school" maxlength="90" placeholder="Bowen University" required></label>
@@ -1359,7 +1335,7 @@
                     <label class="field">Level <select id="cohort-level"><option value="100">100</option><option value="200">200</option><option value="300">300</option><option value="400">400</option><option value="500">500</option><option value="600">600</option><option value="700">700+</option></select></label>
                     <label class="check"><input id="cohort-consent" type="checkbox" required> Share my current CGPA and cohort for this comparison</label>
                   </div>
-                  <div class="actions"><button id="cohort-join" class="primary" type="submit">Share &amp; view benchmark</button><button id="cohort-leave" type="button" hidden>Leave benchmark</button></div>
+                  <div class="actions"><button id="cohort-join" class="primary" type="submit">Join benchmark</button><button id="cohort-leave" type="button" hidden>Leave benchmark</button></div>
                   <p id="cohort-status" class="status" role="status"></p>
                   <p id="personal-milestones" class="help"></p>
                 <div id="cohort-result"></div>
@@ -1387,26 +1363,26 @@
     <fieldset class="course">
       <legend></legend>
       <div class="fields course-fields">
-        <label class="field">Course code (optional) <input class="course-code" list="known-courses" maxlength="24" placeholder="CSC 304"></label>
-        <label class="field">Subject area (optional) <input class="course-subject" list="subjects" maxlength="40" placeholder="Programming"></label>
-        <label class="field">Units <input class="course-units" type="number" inputmode="decimal" min="1" max="60" step="1" required></label>
-        <label class="field">Grade <select class="course-grade"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></label>
+        <label class="field"><span class="col">Code (optional)</span> <input class="course-code" list="known-courses" maxlength="24" placeholder="CSC 304"></label>
+        <label class="field"><span class="col">Subject area (optional)</span> <input class="course-subject" list="subjects" maxlength="40" placeholder="Programming"></label>
+        <label class="field"><span class="col">Units</span> <input class="course-units" type="number" inputmode="decimal" min="1" max="60" step="1" required></label>
+        <label class="field"><span class="col">Grade</span> <select class="course-grade"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></label>
       </div>
-      <button class="quiet remove-course" type="button">Remove course</button>
+      <button class="quiet remove-course" type="button">Remove</button>
     </fieldset>
   </template>
   <template id="exam-subject-template">
     <fieldset class="course exam-subject">
       <legend></legend>
       <div class="fields two">
-        <label class="field full">Subject <input class="exam-name" maxlength="55" list="exam-subject-options" required></label>
-        <label class="field">Mock score (/100) <input class="exam-score" type="number" inputmode="decimal" min="0" max="100" step="1"></label>
-        <label class="field">Confidence
+        <label class="field full"><span class="col">Subject</span> <input class="exam-name" maxlength="55" list="exam-subject-options" required></label>
+        <label class="field"><span class="col">Mock /100</span> <input class="exam-score" type="number" inputmode="decimal" min="0" max="100" step="1"></label>
+        <label class="field"><span class="col">Confidence</span>
           <select class="exam-confidence"><option value="1">1 / 5</option><option value="2">2 / 5</option><option value="3" selected>3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option></select>
         </label>
-        <label class="field full">Topic to revise (optional) <input class="exam-topic" maxlength="60" placeholder="e.g. Algebra"></label>
+        <label class="field full"><span class="col">Topic to revise (optional)</span> <input class="exam-topic" maxlength="60" placeholder="e.g. Algebra"></label>
       </div>
-      <button class="quiet remove-exam-subject" type="button">Remove subject</button>
+      <button class="quiet remove-exam-subject" type="button">Remove</button>
     </fieldset>
   </template>
   <noscript><p class="notice">Turn on JavaScript to use the calculator and study tools.</p></noscript>

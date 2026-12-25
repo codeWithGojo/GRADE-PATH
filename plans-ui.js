@@ -14,7 +14,7 @@
     const after = (work, done) => event => act(line, work, done, event.currentTarget).then(ok => ok && setTimeout(reload, 900));
     const pay = code => event => act(line, async () => { const opened = await api(path + "/checkout", "POST", { plan: code }); try { sessionStorage.setItem("gradepath-plan-check", JSON.stringify({ path, reference: opened.reference })); } catch { /* the plan can still be checked with the button */ } location.assign(opened.url); }, "Opening Paystack…", event.currentTarget);
     const s = p.subscription, live = ["active", "cancelling", "grace"].includes(p.state);
-    panel.append(h("div", { className: "section-head" }, h("h3", {}, p.plan?.name || "Free"), tag(STATES[p.state], ["grace", "suspended", "expired"].includes(p.state) ? "accent" : undefined)));
+    panel.append(h("div", { className: "section-head" }, h("h3", {}, p.plan?.name || "Free"), STATES[p.state] === (p.plan?.name || "Free") ? null : tag(STATES[p.state], ["grace", "suspended", "expired"].includes(p.state) ? "accent" : undefined)));
     if (p.test && p.enabled) panel.append(h("p", { className: "notice" }, "Test mode: no real money moves."));
     if (p.state === "suspended") panel.append(h("p", { className: "notice" }, "GradePath has suspended this plan. " + p.suspendReason));
     if (s && ["trial", "active", "cancelling"].includes(p.state)) panel.append(h("p", {}, (p.state === "cancelling" ? "Runs until " : p.state === "trial" ? "Trial ends " : "Paid until ") + date(s.periodEnd) + "." + (s.nextPlan ? " You chose a different plan after that; pay for it when this one ends." : "")));

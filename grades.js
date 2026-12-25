@@ -64,7 +64,7 @@
     addCourse({ code: "CSC101", subject: "Programming", units: 3, grade: "A" });
     addCourse({ code: "CSC102", subject: "Programming", units: 2, grade: "B" });
     addCourse({ code: "MAT101", subject: "Maths", units: 1, grade: "C" });
-    gradeStatus("Example loaded. Click Calculate GPA to test it.");
+    gradeStatus("Example loaded. Choose Calculate GPA.");
     return true;
   }
 
@@ -140,7 +140,7 @@
     byId("term-name").value = term.name;
     gradeCourses.replaceChildren();
     term.courses.forEach(course => addCourse(course));
-    byId("save-term").textContent = "Update Semester";
+    byId("save-term").textContent = "Update semester";
     byId("cancel-edit").hidden = false;
     gradeStatus("Editing " + term.name);
     window.dispatchEvent(new CustomEvent("gradepath-edit-results", { detail: "grade-form" }));
@@ -260,8 +260,8 @@
   function renderGrades() {
     const data = C.timeline(state);
     const last = data.at(-1);
-    byId("current-scale").textContent = state.scale.toFixed(1) + " scale";
-    byId("grade-history-value").textContent = last ? last.cumulative.gpa.toFixed(2) + " / " + state.scale.toFixed(2) : "No semesters yet";
+    byId("grade-history-value").textContent = last ? last.cumulative.gpa.toFixed(2) + " / " + state.scale.toFixed(2) : "";
+    byId("grade-history-value").hidden = !last;
     graph.hidden = !last;
     byId("share-panel").hidden = !last;
     if (last && Number(value("grade-scale")) !== state.scale) fillSettings();
@@ -277,7 +277,7 @@
       term.semester.units + " units · GPA " + term.semester.gpa.toFixed(2) + " · CGPA " + term.cumulative.gpa.toFixed(2),
       clickButton("Edit", () => editTerm(state.semesters[i]), "quiet"),
       clickButton("Delete", () => removeTerm(state.semesters[i]), "quiet")
-    )), "Save your first semester to see your CGPA.");
+    )), "Save a semester to see your CGPA here.");
     drawGraph(data);
   }
 
@@ -304,7 +304,7 @@
     const band = bands.find(([cutoff]) => predicted + 1e-9 >= cutoff);
     const classification = state.scale !== 5 ? "" : band ? " · " + band[1] : " · Below Pass";
     output.textContent = "Future GPA " + Number(slider.value).toFixed(2) + " · Projected CGPA " + predicted.toFixed(2) +
-      (classification ? classification + " (example 5-point bands. Check your school’s rules.)" : "");
+      (classification ? classification + " (check your school’s own bands)" : "");
   }
   byId("target-form").addEventListener("input", event => {
     status("target-result", "");
