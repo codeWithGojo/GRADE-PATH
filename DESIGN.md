@@ -5,8 +5,8 @@ work tool used under exam pressure, and its system is described here. Source of 
 
 ## Direction
 
-Quiet neutral surfaces, one bold action per screen, and colour only where it means something. Red marks the brand, the current
-page and destructive actions, so primary buttons are ink instead of red. The supplied dashboard reference shaped the sidebar,
+Quiet neutral surfaces, one bold action per screen, and colour only where it means something. Blue marks the main action and the
+current page, as on the website; a school's own colour replaces it. Red is kept for errors and actions that remove something. The supplied dashboard reference shaped the sidebar,
 the grouped summary and the calm spacing. Its layout, colours and content are not copied.
 
 ## Tokens
