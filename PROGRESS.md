@@ -3,12 +3,14 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: school-first website, downloads, practice mock, BECE (25 Dec 2026)
-- **Branch:** `feat/phase-26-school-site`, cut from `main`. Committed, not pushed, not merged, not live. No database change.
+- **Branch:** `feat/phase-26-school-site`, cut from `main`. Merged (`main` = `397f76a`) and live since 25 Dec 2026; tag `school-box-v0.3.8` published the same day. No database change.
 - **Done:** a new home page led by the school (`docs/LANDING_SECTIONS.md`); GradePath Student open to download and School Box behind the owner's code (`docs/DOWNLOADS.md`); a **Check for updates** button in GradePath Student; a practice mock on the JAMB mock page (1 to 4 subjects, 10, 20 or 40 questions each, answers explained as you go; counts as a practice set, not the weekly mock); BECE with 60 original questions in 6 subjects, not yet checked by a teacher; seven made-up visitors (`scripts/site-testers.mjs`).
 - **Put aside at the owner's word:** result-checking PINs, unfinished and untested, on the local branch `parked/result-pins`.
 - **Checked:** 460 site and 95 Windows tests (2 slower window tests are skipped by default), lint, build, smoke, contrast, the pages and modes browser scripts, and all seven visitors. The update button was tried against a pretend updater.
 - **Not checked:** real Safari and Firefox; an installed Student app updating itself with the new button.
-- **Exact next step:** with the owner's yes: set `GRADEPATH_SCHOOL_BOX_CODE` in Vercel, merge into `main`, check the live site, then release the Windows apps as 0.3.8 so students get the update button, practice mock and BECE.
+- **After release:** the GitHub checks passed. Live: 8 pages at 390 and 1280 px with no errors, BECE and the practice mock work, and the page offers 0.3.8. The release has both installers and both update files. The published installers were not opened.
+- **School Box download is closed on the site** (the owner's choice) until the code is set. The project is `gradepath` in Vercel team `favour12`; the connected Vercel account can't reach it.
+- **Exact next step:** the owner sets `GRADEPATH_SCHOOL_BOX_CODE` for Production in Vercel and redeploys; then try a wrong and a right code on `/download`. Push this note with the next piece of work, to save a Vercel deployment.
 - **Open question:** School Box's installer is still public on GitHub for anyone with the direct link. Close that too?
 
 ## Earlier checkpoint: redesign, and a hard question batch (25 Dec 2026)
