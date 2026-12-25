@@ -648,11 +648,12 @@
 
         <!-- Secondary school exam preparation -->
         <section class="page" id="exams" aria-labelledby="exams-heading" hidden>
-          <div class="page-heading"><h1 id="exams-heading" tabindex="-1">WAEC, NECO &amp; JAMB</h1><p>Choose your subjects, track mock scores, and plan what to revise before exam day.</p></div>
+          <div class="page-heading"><h1 id="exams-heading" tabindex="-1">WAEC, NECO, JAMB &amp; BECE</h1><p>Choose your subjects, track mock scores, and plan what to revise before exam day.</p></div>
           <div class="exam-tabs" role="group" aria-label="Choose an exam">
             <button type="button" data-exam="WAEC" aria-pressed="true">WAEC</button>
             <button type="button" data-exam="NECO" aria-pressed="false">NECO</button>
             <button type="button" data-exam="JAMB" aria-pressed="false">JAMB</button>
+            <button type="button" data-exam="BECE" aria-pressed="false">BECE (JSS 3)</button>
           </div>
           <div class="split wide-left">
             <section class="card">
@@ -930,7 +931,7 @@
                 <form id="quiz-setup">
                   <div class="fields two">
                     <label class="field full" data-mode-only="secondary">Question set
-                      <select id="quiz-exam"><option value="">General &amp; university</option><option>WAEC</option><option>NECO</option><option>JAMB</option></select>
+                      <select id="quiz-exam"><option value="">General &amp; university</option><option>WAEC</option><option>NECO</option><option>JAMB</option><option>BECE</option></select>
                     </label>
                     <label class="field" data-mode-only="university">Course <select id="quiz-course"><option value="">All courses</option></select></label>
                     <label class="field">Topic <select id="quiz-topic"><option value="">All topics</option></select></label>
@@ -957,7 +958,7 @@
                   <div class="fields two">
                     <label class="field full">Question <textarea id="question-prompt" rows="3" maxlength="420" required></textarea></label>
                     <label class="field">Topic <input id="question-topic" maxlength="60" required></label>
-                    <label class="field">Question set <select id="question-exam"><option value="">General &amp; university</option><option>WAEC</option><option>NECO</option><option>JAMB</option></select></label>
+                    <label class="field">Question set <select id="question-exam"><option value="">General &amp; university</option><option>WAEC</option><option>NECO</option><option>JAMB</option><option>BECE</option></select></label>
                     <label class="field">Exam subject (optional) <input id="question-subject" list="exam-subject-options" maxlength="55"></label>
                     <label class="field">Course (optional) <input id="question-course" list="known-courses" maxlength="24"></label>
                     <label class="field">Option A <input class="question-option" maxlength="220" required></label>

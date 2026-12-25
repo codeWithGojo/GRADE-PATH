@@ -41,7 +41,7 @@ export function prepareQuestion(input = {}) {
   const question = clean(input.question, 1500);
   const code = mode === "code" ? clean(input.code, 10000) : "";
   const course = clean(input.course, 24);
-  const exam = ["WAEC", "NECO", "JAMB"].includes(input.exam) ? input.exam : "";
+  const exam = ["WAEC", "NECO", "JAMB", "BECE"].includes(input.exam) ? input.exam : "";
   const subject = exam ? clean(input.subject, 60) : "";
   const previous = Array.isArray(input.previous) ? input.previous.slice(-2).map(turn => ({
     question: clean(turn?.question, 1500), answer: clean(turn?.answer, 1800)

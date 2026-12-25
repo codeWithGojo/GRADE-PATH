@@ -14,7 +14,7 @@
     const exam = event.target.closest("[data-open-exam]");
     if (exam) document.querySelector('button[data-exam="' + exam.dataset.openExam + '"]')?.click();
     if (event.target.closest("[data-create-account]")) window.dispatchEvent(new Event("gradepath-create"));
-  });
+  }, true); // before the page changes, so choosing a mode here isn't announced as a surprise
 
   /* ---- Header: scrolled state, in-page links, mobile menu ---- */
   const header = byId("lp-header");

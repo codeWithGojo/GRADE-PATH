@@ -9,7 +9,7 @@
     { page: "courses", mode: "university", path: "/my-courses", title: "University course registration, timetable and assignments", description: "Keep your semesters, courses, credit units, carryovers, timetable and assignments in one place, whichever university you attend." },
     { page: "grades", mode: "university", path: "/cgpa-calculator", title: "CGPA Calculator for Nigerian Universities (5.0 and 4.0)", description: "Calculate your GPA and CGPA on 5.0 or 4.0 scales, plan grades for your target class and see what you need next semester. Free, no signup." },
     { page: "school", mode: "secondary", path: "/school-results", title: "Secondary school results tracker (JSS 1–SS 3)", description: "Record term results, set targets and see your strongest and weakest subjects." },
-    { page: "exams", mode: "secondary", path: "/exam-prep", title: "WAEC, NECO and JAMB exam preparation", description: "Plan subjects, record mock scores and practise for WAEC, NECO and JAMB." },
+    { page: "exams", mode: "secondary", path: "/exam-prep", title: "WAEC, NECO, JAMB and BECE exam preparation", description: "Plan subjects, record mock scores and practise for WAEC, NECO, JAMB and BECE." },
     { page: "projects", mode: "university", path: "/final-year-projects", title: "Final year project ideas and planner", description: "50 final year project ideas in web, AI, data, IoT, fintech, health and engineering, with a milestone planner." },
     { page: "study", path: "/study-room", title: "Study Room: plan your revision", description: "Course priorities, weekly study tasks, notes and materials in one study room." },
     { page: "calendar", path: "/study-calendar", title: "Study calendar", description: "See assessments, exams and revision sessions on one calendar." },
