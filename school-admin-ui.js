@@ -311,9 +311,10 @@
     try {
       const email = $("sa-invite-email").value.trim();
       const role = $("sa-invite-role").value, admin = role === "admin";
-      const { token } = await api(path("/invites"), "POST", { email, role: admin ? "admin" : "teacher", ...(admin ? {} : { roleId: role, campusId: $("sa-invite-campus").value }) });
+      const { token, joined } = await api(path("/invites"), "POST", { email, role: admin ? "admin" : "teacher", ...(admin ? {} : { roleId: role, campusId: $("sa-invite-campus").value }) });
       $("sa-invite-code").hidden = false;
-      $("sa-invite-code").replaceChildren("Send this to " + email + ": open " + location.origin + "/school, sign in with that email, choose Join a school and enter the code ",
+      if (joined) $("sa-invite-code").textContent = email + " is added. Give them a name and job title under Staff.";
+      else $("sa-invite-code").replaceChildren("Send this to " + email + ": open " + location.origin + "/school, sign in with that email, choose Join a school and enter the code ",
         node("strong", token), ". It works once, for that email only, within 7 days. It won't be shown again.");
       $("sa-invite-email").value = "";
       await loadRecords();

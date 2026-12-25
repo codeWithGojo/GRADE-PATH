@@ -9,9 +9,9 @@ module.exports = {
   extraMetadata: { name: "gradepath-student", productName: "GradePath Student", description: "GradePath Student: notes, practice and mocks with no internet", main: "student/main.mjs", version },
   /* Only what the student app loads: no exam server, database or staff pages. */
   files: [
-    "package.json", "student/**", "!student/builder.cjs", "shared/**",
+    "package.json", "student/**", "!student/builder.cjs", "shared/**", "!shared/school/**",
     "src/brand-rules.js", "src/offline-helper.js", "src/shared.js", "src/updates.js", "public/brand.js", "public/study/box-study.css",
-    "node_modules/**", "!node_modules/{better-sqlite3,drizzle-orm,express,read-excel-file,qrcode,ulid}/**", "!**/*.test.js"
+    "node_modules/**", "!node_modules/{better-sqlite3,drizzle-orm,@electric-sql,pg,pg-*,pgpass,postgres-*,express,read-excel-file,qrcode,ulid}/**", "!**/*.test.js"
   ],
   win: { ...build.win, target: [{ target: "nsis", arch: ["x64"] }] },
   nsis: { oneClick: true, perMachine: false, createDesktopShortcut: true, createStartMenuShortcut: true, shortcutName: "GradePath Student" },

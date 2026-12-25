@@ -8,6 +8,7 @@ body { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 1
 .side .theme-switch { margin-top: auto; align-self: start; }
 main { width: 100%; max-width: 900px; margin: 0 auto; padding: var(--space-5); }
 .head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); }
+.head-side { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-3); } #open-school { display: inline-flex; align-items: center; gap: 8px; } #open-school svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; } #school-status { margin: 0 0 var(--space-4); text-align: right; } #school-status:empty { display: none; }
 .view { display: grid; gap: var(--space-4); } .card { display: grid; gap: var(--space-4); } .card-head { margin: 0; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
 .hero { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-5); } .hero > div { display: grid; gap: var(--space-3); }
 .url { font: 700 1.6rem/1.25 var(--mono); overflow-wrap: anywhere; user-select: all; } .url.idle { font: 600 var(--text-lg)/1.4 var(--font); user-select: auto; }

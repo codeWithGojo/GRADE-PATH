@@ -69,7 +69,7 @@
     } });
     // A new file or a changed tick means the preview below no longer matches.
     box.addEventListener("input", () => result.replaceChildren());
-    host.replaceChildren(h("p", { className: "help" }, id === "staff" ? "New people get an invite code to join with. People who are already here are left alone unless you say otherwise." : "Students who are already here are left alone unless you say otherwise. Blank cells never remove anything."),
+    host.replaceChildren(h("p", { className: "help" }, id === "staff" && !document.body.classList.contains("sb-here") ? "New people get an invite code to join with. People who are already here are left alone unless you say otherwise." : (id === "staff" ? "People" : "Students") + " who are already here are left alone unless you say otherwise. Blank cells never remove anything."),
       h("div", { className: "actions" }, blank("xlsx"), blank("csv")), line.el,
       more("What goes in each column", h("div", { className: "table-wrap", tabIndex: 0, role: "region", "aria-label": "Columns" }, h("table", { className: "ws-table" }, h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Column"), h("th", { scope: "col" }, "Example"))), h("tbody", {}, kind.fields.filter(f => names.includes(f.names[0])).map(f => h("tr", {}, h("td", {}, f.names[0] + (kind.required.includes(f.key) || f.key === "fullName" && id === "students" ? " (needed)" : "")), h("td", {}, kind.example[kind.fields.indexOf(f)] || (f.key === "role" ? "Teacher, if left blank" : "Can be blank")))))))),
       box, result);
@@ -95,7 +95,7 @@
   }
 
   function finished(host, id, done) {
-    const kind = KINDS[id], { add, change } = done.counts, top = h("h3", { tabIndex: -1 }, "Saved"), parts = [add && many(add, kind.one, kind.all) + (id === "staff" ? " invited" : " added"), change && many(change, kind.one, kind.all) + " changed"].filter(Boolean);
+    const kind = KINDS[id], { add, change } = done.counts, top = h("h3", { tabIndex: -1 }, "Saved"), parts = [add && many(add, kind.one, kind.all) + (id === "staff" && !done.joined ? " invited" : " added"), change && many(change, kind.one, kind.all) + " changed"].filter(Boolean);
     const codes = done.invites ?? [], line = status();
     host.replaceChildren(top, h("p", {}, parts.join(", ") + "."), ...(codes.length ? [h("p", { className: "notice" }, "Download these codes now: they are shown only once, and stop working on " + date(done.expiresAt) + ". Give each person their own. They open " + location.origin + "/school, sign in with that email, choose Join a school and enter the code."),
       h("div", { className: "actions" }, button("Download the codes", e => act(line, () => save("staff invite codes", [{ name: "Invite codes", columns: ["Name", "Email", "Code"], rows: codes.map(c => [c.name, c.email, c.code]) }], "xlsx"), "Downloaded.", e.currentTarget), "primary")), line.el,

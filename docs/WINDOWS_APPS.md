@@ -2,13 +2,13 @@
 
 | App | For | Installer | Works without internet |
 |---|---|---|---|
-| School Box | A school: exams, and school management | GitHub Releases | Exams, Study room and backups do. School management doesn't |
+| School Box | A school: exams, and school management | GitHub Releases | Yes |
 | GradePath Student | Students | GitHub Releases | Yes |
 | GradePath Super Admin | GradePath's own team | `npm run dist:superadmin` in `school-box/`, then `dist-superadmin/` | No |
 
 ## School management in School Box
-The owner chose online (25 Dec 2026): the app opens `/school` in its own window, so staff see the same records on every computer and phone, and so do parents and students.
-Nothing is copied to the computer. It uses the GradePath address the box is linked to. It stays closed to schools until school accounts are switched on.
+From 0.3.5, a button at the top right opens the school on this computer, with no sign-in and no internet (the owner's change, 25 Dec 2026). Details: [SCHOOL_ON_THIS_PC.md](SCHOOL_ON_THIS_PC.md).
+Version 0.3.4 opened the live website instead, which stays closed until school accounts are switched on.
 
 ## Super Admin
 The live Super Admin website in its own window. The app holds no password, key or record, so anyone who gets the installer still needs a team sign-in. It is never put on the public
