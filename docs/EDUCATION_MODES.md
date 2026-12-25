@@ -40,4 +40,5 @@ No database change is needed: both are JSON in columns that already exist.
 ## Checks
 
 `test/education-mode.test.mjs` (records, migration, older pages, the server) and `scripts/e2e-modes.mjs` (both modes on a phone and a PC,
-switching, reloads, failed saves, two devices). `VIEW=phone` or `VIEW=pc` runs one size.
+switching, reloads, failed saves, two devices). `VIEW=phone` or `VIEW=pc` runs one size,
+and `VIEW=account` only the account checks.

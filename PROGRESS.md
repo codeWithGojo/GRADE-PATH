@@ -2,7 +2,14 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: design pass, Settings, school management in School Box, Super Admin app (25 Dec 2026)
+## Latest checkpoint: education modes (25 Dec 2026)
+- **Branch:** `feat/phase-22-education-modes`, cut from `feat/phase-21-design-and-settings`. Committed, not pushed, not merged, not live. No database change.
+- **Done:** the mode is chosen in Settings; each mode has its own dashboard, menu, words and Study Room; My courses gives University mode a semester without any institution; CA and exam marks in School results; course filter, set length and bookmarks in Practice. Details and limits: `docs/EDUCATION_MODES.md`.
+- **Checked:** 458 site and 91 Windows tests (the desktop window test is skipped by default), lint, build, smoke, 18 browser scripts. After those, a layout fix to the CA and exam boxes on phones; the modes script (phone and PC) and the design tests were run again.
+- **Exact next step:** with the owner's yes, merge into `main`, push once, check both live sites. The Windows apps get this in their next release (0.3.5).
+- **Open question:** merge and go live?
+
+## Earlier checkpoint: design pass, Settings, school management in School Box, Super Admin app (25 Dec 2026)
 - **Branch:** `feat/phase-21-design-and-settings`, cut from `feat/phase-20-practice-school`. Merged with phase 20 (`main` = `d1eab52`) and live since 25 Dec 2026; tag `school-box-v0.3.4` released the same day. No database change.
 - **Fault in 0.3.3, fixed here:** the offline study helper in School Box and GradePath Student gives no answers. Phase 18 joined the site's scripts and the helper still looked for them by name; a list added for search tripped it too. `school-box/scripts/check-shared.mjs` now asks the packaged copy a question, and the build stops if it can't answer.
 - **Done:** spacing and wording on every screen, a Settings button in both apps, School management inside School Box for Windows, a Super Admin app for Windows, version 0.3.4. Details, checks and limits: `docs/DESIGN_PASS.md`, `docs/WINDOWS_APPS.md`.

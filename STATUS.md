@@ -31,6 +31,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Phase 19: School Box and GradePath Student 0.3.3 for Windows | Released 24 Dec 2026 with tag `school-box-v0.3.3` | `docs/STUDENT_APP_AND_BRANDING.md` |
 | Phase 20: practice school for trying School Box online, and the right class position on a student's own page | Live since 25 Dec 2026 | `docs/SCHOOL_BOX_ONLINE.md` |
 | Phase 21: design pass, Settings, school management in School Box for Windows, Super Admin app | Live and released (0.3.4) since 25 Dec 2026 | `docs/DESIGN_PASS.md`, `docs/WINDOWS_APPS.md` |
+| Phase 22: education modes chosen in Settings, separate records for each, My courses for University | Built and tested on its branch, not live | `docs/EDUCATION_MODES.md` |
 | Phase 7: release | Released 24 Dec 2026; a real sign-in is still to be checked | `docs/RELEASE_020_023.md`, `docs/COMPLETION_REPORT.md` |
 
 ## Study notes, School Box 0.3.2, GradePath Student and school branding (branch `feat/study-notes`, merged and live)
