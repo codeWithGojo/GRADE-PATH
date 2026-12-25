@@ -3,11 +3,12 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: education modes (25 Dec 2026)
-- **Branch:** `feat/phase-22-education-modes`, cut from `feat/phase-21-design-and-settings`. Committed, not pushed, not merged, not live. No database change.
+- **Branch:** `feat/phase-22-education-modes`, cut from `feat/phase-21-design-and-settings`. Merged (`main` = `8af10ec`) and live since 25 Dec 2026. No database change.
 - **Done:** the mode is chosen in Settings; each mode has its own dashboard, menu, words and Study Room; My courses gives University mode a semester without any institution; CA and exam marks in School results; course filter, set length and bookmarks in Practice. Details and limits: `docs/EDUCATION_MODES.md`.
 - **Checked:** 458 site and 91 Windows tests (the desktop window test is skipped by default), lint, build, smoke, 18 browser scripts. After those, a layout fix to the CA and exam boxes on phones; the modes script (phone and PC) and the design tests were run again.
-- **Exact next step:** with the owner's yes, merge into `main`, push once, check both live sites. The Windows apps get this in their next release (0.3.5).
-- **Open question:** merge and go live?
+- **After release:** 458 site tests passed on the merge. Live: 15 script and style files match (`sw.js` differs only in its version label), and at 390 and 1280 px starting a semester, switching both ways and reloading kept each mode's records, with no errors.
+- **Exact next step:** the Windows apps get this in their next release (0.3.5), when the owner asks for it. Push this note with the next piece of work, to save a Vercel deployment.
+- **Open question:** none.
 
 ## Earlier checkpoint: design pass, Settings, school management in School Box, Super Admin app (25 Dec 2026)
 - **Branch:** `feat/phase-21-design-and-settings`, cut from `feat/phase-20-practice-school`. Merged with phase 20 (`main` = `d1eab52`) and live since 25 Dec 2026; tag `school-box-v0.3.4` released the same day. No database change.
