@@ -190,7 +190,7 @@
     $("page-title").textContent = VIEWS[view].title;
     document.title = VIEWS[view].title + " · School Box Exam Server";
     drawNav();
-    if (moved) { window.scrollTo(0, 0); $("page-title").focus({ preventScroll: true }); }
+    if (moved) { window.GradePathMotion?.page([...document.querySelectorAll(".view")].find(section => !section.hidden)); window.scrollTo(0, 0); $("page-title").focus({ preventScroll: true }); }
     /* still(): false once the person has moved on, so a slow reply can't draw over another screen. */
     try { await VIEWS[view].load(id, () => mine === visit); } catch (error) { failed(error); }
   }

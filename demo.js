@@ -196,4 +196,5 @@
   nameTheme();
   document.querySelector('.dm-switch a[href="/demo/' + view + '"]').setAttribute("aria-current", "page");
   if (view === "parent") renderParent(); else renderStudent();
+  window.GradePathMotion?.group(main.querySelectorAll(".card"));
 })();

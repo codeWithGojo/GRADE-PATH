@@ -200,10 +200,14 @@
   }
   let toldMode = false;
 
+  const Motion = window.GradePathMotion;
+  let lastPage = null; // the page on screen, or "" for the home page
   function route(focus = false) {
     applyMode();
     const atRoot = ["/", "/index.html"].includes(location.pathname);
     const landing = atRoot && (!location.hash || location.hash === "#") && !new URLSearchParams(location.search).has("reference") && !new URLSearchParams(location.search).has("trxref");
+    const at = landing ? "" : page(), moved = at !== lastPage, old = moved && lastPage && !byId(lastPage).querySelector(".exam-live") ? byId(lastPage) : null;
+    const away = Motion?.leave(old); if (moved && at) Motion?.back(byId(at));
     byId("landing").hidden = !landing;
     document.querySelector(".shell").hidden = landing;
     document.body.classList.toggle("on-landing", landing);
@@ -229,10 +233,14 @@
         : pageNames[current] + " | GradePath";
     if (toldMode && Routes.modeFor(current) !== state.mode) { toldMode = false; notify(""); }
     pageListeners.forEach(fn => fn(current));
+    away?.();
     if (!landing && focus && location.hash !== "#main") {
       byId(current).querySelector("h1").focus({ preventScroll: true });
       window.scrollTo({ top: 0, behavior: "instant" });
     }
+    /* The first page is already on screen; only a move is animated. */
+    if (moved && lastPage !== null) Motion?.page(byId(landing ? "landing" : current));
+    lastPage = at;
   }
 
   /* Moves to a page without reloading; other modules can listen for "gradepath-navigate". */

@@ -67,7 +67,7 @@
     if (!shelf) { shelf = h("div", { className: "toasts", role: "region", "aria-label": "Messages" }); shelf.setAttribute("popover", "manual"); document.body.append(shelf); }
     for (const old of [...shelf.children]) if (old.dataset.text === text || shelf.children.length > 2) old.remove();
     const box = h("div", { className: "toast", role: tone === "error" ? "alert" : "status", "data-tone": tone, "data-text": text }, icon(tone === "error" ? "error" : tone === "success" ? "success" : "info"), h("p", {}, text), h("button", { type: "button", "aria-label": "Close this message", onclick: () => close() }, "×"));
-    let timer; const close = () => { clearTimeout(timer); box.remove(); if (!shelf.children.length) shelf.hidePopover?.(); }, wait = () => { if (tone !== "error") timer = setTimeout(close, 5000 + text.length * 40); };
+    let timer; const gone = () => { box.remove(); if (!shelf.children.length) shelf.hidePopover?.(); }, close = () => { clearTimeout(timer); const out = window.GradePathMotion?.close(box, 8); if (out) out.then(gone); else gone(); }, wait = () => { if (tone !== "error") timer = setTimeout(close, 5000 + text.length * 40); };
     for (const hold of ["pointerenter", "focusin"]) box.addEventListener(hold, () => clearTimeout(timer)); for (const go of ["pointerleave", "focusout"]) box.addEventListener(go, wait);
     /* Shown again each time, so it is above any dialog opened since. */
     if (shelf.showPopover) { if (shelf.matches(":popover-open")) shelf.hidePopover(); shelf.showPopover(); }
@@ -234,6 +234,7 @@
       calm?.();
       if (mine !== turn) return; // a later tab was opened while this one loaded
       panel.replaceChildren(next); panel.removeAttribute("aria-busy");
+      if (moved) window.GradePathMotion?.page(next);
     }
     list.append(...items.map(i => h("button", { type: "button", role: "tab", id: prefix + i.id, "data-tab": i.id, "aria-controls": panel.id, onclick: () => show(i.id) }, i.label)));
     list.addEventListener("keydown", event => {

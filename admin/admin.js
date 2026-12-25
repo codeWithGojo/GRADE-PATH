@@ -81,13 +81,14 @@
     document.querySelector(".rail").classList.remove("open"); $("menu").setAttribute("aria-expanded", "false");
     title(page[1]); view.setAttribute("aria-busy", "true");
     /* Another page: its shape after a moment. The same page again: what is there stays until the new copy is ready. */
-    const at = page[0] + "/" + id, calm = at === shown ? () => {} : K.waiting(view, ...(id ? ["head", "stats", "table"] : page[6])); shown = at; settle(); settle = calm;
+    const at = page[0] + "/" + id, fresh = at !== shown, calm = !fresh ? () => {} : K.waiting(view, ...(id ? ["head", "stats", "table"] : page[6])); shown = at; settle(); settle = calm;
     const next = h("div", { className: "ws-stack" });
     next.append = (...parts) => Element.prototype.append.apply(next, parts.flat().filter(Boolean));
     try { await page[3](next, id, route); }
     catch (error) { if (!me) return; next.replaceChildren(h("p", { className: "status", role: "alert", "data-tone": "error" }, error.message), button("Try again", route)); }
     calm(); if (mine !== turn) return;
     view.replaceChildren(next); view.removeAttribute("aria-busy");
+    if (fresh) window.GradePathMotion?.page(next);
   }
   const title = text => { $("title").textContent = text; document.title = text + " | GradePath Super Admin"; };
 
@@ -270,7 +271,7 @@
     await route();
   }
   window.addEventListener("hashchange", () => { if (me) route().then(() => { $("title").focus(); window.scrollTo(0, 0); }); });
-  $("menu").addEventListener("click", () => { const open = document.querySelector(".rail").classList.toggle("open"); $("menu").setAttribute("aria-expanded", String(open)); });
+  $("menu").addEventListener("click", () => { const open = document.querySelector(".rail").classList.toggle("open"); $("menu").setAttribute("aria-expanded", String(open)); if (open) { window.GradePathMotion?.open($("nav")); window.GradePathMotion?.open(document.querySelector(".rail-foot")); } });
   $("sign-out").addEventListener("click", async () => { try { await K.api("/logout", "POST", {}); } catch { /* the session had already ended */ } me = null; location.hash = ""; view.replaceChildren(); gate("You're signed out."); });
   start();
 })();

@@ -2,7 +2,14 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: school-first website, downloads, practice mock, BECE (25 Dec 2026)
+## Latest checkpoint: animations throughout (25 Dec 2026)
+- **Branch:** `feat/phase-29-motion`, cut from `feat/phase-26-school-site`. Not merged, not live. No database change.
+- **Done:** page changes, card entrances, menus, dialogs, messages, hover and press, on Motion (the plain JavaScript edition of Framer Motion), in the study site, School management, Super Admin, the demo and the exam hall (`docs/MOTION.md`). Fixed on the way: closing the phone menu and opening it again at once could leave it empty.
+- **Next step:** the owner's yes to merge to `main`; the Windows apps need a new version (0.3.9) to carry it.
+- **Two branches to tell apart:** `feat/phase-27-motion` holds only a Nigeria Discovered commit (`92729f3`) made there by accident; that work lives on `feat/phase-27-nigeria-discovered`. Merge the animations from `feat/phase-29-motion`, which has no migration 030.
+- **Not checked:** real Safari and Firefox, and a real low-cost phone.
+
+## Before that: school-first website, downloads, practice mock, BECE (25 Dec 2026)
 - **Branch:** `feat/phase-26-school-site`, cut from `main`. Merged (`main` = `397f76a`) and live since 25 Dec 2026; tag `school-box-v0.3.8` published the same day. No database change.
 - **Done:** a new home page led by the school (`docs/LANDING_SECTIONS.md`); GradePath Student open to download and School Box behind the owner's code (`docs/DOWNLOADS.md`); a **Check for updates** button in GradePath Student; a practice mock on the JAMB mock page (1 to 4 subjects, 10, 20 or 40 questions each, answers explained as you go; counts as a practice set, not the weekly mock); BECE with 60 original questions in 6 subjects, not yet checked by a teacher; seven made-up visitors (`scripts/site-testers.mjs`).
 - **Put aside at the owner's word:** result-checking PINs, unfinished and untested, on the local branch `parked/result-pins`.

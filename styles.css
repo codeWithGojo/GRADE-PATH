@@ -217,12 +217,13 @@ legend { font-weight: 600; font-size: var(--text-sm); padding: 0 4px; }
   .back-top span { display: none; }
 
   /* Menu and result-entry sheets */
-  .phone-sheet[open] {
-    display: block; position: fixed; inset: auto 0 0; width: 100%; max-width: 600px; max-height: min(86dvh, 780px); margin: 0 auto;
+  .phone-sheet[open] { display: block; }
+  .phone-sheet {
+    position: fixed; inset: auto 0 0; width: 100%; max-width: 600px; max-height: min(86dvh, 780px); margin: 0 auto;
     padding: 0 16px calc(16px + env(safe-area-inset-bottom)); border: 1px solid var(--line); border-radius: var(--radius-xl) var(--radius-xl) 0 0;
     color: var(--ink); background: var(--surface); overflow: auto; overscroll-behavior: contain; scroll-padding: 65px 0 135px;
   }
-  #profile-sheet[open] { background: var(--chrome); color: var(--chrome-ink); border-color: var(--chrome-line); }
+  #profile-sheet { background: var(--chrome); color: var(--chrome-ink); border-color: var(--chrome-line); }
   .phone-sheet::backdrop { background: rgb(8 15 27 / .66); }
   .sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 2; padding-block: 12px; margin-bottom: 8px; background: inherit; border-bottom: 1px solid var(--line); }
   #profile-sheet .sheet-head { border-color: var(--chrome-line); }
@@ -416,16 +417,12 @@ meter::-moz-meter-bar { background: var(--accent); }
   }
   button:not(:disabled):active, .button:active { transform: scale(.97); }
   button.primary:not(:disabled):hover, .button.primary:hover { transform: translateY(-1px); box-shadow: var(--shadow-2); }
-  .page:not([hidden]) { animation: page-enter var(--dur-3) var(--ease-out) both; }
+  .page.is-leaving[hidden] { display: grid !important; position: fixed; z-index: 0; margin: 0; pointer-events: none; }
   .status:not(:empty) { animation: feedback-enter var(--dur-2) var(--ease-out); }
   .status[data-tone="success"]:not(:empty) { animation: feedback-enter var(--dur-2) var(--ease-out); }
-  .phone-sheet[open] { animation: sheet-up var(--dur-3) var(--ease-spring); }
-  .phone-sheet::backdrop { animation: fade-in var(--dur-2) ease-out both; }
   .lab-panel:not([hidden]), .lab-panel .hints li:last-child { animation: feedback-enter var(--dur-1) var(--ease-out) both; }
   .phone-dock a[aria-current="page"] .nav-icon { animation: dock-pop var(--dur-3) var(--ease-spring) both; }
-  @keyframes page-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   @keyframes feedback-enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-  @keyframes sheet-up { from { transform: translateY(24px); opacity: .4; } to { transform: none; opacity: 1; } }
   @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
   @keyframes dock-pop { 0% { transform: translateY(3px) scale(.9); } 100% { transform: none; } }
 }

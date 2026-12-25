@@ -16,12 +16,21 @@
 
   profileButton.addEventListener("click", () => {
     if (!phone.matches) return;
+    going.get(profile)?.();
     profile.append(panel);
     profile.showModal();
     profileButton.setAttribute("aria-expanded", "true");
   });
+  /* What is in a sheet stays there until the sheet has gone, and goes back at once if it is opened again. */
+  const going = new Map();
+  function whenGone(sheet, putBack) {
+    const run = () => { if (going.get(sheet) !== run) return; going.delete(sheet); putBack(); }, out = window.GradePathMotion?.gone(sheet);
+    going.set(sheet, run);
+    if (out) out.then(run); else run();
+  }
   profile.addEventListener("close", () => {
-    panelAnchor.after(panel);
+    if (profile.open) return; // opened again before this was heard
+    whenGone(profile, () => panelAnchor.after(panel));
     profileButton.setAttribute("aria-expanded", "false");
   });
   for (const sheet of [profile, entry]) {
@@ -68,6 +77,7 @@
 
   function openEntry(id) {
     if (!phone.matches || entry.open) return;
+    going.get(entry)?.();
     activeForm = byId(id);
     items = byId(id === "grade-form" ? "grade-courses" : "school-subjects");
     anchor = document.createComment("Result form");
@@ -86,11 +96,14 @@
     refreshSteps();
   }, true);
   entry.addEventListener("close", () => {
+    if (entry.open) return;
+    whenGone(entry, () => {
     observer.disconnect();
     [...items.children].forEach(row => { row.hidden = false; });
     steps.remove();
     anchor.replaceWith(activeForm);
     activeForm = null;
+    });
   });
   document.addEventListener("click", event => {
     const trigger = event.target.closest("[data-entry]");
@@ -220,10 +233,10 @@
   }));
   onChange(() => requestAnimationFrame(scrollState));
   // Content is never hidden while waiting for JavaScript or an observer callback.
-  if ("IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window && window.GradePathMotion) {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) if (entry.isIntersecting) {
-        if (!reduceMotion.matches) entry.target.animate([{ opacity: .35, transform: "translateY(12px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 180, easing: "cubic-bezier(.22,1,.36,1)" });
+        window.GradePathMotion.group([entry.target]);
         observer.unobserve(entry.target);
       }
     }, { threshold: .08 });
