@@ -1,0 +1,1505 @@
+{
+ "subject": "Physics",
+ "batch": 4,
+ "passages": {},
+ "questions": [
+  {
+   "id": "PHY-1-0008",
+   "subject": "Physics",
+   "topic_code": "PHY-1",
+   "topic": "Measurements and units",
+   "subtopic": "Errors in measurement",
+   "question": "The density of a metal ball is found from its mass and its diameter. If the errors in the mass and the diameter are 1% and 2%, find the greatest percentage error in the density.",
+   "options": {
+    "A": "3%",
+    "B": "5%",
+    "C": "7%",
+    "D": "9%"
+   },
+   "correct_answer": "C",
+   "explanation": "Density depends on mass ÷ (diameter)³. The error in the diameter counts three times, so the greatest error is 1% + 3 × 2% = 7%.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Combine percentage errors",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: MEASUREMENTS AND UNITS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1+3*2"
+   }
+  },
+  {
+   "id": "PHY-1-0009",
+   "subject": "Physics",
+   "topic_code": "PHY-1",
+   "topic": "Measurements and units",
+   "subtopic": "Dimensions",
+   "question": "The dimensions of the universal gravitational constant G are",
+   "options": {
+    "A": "$ML^{3}T^{-2}$",
+    "B": "$M^{-1}L^{2}T^{-2}$",
+    "C": "$M^{-1}L^{3}T^{-2}$",
+    "D": "$M^{-2}L^{3}T^{-1}$"
+   },
+   "correct_answer": "C",
+   "explanation": "From F = GMm/r², G = Fr²/(Mm). Its dimensions are (MLT⁻²)(L²)/(M²) = M⁻¹L³T⁻².",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Find the dimensions of a constant",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: MEASUREMENTS AND UNITS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-2-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-2",
+   "topic": "Scalars and vectors",
+   "subtopic": "Resultant of vectors",
+   "question": "Two equal forces act at a point, and their resultant is equal in size to each of them. Find the angle between the two forces.",
+   "options": {
+    "A": "60°",
+    "B": "90°",
+    "C": "120°",
+    "D": "150°"
+   },
+   "correct_answer": "C",
+   "explanation": "The resultant of two equal forces F at an angle θ is 2F cos(θ/2). Setting this equal to F gives cos(θ/2) = 1/2, so θ/2 = 60° and θ = 120°.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the angle between equal forces",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Scalars and Vectors (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2*acos(0.5)"
+   }
+  },
+  {
+   "id": "PHY-3-0014",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Velocity-time graphs",
+   "question": "A car starts from rest, accelerates at 2 m s⁻² to 20 m s⁻¹, keeps this speed for a while, then retards at 4 m s⁻² to rest. If it covers 300 m altogether, find the total time taken.",
+   "options": {
+    "A": "15 s",
+    "B": "30 s",
+    "C": "22.5 s",
+    "D": "17.5 s"
+   },
+   "correct_answer": "C",
+   "explanation": "Speeding up takes 10 s and 100 m. Slowing down takes 5 s and 50 m. The remaining 150 m at 20 m s⁻¹ takes 7.5 s, so the total is 22.5 s.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Analyse a journey in three stages",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "10+5+(300-100-50)/20"
+   }
+  },
+  {
+   "id": "PHY-3-0015",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Impulse and momentum",
+   "question": "A 5 kg gun fires a 0.02 kg bullet at 400 m s⁻¹. If the firer brings the gun to rest in 0.1 s, find the average force used.",
+   "options": {
+    "A": "8 N",
+    "B": "160 N",
+    "C": "80 N",
+    "D": "40 N"
+   },
+   "correct_answer": "C",
+   "explanation": "The gun recoils with a momentum equal to that of the bullet, 0.02 × 400 = 8 kg m s⁻¹. Removing it in 0.1 s needs a force of 8 ÷ 0.1 = 80 N.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find an average force from recoil",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.02*400/0.1"
+   }
+  },
+  {
+   "id": "PHY-3-0016",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Newton's laws",
+   "question": "A lift moving downwards is slowing down at 2 m s⁻². What force does its floor exert on a man of mass 60 kg? [g = 10 m s⁻²]",
+   "options": {
+    "A": "480 N",
+    "B": "600 N",
+    "C": "120 N",
+    "D": "720 N"
+   },
+   "correct_answer": "D",
+   "explanation": "A lift that moves down but slows down has an upward acceleration. So R - mg = ma and R = 60(10 + 2) = 720 N. The value 480 N would be right if it were speeding up downwards.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the reaction in an accelerating lift",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "60*(10+2)"
+   }
+  },
+  {
+   "id": "PHY-3-0017",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Circular motion",
+   "question": "A car goes round a level bend of radius 50 m. The coefficient of friction between the tyres and the road is 0.5. Find the greatest speed at which it will not skid. [g = 10 m s⁻²]",
+   "options": {
+    "A": "25.0 m s⁻¹",
+    "B": "11.2 m s⁻¹",
+    "C": "15.8 m s⁻¹",
+    "D": "22.4 m s⁻¹"
+   },
+   "correct_answer": "C",
+   "explanation": "Friction supplies the centripetal force: μmg = mv²/r. So v = √(μgr) = √(0.5 × 10 × 50) = √250 = 15.8 m s⁻¹. The mass of the car does not matter.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the greatest safe speed on a bend",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "sqrt(0.5*10*50)"
+   }
+  },
+  {
+   "id": "PHY-3-0018",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Collisions",
+   "question": "A 2 kg ball moving at 6 m s⁻¹ hits a stationary 4 kg ball and the two stick together. Find the kinetic energy lost.",
+   "options": {
+    "A": "12 J",
+    "B": "36 J",
+    "C": "24 J",
+    "D": "18 J"
+   },
+   "correct_answer": "C",
+   "explanation": "Momentum gives 12 = 6v, so v = 2 m s⁻¹. The kinetic energy falls from 36 J to ½ × 6 × 4 = 12 J, a loss of 24 J.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the energy lost in an inelastic collision",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.5*2*36-0.5*6*4"
+   }
+  },
+  {
+   "id": "PHY-4-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-4",
+   "topic": "Gravitational field",
+   "subtopic": "Satellites",
+   "question": "A satellite in a circular orbit of radius r has a period T. What is the period of a satellite of the same planet in an orbit of radius 4r?",
+   "options": {
+    "A": "4T",
+    "B": "2T",
+    "C": "16T",
+    "D": "8T"
+   },
+   "correct_answer": "D",
+   "explanation": "T² is proportional to r³. If r is multiplied by 4, T² is multiplied by 64 and T by 8.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Apply Kepler's third law",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Gravitational field (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "4**1.5"
+   }
+  },
+  {
+   "id": "PHY-4-0008",
+   "subject": "Physics",
+   "topic_code": "PHY-4",
+   "topic": "Gravitational field",
+   "subtopic": "Variation of g",
+   "question": "If the earth is a uniform sphere of radius R, at what depth below its surface is the acceleration of free fall half its surface value?",
+   "options": {
+    "A": "$\\frac{R}{4}$",
+    "B": "$\\frac{R}{2}$",
+    "C": "$\\frac{R}{\\sqrt{2}}$",
+    "D": "$\\frac{3R}{4}$"
+   },
+   "correct_answer": "B",
+   "explanation": "Inside a uniform earth g is proportional to the distance from the centre. It is halved at a distance R/2 from the centre, which is a depth of R/2.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Find where g has half its surface value",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Gravitational field (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-5-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-5",
+   "topic": "Equilibrium of forces",
+   "subtopic": "Parallel forces",
+   "question": "A uniform beam AB, 6 m long and weighing 200 N, rests on supports at its ends. A load of 400 N hangs 2 m from A. Find the reaction at B.",
+   "options": {
+    "A": "367 N",
+    "B": "300 N",
+    "C": "233 N",
+    "D": "267 N"
+   },
+   "correct_answer": "C",
+   "explanation": "Taking moments about A: R × 6 = 200 × 3 + 400 × 2 = 1,400, so the reaction at B is 233 N. The reaction at A is 367 N.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the reaction at a support",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Equilibrium of Forces (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(200*3+400*2)/6"
+   }
+  },
+  {
+   "id": "PHY-6-0008",
+   "subject": "Physics",
+   "topic_code": "PHY-6",
+   "topic": "Work, energy and power",
+   "subtopic": "Power",
+   "question": "A car of mass 1,000 kg climbs a slope of 1 in 20 (sine of the angle = 0.05) at a steady 20 m s⁻¹ against a resistance of 300 N. Find the power of its engine. [g = 10 m s⁻²]",
+   "options": {
+    "A": "6 kW",
+    "B": "10 kW",
+    "C": "26 kW",
+    "D": "16 kW"
+   },
+   "correct_answer": "D",
+   "explanation": "The component of the weight down the slope is 10,000 × 0.05 = 500 N. The engine must overcome 500 + 300 = 800 N, so its power is 800 × 20 = 16,000 W.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the power needed on a slope",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Work, Energy and Power (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(1000*10*0.05+300)*20/1000"
+   }
+  },
+  {
+   "id": "PHY-6-0009",
+   "subject": "Physics",
+   "topic_code": "PHY-6",
+   "topic": "Work, energy and power",
+   "subtopic": "Conservation of energy",
+   "question": "A spring of force constant 800 N m⁻¹ is compressed by 5 cm and used to fire a ball of mass 0.02 kg. With what speed does the ball leave, if no energy is lost?",
+   "options": {
+    "A": "5 m s⁻¹",
+    "B": "14 m s⁻¹",
+    "C": "10 m s⁻¹",
+    "D": "20 m s⁻¹"
+   },
+   "correct_answer": "C",
+   "explanation": "The stored energy is ½ × 800 × 0.05² = 1 J. Setting ½ × 0.02 × v² = 1 gives v² = 100 and v = 10 m s⁻¹.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Convert elastic energy to kinetic energy",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Work, Energy and Power (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "sqrt(800*0.05**2/0.02)"
+   }
+  },
+  {
+   "id": "PHY-7-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-7",
+   "topic": "Friction",
+   "subtopic": "Motion with friction",
+   "question": "A horizontal force of 40 N pulls a 5 kg block from rest along a floor. If the coefficient of friction is 0.4, how far does the block move in 3 s? [g = 10 m s⁻²]",
+   "options": {
+    "A": "18 m",
+    "B": "36 m",
+    "C": "12 m",
+    "D": "9 m"
+   },
+   "correct_answer": "A",
+   "explanation": "Friction is 0.4 × 50 = 20 N, so the net force is 20 N and the acceleration 4 m s⁻². The distance is ½ × 4 × 3² = 18 m. Ignoring friction gives 36 m.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the distance moved against friction",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Friction (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.5*((40-0.4*50)/5)*9"
+   }
+  },
+  {
+   "id": "PHY-8-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-8",
+   "topic": "Simple machines",
+   "subtopic": "Pulley systems",
+   "question": "A pulley system of velocity ratio 5 raises a load of 300 N with an effort of 75 N. How much work is wasted when the load rises 2 m?",
+   "options": {
+    "A": "600 J",
+    "B": "150 J",
+    "C": "75 J",
+    "D": "300 J"
+   },
+   "correct_answer": "B",
+   "explanation": "The effort moves 5 × 2 = 10 m and does 750 J of work. The useful work is 300 × 2 = 600 J, so 150 J is wasted.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the work wasted in a machine",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Simple Machines (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "75*5*2-300*2"
+   }
+  },
+  {
+   "id": "PHY-9-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-9",
+   "topic": "Elasticity",
+   "subtopic": "Young's modulus",
+   "question": "A load of 100 N stretches a wire 2 m long and $1.0 \\times 10^{-6}$ m² in cross-section by 1 mm. Find Young's modulus for the wire.",
+   "options": {
+    "A": "$2.0 \\times 10^{8}$ N m⁻²",
+    "B": "$2.0 \\times 10^{11}$ N m⁻²",
+    "C": "$5.0 \\times 10^{10}$ N m⁻²",
+    "D": "$2.0 \\times 10^{14}$ N m⁻²"
+   },
+   "correct_answer": "B",
+   "explanation": "Stress = 100 ÷ 10⁻⁶ = 10⁸ N m⁻² and strain = 10⁻³ ÷ 2 = 5 × 10⁻⁴. Dividing gives 2.0 × 10¹¹ N m⁻². Leaving the extension in mm gives the wrong power of ten.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate Young's modulus",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Elasticity (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(100/1e-6)/(1e-3/2)"
+   }
+  },
+  {
+   "id": "PHY-9-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-9",
+   "topic": "Elasticity",
+   "subtopic": "Young's modulus",
+   "question": "Two wires of the same material carry equal loads. The second is twice as long and has twice the diameter of the first. If the first extends by e, the second extends by",
+   "options": {
+    "A": "e",
+    "B": "$\\frac{e}{2}$",
+    "C": "2e",
+    "D": "4e"
+   },
+   "correct_answer": "B",
+   "explanation": "Extension is proportional to length ÷ area. Twice the length doubles it, but twice the diameter gives four times the area, so the extension is 2e/4 = e/2.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare the extensions of two wires",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Elasticity (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-10-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-10",
+   "topic": "Pressure",
+   "subtopic": "Liquid columns",
+   "question": "Water stands in a U-tube. Oil of relative density 0.8 is poured into one arm to form a column 20 cm long. Find the difference in height between the free surfaces in the two arms.",
+   "options": {
+    "A": "4 cm",
+    "B": "16 cm",
+    "C": "5 cm",
+    "D": "20 cm"
+   },
+   "correct_answer": "A",
+   "explanation": "At the level where the oil meets the water, 20 cm of oil balances 20 × 0.8 = 16 cm of water. The free surfaces differ by 20 - 16 = 4 cm.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Compare columns in a U-tube",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Pressure (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "20-20*0.8"
+   }
+  },
+  {
+   "id": "PHY-11-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-11",
+   "topic": "Liquids at rest",
+   "subtopic": "Hydrometers",
+   "question": "A hydrometer of mass 20 g has a stem of cross-section 0.5 cm². How much deeper does it sink in a liquid of density 0.8 g cm⁻³ than in water?",
+   "options": {
+    "A": "5 cm",
+    "B": "2.5 cm",
+    "C": "10 cm",
+    "D": "12.5 cm"
+   },
+   "correct_answer": "C",
+   "explanation": "It displaces 20 cm³ of water, or 20 ÷ 0.8 = 25 cm³ of the liquid. The extra 5 cm³ must come from the stem, which is 5 ÷ 0.5 = 10 cm of its length.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Apply the law of flotation to a hydrometer",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Liquids At Rest (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(20/0.8-20)/0.5"
+   }
+  },
+  {
+   "id": "PHY-12-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-12",
+   "topic": "Temperature and its measurement",
+   "subtopic": "Resistance thermometer",
+   "question": "The resistance of a platinum wire is 5.00 Ω at the ice point and 5.50 Ω at the steam point. What is the temperature when its resistance is 5.30 Ω?",
+   "options": {
+    "A": "60 °C",
+    "B": "53 °C",
+    "C": "40 °C",
+    "D": "30 °C"
+   },
+   "correct_answer": "A",
+   "explanation": "The temperature is (5.30 - 5.00)/(5.50 - 5.00) × 100 = 0.30/0.50 × 100 = 60 °C.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Interpolate on a temperature scale",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Temperature and Its Measurement (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(5.3-5)/(5.5-5)*100"
+   }
+  },
+  {
+   "id": "PHY-13-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-13",
+   "topic": "Thermal expansion",
+   "subtopic": "Linear expansion",
+   "question": "Steel rails 20 m long are laid at 15 °C. What gap must be left between them if they are just to touch at 45 °C? [Linear expansivity of steel = $1.2 \\times 10^{-5}$ K⁻¹]",
+   "options": {
+    "A": "3.6 mm",
+    "B": "10.8 mm",
+    "C": "7.2 mm",
+    "D": "14.4 mm"
+   },
+   "correct_answer": "C",
+   "explanation": "Each gap takes up half the expansion of the rail on each side, so it equals the expansion of one rail: 20 × 1.2 × 10⁻⁵ × 30 = 7.2 × 10⁻³ m.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find an expansion gap",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Thermal Expansion (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "20*1.2e-5*30*1000"
+   }
+  },
+  {
+   "id": "PHY-14-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-14",
+   "topic": "Gas laws",
+   "subtopic": "Charles's law",
+   "question": "A gas at 27 °C is heated at constant pressure until its volume is doubled. Find its new temperature.",
+   "options": {
+    "A": "327 °C",
+    "B": "54 °C",
+    "C": "600 °C",
+    "D": "300 °C"
+   },
+   "correct_answer": "A",
+   "explanation": "Volume is proportional to kelvin temperature. 27 °C is 300 K, so the new temperature is 600 K, which is 327 °C. Doubling the Celsius figure gives the wrong 54 °C.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Use kelvin temperature in a gas law",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Gas Laws (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2*300-273"
+   }
+  },
+  {
+   "id": "PHY-14-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-14",
+   "topic": "Gas laws",
+   "subtopic": "General gas law",
+   "question": "A cylinder holds gas at 10.0 atm and 27 °C. One fifth of the gas leaks out and the temperature falls to 7 °C. Find the new pressure.",
+   "options": {
+    "A": "9.3 atm",
+    "B": "8.0 atm",
+    "C": "1.9 atm",
+    "D": "7.5 atm"
+   },
+   "correct_answer": "D",
+   "explanation": "At fixed volume, pressure is proportional to mass × kelvin temperature. So p = 10.0 × 0.8 × 280/300 = 7.5 atm. The value 8.0 atm leaves out the cooling.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a pressure after some gas has escaped",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Gas Laws (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "10*0.8*280/300"
+   }
+  },
+  {
+   "id": "PHY-15-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-15",
+   "topic": "Quantity of heat",
+   "subtopic": "Specific heat capacity",
+   "question": "A 50 W heater warms 0.5 kg of a liquid by 20 °C in 8 minutes. If no heat is lost, find the specific heat capacity of the liquid.",
+   "options": {
+    "A": "40 J kg⁻¹ K⁻¹",
+    "B": "4,800 J kg⁻¹ K⁻¹",
+    "C": "1,200 J kg⁻¹ K⁻¹",
+    "D": "2,400 J kg⁻¹ K⁻¹"
+   },
+   "correct_answer": "D",
+   "explanation": "The heat supplied is 50 × 480 = 24,000 J. Dividing by 0.5 × 20 = 10 gives 2,400 J kg⁻¹ K⁻¹. Leaving the time in minutes gives the wrong 40.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a specific heat capacity electrically",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Quantity of Heat (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "50*8*60/(0.5*20)"
+   }
+  },
+  {
+   "id": "PHY-15-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-15",
+   "topic": "Quantity of heat",
+   "subtopic": "Method of mixtures",
+   "question": "0.2 kg of a metal at 100 °C is dropped into 0.1 kg of water at 20 °C and the final temperature is 40 °C. Find the specific heat capacity of the metal. [Specific heat capacity of water = 4,200 J kg⁻¹ K⁻¹; ignore other heat losses]",
+   "options": {
+    "A": "350 J kg⁻¹ K⁻¹",
+    "B": "1,400 J kg⁻¹ K⁻¹",
+    "C": "2,100 J kg⁻¹ K⁻¹",
+    "D": "700 J kg⁻¹ K⁻¹"
+   },
+   "correct_answer": "D",
+   "explanation": "Heat gained by the water = 0.1 × 4,200 × 20 = 8,400 J. The metal cools by 60 °C, so c = 8,400 ÷ (0.2 × 60) = 700 J kg⁻¹ K⁻¹.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a specific heat capacity by mixing",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Quantity of Heat (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.1*4200*20/(0.2*60)"
+   }
+  },
+  {
+   "id": "PHY-16-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-16",
+   "topic": "Change of state",
+   "subtopic": "Latent heat of vaporization",
+   "question": "0.01 kg of steam at 100 °C is passed into 0.2 kg of water at 20 °C. Find the final temperature, to one decimal place. [Specific latent heat of steam = $2.26 \\times 10^{6}$ J kg⁻¹, specific heat capacity of water = 4,200 J kg⁻¹ K⁻¹]",
+   "options": {
+    "A": "45.6 °C",
+    "B": "53.8 °C",
+    "C": "40.0 °C",
+    "D": "49.4 °C"
+   },
+   "correct_answer": "D",
+   "explanation": "Heat lost = 0.01 × 2.26 × 10⁶ + 42(100 - T), and heat gained = 840(T - 20). So 22,600 + 4,200 + 16,800 = 882T and T = 49.4 °C. The condensed steam also cools, which is easily forgotten.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a final temperature with condensing steam",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Change of State (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(22600+4200+16800)/882"
+   }
+  },
+  {
+   "id": "PHY-19-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-19",
+   "topic": "Heat transfer",
+   "subtopic": "Thermal conduction",
+   "question": "Two bars of the same length and thickness are joined end to end and lagged. The first conducts heat three times as well as the second. The free end of the first is kept at 100 °C and that of the second at 0 °C. Find the temperature of the junction.",
+   "options": {
+    "A": "75 °C",
+    "B": "25 °C",
+    "C": "50 °C",
+    "D": "67 °C"
+   },
+   "correct_answer": "A",
+   "explanation": "Heat flows at the same rate through both, so 3(100 - T) = T - 0 and T = 75 °C. The better conductor has the smaller fall in temperature.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the temperature at a junction",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Heat Transfer (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "300/4"
+   }
+  },
+  {
+   "id": "PHY-20-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-20",
+   "topic": "Waves",
+   "subtopic": "Wave equation",
+   "question": "The first and the fifth crests of a water wave are 10 m apart, and 20 complete waves pass a post in 10 s. Find the speed of the wave.",
+   "options": {
+    "A": "4 m s⁻¹",
+    "B": "5 m s⁻¹",
+    "C": "10 m s⁻¹",
+    "D": "20 m s⁻¹"
+   },
+   "correct_answer": "B",
+   "explanation": "From the first crest to the fifth there are four wavelengths, so λ = 2.5 m. The frequency is 2 Hz, so v = 2 × 2.5 = 5 m s⁻¹. Counting five wavelengths gives the wrong 4 m s⁻¹.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a wave speed from observations",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Waves (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(10/4)*(20/10)"
+   }
+  },
+  {
+   "id": "PHY-21-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-21",
+   "topic": "Propagation of sound waves",
+   "subtopic": "Speed of sound",
+   "question": "At what temperature is the speed of sound in air twice its value at 0 °C?",
+   "options": {
+    "A": "273 °C",
+    "B": "819 °C",
+    "C": "546 °C",
+    "D": "1,092 °C"
+   },
+   "correct_answer": "B",
+   "explanation": "The speed is proportional to the square root of the kelvin temperature. To double it, the temperature must be 4 × 273 = 1,092 K, which is 819 °C.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Relate the speed of sound to temperature",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Propagation of Sound Waves (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "4*273-273"
+   }
+  },
+  {
+   "id": "PHY-22-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-22",
+   "topic": "Characteristics of sound waves",
+   "subtopic": "Beats",
+   "question": "Tuning fork A gives 4 beats per second with a fork of 256 Hz. When a little wax is put on A, the number of beats falls to 2 per second. Find the original frequency of A.",
+   "options": {
+    "A": "252 Hz",
+    "B": "260 Hz",
+    "C": "258 Hz",
+    "D": "254 Hz"
+   },
+   "correct_answer": "B",
+   "explanation": "A is either 252 Hz or 260 Hz. Wax lowers its frequency. Since this brings it nearer to 256 Hz, A must have been the higher one, 260 Hz.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Find an unknown frequency from beats",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Characteristics of Sound Waves (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-22-0008",
+   "subject": "Physics",
+   "topic_code": "PHY-22",
+   "topic": "Characteristics of sound waves",
+   "subtopic": "Resonance tube",
+   "question": "A tuning fork of 500 Hz gives the first two resonances in a tube closed at one end when the air columns are 16.5 cm and 50.5 cm long. Find the speed of sound in the tube.",
+   "options": {
+    "A": "330 m s⁻¹",
+    "B": "170 m s⁻¹",
+    "C": "340 m s⁻¹",
+    "D": "505 m s⁻¹"
+   },
+   "correct_answer": "C",
+   "explanation": "The difference between the two lengths is half a wavelength, so λ = 2 × 0.340 = 0.680 m and v = 500 × 0.680 = 340 m s⁻¹. Using 4 × 16.5 cm gives 330, because it ignores the end correction.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the speed of sound from two resonances",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Characteristics of Sound Waves (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2*(0.505-0.165)*500"
+   }
+  },
+  {
+   "id": "PHY-24-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-24",
+   "topic": "Reflection of light at plane and curved surfaces",
+   "subtopic": "Convex mirrors",
+   "question": "An object is placed 30 cm in front of a convex mirror of focal length 20 cm. Its image is",
+   "options": {
+    "A": "12 cm in front of the mirror",
+    "B": "60 cm behind the mirror",
+    "C": "60 cm in front of the mirror",
+    "D": "12 cm behind the mirror"
+   },
+   "correct_answer": "D",
+   "explanation": "With f = -20 cm, 1/v = -1/20 - 1/30 = -5/60, so v = -12 cm. A convex mirror always forms a virtual image behind it, nearer than its focus.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Locate an image in a convex mirror",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Reflection of Light at Plane and Curved (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-25-0008",
+   "subject": "Physics",
+   "topic_code": "PHY-25",
+   "topic": "Refraction of light",
+   "subtopic": "Prisms",
+   "question": "A prism of refracting angle 60° is made of glass of refractive index $\\sqrt{2}$. Find the angle of minimum deviation.",
+   "options": {
+    "A": "30°",
+    "B": "45°",
+    "C": "60°",
+    "D": "15°"
+   },
+   "correct_answer": "A",
+   "explanation": "n = sin((A + D)/2) ÷ sin(A/2), so sin((60° + D)/2) = √2 × 0.5 = 0.707. Then (60° + D)/2 = 45° and D = 30°.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the angle of minimum deviation",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Refraction of Light Through (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2*asin(sqrt(2)*0.5)-60"
+   }
+  },
+  {
+   "id": "PHY-26-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-26",
+   "topic": "Optical instruments",
+   "subtopic": "Converging lenses",
+   "question": "A converging lens of focal length 20 cm forms a real image four times as large as the object. Find the distance of the object from the lens.",
+   "options": {
+    "A": "25 cm",
+    "B": "15 cm",
+    "C": "100 cm",
+    "D": "80 cm"
+   },
+   "correct_answer": "A",
+   "explanation": "v = 4u, so 1/u + 1/(4u) = 5/(4u) = 1/20 and u = 25 cm. The value 15 cm would give a virtual image four times as large.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find an object distance from the magnification",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Optical Instruments (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "20*5/4"
+   }
+  },
+  {
+   "id": "PHY-26-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-26",
+   "topic": "Optical instruments",
+   "subtopic": "Power of lenses",
+   "question": "A converging lens of focal length 20 cm is placed in contact with a diverging lens of focal length 50 cm. Find the power of the combination.",
+   "options": {
+    "A": "+3 D",
+    "B": "+7 D",
+    "C": "-3 D",
+    "D": "+0.03 D"
+   },
+   "correct_answer": "A",
+   "explanation": "The powers are 1/0.20 = +5 D and -1/0.50 = -2 D. Lenses in contact add their powers, giving +3 D.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Combine thin lenses in contact",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Optical Instruments (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1/0.2-1/0.5"
+   }
+  },
+  {
+   "id": "PHY-28-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-28",
+   "topic": "Electrostatics",
+   "subtopic": "Coulomb's law",
+   "question": "Two identical small metal spheres carry charges of +6 μC and -2 μC and attract each other with a force F. They are touched together and put back in their first positions. The size of the force between them is now",
+   "options": {
+    "A": "3F",
+    "B": "$\\frac{4F}{3}$",
+    "C": "F",
+    "D": "$\\frac{F}{3}$"
+   },
+   "correct_answer": "D",
+   "explanation": "On touching, the total of +4 μC is shared equally, giving +2 μC each. The product of the charges falls from 12 to 4, so the force is F/3, and it is now a repulsion.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Find a force after charge is shared",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electrostatics (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-28-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-28",
+   "topic": "Electrostatics",
+   "subtopic": "Electric field",
+   "question": "Two parallel plates 2 cm apart have a potential difference of 200 V. Find the force on an electron between them. [e = $1.6 \\times 10^{-19}$ C]",
+   "options": {
+    "A": "$1.6 \\times 10^{-17}$ N",
+    "B": "$1.6 \\times 10^{-15}$ N",
+    "C": "$3.2 \\times 10^{-17}$ N",
+    "D": "$6.4 \\times 10^{-19}$ N"
+   },
+   "correct_answer": "B",
+   "explanation": "The field is E = V/d = 200 ÷ 0.02 = 10⁴ V m⁻¹. The force is eE = 1.6 × 10⁻¹⁹ × 10⁴ = 1.6 × 10⁻¹⁵ N.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the force on a charge between plates",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electrostatics (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-29-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-29",
+   "topic": "Capacitors",
+   "subtopic": "Energy in a capacitor",
+   "question": "A parallel-plate capacitor is charged and disconnected from the supply. If the distance between its plates is then doubled, the energy stored in it",
+   "options": {
+    "A": "is halved",
+    "B": "is unchanged",
+    "C": "is doubled",
+    "D": "becomes four times as large"
+   },
+   "correct_answer": "C",
+   "explanation": "The charge Q cannot change once the supply is removed, while the capacitance is halved. Since energy = Q²/(2C), it doubles. The extra energy comes from the work done in pulling the plates apart.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Relate stored energy to plate separation",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Capacitors (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-30-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-30",
+   "topic": "Electric cells",
+   "subtopic": "Cells in series",
+   "question": "Four cells, each of e.m.f. 1.5 V and internal resistance 0.5 Ω, are joined in series, but one of them is connected the wrong way round. What current do they drive through a 4 Ω resistor?",
+   "options": {
+    "A": "1.0 A",
+    "B": "0.75 A",
+    "C": "0.6 A",
+    "D": "0.5 A"
+   },
+   "correct_answer": "D",
+   "explanation": "The reversed cell cancels one of the others, so the net e.m.f. is 3.0 V. All four internal resistances still count, giving 2 Ω. The current is 3.0 ÷ (4 + 2) = 0.5 A.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the current when a cell is reversed",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electric Cells (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(3*1.5-1.5)/(4+4*0.5)"
+   }
+  },
+  {
+   "id": "PHY-31-0010",
+   "subject": "Physics",
+   "topic_code": "PHY-31",
+   "topic": "Current electricity",
+   "subtopic": "Potentiometer",
+   "question": "On a potentiometer a cell balances against 60 cm of wire. When a 5 Ω resistor is joined across the cell, the balance length falls to 50 cm. Find the internal resistance of the cell.",
+   "options": {
+    "A": "1.0 Ω",
+    "B": "5.0 Ω",
+    "C": "6.0 Ω",
+    "D": "0.5 Ω"
+   },
+   "correct_answer": "A",
+   "explanation": "The lengths are in the ratio E : V = 60 : 50. Since E/V = (R + r)/R, r = 5 × (60/50 - 1) = 1.0 Ω.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find an internal resistance with a potentiometer",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Current Electricity (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "5*(60/50-1)"
+   }
+  },
+  {
+   "id": "PHY-31-0011",
+   "subject": "Physics",
+   "topic_code": "PHY-31",
+   "topic": "Current electricity",
+   "subtopic": "Voltmeters",
+   "question": "Two 1,000 Ω resistors are in series across a 12 V supply of negligible internal resistance. A voltmeter of resistance 1,000 Ω is connected across one of them. What does it read?",
+   "options": {
+    "A": "6 V",
+    "B": "8 V",
+    "C": "3 V",
+    "D": "4 V"
+   },
+   "correct_answer": "D",
+   "explanation": "The voltmeter in parallel with one resistor makes 500 Ω. The circuit is then 500 Ω in series with 1,000 Ω, so the reading is 12 × 500/1,500 = 4 V, not 6 V.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Allow for the resistance of a voltmeter",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Current Electricity (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "12*500/1500"
+   }
+  },
+  {
+   "id": "PHY-31-0012",
+   "subject": "Physics",
+   "topic_code": "PHY-31",
+   "topic": "Current electricity",
+   "subtopic": "Temperature coefficient of resistance",
+   "question": "The resistance of a coil is 20 Ω at 0 °C. If its temperature coefficient of resistance is 0.004 K⁻¹, at what temperature is its resistance 26 Ω?",
+   "options": {
+    "A": "65 °C",
+    "B": "75 °C",
+    "C": "150 °C",
+    "D": "58 °C"
+   },
+   "correct_answer": "B",
+   "explanation": "R = R₀(1 + αt), so 26 = 20(1 + 0.004t). Then 0.004t = 0.3 and t = 75 °C.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a temperature from a change in resistance",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Current Electricity (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(26/20-1)/0.004"
+   }
+  },
+  {
+   "id": "PHY-32-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-32",
+   "topic": "Electrical energy and power",
+   "subtopic": "Cost of electrical energy",
+   "question": "In 30 days a family uses three 60 W lamps for 5 hours each day and a 1.5 kW iron for 10 hours altogether. Find the cost at ₦50 per kilowatt-hour.",
+   "options": {
+    "A": "₦1,350",
+    "B": "₦750",
+    "C": "₦2,700",
+    "D": "₦2,100"
+   },
+   "correct_answer": "D",
+   "explanation": "The lamps use 0.18 kW × 150 h = 27 kWh and the iron 1.5 × 10 = 15 kWh. The total of 42 kWh costs 42 × ₦50 = ₦2,100.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate an electricity bill",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electrical Energy and Power (PDF page 15)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(3*0.06*150+1.5*10)*50"
+   }
+  },
+  {
+   "id": "PHY-34-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-34",
+   "topic": "Force on a current-carrying conductor",
+   "subtopic": "Force on a conductor",
+   "question": "A wire 0.2 m long carries a current of 5 A at 30° to a magnetic field of 0.4 T. Find the force on it.",
+   "options": {
+    "A": "0.20 N",
+    "B": "0.35 N",
+    "C": "0.40 N",
+    "D": "0.10 N"
+   },
+   "correct_answer": "A",
+   "explanation": "F = BIL sin θ = 0.4 × 5 × 0.2 × sin 30° = 0.20 N. The full 0.40 N would act only if the wire were at right angles to the field.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the force on a wire at an angle to a field",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Force on a Current-Carrying Conductor (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.4*5*0.2*sin(30)"
+   }
+  },
+  {
+   "id": "PHY-34-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-34",
+   "topic": "Force on a current-carrying conductor",
+   "subtopic": "Moving-coil galvanometer",
+   "question": "The sensitivity of a moving-coil galvanometer can be increased by using",
+   "options": {
+    "A": "weaker control springs",
+    "B": "fewer turns of wire",
+    "C": "a weaker magnet",
+    "D": "a coil of smaller area"
+   },
+   "correct_answer": "A",
+   "explanation": "The coil turns until the couple BANI is balanced by the springs. Weaker springs need a larger turn to balance the same current. The other changes all make the turning couple smaller.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the sensitivity of a galvanometer",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Force on a Current-Carrying Conductor (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-35-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-35",
+   "topic": "Electromagnetic induction",
+   "subtopic": "Induced e.m.f.",
+   "question": "The magnetic flux through each turn of a coil of 200 turns falls from 0.05 Wb to 0.01 Wb in 0.2 s. Find the average e.m.f. induced.",
+   "options": {
+    "A": "8 V",
+    "B": "40 V",
+    "C": "10 V",
+    "D": "50 V"
+   },
+   "correct_answer": "B",
+   "explanation": "The e.m.f. equals N × change of flux ÷ time = 200 × 0.04 ÷ 0.2 = 40 V. Using the first flux alone gives the wrong 50 V.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate an induced e.m.f.",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electromagnetic Induction (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "200*(0.05-0.01)/0.2"
+   }
+  },
+  {
+   "id": "PHY-36-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-36",
+   "topic": "Simple a.c. circuits",
+   "subtopic": "Reactance",
+   "question": "Find the reactance of a 10 μF capacitor at a frequency of 50 Hz.",
+   "options": {
+    "A": "318 Ω",
+    "B": "3,140 Ω",
+    "C": "159 Ω",
+    "D": "500 Ω"
+   },
+   "correct_answer": "A",
+   "explanation": "The reactance is 1/(2πfC) = 1 ÷ (2π × 50 × 10 × 10⁻⁶) = 318 Ω. It becomes smaller as the frequency rises.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the reactance of a capacitor",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Simple A. C. Circuits (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1/(2*pi*50*10e-6)"
+   }
+  },
+  {
+   "id": "PHY-36-0008",
+   "subject": "Physics",
+   "topic_code": "PHY-36",
+   "topic": "Simple a.c. circuits",
+   "subtopic": "Power in a.c. circuits",
+   "question": "A 60 Ω resistor is in series with an inductor of reactance 80 Ω across a 200 V (r.m.s.) supply. Find the average power used.",
+   "options": {
+    "A": "400 W",
+    "B": "240 W",
+    "C": "320 W",
+    "D": "667 W"
+   },
+   "correct_answer": "B",
+   "explanation": "The impedance is √(60² + 80²) = 100 Ω and the current 2 A. Only the resistor uses power, so P = 2² × 60 = 240 W. The product 200 × 2 = 400 W ignores the power factor of 0.6.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the power used in an a.c. circuit",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Simple A. C. Circuits (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2**2*60"
+   }
+  },
+  {
+   "id": "PHY-38-0008",
+   "subject": "Physics",
+   "topic_code": "PHY-38",
+   "topic": "Elementary modern physics",
+   "subtopic": "Half-life",
+   "question": "Samples of isotopes P and Q contain equal numbers of atoms at the start. The half-life of P is 2 hours and that of Q is 4 hours. Find the ratio of the atoms of P to those of Q left after 8 hours.",
+   "options": {
+    "A": "1 : 2",
+    "B": "4 : 1",
+    "C": "1 : 8",
+    "D": "1 : 4"
+   },
+   "correct_answer": "D",
+   "explanation": "P goes through 4 half-lives and leaves 1/16. Q goes through 2 and leaves 1/4. The ratio is 1/16 : 1/4 = 1 : 4.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Compare the decay of two isotopes",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Elementary Modern Physics (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-38-0009",
+   "subject": "Physics",
+   "topic_code": "PHY-38",
+   "topic": "Elementary modern physics",
+   "subtopic": "Binding energy",
+   "question": "The masses of a proton, a neutron and a helium-4 nucleus are 1.0073 u, 1.0087 u and 4.0015 u. Find the binding energy of the nucleus. [1 u = 931 MeV]",
+   "options": {
+    "A": "7.1 MeV",
+    "B": "28.4 MeV",
+    "C": "14.2 MeV",
+    "D": "56.8 MeV"
+   },
+   "correct_answer": "B",
+   "explanation": "Two protons and two neutrons have a mass of 4.0320 u. The mass defect is 0.0305 u, and 0.0305 × 931 = 28.4 MeV. The figure 7.1 MeV is the binding energy for each nucleon.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a binding energy",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Elementary Modern Physics (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(2*1.0073+2*1.0087-4.0015)*931"
+   }
+  },
+  {
+   "id": "PHY-39-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-39",
+   "topic": "Introductory electronics",
+   "subtopic": "Transistors",
+   "question": "In a transistor the emitter current is 5.0 mA and the collector current is 4.9 mA. Find the current gain of the transistor in the common-emitter arrangement.",
+   "options": {
+    "A": "0.98",
+    "B": "49",
+    "C": "50",
+    "D": "9.9"
+   },
+   "correct_answer": "B",
+   "explanation": "The base current is 5.0 - 4.9 = 0.1 mA. In the common-emitter arrangement the gain is collector current ÷ base current = 4.9 ÷ 0.1 = 49. The figure 0.98 is collector ÷ emitter current.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the current gain of a transistor",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Introductory Electronics (PDF page 18)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "4.9/(5.0-4.9)"
+   }
+  },
+  {
+   "id": "PHY-39-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-39",
+   "topic": "Introductory electronics",
+   "subtopic": "Rectification",
+   "question": "A full-wave rectifier is fed from a 50 Hz supply. The number of voltage peaks each second in its output is",
+   "options": {
+    "A": "100",
+    "B": "50",
+    "C": "25",
+    "D": "200"
+   },
+   "correct_answer": "A",
+   "explanation": "Full-wave rectification turns each negative half-cycle over instead of removing it. Every cycle then gives two peaks, so there are 2 × 50 = 100 each second.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Find the frequency of a rectified output",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Introductory Electronics (PDF page 18)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2*50"
+   }
+  }
+ ]
+}
