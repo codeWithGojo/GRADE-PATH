@@ -5,7 +5,7 @@ import { copyFileSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "nod
 import { execFileSync } from "node:child_process";
 const target = new URL("../shared/", import.meta.url);
 mkdirSync(target, { recursive: true });
-for (const file of ["cbt.js", "bank.js", "bank-jamb.js", "bank-content.js", "learn-core.js", "learn-content.js", "formulas-more.js"]) copyFileSync(new URL("../../" + file, import.meta.url), new URL(file, target));
+for (const file of ["cbt.js", "bank.js", "bank-jamb.js", "bank-content.js", "learn-core.js", "learn-content.js", "formulas-more.js", "motion-lib.js", "motion-ui.js"]) copyFileSync(new URL("../../" + file, import.meta.url), new URL(file, target));
 /* The syllabus questions travel with the box, so a school needs no internet to use them. Those no teacher has reviewed yet are
    included and stay labelled as drafts; the staff page says how many there are. */
 const { writePacks } = await import("../../scripts/qbank/pack.mjs");

@@ -15,9 +15,7 @@
     const area = field("project-area");
     const level = field("project-level");
     const matches = ideas.filter(idea => (!area || idea[1] === area) && (!level || idea[2] === level));
-    list.replaceChildren();
-    if (!matches.length) list.append(el("p", "No ideas match these filters.", "empty"));
-    for (const [title, category, difficulty, budget, time, description] of matches) {
+    GP.showSome(list, matches, ([title, category, difficulty, budget, time, description]) => {
       const item = el("article", undefined, "project-idea");
       const actions = el("div", undefined, "actions");
       actions.append(button("Use this idea", () => {
@@ -25,8 +23,8 @@
         byId("project-title").focus();
       }));
       item.append(el("h3", title), el("p", [category, difficulty, budget, time].join(" · "), "project-meta"), el("p", description), actions);
-      list.append(item);
-    }
+      return item;
+    }, "No ideas match these filters.");
   }
 
   function showMilestones() {

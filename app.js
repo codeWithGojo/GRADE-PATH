@@ -80,7 +80,8 @@
   }
 
   function clickButton(label, handler, className = "") {
-    const button = el("button", label, className);
+    const harms = /^(Delete|Remove|Discard)\b/.test(label); // same colour for the same kind of act, as in School management
+    const button = el("button", label, (className + (harms ? " danger" : "")).trim());
     button.type = "button";
     button.addEventListener("click", handler);
     return button;
@@ -112,6 +113,29 @@
 
   function renderList(id, items, message) {
     byId(id).replaceChildren(...(items.length ? items : [el("p", message, "empty")]));
+  }
+
+  /* A long list, a part at a time. draw(item) makes each entry. */
+  function showSome(host, items, draw, message, step = 12) {
+    if (host.nextElementSibling?.matches(".show-more")) host.nextElementSibling.remove();
+    host.replaceChildren(...(items.length ? [] : [el(host.matches("ol, ul") ? "li" : "p", message, "empty")]));
+    let shown = 0;
+    const button = clickButton("", () => { const first = add(); if (!button.isConnected) { first.tabIndex = -1; first.focus({ preventScroll: true }); } }, "show-more");
+    function add() {
+      const made = items.slice(shown, shown + step).map(draw), left = items.length - (shown += made.length);
+      host.append(...made);
+      if (left > 0) { button.textContent = "Show " + Math.min(step, left) + " more (" + left + " left)"; if (!button.isConnected) host.after(button); } else button.remove();
+      return made[0];
+    }
+    if (items.length) add();
+  }
+
+  /* What is chosen on a page (a tab, filters) stays in its address, so a refresh or a shared link opens the same view. */
+  const chosen = name => new URLSearchParams(location.search).get(name) || "";
+  function choose(current, values) {
+    if (page() !== current || location.pathname !== Routes.pathFor(current)) return;
+    const query = new URLSearchParams(Object.entries(values).filter(([, value]) => value).map(([name, value]) => [name, String(value)])).toString();
+    history.replaceState(null, "", location.pathname + (query ? "?" + query : ""));
   }
 
   function download(filename, blob) {
@@ -200,10 +224,14 @@
   }
   let toldMode = false;
 
+  const Motion = window.GradePathMotion;
+  let lastPage = null; // the page on screen, or "" for the home page
   function route(focus = false) {
     applyMode();
     const atRoot = ["/", "/index.html"].includes(location.pathname);
     const landing = atRoot && (!location.hash || location.hash === "#") && !new URLSearchParams(location.search).has("reference") && !new URLSearchParams(location.search).has("trxref");
+    const at = landing ? "" : page(), moved = at !== lastPage, old = moved && lastPage && !byId(lastPage).querySelector(".exam-live") ? byId(lastPage) : null;
+    const away = Motion?.leave(old); if (moved && at) Motion?.back(byId(at));
     byId("landing").hidden = !landing;
     document.querySelector(".shell").hidden = landing;
     document.body.classList.toggle("on-landing", landing);
@@ -222,17 +250,20 @@
       if (anchor.getAttribute("href") === "#" + current || dockGroup) anchor.setAttribute("aria-current", "page");
       else anchor.removeAttribute("aria-current");
     }
-    byId("breadcrumb").textContent = pageNames[current];
     document.title = landing ? "GradePath: school management, CBT exams and exam practice"
       : state.mode === "university" && (current === "overview" || current === "grades")
         ? "CGPA Calculator for Nigerian Universities (5.0 and 4.0) | GradePath"
         : pageNames[current] + " | GradePath";
     if (toldMode && Routes.modeFor(current) !== state.mode) { toldMode = false; notify(""); }
     pageListeners.forEach(fn => fn(current));
+    away?.();
     if (!landing && focus && location.hash !== "#main") {
       byId(current).querySelector("h1").focus({ preventScroll: true });
       window.scrollTo({ top: 0, behavior: "instant" });
     }
+    /* The first page is already on screen; only a move is animated. */
+    if (moved && lastPage !== null) Motion?.page(byId(landing ? "landing" : current));
+    lastPage = at;
   }
 
   /* Moves to a page without reloading; other modules can listen for "gradepath-navigate". */
@@ -254,8 +285,8 @@
   });
   window.addEventListener("popstate", follow);
 
-  /* Streak (one automatic freeze per week), weekly goal pace and the nearest exam. */
-  function renderStreak(today, exams) {
+  /* Streak (one automatic freeze per week) and weekly goal pace. */
+  function renderStreak(today) {
     const R = window.GradePathRetention;
     let mocks = [];
     /* JAMB mocks and Practice Centre sets are Secondary work, so they count in that streak only. */
@@ -274,20 +305,11 @@
     byId("hs-week-note").textContent = { done: "Weekly goal reached.", "on-track": "On pace for your weekly goal.",
       "slightly-behind": "A little behind pace: " + (pace.expected - pace.minutes) + " min to catch up.",
       behind: "Behind pace: " + (pace.expected - pace.minutes) + " min to catch up." }[pace.status];
-    const plans = Object.fromEntries(exams.filter(item => item.date).map(item => [item.name, { date: item.date }]));
-    const countdown = R.countdown(plans, state.tasks, state.weeklyGoal, today);
-    const home = byId("home-streak");
-    home.dataset.track = countdown ? String(countdown.onTrack) : "";
-    byId("hs-exam").textContent = countdown ? countdown.name + (countdown.days === 0 ? " today" : " in " + countdown.days + (countdown.days === 1 ? " day" : " days")) : "No exam date";
-    const note = byId("hs-exam-note");
-    if (countdown) note.textContent = countdown.onTrack ? "On track this week." : "Behind this week's goal. A short session today helps.";
-    else note.replaceChildren(link(state.mode === "secondary" ? "Add your exam date" : "Add an assessment date", state.mode === "secondary" ? "#exams" : "#study"));
   }
 
   function renderOverview() {
     applyMode();
     const today = C.localDay();
-    byId("today-label").textContent = new Intl.DateTimeFormat("en-NG", { weekday: "short", day: "numeric", month: "long" }).format(new Date());
     const school = state.mode === "secondary";
     const current = C.overall(state);
     const summary = C.schoolSummary(state.schoolTerms);
@@ -303,16 +325,18 @@
     const lastQuiz = state.attempts.find(attempt => school ? Boolean(attempt.exam) : !attempt.exam);
     const priorities = C.priorityList(state, today);
     const action = byId("hero-results-link");
-    byId("overview-heading").textContent = revision ? "Time to revise" : hasResults ? "Your study overview" : school ? "Term results calculator" : "CGPA calculator";
+    byId("overview-heading").textContent = revision ? "Time to revise" : hasResults ? "Overview" : school ? "Term results calculator" : "CGPA calculator";
     byId("overview-intro").textContent = revision
       ? exam.name + (days === 0 ? " is today. Review your priority topics." : " is in " + days + (days === 1 ? " day." : " days."))
-      : hasResults ? "Check your results, upcoming assessments and study tasks." : school
-        ? "Record your latest term results to see how you’re doing across subjects."
-        : "Enter course grades and units on a 5.0 or 4.0 scale. See what GPA you need to reach your graduation target.";
+      : hasResults ? "" : school
+        ? "Add your latest term to see your average and which subjects need work."
+        : "Enter your grades and units on a 5.0 or 4.0 scale.";
     byId("hero-action-label").textContent = revision ? "Start revision" : !hasResults ? (school ? "Add term results" : "Calculate CGPA") : tasks.length ? "Open today’s tasks" : "Plan a study session";
     action.href = revision ? (school ? "#exams" : "#study") : !hasResults ? (school ? "#school" : "#grades") : "#study";
     action.dataset.entry = !hasResults && !revision ? (school ? "school-form" : "grade-form") : "";
-    byId("home-summary").hidden = !hasResults && !revision;
+    /* Once there is a result, the way in for newcomers makes room for it. */
+    byId("overview").toggleAttribute("data-started", hasResults);
+    byId("home-summary").hidden = !hasResults && !exam && !tasks.length && !lastQuiz;
     byId("home-breakdown").hidden = !hasResults;
     byId("home-details").hidden = !hasResults && !revision;
     const score = byId("hero-cgpa");
@@ -322,29 +346,14 @@
       !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       score.animate([{ opacity: .55 }, { opacity: 1 }], { duration: 170 });
     }
-    byId("hero-units").textContent = !hasResults ? "" : school ? state.schoolClass + " · View term breakdown" : current.units + " units · View chart and what-if";
-    byId("home-exam").textContent = exam ? exam.name + " · " + C.dateText(exam.date) : "No assessment date saved";
-    byId("home-task").textContent = tasks[0]?.title || "No task planned for today";
-    byId("home-quiz").textContent = lastQuiz ? lastQuiz.correct + " / " + lastQuiz.total + " · " + lastQuiz.topic : "Take a practice set to see your score";
+    byId("hero-units").textContent = !hasResults ? "" : school ? state.schoolClass + " · View results" : current.units + " units · View results";
+    const fill = (id, text, note, label, href) => byId(id).replaceChildren(...(text ? [text, ...(note ? [el("small", note)] : [])] : [link(label, href)]));
+    fill("home-exam", exam && exam.name + (days === 0 ? " is today" : " in " + days + (days === 1 ? " day" : " days")), exam && C.dateText(exam.date), school ? "Add your exam date" : "Add an assessment date", school ? "#exams" : "#study");
+    fill("home-task", tasks[0]?.title, tasks.length > 1 ? "and " + (tasks.length - 1) + " more" : "", "Plan a study task", "#study");
+    fill("home-quiz", lastQuiz && lastQuiz.correct + " / " + lastQuiz.total, lastQuiz?.topic, "Take a practice quiz", "#practice");
 
-    renderStreak(today, exams);
+    renderStreak(today);
 
-    const completed = new Map();
-    for (const task of state.tasks) {
-      if (task.completed && task.completed <= today) completed.set(task.completed, (completed.get(task.completed) || 0) + 1);
-    }
-    /* The streak itself is counted once, above (renderStreak): it also counts quizzes and mocks. */
-    let done = 0; for (let day = -27; day <= 0; day++) done += completed.get(C.shiftDay(day, today)) || 0;
-    byId("home-activity").hidden = !hasResults && !revision && !completed.size;
-    byId("activity-label").textContent = done ? done + (done === 1 ? " study task" : " study tasks") + " finished in the last 4 weeks." : "Finish a study task and it shows here.";
-    byId("activity-grid").replaceChildren(...Array.from({ length: 28 }, (_, index) => {
-      const day = C.shiftDay(index - 27, today);
-      const count = completed.get(day) || 0;
-      const cell = el("span");
-      cell.dataset.activity = Math.min(count, 3);
-      cell.title = C.dateText(day) + " · " + count + (count === 1 ? " task" : " tasks");
-      return cell;
-    }));
     renderList("priorities", priorities.slice(0, 3).map(priority =>
       row(priority.topic || priority.name || priority.code, [priority.code, ...priority.reasons].join(" · "))
     ), "Add a course, confidence rating, or assessment date in the Study Room.");
@@ -445,6 +454,6 @@
     return window.GradePathQuota.tryUse(kind, { storage, plus });
   }
 
-  window.GP = { C, catalog, byId, value, number, el, status, notify, state, commit, onChange, onPage, clickButton, link,
+  window.GP = { showSome, chosen, choose, C, catalog, byId, value, number, el, status, notify, state, commit, onChange, onPage, clickButton, link,
     row, renderList, download, replaceOptions, weekTasks, go, page, setMode, useQuota };
 })();

@@ -70,7 +70,7 @@ await Promise.all([
   }),
   visitor("Tom, JSS 3, iPhone SE", device("iPhone SE"), async (page, look) => {
     await page.locator("#lp-menu").tap(); await page.locator("#lp-links a", { hasText: "Exam practice" }).tap(); await page.waitForTimeout(900);
-    await page.locator(".lp-exam", { hasText: "BECE" }).tap(); await heading(page, "BECE"); assert.equal(await page.locator('[data-exam="BECE"]').getAttribute("aria-pressed"), "true"); assert.equal(await page.getByText("switched to it").count(), 0, "told about a mode they chose themselves"); await look("exam-plan");
+    await page.locator(".lp-exam", { hasText: "BECE" }).tap(); await heading(page, "Exam preparation"); assert.equal(await page.locator('[data-exam="BECE"]').getAttribute("aria-pressed"), "true"); assert.equal(await page.getByText("switched to it").count(), 0, "told about a mode they chose themselves"); await look("exam-plan");
     await page.locator("#exam-practice-subject").selectOption("Basic Science and Technology"); await page.locator("#exam-practice button[type=submit]").tap(); await page.locator("#quiz-title").waitFor(); assert.match(await page.locator("#practice").innerText(), /BECE/); await look("bece");
   }),
   visitor("Amelie, SS 3, Pixel 7, dark", { ...device("Pixel 7"), colorScheme: "dark" }, async (page, look) => {

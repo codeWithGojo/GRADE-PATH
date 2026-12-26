@@ -17,7 +17,7 @@ import { createAdminAuth, staffCheck } from "./admin-auth.mjs";
 import { createOffice } from "./admin-office.mjs";
 
 const root = new URL("../", import.meta.url);
-export const ADMIN_FILES = { "/": "admin/index.html", "/admin.css": "admin/admin.css", "/feedback.css": "feedback.css", "/404.html": "admin/404.html", "/favicon.svg": "favicon.svg", "/favicon.ico": "favicon.ico", "/admin.js": "admin/admin.js", "/workspace-kit.js": "workspace-kit.js", "/fonts/inter.woff": "vendor/fonts/inter.woff" };
+export const ADMIN_FILES = { "/": "admin/index.html", "/admin.css": "admin/admin.css", "/feedback.css": "feedback.css", "/404.html": "admin/404.html", "/favicon.svg": "favicon.svg", "/favicon.ico": "favicon.ico", "/admin.js": "admin/admin.js", "/workspace-kit.js": "workspace-kit.js", "/motion-lib.js": "motion-lib.js", "/motion-ui.js": "motion-ui.js", "/fonts/inter.woff": "vendor/fonts/inter.woff" };
 const TYPES = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8", woff: "font/woff", svg: "image/svg+xml", ico: "image/x-icon" };
 export const ADMIN_HEADERS = {
   "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",

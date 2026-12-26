@@ -72,14 +72,13 @@ kbd { display: inline-block; min-width: 1.5em; padding: 0 4px; border: 1px solid
 
 /* Library */
 .lib-modes { flex-wrap: wrap; }
-.lib-questions { display: grid; gap: 8px; }
-.lib-question { padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius); }
+.lib-questions { display: grid; gap: 0; }
+.lib-question { padding: 12px 0; border-top: 1px solid var(--line); }
 .lib-question summary { display: grid; gap: 8px; cursor: pointer; }
 .lib-question[open] summary { margin-bottom: 12px; }
 .lib-tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .lib-question ol, .lib-question ul { padding-left: 1.4em; display: grid; gap: 4px; margin: 8px 0; }
 .lib-question .is-answer { font-weight: 600; color: var(--accent-ink); }
-.tag.hot { background: var(--accent); color: #fff; }
 .hot-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); vertical-align: middle; }
 .heat-strip { overflow-x: auto; }
 .heat-strip table { border-collapse: separate; border-spacing: 3px; font-size: var(--text-sm); }

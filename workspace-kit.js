@@ -67,7 +67,7 @@
     if (!shelf) { shelf = h("div", { className: "toasts", role: "region", "aria-label": "Messages" }); shelf.setAttribute("popover", "manual"); document.body.append(shelf); }
     for (const old of [...shelf.children]) if (old.dataset.text === text || shelf.children.length > 2) old.remove();
     const box = h("div", { className: "toast", role: tone === "error" ? "alert" : "status", "data-tone": tone, "data-text": text }, icon(tone === "error" ? "error" : tone === "success" ? "success" : "info"), h("p", {}, text), h("button", { type: "button", "aria-label": "Close this message", onclick: () => close() }, "×"));
-    let timer; const close = () => { clearTimeout(timer); box.remove(); if (!shelf.children.length) shelf.hidePopover?.(); }, wait = () => { if (tone !== "error") timer = setTimeout(close, 5000 + text.length * 40); };
+    let timer; const gone = () => { box.remove(); if (!shelf.children.length) shelf.hidePopover?.(); }, close = () => { clearTimeout(timer); const out = window.GradePathMotion?.close(box, 8); if (out) out.then(gone); else gone(); }, wait = () => { if (tone !== "error") timer = setTimeout(close, 5000 + text.length * 40); };
     for (const hold of ["pointerenter", "focusin"]) box.addEventListener(hold, () => clearTimeout(timer)); for (const go of ["pointerleave", "focusout"]) box.addEventListener(go, wait);
     /* Shown again each time, so it is above any dialog opened since. */
     if (shelf.showPopover) { if (shelf.matches(":popover-open")) shelf.hidePopover(); shelf.showPopover(); }
@@ -208,14 +208,21 @@
     return h("div", { className: "table-wrap", tabIndex: 0, role: "region", "aria-label": caption || columns[0][0] },
       h("table", { className: "ws-table" }, caption ? h("caption", { className: "sr-only" }, caption) : null,
         h("thead", {}, h("tr", {}, columns.map(([text, , o], i) => h("th", { scope: "col", className: o?.num ? "num" : "" }, head(text, i))))),
-        h("tbody", {}, list.map(row => h("tr", { "data-record": record?.(row) }, columns.map(([, cell, o]) => { const value = cell(row); return h("td", { className: o?.num ? "num" : "" }, Array.isArray(value) ? value : [value === false ? "" : value ?? ""]); }))))));
+        h("tbody", { onclick: openRow }, list.map(row => opening(h("tr", { "data-record": record?.(row) }, columns.map(([, cell, o]) => { const value = cell(row); return h("td", { className: o?.num ? "num" : "" }, Array.isArray(value) ? value : [value === false ? "" : value ?? ""]); })))))));
+  }
+  /* A row whose only control is Open opens from anywhere on it. Other controls and selected text are left alone. */
+  const CONTROLS = "a, button, input, select, textarea, label, summary";
+  function opening(row) { const all = row.querySelectorAll(CONTROLS); row.toggleAttribute("data-opens", all.length === 1 && /^(Open|View)\b/.test(all[0].textContent)); return row; }
+  function openRow(event) {
+    const row = event.target.closest("tr[data-opens]");
+    if (row && !event.target.closest(CONTROLS) && !String(window.getSelection())) row.querySelector("a, button").click();
   }
   const stats = list => h("dl", { className: "ws-stats" }, list.filter(Boolean).map(([label, value, note]) => h("div", {}, h("dt", {}, label), h("dd", {}, String(value)), note ? h("dd", { className: "help" }, note) : null)));
   const more = (summary, ...body) => h("details", { className: "ws-more" }, h("summary", {}, summary), ...body);
   const heading = (text, help) => [h("h3", {}, text), help ? h("p", { className: "help" }, help) : null].filter(Boolean);
 
   /* Tabs that load when opened. items: [{ id, label, render: async (panel, reload) => {} }]. Arrow keys move between tabs. */
-  function tabs(host, items, name, first) {
+  function tabs(host, items, name, first, onopen) {
     const list = h("div", { className: "ws-tabs", role: "tablist", "aria-label": name }), panel = h("div", { className: "ws-panel", role: "tabpanel", tabIndex: -1 });
     let open = null, turn = 0;
     const prefix = "ws-" + name.toLowerCase().replace(/[^a-z]+/g, "-") + "-";
@@ -223,7 +230,7 @@
     /* Phones scroll the tab bar sideways: keep the open tab in sight without moving the page. */
     function reveal(tab) { const bar = list.getBoundingClientRect(), at = tab.getBoundingClientRect(); if (at.left < bar.left || at.right > bar.right) list.scrollLeft += at.left - bar.left - (bar.width - at.width) / 2; }
     async function show(id) {
-      const moved = open !== id; open = id; const mine = ++turn;
+      const moved = open !== id; open = id; const mine = ++turn; onopen?.(id);
       for (const b of list.children) { const on = b.dataset.tab === id; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; if (on) reveal(b); }
       panel.setAttribute("aria-labelledby", prefix + id);
       panel.setAttribute("aria-busy", "true"); const calm = moved ? waiting(panel, ...(items.find(i => i.id === id).shape || [])) : null; // reloading the same tab keeps what is there
@@ -234,6 +241,7 @@
       calm?.();
       if (mine !== turn) return; // a later tab was opened while this one loaded
       panel.replaceChildren(next); panel.removeAttribute("aria-busy");
+      if (moved) window.GradePathMotion?.page(next);
     }
     list.append(...items.map(i => h("button", { type: "button", role: "tab", id: prefix + i.id, "data-tab": i.id, "aria-controls": panel.id, onclick: () => show(i.id) }, i.label)));
     list.addEventListener("keydown", event => {

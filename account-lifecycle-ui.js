@@ -34,7 +34,7 @@
       byId("auth-password").autocomplete=register?"new-password":"current-password";
       byId("auth-form").querySelector(".help").hidden=!register;
       byId("account-heading").textContent=register?"Create your account":"Sign in to GradePath";
-      byId("flow-subtitle").textContent=register?"Free. It keeps your work on more than one device.":"New here? You can study without an account, or create one below.";
+      byId("flow-subtitle").textContent=register?"Free. It keeps your work on more than one device.":"You can study without an account.";
     }
     function render(next, focus=true) {
       screen=next;account.dataset.screen=next;stage.hidden=["auth","settings","sync","benchmark","plus"].includes(next);
@@ -48,7 +48,7 @@
         button.setAttribute("aria-current",key===next?"page":"false");nav.append(button);
       }
       byId("account-heading").textContent= signed?"Account settings":"Your account";
-      byId("flow-subtitle").textContent=signed?session.account.email:"Your study space, across devices.";
+      byId("flow-subtitle").textContent="";
       if(next==="auth"){configureAuth();if(focus)focusStage();return;}
       if(next==="settings" || next==="sync" || next==="benchmark" || next==="plus"){if(focus)focusStage();return;}
       let title="", body="";

@@ -6,11 +6,11 @@
   let editing = null;
   function addSubject(subject = {}, focus = false) {
     const item = el("div", undefined, "school-subject-row");
-    const nameLabel = el("label", "Subject", "field");
+    const nameLabel = el("label", undefined, "field");
     const name = el("input"); name.required = true; name.maxLength = 55; name.value = subject.name || ""; name.placeholder = "e.g. Mathematics"; name.className = "school-name";
-    const scoreLabel = el("label", "Mark /100", "field");
+    const scoreLabel = el("label", undefined, "field");
     const score = el("input"); score.type = "number"; score.inputMode = "decimal"; score.min = "0"; score.max = "100"; score.step = "0.1"; score.required = true; score.value = subject.score ?? ""; score.className = "school-score";
-    nameLabel.append(name); scoreLabel.append(score);
+    nameLabel.append(el("span", "Subject", "col"), name); scoreLabel.append(el("span", "Mark /100", "col"), score);
     /* CA and exam are optional parts of the mark. Together they make it up. */
     const part = (label, value, className) => { const box = el("label", label, "field school-part"), input = el("input"); input.type = "number"; input.inputMode = "decimal"; input.min = "0"; input.max = "100"; input.step = "0.1"; input.value = value ?? ""; input.className = className; box.append(input); input.addEventListener("input", () => { const a = ca.input.valueAsNumber, b = exam.input.valueAsNumber; score.value = Number.isFinite(a) && Number.isFinite(b) ? Math.round((a + b) * 10) / 10 : ""; }); return { box, input }; };
     const ca = part("CA", subject.ca, "school-ca"), exam = part("Exam", subject.exam, "school-exam");
@@ -64,12 +64,13 @@
     if (editing) state.schoolTerms = state.schoolTerms.map(item => item.id === editing ? term : item);
     else state.schoolTerms.push(term);
     state.schoolClass = byId("school-class").value; state.schoolTarget = byId("school-target").valueAsNumber;
-    const saved = commit(); reset(); status("school-status", saved ? "Term saved. Your dashboard is up to date." : "Term kept for this session. Export a backup before leaving.", saved ? "success" : "error");
+    const saved = commit(); reset(); status("school-status", saved ? "Term saved." : "Term kept for this session. Export a backup before leaving.", saved ? "success" : "error");
   });
   function render() {
     const summary = C.schoolSummary(state.schoolTerms);
-    byId("school-average").textContent = summary.average === null ? "No terms yet" : summary.average.toFixed(1) + "%";
-    byId("school-change").textContent = summary.average === null ? "Save your first term to get started." :
+    byId("school-average").textContent = summary.average === null ? "" : summary.average.toFixed(1) + "%";
+    byId("school-average").hidden = byId("school-change").hidden = summary.average === null;
+    byId("school-change").textContent = summary.average === null ? "" :
       state.schoolTerms.at(-1).name + (summary.change === null ? " · Latest term average" : " · " + (summary.change > 0 ? "+" : "") + summary.change.toFixed(1) + " percentage points from the previous term");
     renderList("school-history", state.schoolTerms.map((term, index) => {
       const item = row(term.name + " · " + summary.history[index].average.toFixed(1) + "%", term.subjects.length + " subjects",
@@ -78,7 +79,7 @@
           state.schoolTerms = state.schoolTerms.filter(item => item.id !== term.id); if (editing === term.id) reset(); commit();
         }, "quiet"));
       const meter = el("meter"); meter.max = 100; meter.value = summary.history[index].average; meter.setAttribute("aria-label", term.name + " average"); meter.className = "term-meter"; item.firstElementChild.append(meter); return item;
-    }), "Your saved terms will appear here, in the order you add them.");
+    }), "Save a term to see your average here.");
   }
   window.addEventListener("gradepath-import", reset);
   reset(); onChange(render);

@@ -38,7 +38,7 @@
   const H = L.history;
   const eraById = Object.fromEntries(H.eras.map(era => [era.id, era]));
   const regionById = Object.fromEntries(H.regions.map(region => [region.id, region]));
-  const filters = { era: recall("era"), region: "" };
+  const filters = { era: GP.chosen("era") || recall("era"), region: GP.chosen("region") };
 
   /* Shared outline of the schematic map: land, the Niger and Benue, the delta and the confluence. */
   function mapBase() {
@@ -174,7 +174,8 @@
     const where = filters.region ? filters.region === "national" ? " about the whole country" : " in the " + regionById[filters.region].label.toLowerCase() : "";
     const when = filters.era ? " from “" + eraById[filters.era].label + "”" : "";
     byId("history-count").textContent = shown.length + (shown.length === 1 ? " story" : " stories") + when + where + ".";
-    const items = shown.map((story, index) => {
+    GP.choose("history", filters);
+    const draw = story => {
       const item = el("li", undefined, "story");
       item.dataset.era = story.era;
       const marker = el("div", undefined, "story-marker");
@@ -219,11 +220,11 @@
       more.append(review);
       body.append(more);
       item.append(marker, body);
-      item.dataset.index = index;
       return item;
-    });
+    };
     const timeline = byId("history-timeline");
-    timeline.replaceChildren(...(items.length ? items : [el("li", "No stories match these filters yet. Choose another era or region.", "empty")]));
+    GP.showSome(timeline, shown, draw, "No stories match these filters. Choose another era or region.", 10);
+    const items = [...timeline.children];
     if (!reduceMotion.matches) items.forEach((item, index) => item.animate(
       [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }],
       { duration: 340, delay: Math.min(index, 6) * 45, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }));
@@ -241,6 +242,8 @@
     }));
     const region = byId("history-region");
     region.append(new Option("All regions", ""), ...H.regions.map(item => new Option(item.label, item.id)));
+    if (!regionById[filters.region]) filters.region = "";
+    region.value = filters.region;
     region.addEventListener("change", () => { filters.region = region.value; renderHistory(); });
     if (!eraById[filters.era]) filters.era = "";
     drawMap();

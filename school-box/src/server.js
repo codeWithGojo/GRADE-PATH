@@ -227,7 +227,7 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
   /* Student page and the two shared engines from the web app. Nothing is fetched from the internet. */
   const csp = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
   app.use((request, response, next) => { if (!request.path.startsWith("/api/")) response.set("Content-Security-Policy", csp); next(); });
-  for (const name of ["bank.js", "cbt.js"]) app.get("/lib/" + name, (request, response) => response.sendFile(basename(sharedPath(name)), { root: dirname(sharedPath(name)) })); // root: works in folders like .apps too
+  for (const name of ["bank.js", "cbt.js", "motion-lib.js", "motion-ui.js"]) app.get("/lib/" + name, (request, response) => response.sendFile(basename(sharedPath(name)), { root: dirname(sharedPath(name)) })); // root: works in folders like .apps too
   app.use(express.static(fileURLToPath(new URL("../public/", import.meta.url)), { index: "index.html", maxAge: 0 }));
 
   app.use((request, response) => response.status(404).json({ error: "Not found." }));

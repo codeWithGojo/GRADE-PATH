@@ -59,9 +59,9 @@
     const current = state.exams[active];
     byId("jamb-mock").hidden = active !== "JAMB";
     const info = C.examInsights(current || { subjects: [] }, active);
-    const mark = active === "JAMB" ? (info.fullMock ? info.total + " / 400" : "Enter four mock scores")
-      : info.mean === null ? "No mock scores yet" : info.mean.toFixed(1) + " / 100";
-    byId("exam-mock").textContent = mark;
+    const mark = active === "JAMB" ? (info.fullMock ? info.total + " / 400" : "")
+      : info.mean === null ? "" : info.mean.toFixed(1) + " / 100";
+    byId("exam-mock").textContent = mark; byId("exam-mock").hidden = !mark;
     const days = current?.date ? C.daysBetween(C.localDay(), current.date) : null;
     const date = days === null ? "" : " · " + C.dateText(current.date) + (days > 0 ? " · " + days + " days to go" : days === 0 ? " · Exam today" : " · Exam date passed");
     byId("exam-trend").replaceChildren(...state.attempts.filter(a => a.exam === active).slice(0, 5).map(a => {
@@ -76,7 +76,7 @@
       ? (info.total >= goal ? " · Mock meets your " + goal + " target" : " · " + (goal - info.total) + " points below your target") : "";
     byId("exam-mock-detail").textContent = info.fullMock ? "Total of four entered mock marks" + progress + date
       : active === "JAMB" ? info.marks.length + " of 4 mock marks entered" + date
-        : info.marks.length ? "Average across " + info.marks.length + " marked subject(s)" + date
+        : info.marks.length ? "Average of " + info.marks.length + (info.marks.length === 1 ? " subject" : " subjects") + date
           : "Add mock marks to see subject strengths" + date + ".";
 
     const marked = [...info.marks].sort((a, b) => b.score - a.score);
@@ -93,7 +93,7 @@
         signal, targetNote, subject.topic
       ].filter(Boolean).join(" · "),
       clickButton("Plan revision", () => addRevisionTask(subject), "quiet"));
-    }), "Save your subject plan to see a revision breakdown.");
+    }), "Save your subject plan to see what to revise first.");
 
     const set = new Set([...prepOptions(active), ...state.questions.filter(question => question.exams.includes(active)).map(question => question.subject).filter(Boolean)]);
     for (const name of current?.subjects.map(subject => subject.name) || []) set.add(name);

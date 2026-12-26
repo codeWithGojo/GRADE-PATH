@@ -59,7 +59,23 @@
   }
   /* How many new things are on a page, shown beside its name. */
   const count = (id, n) => { if ((counts[id] || 0) !== n) { counts[id] = n; if (items.length) drawMenu(); } };
-  function closeMenu() { $("sb-app").classList.remove("open"); $("sb-menu").setAttribute("aria-expanded", "false"); }
+  /* On a phone the bar at the top opens into the whole menu. The page keeps the bar's room, so it doesn't jump underneath. */
+  const Motion = window.GradePathMotion;
+  let bar = 0;
+  function openMenu() {
+    const app = $("sb-app"), rail = document.querySelector(".sb-rail");
+    if (!app.classList.contains("closing")) bar = rail.offsetHeight;
+    app.classList.remove("closing"); app.classList.add("open"); app.style.paddingTop = bar + "px"; $("sb-menu").setAttribute("aria-expanded", "true");
+    Motion?.unfold(rail, bar);
+  }
+  function closeMenu() {
+    const app = $("sb-app"), wasOpen = app.classList.contains("open");
+    app.classList.remove("open"); $("sb-menu").setAttribute("aria-expanded", "false");
+    if (!wasOpen) return;
+    app.classList.add("closing");
+    const out = Motion?.unfold(document.querySelector(".sb-rail"), bar, true), shut = () => { app.classList.remove("closing"); if (!app.classList.contains("open")) app.style.paddingTop = ""; };
+    if (out) out.then(shut); else shut();
+  }
 
   /* ---------- opening a page ---------- */
   function only(id) {
@@ -98,7 +114,9 @@
       calm();
       if (mine !== turn) return; // a later page was opened while this one loaded
       panel.replaceChildren(next); panel.removeAttribute("aria-busy");
+      if (moved) Motion?.page(next);
     }
+    if (item.in && moved) Motion?.page($(item.in));
     /* A heading that only repeats the page's title is kept for nobody to see. */
     for (const part of $("schools").children) if (!part.hidden && !part.classList.contains("sb-off")) { const first = [...part.querySelectorAll("h2, h3")].find(e => e.getClientRects().length); if (first) first.classList.toggle("sr-only", first.textContent.trim() === item.label); }
     if (focus) { $("sb-title").focus({ preventScroll: true }); window.scrollTo(0, 0); }
@@ -106,7 +124,7 @@
   window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (id === "main") return; if (school && id !== open) show(id, { focus: true }); });
   $("sb-brand").addEventListener("click", event => { event.preventDefault(); show("today", { focus: true }); });
   $("sb-nav").addEventListener("click", event => { const a = event.target.closest("a"); if (a && a.hash.slice(1) === open) { event.preventDefault(); show(open, { focus: true }); } });
-  $("sb-menu").addEventListener("click", () => $("sb-menu").setAttribute("aria-expanded", String($("sb-app").classList.toggle("open"))));
+  $("sb-menu").addEventListener("click", () => ($("sb-app").classList.contains("open") ? closeMenu : openMenu)());
   document.addEventListener("keydown", event => { if (event.key === "Escape" && $("sb-app").classList.contains("open")) { closeMenu(); $("sb-menu").focus(); } });
 
   /* Called by school-ops-ui.js once it knows the person's roles. Same shape as the kit's tabs. */
@@ -141,7 +159,7 @@
     const dark = document.documentElement.dataset.theme === "dark", colour = d && Brand.shades(d.colour, dark);
     for (const [key, value] of [["--brand", colour?.accent], ["--brand-ink", colour?.ink]]) value ? document.documentElement.style.setProperty(key, value) : document.documentElement.style.removeProperty(key);
     brand.replaceChildren(d ? Brand.badge(d) : h("img", { src: "/favicon.svg", alt: "", width: 34, height: 34 }), h("div", {}, h("strong", {}, name || "GradePath"), h("span", {}, "School Box")));
-    brand.setAttribute("aria-label", (name || "GradePath") + ", School Box. Go to " + (find("today") ? "Today" : "the first page"));
+    brand.title = "Go to " + (find("today") ? "Today" : "the first page");
     if (items.length) drawMenu();
   }
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });

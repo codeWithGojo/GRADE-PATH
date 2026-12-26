@@ -6,7 +6,7 @@
   const content = window.GradePathBankContent;
   const store = window.GradePathBankStore; // shared with the mock screen, so a loaded subject appears in both
   const questions = store.questions;
-  const query = { exam: "", year: "", subject: "", topic: "" };
+  const query = { exam: GP.chosen("exam"), year: Number(GP.chosen("year")) || "", subject: GP.chosen("subject"), topic: GP.chosen("topic") };
   const selects = { exam: "lib-exam", year: "lib-year", subject: "lib-subject", topic: "lib-topic" };
   const plural = { exam: "All exams", year: "All years", subject: "All subjects", topic: "All topics" };
 
@@ -23,9 +23,7 @@
       ? "<ol type=\"A\">" + q.options.map((option, index) => "<li" + (index === q.answer ? ' class="is-answer"' : "") + ">" + B.richHtml(option) + "</li>").join("") + "</ol><p><strong>Why:</strong> " + B.richHtml(q.explanation) + "</p>"
       : "<p><strong>Model answer:</strong> " + B.richHtml(q.modelAnswer) + "</p><p><strong>Marking points (" + B.totalMarks(q) + " marks)</strong></p><ul>" +
         q.markingPoints.map(point => "<li>" + B.escapeHtml(point.point) + " — " + point.marks + "</li>").join("") + "</ul>";
-    item.innerHTML = "<summary><span class=\"lib-stem\">" + B.richHtml(q.stem) + "</span><span class=\"lib-tags\"><span class=\"tag\">" + B.escapeHtml(q.topic) +
-      "</span><span class=\"tag\">" + (q.type === "objective" ? "Objective" : q.type === "theory" ? "Theory" : "Practical") + "</span><span class=\"source-label\">" + B.escapeHtml(B.sourceLabel(q.source)) +
-      "</span><span class=\"review-label\">" + B.escapeHtml(B.reviewLabel(q.review)) + "</span></span></summary>" +
+    item.innerHTML = "<summary><span class=\"lib-stem\">" + B.richHtml(q.stem) + "</span><span class=\"help\">" + [q.topic, q.type === "objective" ? "Objective" : q.type === "theory" ? "Theory" : "Practical", B.sourceLabel(q.source), B.reviewLabel(q.review)].filter(Boolean).map(B.escapeHtml).join(" · ") + "</span></summary>" +
       (passage ? "<p class=\"help\">" + B.escapeHtml(passage.title) + ": " + B.escapeHtml(passage.text) + "</p>" : "") +
       (q.image ? "<img class=\"cbt-figure\" loading=\"lazy\" alt=\"" + B.escapeHtml(q.image.alt) + "\" src=\"" + B.escapeHtml(q.image.src) + "\">" : "") + body;
     return item;
@@ -39,15 +37,15 @@
       byId(id).value = String(query[name]);
     }
     byId("lib-count").textContent = facets.count + (facets.count === 1 ? " question" : " questions");
-    byId("lib-questions").replaceChildren(...facets.questions.slice(0, 40).map(questionRow));
-    document.querySelector('[data-lib-mode="year"]').disabled = !query.year;
-    document.querySelector('[data-lib-mode="topic"]').disabled = !query.topic;
+    GP.showSome(byId("lib-questions"), facets.questions, questionRow, "No questions match these filters.");
+    GP.choose("library", query);
+    document.querySelector('[data-lib-mode="year"]').hidden = !query.year;
+    document.querySelector('[data-lib-mode="topic"]').hidden = !query.topic;
 
     const subject = query.subject || facets.subjects[0];
     const stats = F.topicStats(questions, { subject: query.subject || undefined, exam: query.exam || undefined });
     renderList("lib-hot", stats.slice(0, 6).map(stat => row(stat.topic,
-      stat.subject + " · in " + stat.paperCount + " of " + stat.totalPapers + " sample papers · last " + stat.lastYear,
-      ...(stat.hot ? [Object.assign(document.createElement("span"), { className: "tag hot", textContent: "Hot topic" })] : []))), "No dated questions for this selection.");
+      stat.subject + " · in " + stat.paperCount + " of " + stat.totalPapers + " sample papers · last " + stat.lastYear)), "No dated questions for this selection.");
 
     const strip = F.heatStrip(questions, { subject, exam: query.exam || undefined });
     const heat = byId("lib-heat");
@@ -90,5 +88,5 @@
     window.GradePathStartPractice({ ids: set.questions, minutes: set.minutes || 60, label });
   }));
 
-  onPage(current => { if (current === "library") { render(); store.packIndex().then(render); } });
+  onPage(current => { if (current === "library") { render(); store.packIndex().then(() => query.subject ? store.loadSubjects([query.subject]) : null).then(render); } });
 })();

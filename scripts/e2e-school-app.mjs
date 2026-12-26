@@ -31,7 +31,7 @@ try {
   for (const [width, dark] of [[360, true], [360, false], [768, false], [1024, true]]) {
     const m = await open(owner, "/school", { viewport: { width, height: 780 }, colorScheme: dark ? "dark" : "light" }); await ready(m); const list = await pages(m);
     for (const name of list) { await tab(m, name); await overflow(m, name + " at " + width + " px"); }
-    if (width === 360) { await m.locator("#sb-menu").click(); await shot(m, "menu-360-" + (dark ? "dark" : "light")); await m.keyboard.press("Escape"); assert.ok(!await m.locator("#sb-nav").isVisible()); } else await shot(m, "at-" + width);
+    if (width === 360) { await m.locator("#sb-menu").click(); await shot(m, "menu-360-" + (dark ? "dark" : "light")); await m.keyboard.press("Escape"); await m.locator("#sb-nav").waitFor({ state: "hidden" }); } else await shot(m, "at-" + width);
     await m.context().close();
   }
   step("every page fits 360, 768 and 1024 px");

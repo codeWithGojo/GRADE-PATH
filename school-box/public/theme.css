@@ -105,9 +105,13 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } legend { padding: 0
 /* Dialogs: a short fade and rise on open, instant on close, so nothing waits on motion */
 dialog { width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); overflow: auto; padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-2); }
 dialog::backdrop { background: var(--backdrop); }
-dialog[open] { animation: dialog-in var(--normal) var(--ease); }
+/* A dialog comes up and goes back down. It is closed at once for the code; only its picture stays, and can't be pressed. */
+dialog { opacity: 0; transform: translateY(12px) scale(.98); transition: opacity var(--normal) var(--ease), transform var(--normal) var(--ease), display var(--normal) allow-discrete, overlay var(--normal) allow-discrete; }
+dialog::backdrop { opacity: 0; transition: opacity var(--normal) var(--ease), display var(--normal) allow-discrete, overlay var(--normal) allow-discrete; }
+dialog[open], dialog[open]::backdrop { opacity: 1; transform: none; }
+dialog:not([open]), dialog:not([open])::backdrop { pointer-events: none; }
+@starting-style { dialog[open] { opacity: 0; transform: translateY(12px) scale(.98); } dialog[open]::backdrop { opacity: 0; } }
 dialog > * + * { margin-top: var(--space-4); }
-@keyframes dialog-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 @media (forced-colors: active) { .pill, .card, button { border: 1px solid; } .bar-fill { forced-color-adjust: none; } }
 @media print { :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #000; --ink-2: #000; --muted: #333; --line: #999; } .card { box-shadow: none; } }

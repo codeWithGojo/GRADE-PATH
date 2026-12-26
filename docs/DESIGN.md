@@ -12,7 +12,7 @@ One set of rules for GradePath Student, the parent page, School Box online and t
 - **Answers:** every save says it worked or why it didn't, beside its button. If that line is out of sight, the same words come up as a small message (`follow()`, `toast()`).
 - **Contacts:** phone numbers and emails are links (`phone()`, `email()`, `reach()`).
 - **Contrast:** at least 4.5 to 1 for text, light and dark. A state is always also written, never only coloured.
-- **Motion:** 150 to 300 ms, and none for people who ask their device for less.
+- **Motion:** 100 to 320 ms, and none for people who ask their device for less. One file decides it: `docs/MOTION.md`.
 
 ## How screens behave
 - One main button per screen. In an exam it is Next, and Submit on the last question.
