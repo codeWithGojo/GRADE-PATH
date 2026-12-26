@@ -1,6 +1,6 @@
 # GradePath Mobile
 
-The official GradePath app for Android and iPhone, in `mobile/`. It uses the same server, accounts and database as the website. It is **built and tested in a phone-sized browser, not yet on a real phone, and not published in any store.**
+The official GradePath app for Android and iPhone, in `mobile/`. It uses the same server, accounts and database as the website. It is **tested in a phone-sized browser and builds for Android and the iPhone simulator on GitHub. It has not run on a real phone and is not published in any store.**
 
 ## What each person gets
 
@@ -150,7 +150,7 @@ Faults these found, now fixed: a guest's practice was lost on restart; the app w
 ### Not tested
 
 - **Any real phone, the Android emulator or the iPhone simulator.** This computer has no Java, Android SDK or Mac. So these have been written but never run: secure storage, fingerprint and face lock, camera, opening and sharing downloads, reminders, the back button, `gradepath://` links and the splash screen.
-- The Gradle and Xcode builds themselves. The GitHub workflow will be their first run.
+- A signed release bundle (AAB) and an iPhone build for real phones: both need the owner's keys. The debug APK and the simulator app build on GitHub.
 - The live server, which doesn't have the changes yet. School accounts are also still off there.
 
 ## Known gaps
