@@ -124,7 +124,7 @@
     function add() {
       const made = items.slice(shown, shown + step).map(draw), left = items.length - (shown += made.length);
       host.append(...made);
-      if (left > 0) { button.textContent = "Show " + Math.min(step, left) + " more (" + left + " left)"; host.after(button); } else button.remove();
+      if (left > 0) { button.textContent = "Show " + Math.min(step, left) + " more (" + left + " left)"; if (!button.isConnected) host.after(button); } else button.remove();
       return made[0];
     }
     if (items.length) add();
@@ -250,7 +250,6 @@
       if (anchor.getAttribute("href") === "#" + current || dockGroup) anchor.setAttribute("aria-current", "page");
       else anchor.removeAttribute("aria-current");
     }
-    byId("breadcrumb").textContent = pageNames[current];
     document.title = landing ? "GradePath: school management, CBT exams and exam practice"
       : state.mode === "university" && (current === "overview" || current === "grades")
         ? "CGPA Calculator for Nigerian Universities (5.0 and 4.0) | GradePath"

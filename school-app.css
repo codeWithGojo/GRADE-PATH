@@ -6,7 +6,7 @@
   --brand: #1f4fd1; --brand-ink: #1a43b3;
 }
 :root[data-theme="dark"], :root[data-theme="dark"][data-mode] {
-  --accent: #3568e8; --accent-hover: #4a79ee; --accent-active: #1f4fd1; --accent-ink: #93b4ff; --accent-soft: #172a4d; --accent-soft-2: #213a68; --focus: #93b4ff;
+  --accent: #3568e8; --accent-hover: #2b5cdb; --accent-active: #1f4fd1; --accent-ink: #93b4ff; --accent-soft: #172a4d; --accent-soft-2: #213a68; --focus: #93b4ff;
   --brand: #7aa2ff; --brand-ink: #93b4ff;
 }
 body.sb { background: var(--bg); }

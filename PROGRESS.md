@@ -2,7 +2,15 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: animations throughout (25 Dec 2026)
+## Latest checkpoint: every screen audited and simplified (27 Dec 2026)
+- **Branch:** `feat/phase-30-simplify`, cut from `feat/phase-29-motion` (so it carries the animations too). Not merged, not live. No database change, no new dependency.
+- **Done:** `docs/UI_AUDIT.md` (page by page, priorities, what changed, what needs a decision); before and after pictures in `docs/ui-audit/`.
+- **Next step:** the owner's yes to merge to `main` (this and the animations together); the Windows apps then need 0.3.9.
+- **Checked:** 464 site and 95 Windows tests (2 skipped by default), lint, build, smoke, contrast, every browser script, the new `scripts/e2e-study.mjs` (with axe in light, dark, phone and computer), all screens at 1440, 1280, 1024, 768 and 390 px.
+- **Not checked:** real Safari and Firefox, a real low-cost phone, a screen reader used by a person.
+- **Open:** the four design decisions at the end of `docs/UI_AUDIT.md`.
+
+## Before that: animations throughout (25 Dec 2026)
 - **Branch:** `feat/phase-29-motion`, cut from `feat/phase-26-school-site`. Not merged, not live. No database change.
 - **Done:** page changes, card entrances, menus, dialogs, messages, hover and press, on Motion (the plain JavaScript edition of Framer Motion), in the study site, School management, Super Admin, the demo and the exam hall (`docs/MOTION.md`). Fixed on the way: closing the phone menu and opening it again at once could leave it empty.
 - **Next step:** the owner's yes to merge to `main`; the Windows apps need a new version (0.3.9) to carry it.

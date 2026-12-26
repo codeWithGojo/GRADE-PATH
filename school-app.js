@@ -159,7 +159,7 @@
     const dark = document.documentElement.dataset.theme === "dark", colour = d && Brand.shades(d.colour, dark);
     for (const [key, value] of [["--brand", colour?.accent], ["--brand-ink", colour?.ink]]) value ? document.documentElement.style.setProperty(key, value) : document.documentElement.style.removeProperty(key);
     brand.replaceChildren(d ? Brand.badge(d) : h("img", { src: "/favicon.svg", alt: "", width: 34, height: 34 }), h("div", {}, h("strong", {}, name || "GradePath"), h("span", {}, "School Box")));
-    brand.setAttribute("aria-label", (name || "GradePath") + ", School Box. Go to " + (find("today") ? "Today" : "the first page"));
+    brand.title = "Go to " + (find("today") ? "Today" : "the first page");
     if (items.length) drawMenu();
   }
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });

@@ -18,7 +18,7 @@
 /* ---------- Nigerian History ---------- */
 .history-map-figure { margin: 0; display: grid; gap: 8px; }
 .history-map-figure figcaption { color: var(--chrome-muted); font-size: var(--text-xs); }
-#history-map { width: 100%; height: auto; max-height: 280px; display: block; overflow: visible; }
+#history-map { width: 100%; height: auto; max-height: 320px; display: block; overflow: visible; }
 .map-land { fill: #ffffff08; stroke: #ffffff2e; stroke-width: 1.2; stroke-dasharray: 3 5; }
 .map-river { fill: none; stroke: #f2f5fa; stroke-width: 3; stroke-linecap: round; opacity: .85; }
 .map-river.benue { stroke-width: 2.4; }
