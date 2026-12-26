@@ -149,12 +149,13 @@
 
   /* ---------- Formula library: formulas and laws under their topics ---------- */
   const formulas = document.getElementById("formulas"), sheet = document.getElementById("formula-sheet"), calculators = document.getElementById("formula-calculators"), tabs = document.getElementById("formula-views");
-  let list = null, chosen = "physics", mode = "formulas";
+  let list = null, chosen = GP.chosen("subject") || "physics", mode = ["laws", "calculators"].includes(GP.chosen("view")) ? GP.chosen("view") : "formulas", topic = GP.chosen("topic"), wanted = "";
+  const remember = () => GP.choose("formulas", { view: mode === "formulas" ? "" : mode, ...(mode === "calculators" ? {} : { subject: chosen, topic }) });
   function setMode(next) {
     mode = next;
     for (const b of tabs.children) b.setAttribute("aria-pressed", String(b.dataset.view === mode));
     calculators.hidden = mode !== "calculators"; sheet.hidden = !calculators.hidden;
-    if (!sheet.hidden) drawSheet();
+    if (sheet.hidden) remember(); else drawSheet();
   }
   async function drawSheet() {
     const want = mode;
@@ -164,19 +165,35 @@
       if (!options.some(s => s.slug === chosen)) chosen = options[0].slug;
       const slug = chosen, data = await load(slug);
       if (mode !== want || chosen !== slug) return;
-      const sections = data.sections.map(s => [s.title, s.topics.filter(t => t[want].length)]).filter(([, topics]) => topics.length);
-      sheet.replaceChildren(
-        h("label", { className: "field sheet-subject" }, "Subject", h("select", { onchange: event => { chosen = event.target.value; drawSheet(); } }, options.map(s => h("option", { value: s.slug, selected: s.slug === chosen }, s.name + " (" + s[want] + ")")))),
-        ...sections.map(([title, topics]) => h("section", { className: "sheet-section" }, h("h2", {}, title), h("div", { className: "sheet-grid" }, topics.map(t => h("article", { className: "card" }, h("h3", {}, t.title),
+      const holds = t => !wanted || [t.title, ...t[want].flat()].join(" ").toLowerCase().includes(wanted);
+      const all = topicsOf(data).filter(t => t[want].length);
+      const listed = h("nav", { className: "notes-list", "aria-label": data.subject + " topics" }), page = h("article", { className: "card note" });
+      /* One topic at a time, with the list beside it, as in the study notes. */
+      const drawTopics = () => {
+        const sections = data.sections.map(s => [s.title, s.topics.filter(t => t[want].length && holds(t))]).filter(([, topics]) => topics.length);
+        listed.replaceChildren(...(sections.length ? sections.map(([title, topics]) => h("section", {}, h("h2", {}, title), h("ul", {}, topics.map(t => h("li", {}, h("button", { type: "button", "aria-current": t.id === topic ? "true" : null, onclick: () => turn(t.id) }, h("span", {}, t.title))))))) : [h("p", { className: "empty" }, "Nothing in " + data.subject + " matches that.")]));
+      };
+      const drawPage = () => {
+        const at = all.findIndex(t => t.id === topic), t = all[at];
+        page.replaceChildren(h("header", {}, h("p", { className: "eyebrow" }, data.subject + " · Topic " + (at + 1) + " of " + all.length), h("h2", { tabIndex: -1 }, t.title)),
           h("dl", { className: want === "formulas" ? "note-formulas" : "note-laws" }, t[want].map(([a, b]) => h("div", {}, h("dt", {}, a), h("dd", {}, b)))),
-          button("Read the notes", () => openFrom(slug, t.id), "quiet")))))),
-        h("p", { className: "help" }, "Drafts written by GradePath. A teacher hasn't checked them yet."));
+          h("div", { className: "actions" }, button("Read the notes", () => openFrom(slug, t.id))),
+          h("div", { className: "note-turn" }, at ? button("← " + all[at - 1].title, () => turn(all[at - 1].id), "quiet") : h("span"), at < all.length - 1 ? button(all[at + 1].title + " →", () => turn(all[at + 1].id), "quiet") : null),
+          h("p", { className: "help" }, "Drafts written by GradePath. A teacher hasn't checked them yet."));
+      };
+      const turn = id => { topic = id; remember(); drawTopics(); drawPage(); page.scrollIntoView({ block: "start", behavior: reduceMotion.matches ? "auto" : "smooth" }); page.querySelector("h2").focus({ preventScroll: true }); };
+      if (!all.some(t => t.id === topic)) topic = all[0].id;
+      sheet.replaceChildren(h("div", { className: "notes-bar" },
+        h("label", { className: "field" }, "Subject", h("select", { onchange: event => { chosen = event.target.value; topic = ""; wanted = ""; drawSheet(); } }, options.map(s => h("option", { value: s.slug, selected: s.slug === chosen }, s.name)))),
+        h("label", { className: "field" }, "Find in " + data.subject, h("input", { type: "search", placeholder: "Formula, law or topic", value: wanted, oninput: event => { wanted = event.target.value.trim().toLowerCase(); drawTopics(); } }))),
+      h("div", { className: "notes-layout" }, listed, page));
+      remember(); drawTopics(); drawPage();
     } catch (error) { sheet.replaceChildren(problem(error, drawSheet)); }
   }
   if (formulas && sheet) {
-    for (const [id, label] of [["formulas", "Formulas by topic"], ["laws", "Laws and principles"], ["calculators", "Calculators"]]) tabs.append(h("button", { type: "button", "data-view": id, onclick: () => setMode(id) }, label));
+    for (const [id, label] of [["formulas", "Formulas"], ["laws", "Laws and principles"], ["calculators", "Calculators"]]) tabs.append(h("button", { type: "button", "data-view": id, onclick: () => setMode(id) }, label));
     let shown = false;
-    const open = () => { if (formulas.hidden || shown) return; shown = true; setMode("formulas"); };
+    const open = () => { if (formulas.hidden || shown) return; shown = true; setMode(mode); };
     new MutationObserver(open).observe(formulas, { attributes: true, attributeFilter: ["hidden"] });
     open();
   }

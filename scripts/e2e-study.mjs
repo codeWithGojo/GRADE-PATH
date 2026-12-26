@@ -39,6 +39,25 @@ const checks = {
   async "Study Pal shows no question box while it can't answer"() {
     const p = await open("/study-pal"); await p.locator("#tutor-closed").waitFor(); assert.equal(await p.locator("#tutor-question").isVisible(), false); await p.locator("#tutor-closed a").first().click(); assert.match(p.url(), /study-notes|notes/);
   },
+  async "the menu and the page both say Study Pal is coming soon"() {
+    const p = await open("/study-pal"); assert.match(await p.locator("#tutor-closed").innerText(), /Coming soon/); await p.locator("#workspace-navigation a[href='#tutor'] .nav-soon").waitFor();
+  },
+  async "Study Room shows one job at a time, and the address keeps it"() {
+    const p = await open("/study-room"), shown = () => p.locator("#study [role=tabpanel]:visible").evaluateAll(all => all.map(e => e.dataset.part)); assert.deepEqual(await shown(), ["plan"]);
+    await p.locator("#task-title").fill("Read chapter 2"); await p.getByRole("button", { name: "Add to plan" }).click(); await p.locator("#tasks").getByText("Read chapter 2").waitFor();
+    await p.getByRole("tab", { name: "Weekly plan" }).focus(); await p.keyboard.press("ArrowRight"); assert.deepEqual(await shown(), ["courses"]); assert.match(p.url(), /part=courses/);
+    await p.locator("#profile-code").fill("CSC201"); await p.getByRole("button", { name: "Save course" }).click(); await p.reload(); await p.locator("#profiles").getByText("CSC201").waitFor(); assert.deepEqual(await shown(), ["courses"]);
+    await p.getByRole("tab", { name: "Notes" }).click(); await p.locator("#note-title").fill("Week 1"); await p.locator("#note-text").fill("Loops repeat."); await p.getByRole("button", { name: "Save notes" }).click(); await p.locator("#notes").getByText("Week 1").waitFor();
+    const n = await open("/cgpa-calculator"); await n.locator("#grade-courses .course-units").first().fill("3"); await n.locator("#grade-courses .course-units").nth(1).fill("3"); await n.locator("#term-name").fill("One"); await n.getByRole("button", { name: "Save semester" }).click();
+    await n.evaluate(() => GP.go("overview")); await n.getByRole("link", { name: "Add an assessment date" }).click(); await n.locator("#profile-date").waitFor();
+  },
+  async "formulas show one topic at a time"() {
+    const p = await open("/formulas"), page = p.locator("#formula-sheet .note"); await page.waitFor(); assert.equal(await page.count(), 1); assert.ok(await p.evaluate(() => document.documentElement.scrollHeight) < 2500);
+    await p.locator("#formula-sheet .note-turn button").last().click(); const title = await page.locator("h2").innerText(); await p.reload(); await page.getByRole("heading", { name: title, exact: true }).waitFor();
+    await p.getByLabel(/^Find in/).fill("density"); assert.ok(await p.locator("#formula-sheet .notes-list button").count() < 10); await p.locator("#formula-sheet .notes-list button").first().click(); assert.match((await page.innerText()).toLowerCase(), /density/);
+    await p.getByRole("button", { name: "Calculators" }).click(); await p.locator("#formula-calculators").waitFor(); await p.reload(); await p.locator("#formula-calculators").waitFor();
+    await p.getByRole("button", { name: "Laws and principles" }).click(); await page.waitFor(); await p.locator("#formula-sheet select").selectOption({ index: 1 }); await page.waitFor();
+  },
   async "a page has one main button in view"() {
     const p = await open("/study-room"); for (const r of Routes.routes) { await p.evaluate(id => GP.go(id), r.page); await p.waitForTimeout(120);
       const n = await p.evaluate(() => [...document.querySelectorAll(".page:not([hidden]) :is(button, .button).primary")].filter(e => e.checkVisibility() && e.getBoundingClientRect().bottom < innerHeight).length); assert.ok(n <= 1, r.page + " has " + n); }

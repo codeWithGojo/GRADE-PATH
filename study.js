@@ -11,6 +11,25 @@
     exam ? question.exams?.includes(exam) : !question.exams?.length);
   const subjectKey = name => ["english language", "use of english"].includes(name.toLowerCase()) ? "english" : name.toLowerCase();
   const savedMessage = (stored, message) => stored ? message : "Added for this session. Export to keep the change.";
+  /* The room's four jobs, one at a time. The open one is in the address, so Refresh and Back keep it. */
+  const studyTabs = [...byId("study-tabs").children];
+  function showPart(id) {
+    const open = studyTabs.find(tab => tab.dataset.part === id) || studyTabs[0];
+    for (const tab of studyTabs) {
+      const on = tab === open; tab.setAttribute("aria-selected", String(on)); tab.tabIndex = on ? 0 : -1;
+      byId("study-" + tab.dataset.part).hidden = !on;
+    }
+    return open.dataset.part;
+  }
+  function openPart(id) { const part = showPart(id); GP.choose("study", { part: part === "plan" ? "" : part }); }
+  for (const tab of studyTabs) tab.addEventListener("click", () => openPart(tab.dataset.part));
+  byId("study-tabs").addEventListener("keydown", event => {
+    const at = studyTabs.indexOf(document.activeElement), last = studyTabs.length - 1;
+    const next = { ArrowRight: at === last ? 0 : at + 1, ArrowLeft: at ? at - 1 : last, Home: 0, End: last }[event.key];
+    if (at < 0 || next === undefined) return;
+    event.preventDefault(); studyTabs[next].focus(); openPart(studyTabs[next].dataset.part);
+  });
+  GP.onPage(current => { if (current === "study") showPart(GP.chosen("part")); });
   selectedWeek.value = C.weekStart();
   byId("task-date").value = C.localDay();
 
