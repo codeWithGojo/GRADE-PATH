@@ -1,4 +1,5 @@
-// The newest installers, read from the file electron-updater uses (latest.yml on GitHub Releases).
+// The newest installers, read from the file electron-updater uses (latest.yml on GitHub Releases), and the Android app,
+// read from android.json on its own release, which the Android release workflow writes last.
 // GradePath Student is for anyone. School Box (the exam server) needs the code the owner gives out: it is a server setting,
 // never in this repository, which is public. The releases page is public too, so the code decides who the website gives
 // School Box to; it doesn't lock the file itself. docs/DOWNLOADS.md
@@ -15,17 +16,36 @@ export function parseLatest(text) {
   return { version, size, url: RELEASES + "/download/school-box-v" + version + "/" + file };
 }
 
+/* The Android app keeps one release of its own, never marked latest, so the Windows apps' updates don't see it. */
+const ANDROID = RELEASES + "/download/gradepath-android/";
+export function parseAndroid(text) {
+  let found; try { found = JSON.parse(text); } catch { return null; }
+  const { version, size } = found || {};
+  if (typeof version !== "string" || !/^\d+\.\d+\.\d+$/.test(version) || !Number.isSafeInteger(size) || size <= 0) return null;
+  return { version, size, url: ANDROID + "GradePath-" + version + ".apk" };
+}
+
 const digest = value => createHash("sha256").update(value).digest();
 /* Published together, so the Student installer has the same version and folder. */
 const studentUrl = ({ url, version }) => url.slice(0, url.lastIndexOf("/") + 1) + "GradePath-Student-Setup-" + version + ".exe";
 
 export function createDownloads(fetcher, { now = () => Date.now(), code = "" } = {}) {
-  let latest = null, at = 0;
+  let latest = null, at = 0, phone = null, phoneAt = -Infinity;
   const api = {
     /* What the download page shows to everyone: no School Box address. */
     async list() {
-      const found = await api.schoolBox();
-      return { version: found.version, size: found.size, codeReady: Boolean(code), student: { url: studentUrl(found) } };
+      const [found, android] = await Promise.all([api.schoolBox(), api.android()]);
+      return { version: found.version, size: found.size, codeReady: Boolean(code), student: { url: studentUrl(found) }, android };
+    },
+    /* null until an Android version is published. A release that isn't there is remembered too; GitHub being down keeps the last answer. */
+    async android() {
+      if (now() - phoneAt < KEEP_MS) return phone;
+      try {
+        const response = await fetcher(ANDROID + "android.json", { signal: AbortSignal.timeout(8000) });
+        if (response.ok) { phone = parseAndroid(await response.text()) || phone; phoneAt = now(); }
+        else if (response.status === 404) { phone = null; phoneAt = now(); }
+      } catch { /* keep the last answer */ }
+      return phone;
     },
     async withCode(typed) {
       if (!code) throw new AppError(503, "School Box downloads aren't open yet. Please check back soon.");

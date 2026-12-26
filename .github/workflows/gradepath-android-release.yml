@@ -1,0 +1,106 @@
+name: GradePath Android release
+
+# Puts a signed Android app on the website's download page. To release: raise "version" in mobile/package.json, commit,
+# then push a tag such as android-v1.0.0 (it must match the version). Needs the signing secrets (docs/MOBILE_APP.md).
+# Every version goes on one release, gradepath-android. It is never marked latest: that belongs to the Windows apps, which update from it.
+on:
+  push:
+    tags: ["android-v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gradepath-android-release
+  cancel-in-progress: false
+
+env:
+  GRADEPATH_API: https://gradepath-theta.vercel.app
+  RELEASE: gradepath-android
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - name: Tag matches the app's version
+        run: |
+          version=$(node -p "require('./mobile/package.json').version")
+          [ "$GITHUB_REF_NAME" = "android-v$version" ] || { echo "Tag $GITHUB_REF_NAME does not match version $version in mobile/package.json."; exit 1; }
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - run: npm ci --ignore-scripts
+      - working-directory: mobile
+        run: npm ci && npm run typecheck && npm test
+      - name: Build and sign
+        working-directory: mobile
+        env:
+          KEYSTORE_BASE64: ${{ secrets.GRADEPATH_KEYSTORE_BASE64 }}
+          GRADEPATH_KEYSTORE_PASSWORD: ${{ secrets.GRADEPATH_KEYSTORE_PASSWORD }}
+          GRADEPATH_KEY_ALIAS: ${{ secrets.GRADEPATH_KEY_ALIAS || 'gradepath' }}
+          GRADEPATH_KEY_PASSWORD: ${{ secrets.GRADEPATH_KEY_PASSWORD || secrets.GRADEPATH_KEYSTORE_PASSWORD }}
+        run: |
+          [ -n "$KEYSTORE_BASE64" ] || { echo "The signing key isn't in GitHub's secrets yet. See “Sign the Android app” in docs/MOBILE_APP.md."; exit 1; }
+          export GRADEPATH_KEYSTORE="$RUNNER_TEMP/gradepath.keystore"
+          trap 'rm -f "$GRADEPATH_KEYSTORE"' EXIT
+          echo "$KEYSTORE_BASE64" | base64 -d > "$GRADEPATH_KEYSTORE"
+          chmod +x android/gradlew && npm run android:apk
+      # Phones refuse an update signed with a different key, so the new one is compared with the version now on the website.
+      - name: Check the signature and write android.json
+        run: |
+          mkdir -p out && cp mobile/android/app/build/outputs/apk/release/app-release.apk "out/GradePath-$VERSION.apk"
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$tools/apksigner" verify --print-certs "out/GradePath-$VERSION.apk" > certs.txt; cat certs.txt
+          if grep -q "CN=Android Debug" certs.txt; then echo "This is signed with a test key."; exit 1; fi
+          signer=$(sed -n 's/.*certificate SHA-256 digest: *\([0-9a-f]\{64\}\).*/\1/p' certs.txt | head -1)
+          [ -n "$signer" ] || { echo "The signature could not be read."; exit 1; }
+          code=$(curl -sSL -o before.json -w '%{http_code}' "https://github.com/$GITHUB_REPOSITORY/releases/download/$RELEASE/android.json")
+          if [ "$code" = 200 ]; then
+            [ "$(jq -r .signer before.json)" = "$signer" ] || { echo "This key isn't the one that signed the version on the website."; exit 1; }
+          elif [ "$code" != 404 ]; then echo "The version on the website could not be read ($code). Run this again."; exit 1; fi
+          jq -n --arg version "$VERSION" --arg signer "$signer" --arg sha256 "$(sha256sum "out/GradePath-$VERSION.apk" | cut -d' ' -f1)" --argjson size "$(stat -c %s "out/GradePath-$VERSION.apk")" \
+            '{version: $version, size: $size, sha256: $sha256, signer: $signer}' | tee out/android.json
+      - name: Let the emulator run fast
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: The app opens on Android
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          working-directory: mobile
+          script: bash scripts/opens.sh "../out/GradePath-$VERSION.apk"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: android-opened, path: mobile/test-output, if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v4
+        with: { name: GradePath-android, path: out, if-no-files-found: error }
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: GradePath-android, path: out }
+      # A published version is never replaced. android.json goes last, so the website never points at a file that isn't there.
+      - name: Publish
+        run: |
+          gh release view "$RELEASE" > /dev/null 2>&1 || gh release create "$RELEASE" --target "$GITHUB_SHA" --latest=false --title "GradePath for Android" --notes "The Android app. Download it from the website's download page."
+          version=$(jq -r .version out/android.json)
+          live=$(gh release download "$RELEASE" --pattern android.json --output - 2>/dev/null | jq -r .version || true)
+          if [ "$live" = "$version" ]; then echo "Version $version is already on the website. Raise the version in mobile/package.json."; exit 1; fi
+          gh release upload "$RELEASE" "out/GradePath-$version.apk" --clobber
+          gh release upload "$RELEASE" out/android.json --clobber

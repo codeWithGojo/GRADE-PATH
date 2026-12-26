@@ -4,7 +4,7 @@
   const { byId, status } = GP;
   /* Download page. The Student app is open to anyone; School Box's address is only sent back for the right code. */
   const safe = url => /^https:\/\/github\.com\/codeWithGojo\/GRADE-PATH\/releases\/download\//.test(url);
-  const student = byId("dl-student"), box = byId("dl-box");
+  const student = byId("dl-student"), android = byId("dl-android"), androidNote = byId("dl-android-note"), box = byId("dl-box");
   let asked = false, studentUrl = "";
   async function findApps() {
     asked = true;
@@ -14,7 +14,11 @@
       if (!response.ok || !safe(data.student?.url)) throw new Error();
       studentUrl = data.student.url;
       byId("dl-version").textContent = "Version " + data.version + " · 64-bit Windows 10 or 11";
-    } catch { asked = false; status("dl-student-status", "Couldn't reach the download just now. Check your internet, then press the button to try again.", "error"); }
+      const ready = safe(data.android?.url);
+      if (ready) android.href = data.android.url; else android.removeAttribute("href");
+      byId("dl-android-get").hidden = byId("dl-android-steps").hidden = !ready;
+      androidNote.textContent = ready ? "Version " + data.android.version + " · " + Math.max(1, Math.round(data.android.size / 1e6)) + " MB · Android 8 or newer. Free." : "The Android app isn't out yet. Until then, open your workspace in your phone's browser.";
+    } catch { asked = false; if (!android.href) androidNote.textContent = "Couldn't check for the Android app just now. Check your internet, then open this page again."; status("dl-student-status", "Couldn't reach the download just now. Check your internet, then press the button to try again.", "error"); }
   }
   student.addEventListener("click", async () => { if (!studentUrl) await findApps(); if (studentUrl) location.assign(studentUrl); });
   GP.onPage?.(page => { if (page === "download" && !asked && location.protocol !== "file:") findApps(); });

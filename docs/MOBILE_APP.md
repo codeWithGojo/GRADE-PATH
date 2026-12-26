@@ -89,6 +89,7 @@ On a computer with JDK 21 and the Android SDK (Android Studio brings both), with
 
 ```
 npm run android:debug     # APK to try: android/app/build/outputs/apk/debug/
+npm run android:apk       # signed APK for the website: android/app/build/outputs/apk/release/
 npm run android:bundle    # signed AAB for Google Play: android/app/build/outputs/bundle/release/
 ```
 
@@ -96,13 +97,15 @@ Or let GitHub do it: pushing the branch starts **GradePath Mobile** (`.github/wo
 
 ### Sign the Android app
 
+`npm run android:key` makes the key and the two GitHub secrets it needs, with no Java (`docs/DOWNLOADS.md`, "The Android app"). Or make one by hand:
+
 Make the key once and keep it and its passwords somewhere safe, outside the project. With Play App Signing a lost upload key can be reset, slowly.
 
 ```
 keytool -genkeypair -v -keystore gradepath-upload.keystore -alias gradepath -keyalg RSA -keysize 2048 -validity 10000
 ```
 
-Put these in `mobile/android/keystore.properties` (git ignores it): `storeFile`, `storePassword`, `keyAlias`, `keyPassword`. For GitHub, add the secrets `GRADEPATH_KEYSTORE_BASE64`, `GRADEPATH_KEYSTORE_PASSWORD`, `GRADEPATH_KEY_ALIAS`, `GRADEPATH_KEY_PASSWORD` and start the workflow by hand.
+Put these in `mobile/android/keystore.properties` (git ignores it): `storeFile`, `storePassword`, `keyAlias`, `keyPassword`. For GitHub, add the secrets `GRADEPATH_KEYSTORE_BASE64`, `GRADEPATH_KEYSTORE_PASSWORD`, `GRADEPATH_KEY_ALIAS`, `GRADEPATH_KEY_PASSWORD` (the last two only if they differ from `gradepath` and the keystore password) and start the workflow by hand.
 
 ## Build the iPhone app
 

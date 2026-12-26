@@ -52,5 +52,6 @@ declare const __API__: string;       // where GradePath is, "" for the same plac
 declare const __SITE__: string;      // the public website, for links people can open
 declare const __VERSION__: string;
 declare const __IOS_STORE__: string;
+declare const __FROM_WEBSITE__: boolean; // this copy is the APK on the website, so its updates are there and not in Google Play
 declare module "*.svg" { const url: string; export default url; }
 declare module "*.css";

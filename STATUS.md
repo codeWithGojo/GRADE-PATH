@@ -7,6 +7,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 
 | Item | Status | Where |
 |---|---|---|
+| Phase 33: Android app on the download page | Built on `feat/phase-33-android-download`; not merged. Shows "not out yet" until the owner's signing key is in GitHub and a version is published | `docs/DOWNLOADS.md` |
 | Phase 28: GradePath Mobile (Android and iPhone) | Built on `feat/phase-28-mobile` and tested in a browser; builds for Android and the iPhone simulator on GitHub; not tried on a phone; not live | `docs/MOBILE_APP.md` |
 | Phase 31: Study Room split, formulas by topic, Study Pal coming soon | Built and tested on `feat/phase-31-study-split`; not merged | `docs/UI_AUDIT.md` |
 | Phase 30: every screen audited and simplified | Live and released (0.3.9) since 26 Dec 2026 | `docs/UI_AUDIT.md` |

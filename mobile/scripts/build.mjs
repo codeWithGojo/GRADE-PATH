@@ -17,7 +17,7 @@ export async function buildApp({ web = false, watch = false } = {}) {
   const result = await build({
     entryPoints: { app: at("src/main.ts") }, outdir: out, bundle: true, format: "esm", target: ["chrome90", "safari15.4"], minify: !watch, sourcemap: web, metafile: true, logLevel: "warning", alias,
     loader: { ".woff": "file", ".woff2": "file", ".svg": "dataurl" }, assetNames: "fonts/[name]",
-    define: { __API__: JSON.stringify(web ? "" : site), __SITE__: JSON.stringify(site), __VERSION__: JSON.stringify(version), __IOS_STORE__: JSON.stringify(process.env.GRADEPATH_IOS_STORE || "") }
+    define: { __API__: JSON.stringify(web ? "" : site), __SITE__: JSON.stringify(site), __VERSION__: JSON.stringify(version), __IOS_STORE__: JSON.stringify(process.env.GRADEPATH_IOS_STORE || ""), __FROM_WEBSITE__: JSON.stringify(process.env.GRADEPATH_FROM_WEBSITE === "1") }
   });
   await cp(at("src/index.html"), out + "/index.html");
   for (const name of ["index", ...slugs()]) await writeFile(`${out}/notes/${name}.json`, JSON.stringify(notesFile(name)));

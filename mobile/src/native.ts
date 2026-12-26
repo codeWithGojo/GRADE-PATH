@@ -68,7 +68,7 @@ export const lightBar = (light: boolean) => quietly(StatusBar.setStyle({ style: 
 
 export const openWeb = (url: string) => native ? quietly(Browser.open({ url })) : Promise.resolve(void window.open(url, "_blank", "noopener"));
 export async function openStore() {
-  const url = platform === "ios" ? __IOS_STORE__ : "https://play.google.com/store/apps/details?id=com.gradepath.app";
+  const url = platform === "ios" ? __IOS_STORE__ : __FROM_WEBSITE__ ? __SITE__ + "/download" : "https://play.google.com/store/apps/details?id=com.gradepath.app";
   await openWeb(url || __SITE__);
 }
 
