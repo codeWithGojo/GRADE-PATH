@@ -2,6 +2,13 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
+## Launch readiness check (26 Dec 2026)
+- **Branch:** `feat/phase-31-study-split`. Notes only; no code, database or setting changed.
+- **Checked:** lint (316 files), build, 470 site tests, 95 Windows tests (2 skipped by default), no known faults in shipped packages, GitHub checks on `main`; live pages, and the live site opening offline in Edge.
+- **Verdict:** not ready to announce. A free student launch waits for: the privacy and terms pages (`feat/phase-32-legal-pages`, 4 details blank), an email key (password reset is off), longer backups (6 hours, no snapshots), and one real sign-in test. Schools and payments wait for more.
+- **Live state:** migration 29, 2 users, 0 schools, 0 payments; email, AI, payments and school accounts off; School Box download closed.
+- **Exact next step:** the owner fills in `legal/details.mjs` (registration, address, email, start date).
+
 ## Latest checkpoint: Study Room split, formulas by topic, Study Pal coming soon (26 Dec 2026)
 - **Branch:** `feat/phase-31-study-split`, with `main` @ `da15935` merged in. Merged (`main` = `8ac6874`) and live on the website since 26 Dec 2026. No database change.
 - **Done:** the owner's three choices from `docs/UI_AUDIT.md`. The notices test no longer fails when a random id holds "123".
