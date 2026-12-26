@@ -13,14 +13,14 @@ Automatic checks only: format, syllabus topic, four different options, answer ke
 | Economics | 115 | 0 | 37 | A 29, B 29, C 29, D 28 | easy 2, hard 55, medium 58 | application 20, calculation 43, concept 34, interpretation 2, knowledge 3, reasoning 13 | 17% |
 | Government | 403 | 0 | 1 | A 102, B 101, C 101, D 99 | easy 23, hard 60, medium 320 | application 55, calculation 1, concept 182, knowledge 142, reasoning 23 | 30% |
 | Literature in English | 276 | 0 | 0 | A 71, B 69, C 69, D 67 | easy 38, hard 39, medium 199 | application 20, concept 70, interpretation 91, knowledge 85, reasoning 10 | 30% |
-| Commerce | 76 | 0 | 13 | A 19, B 19, C 19, D 19 | easy 1, hard 16, medium 59 | application 26, calculation 15, concept 33, reasoning 2 | 22% |
-| Principles of Accounts | 76 | 0 | 42 | A 20, B 19, C 19, D 18 | hard 21, medium 55 | application 13, calculation 44, concept 16, knowledge 2, reasoning 1 | 13% |
-| Geography | 73 | 0 | 14 | A 19, B 18, C 18, D 18 | easy 13, hard 23, medium 37 | application 11, calculation 23, concept 1, interpretation 5, knowledge 30, reasoning 3 | 15% |
-| History | 67 | 0 | 0 | A 17, B 17, C 17, D 16 | easy 13, hard 4, medium 50 | application 13, concept 4, interpretation 1, knowledge 48, reasoning 1 | 30% |
+| Commerce | 126 | 0 | 26 | A 32, B 32, C 31, D 31 | easy 1, hard 66, medium 59 | application 47, calculation 28, concept 38, interpretation 1, knowledge 1, reasoning 11 | 19% |
+| Principles of Accounts | 128 | 0 | 70 | A 33, B 32, C 32, D 31 | hard 73, medium 55 | application 23, calculation 73, concept 20, interpretation 1, knowledge 4, reasoning 7 | 10% |
+| Geography | 126 | 0 | 23 | A 33, B 31, C 31, D 31 | easy 13, hard 76, medium 37 | application 23, calculation 34, concept 14, interpretation 11, knowledge 33, reasoning 11 | 19% |
+| History | 119 | 0 | 0 | A 30, B 30, C 30, D 29 | easy 13, hard 56, medium 50 | application 21, concept 27, interpretation 6, knowledge 52, reasoning 13 | 32% |
 | Christian Religious Studies | 368 | 0 | 0 | A 95, B 92, C 91, D 90 | easy 46, hard 14, medium 308 | application 26, concept 10, interpretation 80, knowledge 246, reasoning 6 | 27% |
-| Islamic Studies | 57 | 0 | 1 | A 15, B 14, C 14, D 14 | easy 10, hard 5, medium 42 | application 7, calculation 2, concept 7, interpretation 9, knowledge 32 | 33% |
+| Islamic Studies | 108 | 0 | 6 | A 28, B 27, C 27, D 26 | easy 10, hard 56, medium 42 | application 32, calculation 8, concept 12, interpretation 13, knowledge 40, reasoning 3 | 31% |
 | Computer Studies | 114 | 0 | 16 | A 29, B 29, C 28, D 28 | easy 10, hard 61, medium 43 | application 32, calculation 19, concept 24, interpretation 8, knowledge 22, reasoning 9 | 18% |
-| Home Economics | 62 | 0 | 4 | A 16, B 16, C 15, D 15 | easy 15, hard 13, medium 34 | application 19, calculation 4, concept 20, interpretation 1, knowledge 18 | 24% |
-| Physical and Health Education | 64 | 0 | 5 | A 16, B 16, C 16, D 16 | easy 17, hard 9, medium 38 | application 15, calculation 5, concept 18, interpretation 1, knowledge 25 | 23% |
-| Art | 53 | 0 | 0 | A 14, B 13, C 13, D 13 | easy 11, hard 9, medium 33 | application 9, concept 16, interpretation 3, knowledge 25 | 34% |
-| Music | 64 | 0 | 2 | A 16, B 16, C 16, D 16 | easy 15, hard 12, medium 37 | application 6, calculation 2, concept 12, interpretation 10, knowledge 34 | 16% |
+| Home Economics | 103 | 0 | 10 | A 27, B 26, C 25, D 25 | easy 15, hard 54, medium 34 | application 32, calculation 11, concept 30, interpretation 2, knowledge 19, reasoning 9 | 27% |
+| Physical and Health Education | 122 | 0 | 14 | A 31, B 31, C 30, D 30 | easy 17, hard 67, medium 38 | application 41, calculation 15, concept 26, interpretation 3, knowledge 34, reasoning 3 | 28% |
+| Art | 104 | 0 | 4 | A 27, B 26, C 26, D 25 | easy 11, hard 60, medium 33 | application 31, calculation 4, concept 28, interpretation 8, knowledge 32, reasoning 1 | 35% |
+| Music | 120 | 0 | 6 | A 30, B 30, C 30, D 30 | easy 15, hard 68, medium 37 | application 39, calculation 8, concept 16, interpretation 12, knowledge 41, reasoning 4 | 18% |

@@ -1,0 +1,1640 @@
+{
+ "subject": "Physical and Health Education",
+ "batch": 2,
+ "passages": {},
+ "questions": [
+  {
+   "id": "PHE-A1-0004",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-A1",
+   "topic": "Principles, scope and philosophy of physical education",
+   "subtopic": "History of physical education",
+   "question": "Physical education in ancient Athens differed from that in Sparta because Athens aimed at",
+   "options": {
+    "A": "balanced growth of mind and body",
+    "B": "training soldiers only",
+    "C": "keeping women away from all music",
+    "D": "earning money from the games"
+   },
+   "correct_answer": "A",
+   "explanation": "Athenians joined gymnastics with music, letters and philosophy. Sparta took boys from their homes for hard military training.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Compare ancient systems of physical education",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Principles, meaning, scope and philosophy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-A1-0005",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-A1",
+   "topic": "Principles, scope and philosophy of physical education",
+   "subtopic": "Principles of physical education",
+   "question": "A coach plans different training loads for two sprinters of the same age because one recovers more quickly than the other. The principle applied is",
+   "options": {
+    "A": "overload",
+    "B": "individual differences",
+    "C": "reversibility",
+    "D": "specificity"
+   },
+   "correct_answer": "B",
+   "explanation": "People differ in build, fitness and rate of recovery. Overload means working beyond the usual level, and reversibility means losing fitness when training stops.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply a biological principle",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Principles, meaning, scope and philosophy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-A2-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-A2",
+   "topic": "Philosophy and settings of health education",
+   "subtopic": "Health education",
+   "question": "Which activity belongs to school health services and not to health instruction?",
+   "options": {
+    "A": "A lesson on tooth decay",
+    "B": "A class debate on smoking",
+    "C": "Testing the pupils' eyesight",
+    "D": "A drawing test on the parts of the heart"
+   },
+   "correct_answer": "C",
+   "explanation": "Services include examination, first aid and referral. Instruction is planned teaching meant to improve knowledge and attitudes.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish health education from health instruction",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Philosophy, objectives and settings of Health (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B1-0004",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B1",
+   "topic": "Cells, tissues and systems",
+   "subtopic": "Cells and tissues",
+   "question": "Tissue that is made up mainly of strong white fibres and joins muscle to bone is",
+   "options": {
+    "A": "ligament",
+    "B": "tendon",
+    "C": "cartilage",
+    "D": "epithelium"
+   },
+   "correct_answer": "B",
+   "explanation": "A ligament joins bone to bone. Cartilage is smooth and covers the ends of bones, and epithelium lines surfaces.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a tissue with its function",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Cells, Tissues and Systems (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B2-0004",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B2",
+   "topic": "Skeletal system",
+   "subtopic": "Skeletal system",
+   "question": "The normal numbers of cervical, thoracic, lumbar, sacral and coccygeal vertebrae are 7, 12, 5, 5 and 4. How many of the 33 can move separately, since the sacral and coccygeal bones are joined together?",
+   "options": {
+    "A": "19",
+    "B": "24",
+    "C": "28",
+    "D": "29"
+   },
+   "correct_answer": "B",
+   "explanation": "Only the cervical, thoracic and lumbar bones are separate: 7 + 12 + 5 = 24. The sacrum and the coccyx are each formed of joined bones.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Classify the vertebrae",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Skeletal system (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "7+12+5"
+   }
+  },
+  {
+   "id": "PHE-B2-0005",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B2",
+   "topic": "Skeletal system",
+   "subtopic": "Joints",
+   "question": "Turning the head from side to side as if to say \"no\" takes place chiefly at a",
+   "options": {
+    "A": "hinge joint",
+    "B": "ball and socket joint",
+    "C": "fixed joint",
+    "D": "pivot joint"
+   },
+   "correct_answer": "D",
+   "explanation": "The atlas turns round a peg on the axis at the top of the neck. A hinge joint, as at the elbow, allows movement in one plane only.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a movement to a joint",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Skeletal system (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B2-0006",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B2",
+   "topic": "Skeletal system",
+   "subtopic": "Movements",
+   "question": "A swimmer lifts a straight arm sideways away from the body until it is level with the shoulder. The movement at the shoulder is",
+   "options": {
+    "A": "adduction",
+    "B": "flexion",
+    "C": "abduction",
+    "D": "pronation"
+   },
+   "correct_answer": "C",
+   "explanation": "Abduction is movement away from the midline of the body. Adduction brings the limb back towards it, and pronation turns the palm down.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Analyse a movement",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Skeletal system (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B3-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B3",
+   "topic": "Muscular system",
+   "subtopic": "Muscular system",
+   "question": "When a footballer straightens the knee to kick, the quadriceps contract. The muscles that must relax at the same time are the",
+   "options": {
+    "A": "deltoids",
+    "B": "triceps",
+    "C": "pectorals",
+    "D": "hamstrings"
+   },
+   "correct_answer": "D",
+   "explanation": "The hamstrings at the back of the thigh bend the knee, so they work against the quadriceps. Such pairs are called antagonists.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify antagonistic muscles",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Muscular System (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B3-0004",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B3",
+   "topic": "Muscular system",
+   "subtopic": "Muscle fibres",
+   "question": "A marathon runner is likely to have a high proportion of slow-twitch fibres because these fibres",
+   "options": {
+    "A": "contract with the greatest speed",
+    "B": "resist fatigue and use oxygen well",
+    "C": "work without any blood supply",
+    "D": "grow larger than all others"
+   },
+   "correct_answer": "B",
+   "explanation": "Slow-twitch fibres have many mitochondria and a rich blood supply. Fast-twitch fibres suit sprinters and weightlifters, but they tire quickly.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Relate muscle fibre type to performance",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Muscular System (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B4-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B4",
+   "topic": "Nervous system and sense organs",
+   "subtopic": "Sense organs",
+   "question": "A gymnast keeps balance during a somersault partly by signals from fluid in the",
+   "options": {
+    "A": "cochlea of the ear",
+    "B": "retina of the eye",
+    "C": "eardrum",
+    "D": "semicircular canals of the ear"
+   },
+   "correct_answer": "D",
+   "explanation": "Movement of the fluid in the canals tells the brain that the head is turning. The cochlea is concerned with hearing.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Relate a sense organ to balance",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Nervous System and Sense organs (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B4-0004",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B4",
+   "topic": "Nervous system and sense organs",
+   "subtopic": "Nervous system",
+   "question": "Which is the correct path of a nerve impulse in a reflex action?",
+   "options": {
+    "A": "Receptor, motor neurone, spinal cord, sensory neurone, muscle",
+    "B": "Muscle, sensory neurone, spinal cord, motor neurone, receptor",
+    "C": "Receptor, sensory neurone, spinal cord, motor neurone, muscle",
+    "D": "Receptor, spinal cord, sensory neurone, muscle, motor neurone"
+   },
+   "correct_answer": "C",
+   "explanation": "A sensory neurone carries the message to the cord, and a motor neurone carries the order to the muscle. The brain is told after the action has begun.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Order the parts of a reflex arc",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Nervous System and Sense organs (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B5-0004",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B5",
+   "topic": "Circulatory system",
+   "subtopic": "Heart and circulation",
+   "question": "After months of endurance training, a student's resting pulse falls from 76 to 62 beats per minute. The best explanation is that the heart",
+   "options": {
+    "A": "pumps more blood with each beat",
+    "B": "has become weaker",
+    "C": "needs less oxygen because it is smaller",
+    "D": "receives fewer nerve signals from the legs"
+   },
+   "correct_answer": "A",
+   "explanation": "The trained heart is stronger and has a larger stroke volume. Fewer beats are therefore needed to send out the same amount of blood at rest.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Explain the effect of training on the heart",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Circulatory System (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B5-0005",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B5",
+   "topic": "Circulatory system",
+   "subtopic": "Heart and circulation",
+   "question": "An athlete's cardiac output during exercise is 21 litres per minute at a heart rate of 175 beats per minute. What is the stroke volume?",
+   "options": {
+    "A": "83 ml",
+    "B": "196 ml",
+    "C": "120 ml",
+    "D": "368 ml"
+   },
+   "correct_answer": "C",
+   "explanation": "Stroke volume = cardiac output ÷ heart rate = 21,000 ml ÷ 175 = 120 ml. The litres must first be changed to millilitres.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a stroke volume",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Circulatory System (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "21000/175"
+   }
+  },
+  {
+   "id": "PHE-B5-0006",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B5",
+   "topic": "Circulatory system",
+   "subtopic": "Blood groups",
+   "question": "In an emergency an injured player's blood group is not known. Red cells that can be given with the least risk belong to group",
+   "options": {
+    "A": "AB positive",
+    "B": "O negative",
+    "C": "A positive",
+    "D": "B negative"
+   },
+   "correct_answer": "B",
+   "explanation": "O negative cells carry no A, B or Rhesus D antigen for the player's antibodies to attack. A person who is AB positive can receive from all groups but should not give red cells to all.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply knowledge of blood groups",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Circulatory System (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B6-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B6",
+   "topic": "Respiratory system",
+   "subtopic": "Lung volumes",
+   "question": "During exercise a student breathes 30 times a minute and takes in 1.8 litres of air at each breath. At rest the student takes 15 breaths of 0.5 litre each. By how much is the volume breathed each minute greater during exercise?",
+   "options": {
+    "A": "54 litres",
+    "B": "46.5 litres",
+    "C": "7.5 litres",
+    "D": "61.5 litres"
+   },
+   "correct_answer": "B",
+   "explanation": "During exercise it is 30 × 1.8 = 54 litres and at rest 15 × 0.5 = 7.5 litres. The difference is 46.5 litres.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate minute ventilation",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Respiratory System (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "30*1.8-15*0.5"
+   }
+  },
+  {
+   "id": "PHE-B6-0004",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B6",
+   "topic": "Respiratory system",
+   "subtopic": "Oxygen debt",
+   "question": "A sprinter goes on breathing deeply for several minutes after a 200 m race chiefly in order to",
+   "options": {
+    "A": "cool the muscles with cold air",
+    "B": "build up more lactic acid",
+    "C": "lower the oxygen in the blood",
+    "D": "take in oxygen to clear lactic acid"
+   },
+   "correct_answer": "D",
+   "explanation": "The muscles worked partly without enough oxygen and built up lactic acid. The extra oxygen taken in afterwards repays the \"oxygen debt\".",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain oxygen debt",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Respiratory System (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B7-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B7",
+   "topic": "Excretory system",
+   "subtopic": "Excretory system",
+   "question": "Passing out faeces is not regarded as excretion because most of the material",
+   "options": {
+    "A": "was never produced by the body's cells",
+    "B": "contains no water",
+    "C": "comes from the kidneys",
+    "D": "is poisonous to the blood"
+   },
+   "correct_answer": "A",
+   "explanation": "Excretion is the removal of waste made by the cells, such as urea and carbon(IV) oxide. Undigested food has only passed through the gut, and its removal is egestion.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish between excretion and egestion",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Excretory System (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B8-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B8",
+   "topic": "Somatotypes and posture",
+   "subtopic": "Posture",
+   "question": "A student's upper back is rounded too much, so that the shoulders are bent forward. The fault is",
+   "options": {
+    "A": "kyphosis",
+    "B": "lordosis",
+    "C": "scoliosis",
+    "D": "flat foot"
+   },
+   "correct_answer": "A",
+   "explanation": "Lordosis is too deep a hollow in the lower back, and scoliosis is a sideways curve. Weak back muscles and bad sitting habits can lead to kyphosis.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a fault in posture",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Somatotypes and Posture (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-B8-0004",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-B8",
+   "topic": "Somatotypes and posture",
+   "subtopic": "Somatotypes",
+   "question": "A student has broad shoulders, a narrow waist and well-developed muscles. This body type, which suits sprinting and gymnastics, is",
+   "options": {
+    "A": "endomorph",
+    "B": "ectomorph",
+    "C": "mesomorph",
+    "D": "dysmorph"
+   },
+   "correct_answer": "C",
+   "explanation": "The mesomorph is muscular. The endomorph is round with more body fat, and the ectomorph is slender with long limbs.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose a sport for a body type",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Somatotypes and Posture (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-C1-0006",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C1",
+   "topic": "Track and field athletics",
+   "subtopic": "Track events",
+   "question": "In the 400 metres race, runners in the outer lanes start ahead of those in the inner lanes because",
+   "options": {
+    "A": "the outer runners are usually slower",
+    "B": "the outer lanes are longer round the bends",
+    "C": "the inner runners can see better",
+    "D": "the outer lanes are narrower"
+   },
+   "correct_answer": "B",
+   "explanation": "The stagger makes up for the greater length of the curves in the outer lanes. All the runners then cover exactly 400 metres.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the stagger in track events",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: athletics (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-C1-0007",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C1",
+   "topic": "Track and field athletics",
+   "subtopic": "Track events",
+   "question": "A runner completes the 1,500 metres in 4 minutes 10 seconds. What is the average speed?",
+   "options": {
+    "A": "3.7 m/s",
+    "B": "6.25 m/s",
+    "C": "5 m/s",
+    "D": "6 m/s"
+   },
+   "correct_answer": "D",
+   "explanation": "The time is 4 × 60 + 10 = 250 s, and 1,500 ÷ 250 = 6 m/s. Taking 4 minutes 10 seconds as 4.10 minutes gives a wrong answer.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate average speed in a race",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: athletics (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1500/250"
+   }
+  },
+  {
+   "id": "PHE-C1-0008",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C1",
+   "topic": "Track and field athletics",
+   "subtopic": "Relay races",
+   "question": "Four runners have best times of 11.2 s, 11.0 s, 10.8 s and 10.6 s for 100 m. Their team ran the 4 × 100 m relay in 41.9 s. By how much was the relay time less than the sum of their best times?",
+   "options": {
+    "A": "0.7 s",
+    "B": "2.3 s",
+    "C": "1.3 s",
+    "D": "1.7 s"
+   },
+   "correct_answer": "D",
+   "explanation": "The sum of the times is 43.6 s, and 43.6 - 41.9 = 1.7 s. Three of the runners receive the baton while they are already running, which saves time.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a relay time",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: athletics (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "11.2+11.0+10.8+10.6-41.9"
+   }
+  },
+  {
+   "id": "PHE-C1-0009",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C1",
+   "topic": "Track and field athletics",
+   "subtopic": "Jumps",
+   "question": "In a high jump competition, two athletes clear 1.85 m and fail at 1.88 m. Ada cleared 1.85 m at the first attempt and Bisi at the second. The winner is",
+   "options": {
+    "A": "Bisi, who made more attempts",
+    "B": "Ada, who had fewer failures at 1.85 m",
+    "C": "the one who is shorter",
+    "D": "the one who jumped last"
+   },
+   "correct_answer": "B",
+   "explanation": "When athletes tie, the one with the fewest failures at the last height cleared is placed first. If they are still equal, all failures in the competition are counted.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply the rules of high jump",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: athletics (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-C1-0010",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C1",
+   "topic": "Track and field athletics",
+   "subtopic": "Throws",
+   "question": "A shot-putter releases a long throw, but then walks out through the front half of the circle. The throw is",
+   "options": {
+    "A": "valid if it is a record",
+    "B": "measured with one metre taken off",
+    "C": "repeated without penalty",
+    "D": "a foul and is not measured"
+   },
+   "correct_answer": "D",
+   "explanation": "After the shot has landed, the athlete must leave by the rear half of the circle. Leaving by the front makes the trial a failure.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply the rules of throwing events",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: athletics (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-C1-0011",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C1",
+   "topic": "Track and field athletics",
+   "subtopic": "Combined events",
+   "question": "The number of events in the women's heptathlon is",
+   "options": {
+    "A": "7",
+    "B": "5",
+    "C": "8",
+    "D": "10"
+   },
+   "correct_answer": "A",
+   "explanation": "The heptathlon has 100 m hurdles, high jump, shot put, 200 m, long jump, javelin and 800 m. The decathlon for men has ten events.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Compare the combined events",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: athletics (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-C2-0005",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C2",
+   "topic": "Ball games",
+   "subtopic": "Football",
+   "question": "An attacker stands behind the last defender when a team-mate takes a throw-in and gives him the ball. The referee should",
+   "options": {
+    "A": "award an indirect free kick for offside",
+    "B": "allow play to go on",
+    "C": "award a penalty kick",
+    "D": "show the attacker a yellow card"
+   },
+   "correct_answer": "B",
+   "explanation": "There is no offside offence when the ball is received directly from a throw-in, a goal kick or a corner kick.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply the offside law",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Ball Games (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-C2-0006",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C2",
+   "topic": "Ball games",
+   "subtopic": "Volleyball",
+   "question": "In volleyball, the players of a team rotate clockwise by one position when the team",
+   "options": {
+    "A": "loses a rally",
+    "B": "scores a point from its own serve",
+    "C": "takes a time-out",
+    "D": "wins back the right to serve"
+   },
+   "correct_answer": "D",
+   "explanation": "Rotation follows a side-out, when the receiving team wins the rally. If the serving team wins, the same server goes on.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Apply the rules of rotation",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Ball Games (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-C2-0007",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C2",
+   "topic": "Ball games",
+   "subtopic": "Volleyball",
+   "question": "In the fifth set of a volleyball match the score is 15 – 14. The set",
+   "options": {
+    "A": "is won by the team with 15 points",
+    "B": "continues until one team has 25 points",
+    "C": "continues until one team leads by two points",
+    "D": "is decided by one more serve"
+   },
+   "correct_answer": "C",
+   "explanation": "The deciding set is played to 15 points, but a lead of two is needed. The first four sets are played to 25.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply the scoring system in volleyball",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Ball Games (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-C2-0008",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C2",
+   "topic": "Ball games",
+   "subtopic": "Basketball",
+   "question": "A team makes 9 three-point shots, 21 two-point shots and 14 of its 20 free throws. How many points does it score?",
+   "options": {
+    "A": "89",
+    "B": "83",
+    "C": "69",
+    "D": "97"
+   },
+   "correct_answer": "B",
+   "explanation": "The points are 9 × 3 + 21 × 2 + 14 = 27 + 42 + 14 = 83. Only free throws that go in are counted.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a score in basketball",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Ball Games (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "9*3+21*2+14"
+   }
+  },
+  {
+   "id": "PHE-C2-0009",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C2",
+   "topic": "Ball games",
+   "subtopic": "Handball",
+   "question": "In handball, a player who holds the ball may take at most",
+   "options": {
+    "A": "one step",
+    "B": "five steps",
+    "C": "seven steps",
+    "D": "three steps"
+   },
+   "correct_answer": "D",
+   "explanation": "After three steps the player must pass, shoot or bounce the ball. The ball may also be held for no more than three seconds.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Distinguish between ball games by their rules",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Ball Games (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-C2-0010",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C2",
+   "topic": "Ball games",
+   "subtopic": "Hockey",
+   "question": "A field hockey player hits the ball with the rounded back of the stick. The umpire should",
+   "options": {
+    "A": "allow play to go on",
+    "B": "award a free hit to the other team",
+    "C": "award a goal to the player's team",
+    "D": "order a scrum"
+   },
+   "correct_answer": "B",
+   "explanation": "The ball may be played only with the flat side or the edges of the stick. A scrum belongs to rugby.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "State a rule of hockey",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Ball Games (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-C3-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C3",
+   "topic": "Racket games",
+   "subtopic": "Tennis",
+   "question": "In a game of tennis the score is deuce. The server wins the next point and loses the one after it. The score is now",
+   "options": {
+    "A": "deuce",
+    "B": "advantage to the server",
+    "C": "advantage to the receiver",
+    "D": "game to the server"
+   },
+   "correct_answer": "A",
+   "explanation": "The server first gained the advantage, and the loss of the next point brought the score back to deuce. Two points in a row are needed to win.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret the score in tennis",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Racket Games (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-C3-0004",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C3",
+   "topic": "Racket games",
+   "subtopic": "Table tennis",
+   "question": "In a singles game of table tennis the score is 10 – 10. From this point each player serves",
+   "options": {
+    "A": "two points in turn",
+    "B": "five points in turn",
+    "C": "one point in turn",
+    "D": "until a point is lost"
+   },
+   "correct_answer": "C",
+   "explanation": "Service normally changes after every two points. At 10 – 10 it changes after each point, and play goes on until one player leads by two.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply the rules of service",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Racket Games (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-C3-0005",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-C3",
+   "topic": "Racket games",
+   "subtopic": "Badminton",
+   "question": "In badminton, a set that reaches 29 – 29 is won by the player who",
+   "options": {
+    "A": "leads by two points",
+    "B": "served first",
+    "C": "reaches 31 points",
+    "D": "scores the 30th point"
+   },
+   "correct_answer": "D",
+   "explanation": "A game is played to 21 points with a lead of two, but the limit is 30. At 29 – 29 the next point decides it.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Apply the scoring system of badminton",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Racket Games (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-D1-0004",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-D1",
+   "topic": "Food and nutrition",
+   "subtopic": "Food and nutrition",
+   "question": "Which meal is best for a footballer three hours before a match?",
+   "options": {
+    "A": "Fried yam with a large portion of fatty beef",
+    "B": "A new, very spicy dish and a fizzy drink",
+    "C": "Boiled rice with a little chicken and water",
+    "D": "Only a cup of black coffee"
+   },
+   "correct_answer": "C",
+   "explanation": "Carbohydrate fills the store of glycogen, and a meal low in fat leaves the stomach quickly. Fatty or strange food may cause discomfort.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Plan a meal for an athlete",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-D1-0005",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-D1",
+   "topic": "Food and nutrition",
+   "subtopic": "Food and nutrition",
+   "question": "Body mass index is mass in kilograms divided by the square of height in metres. Find the index of a student of mass 81 kg and height 1.80 m.",
+   "options": {
+    "A": "45",
+    "B": "22.5",
+    "C": "25",
+    "D": "28"
+   },
+   "correct_answer": "C",
+   "explanation": "1.80² = 3.24, and 81 ÷ 3.24 = 25. Dividing by the height without squaring it gives the wrong value of 45.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate body mass index",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "81/1.8**2"
+   }
+  },
+  {
+   "id": "PHE-D3-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-D3",
+   "topic": "Drugs",
+   "subtopic": "Drugs",
+   "question": "A boy with a headache takes six tablets at once, although the label says two, because he wants quick relief. This is best described as",
+   "options": {
+    "A": "drug misuse",
+    "B": "drug addiction",
+    "C": "doping",
+    "D": "immunization"
+   },
+   "correct_answer": "A",
+   "explanation": "He used a proper drug for its purpose but in the wrong amount. Abuse is the use of a drug for a non-medical effect, and doping is use to improve performance in sport.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish between misuse and abuse of drugs",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Drugs (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-D3-0004",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-D3",
+   "topic": "Drugs",
+   "subtopic": "Drugs in sport",
+   "question": "An athlete takes a diuretic shortly before the weigh-in for a boxing match. The aim is most likely to",
+   "options": {
+    "A": "build larger muscles",
+    "B": "lose body water and make the weight",
+    "C": "raise the heart rate",
+    "D": "hide the pain of an injury"
+   },
+   "correct_answer": "B",
+   "explanation": "A diuretic makes the kidneys pass more water. It is banned because it can also hide other drugs in the urine, and it may cause dangerous dehydration.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a banned drug with its effect",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Drugs (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-E1-0004",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-E1",
+   "topic": "Physical fitness",
+   "subtopic": "Principles of training",
+   "question": "A student who runs 2 km daily increases the distance by a small amount every week. The training principle shown is",
+   "options": {
+    "A": "reversibility",
+    "B": "specificity",
+    "C": "progression",
+    "D": "warming down"
+   },
+   "correct_answer": "C",
+   "explanation": "The load is raised step by step so that the body can adapt. A sudden, large increase would invite injury.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply the principle of progression",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Physical fitness (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-E1-0005",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-E1",
+   "topic": "Physical fitness",
+   "subtopic": "Training methods",
+   "question": "A runner does eight runs of 200 m with a two-minute walk after each. This is",
+   "options": {
+    "A": "interval training",
+    "B": "continuous training",
+    "C": "plyometrics",
+    "D": "isometric training"
+   },
+   "correct_answer": "A",
+   "explanation": "Hard work is broken up by planned periods of recovery. In continuous training the runner goes on for a long time at a steady pace without rest.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish between training methods",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Physical fitness (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-E1-0006",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-E1",
+   "topic": "Physical fitness",
+   "subtopic": "Fitness tests",
+   "question": "A student sits with legs straight and reaches forward as far as possible along a box. The test measures",
+   "options": {
+    "A": "flexibility",
+    "B": "agility",
+    "C": "cardiovascular endurance",
+    "D": "power"
+   },
+   "correct_answer": "A",
+   "explanation": "The sit-and-reach test shows the range of movement at the hips and lower back. The shuttle run measures agility and the 12-minute run endurance.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a test with a component of fitness",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Physical fitness (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-E1-0007",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-E1",
+   "topic": "Physical fitness",
+   "subtopic": "Training zones",
+   "question": "By the rule of 220 minus age, what is 60% of the maximum heart rate of a 45-year-old teacher?",
+   "options": {
+    "A": "132 beats per minute",
+    "B": "105 beats per minute",
+    "C": "175 beats per minute",
+    "D": "88 beats per minute"
+   },
+   "correct_answer": "B",
+   "explanation": "The maximum is 220 - 45 = 175, and 60% of 175 is 105. Taking 60% of 220 leaves out the effect of age.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a training heart rate zone",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Physical fitness (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.6*(220-45)"
+   }
+  },
+  {
+   "id": "PHE-F1-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-F1",
+   "topic": "Recreation and leisure",
+   "subtopic": "Recreation",
+   "question": "A group of students camps in a forest reserve at the weekend for pleasure. This is best classed as",
+   "options": {
+    "A": "a competitive sport",
+    "B": "outdoor recreation",
+    "C": "physiotherapy",
+    "D": "military training"
+   },
+   "correct_answer": "B",
+   "explanation": "The activity is chosen freely, in leisure time and in the open air. No prize or fixed programme is needed for it to be recreation.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Classify a recreational activity",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Recreation and leisure (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-F2-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-F2",
+   "topic": "Dance",
+   "subtopic": "Dance",
+   "question": "The Bata dance, performed to the double-headed drum of the same name, belongs mainly to the",
+   "options": {
+    "A": "Tiv",
+    "B": "Ibibio",
+    "C": "Kanuri",
+    "D": "Yoruba"
+   },
+   "correct_answer": "D",
+   "explanation": "Bata is linked with the worship of Sango. The Swange dance belongs to the Tiv.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Match a Nigerian dance with its people",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Dance (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-G1-0004",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-G1",
+   "topic": "First aid",
+   "subtopic": "First aid",
+   "question": "A swimmer has been taken from a pool and is not breathing. After checking for danger and calling for help, the first aider should",
+   "options": {
+    "A": "begin resuscitation at once",
+    "B": "give a warm drink",
+    "C": "put the swimmer to sleep on one side",
+    "D": "rub the feet with oil"
+   },
+   "correct_answer": "A",
+   "explanation": "The brain is damaged within a few minutes without oxygen. Nothing should be given by mouth, and the recovery position is only for a person who is breathing.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Put first aid steps in order",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: First Aid (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-G1-0005",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-G1",
+   "topic": "First aid",
+   "subtopic": "First aid",
+   "question": "Ice is placed on a newly sprained ankle mainly because cold",
+   "options": {
+    "A": "narrows blood vessels and limits swelling",
+    "B": "widens blood vessels and speeds healing",
+    "C": "joins the torn ligament",
+    "D": "makes the muscle contract harder"
+   },
+   "correct_answer": "A",
+   "explanation": "Less blood and fluid leak into the injured part, and pain is reduced. The ice is wrapped in cloth so that it does not harm the skin.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Apply the RICE procedure",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: First Aid (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-G1-0006",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-G1",
+   "topic": "First aid",
+   "subtopic": "Injuries",
+   "question": "After a fall a player's shoulder looks out of shape, and the end of the arm bone has moved out of its socket. The injury is",
+   "options": {
+    "A": "a strain",
+    "B": "a dislocation",
+    "C": "a cramp",
+    "D": "a bruise"
+   },
+   "correct_answer": "B",
+   "explanation": "The bone has left its normal place in the joint. A strain is a torn or stretched muscle or tendon. The first aider should support the arm and not try to push the bone back.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish between a strain and a dislocation",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: First Aid (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-G2-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-G2",
+   "topic": "Safety education",
+   "subtopic": "Safety education",
+   "question": "A teacher finds broken glass in the long jump pit ten minutes before a lesson. The best action is to",
+   "options": {
+    "A": "warn the pupils to jump carefully",
+    "B": "let only the best jumpers use it",
+    "C": "close the pit until it has been cleared",
+    "D": "move the take-off board back"
+   },
+   "correct_answer": "C",
+   "explanation": "A hazard should be removed before anyone is exposed to it. Warnings leave the danger in place.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge a safety measure",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Safety Education (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-H1-0002",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-H1",
+   "topic": "National and institutional sports competitions",
+   "subtopic": "National competitions",
+   "question": "The first National Sports Festival of Nigeria was held in 1973 in",
+   "options": {
+    "A": "Kaduna",
+    "B": "Benin City",
+    "C": "Lagos",
+    "D": "Port Harcourt"
+   },
+   "correct_answer": "C",
+   "explanation": "The festival was started after the Civil War to promote unity and discover young talent. Lagos was then the federal capital.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Trace the history of the National Sports Festival",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Sports competitions at national level (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-H3-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-H3",
+   "topic": "International competitions and governing bodies",
+   "subtopic": "International competitions",
+   "question": "The five rings of the Olympic flag stand for the",
+   "options": {
+    "A": "first five sports of the Games",
+    "B": "five founders of the Games",
+    "C": "five days of the ancient Games",
+    "D": "union of the five parts of the world"
+   },
+   "correct_answer": "D",
+   "explanation": "The rings are linked to show the meeting of athletes from all the inhabited continents. Pierre de Coubertin designed the symbol in 1913.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Interpret a symbol of the Olympic Games",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: International sports competitions (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-H3-0004",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-H3",
+   "topic": "International competitions and governing bodies",
+   "subtopic": "International competitions",
+   "question": "Nigeria's first Olympic gold medal in an individual event was won in 1996 in the long jump by",
+   "options": {
+    "A": "Mary Onyali",
+    "B": "Blessing Okagbare",
+    "C": "Chioma Ajunwa",
+    "D": "Falilat Ogunkoya"
+   },
+   "correct_answer": "C",
+   "explanation": "She jumped 7.12 m in Atlanta. The football team also won gold at the same Games, but that was a team event.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Identify an achievement of Nigerian athletes",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: International sports competitions (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-I1-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-I1",
+   "topic": "Disability and adapted physical activities",
+   "subtopic": "Adapted activities",
+   "question": "Which change would best allow a student who uses a wheelchair to play volleyball with classmates who sit on the floor?",
+   "options": {
+    "A": "A heavier ball",
+    "B": "A higher net",
+    "C": "A silent referee",
+    "D": "A lower net and a smaller court"
+   },
+   "correct_answer": "D",
+   "explanation": "Sitting players cannot reach a normal net or cover a full court. The rules are changed as little as is needed so that all can take part.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Adapt an activity for a disability",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Meaning and types of disability (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-J1-0004",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-J1",
+   "topic": "Personal and community health",
+   "subtopic": "Personal health",
+   "question": "Tooth decay begins when bacteria in the mouth change sugar into",
+   "options": {
+    "A": "acid that attacks the enamel",
+    "B": "calcium that hardens the enamel",
+    "C": "an alkali that softens the gums",
+    "D": "oxygen that dries the tooth"
+   },
+   "correct_answer": "A",
+   "explanation": "The acid slowly dissolves the hard outer layer. Brushing removes the plaque in which the bacteria live, and fluoride makes the enamel more resistant.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the cause of tooth decay",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Personal Health (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-J1-0005",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-J1",
+   "topic": "Personal and community health",
+   "subtopic": "Community health",
+   "question": "A village has a pit latrine halfway up a slope. A new well should be dug",
+   "options": {
+    "A": "just below the latrine",
+    "B": "5 metres to the side of the latrine",
+    "C": "in the lowest part of the slope below the latrine",
+    "D": "higher up the slope, more than 30 metres away"
+   },
+   "correct_answer": "D",
+   "explanation": "Ground water moves down the slope and may carry germs from the latrine. The well should be on higher ground and at a good distance.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the siting of a well",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Personal Health (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-K1-0004",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-K1",
+   "topic": "Communicable and non-communicable diseases",
+   "subtopic": "Communicable diseases",
+   "question": "A child who is given injections of ready-made antibodies after a snake bite or a dirty wound has",
+   "options": {
+    "A": "passive artificial immunity",
+    "B": "active artificial immunity",
+    "C": "active natural immunity",
+    "D": "inborn natural immunity"
+   },
+   "correct_answer": "A",
+   "explanation": "The child's own body has not made the antibodies, so protection is quick but short. A vaccine leads the body to make its own antibodies, which is active immunity.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish between types of immunity",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Communicable diseases (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-K1-0005",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-K1",
+   "topic": "Communicable and non-communicable diseases",
+   "subtopic": "Communicable diseases",
+   "question": "Which disease can be controlled by filtering and boiling drinking water?",
+   "options": {
+    "A": "Guinea worm disease",
+    "B": "River blindness",
+    "C": "Tuberculosis",
+    "D": "Tetanus"
+   },
+   "correct_answer": "A",
+   "explanation": "The larva lives in small water fleas, which a cloth filter removes. River blindness is spread by the blackfly, tuberculosis through the air and tetanus through wounds.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a disease with its mode of spread",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Communicable diseases (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHE-K1-0006",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-K1",
+   "topic": "Communicable and non-communicable diseases",
+   "subtopic": "Genetics and health",
+   "question": "A man of genotype AS marries a woman of genotype AA. What is the chance that a child of theirs will carry the genotype AS?",
+   "options": {
+    "A": "25%",
+    "B": "75%",
+    "C": "50%",
+    "D": "100%"
+   },
+   "correct_answer": "C",
+   "explanation": "The possible children are AA, AA, AS and AS, so half are expected to be AS. None can be SS, because the mother gives only A.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the chance of a genotype",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Communicable diseases (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2/4*100"
+   }
+  },
+  {
+   "id": "PHE-L1-0003",
+   "subject": "Physical and Health Education",
+   "topic_code": "PHE-L1",
+   "topic": "Family life, sexuality education and family planning",
+   "subtopic": "Reproductive health",
+   "question": "A woman has a regular cycle of 30 days. Ovulation usually takes place about 14 days before the next period. If her period began on 3 May, she is expected to ovulate on about",
+   "options": {
+    "A": "19 May",
+    "B": "17 May",
+    "C": "14 May",
+    "D": "2 June"
+   },
+   "correct_answer": "A",
+   "explanation": "The next period is due 30 days after 3 May, which is 2 June. Fourteen days before this is 19 May. Counting 14 days from the start is right only for a 28-day cycle.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Explain the menstrual cycle",
+   "syllabus_reference": "JAMB 2027 Physical and Health Education syllabus: Human sexuality education (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}
