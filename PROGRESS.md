@@ -2,7 +2,15 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: every screen audited and simplified (27 Dec 2026)
+## Latest checkpoint: GradePath Mobile for Android and iPhone (26 Dec 2026)
+- **Branch:** `feat/phase-28-mobile`, cut from `main` @ `397f76a`, worked on in `.claude/worktrees/mobile`. Pushed 26 Dec, not merged, not live. No database change.
+- **Done:** the app in `mobile/` (Capacitor, TypeScript) for students, teachers, the school office, parents and invigilators; token sign-in, sign out everywhere and app versions on the server; Android and iPhone projects, icons, signing setup and a GitHub build workflow. Everything, with its limits: `docs/MOBILE_APP.md`.
+- **Checked:** 466 site tests, lint, build; in `mobile/`, type check, 9 unit tests, 13 journeys, and every screen at 320 and 360 px, light and dark.
+- **Not checked:** GitHub builds the debug APK and the iPhone simulator app; no signed AAB or iPhone build for real phones yet. Camera, fingerprint lock, secure storage, reminders and downloads have never run on a phone.
+- **Exact next step:** the owner tries the APK (GitHub Actions, GradePath Mobile, Artifacts) on a real phone; fix what that finds. The live server needs this branch before the app can sign in there.
+- **Open questions:** is `com.gradepath.app` the right app id (it can't change after the first upload)? A public privacy page is needed for both stores. Should push notifications be built (database change, plus Firebase and Apple keys)?
+
+## Earlier checkpoint: every screen audited and simplified (27 Dec 2026)
 - **Branch:** `feat/phase-30-simplify`, cut from `feat/phase-29-motion` (so it carries the animations too). Not merged, not live. No database change, no new dependency.
 - **Done:** `docs/UI_AUDIT.md` (page by page, priorities, what changed, what needs a decision); before and after pictures in `docs/ui-audit/`.
 - **Next step:** the owner's yes to merge to `main` (this and the animations together); the Windows apps then need 0.3.9.

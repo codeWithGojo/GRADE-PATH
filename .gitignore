@@ -15,3 +15,14 @@ dist/
 # Teacher review sheets (generated from the question bank)
 GradePath-Question-Bank/review-sheets/
 admin/public/
+
+# GradePath Mobile: built web files and release signing (never commit a keystore)
+mobile/www/
+mobile/test-output/
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+GoogleService-Info.plist
+*.apk
+*.aab
