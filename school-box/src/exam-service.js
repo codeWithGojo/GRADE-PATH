@@ -78,13 +78,16 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
     .onConflictDoUpdate({ target: meta.key, set: { value: JSON.stringify(value) } }).run();
 
   let outages = readMeta("outages") || [];
-  const bootAt = clock();
-  const lastBeat = readMeta("heartbeat");
-  if (Number.isFinite(lastBeat) && bootAt - lastBeat > OUTAGE_AFTER_MS) {
-    outages = [...outages, [lastBeat, bootAt]].slice(-100);
-    writeMeta("outages", outages);
+  /* Called when School Box opens and each time the exam server starts: the time since the last heartbeat wasn't exam time. */
+  function startClock() {
+    const now = clock(), lastBeat = readMeta("heartbeat");
+    if (Number.isFinite(lastBeat) && now - lastBeat > OUTAGE_AFTER_MS) {
+      outages = [...outages, [lastBeat, now]].slice(-100);
+      writeMeta("outages", outages);
+    }
+    writeMeta("heartbeat", now);
   }
-  writeMeta("heartbeat", bootAt);
+  startClock();
 
   function heartbeat() { writeMeta("heartbeat", clock()); }
 
@@ -432,6 +435,25 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
     return view(finish(row, CBT.submit(advance(parse(row.state), now, windowsFor(row, exam, now)), now), now), exam);
   }
 
+  const lateRecords = () => db.select({ detail: changeLog.detail }).from(changeLog).where(and(eq(changeLog.schoolId, schoolId), eq(changeLog.action, "answers.late"))).all().map(row => parse(row.detail));
+
+  /* Answers a device still held when its paper ended. They change no mark: the device's word is the only proof of when they were chosen.
+     What differs from the marked paper goes in the activity log, once, so a teacher can look into it. */
+  function lateAnswers(sessionId, studentId, list) {
+    const row = getSession(sessionId, studentId);
+    if (row.status !== "submitted") return { status: "active", late: 0 };
+    const state = parse(row.state), known = new Set(state.subjects.flatMap(subject => subject.questionIds)), late = {};
+    for (const item of (Array.isArray(list) ? list : []).slice(0, 400)) {
+      const { questionId, choice = null } = item || {};
+      if (known.has(questionId) && (choice === null || (Number.isInteger(choice) && choice >= 0 && choice <= 4)) && (state.answers[questionId] ?? null) !== choice) late[questionId] = choice;
+    }
+    const count = Object.keys(late).length, detail = { examId: row.examId, studentId, sessionId, count, answers: late };
+    // Sent again after a lost reply is already written down, and one paper can't fill the log.
+    const before = count ? lateRecords().filter(entry => entry.sessionId === sessionId) : [];
+    if (count && before.length < 5 && !before.some(entry => JSON.stringify(entry) === JSON.stringify(detail))) log(null, "answers.late", detail);
+    return { status: "submitted", late: count };
+  }
+
   /* ---------- Staff ---------- */
 
   function addStaff({ loginId, pin, name, role }) {
@@ -696,7 +718,8 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
   }
 
   function results(examId) {
-    const cache = {};
+    const cache = {}, late = new Map();
+    for (const entry of lateRecords()) if (entry.examId === examId) late.set(entry.studentId, Math.max(entry.count, late.get(entry.studentId) || 0));
     const rows = db.select({ studentId: sessions.studentId, score: sessions.score, maxScore: sessions.maxScore, state: sessions.state, name: students.name, loginId: students.loginId })
       .from(sessions).innerJoin(students, eq(students.id, sessions.studentId))
       .where(and(eq(sessions.examId, examId), eq(sessions.status, "submitted"))).all()
@@ -706,7 +729,7 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
     return rows.map(({ state, ...row }, i) => {
       if (i === 0 || rows[i - 1].score !== row.score) position = i + 1;
       const subjects = scorePaper(parse(state), cache).subjects.map(({ name, score, correct, answered, total }) => ({ name, score, correct, answered, total }));
-      return { ...row, position, subjects };
+      return { ...row, position, subjects, late: late.get(row.studentId) || 0 };
     });
   }
 
@@ -863,7 +886,7 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
 
   return {
     applyRoster, cloudQueue, markCloud, noteCloudAttempt, cloudCounts, failedUploads, retryFailedUploads, setting: readMeta, saveSetting: writeMeta, examOpen, log,
-    heartbeat, HEARTBEAT_MS, addQuestions, loadQuestionPack, addStudent, login, examsFor, createExam, setExamStatus, startSession, answer, submit, resetLogin, results, corrections, view, publicQuestion,
+    heartbeat, startClock, HEARTBEAT_MS, addQuestions, loadQuestionPack, addStudent, login, examsFor, createExam, setExamStatus, startSession, answer, submit, lateAnswers, resetLogin, results, corrections, view, publicQuestion,
     addStaff, listStaff, createStaff, resetStaffPin, setStaffDisabled, changeOwnPin, overview, studentProfile, staffLogin, staffCount, listAdmins, resetAdminPin, health, changes, allExams, openExam, subjectSummary, createExamFromBank, importQuestions, importStudents, resetPin, listStudents, pauseExam, resumeExam, pauseStudent, resumeStudent, extend, closeExam, reportActivity, liveView
   };
 }

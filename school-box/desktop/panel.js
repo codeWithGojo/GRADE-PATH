@@ -98,6 +98,17 @@
     try { const done = await window.box.restoreSchool(); if (done) { say("restore-status", done.name + " is back. Open School management to check it."); $("school-name").value = done.name; } } catch (error) { say("restore-status", clean(error), true); }
     b.disabled = false;
   });
+  $("restore-exams").addEventListener("click", async () => {
+    const b = $("restore-exams"); b.disabled = true; say("exam-restore-status", "");
+    try {
+      const done = await window.box.restoreExams();
+      if (done) {
+        render(done.state); loadAdmins().catch(() => {}); window.box.cloudStatus().then(renderCloud).catch(() => {});
+        say("exam-restore-status", "The exams from " + when(done.madeAt) + " are back. " + (done.writing ? "Start the exam server when students are ready: unfinished papers continue with the time they had left." : "Start the exam server to use them.") + (done.kept ? " What was here before is kept in " + done.kept : ""));
+      }
+    } catch (error) { say("exam-restore-status", clean(error), true); }
+    b.disabled = false;
+  });
   $("staff").addEventListener("click", () => act(async () => { await window.box.openStaff(); return window.box.status(); }, "server-status"));
   $("choose-backup").addEventListener("click", () => act(() => window.box.backup(true), "backup-status"));
   $("backup-now").addEventListener("click", () => act(() => window.box.backup(false), "backup-status"));

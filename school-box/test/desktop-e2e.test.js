@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -56,6 +56,26 @@ test("desktop app: first admin, server with address and QR, backup, stop", { ski
     await win.click("#nav a[data-view=backups]");
     await win.click("#choose-backup");
     await win.waitForFunction(() => document.querySelectorAll("#backup-list li").length === 1);
+    /* Put exams back: refused while the server runs, nothing on Cancel, and the exams are back after "Use this copy". */
+    const said = pattern => win.waitForFunction(source => new RegExp(source).test(document.getElementById("exam-restore-status").textContent), pattern);
+    await win.click("#restore-exams");
+    await said("Stop the exam server first");
+    const copy = join(usb, "GradePath backups", readdirSync(join(usb, "GradePath backups")).find(name => name.startsWith("gradepath-box-")));
+    await app.evaluate(({ dialog }, file) => { dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [file] }); dialog.showMessageBox = async (parent, options) => { globalThis.asked = options; return { response: globalThis.answer ?? 0 }; }; }, copy);
+    await win.click("#nav a[data-view=server]"); await win.click("#toggle");
+    await win.waitForFunction(() => /stopped/.test(document.getElementById("state").textContent));
+    await win.click("#nav a[data-view=backups]"); await win.click("#restore-exams:enabled");
+    await win.waitForSelector("#restore-exams:enabled");
+    assert.equal(await win.textContent("#exam-restore-status"), "", "Cancel changes nothing");
+    const asked = await app.evaluate(() => { globalThis.answer = 1; return globalThis.asked.message + "\n" + globalThis.asked.detail; });
+    console.log(asked);
+    assert.match(asked, /In the copy: 0 exams, 0 students, 0 papers handed in, 0 unfinished papers\./);
+    await win.click("#restore-exams");
+    await said("are back\\. .*kept in .*exam-copies");
+    if (process.env.SCHOOL_BOX_SHOT) await win.screenshot({ path: process.env.SCHOOL_BOX_SHOT });
+    await win.click("#nav a[data-view=server]"); await win.click("#toggle");
+    await win.waitForFunction(() => /running/.test(document.getElementById("state").textContent));
+    assert.equal((await signIn(newPin)).signedIn, true, "the admin in the copy can sign in");
     /* Theme: chosen in the panel, kept by the app, passed to the staff page. */
     await win.click("#nav a[data-view=settings]");
     await win.check("[data-panel=settings] input[value=dark]");
@@ -73,4 +93,23 @@ test("desktop app: first admin, server with address and QR, backup, stop", { ski
     await app.close();
     rmSync(userData, { recursive: true, force: true }); rmSync(usb, { recursive: true, force: true });
   }
+});
+
+test("exams that can't be read: School Box offers a backup when it opens", { skip: !run && "set SCHOOL_BOX_E2E=1 (needs a display)" }, async () => {
+  const root = resolve(fileURLToPath(new URL("..", import.meta.url))), userData = mkdtempSync(join(tmpdir(), "box-ud-")), stub = join(userData, "answers.cjs"), good = join(userData, "good.sqlite");
+  const { createController } = await import("../src/controller.js");
+  const box = createController({ databasePath: good, withQuestionPack: false, autoSync: false }); box.createAdmin({ loginId: "ADMIN-1", pin: "482916", name: "Mrs Okafor" });
+  const file = (await box.backupNow(join(userData, "usb"))).backup.last.file; await box.close();
+  writeFileSync(join(userData, "school-box.sqlite"), "x".repeat(20_000));
+  writeFileSync(stub, "const { dialog } = require('electron'); global.asked = []; dialog.showMessageBox = async (...all) => { global.asked.push(all.at(-1).message); return { response: 1 }; }; dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [" + JSON.stringify(file) + "] });");
+  const app = await electronLauncher.launch({ executablePath: require("electron"), args: ["-r", stub, "--no-sandbox", "--user-data-dir=" + userData, root], env: { ...process.env, PORT: "3927" } });
+  try {
+    const isPanel = page => page.url().endsWith("/panel.html");
+    const win = app.windows().find(isPanel) || await app.waitForEvent("window", { predicate: async page => { await page.waitForLoadState(); return isPanel(page); } });
+    await win.waitForFunction(() => /running/.test(document.getElementById("state").textContent));
+    assert.deepEqual(await app.evaluate(() => global.asked), ["The exams on this computer can't be read."]);
+    assert.equal(await win.isVisible("#admin-setup"), false, "the admin from the copy is there");
+    const kept = readdirSync(join(userData, "exam-copies"));
+    assert.equal(readFileSync(join(userData, "exam-copies", kept[0]), "utf8").startsWith("xxx"), true);
+  } finally { await app.close(); rmSync(userData, { recursive: true, force: true }); }
 });

@@ -44,7 +44,7 @@ export const staticFiles = new Map([
   ...["motion-lib", "motion-ui", "routes", "core", "catalog", "learn-core", "learn-content", "history-study", "history-extra", "history-peoples", "history-modern", "history-diagrams", "formulas-more", "languages-content", "learn", "landing", "account-lifecycle-ui", "app", "grades", "study", "exams", "ai-lab", "ai-lab-ui", "online", "school", "project-ideas", "projects", "experience", "appearance",
     "errors", "bank", "bank-jamb", "bank-content", "qbank", "frequency", "cbt", "cbt-ui", "library-ui", "practice-centre-core", "practice-centre-ui", "notes-ui", "retention", "quota", "schools", "schools-ui", "school-admin-ui", "academics-ui", "insights-ui", "platform-ui", "settings-ui", "university-ui", "parents-ui", "workspace-kit", "school-brand", "school-parts", "school-app", "school-start", "finance-ui", "accounting-ui", "people-ui", "support-ui", "approvals-ui", "programmes-ui", "documents-ui", "sheets", "import-ui", "finder", "trends-ui", "notices-ui", "school-setup-ui", "school-ops-ui", "plans-ui", "exam-screen", "jamb-ui", "student-ui", "centre-ui"].map(name => ["/" + name + ".js", name + ".js"]),
   ...["fraunces.woff2", "fraunces-italic.woff2", "inter.woff"].map(name => ["/vendor/fonts/" + name, "vendor/fonts/" + name]), ...["favicon.svg", "favicon.ico", "site.webmanifest", "brand/app-icon.svg", "brand/icon-192.png", "brand/icon-512.png", "brand/icon-maskable-512.png", "brand/apple-touch-icon.png"].map(name => ["/" + name, name]), ["/vendor/pdf.min.mjs", "vendor/pdf.min.mjs"],
-  ...["school-results", "school-report-card", "school-fees", "parent-phone", "cbt"].map(name => ["/brand/site/" + name + ".webp", "brand/site/" + name + ".webp"]),
+  ...["school-results", "school-report-card", "school-fees", "parent-phone", "cbt", "student", "mock-phone"].map(name => ["/brand/site/" + name + ".webp", "brand/site/" + name + ".webp"]),
   ["/vendor/pdf.worker.min.mjs", "vendor/pdf.worker.min.mjs"]
 ]);
 const contentTypes = { woff: "font/woff", woff2: "font/woff2", txt: "text/plain; charset=utf-8", xml: "application/xml; charset=utf-8", svg: "image/svg+xml", png: "image/png", webp: "image/webp", ico: "image/x-icon", webmanifest: "application/manifest+json", html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8", mjs: "text/javascript; charset=utf-8" };
@@ -246,6 +246,14 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       const raw = await body(request, 250_000), signature = request.headers["x-paystack-signature"];
       if (!await plans?.webhook(raw, signature)) await billing.webhook(raw, signature);
       json(response, 200, { received: true });
+      return;
+    }
+
+    /* Once a day, from the "crons" in vercel.json: reminders for school, organisation and centre plans that are ending. Each goes out once. */
+    if (pathname === "/api/jobs/daily" && method === "GET") {
+      const sent = /^Bearer (.{1,300})$/.exec(request.headers.authorization || "")?.[1] || "";
+      if (!config.jobSecret || !timingSafeEqual(Buffer.from(digest(sent), "hex"), Buffer.from(digest(config.jobSecret), "hex"))) throw new AppError(404, "Page not found.");
+      json(response, 200, { reminders: plans ? (await plans.remind()).sent : 0 });
       return;
     }
 

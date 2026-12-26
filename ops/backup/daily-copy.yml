@@ -1,0 +1,44 @@
+name: Daily copy of the GradePath database
+
+# This file does nothing here. It belongs in a separate PRIVATE repository, as .github/workflows/daily-copy.yml:
+# this repository is public, so anyone could download what it saves. Steps: docs/DATABASE_BACKUP_AND_RECOVERY.md.
+# A copy that can't be made, or doesn't read back exactly, fails the run, and GitHub emails the owner.
+on:
+  schedule:
+    - cron: "17 1 * * *" # 02:17 in Nigeria
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-copy
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Stop if this repository is public
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = "true" ] || { echo "::error::Make this repository private first."; exit 1; }
+      - uses: actions/checkout@v4
+        with: { repository: codeWithGojo/GRADE-PATH, ref: main, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - run: npm ci --ignore-scripts
+      - name: Copy, lock and check
+        env:
+          BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+          GRADEPATH_BACKUP_PUBLIC_KEY: ${{ vars.GRADEPATH_BACKUP_PUBLIC_KEY }}
+        run: npm run -s backup -- save --out "$RUNNER_TEMP/copy"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gradepath-db-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/copy/*.gpbackup
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 35

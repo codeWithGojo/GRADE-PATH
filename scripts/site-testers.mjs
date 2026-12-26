@@ -38,7 +38,7 @@ async function visitor(name, options, goal) {
     await audit(page, name + " " + label, problems);
     if (out) await page.screenshot({ path: join(out, name + "-" + label + ".png") });
   };
-  try { await page.goto(base + "/"); await page.locator("#landing-heading").waitFor(); await page.waitForTimeout(300); await look("home"); await goal(page, look); console.log("✓ " + name); }
+  try { await page.goto(base + "/"); await page.locator("#landing-heading").waitFor(); await page.waitForTimeout(300); assert.match(await page.title(), /^GradePath: free JAMB/); await look("home"); await goal(page, look); console.log("✓ " + name); }
   catch (error) { say("got stuck: " + error.message.split("\n").slice(0, 3).join(" ")); if (out) await page.screenshot({ path: join(out, name + "-stuck.png") }); }
   await context.close();
 }
@@ -47,8 +47,8 @@ const sample = page => page.locator(".quiz-options button, #quiz-options button,
 
 await Promise.all([
   visitor("Nadia, school owner, desktop", { viewport: { width: 1440, height: 900 } }, async (page, look) => {
-    await page.locator("#lp-drop summary").click(); await page.locator("#lp-drop a", { hasText: "Fees and records" }).click();
-    await page.waitForTimeout(900); assert.ok(await page.locator("#lp-office-title").isVisible());
+    await page.locator(".lp-header a", { hasText: "For schools" }).click();
+    await page.waitForTimeout(900); assert.ok(await page.locator("#lp-schools").getByText("Not open yet.").isVisible()); await look("schools");
     await page.locator(".lp-header a", { hasText: "Download apps" }).click(); await page.waitForTimeout(900);
     await page.getByRole("link", { name: "Enter your code" }).click(); await heading(page, "Download GradePath");
     await page.locator("#dl-code").fill("wrong"); await page.keyboard.press("Enter"); await page.getByText("That code isn't right").waitFor();
@@ -60,13 +60,13 @@ await Promise.all([
     const focused = () => page.evaluate(() => { const n = document.activeElement, s = getComputedStyle(n), r = n.getBoundingClientRect(); return { text: n.textContent.trim().slice(0, 40), ring: s.outlineStyle !== "none" || s.boxShadow !== "none", seen: r.width > 0 && r.bottom > 0 && r.top < innerHeight }; });
     const names = [];
     for (let i = 0; i < 14; i++) { await page.keyboard.press("Tab"); let f = await focused(); for (let wait = 0; !f.seen && wait < 12; wait++) { await page.waitForTimeout(100); f = await focused(); } /* the page scrolls smoothly */ names.push(f.text); assert.ok(f.ring, "no focus ring on " + f.text); assert.ok(f.seen, "focus is off screen on " + f.text); }
-    assert.ok(names.includes("Features") && names.includes("Get the apps"), names.join(" | "));
+    assert.ok(names.includes("Features") && names.includes("Try a JAMB mock"), names.join(" | "));
     await page.locator("#lp-drop summary").focus(); await page.keyboard.press("Enter"); assert.ok(await page.locator("#lp-drop").evaluate(n => n.open));
     await page.keyboard.press("Escape"); assert.equal(await page.locator("#lp-drop").evaluate(n => n.open), false);
-    await page.locator("#lp-faq summary").first().focus(); await page.keyboard.press("Enter"); await page.getByText("only need to be on the same Wi-Fi").waitFor(); await look("questions");
+    await page.locator("#lp-faq summary").first().focus(); await page.keyboard.press("Enter"); await page.getByText("you don't need an account").first().waitFor(); await look("questions");
   }),
   visitor("Ines, parent, small laptop", { viewport: { width: 1024, height: 700 } }, async (page, look) => {
-    await page.getByRole("link", { name: "See what parents see" }).click(); await page.waitForURL("**/demo/parent"); await page.waitForTimeout(500); assert.match(await page.locator("body").innerText(), /sample data/i); await look("demo");
+    await page.locator("#lp-paths").getByRole("link", { name: "See what parents see" }).click(); await page.waitForURL("**/demo/parent"); await page.waitForTimeout(500); assert.match(await page.locator("body").innerText(), /sample data/i); await look("demo");
   }),
   visitor("Tom, JSS 3, iPhone SE", device("iPhone SE"), async (page, look) => {
     await page.locator("#lp-menu").tap(); await page.locator("#lp-links a", { hasText: "Exam practice" }).tap(); await page.waitForTimeout(900);

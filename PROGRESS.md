@@ -2,7 +2,7 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: hard questions towards the 20,000 (26 Dec 2026)
+## Before that: hard questions towards the 20,000 (26 Dec 2026)
 - **Branch:** `feat/phase-35-hard-questions`, cut from `cabfb8a` (`feat/phase-33-android-download`), in `.claude/worktrees/android`. Not pushed, not merged, not live. No database change.
 - **Goal (owner):** complete the bank, 800 in each of 25 subjects = 20,000, with more hard questions.
 - **Done, round 8:** 575 new questions, all hard: Islamic Studies 84, Economics 70, Geography 67, Physical and Health Education 65, Music 62, Biology 59, Commerce 58, Principles of Accounts 56, Chemistry 54. The bank now has 7,045 written (4,688 hard), 0 approved, 12,955 to write.
@@ -17,19 +17,69 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Exact next step:** round 9, starting with the subjects furthest behind: History 314, Physics 315, Agricultural Science 317, Computer Studies 319, Mathematics 321, Home Economics 329, Literature in English 330, Art 335, Principles of Accounts 357; then more in every subject. Write a sheet, `node scripts/qbank/compile.mjs <subject> <sheet.txt> --dry`, save it, `npm run qbank`, commit.
 - **Open questions:** who are the named teachers that approve questions? Nothing reaches the website until they do. French, Arabic, Hausa, Igbo and Yoruba need a fluent reviewer, and the set-book topics need the books.
 
+## Before that: a daily copy outside Neon (26 Dec 2026)
+- **Branch:** `feat/phase-39-outside-backups`, cut from `feat/phase-38-exam-restore`, with `main` @ `b5fab13` merged in, in `.claude/worktrees/audit`. Merged to `main` (`0e083eb`) on 26 Dec 2026 and live. No migration, and nothing was changed in Neon.
+- **Owner's decision:** keep copies outside Neon; no paid Neon plan.
+- **Done:** `npm run backup` (key, save, check, restore); a workflow and a read-only account in `ops/backup/`; `/api/jobs/daily` for plan reminders.
+- **Checked:** lint and build clean; site 479 of 479; School Box 111 of 114, 3 skipped by default. Every row compared after a restore; also run over a real connection with 60,000 accounts.
+- **Pull request:** https://github.com/codeWithGojo/GRADE-PATH/pull/31. Its portable Windows build failed because `school-box-portable.yml` never installed the web app's packages; already so on `main`, unnoticed because it runs only on pull requests that touch School Box. Fixed on the branch.
+- **Merge mistake, repaired:** `0e083eb` used the branch's own files and dropped the Dev Boyz links that had reached `main` a minute earlier. `fix/restore-dev-boyz` puts them back. Merge with `git merge`, never by reusing a branch's tree.
+- **Not checked:** a run on GitHub, against Neon, or Vercel's daily call.
+- **Exact next step:** the owner's setup in `docs/DATABASE_BACKUP_AND_RECOVERY.md`, once phases 36 to 39 are on `main`. Then phase 40, approval limits (new tables, migration 031 onwards).
+- **Open questions:** late answers, school data and AI companies, student photos, school prices and Paystack test keys.
+
+## Before that: putting an exam backup back (26 Dec 2026)
+- **Branch:** `feat/phase-38-exam-restore`, cut from `feat/phase-37-exam-safety`, in `.claude/worktrees/audit`. Not pushed, not merged, not released. No database change.
+- **Done:** "Put exams back" under Backups in the School Box window; an offer to use a backup when the exams can't be read at start; exam time now stops while the exam server is stopped.
+- **Checked:** lint and build clean; site 472 of 472; School Box 111 of 114, and the 3 skipped by default passed when run with real windows (`SCHOOL_BOX_E2E=1`). Bad files, a full restore onto an empty second database and a failure in the last step are in `school-box/test/exam-restore.test.js`.
+- **Not checked:** a real spare computer, a real USB drive, the installed Windows app.
+- **Exact next step:** the owner asked to stop here. Next in the audit's plan is phase 39: a daily copy outside Neon, a restore check, a failure alert and a daily job for renewal reminders. It needs the owner's backup decision first.
+- **Open questions:** as below.
+
+## Before that: GradePath 3.0 audit, and exam answers kept safe (26 Dec 2026)
+- **Branch:** `feat/phase-37-exam-safety`, cut from `feat/phase-36-audit` (audit only), cut from `main` @ `0002ab1`, in `.claude/worktrees/audit`. Not pushed, not merged, not released. No database change.
+- **Done:** `docs/GRADEPATH_3_AUDIT.md`: what the "GradePath 3.0" brief asks for against the code, and the order of work. School Box no longer loses answers to a pause, a hurried Submit or a restarted exam server; answers that arrive after time runs out are recorded, and the student and teacher are told; the backup folder is remembered after a restart. `npm run lint` checks several files at a time.
+- **Checked:** lint and build clean; site 472 of 472; School Box 103 of 105, 2 skipped by default. `startup.test.js` missed its 15-second limit once with every suite running together; it passed alone and in a full School Box run by itself. Each fault was reproduced in a browser first and has a test in `school-box/test/answer-safety.test.js`.
+- **Not checked:** a real hall, a real phone, an installed Windows app. The browser part of that test is skipped where Playwright isn't installed, GitHub included.
+- **Exact next step:** phase 38, putting an exam backup back from the School Box window. The fixes reach schools only with a new Windows version (0.3.10), when the owner asks for it.
+- **Open questions:** the five under "The owner decides" in the audit. Migration 030 is taken by `feat/phase-27-nigeria-discovered`, so new ones start at 031.
+
+## Checkpoint: final year projects lead to Dev Boyz (26 Dec 2026)
+- **Branch:** `feat/phase-40-dev-boyz-projects`, cut from `main` @ `b5fab13`, in `.claude/worktrees/devboyz`. Merged to `main` (`82bba00`) on 26 Dec 2026. No database change.
+- **Done:** every idea on Final Year Projects has "Get help with this", and a card under the tracker leads to Dev Boyz for the student's own project or more topics. The title fills in the form at `dev-boyz.vercel.app/projects.html?topic=`; nothing is sent until the student sends it on WhatsApp.
+- **Checked:** lint, 472 tests, build, the study browser checks, 1280, 390 (dark) and 320 px, and the live Dev Boyz form opening with the topic filled in.
+- **Exact next step:** the owner's yes to merge to `main`.
+- **Remember:** if the Dev Boyz site changes address or its form's `topic` setting, change `HELP` in `projects.js` and the two links in `index.html`. The Windows apps carry this from their next version.
+
+## Before that: the home page leads with students (26 Dec 2026)
+- **Branch:** `feat/phase-34-students-first`, cut from `feat/phase-31-study-split`. Merged to `main` with the owner's yes on 26 Dec 2026, which puts it on the website. No database change.
+- **Done:** students first in the headline, pictures, menu, questions and search text; the CBT, results, fees and parents sections for schools are now one section marked "Not open yet". What to change when schools can sign up: `docs/LANDING_SECTIONS.md`.
+- **Checked:** on the merge with the Android download page: lint, build, 472 site and 95 Windows tests (2 skipped by default), smoke (24 pages), all eight visitors; before it, pictures at 1440 and 390 px.
+- **Not checked:** real Safari and Firefox, a real phone. The Windows apps carry the old page until their next version.
+- **After release:** live (`main` = `6af8a87`), GitHub's checks passed; 5 live pages at 1280 and 390 px had no errors. The browser tab still showed the old school title, set in `app.js`; fixed on the branch, all checks passed, not merged.
+- **Exact next step:** the owner's yes to push the tab title fix. The Windows apps carry the new page from their next version.
+- **Also done:** the For schools page now says School Box isn't open for download yet. The exam server start test timed out once in the full run on a busy PC, then passed three times alone.
+- **Open:** the "Open School Box online" button on that page leads to a "not open yet" page; the owner chose to keep it.
+
+## Launch readiness check (26 Dec 2026)
+- **Branch:** `feat/phase-31-study-split`. Notes only; no code, database or setting changed.
+- **Checked:** lint (316 files), build, 470 site tests, 95 Windows tests (2 skipped by default), no known faults in shipped packages, GitHub checks on `main`; live pages, and the live site opening offline in Edge.
+- **Verdict:** not ready to announce. A free student launch waits for: the privacy and terms pages (`feat/phase-32-legal-pages`, 4 details blank), an email key (password reset is off), longer backups (6 hours, no snapshots), and one real sign-in test. Schools and payments wait for more.
+- **Live state:** migration 29, 2 users, 0 schools, 0 payments; email, AI, payments and school accounts off; School Box download closed.
+- **Owner's decisions (26 Dec 2026):** the home page leads with students until schools can sign up; the privacy and terms pages wait.
+
 ## Before that: the Android app on the download page (26 Dec 2026)
-- **Branch:** `feat/phase-33-android-download`, cut from `main` @ `8ac6874`, in `.claude/worktrees/android`. Merged (`main` = `0002ab1`) and live since 26 Dec 2026. No database change.
+- **Branch:** `feat/phase-33-android-download`, cut from `main` @ `8ac6874`, in `.claude/worktrees/android`. Merged (`main` = `0002ab1`) on 26 Dec 2026. No database change.
 - **Done:** `/download` offers the Android app with install steps, and says it isn't out yet until a version is published; the home page points phones there. A release workflow (`gradepath-android-release.yml`, tag `android-v1.0.0`) that signs, checks and publishes the APK; `npm run android:key` makes the owner's signing key. The website copy of the app updates from `/download` instead of Google Play. Steps: `docs/DOWNLOADS.md`.
 - **Checked:** the full site tests, lint, build, smoke, eight visitors (one downloads the APK from a pretend release); in `mobile/`, types, unit tests and the update and offline journeys; the key script with a throwaway key.
 - **Not checked:** the release workflow has never run, so there is no signed APK yet, and the app has never run on a real phone.
-- **After release:** GitHub's checks passed on `main` and both sites deployed. Live at 390 and 1280 px: no errors, the Windows download still gives 0.3.9, and the page says the Android app isn't out yet.
 - **Exact next step:** the owner makes the key and adds the two GitHub secrets; then push `android-v1.0.0`, and try the downloaded app on a real phone.
 - **Open questions:** is `com.gradepath.app` the right app id? It can't change once people have the app.
 
 ## Before that: Study Room split, formulas by topic, Study Pal coming soon (26 Dec 2026)
-- **Branch:** `feat/phase-31-study-split`, with `main` @ `da15935` merged in. Not merged to `main`, not live. No database change.
+- **Branch:** `feat/phase-31-study-split`, with `main` @ `da15935` merged in. Merged (`main` = `8ac6874`) and live on the website since 26 Dec 2026. No database change.
 - **Done:** the owner's three choices from `docs/UI_AUDIT.md`. The notices test no longer fails when a random id holds "123".
-- **Next step:** the owner's yes to publish; the Windows apps carry it from the next version (0.4.0 or 0.3.10).
+- **Next step:** none for the website; the Windows apps carry it from the next version (0.4.0 or 0.3.10).
 - **Open:** a GradePath "Are you sure?" box in place of the browser's own.
 
 ## Before that: GradePath Mobile for Android and iPhone (26 Dec 2026)

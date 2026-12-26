@@ -16,6 +16,7 @@
     "try-school": "node scripts/try-school.mjs",
     "smoke": "node scripts/smoke-pages.cjs",
     "super-admin": "node scripts/super-admin.mjs",
+    "backup": "node scripts/backup.mjs",
     "migrate:postgres": "node scripts/migrate-postgres.mjs"
   },
   "dependencies": {

@@ -14,7 +14,7 @@ const files = ['index.html', '404.html', '404.css', 'tokens.css', 'styles.css', 
 /* School Box online: the app a school's staff use, at /school. School Box for Windows has its own, so it doesn't pack this. */
 const schoolFiles = ['school-app.css', 'school-app.js', 'school-start.js', 'school-admin-ui.js', 'academics-ui.js', 'insights-ui.js', 'finance-ui.js', 'accounting-ui.js', 'people-ui.js', 'approvals-ui.js', 'trends-ui.js', 'notices-ui.js', 'school-setup-ui.js', 'jamb-ui.js', 'sheets.js', 'import-ui.js', 'school-ops-ui.js'];
 /* Pictures on the public home page, taken by site-shots.mjs. School Box doesn't show that page. */
-const siteFiles = ['brand/site/school-results.webp', 'brand/site/school-report-card.webp', 'brand/site/school-fees.webp', 'brand/site/parent-phone.webp', 'brand/site/cbt.webp'];
+const siteFiles = ['brand/site/school-results.webp', 'brand/site/school-report-card.webp', 'brand/site/school-fees.webp', 'brand/site/parent-phone.webp', 'brand/site/cbt.webp', 'brand/site/student.webp', 'brand/site/mock-phone.webp'];
 const demoFiles = ['demo.css', 'demo-data.js', 'demo.js'];
 /* index.html's scripts and stylesheets go out joined (bundles.mjs). A part is published by itself only if the demo page loads it. */
 const { bundlePage, bundleWorker, joinSources } = await import("./bundles.mjs");
