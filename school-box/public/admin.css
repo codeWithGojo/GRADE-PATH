@@ -94,6 +94,8 @@ label.inline { display: flex; align-items: center; gap: var(--space-2); font-wei
 .open-now { padding-left: var(--space-6); border-left: 1px solid var(--line); } .open-now .card-head { margin-bottom: var(--space-3); } .open-now .card-head a { color: var(--info); } .open-now .empty { justify-items: start; padding: 0; border: 0; text-align: left; }
 @media (max-width: 860px) { .hall-now { grid-template-columns: minmax(0, 1fr); padding: var(--space-5) var(--space-4); } .open-now { padding: var(--space-4) 0 0; border: 0; border-top: 1px solid var(--line); } }
 
+.columns:has(> [hidden]) { grid-template-columns: minmax(0, 1fr); }
+
 /* Live room: the hall from above. A seat's shape and mark say what is happening, as well as its colour, and it fills as the student answers. */
 .hall { padding: var(--space-5); border-radius: var(--radius-lg); } .hall .card-head { margin: 0; } .hall h2 { font-size: var(--text-xl); } .hall .status { font-size: var(--text-md); }
 .hall-key { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-5) 0 var(--space-3); padding: 0; list-style: none; color: var(--muted); font-size: var(--text-sm); } .hall-key li { display: flex; align-items: center; gap: 8px; } .hall-key b { color: var(--ink); font-size: var(--text-md); font-variant-numeric: tabular-nums; }

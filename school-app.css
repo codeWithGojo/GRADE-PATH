@@ -80,8 +80,8 @@ body.sb { background: var(--bg); }
 #school-ops { margin-top: 0; } #school-ops .ws-panel { padding: clamp(16px, 2.2vw, 24px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
 .sb .card, #school-ops .ws-panel { border-radius: 16px; box-shadow: 0 1px 2px rgb(15 27 45 / .05), 0 8px 24px -16px rgb(15 27 45 / .18); }
 /* Figures share one box, split by lines, so they read as one summary. */
-.sb .ws-stats { gap: 1px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--line); } .sb .ws-stats > div { padding: 16px 20px; background: var(--surface); }
-.sb .ws-stats dd:not(.help) { font-size: 1.75rem; font-weight: 650; letter-spacing: -.02em; line-height: 1.15; }
+.sb .ws-stats { gap: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; } .sb .ws-stats > div { padding: 16px 24px; box-shadow: 1px 0 0 var(--line), 0 1px 0 var(--line); }
+.sb .ws-stats dd:not(.help) { font-size: 1.75rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
 @media (prefers-reduced-motion: no-preference) { .sb-group > button > svg { transition: transform .24s cubic-bezier(.34, 1.4, .5, 1); } @media (hover: hover) { .sb-group > button:hover > svg { transform: scale(1.12); } } .sb-todo a { transition: background-color .14s; } }
 .bar-fill { transform-origin: bottom; }
 .sb-preview { display: flex; align-items: center; gap: 16px; margin: 16px 0; } .sb-preview .school-badge { width: 64px; height: 64px; object-fit: contain; }

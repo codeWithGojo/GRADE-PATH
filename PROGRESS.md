@@ -2,7 +2,17 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: the home page leads with students (26 Dec 2026)
+## Latest checkpoint: School Box apps redesigned, with springs on Motion (26 Dec 2026)
+- **Branch:** `feat/phase-35-school-box-elevate`, cut from `feat/phase-34-students-first`. Not merged, not pushed, not live. No database change, no server change.
+- **Done:** the staff page, exam page, control panel, starting and no-connection windows, Study room notice, GradePath Student's bar and start tiles, and School Box online. Navy menus with a light that travels, an overview led by who is writing, a seat map in the live room, a two-column exam page on computers. Rules: `DESIGN.md`, `docs/MOTION.md`.
+- **Library:** Framer Motion needs React, which GradePath doesn't use, so this is Motion, its plain JavaScript edition, already in the project.
+- **Checked:** lint, build, 474 site tests, 96 Windows app tests plus the 2 that open the real desktop app, the School Box online script, the motion script, contrast (80 pairs), pictures in both themes at 1366 and 390 px, and no sideways scroll at 360 and 768 px.
+- **Known:** with the site and Windows tests running together on this PC, three staff-record tests and the server start test failed once; each passed when run alone.
+- **Not checked:** axe (not installed here), a real phone, an installed copy of the Windows apps, a screen reader used by a person.
+- **Exact next step:** the owner looks at the apps, then decides on merging and a new version of the Windows apps.
+- **Open:** the lesson video in "Answer faster" still shows the old exam page (`school-box/scripts/tutorial/make.mjs` makes it). GradePath Super Admin was left as it is: its different look is on purpose.
+
+## Before that: the home page leads with students (26 Dec 2026)
 - **Branch:** `feat/phase-34-students-first`, cut from `feat/phase-31-study-split`. Merged to `main` with the owner's yes on 26 Dec 2026, which puts it on the website. No database change.
 - **Done:** students first in the headline, pictures, menu, questions and search text; the CBT, results, fees and parents sections for schools are now one section marked "Not open yet". What to change when schools can sign up: `docs/LANDING_SECTIONS.md`.
 - **Checked:** on the merge with the Android download page: lint, build, 472 site and 95 Windows tests (2 skipped by default), smoke (24 pages), all eight visitors; before it, pictures at 1440 and 390 px.

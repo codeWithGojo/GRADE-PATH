@@ -32,11 +32,12 @@
     return data;
   }
 
+  let opened = false; // the first screen is simply there
   function show(id) {
     const moved = $(id).hidden;
     for (const section of ["login", "exams", "choose", "exam", "done", "review"]) $(section).hidden = section !== id;
     document.body.dataset.at = id;
-    if (moved && id !== "exam") Motion?.page($(id)); // a paper is there at once: its clock is running
+    if (moved && id !== "exam" && opened) Motion?.page($(id)); opened = true; // a paper is there at once: its clock is running
     $("timer").hidden = id !== "exam";
     document.body.classList.toggle("writing", id === "exam");
     if ($("submit-dialog").open) $("submit-dialog").close();

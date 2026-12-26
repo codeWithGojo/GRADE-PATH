@@ -63,7 +63,7 @@
 
   /* Puts the school's badge and name where GradePath's logo is, and its colour in place of GradePath's red. */
   const TOKENS = {
-    box: s => ({ "--brand": s.accent, "--brand-ink": s.ink, "--solid": s.accent, "--solid-hover": s.hover, "--on-solid": WHITE, "--solid-soft": s.soft, "--light": s.chrome }),
+    box: s => ({ "--brand": s.accent, "--brand-ink": s.ink, "--solid": s.accent, "--solid-hover": s.hover, "--on-solid": WHITE, "--solid-soft": s.soft, "--light": s.chrome, "--night-solid": WHITE, "--night-solid-hover": "#dfe5ee" }),
     site: s => ({ "--accent": s.accent, "--accent-hover": s.hover, "--accent-active": s.active, "--accent-ink": s.ink, "--accent-soft": s.soft, "--accent-soft-2": s.soft2, "--chrome-accent": s.chrome })
   };
   function apply(brand, { tokens = "box", logos = ".brand", isDark } = {}) {
