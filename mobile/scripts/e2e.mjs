@@ -98,7 +98,7 @@ const journeys = {
     await f.row("My courses").click(); await f.p.locator("#main").getByText(/No connection|Your subjects/).first().waitFor(); await f.p.screenshot({ path: "test-output/offline.png" }); return f;
   },
   async slow() { // 2G: every reply 2.5 s late. Something must show at once.
-    const f = await phone(); await f.signIn("student"); await f.p.route("**/api/**", async r => { await wait(2500); await r.continue().catch(() => {}); }); const began = Date.now(); await f.p.reload(); await f.sees("First mock"); const took = Date.now() - began; assert(took < 2400, "the saved home opens before the network answers, took " + took); return f;
+    const f = await phone(); await f.signIn("student"); await f.p.route("**/api/**", async r => { await wait(2500); await r.continue().catch(() => {}); }); const began = Date.now(); await f.p.reload(); await f.sees("Latest average"); const took = Date.now() - began; assert(took < 2400, "the saved home opens before the network answers, took " + took); return f;
   },
   async update() {
     const f = await phone(); await f.p.route("**/api/status", async r => { const a = await r.fetch(), d = await a.json(); await r.fulfill({ response: a, json: { ...d, mobileApp: { latest: "9.0.0", minimum: "9.0.0" } } }); }); await f.p.reload(); await f.sees(/update/i); assert.equal(await f.p.locator("nav button").count(), 0, "an app that is too old stops"); return f;

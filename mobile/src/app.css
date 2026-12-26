@@ -68,7 +68,7 @@ h3 { font-size: 1rem; font-weight: 600; } small { font-size: var(--text-sm); col
 .pull { height: 0; overflow: hidden; display: grid; place-items: center; color: var(--muted); } .pull[data-on=true] { color: var(--accent-ink); }
 
 /* Home: the navy top carries on down behind the first card */
-.hero { background: var(--chrome); color: var(--chrome-ink); margin: -16px -16px 0; padding: 4px 16px 20px; display: flex; flex-direction: column; gap: 14px; } .hero p { color: var(--chrome-muted); } .hero .card { color: var(--ink); border-color: transparent; } .eyebrow { font-size: var(--text-sm); font-weight: 600; color: var(--accent-ink); }
+.hero { background: var(--chrome); color: var(--chrome-ink); margin: -16px -16px 0; padding: 4px 16px 20px; display: flex; flex-direction: column; gap: 14px; } .hero > p { color: var(--chrome-muted); } .hero .card { color: var(--ink); border-color: transparent; } .eyebrow { font-size: var(--text-sm); font-weight: 600; color: var(--accent-ink); }
 .card h2 { font-size: 1.1875rem; } .shortcuts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .shortcut { border: 0; background: none; color: var(--ink); font: 500 .8125rem/1.25 var(--font-body); display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 0; min-width: 0; } .shortcut > span:first-child { width: 52px; height: 52px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); color: var(--accent-ink); display: grid; place-items: center; }
 
 /* Welcome, sign-in and lock */
@@ -96,3 +96,4 @@ h3 { font-size: 1rem; font-weight: 600; } small { font-size: var(--text-sm); col
 @media (min-width: 700px) { .bar-top, .tabs { border-radius: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 .paper-top > .bar-end { flex: none; } #app:has(.paper) .offline { display: none; }
+@media (max-width: 345px) { .marks .chip { font-size: .72rem; padding: 0 1px; } .stats.three { gap: 6px; } .stats.three .stat { padding: 10px 8px; } .stats.three strong { font-size: 1.05rem; } .tab { letter-spacing: -.03em; } }
