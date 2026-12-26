@@ -1,0 +1,1512 @@
+{
+ "subject": "Agricultural Science",
+ "batch": 2,
+ "passages": {},
+ "questions": [
+  {
+   "id": "AGR-A1-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A1",
+   "topic": "Meaning and scope of agriculture",
+   "subtopic": "Types of farming",
+   "question": "A farmer near Jos grows maize and vegetables and also keeps poultry, whose droppings feed the crops. This is best described as",
+   "options": {
+    "A": "mixed cropping",
+    "B": "mixed farming",
+    "C": "shifting cultivation",
+    "D": "monoculture"
+   },
+   "correct_answer": "B",
+   "explanation": "Mixed farming combines crops and livestock on one farm. Mixed cropping is the growing of different crops together and needs no animals.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish between farming systems",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Meaning and Scope of Agriculture (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-A3-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A3",
+   "topic": "Agricultural ecology",
+   "subtopic": "Climate and crops",
+   "question": "A place has 1,800 mm of rain spread over nine months, high humidity and deep, well drained soil. Which crop is most suitable for it?",
+   "options": {
+    "A": "Cocoa",
+    "B": "Millet",
+    "C": "Groundnut",
+    "D": "Cotton"
+   },
+   "correct_answer": "A",
+   "explanation": "Cocoa is a rain forest crop that needs plenty of rain for most of the year. Millet, groundnut and cotton need a clear dry period for ripening and do better in the savanna.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Match a crop to its climate",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Agricultural Ecology (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-A4-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A4",
+   "topic": "Agricultural genetics",
+   "subtopic": "Dihybrid inheritance",
+   "question": "In maize, yellow grain (Y) is dominant to white (y) and smooth grain (S) to wrinkled (s). In a cross between two YySs plants, what fraction of the offspring is expected to be white and wrinkled?",
+   "options": {
+    "A": "$\\frac{3}{16}$",
+    "B": "$\\frac{1}{16}$",
+    "C": "$\\frac{9}{16}$",
+    "D": "$\\frac{1}{4}$"
+   },
+   "correct_answer": "B",
+   "explanation": "A white grain has a chance of 1/4 and a wrinkled one a chance of 1/4. The genes are sorted independently, so the two together have a chance of 1/4 × 1/4 = 1/16.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Predict a dihybrid ratio",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Agricultural Genetics (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(1/4)*(1/4)"
+   }
+  },
+  {
+   "id": "AGR-A4-0005",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A4",
+   "topic": "Agricultural genetics",
+   "subtopic": "Heritability",
+   "question": "In a flock with an average of 200 eggs a year, the hens chosen for breeding average 240 eggs. If the heritability of egg number is 0.25, what average is expected in the next generation?",
+   "options": {
+    "A": "240 eggs",
+    "B": "210 eggs",
+    "C": "220 eggs",
+    "D": "250 eggs"
+   },
+   "correct_answer": "B",
+   "explanation": "The selected parents are 40 eggs above the flock. Only a quarter of this difference is passed on, so the gain is 0.25 × 40 = 10 eggs. The cocks are taken to be equally superior.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the response to selection",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Agricultural Genetics (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "200+0.25*(240-200)"
+   }
+  },
+  {
+   "id": "AGR-A4-0006",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A4",
+   "topic": "Agricultural genetics",
+   "subtopic": "Hybrid vigour",
+   "question": "Farmers who plant hybrid maize are advised to buy new seed each year because seed saved from the hybrid crop",
+   "options": {
+    "A": "cannot germinate at all",
+    "B": "always carries maize streak virus",
+    "C": "gives uneven plants with lower yields",
+    "D": "needs twice as much fertilizer"
+   },
+   "correct_answer": "C",
+   "explanation": "The hybrid's genes separate in the next generation, so the plants differ from one another and much of the hybrid vigour is lost. Most of the seed will still germinate.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the loss of hybrid vigour",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Agricultural Genetics (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B1-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B1",
+   "topic": "Rocks and soil formation",
+   "subtopic": "Soil texture",
+   "question": "A soil has 80% sand, 12% silt and 8% clay. A farmer who uses it should expect mainly",
+   "options": {
+    "A": "quick drainage and loss of nutrients",
+    "B": "waterlogging after light rain",
+    "C": "deep cracks in the dry season",
+    "D": "heavy work for tractors in the wet season"
+   },
+   "correct_answer": "A",
+   "explanation": "Coarse sand has large pores and holds little water or plant food, so nutrients are washed down easily. The other features are those of clay soils.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Predict soil behaviour from its texture",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Rocks and Soil formation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B1-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B1",
+   "topic": "Rocks and soil formation",
+   "subtopic": "Bulk density",
+   "question": "An undisturbed core of soil has a volume of 200 cm³ and an oven-dry mass of 260 g. Find its porosity, if the particle density is 2.6 g cm⁻³.",
+   "options": {
+    "A": "65%",
+    "B": "77%",
+    "C": "35%",
+    "D": "50%"
+   },
+   "correct_answer": "D",
+   "explanation": "The bulk density is 260 ÷ 200 = 1.3 g cm⁻³. Porosity = (1 - 1.3/2.6) × 100 = 50%, the part of the soil volume that holds air and water.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate bulk density and porosity",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Rocks and Soil formation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(1-(260/200)/2.6)*100"
+   }
+  },
+  {
+   "id": "AGR-B2-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B2",
+   "topic": "Soil water and soil conservation",
+   "subtopic": "Soil water",
+   "question": "A soil holds 28% water by mass at field capacity and 12% at the wilting point. How much water is available to plants in 500 kg of the dry soil?",
+   "options": {
+    "A": "140 kg",
+    "B": "80 kg",
+    "C": "60 kg",
+    "D": "200 kg"
+   },
+   "correct_answer": "B",
+   "explanation": "Available water lies between field capacity and the wilting point: 28 - 12 = 16%. Of 500 kg of dry soil this is 80 kg. The remaining 12% is held too tightly for roots.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate available water",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Soil Water and Soil Conservation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(28-12)/100*500"
+   }
+  },
+  {
+   "id": "AGR-B2-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B2",
+   "topic": "Soil water and soil conservation",
+   "subtopic": "Irrigation",
+   "question": "A farmer on sandy, sloping land has little water and grows tomatoes in rows. The best method of irrigation is",
+   "options": {
+    "A": "flood irrigation",
+    "B": "basin irrigation",
+    "C": "drip irrigation",
+    "D": "furrow irrigation"
+   },
+   "correct_answer": "C",
+   "explanation": "Drip irrigation puts small amounts of water at the root of each plant, with little loss. Surface methods need nearly level land and lose much water in sandy soil.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Choose a method of irrigation",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Soil Water and Soil Conservation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B3-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B3",
+   "topic": "Soil fertility",
+   "subtopic": "Plant nutrients",
+   "question": "The lower, older leaves of a maize crop turn yellow from the tip along the middle vein, while the young leaves stay green. The crop most likely lacks",
+   "options": {
+    "A": "iron",
+    "B": "nitrogen",
+    "C": "calcium",
+    "D": "sulphur"
+   },
+   "correct_answer": "B",
+   "explanation": "Nitrogen moves easily within the plant, so it is taken from old leaves to feed young ones. Iron, calcium and sulphur move little, and their lack shows first in young leaves.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Diagnose a nutrient deficiency",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Soil Fertility (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B3-0005",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B3",
+   "topic": "Soil fertility",
+   "subtopic": "Fertilizers",
+   "question": "How many 50 kg bags of urea, containing 46% nitrogen, supply 92 kg of nitrogen per hectare to a farm of 3 hectares?",
+   "options": {
+    "A": "4",
+    "B": "6",
+    "C": "3",
+    "D": "12"
+   },
+   "correct_answer": "D",
+   "explanation": "The farm needs 3 × 92 = 276 kg of nitrogen. Each bag holds 50 × 0.46 = 23 kg, so 276 ÷ 23 = 12 bags are needed. The figure 4 is for one hectare only.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the nutrient supplied by a fertilizer",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Soil Fertility (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "3*92/(50*0.46)"
+   }
+  },
+  {
+   "id": "AGR-B3-0006",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B3",
+   "topic": "Soil fertility",
+   "subtopic": "Soil acidity",
+   "question": "In a very acid soil, crops may suffer from a lack of phosphorus even after phosphate fertilizer is applied, because the phosphate",
+   "options": {
+    "A": "escapes into the air as a gas",
+    "B": "is washed down faster than nitrate",
+    "C": "combines with iron and aluminium",
+    "D": "is used up by earthworms"
+   },
+   "correct_answer": "C",
+   "explanation": "In acid soils, iron and aluminium dissolve and form compounds with phosphate that plants cannot use. Liming raises the pH and sets some of it free.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain an effect of soil acidity",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Soil Fertility (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B3-0007",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B3",
+   "topic": "Soil fertility",
+   "subtopic": "The nitrogen cycle",
+   "question": "A field of rice is flooded soon after ammonium trioxonitrate(V) is spread on it. Much of the nitrogen is lost to the air because of",
+   "options": {
+    "A": "nitrification",
+    "B": "nitrogen fixation",
+    "C": "denitrification",
+    "D": "ammonification"
+   },
+   "correct_answer": "C",
+   "explanation": "Without air in the soil, some bacteria take oxygen from nitrate and give off nitrogen gas. Nitrification needs oxygen, and fixation adds nitrogen to the soil.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Trace a loss of nitrogen",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Soil Fertility (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B6-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B6",
+   "topic": "Growth, development and reproduction",
+   "subtopic": "Germination",
+   "question": "A farmer needs 50,000 maize plants per hectare. The seed has a germination percentage of 80 and 1,000 seeds weigh 250 g. What mass of seed is needed for one hectare, allowing for the seeds that fail?",
+   "options": {
+    "A": "15.6 kg",
+    "B": "12.5 kg",
+    "C": "10.0 kg",
+    "D": "20.0 kg"
+   },
+   "correct_answer": "A",
+   "explanation": "50,000 ÷ 0.80 = 62,500 seeds are needed. At 0.25 g each they weigh 15,625 g, or about 15.6 kg. The value 12.5 kg ignores the seeds that do not germinate.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a seed rate",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Development (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "50000/0.8*0.25/1000"
+   }
+  },
+  {
+   "id": "AGR-B7-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B7",
+   "topic": "Plant propagation methods",
+   "subtopic": "Grafting",
+   "question": "A graft of mango on a rootstock fails although it was tied firmly and kept moist. The most likely reason is that",
+   "options": {
+    "A": "the cambium layers were not in contact",
+    "B": "the scion and the stock were both mangoes",
+    "C": "the scion had buds on it",
+    "D": "the rootstock had roots"
+   },
+   "correct_answer": "A",
+   "explanation": "New tissue that joins the two parts grows from the cambium. If the two layers do not touch, no union forms and the scion dries up.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "State a condition for successful grafting",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Plant Propagation Methods (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B7-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B7",
+   "topic": "Plant propagation methods",
+   "subtopic": "Vegetative propagation",
+   "question": "An orange tree raised from a bud on a rootstock usually fruits earlier than one raised from seed because",
+   "options": {
+    "A": "the bud comes from a mature tree",
+    "B": "the rootstock has no roots of its own",
+    "C": "seeds of orange do not germinate",
+    "D": "the bud is free from all diseases"
+   },
+   "correct_answer": "A",
+   "explanation": "The bud has already passed the young stage and keeps its maturity after budding. A seedling must first grow through several years of youth.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Weigh the merits of vegetative propagation",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Plant Propagation Methods (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B8-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B8",
+   "topic": "Cropping systems and planting patterns",
+   "subtopic": "Crop rotation",
+   "question": "Which order of crops makes the best four-year rotation?",
+   "options": {
+    "A": "Yam, cassava, cocoyam, sweet potato",
+    "B": "Maize, sorghum, millet, rice",
+    "C": "Yam, maize, cowpea, cassava",
+    "D": "Cassava, cassava, maize, maize"
+   },
+   "correct_answer": "C",
+   "explanation": "The rotation has a heavy feeder first, a cereal, a legume that restores nitrogen and then a crop that yields on poorer soil. The others repeat crops with similar needs and pests.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Plan a crop rotation",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Cropping Systems (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B8-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B8",
+   "topic": "Cropping systems and planting patterns",
+   "subtopic": "Plant population",
+   "question": "Cowpea is planted at 75 cm by 25 cm with two plants per stand. How many plants are there on 0.5 hectare?",
+   "options": {
+    "A": "53,333",
+    "B": "26,667",
+    "C": "106,667",
+    "D": "13,333"
+   },
+   "correct_answer": "A",
+   "explanation": "0.5 hectare is 5,000 m². Each stand takes 0.75 × 0.25 = 0.1875 m², which gives 26,667 stands, and two plants in each make 53,333 plants.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a plant population with two plants per stand",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Cropping Systems (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "5000/(0.75*0.25)*2"
+   }
+  },
+  {
+   "id": "AGR-B9-0005",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B9",
+   "topic": "Crop husbandry",
+   "subtopic": "Crop husbandry",
+   "question": "Yam vines are staked chiefly in order to",
+   "options": {
+    "A": "stop the tubers from sprouting",
+    "B": "keep the roots out of wet soil",
+    "C": "reduce the number of leaves",
+    "D": "expose more leaves to sunlight"
+   },
+   "correct_answer": "D",
+   "explanation": "A vine that climbs spreads its leaves, so more of them receive light and more food is stored in the tuber. It also keeps leaves off the wet ground, where disease spreads.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain staking of yams",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Crop Husbandry (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B9-0006",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B9",
+   "topic": "Crop husbandry",
+   "subtopic": "Crop yield",
+   "question": "A plot of 20 m by 15 m gave 135 kg of dry maize. What is the yield in tonnes per hectare?",
+   "options": {
+    "A": "0.45",
+    "B": "45",
+    "C": "4.5",
+    "D": "2.2"
+   },
+   "correct_answer": "C",
+   "explanation": "The plot has an area of 300 m², which is 0.03 ha. The yield is 135 ÷ 0.03 = 4,500 kg per hectare, or 4.5 tonnes.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a yield per hectare",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Crop Husbandry (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "135/(20*15)*10000/1000"
+   }
+  },
+  {
+   "id": "AGR-B10-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B10",
+   "topic": "Pasture and forage crops",
+   "subtopic": "Pasture management",
+   "question": "A pasture gives 6,000 kg of dry grass a hectare in a season, of which half may be grazed. A cow eats 10 kg a day for 150 days. How many cows can 20 hectares support?",
+   "options": {
+    "A": "80",
+    "B": "20",
+    "C": "60",
+    "D": "40"
+   },
+   "correct_answer": "D",
+   "explanation": "Grass that may be eaten = 20 × 3,000 = 60,000 kg. Each cow needs 10 × 150 = 1,500 kg, so 60,000 ÷ 1,500 = 40 cows can be kept.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a stocking rate",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Pasture and Forage Crops (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "20*6000*0.5/(10*150)"
+   }
+  },
+  {
+   "id": "AGR-B10-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B10",
+   "topic": "Pasture and forage crops",
+   "subtopic": "Hay and silage",
+   "question": "Silage differs from hay because silage is",
+   "options": {
+    "A": "dried in the sun before storage",
+    "B": "stored moist without air",
+    "C": "made only from legumes",
+    "D": "cut after the grass has seeded"
+   },
+   "correct_answer": "B",
+   "explanation": "In a silo, green fodder ferments without air and the acids formed preserve it. Hay is preserved by drying until too little water is left for moulds to grow.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish between hay and silage",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Pasture and Forage Crops (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B12-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B12",
+   "topic": "Weeds",
+   "subtopic": "Herbicides",
+   "question": "A herbicide contains 480 g of active ingredient in each litre. How many litres are needed to apply 1.2 kg of active ingredient per hectare on 4 hectares?",
+   "options": {
+    "A": "10",
+    "B": "2.5",
+    "C": "4.8",
+    "D": "40"
+   },
+   "correct_answer": "A",
+   "explanation": "The farm needs 4 × 1,200 = 4,800 g of active ingredient. Dividing by 480 g in each litre gives 10 litres. The figure 2.5 is for one hectare.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the amount of a herbicide",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Weeds (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "4*1200/480"
+   }
+  },
+  {
+   "id": "AGR-B12-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B12",
+   "topic": "Weeds",
+   "subtopic": "Types of herbicide",
+   "question": "A farmer wants to kill weeds in a field before the crop comes up, and to leave no living plant. The spray needed is a",
+   "options": {
+    "A": "non-selective contact herbicide",
+    "B": "selective post-emergence herbicide",
+    "C": "fungicide",
+    "D": "systemic insecticide"
+   },
+   "correct_answer": "A",
+   "explanation": "A non-selective herbicide kills all plants that it touches, which is safe only while no crop is showing. A selective one is meant for use when the crop is already growing.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Choose a type of herbicide",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Weeds (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B13-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B13",
+   "topic": "Crop diseases",
+   "subtopic": "Crop diseases",
+   "question": "Maize streak virus can be reduced by controlling leafhoppers because the leafhoppers",
+   "options": {
+    "A": "carry the virus from plant to plant",
+    "B": "eat the grains on the cob",
+    "C": "lay their eggs inside the virus",
+    "D": "make holes through which rain enters"
+   },
+   "correct_answer": "A",
+   "explanation": "The virus cannot be cured by chemicals. Killing the insect that carries it, or planting resistant varieties early, breaks its spread.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Link a disease to its carrier",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Crop Diseases (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B14-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B14",
+   "topic": "Crop pests",
+   "subtopic": "Insect pests",
+   "question": "An insect pest pushes its mouthparts into the stem and sucks sap. A poison spread only on the surface of the leaves will not kill it well. The most suitable insecticide is",
+   "options": {
+    "A": "systemic",
+    "B": "a stomach poison in dust form",
+    "C": "a repellent plant oil on the soil",
+    "D": "a fumigant for stores"
+   },
+   "correct_answer": "A",
+   "explanation": "A systemic insecticide is taken in by the plant and carried in the sap that the insect drinks. A stomach poison works on insects that bite and chew.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Relate mouthparts to control",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Crop Pests (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B14-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B14",
+   "topic": "Crop pests",
+   "subtopic": "Storage pests",
+   "question": "Cowpea is stored in an airtight drum or triple bag without any chemical. The weevils die mainly because",
+   "options": {
+    "A": "the bag gives off a poison",
+    "B": "the grain becomes too cold for them",
+    "C": "they use up the oxygen in the container",
+    "D": "the darkness stops them from feeding"
+   },
+   "correct_answer": "C",
+   "explanation": "The insects and the seeds go on breathing. In a sealed container the oxygen falls and carbon(IV) oxide rises until the insects can no longer live.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain hermetic storage",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Crop Pests (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B15-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B15",
+   "topic": "Forest management",
+   "subtopic": "Forest regulations",
+   "question": "A forest reserve has 24,000 m³ of timber, which grows by 5% each year. What is the greatest volume that can be cut each year without reducing the stock?",
+   "options": {
+    "A": "4,800 m³",
+    "B": "480 m³",
+    "C": "1,200 m³",
+    "D": "2,400 m³"
+   },
+   "correct_answer": "C",
+   "explanation": "The stock stays the same only if the cut is not more than the yearly growth, which is 5% of 24,000 m³ = 1,200 m³. Cutting more eats into the forest itself.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Plan the sustainable use of a forest",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Forest Management (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "24000*0.05"
+   }
+  },
+  {
+   "id": "AGR-C2-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C2",
+   "topic": "General terminologies in animal husbandry",
+   "subtopic": "Livestock terms",
+   "question": "Which pair of terms is correctly matched?",
+   "options": {
+    "A": "Wether: castrated male sheep",
+    "B": "Heifer: castrated male pig",
+    "C": "Capon: young female goat",
+    "D": "Gilt: mature male cattle"
+   },
+   "correct_answer": "A",
+   "explanation": "A heifer is a young cow that has not calved, a capon is a castrated cock and a gilt is a young female pig that has not farrowed.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply livestock terms",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: General terminologies in animal (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C3-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C3",
+   "topic": "Anatomy and physiology of farm animals",
+   "subtopic": "Digestion in ruminants",
+   "question": "A little urea can be mixed into the feed of cattle but not of pigs because",
+   "options": {
+    "A": "cattle have a longer mouth than pigs",
+    "B": "pigs have no kidneys to remove it",
+    "C": "cattle do not need protein in their food",
+    "D": "microbes in the rumen turn it into protein"
+   },
+   "correct_answer": "D",
+   "explanation": "Rumen microbes use the nitrogen of urea to build their own protein, which the animal digests later. Too much urea is poisonous even to cattle.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain why ruminants can use urea",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Anatomy and physiology of farm (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C4-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C4",
+   "topic": "Reproduction in farm animals",
+   "subtopic": "The oestrous cycle",
+   "question": "A cow that was on heat on 3 March was not served. If her cycle is normal, at about what date will she next be on heat?",
+   "options": {
+    "A": "10 March",
+    "B": "17 March",
+    "C": "3 April",
+    "D": "24 March"
+   },
+   "correct_answer": "D",
+   "explanation": "The oestrous cycle of a cow lasts about 21 days on average. Adding 21 days to 3 March gives 24 March. The farmer should watch for signs from about 20 March.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Predict the time of oestrus",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Reproduction in farm animals (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C4-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C4",
+   "topic": "Reproduction in farm animals",
+   "subtopic": "Gestation",
+   "question": "Which list arranges the animals from the shortest to the longest gestation period?",
+   "options": {
+    "A": "Sow, rabbit, ewe, cow",
+    "B": "Rabbit, ewe, sow, cow",
+    "C": "Rabbit, sow, ewe, cow",
+    "D": "Rabbit, sow, cow, ewe"
+   },
+   "correct_answer": "C",
+   "explanation": "The periods are about 31 days for a rabbit, 114 for a sow, 150 for a ewe and 283 for a cow.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Compare gestation periods",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Reproduction in farm animals (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C5-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C5",
+   "topic": "Animal nutrition",
+   "subtopic": "Feed formulation",
+   "question": "A farmer mixes maize (10% protein) with soya bean meal (40% protein) to make 300 kg of feed with 20% protein. What mass of soya bean meal is needed?",
+   "options": {
+    "A": "200 kg",
+    "B": "150 kg",
+    "C": "75 kg",
+    "D": "100 kg"
+   },
+   "correct_answer": "D",
+   "explanation": "By the Pearson square, maize : soya = (40 - 20) : (20 - 10) = 2 : 1. Soya is one third of 300 kg, which is 100 kg. Check: 20 + 40 = 60 kg of protein, or 20%.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Balance a ration with the Pearson square",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Animal nutrition (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "300*(20-10)/(40-10)"
+   }
+  },
+  {
+   "id": "AGR-C5-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C5",
+   "topic": "Animal nutrition",
+   "subtopic": "Feed conversion",
+   "question": "100 broilers of average mass 40 g ate 420 kg of feed and reached an average mass of 2.14 kg. Find their feed conversion ratio.",
+   "options": {
+    "A": "0.5",
+    "B": "4.2",
+    "C": "1.5",
+    "D": "2.0"
+   },
+   "correct_answer": "D",
+   "explanation": "Each bird gained 2.14 - 0.04 = 2.10 kg, a total of 210 kg. The ratio is feed ÷ gain = 420 ÷ 210 = 2.0. A lower ratio means better use of feed.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a feed conversion ratio",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Animal nutrition (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "420/(100*(2.14-0.04))"
+   }
+  },
+  {
+   "id": "AGR-C5-0005",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C5",
+   "topic": "Animal nutrition",
+   "subtopic": "Mineral nutrition",
+   "question": "Piglets kept from birth on a concrete floor become pale and weak at three weeks, though the sow has plenty of milk. The best treatment is to give them",
+   "options": {
+    "A": "calcium",
+    "B": "iron",
+    "C": "iodine",
+    "D": "common salt"
+   },
+   "correct_answer": "B",
+   "explanation": "Sow's milk has very little iron, and piglets on concrete cannot get any from soil. The lack of iron causes anaemia, which an injection or paste of iron corrects.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Diagnose a mineral deficiency",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Animal nutrition (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C6-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C6",
+   "topic": "Livestock management",
+   "subtopic": "Poultry management",
+   "question": "Chicks in a brooder crowd together under the lamp and cry loudly. The attendant should",
+   "options": {
+    "A": "lower the temperature of the brooder",
+    "B": "remove the water from the brooder",
+    "C": "raise the temperature of the brooder",
+    "D": "add more chicks to the brooder"
+   },
+   "correct_answer": "C",
+   "explanation": "Chicks crowd together under the source of heat when they are cold. If they were too hot they would move away from it and pant.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret the behaviour of chicks",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Livestock management (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C7-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C7",
+   "topic": "Animal health",
+   "subtopic": "Animal health",
+   "question": "A disease of goats does not respond to antibiotics but can be prevented by vaccination. It is most likely caused by a",
+   "options": {
+    "A": "tapeworm",
+    "B": "lack of vitamins",
+    "C": "tick bite alone",
+    "D": "virus"
+   },
+   "correct_answer": "D",
+   "explanation": "Antibiotics act on bacteria and not on viruses. Vaccines protect against several viral diseases, such as peste des petits ruminants. Worms are treated with dewormers.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Distinguish between groups of disease agents",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Animal Health (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C8-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C8",
+   "topic": "Fisheries and wildlife",
+   "subtopic": "Fish farming",
+   "question": "A fish pond is 40 m long, 25 m wide and 1.2 m deep. How many fingerlings are needed at a stocking rate of 5 per square metre?",
+   "options": {
+    "A": "6,000",
+    "B": "1,000",
+    "C": "1,200",
+    "D": "5,000"
+   },
+   "correct_answer": "D",
+   "explanation": "The rate is given for the surface area, which is 40 × 25 = 1,000 m². At 5 for each square metre, 5,000 fingerlings are needed. The depth is not used.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a stocking density",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Fisheries and Wildlife (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "40*25*5"
+   }
+  },
+  {
+   "id": "AGR-C8-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C8",
+   "topic": "Fisheries and wildlife",
+   "subtopic": "Fish pond management",
+   "question": "Fish in a green, heavily fertilized pond come to the surface and gasp just before sunrise. The cause is most likely",
+   "options": {
+    "A": "low oxygen after a night of respiration",
+    "B": "too much light during the night",
+    "C": "a sudden fall in the depth of the water",
+    "D": "too much oxygen made by the algae at night"
+   },
+   "correct_answer": "A",
+   "explanation": "Algae make oxygen only in the light. All night they and the fish use it up, so it is lowest at dawn. The farmer should add fresh water and stop fertilizing.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Explain fish gasping at dawn",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Fisheries and Wildlife (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-D1-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-D1",
+   "topic": "Factors of agricultural production",
+   "subtopic": "Land tenure",
+   "question": "A tenant on a one-year lease is unlikely to plant oil palm or build terraces on the land chiefly because",
+   "options": {
+    "A": "oil palm does not grow on rented land",
+    "B": "terraces are forbidden by law",
+    "C": "the benefits come after the lease has ended",
+    "D": "the rent is paid in cash"
+   },
+   "correct_answer": "C",
+   "explanation": "Trees and soil conservation repay their cost only after several years. A farmer without security of tenure prefers crops that are harvested quickly.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Weigh a system of land tenure",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Factors of agricultural production (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-D2-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-D2",
+   "topic": "Basic economic principles",
+   "subtopic": "Diminishing returns",
+   "question": "The yields of maize with 0, 1, 2, 3 and 4 bags of fertilizer are 20, 30, 37, 41 and 43 bags. A bag of fertilizer costs ₦30,000 and a bag of maize sells for ₦10,000. How many bags of fertilizer give the greatest profit?",
+   "options": {
+    "A": "4",
+    "B": "3",
+    "C": "2",
+    "D": "1"
+   },
+   "correct_answer": "B",
+   "explanation": "The extra yields are 10, 7, 4 and 2 bags, worth ₦100,000, ₦70,000, ₦40,000 and ₦20,000. The third bag still earns more than its cost of ₦30,000, but the fourth does not.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the most profitable level of an input",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Basic Economic Principles (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-D2-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-D2",
+   "topic": "Basic economic principles",
+   "subtopic": "Elasticity of demand",
+   "question": "A very good harvest of yam in the whole country leaves many yam farmers with less income than usual. This happens because the demand for yam is",
+   "options": {
+    "A": "price elastic",
+    "B": "price inelastic",
+    "C": "unlimited",
+    "D": "perfectly elastic"
+   },
+   "correct_answer": "B",
+   "explanation": "The large supply lowers the price, but people buy only a little more. The fall in price is then greater in proportion than the rise in sales, so total income falls.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Apply elasticity to farm produce",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Basic Economic Principles (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-D3-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-D3",
+   "topic": "Farm management, marketing and extension",
+   "subtopic": "Farm accounts",
+   "question": "A water pump cost ₦450,000 and is expected to be worth ₦50,000 after 8 years. Find its yearly depreciation by the straight line method.",
+   "options": {
+    "A": "₦56,250",
+    "B": "₦62,500",
+    "C": "₦50,000",
+    "D": "₦400,000"
+   },
+   "correct_answer": "C",
+   "explanation": "The total loss of value is 450,000 - 50,000 = ₦400,000. Spread evenly over 8 years it is ₦50,000 a year. Leaving out the final value gives ₦56,250.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate depreciation",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Extension (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(450000-50000)/8"
+   }
+  },
+  {
+   "id": "AGR-D3-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-D3",
+   "topic": "Farm management, marketing and extension",
+   "subtopic": "Farm accounts",
+   "question": "From one hectare a farmer sells cassava worth ₦600,000. Cuttings cost ₦60,000, fertilizer ₦90,000 and casual labour ₦150,000, and the yearly rent is ₦40,000. Find the gross margin.",
+   "options": {
+    "A": "₦260,000",
+    "B": "₦300,000",
+    "C": "₦340,000",
+    "D": "₦600,000"
+   },
+   "correct_answer": "B",
+   "explanation": "Gross margin is output less variable costs only: 600,000 - (60,000 + 90,000 + 150,000) = ₦300,000. Rent is a fixed cost, and is taken away later to find the net profit.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a gross margin",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Extension (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "600000-60000-90000-150000"
+   }
+  },
+  {
+   "id": "AGR-D3-0005",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-D3",
+   "topic": "Farm management, marketing and extension",
+   "subtopic": "Marketing",
+   "question": "A farmer sells a basket of tomatoes for ₦12,000. A trader pays ₦3,000 for transport and sells it for ₦20,000. What percentage of the retail price does the farmer receive?",
+   "options": {
+    "A": "75%",
+    "B": "60%",
+    "C": "40%",
+    "D": "80%"
+   },
+   "correct_answer": "B",
+   "explanation": "The farmer's share is 12,000 ÷ 20,000 × 100 = 60%. The remaining 40% covers transport and the trader's profit.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the farmer's share of the retail price",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Extension (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "12000/20000*100"
+   }
+  },
+  {
+   "id": "AGR-E1-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E1",
+   "topic": "Farm surveying and farmstead planning",
+   "subtopic": "Farm surveying",
+   "question": "On a farm plan drawn to a scale of 1 : 2,000, a rectangular field measures 10 cm by 6 cm. Find its real area in hectares.",
+   "options": {
+    "A": "24",
+    "B": "1.2",
+    "C": "2.4",
+    "D": "0.24"
+   },
+   "correct_answer": "C",
+   "explanation": "10 cm stands for 200 m and 6 cm for 120 m. The area is 200 × 120 = 24,000 m², which is 2.4 hectares, since 1 hectare is 10,000 m².",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find an area from a map",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Farm surveying (PDF page 20)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(0.10*2000)*(0.06*2000)/10000"
+   }
+  },
+  {
+   "id": "AGR-E3-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E3",
+   "topic": "Farm machinery and implements",
+   "subtopic": "Farm machinery",
+   "question": "A plough with a working width of 1.2 m moves at 5 km h⁻¹ with a field efficiency of 80%. How long does it take to plough 2.4 hectares?",
+   "options": {
+    "A": "4 hours",
+    "B": "6.25 hours",
+    "C": "3 hours",
+    "D": "5 hours"
+   },
+   "correct_answer": "D",
+   "explanation": "The rate is 1.2 × 5,000 × 0.80 = 4,800 m², or 0.48 ha, in an hour. So 2.4 ÷ 0.48 = 5 hours. Without the loss for turning it would be 4 hours.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the time needed to plough a field",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Farm machinery and implements (PDF page 20)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2.4*10000/(1.2*5000*0.8)"
+   }
+  },
+  {
+   "id": "AGR-E3-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E3",
+   "topic": "Farm machinery and implements",
+   "subtopic": "Tillage implements",
+   "question": "Newly cleared land has many stumps and roots left in the soil. The best implement for the first ploughing is",
+   "options": {
+    "A": "a disc plough",
+    "B": "a mouldboard plough",
+    "C": "a spike-tooth harrow",
+    "D": "a ridger"
+   },
+   "correct_answer": "A",
+   "explanation": "The discs of the plough turn and roll over stumps and stones. A mouldboard plough has a fixed share that is easily broken by them.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Choose a tillage implement",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Farm machinery and implements (PDF page 20)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-E3-0005",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E3",
+   "topic": "Farm machinery and implements",
+   "subtopic": "Tractor engines",
+   "question": "A tractor engine becomes very hot after a short time of work, though it has enough oil. The first thing to check is the",
+   "options": {
+    "A": "pressure in the tyres",
+    "B": "water in the radiator",
+    "C": "charge in the battery",
+    "D": "grease on the wheel hubs"
+   },
+   "correct_answer": "B",
+   "explanation": "The cooling system carries heat away from the engine. Low water, a blocked radiator or a loose fan belt causes overheating. The engine should cool before the radiator is opened.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Diagnose an engine fault",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Farm machinery and implements (PDF page 20)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-E4-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E4",
+   "topic": "Mechanization and sources of farm power",
+   "subtopic": "Farm power",
+   "question": "A pair of bullocks pulls a plough with a force of 900 N at a speed of 0.8 m s⁻¹. What power do they supply?",
+   "options": {
+    "A": "720 W",
+    "B": "1,125 W",
+    "C": "72 W",
+    "D": "900 W"
+   },
+   "correct_answer": "A",
+   "explanation": "Power = force × speed = 900 × 0.8 = 720 W. This is nearly one horsepower, which is 746 W.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the power needed to pull an implement",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Mechanization (PDF page 21)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "900*0.8"
+   }
+  },
+  {
+   "id": "AGR-E5-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E5",
+   "topic": "Processing and storage",
+   "subtopic": "Storage of produce",
+   "question": "1,000 kg of maize at 25% moisture is dried to 13% moisture. What is its final mass?",
+   "options": {
+    "A": "880 kg",
+    "B": "870 kg",
+    "C": "750 kg",
+    "D": "862 kg"
+   },
+   "correct_answer": "D",
+   "explanation": "The dry matter does not change: 750 kg. After drying it makes up 87% of the mass, so the final mass is 750 ÷ 0.87 = 862 kg. Subtracting 12% of the first mass gives the wrong 880 kg.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the loss of mass on drying",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Processing and storage (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1000*0.75/0.87"
+   }
+  },
+  {
+   "id": "AGR-E5-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E5",
+   "topic": "Processing and storage",
+   "subtopic": "Food processing",
+   "question": "Grated cassava is left in bags for some days before it is fried into garri. Apart from giving a sour taste, this step is important because it",
+   "options": {
+    "A": "adds protein to the garri",
+    "B": "helps to remove poisonous cyanide",
+    "C": "turns the starch into fat",
+    "D": "kills the roots so that they do not sprout"
+   },
+   "correct_answer": "B",
+   "explanation": "During fermentation, compounds in the cassava break down and release cyanide, which is then lost with the pressed water and in frying. Bitter varieties contain the most.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain a step in the processing of cassava",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Processing and storage (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-E8-0002",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E8",
+   "topic": "Introduction to agricultural research",
+   "subtopic": "Agricultural research",
+   "question": "A research farmer plants each of four maize varieties on five separate plots scattered over a field, and not on one large plot each. The main reason is to",
+   "options": {
+    "A": "save seed and fertilizer",
+    "B": "make harvesting quicker",
+    "C": "allow the varieties to cross",
+    "D": "reduce the effect of differences in the soil"
+   },
+   "correct_answer": "D",
+   "explanation": "One plot may do well only because its soil is better. Repeating and scattering the plots spreads such differences, so that the averages show the varieties themselves.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain replication in an experiment",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Introduction to agricultural research (PDF page 22)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}
