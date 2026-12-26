@@ -34,6 +34,13 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Merge note:** `finished()` in `school-box/public/student.js` keeps both the late-answer handling from phase 37 and the new submitted mark.
 - **Exact next step:** the owner looks at the apps, then decides on merging and a new version of the Windows apps.
 - **Open:** the lesson video in "Answer faster" still shows the old exam page (`school-box/scripts/tutorial/make.mjs` makes it). GradePath Super Admin was left as it is: its different look is on purpose.
+## Before that: Windows apps 0.3.10 prepared (26 Dec 2026)
+- **Branch:** `feat/phase-41-windows-0.3.10`, cut from `main` @ `d61d88b`, in `.claude/worktrees/audit`. Not pushed, not merged, **not released** (no tag). No database change.
+- **Done:** version 0.3.10, carrying phases 37 and 38 and the current website. Testing the packaged app found two faults that 0.3.9 has too, both fixed: Stop and closing the app could hang for up to a minute while a browser held a spare connection; on a shared computer, a student choosing an answer dropped another student's waiting answer to the same question.
+- **Checked:** lint, build, site 479 of 479; School Box 113 of 116, and the 3 skipped by default passed with real windows. The packaged School Box ran the exam server window test six times and the School management one once, opened data made by 0.3.9, and passed its database self-check; the packaged student app opens.
+- **Not checked:** running the installers, updating an installed 0.3.9, a real exam hall. The installers aren't signed.
+- **Exact next step:** the owner's yes to merge to `main` and push the tag `school-box-v0.3.10`, which publishes both apps to everyone who has them installed. Then the backup setup below, then approval limits (migration 031 onwards; phase number 40 was used for the Dev Boyz links).
+- **Open questions:** as below. `feat/phase-35-school-box-elevate` also changes the School Box apps and isn't in this version.
 
 ## Before that: a daily copy outside Neon (26 Dec 2026)
 - **Branch:** `feat/phase-39-outside-backups`, cut from `feat/phase-38-exam-restore`, with `main` @ `b5fab13` merged in, in `.claude/worktrees/audit`. Merged to `main` (`0e083eb`) on 26 Dec 2026 and live. No migration, and nothing was changed in Neon.
