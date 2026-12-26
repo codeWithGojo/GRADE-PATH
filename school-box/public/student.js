@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   const B = window.GradePathBank, CBT = window.GradePathCBT;
-  const $ = id => document.getElementById(id);
+  const $ = id => document.getElementById(id), Motion = window.GradePathMotion;
   const store = {
     get: key => { try { return JSON.parse(localStorage.getItem("box-" + key)); } catch { return null; } },
     set: (key, value) => { try { localStorage.setItem("box-" + key, JSON.stringify(value)); } catch { /* full */ } },
@@ -32,10 +32,12 @@
     return data;
   }
 
+  let opened = false; // the first screen is simply there
   function show(id) {
     const moved = $(id).hidden;
     for (const section of ["login", "exams", "choose", "exam", "done", "review"]) $(section).hidden = section !== id;
-    if (moved && id !== "exam") window.GradePathMotion?.page($(id)); // a paper is there at once: its clock is running
+    document.body.dataset.at = id;
+    if (moved && id !== "exam" && opened) Motion?.page($(id)); opened = true; // a paper is there at once: its clock is running
     $("timer").hidden = id !== "exam";
     document.body.classList.toggle("writing", id === "exam");
     if ($("submit-dialog").open) $("submit-dialog").close();
@@ -78,7 +80,7 @@
         row.className = "exam-item";
         const label = document.createElement("div");
         const subjects = item.choice && !item.session ? item.choice.required + " + " + item.choice.pick + " subjects you choose" : item.subjects.join(" · ");
-        label.innerHTML = "<strong>" + B.escapeHtml(item.title) + "</strong><br><small>" + B.escapeHtml(subjects) + " · " + item.minutes + " min</small>";
+        label.innerHTML = "<strong>" + B.escapeHtml(item.title) + "</strong><small>" + B.escapeHtml(subjects) + " · " + item.minutes + " min</small>";
         const go = document.createElement("button");
         go.className = "primary";
         go.textContent = item.corrections ? "See corrections" : item.session === "submitted" ? "Submitted" : "Start";
@@ -87,6 +89,7 @@
         row.append(label, go);
         return row;
       }));
+      Motion?.rows($("exam-list").children);
       status("exams-status", exams.length ? "" : "No exam is open yet. Wait for your teacher, then press Refresh.");
     } catch (error) { if (error.message !== "signed out") status("exams-status", error.message, true); }
   }
@@ -178,14 +181,16 @@
       tab.addEventListener("click", () => { pos = { s, i: 0 }; draw(); });
       return tab;
     }));
-    const chosen = exam.answers[id];
+    const chosen = exam.answers[id], every = exam.subjects.flatMap(item => item.questionIds), done = every.filter(qid => exam.answers[qid] !== undefined).length;
+    $("progress-text").textContent = done + " of " + every.length + " answered";
+    $("progress-bar").style.width = done / every.length * 100 + "%";
     $("question").innerHTML =
       '<p class="meta">' + B.escapeHtml(subject.name) + " · Question " + (pos.i + 1) + " of " + subject.questionIds.length + " · " + B.escapeHtml(q.source) + "</p>" +
       (q.passage ? '<div class="passage"><strong>' + B.escapeHtml(q.passage.title) + "</strong><p>" + B.richHtml(q.passage.text) + "</p></div>" : "") +
       '<p class="stem">' + B.richHtml(q.stem) + "</p>" +
       (q.image ? '<img class="figure" alt="' + B.escapeHtml(q.image.alt) + '" src="' + B.escapeHtml(q.image.src) + '">' : "") +
       '<div class="options" role="radiogroup">' + q.options.map((option, index) =>
-        '<button type="button" role="radio" class="option" data-i="' + index + '" aria-checked="' + (chosen === index) + '"><span class="letter">' + "ABCDE"[index] + "</span><span>" + B.richHtml(option) + "</span></button>").join("") + "</div>";
+        '<button type="button" role="radio" class="option" data-i="' + index + '" aria-checked="' + (chosen === index) + '"><span class="letter">' + "ABCDE"[index] + "</span><span>" + B.richHtml(option) + '</span><svg class="picked" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>').join("") + "</div>";
     $("question").querySelectorAll(".option").forEach(button => button.addEventListener("click", () => choose(Number(button.dataset.i))));
     $("grid").replaceChildren(...subject.questionIds.map((qid, i) => {
       const cell = document.createElement("button");
@@ -329,7 +334,9 @@
     clearTimeout(retry);
     $("score").textContent = exam.score !== null && exam.score !== undefined ? exam.score + " / " + exam.maxScore : "";
     status("late-status", "");
+    const fresh = $("done").hidden;
     show("done");
+    if (fresh) { Motion?.pop([$("done-mark")]); Motion?.roll($("score")); } // the one moment worth marking
     settleLate();
   }
 
@@ -358,9 +365,11 @@
     catch (error) { if (error.message !== "signed out") status("exams-status", error.message, true); return; }
     $("review-title").textContent = "Corrections: " + review.exam.title;
     $("review-score").textContent = review.score + " / " + review.maxScore;
-    $("review-subjects").textContent = review.subjects.map(s => s.name + " " + s.score + "/100 (" + s.correct + " of " + s.total + " right)").join(" · ");
+    $("review-subjects").innerHTML = review.subjects.map(s => "<li><span>" + B.escapeHtml(s.name) + "</span><strong>" + s.score + " / 100</strong><span class=\"progress-track\"><i></i></span><small>" + s.correct + " of " + s.total + " right</small></li>").join("");
+    [...$("review-subjects").querySelectorAll("i")].forEach((bar, i) => { bar.style.width = Math.max(0, Math.min(100, review.subjects[i].score)) + "%"; });
     drawReview();
     show("review");
+    Motion?.roll($("review-score")); Motion?.grow($("review-subjects").querySelectorAll("i"));
     window.scrollTo(0, 0);
   }
   function drawReview() {

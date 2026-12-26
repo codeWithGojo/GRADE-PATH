@@ -2,7 +2,7 @@
    exam server's database. Admins see everything, teachers don't see staff accounts, invigilators see the live room. */
 (function () {
   "use strict";
-  const $ = id => document.getElementById(id);
+  const $ = id => document.getElementById(id), Motion = window.GradePathMotion;
   const plural = (n, one, many = one + "s") => n.toLocaleString() + " " + (n === 1 ? one : many);
   const when = ms => ms ? new Date(ms).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" }) : "Never";
   const time = ms => { const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
@@ -23,6 +23,7 @@
     staff: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M9 3.5h6V7H9z"/><circle cx="12" cy="12" r="2"/><path d="M8.5 17a3.5 3.5 0 0 1 7 0"/>',
     activity: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
     settings: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    online: '<path d="m5 19 1-4L16.5 4.5l3 3L9 18z"/>', offline: '<path d="M4 4l16 16M8.5 15.5a5 5 0 0 1 6 0M5 12a10 10 0 0 1 4-2.3M19 12a10 10 0 0 0-3-2"/>', paused: '<path d="M9 6v12M15 6v12"/>', submitted: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', warned: '<path d="M12 4 2.8 19.5h18.4zM12 10v4.5M12 17h.01"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', out: '<path d="M10 4H5.5v16H10M14 8l4 4-4 4M18 12H9"/>'
   };
   const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[name] + "</svg>";
@@ -131,7 +132,7 @@
 
   /* ---- Signing in and moving between screens ---- */
   function signOut(message = "") {
-    token = null; me = null; bank = null; students = []; exams = []; resultSet = null; current = null;
+    token = null; me = null; bank = null; students = []; exams = []; resultSet = null; current = null; hallOf = foundId = null; navShown = "";
     sessionStorage.removeItem("box-staff-token"); sessionStorage.removeItem("box-staff");
     clearInterval(liveTimer);
     document.querySelectorAll("dialog[open]").forEach(box => box.close());
@@ -148,15 +149,23 @@
     render();
   }, "Signing in…");
 
+  /* The light beside the open page: one element, so it can travel from page to page. */
+  const light = el("i", { className: "menu-light", hidden: true });
+  let navShown = "";
+  const placeLight = () => Motion?.glide(light, $("nav").querySelector("[aria-current]"));
+  window.addEventListener("resize", placeLight);
   function drawNav() {
     const groups = {};
     for (const [key, view] of Object.entries(VIEWS)) if (view.nav && can(view.need)) (groups[view.nav] ||= []).push(key);
     const active = VIEWS[current]?.parent || current, focused = document.activeElement?.closest?.("#nav a")?.getAttribute("href");
-    $("nav").innerHTML = Object.entries(groups).map(([name, keys]) => "<h2>" + name + "</h2>" + keys.map(key =>
-      '<a href="#/' + key + '"' + (key === active ? ' aria-current="page"' : "") + ">" + icon(key) + VIEWS[key].title + '<span class="count" data-count="' + key + '" hidden></span></a>').join("")).join("");
-    if (focused) $("nav").querySelector('a[href="' + focused + '"]')?.focus();
-    const open = exams.filter(exam => exam.status === "open").length, badge = $("nav").querySelector("[data-count=live]");
-    if (badge && open) { badge.hidden = false; badge.innerHTML = open + '<span class="sr-only"> open</span>'; }
+    const open = exams.filter(exam => exam.status === "open").length;
+    const html = Object.entries(groups).map(([name, keys]) => "<h2>" + name + "</h2>" + keys.map(key =>
+      '<a href="#/' + key + '"' + (key === active ? ' aria-current="page"' : "") + ">" + icon(key) + VIEWS[key].title + (key === "live" && open ? '<span class="count">' + open + '<span class="sr-only"> open</span></span>' : "") + "</a>").join("")).join("");
+    if (html !== navShown) {
+      navShown = html; $("nav").innerHTML = html; $("nav").append(light);
+      if (focused) $("nav").querySelector('a[href="' + focused + '"]')?.focus({ preventScroll: true });
+    }
+    placeLight();
   }
 
   function closeMenu() { document.body.classList.remove("menu-open"); $("menu").setAttribute("aria-expanded", "false"); $("scrim").hidden = true; }
@@ -190,9 +199,20 @@
     $("page-title").textContent = VIEWS[view].title;
     document.title = VIEWS[view].title + " · School Box Exam Server";
     drawNav();
-    if (moved) { window.GradePathMotion?.page([...document.querySelectorAll(".view")].find(section => !section.hidden)); window.scrollTo(0, 0); $("page-title").focus({ preventScroll: true }); }
+    if (moved) { Motion?.page([...document.querySelectorAll(".view")].find(section => !section.hidden)); window.scrollTo(0, 0); $("page-title").focus({ preventScroll: true }); }
     /* still(): false once the person has moved on, so a slow reply can't draw over another screen. */
-    try { await VIEWS[view].load(id, () => mine === visit); } catch (error) { failed(error); }
+    try {
+      await VIEWS[view].load(id, () => mine === visit);
+      if (moved && mine === visit) arrive(document.querySelector('.view[data-view="' + view + '"]'));
+    } catch (error) { failed(error); }
+  }
+  /* What the exam server just answered: figures turn over, bars fill, rows come in. Only on opening a page, never on a refresh. */
+  function arrive(view) {
+    if (!Motion?.on()) return;
+    for (const figure of view.querySelectorAll(".stat strong, .writing-now strong")) Motion.roll(figure);
+    Motion.grow(view.querySelectorAll(".bar-fill")); Motion.grow(view.querySelectorAll(".columns-chart i"), false);
+    if (current !== "live") Motion.rows(view.querySelectorAll(".table tbody tr, .list-row"));
+    Motion.pop([...view.querySelectorAll(".seat")].slice(0, 60), .012);
   }
   window.addEventListener("hashchange", go);
   setInterval(() => { if (token) fetch("/api/health").then(reply => connection(reply.ok), () => connection(false)); }, 10_000);
@@ -205,14 +225,16 @@
     const stat = (label, value, note, href) => el(href ? "a" : "div", { className: "stat", ...(href ? { href } : {}) },
       el("span", { textContent: label }), el("strong", { textContent: value.toLocaleString() }), el("small", { textContent: note }));
     $("overview-stats").replaceChildren(
-      stat("Writing now", data.writing, plural(data.online, "device") + " online", "#/live"),
       stat("Students", data.students, plural(data.classes, "class", "classes"), can("teach") ? "#/students" : ""),
       stat("Exams", data.exams.draft + data.exams.open + data.exams.closed, data.exams.draft + " draft, " + data.exams.open + " open, " + data.exams.closed + " closed", "#/exams"),
       stat("Papers submitted", data.papers, "across all exams"),
       stat("Questions", data.questions, "ready to use", can("teach") ? "#/questions" : ""));
+    $("overview-writing").textContent = data.writing.toLocaleString();
+    $("overview-writing").parentElement.toggleAttribute("data-on", data.writing > 0);
+    $("overview-writing-text").textContent = (data.writing === 1 ? "student" : "students") + " writing now · " + plural(data.online, "device") + " online";
     $("overview-exams").replaceChildren(...data.current.map(exam => el("div", { className: "list-row" },
       el("div", {}, el("strong", { textContent: exam.title }), el("small", { textContent: exam.templateLabel + " · " + exam.minutes + " min" + (exam.paused ? " · paused" : "") })),
-      link("#/live/" + exam.id, "Live room", "button"))));
+      link("#/live/" + exam.id, "Live room"))));
     if (!data.current.length) $("overview-exams").append(el("div", { className: "empty" }, el("p", { textContent: "No exam is open." }), can("teach") ? link("#/new-exam", "New exam") : link("#/exams", "See exams")));
 
     const system = data.system, rows = [];
@@ -302,7 +324,7 @@
     drawNav();
     liveExam = exams.find(exam => exam.id === id) || (id ? null : exams.find(exam => exam.status === "open")) || null;
     if (!liveExam) {
-      $("live-title").textContent = "Live room"; status("live-summary", ""); $("live-actions").replaceChildren(); $("live-rows").replaceChildren();
+      $("live-title").textContent = "Live room"; status("live-summary", ""); $("live-actions").replaceChildren(); $("live-rows").replaceChildren(); drawHall([]);
       return empty("live-empty", true, "No exam is open. Open one from the exams list when students are seated.", link("#/exams", "See exams"));
     }
     $("live-title").textContent = liveExam.title;
@@ -317,6 +339,48 @@
     if (!examId) return;
     try { const live = await api("/exams/" + examId + "/live"); if (current === "live" && liveExam?.id === examId) drawLive(live); }
     catch (error) { if (!error.silent) status("live-summary", error.message, true); }
+  }
+  const stateOf = student => student.status === "submitted" ? "submitted" : student.paused ? "paused" : student.online ? "online" : "offline";
+  /* The hall from above. Seats are kept between refreshes, so a seat only changes when its student does, and someone new is seen to sit down. */
+  const STATES = { online: "writing", paused: "paused", offline: "offline", submitted: "submitted" };
+  let hallOf = null;
+  function drawHall(list) {
+    const place = $("hall-seats"), fresh = hallOf !== liveExam?.id, had = new Map(fresh ? [] : [...place.children].map(seat => [seat.dataset.student, seat])), seated = [];
+    hallOf = liveExam?.id;
+    $("hall-map").hidden = !list.length;
+    $("hall-key").replaceChildren(...Object.entries(STATES).map(([state, word]) => el("li", { className: state }, el("i"), el("b", { textContent: list.filter(student => stateOf(student) === state).length }), word)));
+    const seats = list.map(student => {
+      const state = stateOf(student), known = had.get(student.studentId);
+      const seat = known || button("", () => findRow(student.studentId), "seat");
+      const now = [state, student.answered, student.total, student.warnings, student.name].join("|");
+      if (seat.dataset.now === now) return seat;
+      const changed = known && !known.classList.contains(state === "paused" ? "paused-seat" : state);
+      seat.dataset.now = now; seat.dataset.student = student.studentId; seat.className = "seat " + (state === "paused" ? "paused-seat" : state);
+      const mark = student.warnings && state !== "submitted" ? "warned" : state, bar = known?.querySelector("i") || el("i");
+      seat.setAttribute("aria-label", student.name + ", " + STATES[state] + ", " + student.answered + " of " + student.total + " answered" + (student.warnings ? ", left the screen " + (student.warnings === 1 ? "once" : student.warnings + " times") : "") + ". Find in the list");
+      seat.title = student.name + " · " + STATES[state] + (student.warnings ? " · left the screen" : "");
+      const picture = el("template", { innerHTML: icon(mark) }).content.firstChild;
+      if (mark === "warned") picture.style.color = "var(--warn)";
+      if (known) [...seat.children].forEach(part => { if (part !== bar) part.remove(); });
+      seat.prepend(el("span", { textContent: student.name }), picture, el("small", { textContent: student.answered + " / " + student.total }));
+      if (!known) { seat.append(bar); if (!fresh) seated.push(seat); }
+      bar.style.setProperty("--done", student.total ? student.answered / student.total : 0);
+      if (changed) Motion?.pop([picture]);
+      return seat;
+    });
+    if (seats.length !== place.children.length || seats.some((seat, i) => place.children[i] !== seat)) {
+      const held = seats.find(seat => seat === document.activeElement);
+      place.replaceChildren(...seats); held?.focus({ preventScroll: true });
+    }
+    Motion?.pop(seated);
+  }
+  let foundId = null;
+  function findRow(id) {
+    foundId = id;
+    for (const row of $("live-rows").children) row.classList.toggle("found", row.dataset.student === id);
+    const row = $("live-rows").querySelector(".found");
+    row?.scrollIntoView({ block: "center", behavior: Motion?.on() ? "smooth" : "auto" });
+    row?.querySelector("button")?.focus({ preventScroll: true });
   }
   function drawLive(live) {
     const list = live.students, focused = document.activeElement?.dataset?.key; // redrawn every 5 s: keep the keyboard where it was
@@ -337,8 +401,9 @@
     }, "danger")));
     if (live.exam.status === "closed" && can("teach")) actions.push(link("#/results/" + live.exam.id, "See results"));
     $("live-actions").replaceChildren(...actions);
+    drawHall(list);
     $("live-rows").replaceChildren(...list.map(student => {
-      const state = student.status === "submitted" ? "submitted" : student.paused ? "paused" : student.online ? "online" : "offline";
+      const state = stateOf(student);
       const cell = el("div", { className: "actions" }), path = "/students/" + student.studentId;
       if (student.status !== "submitted") {
         cell.append(
@@ -349,13 +414,15 @@
           })));
         for (const node of cell.children) node.setAttribute("aria-label", node.textContent + ", " + student.name);
       }
-      return el("tr", {},
+      const row = el("tr", { className: student.studentId === foundId ? "found" : "" },
         el("td", {}, el("strong", { textContent: student.name }), el("small", { textContent: student.loginId + (student.className ? " · " + student.className : "") })),
         el("td", {}, el("span", { className: "pill " + ({ online: "on", offline: "off", paused: "warn" }[state] || ""), textContent: state })),
         el("td", { textContent: student.answered + " / " + student.total }), el("td", { textContent: student.positionLabel || "–" }),
         el("td", {}, student.status === "submitted" ? "Score " + (student.score ?? "–") + " / " + (student.maxScore ?? "–") : time(student.remainingMs), student.extraMinutes ? " (+" + student.extraMinutes + ")" : ""),
         el("td", {}, student.warnings ? el("span", { className: "pill warn", textContent: "Left the screen " + (student.warnings === 1 ? "once" : student.warnings + " times") }) : "–"),
         el("td", {}, cell));
+      row.dataset.student = student.studentId;
+      return row;
     }));
     empty("live-empty", !list.length, live.exam.status === "draft" ? "This exam is still a draft. Open it to let students start." : live.exam.status === "closed" ? "Nobody wrote this exam." : "Nobody has started yet. This list updates by itself.");
     if (focused) document.querySelector('[data-key="' + CSS.escape(focused) + '"]')?.focus({ preventScroll: true });
@@ -524,7 +591,7 @@
   }, "Adding…");
   function clearCards() { $("cards-card").hidden = true; $("login-cards").replaceChildren(); }
   function showCards(cards) {
-    $("cards-card").hidden = false;
+    $("cards-card").hidden = false; setTimeout(() => Motion?.group($("login-cards").children));
     $("login-cards").replaceChildren(...cards.map(card => {
       const list = el("dl");
       facts(list, [["Login ID", card.loginId], ["PIN", card.pin]]);

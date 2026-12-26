@@ -10,12 +10,22 @@
 
   /* One screen at a time; the address keeps the place. */
   const titles = { server: "Exam server", cloud: "GradePath online", study: "Study room", backups: "Backups", access: "Admin access", settings: "Settings" };
+  const light = Object.assign(document.createElement("i"), { className: "menu-light", hidden: true });
+  $("nav").append(light);
+  /* The light beside the open page, once Motion is here (motion-load.js). Until then, and without it, it is placed by the same call. */
+  const placeLight = () => window.GradePathMotion?.glide(light, document.querySelector("#nav [aria-current]"));
+  window.addEventListener("motion-ready", placeLight); window.addEventListener("resize", placeLight);
+  let shown = null;
+  const figure = (id, value) => window.GradePathMotion ? window.GradePathMotion.roll($(id), value) : void ($(id).textContent = value);
   function go() {
     const view = titles[location.hash.slice(1)] ? location.hash.slice(1) : "server";
     for (const panel of document.querySelectorAll("[data-panel]")) panel.hidden = panel.dataset.panel !== view;
     for (const link of document.querySelectorAll("#nav a")) link.dataset.view === view ? link.setAttribute("aria-current", "page") : link.removeAttribute("aria-current");
     $("page-title").textContent = titles[view];
     if (view !== "access") hidePin();
+    placeLight();
+    if (shown && shown !== view) window.GradePathMotion?.page(document.querySelector('[data-panel="' + view + '"]'));
+    shown = view;
   }
   window.addEventListener("hashchange", go);
 
@@ -44,6 +54,7 @@
   keepTheme();
 
   function render(next) {
+    const started = state && !state.running && next.running;
     state = next;
     $("state").textContent = state.running ? "Exam server running" : "Exam server stopped";
     $("state").className = "pill " + (state.running ? "on" : "off");
@@ -54,13 +65,14 @@
     $("other-urls").textContent = state.running && state.addresses.length > 1 ? "Other addresses: " + state.addresses.slice(1).map(a => a.url).join(", ") : "";
     $("qr").hidden = !(state.running && state.qr);
     if (state.qr) $("qr").src = state.qr;
+    if (started) { window.GradePathMotion?.pop([$("qr")]); window.GradePathMotion?.open($("url"), 12); }
     $("toggle").textContent = state.running ? "Stop exam server" : "Start exam server";
     $("toggle").className = state.running ? "" : "primary"; $("staff").className = state.running ? "primary" : "";
     $("staff").disabled = !state.running;
     if (state.error) say("server-status", state.error, true);
-    $("online").textContent = state.health.online;
-    $("writing").textContent = state.health.writing;
-    $("disk").textContent = gb(state.health.diskFreeBytes);
+    figure("online", state.health.online);
+    figure("writing", state.health.writing);
+    figure("disk", gb(state.health.diskFreeBytes));
     $("study-pill").textContent = ROOM[state.study][0]; $("study-pill").className = "pill " + ROOM[state.study][1];
     $("backup-folder").textContent = state.backup.folder ? "Backing up to: " + state.backup.folder : "No backup folder chosen yet.";
     $("backup-dot").hidden = Boolean(state.backup.folder);

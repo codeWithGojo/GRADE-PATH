@@ -32,7 +32,7 @@
 
   /* ---------- groups: one after another, only what is on the screen ---------- */
   const CARDS = ".card, .home-summary, .home-streak, .ws-stats > div, .ws-box";
-  const DOORS = ".home-tool, .mode-option, .lp-path, .lp-app, .lp-exam, .lp-more-card"; // ways in: they also grow into place
+  const DOORS = ".home-tool, .mode-option, .lp-path, .lp-app, .lp-exam, .lp-more-card, .app-tile"; // ways in: they also grow into place
   function seen(elements) {
     const high = window.innerHeight, kept = [];
     for (const el of elements) {
@@ -92,5 +92,44 @@
     return left.length ? Promise.allSettled(left.map(one => one.finished)) : null;
   }
 
-  window.GradePathMotion = { on, page, leave, back, group, open, close, unfold, gone };
+  /* ---------- parts of a page that arrive later, or change while you watch (School Box) ---------- */
+  /* A spring, as Framer Motion has it. bounce 0 for anything that shows a value, so it never goes past the truth. */
+  const spring = (bounce = .28, time = .38) => lib.spring ? { type: lib.spring, bounce, visualDuration: time } : { duration: time };
+  /* The light beside the page you are on (Framer Motion's layoutId). It is one element that is moved at once, then seen to travel,
+     from wherever it is now, so quick clicks never make it jump. light: position absolute, inside the menu. */
+  const places = new WeakMap();
+  function glide(light, target) {
+    const to = target?.getClientRects().length ? target.getBoundingClientRect() : null, frame = light.parentElement.getBoundingClientRect();
+    if (!to || !to.height) { light.hidden = true; places.delete(light); return; }
+    const place = { top: to.top - frame.top + "px", left: to.left - frame.left + "px", width: to.width + "px", height: to.height + "px" };
+    if (places.get(light) === place.top + place.height + place.width) return;
+    const was = places.has(light) && on() ? light.getBoundingClientRect() : null;
+    running.get(light)?.(); light.hidden = false; Object.assign(light.style, place); places.set(light, place.top + place.height + place.width);
+    if (was) play([light], { transform: ["translate(" + (was.left - to.left) + "px, " + (was.top - to.top) + "px)", "none"] }, spring(.2, .32));
+  }
+  /* A figure that turns over to a new value. The words are right from the first moment; only the picture of them moves. */
+  function roll(el, text = el.textContent, again = arguments.length < 2) {
+    text = String(text);
+    if (!again && el.textContent === text) return;
+    el.textContent = text;
+    if (!on() || !text || text.length > 12 || !el.getClientRects().length) return;
+    el.replaceChildren(...[...text].map(letter => { const part = document.createElement("span"); part.className = "roll"; part.textContent = letter; return part; }));
+    play(el.children, { opacity: [0, 1], transform: ["translateY(55%)", "none"] }, { ...spring(.22, .36), delay: lib.stagger(.035) })
+      .then(() => { if (el.textContent === text && el.firstElementChild) el.textContent = text; });
+  }
+  /* Bars that fill from their start. The side they grow from is their transform-origin. */
+  function grow(elements, across = true) {
+    if (on() && elements.length) play(elements, { transform: [across ? "scaleX(0)" : "scaleY(0)", "none"] }, { duration: .6, delay: lib.stagger(STEP) });
+  }
+  /* Something new: a student who sits down, a mark that is made. */
+  function pop(elements, step = STEP) {
+    if (on() && elements.length) play(elements, { opacity: [0, 1], transform: ["scale(.6)", "none"] }, { ...spring(), delay: lib.stagger(step) });
+  }
+  /* Rows that arrive once the server has answered. */
+  function rows(elements) {
+    const list = on() ? seen(elements) : [];
+    if (list.length) play(list, rise(8), { duration: IN, delay: lib.stagger(.025) });
+  }
+
+  window.GradePathMotion = { on, page, leave, back, group, open, close, unfold, gone, glide, roll, grow, pop, rows };
 })();

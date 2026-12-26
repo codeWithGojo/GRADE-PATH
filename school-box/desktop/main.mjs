@@ -18,7 +18,7 @@ async function withQr(state) {
 }
 
 /* The theme chosen in the control panel. Colours match --bg in public/theme.css, so no window flashes the wrong one. */
-const BACKGROUND = { light: "#f5f5f6", dark: "#151619" };
+const BACKGROUND = { light: "#f3f5f9", dark: "#0c1522" };
 const savedTheme = () => { const theme = controller?.service.setting("theme"); return ["light", "dark"].includes(theme) ? theme : "system"; };
 const background = () => { const theme = savedTheme(); return BACKGROUND[theme === "system" ? (nativeTheme.shouldUseDarkColors ? "dark" : "light") : theme]; };
 
