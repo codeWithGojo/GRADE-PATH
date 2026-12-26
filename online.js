@@ -170,6 +170,9 @@
             + (bill?.active ? "this paid period." : "today.")
             : bill?.active ? "You’ve used your allowance for this paid period." : "You’ve used today’s tutoring allowance. Come back tomorrow.";
     byId("tutor-closed").hidden = Boolean(session.online && session.aiConfigured);
+    /* A question box that can't answer isn't shown. A conversation saved earlier can still be read. */
+    byId("tutor-form").closest(".split").hidden = !byId("tutor-closed").hidden && !byId("chat-log").childElementCount;
+    byId("ask-exam-tutor").hidden = !byId("tutor-closed").hidden;
     byId("tutor-access").closest(".card").hidden = !byId("tutor-closed").hidden; // the notice at the top says it once
     byId("tutor-account").textContent = account ? "Open your account" : "Sign in";
     byId("ask-ai").disabled = !session.aiConfigured || !account?.tutorRemaining;

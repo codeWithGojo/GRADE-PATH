@@ -102,7 +102,7 @@
   --line: #28384f;
   --line-strong: #60728d;
   --accent: var(--blue-500);
-  --accent-hover: #4a79ee;
+  --accent-hover: #2b5cdb;
   --accent-active: var(--blue-600);
   --accent-ink: var(--blue-300);
   --accent-soft: #172a4d;
@@ -121,7 +121,7 @@
 }
 :root[data-theme="dark"][data-mode="secondary"] {
   --accent: #7c55cc;
-  --accent-hover: #8c67d8;
+  --accent-hover: #6e46bf;
   --accent-active: var(--violet-600);
   --accent-ink: #c6b2f5;
   --accent-soft: #271f47;

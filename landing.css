@@ -218,9 +218,6 @@
 
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .js-motion [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
-  .js-motion [data-reveal].is-in { opacity: 1; transform: none; }
+  .js-motion [data-reveal]:not(.is-in) { opacity: 0; }
   [data-magnetic] { will-change: transform; }
-  .lp-links.is-open { animation: menu-down var(--dur-3) var(--ease-spring); }
-  @keyframes menu-down { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 }

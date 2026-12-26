@@ -134,16 +134,16 @@
 
   function draw(first) {
     drawn = true;
-    tabs = Kit.tabs(host, [["semester", "This semester", semesterTab], ["timetable", "Timetable", timetableTab], ["assignments", "Assignments", assignmentsTab], ["carryovers", "Carryovers", carryoverTab], ["progress", "Progress", progressTab], ["about", "My institution", aboutTab]].map(([id, label, render]) => ({ id, label, render: async panel => render(panel) })), "My courses", first);
+    tabs = Kit.tabs(host, [["semester", "This semester", semesterTab], ["timetable", "Timetable", timetableTab], ["assignments", "Assignments", assignmentsTab], ["carryovers", "Carryovers", carryoverTab], ["progress", "Progress", progressTab], ["about", "My institution", aboutTab]].map(([id, label, render]) => ({ id, label, render: async panel => render(panel) })), "My courses", first || GP.chosen("tab"), id => GP.choose("courses", { tab: id === "semester" ? "" : id }));
   }
 
   /* ---------- on the overview ---------- */
   const card = document.getElementById("home-semester");
   function home() {
-    const t = term(), open = h("a", { className: "button", href: "#courses" }, "Open my courses");
-    if (!t) { card.replaceChildren(h("div", { className: "section-head" }, h("h2", {}, "Set up your semester")), h("p", { className: "secondary" }, "Add your courses and units, then keep your timetable, assignments and carryovers here. You don't need your institution to be on GradePath."), h("div", { className: "actions" }, h("a", { className: "button primary", href: "#courses" }, "Add my courses"))); return; }
+    const t = term();
+    if (!t) { card.replaceChildren(h("div", { className: "section-head" }, h("h2", {}, "Set up your semester")), h("p", { className: "secondary" }, "Keep your courses, timetable, assignments and carryovers here. Your institution doesn't need to be on GradePath."), h("div", { className: "actions" }, h("a", { className: "button", href: "#courses" }, "Add my courses"))); return; }
     const now = new Date().toTimeString().slice(0, 5), next = slots(t, weekday()).find(s => s.end > now), due = uni().assignments.filter(a => a.term === t.id && !a.done && a.due).sort((a, b) => a.due.localeCompare(b.due))[0], left = C.carryovers(state).filter(c => !c.registered).length;
-    card.replaceChildren(h("div", { className: "section-head" }, h("h2", {}, C.termName(t)), h("span", { className: "tag" }, units(C.termUnits(t)))), h("div", { className: "ws" }, stats([["Next class today", next ? next.code + " at " + next.start : "None", next?.place], ["Next assignment", due ? due.title : "None", due ? due.code + ", " + C.dateText(due.due) : ""], ["Carryovers to register", left]])), h("div", { className: "actions" }, open));
+    card.replaceChildren(h("div", { className: "section-head" }, h("h2", {}, C.termName(t) + " · " + units(C.termUnits(t))), h("a", { href: "#courses" }, "Open my courses")), h("div", { className: "ws" }, stats([["Next class today", next ? next.code + " at " + next.start : "None", next?.place], ["Next assignment", due ? due.title : "None", due ? due.code + ", " + C.dateText(due.due) : ""], ["Carryovers to register", left]])));
   }
 
   GP.onChange(home);

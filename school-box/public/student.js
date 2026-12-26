@@ -33,7 +33,9 @@
   }
 
   function show(id) {
+    const moved = $(id).hidden;
     for (const section of ["login", "exams", "choose", "exam", "done", "review"]) $(section).hidden = section !== id;
+    if (moved && id !== "exam") window.GradePathMotion?.page($(id)); // a paper is there at once: its clock is running
     $("timer").hidden = id !== "exam";
     document.body.classList.toggle("writing", id === "exam");
     if ($("submit-dialog").open) $("submit-dialog").close();

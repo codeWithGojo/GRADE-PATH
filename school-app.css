@@ -6,7 +6,7 @@
   --brand: #1f4fd1; --brand-ink: #1a43b3;
 }
 :root[data-theme="dark"], :root[data-theme="dark"][data-mode] {
-  --accent: #3568e8; --accent-hover: #4a79ee; --accent-active: #1f4fd1; --accent-ink: #93b4ff; --accent-soft: #172a4d; --accent-soft-2: #213a68; --focus: #93b4ff;
+  --accent: #3568e8; --accent-hover: #2b5cdb; --accent-active: #1f4fd1; --accent-ink: #93b4ff; --accent-soft: #172a4d; --accent-soft-2: #213a68; --focus: #93b4ff;
   --brand: #7aa2ff; --brand-ink: #93b4ff;
 }
 body.sb { background: var(--bg); }
@@ -57,7 +57,7 @@ body.sb { background: var(--bg); }
 @media (max-width: 899px) {
   .sb-rail { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 12px 16px; border-right: 0; border-bottom: 1px solid var(--line); }
   #sb-menu { display: inline-flex; } #sb-side { display: none; grid-column: 1 / -1; padding: 8px 0 24px; }
-  #sb-app.open .sb-rail { position: fixed; inset: 0; align-content: start; overflow-y: auto; } #sb-app.open #sb-side { display: block; }
+  #sb-app:is(.open, .closing) .sb-rail { position: fixed; inset: 0; align-content: start; overflow-y: auto; } #sb-app:is(.open, .closing) #sb-side { display: block; }
   #sb-nav a { min-height: 46px; font-size: 1rem; } .sb-foot-links > * { min-height: 44px; }
 }
 

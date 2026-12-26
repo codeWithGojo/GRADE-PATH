@@ -36,7 +36,7 @@ the grouped summary and the calm spacing. Its layout, colours and content are no
   least five papers.
 - **Charts:** one measure, one colour, values written out.
 - **Secrets:** a new PIN sits in its own element with a Copy button and leaves the page when closed.
-- **Motion:** only opacity and transform move. `prefers-reduced-motion` turns it off. Live rows never animate.
+- **Motion:** only opacity, transform and clip-path move. `prefers-reduced-motion` turns it off. Live rows and a paper being written never animate. See `docs/MOTION.md`.
 - **Student page:** taps of at least 44 px, no theme switch while writing, a selected answer shown by shape as well as tone.
 - **CSP:** no inline scripts or styles. Text from files is set as text, never as HTML.
 

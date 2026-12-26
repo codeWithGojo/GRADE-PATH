@@ -2,13 +2,31 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: school-first website, downloads, practice mock, BECE (25 Dec 2026)
-- **Branch:** `feat/phase-26-school-site`, cut from `main`. Committed, not pushed, not merged, not live. No database change.
+## Latest checkpoint: every screen audited and simplified (27 Dec 2026)
+- **Branch:** `feat/phase-30-simplify`, cut from `feat/phase-29-motion` (so it carries the animations too). Not merged, not live. No database change, no new dependency.
+- **Done:** `docs/UI_AUDIT.md` (page by page, priorities, what changed, what needs a decision); before and after pictures in `docs/ui-audit/`.
+- **Next step:** the owner's yes to merge to `main` (this and the animations together); the Windows apps then need 0.3.9.
+- **Checked:** 464 site and 95 Windows tests (2 skipped by default), lint, build, smoke, contrast, every browser script, the new `scripts/e2e-study.mjs` (with axe in light, dark, phone and computer), all screens at 1440, 1280, 1024, 768 and 390 px.
+- **Not checked:** real Safari and Firefox, a real low-cost phone, a screen reader used by a person.
+- **Open:** the four design decisions at the end of `docs/UI_AUDIT.md`.
+
+## Before that: animations throughout (25 Dec 2026)
+- **Branch:** `feat/phase-29-motion`, cut from `feat/phase-26-school-site`. Not merged, not live. No database change.
+- **Done:** page changes, card entrances, menus, dialogs, messages, hover and press, on Motion (the plain JavaScript edition of Framer Motion), in the study site, School management, Super Admin, the demo and the exam hall (`docs/MOTION.md`). Fixed on the way: closing the phone menu and opening it again at once could leave it empty.
+- **Next step:** the owner's yes to merge to `main`; the Windows apps need a new version (0.3.9) to carry it.
+- **Two branches to tell apart:** `feat/phase-27-motion` holds only a Nigeria Discovered commit (`92729f3`) made there by accident; that work lives on `feat/phase-27-nigeria-discovered`. Merge the animations from `feat/phase-29-motion`, which has no migration 030.
+- **Checked:** 464 site and 95 Windows tests (2 skipped by default), lint, build, smoke, contrast, pages, modes, seven visitors, and `scripts/motion-check.mjs`.
+- **Not checked:** real Safari and Firefox, and a real low-cost phone.
+
+## Before that: school-first website, downloads, practice mock, BECE (25 Dec 2026)
+- **Branch:** `feat/phase-26-school-site`, cut from `main`. Merged (`main` = `397f76a`) and live since 25 Dec 2026; tag `school-box-v0.3.8` published the same day. No database change.
 - **Done:** a new home page led by the school (`docs/LANDING_SECTIONS.md`); GradePath Student open to download and School Box behind the owner's code (`docs/DOWNLOADS.md`); a **Check for updates** button in GradePath Student; a practice mock on the JAMB mock page (1 to 4 subjects, 10, 20 or 40 questions each, answers explained as you go; counts as a practice set, not the weekly mock); BECE with 60 original questions in 6 subjects, not yet checked by a teacher; seven made-up visitors (`scripts/site-testers.mjs`).
 - **Put aside at the owner's word:** result-checking PINs, unfinished and untested, on the local branch `parked/result-pins`.
 - **Checked:** 460 site and 95 Windows tests (2 slower window tests are skipped by default), lint, build, smoke, contrast, the pages and modes browser scripts, and all seven visitors. The update button was tried against a pretend updater.
 - **Not checked:** real Safari and Firefox; an installed Student app updating itself with the new button.
-- **Exact next step:** with the owner's yes: set `GRADEPATH_SCHOOL_BOX_CODE` in Vercel, merge into `main`, check the live site, then release the Windows apps as 0.3.8 so students get the update button, practice mock and BECE.
+- **After release:** the GitHub checks passed. Live: 8 pages at 390 and 1280 px with no errors, BECE and the practice mock work, and the page offers 0.3.8. The release has both installers and both update files. The published installers were not opened.
+- **School Box download is closed on the site** (the owner's choice) until the code is set. The project is `gradepath` in Vercel team `favour12`; the connected Vercel account can't reach it.
+- **Exact next step:** the owner sets `GRADEPATH_SCHOOL_BOX_CODE` for Production in Vercel and redeploys; then try a wrong and a right code on `/download`. Push this note with the next piece of work, to save a Vercel deployment.
 - **Open question:** School Box's installer is still public on GitHub for anyone with the direct link. Close that too?
 
 ## Earlier checkpoint: redesign, and a hard question batch (25 Dec 2026)

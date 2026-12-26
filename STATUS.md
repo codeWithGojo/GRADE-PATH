@@ -7,7 +7,9 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 
 | Item | Status | Where |
 |---|---|---|
-| Phase 26: school-first website, School Box download code, Student update button, practice mock, BECE | Built on `feat/phase-26-school-site`; not live | `docs/LANDING_SECTIONS.md`, `docs/DOWNLOADS.md` |
+| Phase 30: every screen audited and simplified | Built and tested on `feat/phase-30-simplify`; not merged | `docs/UI_AUDIT.md` |
+| Phase 29: animations throughout, on Motion | Built and tested on `feat/phase-29-motion`; not merged | `docs/MOTION.md` |
+| Phase 26: school-first website, School Box download code, Student update button, practice mock, BECE | Live and released (0.3.8) since 25 Dec 2026; School Box download closed until its code is set | `docs/LANDING_SECTIONS.md`, `docs/DOWNLOADS.md` |
 | Phase 25: redesign, loading shapes, messages, 404 pages, contact links | Merged and live since 25 Dec 2026; in Windows apps 0.3.7 | `DESIGN.md`, `docs/DESIGN.md` |
 | Phase 1: audit and plan | Done | `docs/ERP_AUDIT_AND_PLAN.md` |
 | Phase 2: roles, campuses, departments, modules, activity log | Done, merged and live; migrations 014 and 015 in production since 23 Dec; school accounts still off | `docs/ROLES_AND_CAMPUSES.md` |

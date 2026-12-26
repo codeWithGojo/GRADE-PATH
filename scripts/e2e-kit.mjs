@@ -49,7 +49,7 @@ async function menuLink(page, name) {
 }
 /* A page of School Box online (its menu), or a tab anywhere else. On a phone the menu is opened first. */
 async function tab(page, name) {
-  if (await page.locator("#sb-app").count()) { if (await page.locator("#sb-menu").isVisible() && !await page.locator("#sb-nav").isVisible()) await page.locator("#sb-menu").click(); await menuLink(page, name); await page.waitForFunction(n => document.getElementById("sb-title").textContent === n, name); }
+  if (await page.locator("#sb-app").count()) { if (await page.locator("#sb-menu").isVisible() && await page.locator("#sb-menu").getAttribute("aria-expanded") !== "true") await page.locator("#sb-menu").click(); await menuLink(page, name); await page.waitForFunction(n => document.getElementById("sb-title").textContent === n, name); }
   else await page.getByRole("tab", { name, exact: true }).first().click();
   await settle(page); const bad = await page.locator(".ws .status[data-tone=error]").allTextContents(); if (bad.length) problems.push(name + ": " + bad.join(" | ")); await tidy(page, name); }
 const tidy = async (page, name) => { const wrong = await page.locator("#sa-status[data-tone=error]").allTextContents(); if (wrong.length) problems.push(name + ": " + wrong.join());  const found = await page.locator(".ws:visible").evaluateAll(all => all.map(e => e.innerText).join("\n").match(/^.*\b(null|undefined|NaN|\[object)\b.*$/m)?.[0]); if (found) problems.push(name + " shows: " + found); };

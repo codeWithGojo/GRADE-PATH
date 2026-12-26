@@ -21,17 +21,21 @@
   const links = byId("lp-links");
   const menu = byId("lp-menu");
   const drop = byId("lp-drop");
+  const Motion = window.GradePathMotion;
+  let menuOpen = false;
   function setMenu(open) {
     drop.open = false;
-    links.classList.toggle("is-open", open);
+    if (open) { links.classList.add("is-open"); if (!menuOpen) Motion?.open(links); }
+    else { const out = menuOpen && Motion?.close(links), shut = () => { if (!menuOpen) links.classList.remove("is-open"); }; menuOpen = false; if (out) out.then(shut); else shut(); }
+    menuOpen = open;
     menu.setAttribute("aria-expanded", String(open));
     menu.querySelector(".lp-menu-label").textContent = open ? "Close" : "Menu";
   }
-  menu.addEventListener("click", () => setMenu(!links.classList.contains("is-open")));
+  menu.addEventListener("click", () => setMenu(!menuOpen));
   document.addEventListener("click", event => { if (drop.open && !drop.contains(event.target)) drop.open = false; });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && drop.open) { drop.open = false; drop.querySelector("summary").focus(); return; }
-    if (event.key === "Escape" && links.classList.contains("is-open")) { setMenu(false); menu.focus(); }
+    if (event.key === "Escape" && menuOpen) { setMenu(false); menu.focus(); }
   });
   function scrollToId(id) {
     const target = byId(id);
@@ -65,9 +69,11 @@
 
   /* ---- Reveal on scroll and current-section highlighting ---- */
   if ("IntersectionObserver" in window) {
-    if (!reduceMotion.matches) document.documentElement.classList.add("js-motion");
+    if (Motion?.on()) document.documentElement.classList.add("js-motion");
     const reveal = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("is-in"); reveal.unobserve(entry.target); }
+      const now = entries.filter(entry => entry.isIntersecting).map(entry => entry.target);
+      for (const element of now) { element.classList.add("is-in"); reveal.unobserve(element); }
+      Motion?.group(now.flatMap(element => element.matches(".lp-exam-grid, .lp-more-grid") ? [...element.children] : [element])); // a grid's cards come one by one
     }, { threshold: .12, rootMargin: "0px 0px -6% 0px" });
     landing.querySelectorAll("[data-reveal]").forEach(element => reveal.observe(element));
     const linkFor = Object.fromEntries([...links.querySelectorAll("[data-lp-scroll]")].map(link => [link.dataset.lpScroll, link]));

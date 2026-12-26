@@ -75,7 +75,7 @@
     if (s.can.settings) panel.append(...heading("School details"), form({ submit: "Save details", keep: true, fields: [{ name: "name", label: "School name", value: s.name, required: true, max: 120 },
       { name: "kind", label: "Type of school", type: "select", value: s.kind, options: Object.entries(s.kinds), hint: TYPE_HINT }], onsubmit: v => api("settings", "POST", v).then(refresh) }),
     ...heading("Modules", "Switch off what your school doesn't use. Records are kept and come back when you switch it on again. Student records, classes and results are always on."),
-    h("ul", { className: "ws-list ws-switches" }, s.modules.map(m => h("li", {}, h("div", {}, h("strong", {}, m.name), " ", tag(m.enabled ? "on" : "off", m.enabled ? undefined : "accent"), h("span", { className: "help" }, m.about)),
+    h("ul", { className: "ws-list ws-switches" }, s.modules.map(m => h("li", {}, h("div", {}, h("strong", {}, m.name), h("span", { className: "help" }, m.about)),
       h("button", { type: "button", "aria-label": "Switch " + (m.enabled ? "off " : "on ") + m.name, onclick: event => (!m.enabled || window.confirm("Switch off " + m.name + "? Staff, students and parents stop seeing it straight away. Nothing is deleted.")) && done(() => api("modules/" + m.id, "POST", { enabled: !m.enabled }))(event) }, m.enabled ? "Switch off" : "Switch on")))));
     const names = ctx.info.wide.includes("assessment.manage") ? [...await window.GradePathApprovals.settingsPart(api, refresh, ctx.info.headTitle), ...await window.GradePathProgrammes.settingsPart(api, refresh)] : [];
     if (!s.can.campuses) { panel.append(...names); return; }

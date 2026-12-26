@@ -1,7 +1,7 @@
 /* The page shown for an address that doesn't exist. It stands alone, so it works whatever else is missing.
    Its colours are the same values as tokens.css. */
 :root { --bg: #f6f7f9; --surface: #ffffff; --ink: #0f1b2d; --muted: #55627a; --line: #dde3ec; --accent: #1f4fd1; --accent-hover: #1a43b3; --link: #1a43b3; color-scheme: light; }
-:root[data-theme="dark"] { --bg: #0c1522; --surface: #142032; --ink: #f2f5fa; --muted: #a3b1c6; --line: #28384f; --accent: #3568e8; --accent-hover: #4a79ee; --link: #93b4ff; color-scheme: dark; }
+:root[data-theme="dark"] { --bg: #0c1522; --surface: #142032; --ink: #f2f5fa; --muted: #a3b1c6; --line: #28384f; --accent: #3568e8; --accent-hover: #2b5cdb; --link: #93b4ff; color-scheme: dark; }
 * { box-sizing: border-box; }
 body { display: grid; grid-template-rows: auto 1fr auto; min-height: 100vh; min-height: 100dvh; margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.55 "Inter", system-ui, "Segoe UI", sans-serif; }
 header { padding: 12px clamp(16px, 5vw, 64px); background: #0f1b2d; }

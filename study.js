@@ -30,7 +30,7 @@
         state.profiles = state.profiles.filter(item => item.code !== profile.code);
         commit();
       }, "quiet")
-    )), "Add a course to see it in your study priorities.");
+    )), state.mode === "secondary" ? "No subjects yet." : "No courses yet.");
   }
 
   profileForm.addEventListener("submit", event => {
