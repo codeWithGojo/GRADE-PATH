@@ -7,6 +7,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 
 | Item | Status | Where |
 |---|---|---|
+| Phase 39: daily locked copy outside Neon, daily plan reminders | Built and tested on `feat/phase-39-outside-backups`; not merged, **not running** until the owner sets it up | `docs/DATABASE_BACKUP_AND_RECOVERY.md` |
 | Phase 38: put an exam backup back from the School Box window | Built and tested on `feat/phase-38-exam-restore`; not merged, not released | `docs/CBT_RELIABILITY_AND_INTEGRATIONS.md` |
 | Phase 37: exam answers kept safe in School Box | Built and tested on `feat/phase-37-exam-safety`; not merged, not released | `docs/CBT_RELIABILITY_AND_INTEGRATIONS.md` |
 | Phase 36: GradePath 3.0 audit | Done on `feat/phase-36-audit`; not merged | `docs/GRADEPATH_3_AUDIT.md` |

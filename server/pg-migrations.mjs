@@ -16,12 +16,12 @@ export async function pendingFiles(folder = migrationsFolder) {
 }
 
 /* db: { exec(sql) runs a multi-statement script, query(sql) returns rows }. Works with a pg client or PGlite. */
-export async function migratePostgres(db, { folder = migrationsFolder, log = () => {} } = {}) {
+export async function migratePostgres(db, { folder = migrationsFolder, log = () => {}, upTo = Infinity } = {}) {
   const exists = (await db.query("SELECT to_regclass('gradepath.schema_migrations') IS NOT NULL AS ready"))[0]?.ready;
   const done = new Set(exists ? (await db.query("SELECT version FROM gradepath.schema_migrations")).map(row => Number(row.version)) : []);
   const applied = [];
   for (const file of await pendingFiles(folder)) {
-    if (done.has(file.version)) continue;
+    if (done.has(file.version) || file.version > upTo) continue;
     const script = await readFile(file.path, "utf8");
     if (!script.includes("schema_migrations")) throw new Error(file.name + " does not record its version in schema_migrations.");
     try {

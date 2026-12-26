@@ -20,6 +20,9 @@ admin/public/
 mobile/www/
 mobile/test-output/
 *.jks
+*.pem
+*.gpbackup
+*.gpbackup.part
 *.keystore
 keystore.properties
 google-services.json

@@ -2,7 +2,16 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: putting an exam backup back (26 Dec 2026)
+## Latest checkpoint: a daily copy outside Neon (26 Dec 2026)
+- **Branch:** `feat/phase-39-outside-backups`, cut from `feat/phase-38-exam-restore`, in `.claude/worktrees/audit`. Not pushed, not merged, not deployed. No migration, and nothing was changed in Neon.
+- **Owner's decision:** keep copies outside Neon; no paid Neon plan.
+- **Done:** `npm run backup` (key, save, check, restore); a workflow and a read-only account in `ops/backup/`; `/api/jobs/daily` for plan reminders.
+- **Checked:** lint and build clean; site 479 of 479; School Box 111 of 114, 3 skipped by default. Every row compared after a restore; also run over a real connection with 60,000 accounts.
+- **Not checked:** a run on GitHub, against Neon, or Vercel's daily call.
+- **Exact next step:** the owner's setup in `docs/DATABASE_BACKUP_AND_RECOVERY.md`, once phases 36 to 39 are on `main`. Then phase 40, approval limits (new tables, migration 031 onwards).
+- **Open questions:** late answers, school data and AI companies, student photos, school prices and Paystack test keys.
+
+## Before that: putting an exam backup back (26 Dec 2026)
 - **Branch:** `feat/phase-38-exam-restore`, cut from `feat/phase-37-exam-safety`, in `.claude/worktrees/audit`. Not pushed, not merged, not released. No database change.
 - **Done:** "Put exams back" under Backups in the School Box window; an offer to use a backup when the exams can't be read at start; exam time now stops while the exam server is stopped.
 - **Checked:** lint and build clean; site 472 of 472; School Box 111 of 114, and the 3 skipped by default passed when run with real windows (`SCHOOL_BOX_E2E=1`). Bad files, a full restore onto an empty second database and a failure in the last step are in `school-box/test/exam-restore.test.js`.

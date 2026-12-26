@@ -30,14 +30,14 @@ answers were found in School Box and reproduced. The real gaps are approval limi
 | F7 | Renewal reminders go out only when someone presses a button. No daily job exists | Schools aren't warned before a plan ends | Read in `vercel.json`, `admin/admin.js` |
 | F8 | `APPROVAL_CENTRE.md` says nobody is told about approvals. Notices were added in migration 028 | Wrong documentation | Read in `server/notices.mjs` |
 
-F1 to F5 are fixed on `feat/phase-37-exam-safety` and F8 is corrected there. F6 is fixed on `feat/phase-38-exam-restore`, with one more found on the way: stopping the exam server from the window used up students' time. F7 is open.
+F1 to F5 are fixed on `feat/phase-37-exam-safety` and F8 is corrected there. F6 is fixed on `feat/phase-38-exam-restore`, with one more found on the way: stopping the exam server from the window used up students' time. F7 is fixed on `feat/phase-39-outside-backups` and starts once the owner sets `CRON_SECRET`.
 
 ## Backups (Neon project `gradepath`, read 26 Dec 2026)
 
 - Changes can be undone for **6 hours**. There are **no snapshots** and no schedule. No copy is kept outside Neon.
 - There are 10 branches. `production` isn't protected from deletion. If the plan's limit is 10 branches, the next "copy before a change" will be refused, so old `pre-…` and `rehearse-…` branches may need deleting first.
 - Restoring was rehearsed on 21 and 22 Dec. Pointing the site at a restored copy has never been rehearsed.
-- **Verdict: school accounts must stay off** until this is settled.
+- **Verdict: school accounts must stay off** until the daily copy outside Neon is running and one has been put back (`DATABASE_BACKUP_AND_RECOVERY.md`). It is built on `feat/phase-39-outside-backups`.
 
 ## The matrix
 
