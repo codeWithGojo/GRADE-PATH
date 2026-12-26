@@ -22,7 +22,7 @@ const outside = url => { if (/^https:\/\//.test(url)) shell.openExternal(url); }
 function openExam(address) {
   const host = new URL(address).hostname;
   if (exam) exam.destroy();
-  exam = new BrowserWindow({ width: 1200, height: 860, title: NAME + " · School exam", backgroundColor: "#f5f5f6", webPreferences: { ...WEB, partition: "persist:school" } });
+  exam = new BrowserWindow({ width: 1200, height: 860, title: NAME + " · School exam", backgroundColor: "#f3f5f9", webPreferences: { ...WEB, partition: "persist:school" } });
   exam.removeMenu(); exam.maximize();
   const allowed = url => { try { const to = new URL(url); return to.protocol === "http:" && to.hostname === host; } catch { return false; } };
   exam.webContents.on("will-navigate", (event, url) => { if (!allowed(url)) event.preventDefault(); });

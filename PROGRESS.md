@@ -2,13 +2,27 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: Windows apps 0.3.10 prepared (26 Dec 2026)
-- **Branch:** `feat/phase-41-windows-0.3.10`, cut from `main` @ `d61d88b`, in `.claude/worktrees/audit`. Not pushed, not merged, **not released** (no tag). No database change.
+## Latest checkpoint: Windows apps 0.3.10 released (27 Dec 2026)
+- **Branch:** `feat/phase-41-windows-0.3.10`, cut from `main` @ `d61d88b`, in `.claude/worktrees/audit`. Released with the owner's yes: tag `school-box-v0.3.10` is on `2f36f71`, the commit the owner's test installer was built from. Then merged into `main`. No database change.
 - **Done:** version 0.3.10, carrying phases 37 and 38 and the current website. Testing the packaged app found two faults that 0.3.9 has too, both fixed: Stop and closing the app could hang for up to a minute while a browser held a spare connection; on a shared computer, a student choosing an answer dropped another student's waiting answer to the same question.
 - **Checked:** lint, build, site 479 of 479; School Box 113 of 116, and the 3 skipped by default passed with real windows. The packaged School Box ran the exam server window test six times and the School management one once, opened data made by 0.3.9, and passed its database self-check; the packaged student app opens.
 - **Not checked:** running the installers, updating an installed 0.3.9, a real exam hall. The installers aren't signed.
-- **Exact next step:** the owner's yes to merge to `main` and push the tag `school-box-v0.3.10`, which publishes both apps to everyone who has them installed. Then the backup setup below, then approval limits (migration 031 onwards; phase number 40 was used for the Dev Boyz links).
-- **Open questions:** as below. `feat/phase-35-school-box-elevate` also changes the School Box apps and isn't in this version.
+- **Not in 0.3.10:** the School Box redesign (phase 35), which reached `main` after that installer was built. It needs 0.3.11; `package.json` on `main` still says 0.3.10.
+- **After the merge:** lint, build, site 481 of 481, School Box 114 of 117 and the 3 with real windows. The exam server window test timed out once in seven runs waiting for "running"; not explained.
+- **Watch out:** a local installer build leaves `school-box/shared/`, and School Box tests use it when it is there. Run `npm run copy-shared` after pulling, or they test old files.
+- **Exact next step:** the backup setup below (owner). Then 0.3.11 with the redesign, then approval limits (migration 031 onwards).
+- **Open questions:** as below.
+
+## Before that: School Box apps redesigned, with springs on Motion (26 Dec 2026)
+- **Branch:** `feat/phase-35-school-box-elevate`, cut from `feat/phase-34-students-first`. `main` @ `d61d88b` merged in for its pull request; Merged to `main` (`4ce21a6`); not in Windows apps 0.3.10. No database change, no server change.
+- **Done:** the staff page, exam page, control panel, starting and no-connection windows, Study room notice, GradePath Student's bar and start tiles, and School Box online. Navy menus with a light that travels, an overview led by who is writing, a seat map in the live room, a two-column exam page on computers. Rules: `DESIGN.md`, `docs/MOTION.md`.
+- **Library:** Framer Motion needs React, which GradePath doesn't use, so this is Motion, its plain JavaScript edition, already in the project.
+- **Checked:** lint, build, 474 site tests, 96 Windows app tests plus the 2 that open the real desktop app, the School Box online script, the motion script, contrast (80 pairs), pictures in both themes at 1366 and 390 px, and no sideways scroll at 360 and 768 px.
+- **Known:** with the site and Windows tests running together on this PC, three staff-record tests and the server start test failed once; each passed when run alone.
+- **Not checked:** axe (not installed here), a real phone, an installed copy of the Windows apps, a screen reader used by a person.
+- **Merge note:** `finished()` in `school-box/public/student.js` keeps both the late-answer handling from phase 37 and the new submitted mark.
+- **Exact next step:** the owner looks at the apps, then decides on merging and a new version of the Windows apps.
+- **Open:** the lesson video in "Answer faster" still shows the old exam page (`school-box/scripts/tutorial/make.mjs` makes it). GradePath Super Admin was left as it is: its different look is on purpose.
 
 ## Before that: a daily copy outside Neon (26 Dec 2026)
 - **Branch:** `feat/phase-39-outside-backups`, cut from `feat/phase-38-exam-restore`, with `main` @ `b5fab13` merged in, in `.claude/worktrees/audit`. Merged to `main` (`0e083eb`) on 26 Dec 2026 and live. No migration, and nothing was changed in Neon.
@@ -49,8 +63,8 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Done:** students first in the headline, pictures, menu, questions and search text; the CBT, results, fees and parents sections for schools are now one section marked "Not open yet". What to change when schools can sign up: `docs/LANDING_SECTIONS.md`.
 - **Checked:** on the merge with the Android download page: lint, build, 472 site and 95 Windows tests (2 skipped by default), smoke (24 pages), all eight visitors; before it, pictures at 1440 and 390 px.
 - **Not checked:** real Safari and Firefox, a real phone. The Windows apps carry the old page until their next version.
-- **After release:** live (`main` = `6af8a87`), GitHub's checks passed; 5 live pages at 1280 and 390 px had no errors. The browser tab still showed the old school title, set in `app.js`; fixed on the branch, all checks passed, not merged.
-- **Exact next step:** the owner's yes to push the tab title fix. The Windows apps carry the new page from their next version.
+- **After release:** live (`main` = `6af8a87`), GitHub's checks passed; 5 live pages at 1280 and 390 px had no errors. The browser tab still showed the old school title, set in `app.js`; fixed and live the same day (`main` = `b5fab13`).
+- **Exact next step:** none for the website. The Windows apps carry the new page from their next version.
 - **Also done:** the For schools page now says School Box isn't open for download yet. The exam server start test timed out once in the full run on a busy PC, then passed three times alone.
 - **Open:** the "Open School Box online" button on that page leads to a "not open yet" page; the owner chose to keep it.
 

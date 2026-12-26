@@ -8,10 +8,14 @@ const lum = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, 
 export const ratio = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + .05) / (lo + .05); };
 const text = [["ink", "bg"], ["ink", "surface"], ["ink-2", "surface-2"], ["muted", "surface"], ["muted", "surface-2"], ["muted", "bg"], ["on-solid", "solid"], ["on-solid", "solid-hover"], ["good", "good-soft"], ["warn", "warn-soft"], ["bad", "bad-soft"], ["bad", "surface"], ["info", "surface"], ["ink", "warn-soft"], ["ink", "info-soft"]];
 const parts = [["line-strong", "surface"], ["focus", "bg"], ["focus", "surface"], ["chart", "surface"], ["brand", "surface"]];
+/* The navy parts are the same words on their own surfaces, in either theme (.night). */
+const [, nightText] = css.split('.night, :root[data-theme="dark"] .night {'), night = { ...light, ...read(nightText.split("\n}")[0]) };
+night.brand = night.solid = night.light; night["solid-hover"] = "#ffcb68";
+const nightDark = { ...night, ...read(css.split(':root[data-theme="dark"] .night { --bg')[1].split("}")[0]), };
 let bad = 0;
-for (const [name, theme] of [["light", light], ["dark", dark]]) for (const [pairs, need] of [[text, 4.5], [parts, 3]]) for (const [a, b] of pairs) {
+for (const [name, theme] of [["light", light], ["dark", dark], ["navy", night], ["navy, dark", nightDark]]) for (const [pairs, need] of [[text, 4.5], [parts, 3]]) for (const [a, b] of pairs) {
   const value = ratio(theme[a], theme[b]);
   if (value < need) { bad++; console.error(`${name}: ${a} on ${b} is ${value.toFixed(2)}, needs ${need}`); }
 }
-console.log(bad ? bad + " failed" : "All " + 2 * (text.length + parts.length) + " colour pairs pass AA.");
+console.log(bad ? bad + " failed" : "All " + 4 * (text.length + parts.length) + " colour pairs pass AA.");
 process.exitCode = bad ? 1 : 0;

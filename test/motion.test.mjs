@@ -38,6 +38,19 @@ test("a second animation ends the first, and an animation that never finishes is
   const stuck = M.close(el); timers.at(-1)(); await stuck;
 });
 
+test("the menu's light is moved at once and seen to travel; the same place twice is left alone", async () => {
+  const { M, played, element } = await setUp(), at = (top, shown = true) => ({ getClientRects: () => shown ? [1] : [], getBoundingClientRect: () => ({ left: 0, top, width: 200, height: 40 }) });
+  const light = { ...element(), hidden: true, parentElement: at(100) }; light.getBoundingClientRect = () => ({ left: 0, top: 100 + parseFloat(light.style.top), width: 200, height: 40 });
+  M.glide(light, at(100)); assert.equal(light.hidden, false); assert.equal(played.length, 0, "the first time it is simply there");
+  M.glide(light, at(180)); assert.equal(light.style.top, "80px"); assert.equal(played.length, 1); assert.match(played[0].frames.transform[0], /translate\(0px, -80px\)/);
+  M.glide(light, at(180)); assert.equal(played.length, 1); M.glide(light, at(0, false)); assert.equal(light.hidden, true);
+});
+
+test("a figure says its new value at once, with or without movement", async () => {
+  const { M, played, element } = await setUp({ still: true }), el = { ...element(), textContent: "1" };
+  M.roll(el, 42); assert.equal(el.textContent, "42"); M.grow([el]); M.pop([el]); M.rows([el]); assert.equal(played.length, 0);
+});
+
 test("only opacity, transform and clip-path are animated, every app has the motion files, and the library matches the package", async () => {
   const code = await read("motion-ui.js");
   assert.deepEqual([...new Set([...code.matchAll(/(\w+): (?:\[[^\]]*\]|shut \? \[[^\]]*\] : )/g)].map(m => m[1]))].filter(name => /^(width|height|top|left|margin|padding|filter)/.test(name)), []);

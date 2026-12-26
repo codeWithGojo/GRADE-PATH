@@ -5,23 +5,30 @@ work tool used under exam pressure, and its system is described here. Source of 
 
 ## Direction
 
-Quiet neutral surfaces, one bold action per screen, and colour only where it means something. Blue marks the main action and the
-current page, as on the website; a school's own colour replaces it. Red is kept for errors and actions that remove something. The supplied dashboard reference shaped the sidebar,
-the grouped summary and the calm spacing. Its layout, colours and content are not copied.
+**A navy menu, light work surfaces, and one amber light.** Navy, blue and amber are the website's colours, taken from the logo. The amber is the logo's
+two lights: it marks the page you are on and the one thing a navy panel asks you to do. Blue marks the main action on light surfaces. A school with its own
+look replaces the blue and the light, and its button on navy turns white, so no colour a school picks ever becomes hard to read. Red is kept for errors and
+actions that remove something.
+
+- **`.night`** (`theme.css`) turns any element navy and gives everything inside it matching colours, in both themes. It is for the menu, the exam bar, and
+  at most one panel on a screen: the one the screen is about ("students writing now", the hall, "Students join here").
+- **The hall.** Sign-in pages show an exam hall from above (`hall.js`), and the live room shows the real one: one seat for each student, which fills as they
+  answer. A seat's mark and outline say what is happening as well as its colour, and pressing it finds the student in the list below.
+- **Exam page on a computer:** the paper on the left; progress and the question numbers on the right. On a phone they follow the question.
 
 ## Tokens
 
 | Group | Values |
 |---|---|
-| Surfaces | `--bg`, `--surface`, `--surface-2`, `--surface-3`. Dark starts at `#151619`, not black. |
+| Surfaces | `--bg`, `--surface`, `--surface-2`, `--surface-3`. Dark starts at `#0c1522`, not black. Keep `BACKGROUND` in `desktop/main.mjs` the same as `--bg`. |
 | Text | `--ink`, `--ink-2`, `--muted` |
 | Lines | `--line` divides; `--line-strong` outlines controls (3:1 or better) |
 | Meaning | `--good`, `--warn`, `--bad`, `--info`, each with a `-soft` background. Always with a word, never colour alone. |
-| Type | System font. 12, 13, 15, 17, 22 and 28 px. Numbers use tabular figures; PINs and addresses use the mono font. |
+| Type | System font. 12, 13, 15, 17, 24 and 32 px, and one large figure on the overview. Numbers use tabular figures; PINs and addresses use the mono font. |
 | Space | 4, 8, 12, 16, 24, 32, 48 px |
-| Radius | 6 small, 8 controls, 12 cards, full for pills |
+| Radius | 6 small, 10 controls, 16 cards, full for pills |
 | Shadow | 1 for cards, 2 for dialogs, toast and the phone menu |
-| Motion | 120 ms for feedback, 180 ms for dialogs and the phone menu, ease-out. Closing is instant. |
+| Motion | 140 ms for feedback, 220 ms for the phone menu, a spring for things that arrive or are pressed. |
 | Layers | bar 10, sidebar 20, toast 40; dialogs use the browser's top layer |
 | Widths | 560, 860 and 1100 px |
 
@@ -42,7 +49,7 @@ the grouped summary and the calm spacing. Its layout, colours and content are no
 
 ## Checks
 
-`node scripts/check-contrast.mjs` tests 40 colour pairs for WCAG AA. `node school-box/scripts/screenshots.mjs` captures every
+`node scripts/check-contrast.mjs` tests 80 colour pairs, on light, dark and navy surfaces, for WCAG AA. `node school-box/scripts/screenshots.mjs` captures every
 screen. Results are in `docs/screenshots/school-box/`. A screen-reader session with a person has not been done.
 
 ## Sources read
@@ -64,8 +71,8 @@ They keep the site's navy, blue and amber tokens and share one toolkit, `workspa
 
 ## School Box online
 
-`/school` has its own look, taken from School Box for Windows, not from the student site: neutral surfaces, ink buttons, no display font. The school's colour
-appears only on its badge and beside the open page in the menu. One page shows at a time, its title is the page heading, and the menu becomes a full-screen
+`/school` has its own look, taken from School Box for Windows, not from the student site: the navy menu with its light, neutral work surfaces, no display font. The school's colour
+appears only on its badge and as the light in the menu. One page shows at a time, its title is the page heading, and the menu becomes a full-screen
 list on phones. Rules are in `school-app.css`; the menu order is the `GROUPS` list in `school-app.js`.
 
 ## Logo

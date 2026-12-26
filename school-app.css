@@ -11,32 +11,43 @@
 }
 body.sb { background: var(--bg); }
 .sb-off { display: none !important; }
-.sb h1 { font-size: 1.5rem; letter-spacing: -.02em; line-height: 1.2; } .sb h2 { font-size: 1.125rem; letter-spacing: -.01em; }
+.sb h1 { font-size: 1.75rem; letter-spacing: -.02em; line-height: 1.2; } .sb h2 { font-size: 1.125rem; letter-spacing: -.01em; }
 .sb h1:focus, .sb main:focus { outline: none; }
 .sb main a:not(.button), #sb-gate a:not(.button) { color: var(--accent-ink); }
 
+/* The menu is navy, as in School Box for Windows. Everything inside it follows these. */
+.sb-rail, :root[data-theme="dark"] .sb-rail {
+  color-scheme: dark;
+  --surface: #14243a; --surface-2: #21334c; --line: #2c3f5a; --line-strong: #7d8fa9; --ink: #f2f5fa; --ink-2: #d3dcea; --muted: #a9b7cc; --focus: #ffd687;
+  --accent: #f2b544; --accent-hover: #ffcb68; --accent-ink: #f2b544; --accent-soft: #21334c; --on-accent: #14243a; --light: var(--sb-light, #f2b544); --brand-ink: var(--light);
+  color: var(--ink);
+}
+:root[data-theme="dark"] .sb-rail { --surface: #101c2e; --surface-2: #1d2d45; --line: #26374f; }
+.sb-light { position: absolute; z-index: 0; border-radius: 8px; background: var(--surface-2); pointer-events: none; } .sb-light::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 4px; border-radius: 0 4px 4px 0; background: var(--light); }
+.roll { display: inline-block; white-space: pre; }
+
 /* Sign in */
-#sb-gate { min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; }
-.sb-gate-box { width: min(100%, 420px); padding: 32px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+#sb-gate { min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; background: linear-gradient(#14243a 0 46%, var(--bg) 46%); }
+.sb-gate-box { width: min(100%, 420px); padding: 32px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 24px 56px -20px rgb(15 27 45 / .4); }
 .sb-gate-box .ws-fields { grid-template-columns: 1fr; } .sb-gate-box > * + * { margin-top: 16px; }
 .sb-mark { display: flex; } .sb-mark a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 600; color: var(--ink) !important; text-decoration: none; } .sb-mark a:hover { text-decoration: underline; } .sb-mark span { font-weight: 400; color: var(--muted); }
 
 /* Frame */
 #sb-app { min-height: 100dvh; }
-.sb-rail { background: var(--surface); border-right: 1px solid var(--line); }
+.sb-rail { background: var(--surface); border-right: 1px solid transparent; }
 .sb-brand { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 44px; color: inherit; text-decoration: none; } .sb-brand:hover strong { text-decoration: underline; }
 .sb-brand .school-badge, .sb-brand img { width: 38px; height: 38px; object-fit: contain; flex: none; border-radius: 8px; }
 .sb-brand div { display: grid; min-width: 0; line-height: 1.25; } .sb-brand strong { overflow-wrap: anywhere; } .sb-brand span { font-size: var(--text-sm); color: var(--muted); }
 #sb-side > .field { margin: 0 0 16px; }
 /* The menu shows headings; the one you are in is open. About forty pages never stand in one list. */
-#sb-nav { display: grid; gap: 4px; align-content: start; }
+#sb-nav { position: relative; display: grid; gap: 4px; align-content: start; }
 .sb-group { display: grid; } .sb-group > button { display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 8px; background: none; color: var(--ink-2); font-size: 1rem; font-weight: 500; text-align: left; }
 .sb-group > button:hover { background: var(--surface-2); color: var(--ink); } .sb-group > button > svg { flex: none; color: var(--muted); } .sb-group[data-here] > button { color: var(--ink); font-weight: 600; } .sb-group[data-here] > button > svg { color: var(--brand-ink); }
 .sb-group > button::after { content: ""; flex: none; width: 8px; height: 8px; margin: 0 4px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-2px, -2px); } .sb-group > button > .sb-name { flex: 1; } .sb-group > button[aria-expanded="true"]::after { transform: rotate(225deg) translate(-2px, -2px); } .sb-group > button > .sb-count { margin: 0; }
 .sb-group > button[aria-expanded="false"] + div { display: none; } .sb-group > div { display: grid; gap: 1px; margin: 0 0 8px 16px; padding-left: 12px; border-left: 1px solid var(--line); }
-#sb-nav a { display: flex; align-items: center; min-height: 36px; padding: 8px 12px; border-radius: 8px; color: var(--ink-2); font-size: 1rem; text-decoration: none; }
+#sb-nav a { position: relative; z-index: 1; display: flex; align-items: center; min-height: 36px; padding: 8px 12px; border-radius: 8px; color: var(--ink-2); font-size: 1rem; text-decoration: none; }
 #sb-nav a:hover { background: var(--surface-2); color: var(--ink); }
-#sb-nav a[aria-current="page"] { background: var(--accent-soft); color: var(--ink); font-weight: 600; box-shadow: inset 3px 0 0 var(--brand); }
+#sb-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; } #sb-nav:has(> .sb-light[hidden]) a[aria-current="page"] { background: var(--surface-2); }
 @media (prefers-reduced-motion: no-preference) { .sb-group > button::after { transition: transform .18s ease-out; } }
 #sb-settings { display: flex; width: 100%; justify-content: flex-start; gap: 12px; margin-bottom: 24px; } #sb-settings[data-open] { background: var(--surface-2); }
 .sb-settings { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line); } .sb-settings li { padding: 16px 0; border-bottom: 1px solid var(--line); } .sb-settings a { font-weight: 600; }
@@ -67,7 +78,12 @@ body.sb { background: var(--bg); }
 #school-admin { margin-top: 0; } #school-admin-title, #school-admin > #sa-intro { display: none; } #school-admin:has(#sa-school[hidden]) > #sa-intro { display: block; }
 #school-admin .sa-section { border: 0; padding: 0; } #school-admin .sa-section > summary { display: none; } #sa-boxes > h3:first-child { margin-top: 0; }
 #school-ops { margin-top: 0; } #school-ops .ws-panel { padding: clamp(16px, 2.2vw, 24px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
-.sb .card { box-shadow: none; }
+.sb .card, #school-ops .ws-panel { border-radius: 16px; box-shadow: 0 1px 2px rgb(15 27 45 / .05), 0 8px 24px -16px rgb(15 27 45 / .18); }
+/* Figures share one box, split by lines, so they read as one summary. */
+.sb .ws-stats { gap: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; } .sb .ws-stats > div { padding: 16px 24px; box-shadow: 1px 0 0 var(--line), 0 1px 0 var(--line); }
+.sb .ws-stats dd:not(.help) { font-size: 1.75rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+@media (prefers-reduced-motion: no-preference) { .sb-group > button > svg { transition: transform .24s cubic-bezier(.34, 1.4, .5, 1); } @media (hover: hover) { .sb-group > button:hover > svg { transform: scale(1.12); } } .sb-todo a { transition: background-color .14s; } }
+.bar-fill { transform-origin: bottom; }
 .sb-preview { display: flex; align-items: center; gap: 16px; margin: 16px 0; } .sb-preview .school-badge { width: 64px; height: 64px; object-fit: contain; }
 .sb input[type="color"] { padding: 4px; width: 88px; min-height: 44px; }
 .sb-todo { display: grid; gap: 1px; padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--line); }
