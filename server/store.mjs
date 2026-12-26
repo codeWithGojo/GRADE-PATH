@@ -119,19 +119,35 @@ export async function setPassword(db, userId, password) {
   });
 }
 
-export async function issueSession(db, user, secure) {
+async function newSession(db, user) {
   const token = randomBytes(32).toString("base64url");
-  const now = Date.now();
+  const now = Date.now(), expires = now + sessionAge * 1000;
   await db.prepare("DELETE FROM sessions WHERE expires <= ?").run(now);
-  await db.prepare("INSERT INTO sessions VALUES (?, ?, ?)").run(digest(token), user.id, now + sessionAge * 1000);
-  return sessionCookie(token, sessionAge, secure);
+  await db.prepare("INSERT INTO sessions VALUES (?, ?, ?)").run(digest(token), user.id, expires);
+  return { token, expires };
 }
+
+export async function issueSession(db, user, secure) {
+  return sessionCookie((await newSession(db, user)).token, sessionAge, secure);
+}
+
+/* GradePath Mobile has no cookie jar of its own. It gets the same kind of session as a browser, keeps it in the phone's
+   keystore, and sends it back as Authorization: Bearer (docs/MOBILE_APP.md). */
+export const issueAppSession = newSession;
+
+export const endAllSessions = (db, userId) => db.prepare("DELETE FROM sessions WHERE user_id = ?").run(userId);
+
+/* A web page can't add this header to a request to another site without that site agreeing first, and GradePath never agrees.
+   So a request that carries it didn't come from someone else's page. */
+export const fromApp = request => request.headers["x-gradepath-client"] === "mobile";
 
 function sessionCookie(token, age, secure) {
   return cookieName + "=" + token + "; Path=/; HttpOnly; SameSite=Lax; Max-Age=" + age + (secure ? "; Secure" : "");
 }
 
 export function sessionToken(request) {
+  /* The app's requests never use a cookie, so a cookie can't be borrowed by adding the header. */
+  if (fromApp(request)) return /^Bearer ([\w-]{43})$/.exec(request.headers.authorization || "")?.[1] ?? "";
   const value = request.headers.cookie?.split(";").map(part => part.trim())
     .find(part => part.startsWith(cookieName + "="))?.slice(cookieName.length + 1);
   return value && /^[\w-]{43}$/.test(value) ? value : "";

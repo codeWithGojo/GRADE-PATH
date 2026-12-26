@@ -1,6 +1,6 @@
 const paths = new Set([
   "status", "register", "login", "logout", "workspace", "benchmark",
-  "account/email", "account/email/confirm", "account/study-profile", "admin/allowance", "account/profile", "password/forgot", "password/reset", "account", "account/verify", "account/verify/request", "account/export",
+  "account/email", "account/email/confirm", "account/study-profile", "admin/allowance", "account/profile", "password/forgot", "password/reset", "account", "account/verify", "account/verify/request", "account/export", "account/sign-out-everywhere",
   "support", "announcements", "tutor", "client-error", "download/apps", "download/school-box", "billing/start", "billing/verify", "billing/manage", "webhooks/paystack"
 ]);
 /* School and School Box routes carry ids, so they are matched by shape rather than listed. */
@@ -34,7 +34,7 @@ export async function forward(request, environment = process.env, send = fetch) 
     const upstream = new URL(configured);
     if (upstream.protocol !== "https:" || upstream.origin === url.origin || upstream.username || upstream.password) throw new Error();
     const headers = new Headers();
-    for (const name of ["content-type", "accept", "origin", "cookie", "x-paystack-signature", "authorization"]) {
+    for (const name of ["content-type", "accept", "origin", "cookie", "x-paystack-signature", "authorization", "x-gradepath-client"]) {
       const value = request.headers.get(name);
       if (value) headers.set(name, value);
     }
