@@ -3,7 +3,7 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: a daily copy outside Neon (26 Dec 2026)
-- **Branch:** `feat/phase-39-outside-backups`, cut from `feat/phase-38-exam-restore`, in `.claude/worktrees/audit`. Not pushed, not merged, not deployed. No migration, and nothing was changed in Neon.
+- **Branch:** `feat/phase-39-outside-backups`, cut from `feat/phase-38-exam-restore`, with `main` @ `b5fab13` merged in, in `.claude/worktrees/audit`. Pushed; not merged, not deployed. No migration, and nothing was changed in Neon.
 - **Owner's decision:** keep copies outside Neon; no paid Neon plan.
 - **Done:** `npm run backup` (key, save, check, restore); a workflow and a read-only account in `ops/backup/`; `/api/jobs/daily` for plan reminders.
 - **Checked:** lint and build clean; site 479 of 479; School Box 111 of 114, 3 skipped by default. Every row compared after a restore; also run over a real connection with 60,000 accounts.

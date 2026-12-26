@@ -42,12 +42,13 @@ If any step fails, the run fails and GitHub emails the owner. The code is `serve
 ### Set it up (owner, about 20 minutes, after this branch is on `main`)
 1. On your computer, in the GradePath folder, make the keys in a folder outside the code: `npm run backup -- key --out C:\GradePath-keys`.
    Keep `gradepath-backup-private.pem` in two safe places, such as a USB drive and a password manager.
-2. In Neon's SQL editor, on `production`, run `ops/backup/backup-role.sql` with a long random password of your own in place of `CHANGE-THIS`. This account can only read.
+2. **Choose the branch `production` first.** Neon opens on a branch called `main`, which is old and not the live site; a copy of it would look fine and be useless.
+   In Neon's SQL editor, on `production`, run `ops/backup/backup-role.sql` with a long random password of your own in place of `CHANGE-THIS`. This account can only read.
 3. On GitHub, make a new **private** repository, for example `gradepath-backups`. Add `ops/backup/daily-copy.yml` to it as `.github/workflows/daily-copy.yml`.
 4. In that repository, Settings → Secrets and variables → Actions:
-   - Secret `BACKUP_DATABASE_URL`: Neon's **direct** connection string (no `-pooler`) with `gradepath_backup` and its password, ending in `sslmode=require`.
+   - Secret `BACKUP_DATABASE_URL`: Neon's **direct** connection string for the branch `production` (no `-pooler`) with `gradepath_backup` and its password, ending in `sslmode=require`.
    - Variable `GRADEPATH_BACKUP_PUBLIC_KEY`: everything in `gradepath-backup-public.pem`.
-5. Actions → Daily copy → Run workflow. It should end with "Saved and checked".
+5. Actions → Daily copy → Run workflow. It should end with "Saved and checked", with migration 29 or later and the number of accounts you expect. Migration 3 means it copied the wrong branch.
 6. Download that copy and open it: `npm run backup -- check FILE.gpbackup --key C:\GradePath-keys\gradepath-backup-private.pem`. Repeat this every month: it proves that your key works.
 7. In GitHub's notification settings, keep email on for failed Actions.
 
