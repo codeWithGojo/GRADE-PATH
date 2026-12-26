@@ -7,7 +7,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 
 | Item | Status | Where |
 |---|---|---|
-| Phase 42: the 7,045 bank questions in School Box 0.3.11, and a quicker start | Built and tested on `feat/phase-42-question-bank-0.3.11`; not merged, not released | `GradePath-Question-Bank/reports/tracker.md` |
+| Phase 42: School Box 0.3.11 with the new design, the 7,045 bank questions and a quicker start | Built and tested on `feat/phase-42-question-bank-0.3.11`; not merged, not released | `GradePath-Question-Bank/reports/tracker.md` |
 | Phase 35: School Box apps redesigned, with springs on Motion | Merged to `main` 26 Dec 2026; in the 0.3.11 test build, not released | `DESIGN.md`, `docs/MOTION.md` |
 | Phase 41: Windows apps 0.3.10, with quick Stop and shared-computer answers fixed | Built and tested on `feat/phase-41-windows-0.3.10`; not merged, **not released** | `PROGRESS.md` |
 | Phase 39: daily locked copy outside Neon, daily plan reminders | Merged to `main` 26 Dec 2026; **not running** until the owner sets it up | `docs/DATABASE_BACKUP_AND_RECOVERY.md` |

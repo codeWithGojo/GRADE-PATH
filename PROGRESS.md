@@ -2,12 +2,13 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: the 7,045 bank questions in School Box 0.3.11 (27 Dec 2026)
-- **Branch:** `feat/phase-42-question-bank-0.3.11`, cut from `feat/phase-35-hard-questions` with `feat/phase-41-windows-0.3.10` (`6948e28`) merged in, in `.claude/worktrees/android`. Not pushed, not merged, not released. No database change.
-- **Why:** the owner saw 2,970 questions in School Box 0.3.9. `main` and the 0.3.10 branch still hold the bank of 25 Dec (2,818, plus the built-in questions); the eight rounds since were only on `feat/phase-35-hard-questions`.
-- **Done:** both together as 0.3.11, so it is not mistaken for the 0.3.10 installer built in `.claude/worktrees/audit`. School Box now writes only new or changed questions when it starts (0.3 s for 7,199, from 4 to 5 s). Installer: `school-box/dist/GradePath School Box Setup 0.3.11.exe` (not in git).
-- **Checked:** lint and build clean; site 479 of 479; School Box 101 of 112, 10 skipped by default, and `startup.test.js` missed its 15-second limit with every suite running together; alone it passed 3 of 3 in 2.5 s. The exam server from the built app, on a box made by the built 0.3.10: 2,970 questions became 7,197, all marked not reviewed, and it started in under 0.3 s.
-- **Not checked:** installing it, its windows, or the tests that need a browser or a display.
+## Latest checkpoint: School Box 0.3.11, with the new design and the 7,045 bank questions (27 Dec 2026)
+- **Branch:** `feat/phase-42-question-bank-0.3.11`, in `.claude/worktrees/android`: `feat/phase-35-hard-questions`, `feat/phase-41-windows-0.3.10` (`2f36f71`) and `main` (`4ce21a6`, the School Box redesign) together. Not pushed, not merged, not released. No database change.
+- **Why:** the owner saw 2,970 questions in School Box 0.3.9. The eight question rounds since 25 Dec were only on `feat/phase-35-hard-questions`.
+- **Done:** School Box writes only new or changed questions when it starts (0.3 s for 7,199, from 4 to 5 s). Installer: `school-box/dist/GradePath School Box Setup 0.3.11.exe` (not in git). The first 0.3.11 build, with the old design, is in `school-box/dist/older/`.
+- **Checked:** lint and build clean; site 481 of 481; School Box 114 of 118 with the browser tests on, 3 window tests skipped in that run and passed separately (School management on the built app, the other two on the app from source). In the built app: a box made by 0.3.10 went from 2,970 to 7,197 questions, all marked not reviewed; the Question bank page shows the new design with no page errors.
+- **Known:** `startup.test.js` missed its 15-second limit in both full runs, once while running alone, then passed 3 of 3 (2.5 s, later about 6 s). Timing points to Windows being slow the first time it reads the packages (`express` took 6.4 s in a folder not read lately, 0.7 s after); not proven for that run.
+- **Not checked:** running the installer itself, or updating over an installed School Box. Browser tests used Playwright from `.claude/worktrees/upgrade` through `NODE_PATH`.
 - **Exact next step:** the owner tries the installer; then, with their yes, merge to `main` and release. Then round 9 of the bank.
 
 ## Before that: hard questions towards the 20,000 (26 Dec 2026)
