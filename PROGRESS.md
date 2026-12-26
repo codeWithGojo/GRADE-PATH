@@ -3,14 +3,15 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: School Box apps redesigned, with springs on Motion (26 Dec 2026)
-- **Branch:** `feat/phase-35-school-box-elevate`, cut from `feat/phase-34-students-first`. `main` @ `d61d88b` merged in for its pull request; not merged to `main`, not live. No database change, no server change.
+- **Branch:** `feat/phase-35-school-box-elevate`, cut from `feat/phase-34-students-first`. `main` @ `d61d88b` merged in first. Merged to `main` (`4ce21a6`, pull request 32) with the owner's yes on 27 Dec 2026, and live on the website. No database change, no server change.
 - **Done:** the staff page, exam page, control panel, starting and no-connection windows, Study room notice, GradePath Student's bar and start tiles, and School Box online. Navy menus with a light that travels, an overview led by who is writing, a seat map in the live room, a two-column exam page on computers. Rules: `DESIGN.md`, `docs/MOTION.md`.
 - **Library:** Framer Motion needs React, which GradePath doesn't use, so this is Motion, its plain JavaScript edition, already in the project.
 - **Checked:** lint, build, 474 site tests, 96 Windows app tests plus the 2 that open the real desktop app, the School Box online script, the motion script, contrast (80 pairs), pictures in both themes at 1366 and 390 px, and no sideways scroll at 360 and 768 px.
 - **Known:** with the site and Windows tests running together on this PC, three staff-record tests and the server start test failed once; each passed when run alone.
 - **Not checked:** axe (not installed here), a real phone, an installed copy of the Windows apps, a screen reader used by a person.
 - **Merge note:** `finished()` in `school-box/public/student.js` keeps both the late-answer handling from phase 37 and the new submitted mark.
-- **Exact next step:** the owner looks at the apps, then decides on merging and a new version of the Windows apps.
+- **After release:** all 7 GitHub checks passed; 4 live pages at 1280 and 390 px had no errors.
+- **Exact next step:** try the exam page on a real phone, then a new version of the Windows apps when the owner asks for it.
 - **Open:** the lesson video in "Answer faster" still shows the old exam page (`school-box/scripts/tutorial/make.mjs` makes it). GradePath Super Admin was left as it is: its different look is on purpose.
 
 ## Before that: a daily copy outside Neon (26 Dec 2026)
