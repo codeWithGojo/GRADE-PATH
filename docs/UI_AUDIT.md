@@ -55,7 +55,7 @@ No screen is wider than its window at any of the five sizes.
 ## Accessibility faults found on the way and fixed
 Main buttons in dark mode dropped to 3.99 contrast under the mouse. The Search button and the school badge had a hidden name that didn't match their words. A label sat on an element that can't have one.
 
-## Decided by the owner (27 Dec 2026)
+## Decided by the owner (26 Dec 2026)
 Formula library: broken into topics. AI Study Pal: "Coming soon". Study Room: split. Built on `feat/phase-31-study-split`.
 
 ## Still open
