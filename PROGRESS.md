@@ -2,7 +2,15 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: the Android app on the download page (26 Dec 2026)
+## Latest checkpoint: hard questions towards the 20,000 (26 Dec 2026)
+- **Branch:** `feat/phase-35-hard-questions`, cut from `cabfb8a` (`feat/phase-33-android-download`), in `.claude/worktrees/android`. Not pushed, not merged, not live. No database change.
+- **Goal (owner):** complete the bank, 800 in each of 25 subjects = 20,000, with more hard questions.
+- **Done:** 455 new questions (453 hard, 2 medium): Mathematics 71, Use of English 59, Computer Studies 56, Agricultural Science 53, Physics 52, Chemistry 38, Biology 38, Literature 33, Economics 32, Government 23. The bank now has 3,273 written (916 hard), 0 approved, 16,727 to write.
+- **Checked:** every batch passed the automatic checks (one right answer, calculations worked out again, no repeats). Every question was read again with the answers hidden; that changed one answer choice.
+- **Exact next step:** Principles of Accounts, Commerce, Geography, History, Home Economics, Islamic Studies, PHE, Art and Music (each under 80), then more in every subject. Write a sheet, `node scripts/qbank/compile.mjs <subject> <sheet.txt> --dry`, save it, `npm run qbank`, commit.
+- **Open questions:** who are the named teachers that approve questions? Nothing reaches the website until they do. French, Arabic, Hausa, Igbo and Yoruba need a fluent reviewer, and the set-book topics need the books.
+
+## Before that: the Android app on the download page (26 Dec 2026)
 - **Branch:** `feat/phase-33-android-download`, cut from `main` @ `8ac6874`, in `.claude/worktrees/android`. Merged (`main` = `0002ab1`) and live since 26 Dec 2026. No database change.
 - **Done:** `/download` offers the Android app with install steps, and says it isn't out yet until a version is published; the home page points phones there. A release workflow (`gradepath-android-release.yml`, tag `android-v1.0.0`) that signs, checks and publishes the APK; `npm run android:key` makes the owner's signing key. The website copy of the app updates from `/download` instead of Google Play. Steps: `docs/DOWNLOADS.md`.
 - **Checked:** the full site tests, lint, build, smoke, eight visitors (one downloads the APK from a pretend release); in `mobile/`, types, unit tests and the update and offline journeys; the key script with a throwaway key.
