@@ -250,7 +250,7 @@
       if (anchor.getAttribute("href") === "#" + current || dockGroup) anchor.setAttribute("aria-current", "page");
       else anchor.removeAttribute("aria-current");
     }
-    document.title = landing ? "GradePath: school management, CBT exams and exam practice"
+    document.title = landing ? "GradePath: free JAMB, WAEC, NECO and BECE practice and CGPA calculator"
       : state.mode === "university" && (current === "overview" || current === "grades")
         ? "CGPA Calculator for Nigerian Universities (5.0 and 4.0) | GradePath"
         : pageNames[current] + " | GradePath";

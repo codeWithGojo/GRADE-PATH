@@ -27,18 +27,35 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Exact next step:** phase 38, putting an exam backup back from the School Box window. The fixes reach schools only with a new Windows version (0.3.10), when the owner asks for it.
 - **Open questions:** the five under "The owner decides" in the audit. Migration 030 is taken by `feat/phase-27-nigeria-discovered`, so new ones start at 031.
 
+## Before that: the home page leads with students (26 Dec 2026)
+- **Branch:** `feat/phase-34-students-first`, cut from `feat/phase-31-study-split`. Merged to `main` with the owner's yes on 26 Dec 2026, which puts it on the website. No database change.
+- **Done:** students first in the headline, pictures, menu, questions and search text; the CBT, results, fees and parents sections for schools are now one section marked "Not open yet". What to change when schools can sign up: `docs/LANDING_SECTIONS.md`.
+- **Checked:** on the merge with the Android download page: lint, build, 472 site and 95 Windows tests (2 skipped by default), smoke (24 pages), all eight visitors; before it, pictures at 1440 and 390 px.
+- **Not checked:** real Safari and Firefox, a real phone. The Windows apps carry the old page until their next version.
+- **After release:** live (`main` = `6af8a87`), GitHub's checks passed; 5 live pages at 1280 and 390 px had no errors. The browser tab still showed the old school title, set in `app.js`; fixed on the branch, all checks passed, not merged.
+- **Exact next step:** the owner's yes to push the tab title fix. The Windows apps carry the new page from their next version.
+- **Also done:** the For schools page now says School Box isn't open for download yet. The exam server start test timed out once in the full run on a busy PC, then passed three times alone.
+- **Open:** the "Open School Box online" button on that page leads to a "not open yet" page; the owner chose to keep it.
+
+## Launch readiness check (26 Dec 2026)
+- **Branch:** `feat/phase-31-study-split`. Notes only; no code, database or setting changed.
+- **Checked:** lint (316 files), build, 470 site tests, 95 Windows tests (2 skipped by default), no known faults in shipped packages, GitHub checks on `main`; live pages, and the live site opening offline in Edge.
+- **Verdict:** not ready to announce. A free student launch waits for: the privacy and terms pages (`feat/phase-32-legal-pages`, 4 details blank), an email key (password reset is off), longer backups (6 hours, no snapshots), and one real sign-in test. Schools and payments wait for more.
+- **Live state:** migration 29, 2 users, 0 schools, 0 payments; email, AI, payments and school accounts off; School Box download closed.
+- **Owner's decisions (26 Dec 2026):** the home page leads with students until schools can sign up; the privacy and terms pages wait.
+
 ## Before that: the Android app on the download page (26 Dec 2026)
-- **Branch:** `feat/phase-33-android-download`, cut from `main` @ `8ac6874`, in `.claude/worktrees/android`. Not pushed, not merged, not live. No database change.
+- **Branch:** `feat/phase-33-android-download`, cut from `main` @ `8ac6874`, in `.claude/worktrees/android`. Merged (`main` = `0002ab1`) on 26 Dec 2026. No database change.
 - **Done:** `/download` offers the Android app with install steps, and says it isn't out yet until a version is published; the home page points phones there. A release workflow (`gradepath-android-release.yml`, tag `android-v1.0.0`) that signs, checks and publishes the APK; `npm run android:key` makes the owner's signing key. The website copy of the app updates from `/download` instead of Google Play. Steps: `docs/DOWNLOADS.md`.
 - **Checked:** the full site tests, lint, build, smoke, eight visitors (one downloads the APK from a pretend release); in `mobile/`, types, unit tests and the update and offline journeys; the key script with a throwaway key.
 - **Not checked:** the release workflow has never run, so there is no signed APK yet, and the app has never run on a real phone.
-- **Exact next step:** the owner's yes to merge; the owner makes the key and adds the two GitHub secrets; then push `android-v1.0.0`, and try the downloaded app on a real phone.
+- **Exact next step:** the owner makes the key and adds the two GitHub secrets; then push `android-v1.0.0`, and try the downloaded app on a real phone.
 - **Open questions:** is `com.gradepath.app` the right app id? It can't change once people have the app.
 
 ## Before that: Study Room split, formulas by topic, Study Pal coming soon (26 Dec 2026)
-- **Branch:** `feat/phase-31-study-split`, with `main` @ `da15935` merged in. Not merged to `main`, not live. No database change.
+- **Branch:** `feat/phase-31-study-split`, with `main` @ `da15935` merged in. Merged (`main` = `8ac6874`) and live on the website since 26 Dec 2026. No database change.
 - **Done:** the owner's three choices from `docs/UI_AUDIT.md`. The notices test no longer fails when a random id holds "123".
-- **Next step:** the owner's yes to publish; the Windows apps carry it from the next version (0.4.0 or 0.3.10).
+- **Next step:** none for the website; the Windows apps carry it from the next version (0.4.0 or 0.3.10).
 - **Open:** a GradePath "Are you sure?" box in place of the browser's own.
 
 ## Before that: GradePath Mobile for Android and iPhone (26 Dec 2026)

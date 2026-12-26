@@ -11,9 +11,10 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Phase 38: put an exam backup back from the School Box window | Built and tested on `feat/phase-38-exam-restore`; not merged, not released | `docs/CBT_RELIABILITY_AND_INTEGRATIONS.md` |
 | Phase 37: exam answers kept safe in School Box | Built and tested on `feat/phase-37-exam-safety`; not merged, not released | `docs/CBT_RELIABILITY_AND_INTEGRATIONS.md` |
 | Phase 36: GradePath 3.0 audit | Done on `feat/phase-36-audit`; not merged | `docs/GRADEPATH_3_AUDIT.md` |
-| Phase 33: Android app on the download page | Built on `feat/phase-33-android-download`; not merged. Shows "not out yet" until the owner's signing key is in GitHub and a version is published | `docs/DOWNLOADS.md` |
+| Phase 34: home page leads with students until schools can sign up | Merged to `main` 26 Dec 2026; not yet in the Windows apps | `docs/LANDING_SECTIONS.md` |
+| Phase 33: Android app on the download page | Merged to `main` 26 Dec 2026. Shows "not out yet" until the owner's signing key is in GitHub and a version is published | `docs/DOWNLOADS.md` |
 | Phase 28: GradePath Mobile (Android and iPhone) | Built on `feat/phase-28-mobile` and tested in a browser; builds for Android and the iPhone simulator on GitHub; not tried on a phone; not live | `docs/MOBILE_APP.md` |
-| Phase 31: Study Room split, formulas by topic, Study Pal coming soon | Built and tested on `feat/phase-31-study-split`; not merged | `docs/UI_AUDIT.md` |
+| Phase 31: Study Room split, formulas by topic, Study Pal coming soon | Live on the website since 26 Dec 2026; not yet in the Windows apps | `docs/UI_AUDIT.md` |
 | Phase 30: every screen audited and simplified | Live and released (0.3.9) since 26 Dec 2026 | `docs/UI_AUDIT.md` |
 | Phase 29: animations throughout, on Motion | Live and released (0.3.9) since 26 Dec 2026 | `docs/MOTION.md` |
 | Phase 26: school-first website, School Box download code, Student update button, practice mock, BECE | Live and released (0.3.8) since 25 Dec 2026; School Box download closed until its code is set | `docs/LANDING_SECTIONS.md`, `docs/DOWNLOADS.md` |
