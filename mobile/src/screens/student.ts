@@ -138,11 +138,8 @@ function courses(source: Source): View {
     return some<HTMLElement>([r.window ? note(r.open ? "info" : "plain", h("p", {}, r.open ? `Registration is open until ${day(r.window.closesOn)}.` : `Registration: ${day(r.window.opensOn)} to ${day(r.window.closesOn)}.`)) : null,
       r.courses.length ? list(r.courses.map(c => h("label", { class: "row" }, h("span", { class: "row-main" }, h("span", { class: "row-title" }, `${c.code}: ${c.title}`), h("span", { class: "row-text" }, some([many(c.units, "unit"), c.compulsory && "compulsory", c.carryOver && "carry-over"]).join(", "))), h("input", { type: "checkbox", checked: c.registered, disabled: !r.open || c.fixed, onchange: (e: Event) => { (e.target as HTMLInputElement).checked ? chosen.add(c.offeringId) : chosen.delete(c.offeringId); count(); } })))) : empty("teach", "No courses listed", "Your school hasn't opened courses for this term."),
       r.courses.length ? h("p", {}, "Total: ", total) : null, r.open && r.courses.length ? button("Save my courses", e => void act(e, async () => { await api(`/student/${source.id}/courses`, { method: "POST", body: { offeringIds: [...chosen] } }); await reload(); }, "Saved"), "primary") : null]);
-  });
-  /* A school without programmes has fixed subjects, chosen by the school. */
-  const plain = part("My courses", source, d => [subjectsFrom(d)]), box = h("div", {}, data.el);
-  const show = async () => { try { await api(`/student/${source.id}/courses`); await data.load(); } catch (error) { if ((error as ApiError).status === 403) { fill(box, plain.el); plain.show!(); } else await data.load(); } };
-  return { title: "My courses", el: box, show: () => void show() };
+  }, { refused: () => subjects(source) }); // a school without programmes has fixed subjects, chosen by the school
+  return { title: "My courses", el: data.el, show: () => void data.load() };
 }
 const subjectsFrom = (d: StudentRecord) => { const names = [...new Set([...(d.timetable?.lessons || []).map(l => l.subject), ...d.assignments.map(a => a.subject), ...d.resources.map(r => r.subject)])].sort(); return names.length ? section("Your subjects", list(names.map(n => row({ icon: "book", title: n }))), h("p", { class: "help" }, "Your school chooses your subjects. Ask the school office about a change.")) : empty("teach", "No subjects yet", "They show here once your timetable or work is set."); };
 function subjects(source: Source) { const box = h("div", {}); const v = part("", source, d => [subjectsFrom(d)]); box.append(v.el); v.show!(); return box; }

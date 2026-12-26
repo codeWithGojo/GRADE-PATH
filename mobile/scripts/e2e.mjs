@@ -83,7 +83,7 @@ const journeys = {
     await f.back(); await f.row("Messages").click(); await f.sees("better soon"); return f;
   },
   async centre() {
-    const f = await phone(); await f.signIn("invigilator"); await f.row("Mathematics placement").click(); await f.row("Ife Balogun").click(); await f.button("Check in", true).click(); await f.sees("Checked in"); await f.button("Write down an incident").click(); await f.p.getByLabel("What happened?").fill("Power went off for two minutes."); await f.button("Save", true).click(); await f.sees("Power went off"); await f.button("Start the sitting", true).click(); await f.confirm("Start the sitting"); await f.sees("Running");
+    const f = await phone(); await f.signIn("invigilator"); await f.row("Mathematics placement").click(); await f.row("Ife Balogun").click(); await f.button("Check in", true).click(); await f.sees("Checked in"); await f.p.getByRole("dialog").waitFor({ state: "detached" }); await f.p.locator("#main").getByRole("button", { name: "Write down an incident" }).click(); await f.p.getByLabel("What happened?").fill("Power went off for two minutes."); await f.button("Save", true).click(); await f.sees("Power went off"); await f.button("Start the sitting", true).click(); await f.confirm("Start the sitting"); await f.sees("Running");
     /* The exam itself stays on the centre's computers. */
     await assert.rejects(s.call("/exam/start", { method: "POST", body: { reference: ids.booking.reference, pin: "000000" } }), e => e.status === 403); return f;
   },

@@ -25,6 +25,7 @@ test("reading is tried again; changes are sent once", async () => {
   let ended = 0; const make = (n: ReturnType<typeof net>) => createApi({ base: "", transport: n.transport, token: () => "t", expired: () => { ended++; }, wait: async () => {} });
   const flaky = net(["down", 502, 200]); assert.deepEqual(await make(flaky)("/x"), { ok: true }); assert.equal(flaky.seen.length, 3); assert.equal(flaky.seen[0].headers.Authorization, "Bearer t"); assert.equal(flaky.seen[0].headers["X-GradePath-Client"], "mobile");
   const once = net(["down", 200]); await assert.rejects(make(once)("/x", { method: "POST", body: {} }), (e: ApiError) => e.status === 0); assert.equal(once.seen.length, 1);
+  const off = net(["down"]); await assert.rejects(createApi({ base: "", transport: off.transport, token: () => "t", expired() {}, online: () => false, wait: async () => {} })("/x")); assert.equal(off.seen.length, 1, "no point repeating with no connection");
   const same = net([200]), api = make(same); await Promise.all([api("/x"), api("/x")]); assert.equal(same.seen.length, 1, "two screens share one request");
   await assert.rejects(make(net([401]))("/x"), /Said by the server/); assert.equal(ended, 1); await assert.rejects(make(net([401]))("/x", { method: "DELETE", password: true })); assert.equal(ended, 1, "a wrong password is not an ended session");
   await assert.rejects(createApi({ base: "", transport: async () => ({ status: 200, data: "<html>Hotel Wi-Fi</html>" }), token: () => null, expired() {}, wait: async () => {} })("/x"), (e: ApiError) => e.status === 502);

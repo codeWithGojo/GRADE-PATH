@@ -4,7 +4,7 @@ export type Transport = (request: { method: string; url: string; headers: Record
 export interface Options { method?: "GET" | "POST" | "PUT" | "DELETE"; body?: unknown; timeout?: number; /* This request carries a password, so a 401 means the password was wrong, not that the session ended. */ password?: boolean }
 export const NO_CONNECTION = "No connection. Check your internet and try again.";
 
-export function createApi({ base, transport, token, expired, wait = ms => new Promise(r => setTimeout(r, ms)) }: { base: string; transport: Transport; token: () => string | null; expired: () => void; wait?: (ms: number) => Promise<unknown> }) {
+export function createApi({ base, transport, token, expired, online = () => true, wait = ms => new Promise(r => setTimeout(r, ms)) }: { base: string; transport: Transport; token: () => string | null; expired: () => void; /* False when the phone knows it has no connection, so there is no point trying again. */ online?: () => boolean; wait?: (ms: number) => Promise<unknown> }) {
   const going = new Map<string, Promise<unknown>>();
   async function once(path: string, { method = "GET", body, timeout, password }: Options) {
     const used = token(), headers: Record<string, string> = { Accept: "application/json", "X-GradePath-Client": "mobile" };
@@ -27,7 +27,7 @@ export function createApi({ base, transport, token, expired, wait = ms => new Pr
   async function patient(path: string, options: Options) {
     for (let turn = 0; ; turn++) {
       try { return await once(path, options); }
-      catch (error) { if (turn >= 2 || ![0, 502, 504].includes((error as ApiError).status)) throw error; await wait(turn ? 2500 : 700); }
+      catch (error) { if (turn >= 2 || !online() || ![0, 502, 504].includes((error as ApiError).status)) throw error; await wait(turn ? 2500 : 700); }
     }
   }
   return function api<T>(path: string, options: Options = {}): Promise<T> {

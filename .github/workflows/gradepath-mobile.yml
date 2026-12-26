@@ -26,11 +26,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - working-directory: mobile
         run: npm ci && npm run typecheck && npm test
-      - working-directory: school-box
-        env: { ELECTRON_SKIP_BINARY_DOWNLOAD: "1" }
-        run: npm ci --ignore-scripts && npx playwright install --with-deps chromium
       - working-directory: mobile
-        run: npm run e2e
+        run: npx playwright install --with-deps chromium && npm run e2e
       - if: failure()
         uses: actions/upload-artifact@v4
         with: { name: failed-screens, path: mobile/test-output, if-no-files-found: ignore }

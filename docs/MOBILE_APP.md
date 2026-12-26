@@ -32,7 +32,7 @@ Someone with several roles switches between them under Profile. Super Admin stay
 | `@capacitor/local-notifications` | Reminders set on the phone |
 | `@aparajita/capacitor-secure-storage` | The sign-in token, in Android Keystore or iPhone Keychain |
 | `@aparajita/capacitor-biometric-auth` | Fingerprint, face or phone passcode lock |
-| `esbuild`, `typescript` | Building (not in the app) |
+| `esbuild`, `typescript`, `playwright` | Building and testing (not in the app) |
 
 ## Changes to the server
 
@@ -76,7 +76,7 @@ npm ci
 npm run dev         # the app in a browser, with a pretend school in memory
 npm run typecheck
 npm test            # unit tests
-npm run e2e         # 13 journeys (needs npm ci in school-box, for Playwright)
+npm run e2e         # 13 journeys (the first time: npx playwright install chromium)
 node scripts/walk.mjs 320 dark student   # opens every screen and reports faults
 npm run assets      # icons, splash, store pictures and the iPhone version, from the logo drawing
 ```

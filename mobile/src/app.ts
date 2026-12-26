@@ -19,7 +19,7 @@ const transport: Transport = async ({ method, url, headers, body, timeout }) => 
   const r = await fetch(url, { method, headers, body, signal: AbortSignal.timeout(timeout), credentials: "omit" }); return { status: r.status, data: await r.text() };
 };
 let token: string | null = null;
-export const api = createApi({ base: __API__, transport, token: () => token, expired: () => void ended() });
+export const api = createApi({ base: __API__, transport, token: () => token, expired: () => void ended(), online: phone.online });
 export const practice = new Practice(store, api);
 
 /* ---------- who is using the app ---------- */
@@ -173,7 +173,7 @@ function pull(el: HTMLElement, view: View) {
 export function showConnection() { offline.hidden = phone.online(); }
 
 /* A screen fed by the server: a skeleton first time, the saved copy at once after that, then the newest. */
-export function live<T>(path: string | (() => string), render: (data: T, reload: () => Promise<void>) => Node | Node[], { rows = 4 } = {}) {
+export function live<T>(path: string | (() => string), render: (data: T, reload: () => Promise<void>) => Node | Node[], { rows = 4, refused }: { rows?: number; /* What to show instead when the server says this isn't for them. */ refused?: () => Node } = {}) {
   const el = h("div", { class: "stack live", "aria-busy": "true" }); let shown = "", turn = 0;
   const at = () => typeof path === "string" ? path : path();
   const put = (kept: Kept<T>, stale: boolean) => {
@@ -186,7 +186,7 @@ export function live<T>(path: string | (() => string), render: (data: T, reload:
     el.setAttribute("aria-busy", "true");
     if (!shown) saved ? put(saved, false) : fill(el, skeleton(rows));
     try { const fresh = await get<T>(at()); if (mine === turn) put(fresh, fresh.at < Date.now() - 5000); }
-    catch (error) { if (mine !== turn) return; if (shown) toast(said(error), "bad"); else fill(el, note((error as ApiError).status === 0 ? "warn" : "bad", h("p", {}, said(error))), button("Try again", () => void load())); }
+    catch (error) { if (mine !== turn) return; if (refused && (error as ApiError).status === 403) fill(el, refused()); else if (shown) toast(said(error), "bad"); else fill(el, note((error as ApiError).status === 0 ? "warn" : "bad", h("p", {}, said(error))), button("Try again", () => void load())); }
     finally { if (mine === turn) el.removeAttribute("aria-busy"); }
   }
   return { el, load, again: () => { shown = ""; return load(); } };
