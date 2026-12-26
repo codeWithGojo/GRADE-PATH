@@ -911,7 +911,7 @@
    "options": {
     "A": "the slide title",
     "B": "the speaker notes",
-    "C": "a hidden comma",
+    "C": "the chart legend",
     "D": "the footer of each slide"
    },
    "correct_answer": "B",
@@ -1138,7 +1138,7 @@
     "A": "the keyboard may lose its letters",
     "B": "files being written may be damaged",
     "C": "the monitor may change its size",
-    "D": "the plug may become a virus"
+    "D": "the processor may lose its speed"
    },
    "correct_answer": "B",
    "explanation": "Data may still be in memory and not yet on the disk. Proper shutdown closes the programs and writes everything first.",
