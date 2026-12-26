@@ -33,4 +33,6 @@ await save(await open(null, "/demo/student"), "student");
 const cbt = await open(null, "/jamb-cbt"); await cbt.getByRole("button", { name: "Start mock" }).click(); await cbt.waitForTimeout(1200);
 for (const key of ["a", "n", "c", "n", "b", "n", "d", "n", "a", "n"]) { await cbt.keyboard.press(key); await cbt.waitForTimeout(80); }
 await save(cbt, "cbt");
+const phone = await open(null, "/jamb-cbt", { width: 390, height: 780, scale: 2 }); await phone.getByText("Practice mock", { exact: true }).click(); await phone.locator("#cbt-practice-count").selectOption("10");
+await phone.getByRole("button", { name: "Start practice mock" }).click(); await phone.locator(".cbt-option").first().click(); await phone.locator(".cbt-why").waitFor(); await phone.evaluate(() => scrollBy(0, document.getElementById("cbt-screen").getBoundingClientRect().top - 12)); await phone.waitForTimeout(400); await save(phone, "mock-phone");
 await browser.close();

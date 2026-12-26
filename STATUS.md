@@ -7,6 +7,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 
 | Item | Status | Where |
 |---|---|---|
+| Phase 34: home page leads with students until schools can sign up | Built and tested on `feat/phase-34-students-first`; not live | `docs/LANDING_SECTIONS.md` |
 | Phase 28: GradePath Mobile (Android and iPhone) | Built on `feat/phase-28-mobile` and tested in a browser; builds for Android and the iPhone simulator on GitHub; not tried on a phone; not live | `docs/MOBILE_APP.md` |
 | Phase 31: Study Room split, formulas by topic, Study Pal coming soon | Live on the website since 26 Dec 2026; not yet in the Windows apps | `docs/UI_AUDIT.md` |
 | Phase 30: every screen audited and simplified | Live and released (0.3.9) since 26 Dec 2026 | `docs/UI_AUDIT.md` |

@@ -89,7 +89,7 @@
 .lp-path-go { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .lp-path-go .lp-text-link { color: var(--ink); }
 
-/* ---------- Text beside a picture: lp-practice, lp-results, lp-office, lp-parents, lp-grades ---------- */
+/* ---------- Text beside a picture: lp-practice, lp-grades, lp-schools ---------- */
 .lp-split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
 .lp-flip > .lp-copy { order: 2; }
 .lp-flip { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }

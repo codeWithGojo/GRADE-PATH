@@ -2,14 +2,22 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
+## Latest checkpoint: the home page leads with students (26 Dec 2026)
+- **Branch:** `feat/phase-34-students-first`, cut from `feat/phase-31-study-split`. Not pushed, not merged, not live. No database change.
+- **Done:** students first in the headline, pictures, menu, questions and search text; the CBT, results, fees and parents sections for schools are now one section marked "Not open yet". What to change when schools can sign up: `docs/LANDING_SECTIONS.md`.
+- **Checked:** lint, build, 470 site and 95 Windows tests (2 skipped by default), smoke (24 pages), all seven visitors, pictures at 1440 and 390 px.
+- **Not checked:** real Safari and Firefox, a real phone. The Windows apps carry the old page until their next version.
+- **Exact next step:** the owner's yes to merge to `main`, which puts it live.
+- **Open:** the For schools page still says School Box can be downloaded with a code, but that download is closed until the code is set. `feat/phase-33-android-download` also edits this page's phone card.
+
 ## Launch readiness check (26 Dec 2026)
 - **Branch:** `feat/phase-31-study-split`. Notes only; no code, database or setting changed.
 - **Checked:** lint (316 files), build, 470 site tests, 95 Windows tests (2 skipped by default), no known faults in shipped packages, GitHub checks on `main`; live pages, and the live site opening offline in Edge.
 - **Verdict:** not ready to announce. A free student launch waits for: the privacy and terms pages (`feat/phase-32-legal-pages`, 4 details blank), an email key (password reset is off), longer backups (6 hours, no snapshots), and one real sign-in test. Schools and payments wait for more.
 - **Live state:** migration 29, 2 users, 0 schools, 0 payments; email, AI, payments and school accounts off; School Box download closed.
-- **Exact next step:** the owner fills in `legal/details.mjs` (registration, address, email, start date).
+- **Owner's decisions (26 Dec 2026):** the home page leads with students until schools can sign up; the privacy and terms pages wait.
 
-## Latest checkpoint: Study Room split, formulas by topic, Study Pal coming soon (26 Dec 2026)
+## Before that: Study Room split, formulas by topic, Study Pal coming soon (26 Dec 2026)
 - **Branch:** `feat/phase-31-study-split`, with `main` @ `da15935` merged in. Merged (`main` = `8ac6874`) and live on the website since 26 Dec 2026. No database change.
 - **Done:** the owner's three choices from `docs/UI_AUDIT.md`. The notices test no longer fails when a random id holds "123".
 - **Next step:** none for the website; the Windows apps carry it from the next version (0.4.0 or 0.3.10).

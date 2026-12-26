@@ -11,20 +11,23 @@ Copy stays in the HTML (not a JavaScript data file) so search engines and link p
 
 | # | id | Purpose | Background | JS hooks |
 |---|----|---------|------------|----------|
-| 1 | `lp-hero` | "Run the school. Pass the exam.", two buttons, a picture of the app and a parent's phone, four facts | Navy | `[data-magnetic]` |
-| 2 | `lp-paths` | Three doors: a school, a student, a parent | Paper | `[data-enter]` |
-| 3 | `lp-practice` | CBT exams with no internet | Navy | none |
-| 4 | `lp-exams` | BECE, WAEC, NECO, JAMB | Paper | `[data-enter]`, `[data-open-exam]` |
-| 5 | `lp-results` | Results and report cards | White | none |
-| 6 | `lp-office` | Fees and records | Paper | none |
-| 7 | `lp-parents` | What parents see. Says "opening soon" until school accounts are on online | White | none |
-| 8 | `lp-grades` | CGPA, with a live GPA to try | Navy | `#lp-mini-gpa` (uses `GradePathCore.miniGpa`) |
-| 9 | `lp-more` | Free study tools | Paper | `#lp-pal-status` reads `/api/status` |
-| 10 | `lp-apps` | GradePath Student, School Box (needs a code), phones | Navy | none; see `docs/DOWNLOADS.md` |
-| 11 | `lp-faq` | Questions people ask | Paper | none (`<details>`) |
-| 12 | `lp-start` | Last call to action | Blue | `[data-magnetic]`, `[data-create-account]` |
+| 1 | `lp-hero` | "Pass the exam. Know your grade.", two buttons, a sample student's dashboard and a mock on a phone, four facts | Navy | `[data-magnetic]` |
+| 2 | `lp-paths` | Three doors: secondary school, university, a school or parent (not open yet) | Paper | `[data-enter]` |
+| 3 | `lp-exams` | BECE, WAEC, NECO, JAMB | White | `[data-enter]`, `[data-open-exam]` |
+| 4 | `lp-practice` | The JAMB mock | Navy | none |
+| 5 | `lp-more` | Free study tools | Paper | `#lp-pal-status` reads `/api/status` |
+| 6 | `lp-grades` | CGPA, with a live GPA to try | Navy | `#lp-mini-gpa` (uses `GradePathCore.miniGpa`) |
+| 7 | `lp-schools` | What schools will get, marked as not open yet | White | none |
+| 8 | `lp-apps` | GradePath Student, School Box (needs a code), phones | Navy | none; see `docs/DOWNLOADS.md` |
+| 9 | `lp-faq` | Questions people ask | Paper | none (`<details>`) |
+| 10 | `lp-start` | Last call to action | Blue | `[data-magnetic]`, `[data-create-account]` |
 | — | `.lp-sticky-cta` | Phone-only button, shown once the hero's scrolls away | — | `body.lp-cta-gone` set in `landing.js` |
-| 13 | `lp-footer` | Product, learning, official resources, account links | Navy | `[data-lp-top]` |
+| 11 | `lp-footer` | Product, learning, official resources, account links | Navy | `[data-lp-top]` |
+
+## When schools can sign up
+The owner chose on 26 December 2026 to lead with students until then. The page doesn't change by itself when school accounts are switched on. Change by hand:
+the third door in `lp-paths`, `lp-schools`, the School Box card in `lp-apps`, and "Can my school use GradePath?" in `lp-faq`. The earlier school-first page, with
+its sections on results, fees and parents, is `index.html` at commit `6160fe9`; its pictures are still in `brand/site`.
 
 ## Pictures
 `brand/site/*.webp` are the real app showing the practice school, whose people are made up. To take them again: `npm run try-school`, then
