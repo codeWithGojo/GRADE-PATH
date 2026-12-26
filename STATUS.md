@@ -121,7 +121,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Shorter homepage + More tools grid | Done | Order: hero, paths, grades, practice/CBT, planner, More tools, CTA. Pricing not added (Phase 2, needs your copy sign-off). |
 | Lighter hero image on mobile | Done | Canvas drawn at 1x on phones (¼ of the pixels) |
 | Live mini GPA calculator in hero | Done | `#lp-mini-gpa`, `core.miniGpa`, `test/landing-mini-gpa.test.mjs` |
-| JAMB question bank, 800 per subject in 25 subjects | Partial (`feat/jamb-question-bank`) | 5,921 written, 0 approved (the newest 3,103 on `feat/phase-35-hard-questions`). In School Box as drafts (`feat/school-box-question-bank`). `GradePath-Question-Bank/reports/tracker.md` |
+| JAMB question bank, 800 per subject in 25 subjects | Partial (`feat/jamb-question-bank`) | 6,470 written, 0 approved (the newest 3,652 on `feat/phase-35-hard-questions`). In School Box as drafts (`feat/school-box-question-bank`). `GradePath-Question-Bank/reports/tracker.md` |
 
 ## Site redesign (owner request, 17 Dec, `feat/site-redesign`)
 

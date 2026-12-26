@@ -1386,12 +1386,12 @@
    "topic_code": "BIO-D2",
    "topic": "Heredity",
    "subtopic": "Heredity",
-   "question": "A tall pea plant is crossed with a dwarf one, and all of the 60 offspring are tall. The tall parent is most likely",
+   "question": "A tall pea plant is crossed with a dwarf one, and all of the 60 offspring are tall. The genotype of the tall parent is most likely",
    "options": {
-    "A": "heterozygous tall",
-    "B": "homozygous tall",
-    "C": "homozygous dwarf",
-    "D": "a new kind of dwarf"
+    "A": "heterozygous",
+    "B": "homozygous dominant",
+    "C": "homozygous recessive",
+    "D": "without any height gene"
    },
    "correct_answer": "B",
    "explanation": "If it were heterozygous, about half of the offspring would be dwarf. A recessive character shows only when two recessive genes meet.",
