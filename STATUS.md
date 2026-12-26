@@ -8,6 +8,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Item | Status | Where |
 |---|---|---|
 | Phase 34: home page leads with students until schools can sign up | Merged to `main` 26 Dec 2026; not yet in the Windows apps | `docs/LANDING_SECTIONS.md` |
+| Phase 40: final year projects lead to Dev Boyz | Built and tested on `feat/phase-40-dev-boyz-projects`; not merged | `projects.js` |
 | Phase 33: Android app on the download page | Merged to `main` 26 Dec 2026. Shows "not out yet" until the owner's signing key is in GitHub and a version is published | `docs/DOWNLOADS.md` |
 | Phase 28: GradePath Mobile (Android and iPhone) | Built on `feat/phase-28-mobile` and tested in a browser; builds for Android and the iPhone simulator on GitHub; not tried on a phone; not live | `docs/MOBILE_APP.md` |
 | Phase 31: Study Room split, formulas by topic, Study Pal coming soon | Live on the website since 26 Dec 2026; not yet in the Windows apps | `docs/UI_AUDIT.md` |

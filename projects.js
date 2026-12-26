@@ -8,6 +8,9 @@
     select.replaceChildren(select.options[0], ...values.map(value => new Option(value, value)));
   }
   const field = id => byId(id).value.trim();
+  /* Dev Boyz, who make GradePath, help students with their projects. Their form takes the topic from the address. */
+  const HELP = "https://dev-boyz.vercel.app/projects.html";
+  const helpUrl = title => (title ? HELP + "?topic=" + encodeURIComponent(title) : HELP) + "#contact";
   const button = (label, fn) => GP.clickButton(label, fn, "quiet");
 
   function showIdeas() {
@@ -20,8 +23,12 @@
       const actions = el("div", undefined, "actions");
       actions.append(button("Use this idea", () => {
         byId("project-title").value = title;
+        showHelp();
         byId("project-title").focus();
       }));
+      const help = GP.link("Get help with this", helpUrl(title), "button quiet");
+      help.setAttribute("aria-label", "Get help with this from Dev Boyz: " + title + " (opens in a new tab)");
+      actions.append(help);
       item.append(el("h3", title), el("p", [category, difficulty, budget, time].join(" · "), "project-meta"), el("p", description), actions);
       return item;
     }, "No ideas match these filters.");
@@ -77,9 +84,13 @@
     byId("project-milestone").value = "";
     byId("project-date").value = "";
     status("project-status", "");
+    showHelp();
     showMilestones();
   }
 
+  /* The student's own title goes along only when they follow the link. */
+  const showHelp = () => { byId("project-help").href = helpUrl(field("project-title")); };
+  byId("project-title").addEventListener("input", showHelp);
   for (const id of ["project-area", "project-level"]) byId(id).addEventListener("change", showIdeas);
   window.addEventListener("gradepath-import", loadPlan);
   showIdeas();

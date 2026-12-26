@@ -2,6 +2,13 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
+## Checkpoint: final year projects lead to Dev Boyz (26 Dec 2026)
+- **Branch:** `feat/phase-40-dev-boyz-projects`, cut from `main` @ `b5fab13`, in `.claude/worktrees/devboyz`. Not pushed, not merged, not live. No database change.
+- **Done:** every idea on Final Year Projects has "Get help with this", and a card under the tracker leads to Dev Boyz for the student's own project or more topics. The title fills in the form at `dev-boyz.vercel.app/projects.html?topic=`; nothing is sent until the student sends it on WhatsApp.
+- **Checked:** lint, 472 tests, build, the study browser checks, 1280, 390 (dark) and 320 px, and the live Dev Boyz form opening with the topic filled in.
+- **Exact next step:** the owner's yes to merge to `main`.
+- **Remember:** if the Dev Boyz site changes address or its form's `topic` setting, change `HELP` in `projects.js` and the two links in `index.html`. The Windows apps carry this from their next version.
+
 ## Latest checkpoint: the home page leads with students (26 Dec 2026)
 - **Branch:** `feat/phase-34-students-first`, cut from `feat/phase-31-study-split`. Merged to `main` with the owner's yes on 26 Dec 2026, which puts it on the website. No database change.
 - **Done:** students first in the headline, pictures, menu, questions and search text; the CBT, results, fees and parents sections for schools are now one section marked "Not open yet". What to change when schools can sign up: `docs/LANDING_SECTIONS.md`.
