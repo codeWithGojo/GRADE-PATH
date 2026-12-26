@@ -1,0 +1,1692 @@
+{
+ "subject": "Biology",
+ "batch": 6,
+ "passages": {},
+ "questions": [
+  {
+   "id": "BIO-A1-0018",
+   "subject": "Biology",
+   "topic_code": "BIO-A1",
+   "topic": "Living organisms",
+   "subtopic": "Living organisms",
+   "question": "White blood cells that destroy bacteria contain many lysosomes. This is because lysosomes hold",
+   "options": {
+    "A": "stored starch",
+    "B": "genetic material",
+    "C": "green pigment",
+    "D": "digestive enzymes"
+   },
+   "correct_answer": "D",
+   "explanation": "The bacteria are taken into the cell and broken down by these enzymes. Genetic material is found chiefly in the nucleus.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret cell organelles",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Living organisms (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A1-0019",
+   "subject": "Biology",
+   "topic_code": "BIO-A1",
+   "topic": "Living organisms",
+   "subtopic": "Living organisms",
+   "question": "A cell with a water potential of -600 kPa lies next to one with a water potential of -400 kPa. Water will move",
+   "options": {
+    "A": "into the cell with -400 kPa",
+    "B": "in neither direction",
+    "C": "out of the two cells equally",
+    "D": "into the cell with -600 kPa"
+   },
+   "correct_answer": "D",
+   "explanation": "Water moves from a higher to a lower water potential, and -400 is higher than -600. The movement goes on until the two are equal.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Predict the direction of osmosis",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Living organisms (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A1-0020",
+   "subject": "Biology",
+   "topic_code": "BIO-A1",
+   "topic": "Living organisms",
+   "subtopic": "Living organisms",
+   "question": "Which feature would show that a cell seen under an electron microscope is a bacterium and not a plant cell?",
+   "options": {
+    "A": "The presence of a cell wall",
+    "B": "The presence of ribosomes",
+    "C": "The absence of a nuclear membrane",
+    "D": "The presence of cytoplasm"
+   },
+   "correct_answer": "C",
+   "explanation": "The DNA of a bacterium lies free in the cell. Walls, ribosomes and cytoplasm are found in plant cells as well.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare prokaryotic and eukaryotic cells",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Living organisms (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A2-0015",
+   "subject": "Biology",
+   "topic_code": "BIO-A2",
+   "topic": "Evolution among plants and animals",
+   "subtopic": "Evolution among plants and animals",
+   "question": "An animal has a soft, segmented body, bristles, no legs and a closed blood system. It belongs to the same phylum as the",
+   "options": {
+    "A": "snail",
+    "B": "leech",
+    "C": "millipede",
+    "D": "tapeworm"
+   },
+   "correct_answer": "B",
+   "explanation": "These are features of the Annelida. A millipede has legs and a hard outer skeleton, and a tapeworm has no blood system.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Use a set of features to classify",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Evolution among the following (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A2-0016",
+   "subject": "Biology",
+   "topic_code": "BIO-A2",
+   "topic": "Evolution among plants and animals",
+   "subtopic": "Evolution among plants and animals",
+   "question": "Which feature allowed reptiles, unlike amphibians, to live fully away from water?",
+   "options": {
+    "A": "Eggs with a shell",
+    "B": "A backbone",
+    "C": "Lungs",
+    "D": "Four limbs"
+   },
+   "correct_answer": "A",
+   "explanation": "The shell keeps the embryo from drying, so eggs can be laid on land. Adult amphibians also have a backbone, lungs and limbs.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare vertebrate classes",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Evolution among the following (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A3-0011",
+   "subject": "Biology",
+   "topic_code": "BIO-A3",
+   "topic": "Structural, functional and behavioural adaptations",
+   "subtopic": "Structural, functional and behavioural adaptations",
+   "question": "A desert fox has much larger ears than a fox of cold regions. The large ears help it chiefly to",
+   "options": {
+    "A": "store water",
+    "B": "hide from enemies",
+    "C": "take in oxygen",
+    "D": "lose heat to the air"
+   },
+   "correct_answer": "D",
+   "explanation": "Many blood vessels run near the thin skin of the ears. In a cold climate, such ears would waste heat.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate surface to climate",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: behavioural (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A3-0012",
+   "subject": "Biology",
+   "topic_code": "BIO-A3",
+   "topic": "Structural, functional and behavioural adaptations",
+   "subtopic": "Structural, functional and behavioural adaptations",
+   "question": "A male lizard nods its head and shows its coloured throat when another male comes near. This behaviour most probably serves to",
+   "options": {
+    "A": "cool its body",
+    "B": "defend its territory",
+    "C": "digest its food",
+    "D": "change its sex"
+   },
+   "correct_answer": "B",
+   "explanation": "Display warns a rival without the danger of a fight. The same signals may attract females.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a behaviour",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: behavioural (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B1-0008",
+   "subject": "Biology",
+   "topic_code": "BIO-B1",
+   "topic": "Internal structure of a flowering plant and mammal",
+   "subtopic": "Internal structure of a flowering plant and mammal",
+   "question": "In a leaf section, a student sees large air spaces between loosely packed cells. These spaces are useful mainly because they",
+   "options": {
+    "A": "store starch for the night",
+    "B": "let gases reach the cells",
+    "C": "carry water up the stem",
+    "D": "hold the leaf upright"
+   },
+   "correct_answer": "B",
+   "explanation": "Carbon(IV) oxide comes in through the stomata and spreads through the spaces. Xylem and turgid cells give support.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a leaf section",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Internal structure of a flowering plant (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0025",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Nutrition",
+   "question": "Pepsin, egg white and dilute acid are placed in a tube, and pepsin, egg white and water in another. After an hour only the first is clear. This shows that pepsin",
+   "options": {
+    "A": "works best in an acid medium",
+    "B": "is destroyed by acid",
+    "C": "digests starch and protein",
+    "D": "needs no warmth to work"
+   },
+   "correct_answer": "A",
+   "explanation": "The only difference between the tubes was the acid. In the body, the stomach wall supplies it.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret an experiment with an enzyme",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0026",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Nutrition",
+   "question": "A child eats plenty of cassava but little protein and has a swollen belly, thin limbs and reddish hair. The best food to add is",
+   "options": {
+    "A": "sugar cane",
+    "B": "beans",
+    "C": "plantain",
+    "D": "palm oil"
+   },
+   "correct_answer": "B",
+   "explanation": "The signs are those of kwashiorkor. Beans supply protein, while the others mainly supply energy.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a diet",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0027",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Nutrition",
+   "question": "A strip of water weed is lit by a spectrum, and bacteria that need oxygen gather at the red and blue parts. This shows that in these colours",
+   "options": {
+    "A": "the bacteria make their food",
+    "B": "photosynthesis is fastest",
+    "C": "the weed does not respire",
+    "D": "the water is warmest"
+   },
+   "correct_answer": "B",
+   "explanation": "More oxygen is given off where more light is absorbed. Green light is mostly reflected, so few bacteria gather there.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret the action spectrum",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0028",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Nutrition",
+   "question": "A snack contains 20 g of carbohydrate, 5 g of protein and 10 g of fat. Carbohydrate and protein give 17 kJ/g and fat gives 38 kJ/g. What energy does the snack supply?",
+   "options": {
+    "A": "595 kJ",
+    "B": "720 kJ",
+    "C": "805 kJ",
+    "D": "1,330 kJ"
+   },
+   "correct_answer": "C",
+   "explanation": "25 × 17 = 425 kJ, and 10 × 38 = 380 kJ, which makes 805 kJ. Fat gives nearly half of it although it is less than a third of the mass.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate energy from food",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "25*17+10*38"
+   }
+  },
+  {
+   "id": "BIO-B3-0018",
+   "subject": "Biology",
+   "topic_code": "BIO-B3",
+   "topic": "Transport",
+   "subtopic": "Transport",
+   "question": "People who live for years on very high mountains have more red blood cells than people at sea level. This is an advantage because the air there",
+   "options": {
+    "A": "contains more germs",
+    "B": "is warmer",
+    "C": "has less oxygen in each breath",
+    "D": "has more carbon(IV) oxide"
+   },
+   "correct_answer": "C",
+   "explanation": "More red cells carry more of the little oxygen that is taken in. The number falls again when they move to low land.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate altitude to the blood",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Transport (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B3-0019",
+   "subject": "Biology",
+   "topic_code": "BIO-B3",
+   "topic": "Transport",
+   "subtopic": "Transport",
+   "question": "The valve between the left atrium and the left ventricle does not close well. When the ventricle contracts, some blood will",
+   "options": {
+    "A": "pass into the right ventricle",
+    "B": "enter the vena cava",
+    "C": "stop in the lungs for good",
+    "D": "flow back into the left atrium"
+   },
+   "correct_answer": "D",
+   "explanation": "The valve should make blood go only into the aorta. The heart must then work harder to send enough blood round the body.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret heart sounds and valves",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Transport (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B3-0020",
+   "subject": "Biology",
+   "topic_code": "BIO-B3",
+   "topic": "Transport",
+   "subtopic": "Transport",
+   "question": "Water in the xylem of a tall tree rises in an unbroken thread chiefly because",
+   "options": {
+    "A": "the heartwood pumps it upwards",
+    "B": "the phloem pushes it from below",
+    "C": "water molecules cling to one another",
+    "D": "the leaves are heavier than the roots"
+   },
+   "correct_answer": "C",
+   "explanation": "Evaporation from the leaves pulls the thread up. The xylem cells are dead, so they cannot pump.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret the cohesion theory",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Transport (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B3-0021",
+   "subject": "Biology",
+   "topic_code": "BIO-B3",
+   "topic": "Transport",
+   "subtopic": "Transport",
+   "question": "A pregnant woman is pale and tires easily, and a test shows little haemoglobin. The mineral that she most probably needs is",
+   "options": {
+    "A": "iron",
+    "B": "calcium",
+    "C": "iodine",
+    "D": "sodium"
+   },
+   "correct_answer": "A",
+   "explanation": "Iron is part of haemoglobin, and the growing baby takes some of it. Lack of calcium would affect bones and teeth.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a cause of anaemia",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Transport (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B4-0012",
+   "subject": "Biology",
+   "topic_code": "BIO-B4",
+   "topic": "Respiration",
+   "subtopic": "Respiration",
+   "question": "During hard exercise the breathing rate goes up. The main signal that causes this is a rise in the blood of",
+   "options": {
+    "A": "oxygen",
+    "B": "glucose",
+    "C": "urea",
+    "D": "carbon(IV) oxide"
+   },
+   "correct_answer": "D",
+   "explanation": "The brain detects the change in acidity that it brings. Faster breathing removes the gas and brings in more oxygen.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret the effect of exercise",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Respiration (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B4-0013",
+   "subject": "Biology",
+   "topic_code": "BIO-B4",
+   "topic": "Respiration",
+   "subtopic": "Respiration",
+   "question": "Air breathed in has 21% oxygen, and air breathed out has 16%. A man breathes 8 dm³ of air a minute. How much oxygen does he use in 10 minutes?",
+   "options": {
+    "A": "0.4 dm³",
+    "B": "4.0 dm³",
+    "C": "16.8 dm³",
+    "D": "12.8 dm³"
+   },
+   "correct_answer": "B",
+   "explanation": "He takes 5% of 8 dm³ = 0.4 dm³ in a minute, and 4 dm³ in ten minutes.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Compare the gases breathed",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Respiration (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(21-16)/100*8*10"
+   }
+  },
+  {
+   "id": "BIO-B4-0014",
+   "subject": "Biology",
+   "topic_code": "BIO-B4",
+   "topic": "Respiration",
+   "subtopic": "Respiration",
+   "question": "To show that germinating seeds give off carbon(IV) oxide, a second flask is set up with boiled seeds treated with a germicide. The germicide is needed so that",
+   "options": {
+    "A": "the seeds begin to grow",
+    "B": "the flask stays warm",
+    "C": "the oxygen is used up",
+    "D": "bacteria do not give off the gas"
+   },
+   "correct_answer": "D",
+   "explanation": "Dead seeds would soon rot, and the microbes would respire. The control must show what happens without any living thing.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a control in an experiment",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Respiration (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B5-0014",
+   "subject": "Biology",
+   "topic_code": "BIO-B5",
+   "topic": "Excretion",
+   "subtopic": "Excretion",
+   "question": "The fluid filtered at the glomerulus of a man is 125 cm³ a minute, and 1 cm³ of urine a minute is formed. What volume is taken back in one hour?",
+   "options": {
+    "A": "7,440 cm³",
+    "B": "7,500 cm³",
+    "C": "124 cm³",
+    "D": "60 cm³"
+   },
+   "correct_answer": "A",
+   "explanation": "124 cm³ goes back to the blood each minute, and 124 × 60 = 7,440 cm³. Only 60 cm³ leaves as urine.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Trace a substance through the nephron",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Excretion (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(125-1)*60"
+   }
+  },
+  {
+   "id": "BIO-B5-0015",
+   "subject": "Biology",
+   "topic_code": "BIO-B5",
+   "topic": "Excretion",
+   "subtopic": "Excretion",
+   "question": "In a kidney machine, the fluid on the other side of the membrane contains glucose at the same concentration as healthy blood. This is done so that",
+   "options": {
+    "A": "no glucose is lost from the blood",
+    "B": "urea passes into the blood",
+    "C": "the blood becomes thinner",
+    "D": "proteins leave the blood"
+   },
+   "correct_answer": "A",
+   "explanation": "With no difference in concentration there is no net movement. Urea is absent from the fluid, so it diffuses out.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret the work of a kidney machine",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Excretion (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B6-0012",
+   "subject": "Biology",
+   "topic_code": "BIO-B6",
+   "topic": "Support and movement",
+   "subtopic": "Support and movement",
+   "question": "The breastbone of a flying bird has a large, deep keel. The keel is important because it",
+   "options": {
+    "A": "holds the eggs before laying",
+    "B": "gives room for the flight muscles",
+    "C": "makes the bird heavier",
+    "D": "protects the brain"
+   },
+   "correct_answer": "B",
+   "explanation": "Large muscles need a large surface for attachment. Birds that do not fly, such as the ostrich, have a flat breastbone.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate bird structure to flight",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Support and movement (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B6-0013",
+   "subject": "Biology",
+   "topic_code": "BIO-B6",
+   "topic": "Support and movement",
+   "subtopic": "Support and movement",
+   "question": "The knee moves mainly in one plane, while the hip moves in many. This is because the knee is a",
+   "options": {
+    "A": "pivot joint",
+    "B": "gliding joint",
+    "C": "hinge joint",
+    "D": "fixed joint"
+   },
+   "correct_answer": "C",
+   "explanation": "A hinge joint bends and straightens like a door. The hip is a ball and socket joint.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the kind of joint",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Support and movement (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B6-0014",
+   "subject": "Biology",
+   "topic_code": "BIO-B6",
+   "topic": "Support and movement",
+   "subtopic": "Support and movement",
+   "question": "Collenchyma is found just under the skin of young stems and leaf stalks. It is well suited to a growing part because its walls are",
+   "options": {
+    "A": "dead and full of lignin",
+    "B": "thick but able to stretch",
+    "C": "thin and without cellulose",
+    "D": "rigid like bone"
+   },
+   "correct_answer": "B",
+   "explanation": "The cells are alive and can lengthen as the stem grows. Sclerenchyma is stiffer and found in older parts.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret plant supporting tissue",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Support and movement (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B7-0017",
+   "subject": "Biology",
+   "topic_code": "BIO-B7",
+   "topic": "Reproduction",
+   "subtopic": "Reproduction",
+   "question": "In a flowering plant one male nucleus joins the egg. The other male nucleus joins the polar nuclei to form the",
+   "options": {
+    "A": "seed coat",
+    "B": "pollen tube",
+    "C": "endosperm",
+    "D": "ovary wall"
+   },
+   "correct_answer": "C",
+   "explanation": "The endosperm is a food store for the embryo. The seed coat forms from the coverings of the ovule.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret double fertilization",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Reproduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B7-0018",
+   "subject": "Biology",
+   "topic_code": "BIO-B7",
+   "topic": "Reproduction",
+   "subtopic": "Reproduction",
+   "question": "The blood of a mother and that of her foetus do not mix in the placenta. One important reason why this is good is that",
+   "options": {
+    "A": "the foetus needs no oxygen",
+    "B": "the mother has no antibodies",
+    "C": "their blood groups may differ",
+    "D": "the foetus makes its own food"
+   },
+   "correct_answer": "C",
+   "explanation": "If the two bloods mixed, cells could clump. The mother's higher blood pressure could also harm the foetus.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a barrier to disease in pregnancy",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Reproduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B7-0019",
+   "subject": "Biology",
+   "topic_code": "BIO-B7",
+   "topic": "Reproduction",
+   "subtopic": "Reproduction",
+   "question": "A man's sperm ducts are cut and tied in a small operation. After some weeks his semen",
+   "options": {
+    "A": "is no longer produced",
+    "B": "contains only eggs",
+    "C": "loses its male hormones",
+    "D": "has no sperm"
+   },
+   "correct_answer": "D",
+   "explanation": "Sperm can no longer leave the testes. The glands still make the fluid, and hormones pass directly into the blood.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a method of birth control",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Reproduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B8-0007",
+   "subject": "Biology",
+   "topic_code": "BIO-B8",
+   "topic": "Growth",
+   "subtopic": "Growth",
+   "question": "Three dishes of seeds are kept warm. Dish 1 has moist cotton wool, dish 2 dry cotton wool, and dish 3 has seeds under boiled water covered with oil. Seeds grow only in dish 1. Dish 3 shows the need for",
+   "options": {
+    "A": "water",
+    "B": "warmth",
+    "C": "light",
+    "D": "air"
+   },
+   "correct_answer": "D",
+   "explanation": "Boiling drives out the dissolved air, and the oil keeps new air away. Dish 2 shows the need for water.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret conditions for germination",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Growth (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B8-0008",
+   "subject": "Biology",
+   "topic_code": "BIO-B8",
+   "topic": "Growth",
+   "subtopic": "Growth",
+   "question": "A graph shows that girls of about twelve are on average taller than boys of the same age, but at eighteen they are shorter. The best explanation is that girls",
+   "options": {
+    "A": "reach puberty earlier",
+    "B": "stop eating at twelve",
+    "C": "have fewer bones",
+    "D": "never have a growth spurt"
+   },
+   "correct_answer": "A",
+   "explanation": "The growth spurt comes with puberty. Boys start later but grow for a longer time.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret growth curves",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Growth (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B9-0018",
+   "subject": "Biology",
+   "topic_code": "BIO-B9",
+   "topic": "Co-ordination and control",
+   "subtopic": "Co-ordination and control",
+   "question": "A person touches a hot pot and pulls the hand away before feeling any pain. This happens because",
+   "options": {
+    "A": "the reflex goes through the spinal cord",
+    "B": "the brain makes the first decision",
+    "C": "the hand has no pain endings",
+    "D": "the muscles act without nerves"
+   },
+   "correct_answer": "A",
+   "explanation": "The short path through the spinal cord saves time. A message also reaches the brain, but a little later.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a reflex",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Co-ordination and control (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B9-0019",
+   "subject": "Biology",
+   "topic_code": "BIO-B9",
+   "topic": "Co-ordination and control",
+   "subtopic": "Co-ordination and control",
+   "question": "A man has eaten nothing since the previous evening, yet his blood sugar is nearly normal in the morning. The hormone that brought this about is",
+   "options": {
+    "A": "insulin",
+    "B": "oestrogen",
+    "C": "thyroxine",
+    "D": "glucagon"
+   },
+   "correct_answer": "D",
+   "explanation": "It makes the liver change stored glycogen into glucose. Insulin acts in the opposite way after a meal.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate insulin and glucagon",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Co-ordination and control (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B9-0020",
+   "subject": "Biology",
+   "topic_code": "BIO-B9",
+   "topic": "Co-ordination and control",
+   "subtopic": "Co-ordination and control",
+   "question": "A gardener pinches out the growing tips of a hibiscus hedge, and it becomes bushy. This happens because the tips had been making",
+   "options": {
+    "A": "ethene that ripens fruit",
+    "B": "starch for the leaves",
+    "C": "auxin that checks side buds",
+    "D": "water for the roots"
+   },
+   "correct_answer": "C",
+   "explanation": "With the tip gone, the side buds are free to grow. Repeated trimming therefore thickens a hedge.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret apical dominance",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Co-ordination and control (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B9-0021",
+   "subject": "Biology",
+   "topic_code": "BIO-B9",
+   "topic": "Co-ordination and control",
+   "subtopic": "Co-ordination and control",
+   "question": "An old man's eye lens has become cloudy, so that all things look misty even with new glasses. The defect is",
+   "options": {
+    "A": "short sight",
+    "B": "astigmatism",
+    "C": "cataract",
+    "D": "night blindness"
+   },
+   "correct_answer": "C",
+   "explanation": "Light cannot pass well through a cloudy lens. The usual treatment is to replace the lens.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret an eye defect",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Co-ordination and control (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C1-0007",
+   "subject": "Biology",
+   "topic_code": "BIO-C1",
+   "topic": "Factors affecting distribution of organisms",
+   "subtopic": "Factors affecting distribution of organisms",
+   "question": "A student wants to compare the wind on an open hill with that under trees. The instrument to use is the",
+   "options": {
+    "A": "barometer",
+    "B": "hygrometer",
+    "C": "anemometer",
+    "D": "photometer"
+   },
+   "correct_answer": "C",
+   "explanation": "It has cups that turn faster in a stronger wind. A photometer measures light.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose an instrument",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Factors affecting the distribution (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C2-0010",
+   "subject": "Biology",
+   "topic_code": "BIO-C2",
+   "topic": "Symbiotic interactions",
+   "subtopic": "Symbiotic interactions",
+   "question": "The numbers of a predator and its prey were counted for years. Each rise in the prey was followed by a rise in the predator. The delay occurs mainly because the predators",
+   "options": {
+    "A": "eat only plants at first",
+    "B": "hide when prey is common",
+    "C": "need time to breed",
+    "D": "turn into prey"
+   },
+   "correct_answer": "C",
+   "explanation": "More food lets more of their young survive, but only after a while. The larger number of predators then brings the prey down.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a predator-prey relation",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Symbiotic interactions (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C2-0011",
+   "subject": "Biology",
+   "topic_code": "BIO-C2",
+   "topic": "Symbiotic interactions",
+   "subtopic": "Symbiotic interactions",
+   "question": "A tick feeds on the blood of a cow, and an egret eats the insects that the cow disturbs. For the cow, the tick and the egret are respectively",
+   "options": {
+    "A": "a commensal and a parasite",
+    "B": "a parasite and a commensal",
+    "C": "a predator and a parasite",
+    "D": "a host and a predator"
+   },
+   "correct_answer": "B",
+   "explanation": "The tick harms the cow. The egret gains food and does the cow little or no harm.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish relationships",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Symbiotic interactions (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C2-0012",
+   "subject": "Biology",
+   "topic_code": "BIO-C2",
+   "topic": "Symbiotic interactions",
+   "subtopic": "Symbiotic interactions",
+   "question": "Cattle ate grass that held 30,000 kJ. 18,000 kJ was lost in dung and urine and 10,800 kJ in respiration. What percentage of the energy became new flesh?",
+   "options": {
+    "A": "36%",
+    "B": "40%",
+    "C": "4%",
+    "D": "60%"
+   },
+   "correct_answer": "C",
+   "explanation": "30,000 - 18,000 - 10,800 = 1,200 kJ, and 1,200 ÷ 30,000 = 4%.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate energy loss along a chain",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Symbiotic interactions (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(30000-18000-10800)/30000*100"
+   }
+  },
+  {
+   "id": "BIO-C3-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-C3",
+   "topic": "Natural habitats",
+   "subtopic": "Natural habitats",
+   "question": "Water lettuce floats on a pond and has leaves with hairs that trap air. The trapped air helps the plant mainly to",
+   "options": {
+    "A": "take in mineral salts",
+    "B": "attract water birds",
+    "C": "sink at night",
+    "D": "float on the surface"
+   },
+   "correct_answer": "D",
+   "explanation": "Floating keeps the leaves in full light. Mineral salts are taken in through the hanging roots.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate a feature to a freshwater habitat",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Natural Habitats (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C3-0005",
+   "subject": "Biology",
+   "topic_code": "BIO-C3",
+   "topic": "Natural habitats",
+   "subtopic": "Natural habitats",
+   "question": "Most of the fish in the sea are caught over the shallow continental shelf and not over the deep ocean. The best explanation is that shallow water has",
+   "options": {
+    "A": "less salt and no waves",
+    "B": "more light and mineral salts",
+    "C": "colder water and more pressure",
+    "D": "no enemies of the fish"
+   },
+   "correct_answer": "B",
+   "explanation": "Light reaches much of the water, and rivers bring mineral salts. Plankton therefore grows well and feeds the fish.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare zones of the sea",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Natural Habitats (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C4-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-C4",
+   "topic": "Local (Nigerian) biomes",
+   "subtopic": "Local (Nigerian) biomes",
+   "question": "Going from Port Harcourt north to Maiduguri, trees become fewer and shorter. The factor that explains this best is the change in",
+   "options": {
+    "A": "rainfall",
+    "B": "height above the sea",
+    "C": "day length",
+    "D": "wind speed"
+   },
+   "correct_answer": "A",
+   "explanation": "The wet season becomes shorter and lighter towards the north. Grasses and thorny shrubs can live with less water.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret climate and vegetation",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Local (Nigerian) Biomes (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C5-0012",
+   "subject": "Biology",
+   "topic_code": "BIO-C5",
+   "topic": "Ecology of populations",
+   "subtopic": "Ecology of populations",
+   "question": "A pond 40 m long, 25 m wide and 2 m deep holds 3,000 tilapia. What is the density of the fish in number per cubic metre?",
+   "options": {
+    "A": "1.5",
+    "B": "3",
+    "C": "0.67",
+    "D": "45"
+   },
+   "correct_answer": "A",
+   "explanation": "The volume is 40 × 25 × 2 = 2,000 m³, and 3,000 ÷ 2,000 = 1.5.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a density",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: The Ecology of Populations (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "3000/(40*25*2)"
+   }
+  },
+  {
+   "id": "BIO-C5-0013",
+   "subject": "Biology",
+   "topic_code": "BIO-C5",
+   "topic": "Ecology of populations",
+   "subtopic": "Ecology of populations",
+   "question": "In a primary succession, lichens on bare rock are later replaced by mosses and then by small plants. The lichens prepare the way mainly by",
+   "options": {
+    "A": "giving shade to tall trees",
+    "B": "killing the moss spores",
+    "C": "drying the rock completely",
+    "D": "starting the formation of soil"
+   },
+   "correct_answer": "D",
+   "explanation": "They break the rock slowly and leave humus when they die. This holds water for plants with greater needs.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret succession",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: The Ecology of Populations (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C6-0007",
+   "subject": "Biology",
+   "topic_code": "BIO-C6",
+   "topic": "Soil",
+   "subtopic": "Soil",
+   "question": "Equal amounts of three soils are shaken with water and left. In one jar the water stays cloudy for days. That soil contains much",
+   "options": {
+    "A": "sand",
+    "B": "gravel",
+    "C": "humus only",
+    "D": "clay"
+   },
+   "correct_answer": "D",
+   "explanation": "The finest particles settle slowest. Sand and gravel sink within seconds.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a soil experiment",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: SOIL (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C6-0008",
+   "subject": "Biology",
+   "topic_code": "BIO-C6",
+   "topic": "Soil",
+   "subtopic": "Soil",
+   "question": "Earthworms make a soil more fertile for crops mainly because they",
+   "options": {
+    "A": "eat the roots of weeds",
+    "B": "fix nitrogen in nodules",
+    "C": "make it more acid",
+    "D": "mix it and let in air"
+   },
+   "correct_answer": "D",
+   "explanation": "Their burrows let air and water pass, and they pull dead leaves down. Nitrogen in nodules is fixed by bacteria.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a role of earthworms",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: SOIL (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C7-0010",
+   "subject": "Biology",
+   "topic_code": "BIO-C7",
+   "topic": "Humans and environment",
+   "subtopic": "Humans and environment",
+   "question": "Lichens grow on trees in a village but not on trees close to a busy factory. This suggests that the factory",
+   "options": {
+    "A": "makes the air warmer at night",
+    "B": "gives off harmful gases",
+    "C": "waters the trees too much",
+    "D": "gives the trees more light"
+   },
+   "correct_answer": "B",
+   "explanation": "Lichens are easily killed by sulphur(IV) oxide. Their absence is used as a sign of polluted air.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a biological indicator",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Humans and Environment (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C7-0011",
+   "subject": "Biology",
+   "topic_code": "BIO-C7",
+   "topic": "Humans and environment",
+   "subtopic": "Humans and environment",
+   "question": "In a town, open drains are cleaned so that water flows quickly. This reduces malaria mainly because mosquito larvae",
+   "options": {
+    "A": "need still water to live in",
+    "B": "feed on people's blood",
+    "C": "fly away from clean places",
+    "D": "die in the sunshine"
+   },
+   "correct_answer": "A",
+   "explanation": "Eggs are laid in standing water, and the larvae hang from its surface to breathe. Only adult females bite.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a malaria control",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Humans and Environment (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C7-0012",
+   "subject": "Biology",
+   "topic_code": "BIO-C7",
+   "topic": "Humans and environment",
+   "subtopic": "Humans and environment",
+   "question": "A child who has been vaccinated against measles meets the virus two years later but does not fall ill. The best reason is that the child",
+   "options": {
+    "A": "has never had the virus before",
+    "B": "can quickly make antibodies",
+    "C": "still has the vaccine in the stomach",
+    "D": "has thicker skin"
+   },
+   "correct_answer": "B",
+   "explanation": "The vaccine left memory cells in the body. They act fast when the real germ comes.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret vaccination",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Humans and Environment (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D1-0007",
+   "subject": "Biology",
+   "topic_code": "BIO-D1",
+   "topic": "Variation in population",
+   "subtopic": "Variation in population",
+   "question": "The heights of 500 students are plotted, and the graph is a smooth curve with one peak in the middle. This shape is typical of a character that is controlled by",
+   "options": {
+    "A": "a single gene with two forms",
+    "B": "the sex chromosomes only",
+    "C": "blood group genes",
+    "D": "many genes and the environment"
+   },
+   "correct_answer": "D",
+   "explanation": "Each gene adds a little, and food also matters. A single gene would give separate groups.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a graph of variation",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Variation (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D1-0008",
+   "subject": "Biology",
+   "topic_code": "BIO-D1",
+   "topic": "Variation in population",
+   "subtopic": "Variation in population",
+   "question": "On a dark lava rock, dark mice are more common than pale ones, while on pale sand the reverse is true. The most likely cause is that",
+   "options": {
+    "A": "mice paint themselves to match",
+    "B": "pale mice eat the lava",
+    "C": "birds catch the mice that stand out",
+    "D": "dark mice cannot breed on rock"
+   },
+   "correct_answer": "C",
+   "explanation": "Mice that match the ground are seen less and leave more young. Colour is inherited and not chosen.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the value of camouflage",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Variation (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D2-0020",
+   "subject": "Biology",
+   "topic_code": "BIO-D2",
+   "topic": "Heredity",
+   "subtopic": "Heredity",
+   "question": "A tall pea plant is crossed with a dwarf one, and all of the 60 offspring are tall. The tall parent is most likely",
+   "options": {
+    "A": "heterozygous tall",
+    "B": "homozygous tall",
+    "C": "homozygous dwarf",
+    "D": "a new kind of dwarf"
+   },
+   "correct_answer": "B",
+   "explanation": "If it were heterozygous, about half of the offspring would be dwarf. A recessive character shows only when two recessive genes meet.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Work out a genotype by a test cross",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Heredity (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D2-0021",
+   "subject": "Biology",
+   "topic_code": "BIO-D2",
+   "topic": "Heredity",
+   "subtopic": "Heredity",
+   "question": "The parents have blood groups AB and O. What percentage of their children is expected to have the same blood group as either parent?",
+   "options": {
+    "A": "0%",
+    "B": "25%",
+    "C": "50%",
+    "D": "100%"
+   },
+   "correct_answer": "A",
+   "explanation": "The children receive A or B from one parent and O from the other. All of them are of group A or group B.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Use co-dominance with blood groups",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Heredity (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D2-0022",
+   "subject": "Biology",
+   "topic_code": "BIO-D2",
+   "topic": "Heredity",
+   "subtopic": "Heredity",
+   "question": "A man is colour-blind, but his wife has no gene for it. Which of these can be said about their daughters?",
+   "options": {
+    "A": "All are carriers",
+    "B": "All are colour-blind",
+    "C": "Half are colour-blind",
+    "D": "None has the gene"
+   },
+   "correct_answer": "A",
+   "explanation": "A father gives his only X chromosome to each daughter. His sons receive his Y and are free of the gene.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a pedigree of a sex-linked trait",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Heredity (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D2-0023",
+   "subject": "Biology",
+   "topic_code": "BIO-D2",
+   "topic": "Heredity",
+   "subtopic": "Heredity",
+   "question": "Which event takes place in meiosis but not in mitosis?",
+   "options": {
+    "A": "Chromosomes become short and thick",
+    "B": "A spindle is formed",
+    "C": "Pairs of like chromosomes come together",
+    "D": "Chromatids move apart"
+   },
+   "correct_answer": "C",
+   "explanation": "The pairing allows parts to be exchanged, which gives variety. The other events are common to the two kinds of division.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare mitosis and meiosis",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Heredity (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D2-0024",
+   "subject": "Biology",
+   "topic_code": "BIO-D2",
+   "topic": "Heredity",
+   "subtopic": "Heredity",
+   "question": "Two carriers of albinism have a child with normal skin. What is the probability that this child is a carrier?",
+   "options": {
+    "A": "$\\frac{1}{2}$",
+    "B": "$\\frac{3}{4}$",
+    "C": "$\\frac{2}{3}$",
+    "D": "$\\frac{1}{4}$"
+   },
+   "correct_answer": "C",
+   "explanation": "The children can be AA, Aa, aA or aa, and aa is ruled out. Two of the three that remain are carriers.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a gene probability",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Heredity (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D3-0008",
+   "subject": "Biology",
+   "topic_code": "BIO-D3",
+   "topic": "Biotechnology",
+   "subtopic": "Biotechnology",
+   "question": "Washing powders that contain enzymes remove blood stains well in warm water but badly in boiling water, because boiling",
+   "options": {
+    "A": "destroys the enzymes",
+    "B": "makes the blood wet",
+    "C": "removes the soap",
+    "D": "cools the cloth"
+   },
+   "correct_answer": "A",
+   "explanation": "Enzymes are proteins and lose their shape at high temperature. Blood is a protein stain, which the enzyme digests.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the use of enzymes",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Biotechnology (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D3-0009",
+   "subject": "Biology",
+   "topic_code": "BIO-D3",
+   "topic": "Biotechnology",
+   "subtopic": "Biotechnology",
+   "question": "In making palm wine stronger, the fresh sap is left for a day and froths. The froth is caused by a gas that comes from",
+   "options": {
+    "A": "yeast acting on sugar",
+    "B": "light acting on water",
+    "C": "the sap boiling by itself",
+    "D": "air dissolving in alcohol"
+   },
+   "correct_answer": "A",
+   "explanation": "Yeast changes sugar into ethanol and carbon(IV) oxide. As time passes, the wine becomes less sweet.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret fermentation",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Biotechnology (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-E1-0007",
+   "subject": "Biology",
+   "topic_code": "BIO-E1",
+   "topic": "Theories of evolution",
+   "subtopic": "Theories of evolution",
+   "question": "A river changes its course and divides a population of small ground beetles that cannot fly. After thousands of years the two groups can no longer breed together. This shows how new species form through",
+   "options": {
+    "A": "mimicry",
+    "B": "isolation",
+    "C": "migration",
+    "D": "regeneration"
+   },
+   "correct_answer": "B",
+   "explanation": "The groups no longer exchanged genes and changed in different ways. If they had mixed freely, they would have stayed one species.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret the origin of species",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Theories of evolution (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-E1-0008",
+   "subject": "Biology",
+   "topic_code": "BIO-E1",
+   "topic": "Theories of evolution",
+   "subtopic": "Theories of evolution",
+   "question": "Doctors tell patients to finish the full course of an antibiotic, even if they feel better. This slows the evolution of resistance because",
+   "options": {
+    "A": "the hardest bacteria are killed too",
+    "B": "the drug becomes stronger each day",
+    "C": "the body turns into a bacterium",
+    "D": "the bacteria learn to like the drug"
+   },
+   "correct_answer": "A",
+   "explanation": "If treatment stops early, the bacteria that can bear more of the drug survive and multiply. Resistance is selected and not learnt.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret bacterial resistance",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Theories of evolution (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-E2-0006",
+   "subject": "Biology",
+   "topic_code": "BIO-E2",
+   "topic": "Evidence of evolution",
+   "subtopic": "Evidence of evolution",
+   "question": "The wing of an insect and the wing of a bird do the same work but are built differently. They are evidence that",
+   "options": {
+    "A": "insects came from birds",
+    "B": "birds came from insects",
+    "C": "the two have the same bones",
+    "D": "unlike groups may adapt in like ways"
+   },
+   "correct_answer": "D",
+   "explanation": "Such organs are analogous. Homologous organs have the same basic plan and point to a common ancestor.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret homologous and analogous organs",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Evidence of evolution (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-E2-0007",
+   "subject": "Biology",
+   "topic_code": "BIO-E2",
+   "topic": "Evidence of evolution",
+   "subtopic": "Evidence of evolution",
+   "question": "In undisturbed layers of rock, fossils of fish are found lower than those of mammals. The simplest explanation is that",
+   "options": {
+    "A": "mammals are heavier than fish",
+    "B": "fish appeared before mammals",
+    "C": "fish live only under rocks",
+    "D": "mammals ate all the fish"
+   },
+   "correct_answer": "B",
+   "explanation": "Lower layers were laid down first and are older. The order of fossils shows the order in which groups arose.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret the fossil record",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Evidence of evolution (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}
