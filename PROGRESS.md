@@ -3,9 +3,9 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: Study Room split, formulas by topic, Study Pal coming soon (26 Dec 2026)
-- **Branch:** `feat/phase-31-study-split`, with `main` @ `da15935` merged in. Not merged to `main`, not live. No database change.
+- **Branch:** `feat/phase-31-study-split`, with `main` @ `da15935` merged in. Merged (`main` = `8ac6874`) and live on the website since 26 Dec 2026. No database change.
 - **Done:** the owner's three choices from `docs/UI_AUDIT.md`. The notices test no longer fails when a random id holds "123".
-- **Next step:** the owner's yes to publish; the Windows apps carry it from the next version (0.4.0 or 0.3.10).
+- **Next step:** none for the website; the Windows apps carry it from the next version (0.4.0 or 0.3.10).
 - **Open:** a GradePath "Are you sure?" box in place of the browser's own.
 
 ## Before that: GradePath Mobile for Android and iPhone (26 Dec 2026)
