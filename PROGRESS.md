@@ -5,9 +5,10 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 ## Latest checkpoint: hard questions towards the 20,000 (26 Dec 2026)
 - **Branch:** `feat/phase-35-hard-questions`, cut from `cabfb8a` (`feat/phase-33-android-download`), in `.claude/worktrees/android`. Not pushed, not merged, not live. No database change.
 - **Goal (owner):** complete the bank, 800 in each of 25 subjects = 20,000, with more hard questions.
-- **Done:** 455 new questions (453 hard, 2 medium): Mathematics 71, Use of English 59, Computer Studies 56, Agricultural Science 53, Physics 52, Chemistry 38, Biology 38, Literature 33, Economics 32, Government 23. The bank now has 3,273 written (916 hard), 0 approved, 16,727 to write.
-- **Checked:** every batch passed the automatic checks (one right answer, calculations worked out again, no repeats). Every question was read again with the answers hidden; that changed one answer choice.
-- **Exact next step:** Principles of Accounts, Commerce, Geography, History, Home Economics, Islamic Studies, PHE, Art and Music (each under 80), then more in every subject. Write a sheet, `node scripts/qbank/compile.mjs <subject> <sheet.txt> --dry`, save it, `npm run qbank`, commit.
+- **Done, round 2:** 464 new questions, all hard: Physical and Health Education 58, Music 56, Geography 53, Principles of Accounts 52, History 52, Islamic Studies 51, Art 51, Commerce 50, Home Economics 41. The bank now has 3,737 written (1,380 hard), 0 approved, 16,263 to write. Every subject except the five languages now has over 100.
+- **Done, round 1:** 455 new questions (453 hard, 2 medium): Mathematics 71, Use of English 59, Computer Studies 56, Agricultural Science 53, Physics 52, Chemistry 38, Biology 38, Literature 33, Economics 32, Government 23.
+- **Checked:** every batch passed the automatic checks (one right answer, calculations worked out again, no repeats). Every question was read again with the answers hidden; that changed one answer choice in round 1 and the wording of two questions in round 2 (no wrong answers found).
+- **Exact next step:** round 3, starting with the subjects furthest behind: Home Economics 103, Art 104, Islamic Studies 108, Computer Studies 114, Economics 115, History 119, Music 120, PHE 122, Agricultural Science 123; then more in every subject. Write a sheet, `node scripts/qbank/compile.mjs <subject> <sheet.txt> --dry`, save it, `npm run qbank`, commit.
 - **Open questions:** who are the named teachers that approve questions? Nothing reaches the website until they do. French, Arabic, Hausa, Igbo and Yoruba need a fluent reviewer, and the set-book topics need the books.
 
 ## Before that: the Android app on the download page (26 Dec 2026)
