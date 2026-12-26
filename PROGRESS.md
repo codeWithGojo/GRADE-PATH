@@ -2,6 +2,14 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
+## Latest checkpoint: the 7,045 bank questions in School Box 0.3.11 (27 Dec 2026)
+- **Branch:** `feat/phase-42-question-bank-0.3.11`, cut from `feat/phase-35-hard-questions` with `feat/phase-41-windows-0.3.10` (`6948e28`) merged in, in `.claude/worktrees/android`. Not pushed, not merged, not released. No database change.
+- **Why:** the owner saw 2,970 questions in School Box 0.3.9. `main` and the 0.3.10 branch still hold the bank of 25 Dec (2,818, plus the built-in questions); the eight rounds since were only on `feat/phase-35-hard-questions`.
+- **Done:** both together as 0.3.11, so it is not mistaken for the 0.3.10 installer built in `.claude/worktrees/audit`. School Box now writes only new or changed questions when it starts (0.3 s for 7,199, from 4 to 5 s). Installer: `school-box/dist/GradePath School Box Setup 0.3.11.exe` (not in git).
+- **Checked:** lint and build clean; site 479 of 479; School Box 101 of 112, 10 skipped by default, and `startup.test.js` missed its 15-second limit with every suite running together; alone it passed 3 of 3 in 2.5 s. The exam server from the built app, on a box made by the built 0.3.10: 2,970 questions became 7,197, all marked not reviewed, and it started in under 0.3 s.
+- **Not checked:** installing it, its windows, or the tests that need a browser or a display.
+- **Exact next step:** the owner tries the installer; then, with their yes, merge to `main` and release. Then round 9 of the bank.
+
 ## Before that: hard questions towards the 20,000 (26 Dec 2026)
 - **Branch:** `feat/phase-35-hard-questions`, cut from `cabfb8a` (`feat/phase-33-android-download`), in `.claude/worktrees/android`. Not pushed, not merged, not live. No database change.
 - **Goal (owner):** complete the bank, 800 in each of 25 subjects = 20,000, with more hard questions.

@@ -7,6 +7,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 
 | Item | Status | Where |
 |---|---|---|
+| Phase 42: the 7,045 bank questions in School Box 0.3.11, and a quicker start | Built and tested on `feat/phase-42-question-bank-0.3.11`; not merged, not released | `GradePath-Question-Bank/reports/tracker.md` |
 | Phase 39: daily locked copy outside Neon, daily plan reminders | Merged to `main` 26 Dec 2026; **not running** until the owner sets it up | `docs/DATABASE_BACKUP_AND_RECOVERY.md` |
 | Phase 38: put an exam backup back from the School Box window | Built and tested on `feat/phase-38-exam-restore`; merged to `main` 26 Dec 2026, not released | `docs/CBT_RELIABILITY_AND_INTEGRATIONS.md` |
 | Phase 37: exam answers kept safe in School Box | Built and tested on `feat/phase-37-exam-safety`; merged to `main` 26 Dec 2026, not released | `docs/CBT_RELIABILITY_AND_INTEGRATIONS.md` |
