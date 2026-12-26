@@ -2,7 +2,15 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: the Android app on the download page (26 Dec 2026)
+## Latest checkpoint: GradePath 3.0 audit, and exam answers kept safe (26 Dec 2026)
+- **Branch:** `feat/phase-37-exam-safety`, cut from `feat/phase-36-audit` (audit only), cut from `main` @ `0002ab1`, in `.claude/worktrees/audit`. Not pushed, not merged, not released. No database change.
+- **Done:** `docs/GRADEPATH_3_AUDIT.md`: what the "GradePath 3.0" brief asks for against the code, and the order of work. School Box no longer loses answers to a pause, a hurried Submit or a restarted exam server; answers that arrive after time runs out are recorded, and the student and teacher are told; the backup folder is remembered after a restart. `npm run lint` checks several files at a time.
+- **Checked:** lint and build clean; site 472 of 472; School Box 103 of 105, 2 skipped by default. `startup.test.js` missed its 15-second limit once with every suite running together; it passed alone and in a full School Box run by itself. Each fault was reproduced in a browser first and has a test in `school-box/test/answer-safety.test.js`.
+- **Not checked:** a real hall, a real phone, an installed Windows app. The browser part of that test is skipped where Playwright isn't installed, GitHub included.
+- **Exact next step:** phase 38, putting an exam backup back from the School Box window. The fixes reach schools only with a new Windows version (0.3.10), when the owner asks for it.
+- **Open questions:** the five under "The owner decides" in the audit. Migration 030 is taken by `feat/phase-27-nigeria-discovered`, so new ones start at 031.
+
+## Before that: the Android app on the download page (26 Dec 2026)
 - **Branch:** `feat/phase-33-android-download`, cut from `main` @ `8ac6874`, in `.claude/worktrees/android`. Not pushed, not merged, not live. No database change.
 - **Done:** `/download` offers the Android app with install steps, and says it isn't out yet until a version is published; the home page points phones there. A release workflow (`gradepath-android-release.yml`, tag `android-v1.0.0`) that signs, checks and publishes the APK; `npm run android:key` makes the owner's signing key. The website copy of the app updates from `/download` instead of Google Play. Steps: `docs/DOWNLOADS.md`.
 - **Checked:** the full site tests, lint, build, smoke, eight visitors (one downloads the APK from a pretend release); in `mobile/`, types, unit tests and the update and offline journeys; the key script with a throwaway key.

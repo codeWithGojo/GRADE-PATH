@@ -9,7 +9,7 @@ answers were found in School Box and reproduced. The real gaps are approval limi
 
 | Check | Result |
 |---|---|
-| Site tests, Windows tests, mobile unit tests | 470 of 470; 95 of 97 (2 skipped by default); 9 of 9 |
+| Site tests, Windows tests, mobile unit tests | 470 of 470; 95 of 97 (2 skipped by default); 9 of 9. Run on the `feat/phase-34-students-first` and `feat/phase-32` copies, not on `main` itself |
 | Lint, build, mobile type check, known faults in shipped packages | Clean, clean, clean, none |
 | Neon settings, read only | See "Backups" below |
 | Losing answers in School Box | Reproduced in a browser against a throwaway exam server, with a control case that works |
@@ -29,6 +29,8 @@ answers were found in School Box and reproduced. The real gaps are approval limi
 | F6 | The exam database has no way to put a backup back. School management's records do | A backup exists but a school can't use it without help | Read in `desktop/main.mjs` |
 | F7 | Renewal reminders go out only when someone presses a button. No daily job exists | Schools aren't warned before a plan ends | Read in `vercel.json`, `admin/admin.js` |
 | F8 | `APPROVAL_CENTRE.md` says nobody is told about approvals. Notices were added in migration 028 | Wrong documentation | Read in `server/notices.mjs` |
+
+F1 to F5 are fixed on `feat/phase-37-exam-safety` and F8 is corrected there. F6 and F7 are open.
 
 ## Backups (Neon project `gradepath`, read 26 Dec 2026)
 

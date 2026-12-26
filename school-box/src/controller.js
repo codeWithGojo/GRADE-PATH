@@ -21,7 +21,7 @@ export function createController({ databasePath, port = 3000, host = "0.0.0.0", 
     return { studentUrl: http ? status().studentUrl : null, lastBackupAt: lastBackup?.at ?? null, backupFolderChosen: Boolean(backupFolder),
       cloud: { linked: Boolean(link.linked && !link.revoked), connected: Boolean(link.connected), syncing: Boolean(link.syncing), lastSuccessAt: link.lastSuccessAt ?? null } };
   };
-  let http = null, startedAt = null, backupFolder = null, lastBackup = null, autoTimer = null, lastError = "";
+  let http = null, startedAt = null, backupFolder = box.service.setting("backup-folder") || null, lastBackup = null, autoTimer = null, lastError = "";
 
   async function start() {
     if (http) return status();
@@ -80,9 +80,11 @@ export function createController({ databasePath, port = 3000, host = "0.0.0.0", 
 
   async function backupNow(folder = backupFolder) {
     if (!folder) throw new Error("Choose a backup folder first (a USB drive or a second disk).");
-    backupFolder = folder;
     const result = await backupTo(box.box.sqlite, folder);
+    if (folder !== backupFolder) box.service.saveSetting("backup-folder", folder); // still chosen after a restart
+    backupFolder = folder;
     lastBackup = { at: clock(), file: result.file };
+    if (lastError.startsWith("Automatic backup failed")) lastError = "";
     if (http) scheduleBackups();
     return status();
   }

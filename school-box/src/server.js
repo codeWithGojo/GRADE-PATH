@@ -220,6 +220,9 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
     const { sessionId, position, left } = request.body || {};
     response.json(service.reportActivity(String(sessionId), request.student.studentId, { position, left: left === true }));
   });
+  app.post("/api/session/late", auth, (request, response) => {
+    response.json(service.lateAnswers(String(request.body?.sessionId), request.student.studentId, request.body?.answers));
+  });
   app.post("/api/session/submit", auth, (request, response) => {
     response.json(service.submit(String(request.body?.sessionId), request.student.studentId));
   });

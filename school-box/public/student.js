@@ -17,7 +17,7 @@
   let pos = { s: 0, i: 0 };
   let deadline = 0, timer = 0;
   let queue = store.get("queue") || [];
-  let flushing = false;
+  let sending = null, retry = 0; // one send at a time; one retry waiting
   let pinger = 0, leftScreen = false, isPaused = false;
 
   async function api(path, body) {
@@ -46,7 +46,7 @@
   function signOut(message = "") {
     token = null; student = null; exam = null;
     store.drop("token"); store.drop("student");
-    clearInterval(timer);
+    clearInterval(timer); clearInterval(pinger); clearTimeout(retry);
     show("login");
     status("login-status", message, Boolean(message));
   }
@@ -71,6 +71,7 @@
       const exams = await api("/exams");
       const active = exams.find(item => item.session === "active");
       if (active) return startExam(active.id);
+      settleLate();
       showStudy();
       $("exam-list").replaceChildren(...exams.map(item => {
         const row = document.createElement("div");
@@ -204,7 +205,7 @@
     leftScreen = false;
     try {
       const result = await api("/session/ping", { sessionId: exam.sessionId, position: pos.s + ":" + (pos.i + 1), left });
-      if (result.status === "submitted") return startExam(store.get("exam"));
+      if (result.status === "submitted") return ended();
       if (Number.isFinite(result.remainingMs)) deadline = Date.now() + result.remainingMs;
       setPaused(Boolean(result.paused));
     } catch { leftScreen = leftScreen || left; /* offline: report it next time */ }
@@ -220,7 +221,7 @@
   document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && exam && !$("exam").hidden) leftScreen = true; });
 
   function choose(index) {
-    if (isPaused) return;
+    if (isPaused || Date.now() >= deadline) return;
     const id = exam.subjects[pos.s].questionIds[pos.i];
     if (index >= byQuestion()[id].options.length) return;
     exam.answers[id] = index;
@@ -230,37 +231,47 @@
     flush();
   }
 
-  /* Sends queued answers in order. Stops on network errors and retries every few seconds. */
-  async function flush() {
-    if (flushing || !queue.length) { if (!queue.length) status("save-status", "All answers saved."); return; }
-    flushing = true;
-    status("save-status", "Saving…");
-    try {
-      while (queue.length) {
-        const result = await api("/session/answer", queue[0]);
-        queue.shift();
-        store.set("queue", queue);
-        if (result.status === "submitted") { exam = result; flushing = false; return finished(); }
+  /* Answers wait here until the exam computer has them. Each belongs to one paper: this may be a shared computer. */
+  const waiting = () => queue.filter(item => item.sessionId === exam?.sessionId);
+  function forget(done) { queue = queue.filter(item => !done.includes(item)); store.set("queue", queue); }
+
+  /* Sends this paper's waiting answers in order. True once the exam computer has them all. An answer leaves the queue only when it is
+     saved, or when the exam computer says it can never be (400). No connection, a pause and signing in again all just wait. */
+  function flush() {
+    clearTimeout(retry);
+    return sending ??= send().finally(() => { sending = null; });
+  }
+  async function send() {
+    if (!exam || !token) return false;
+    if (waiting().length) status("save-status", "Saving…");
+    for (let item; (item = waiting()[0]);) {
+      try {
+        const result = await api("/session/answer", item);
+        if (!exam) return false;
+        if (result.status === "submitted") { exam = result; finished(); return false; } // time had run out: this one wasn't counted
+        forget([item]);
         if (Number.isFinite(result.remainingMs)) deadline = Date.now() + result.remainingMs;
+      } catch (error) {
+        if (!token || !exam) return false; // signed out: they are sent after signing in again
+        if (error.status === 400) { forget([item]); status("save-status", error.message, true); continue; }
+        if (error.status === 409) { await ping(); if (!exam || exam.status === "submitted") return false; }
+        status("save-status", isPaused ? "The exam is paused. Your last answers will be saved when it starts again." : "Not saved yet: reconnecting to the exam computer…", true);
+        retry = setTimeout(flush, 3000);
+        return false;
       }
-      status("save-status", "All answers saved.");
-    } catch (error) {
-      if (error.status && error.status < 500) { queue.shift(); store.set("queue", queue); status("save-status", error.message, true); }
-      else status("save-status", "Not saved yet: reconnecting to the exam computer…", true);
-      setTimeout(() => { flushing = false; flush(); }, 3000);
-      return;
     }
-    flushing = false;
+    status("save-status", "All answers saved.");
+    return true;
   }
 
-  let frozenAt = null;
+  let frozenAt = null, submitting = false, tryAgainAt = 0;
   function tick() {
     if (isPaused) { frozenAt = frozenAt ?? Math.max(0, deadline - Date.now()); deadline = Date.now() + frozenAt; }
     else frozenAt = null;
     const left = Math.max(0, deadline - Date.now());
     $("timer").textContent = CBT.formatTime(left);
     $("timer").classList.toggle("low", left < 5 * 60_000);
-    if (left === 0 && !isPaused) submit(true);
+    if (left === 0 && !isPaused && Date.now() >= tryAgainAt) submit(true);
   }
 
   function step(direction) {
@@ -294,23 +305,50 @@
       if (!(await askToSubmit(left))) return;
       if (!exam || exam.status === "submitted") return; // time ran out while the question was open
     }
-    clearInterval(timer);
+    if (submitting) return;
+    submitting = true;
     try {
-      await flush();
+      const saved = await flush();
+      if (!exam || exam.status === "submitted") return;
+      if (!saved) { if (!auto) status("save-status", isPaused ? "The exam is paused. Submit when it starts again." : "Not submitted: your last answers haven't reached the exam computer. Try Submit again in a moment.", true); return; }
       exam = await api("/session/submit", { sessionId: exam.sessionId });
       finished();
-    } catch (error) {
-      status("save-status", "Couldn't reach the exam computer. Your answers are saved; try Submit again.", true);
-      if (!auto) timer = setInterval(tick, 1000);
-    }
+    } catch {
+      if (exam) status("save-status", "Couldn't reach the exam computer. Your answers are saved" + (auto ? "; trying again…" : "; try Submit again."), true);
+    } finally { submitting = false; tryAgainAt = Date.now() + 3000; }
+  }
+
+  /* The exam computer says this paper is over (time ran out, or it was closed). */
+  async function ended() {
+    try { exam = await api("/session/submit", { sessionId: exam.sessionId }); finished(); } catch { /* the next ping asks again */ }
   }
 
   function finished() {
     clearInterval(timer);
     clearInterval(pinger);
-    store.drop("queue"); queue = [];
+    clearTimeout(retry);
     $("score").textContent = exam.score !== null && exam.score !== undefined ? exam.score + " / " + exam.maxScore : "";
+    status("late-status", "");
     show("done");
+    settleLate();
+  }
+
+  /* Answers still here after their paper ended came too late to count. The exam computer keeps a record and the student is told. */
+  async function settleLate() {
+    clearTimeout(retry);
+    for (const sessionId of new Set(queue.map(item => item.sessionId))) {
+      const list = queue.filter(item => item.sessionId === sessionId);
+      try {
+        const { late, status: state } = await api("/session/late", { sessionId, answers: list.map(({ questionId, choice }) => ({ questionId, choice })) });
+        if (state !== "submitted") continue; // still writing: sent when the paper opens
+        forget(list);
+        if (late) for (const id of ["late-status", "exams-status"]) status(id, (late === 1 ? "1 answer" : late + " answers") + " reached the exam computer after the exam ended, so " + (late === 1 ? "it wasn't" : "they weren't") + " counted. Tell your teacher: the exam computer has kept a record.", true);
+      } catch (error) {
+        if (error.status === 404) continue; // someone else's paper, on a shared computer: it waits for them
+        if (token && !$("done").hidden) { status("late-status", "Some answers haven't reached the exam computer yet. Keep this page open…", true); retry = setTimeout(settleLate, 3000); }
+        return;
+      }
+    }
   }
 
   /* Corrections: the marked paper, available once the teacher has closed the exam for everyone. */

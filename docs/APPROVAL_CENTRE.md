@@ -21,7 +21,7 @@ One page in School Box online with everything that waits for a person's decision
 
 ## Limits
 - Students can't ask the school for anything yet (a change of name, a transfer, a withdrawal), so there is nothing of theirs to approve.
-- Nobody is told by email or a notice; they see the number on Today. Requests are decided one at a time.
+- Requests are decided one at a time. Whoever can decide gets a notice, and an email if they chose it and email is set up (`docs/STAFF_CHOICES.md`).
 - At most 500 results, 500 money requests and 500 leave requests, 200 journals and 100 payrolls are listed, the oldest first.
 
 ## Tests

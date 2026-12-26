@@ -40,6 +40,21 @@ test("desktop controller: first admin, start/stop, LAN address, health and backu
   }
 });
 
+test("the backup folder is still chosen after School Box restarts", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "schoolbox-")), open = () => createController({ databasePath: join(dir, "box.sqlite"), port: 0, host: "127.0.0.1", interfaces: {}, withQuestionPack: false, autoSync: false });
+  let controller = open();
+  try {
+    await controller.backupNow(join(dir, "usb"));
+    await controller.close();
+    controller = open();
+    assert.equal(controller.status().backup.folder, join(dir, "usb"));
+    assert.equal((await controller.backupNow()).backup.last.file.startsWith(join(dir, "usb")), true, "and it is used without asking again");
+  } finally {
+    await controller.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("a port already in use gives a clear message instead of crashing", async () => {
   const first = createController({ port: 0, host: "127.0.0.1", interfaces: {} });
   const s = await first.start();
