@@ -17,7 +17,7 @@ for (const theme of ["light", "dark"]) {
   await p.goto(base + "/admin.html"); await p.screenshot({ path: out + `staff-login-${theme}.png` });
   await p.fill("#login-id", "ADM-1"); await p.fill("#login-pin", "135790"); await p.click("#login-form button[type=submit]"); await p.waitForSelector(".stat");
   for (const [name, hash] of [["overview", "overview"], ["exams", "exams"], ["new-exam", "new-exam"], ["live", "live/" + live], ["results", "results/" + closed], ["students", "students"], ["questions", "questions"], ["staff", "staff"], ["activity", "activity"], ["settings", "settings"]]) {
-    await p.evaluate(h => { location.hash = "#/" + h; }, hash); await p.waitForTimeout(350); await p.screenshot({ path: out + `${name}-${theme}.png` });
+    await p.evaluate(h => { location.hash = "#/" + h; }, hash); await p.waitForTimeout(1100); await p.screenshot({ path: out + `${name}-${theme}.png` });
     if (theme === "light") for (const [w, h] of [[360, 740], [768, 1024]]) { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(230); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) overflow.push(name + "@" + w); if (w === 360 && ["overview", "live"].includes(name)) await p.screenshot({ path: out + `${name}-phone.png` }); await p.setViewportSize({ width: 1366, height: 860 }); }
   }
   await p.evaluate(() => { location.hash = "#/students"; }); await p.waitForTimeout(300); await p.click("#student-rows .name"); await p.waitForTimeout(400); await p.screenshot({ path: out + `student-profile-${theme}.png` });
