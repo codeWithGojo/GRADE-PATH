@@ -7,6 +7,7 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Owner's decision:** keep copies outside Neon; no paid Neon plan.
 - **Done:** `npm run backup` (key, save, check, restore); a workflow and a read-only account in `ops/backup/`; `/api/jobs/daily` for plan reminders.
 - **Checked:** lint and build clean; site 479 of 479; School Box 111 of 114, 3 skipped by default. Every row compared after a restore; also run over a real connection with 60,000 accounts.
+- **Pull request:** https://github.com/codeWithGojo/GRADE-PATH/pull/31. Its portable Windows build failed because `school-box-portable.yml` never installed the web app's packages; already so on `main`, unnoticed because it runs only on pull requests that touch School Box. Fixed on the branch.
 - **Not checked:** a run on GitHub, against Neon, or Vercel's daily call.
 - **Exact next step:** the owner's setup in `docs/DATABASE_BACKUP_AND_RECOVERY.md`, once phases 36 to 39 are on `main`. Then phase 40, approval limits (new tables, migration 031 onwards).
 - **Open questions:** late answers, school data and AI companies, student photos, school prices and Paystack test keys.
