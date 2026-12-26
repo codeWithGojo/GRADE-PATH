@@ -7,6 +7,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 
 | Item | Status | Where |
 |---|---|---|
+| Phase 28: GradePath Mobile (Android and iPhone) | Built on `feat/phase-28-mobile` and tested in a browser; no phone build made yet; not live | `docs/MOBILE_APP.md` |
 | Phase 26: school-first website, School Box download code, Student update button, practice mock, BECE | Built on `feat/phase-26-school-site`; not live | `docs/LANDING_SECTIONS.md`, `docs/DOWNLOADS.md` |
 | Phase 25: redesign, loading shapes, messages, 404 pages, contact links | Merged and live since 25 Dec 2026; in Windows apps 0.3.7 | `DESIGN.md`, `docs/DESIGN.md` |
 | Phase 1: audit and plan | Done | `docs/ERP_AUDIT_AND_PLAN.md` |

@@ -2,7 +2,15 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: school-first website, downloads, practice mock, BECE (25 Dec 2026)
+## Latest checkpoint: GradePath Mobile for Android and iPhone (26 Dec 2026)
+- **Branch:** `feat/phase-28-mobile`, cut from `main` @ `397f76a`, worked on in `.claude/worktrees/mobile`. Committed, not pushed, not merged, not live. No database change.
+- **Done:** the app in `mobile/` (Capacitor, TypeScript) for students, teachers, the school office, parents and invigilators; token sign-in, sign out everywhere and app versions on the server; Android and iPhone projects, icons, signing setup and a GitHub build workflow. Everything, with its limits: `docs/MOBILE_APP.md`.
+- **Checked:** 466 site tests, lint, build; in `mobile/`, type check, 9 unit tests, 13 journeys, and every screen at 320 and 360 px, light and dark.
+- **Not checked:** no APK, AAB or iPhone build has been made: this PC has no Java, Android SDK or Mac. Camera, fingerprint lock, secure storage, reminders and downloads have never run on a phone.
+- **Exact next step:** with the owner's yes, push the branch so GitHub builds the APK and the iPhone simulator app; fix what those builds find; try the APK on a real phone. The live server needs this branch before the app can sign in there.
+- **Open questions:** is `com.gradepath.app` the right app id (it can't change after the first upload)? A public privacy page is needed for both stores. Should push notifications be built (database change, plus Firebase and Apple keys)?
+
+## Earlier checkpoint: school-first website, downloads, practice mock, BECE (25 Dec 2026)
 - **Branch:** `feat/phase-26-school-site`, cut from `main`. Committed, not pushed, not merged, not live. No database change.
 - **Done:** a new home page led by the school (`docs/LANDING_SECTIONS.md`); GradePath Student open to download and School Box behind the owner's code (`docs/DOWNLOADS.md`); a **Check for updates** button in GradePath Student; a practice mock on the JAMB mock page (1 to 4 subjects, 10, 20 or 40 questions each, answers explained as you go; counts as a practice set, not the weekly mock); BECE with 60 original questions in 6 subjects, not yet checked by a teacher; seven made-up visitors (`scripts/site-testers.mjs`).
 - **Put aside at the owner's word:** result-checking PINs, unfinished and untested, on the local branch `parked/result-pins`.
