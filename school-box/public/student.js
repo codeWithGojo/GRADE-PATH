@@ -230,7 +230,7 @@
     const id = exam.subjects[pos.s].questionIds[pos.i];
     if (index >= byQuestion()[id].options.length) return;
     exam.answers[id] = index;
-    queue = queue.filter(item => item.questionId !== id).concat({ sessionId: exam.sessionId, questionId: id, choice: index });
+    queue = queue.filter(item => item.questionId !== id || item.sessionId !== exam.sessionId).concat({ sessionId: exam.sessionId, questionId: id, choice: index });
     store.set("queue", queue);
     draw();
     flush();

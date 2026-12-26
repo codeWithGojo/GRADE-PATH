@@ -5,6 +5,7 @@ import { dirname } from "node:path";
 import { createServer } from "./server.js";
 import { lanAddresses } from "./lan.js";
 import { backupTo, listBackups } from "./backups.js";
+import { closeServer } from "./close-server.js";
 import { checkExamCopy, computerSettings, countExams, putExamCopyBack } from "./exam-restore.js";
 import { createCloudSync } from "./cloud.js";
 
@@ -51,7 +52,7 @@ export function createController({ databasePath, port = 3000, host = "0.0.0.0", 
     if (!http) return status();
     clearInterval(autoTimer);
     await box.study.close();
-    await new Promise(resolve => http.close(resolve));
+    await closeServer(http);
     http = null; startedAt = null;
     box.rest();
     return status();
