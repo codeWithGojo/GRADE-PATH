@@ -13,7 +13,7 @@ export function siteOrigin(address) {
 }
 const sameSite = (url, origin) => { try { return new URL(url).origin === origin; } catch { return false; } };
 
-export function openSite({ BrowserWindow, openExternal, address, title, partition, backgroundColor = "#f5f5f6", maximize = false }) {
+export function openSite({ BrowserWindow, openExternal, address, title, partition, backgroundColor = "#f3f5f9", maximize = false }) {
   const origin = siteOrigin(address);
   const win = new BrowserWindow({ width: 1280, height: 860, minWidth: 380, minHeight: 560, title, backgroundColor, show: false,
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, partition } });

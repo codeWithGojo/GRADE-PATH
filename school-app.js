@@ -55,8 +55,13 @@
         h("div", { id: "sb-l" + n }, list.map(link)));
     };
     $("sb-settings").toggleAttribute("data-open", ["settings", "my-menu"].includes(open));
-    nav.replaceChildren(...[top.length ? ["Pinned", top] : null, ...GROUPS.map(([name]) => [name, visible.filter(i => i.group === name && !top.includes(i))])].filter(Boolean).map(([name, list], n) => group(name, list, n)).filter(Boolean));
+    nav.replaceChildren(...[top.length ? ["Pinned", top] : null, ...GROUPS.map(([name]) => [name, visible.filter(i => i.group === name && !top.includes(i))])].filter(Boolean).map(([name, list], n) => group(name, list, n)).filter(Boolean), light);
+    placeLight();
   }
+  /* The light beside the open page: one element, kept when the menu is redrawn, so it travels from page to page. */
+  const light = h("i", { className: "sb-light", "aria-hidden": "true" }); light.hidden = true;
+  const placeLight = () => window.GradePathMotion?.glide(light, $("sb-nav").querySelector("a[aria-current]"));
+  window.addEventListener("resize", placeLight);
   /* How many new things are on a page, shown beside its name. */
   const count = (id, n) => { if ((counts[id] || 0) !== n) { counts[id] = n; if (items.length) drawMenu(); } };
   /* On a phone the bar at the top opens into the whole menu. The page keeps the bar's room, so it doesn't jump underneath. */
@@ -66,7 +71,14 @@
     const app = $("sb-app"), rail = document.querySelector(".sb-rail");
     if (!app.classList.contains("closing")) bar = rail.offsetHeight;
     app.classList.remove("closing"); app.classList.add("open"); app.style.paddingTop = bar + "px"; $("sb-menu").setAttribute("aria-expanded", "true");
-    Motion?.unfold(rail, bar);
+    placeLight(); Motion?.unfold(rail, bar);
+  }
+  /* Figures turn over, charts fill and rows come in when a page opens; never when it is only refreshed. */
+  function arrive(page) {
+    if (!Motion?.on()) return;
+    for (const figure of page.querySelectorAll(".ws-stats dd:not(.help)")) if (!figure.childElementCount) Motion.roll(figure);
+    Motion.grow([...page.querySelectorAll(".bar-fill")].filter(bar => !bar.hidden).slice(0, 80), false);
+    Motion.rows(page.querySelectorAll(".ws-table tbody tr, .sb-todo li, .sb-notices li"));
   }
   function closeMenu() {
     const app = $("sb-app"), wasOpen = app.classList.contains("open");
@@ -114,7 +126,7 @@
       calm();
       if (mine !== turn) return; // a later page was opened while this one loaded
       panel.replaceChildren(next); panel.removeAttribute("aria-busy");
-      if (moved) Motion?.page(next);
+      if (moved) { Motion?.page(next); arrive(next); }
     }
     if (item.in && moved) Motion?.page($(item.in));
     /* A heading that only repeats the page's title is kept for nobody to see. */
@@ -157,7 +169,7 @@
   function paint() {
     const d = design(), brand = $("sb-brand"), name = $("sa-pick").selectedOptions[0]?.textContent || school?.name || "";
     const dark = document.documentElement.dataset.theme === "dark", colour = d && Brand.shades(d.colour, dark);
-    for (const [key, value] of [["--brand", colour?.accent], ["--brand-ink", colour?.ink]]) value ? document.documentElement.style.setProperty(key, value) : document.documentElement.style.removeProperty(key);
+    for (const [key, value] of [["--brand", colour?.accent], ["--brand-ink", colour?.ink], ["--sb-light", colour?.chrome]]) value ? document.documentElement.style.setProperty(key, value) : document.documentElement.style.removeProperty(key);
     brand.replaceChildren(d ? Brand.badge(d) : h("img", { src: "/favicon.svg", alt: "", width: 34, height: 34 }), h("div", {}, h("strong", {}, name || "GradePath"), h("span", {}, "School Box")));
     brand.title = "Go to " + (find("today") ? "Today" : "the first page");
     if (items.length) drawMenu();

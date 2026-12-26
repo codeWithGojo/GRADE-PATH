@@ -41,7 +41,9 @@
     function openExam() { problem.textContent = ""; address.value = app.school ? app.school.address.replace("http://", "") : ""; leave.hidden = !app.school; dialog.showModal(); }
 
     /* ---------- quick start, at the top of the overview ---------- */
-    const tile = (title, text, page) => { const node = button("", () => page ? window.GP.go(page) : openExam(), "app-tile"); node.append(h("strong", { textContent: title }), h("span", { textContent: text })); return node; };
+    const icon = path => { const box = document.createElement("template"); box.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>'; return box.content.firstChild; };
+    const ICONS = { topics: "M4 5.5A2 2 0 0 1 6 3.5h13v14H6a2 2 0 0 0-2 2zM4 19.5a2 2 0 0 0 2 1h13v-3M8.5 8h6", practice: "m5 19 1-4L16.5 4.5l3 3L9 18zM13 20h7", cbt: "M12 7.5V12l3 2M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17", exam: "M3 10.5 12 5l9 5.5M5 11v8.5h14V11M10 19.5V14h4v5.5" };
+    const tile = (title, text, page) => { const node = button("", () => page ? window.GP.go(page) : openExam(), "app-tile"); node.append(icon(ICONS[page || "exam"]), h("strong", { textContent: title }), h("span", { textContent: text })); return node; };
     const start = h("section", { className: "app-start" }, tile("Read", "Notes, laws and formulas for each topic", "topics"), tile("Practise", "Questions with explanations", "practice"), tile("Take a mock", "A timed JAMB CBT, scored out of 400", "cbt"), tile("School exam", app.school ? "Open your school's exam page" : "Join your school's exam server", ""));
     start.setAttribute("aria-label", "Start here");
     document.getElementById("overview")?.prepend(start);

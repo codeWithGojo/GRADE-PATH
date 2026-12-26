@@ -6,3 +6,12 @@ main { display: grid; align-content: center; justify-items: center; gap: 14px; }
 h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 p { color: #c3cad5; }
 footer { color: #a3adbc; font-size: 12px; }
+/* The logo's two lights come on, then a line shows the app is still at work. This page allows no scripts, so it is done here. */
+.wait { width: 132px; height: 3px; overflow: hidden; border-radius: 2px; background: #30455f; } .wait::before { content: ""; display: block; width: 40%; height: 100%; border-radius: inherit; background: #f2b544; }
+@media (prefers-reduced-motion: no-preference) {
+  .gp-logo { animation: arrive .5s cubic-bezier(.22, 1, .36, 1); } .gp-logo path:nth-child(2) { animation: lights .9s .25s steps(1) backwards; }
+  .wait::before { animation: wait 1.2s cubic-bezier(.65, 0, .35, 1) infinite; }
+  @keyframes arrive { from { opacity: 0; transform: translateY(10px) scale(.96); } }
+  @keyframes lights { 0% { opacity: .15; } 30% { opacity: 1; } 45% { opacity: .15; } 60% { opacity: 1; } }
+  @keyframes wait { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+}

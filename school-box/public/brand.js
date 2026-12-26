@@ -19,14 +19,14 @@
     return end;
   }
   function shades(colour, dark) {
-    const paper = dark ? "#1d1e22" : WHITE;
+    const paper = dark ? "#142032" : WHITE;
     /* White text sits on the accent everywhere, so it must be deep enough in both themes. */
     const accent = readable(colour, "#000000", [WHITE]);
     return {
       accent, hover: mix(accent, "#000000", 0.14), active: mix(accent, "#000000", 0.28),
-      ink: dark ? readable(colour, WHITE, ["#26282d", "#1d1e22"]) : readable(accent, "#000000", [mix(accent, WHITE, 0.92), WHITE]),
+      ink: dark ? readable(colour, WHITE, ["#1d2b41", "#142032"]) : readable(accent, "#000000", [mix(accent, WHITE, 0.92), WHITE]),
       soft: mix(accent, paper, dark ? 0.8 : 0.92), soft2: mix(accent, paper, dark ? 0.68 : 0.84),
-      chrome: readable(colour, WHITE, ["#101114", "#26282d"])
+      chrome: readable(colour, WHITE, ["#101c2e", "#21334c"])
     };
   }
 
@@ -63,7 +63,7 @@
 
   /* Puts the school's badge and name where GradePath's logo is, and its colour in place of GradePath's red. */
   const TOKENS = {
-    box: s => ({ "--brand": s.accent, "--brand-ink": s.ink, "--solid": s.accent, "--solid-hover": s.hover, "--on-solid": WHITE }),
+    box: s => ({ "--brand": s.accent, "--brand-ink": s.ink, "--solid": s.accent, "--solid-hover": s.hover, "--on-solid": WHITE, "--solid-soft": s.soft, "--light": s.chrome }),
     site: s => ({ "--accent": s.accent, "--accent-hover": s.hover, "--accent-active": s.active, "--accent-ink": s.ink, "--accent-soft": s.soft, "--accent-soft-2": s.soft2, "--chrome-accent": s.chrome })
   };
   function apply(brand, { tokens = "box", logos = ".brand", isDark } = {}) {
