@@ -20,8 +20,11 @@ const TOKEN_LIFETIME_MS = 12 * 60 * 60_000; // sign-ins expire after 12 hours (s
 /* withQuestionPack: load GradePath's built-in questions (the real box and desktop app do; tests start empty). */
 export function createServer({ databasePath = ":memory:", schoolId = "school-1", clock = () => Date.now(), withQuestionPack = false, siteDir, fetch } = {}) {
   const box = openDatabase(databasePath);
-  const service = createExamService({ ...box, schoolId, clock });
-  if (withQuestionPack) service.loadQuestionPack(questionPack());
+  let service;
+  try {
+    service = createExamService({ ...box, schoolId, clock });
+    if (withQuestionPack) service.loadQuestionPack(questionPack());
+  } catch (error) { box.close(); throw error; }
   const assistant = createAssistant({ service, clock, fetch });
   const brand = createBrand({ service, clock });
   const study = createStudy({ service, assistant, brand, clock, siteDir });
@@ -242,7 +245,7 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
     response.status(500).json({ error: "Something went wrong on the exam server." });
   });
 
-  let beat = null;
+  let beat = null, resting = true; // resting: the exam server is off, so exam time ended at the last heartbeat
   /* After a PIN reset, sign that staff member out everywhere (an old session may belong to whoever caused it). */
   function signOutStaff(staffId) {
     for (const [token, who] of staffTokens) if (who.staffId === staffId) staffTokens.delete(token);
@@ -251,23 +254,26 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
   const api = {
     app, service, box, assistant, study, brand, signOutStaff, systemStatus: null,
     listen(port = 3000, host = "0.0.0.0") {
+      clearInterval(beat);
+      service.startClock(); resting = false;
       beat = setInterval(() => service.heartbeat(), service.HEARTBEAT_MS);
       beat.unref?.();
       /* Express 5 passes listen errors (e.g. EADDRINUSE) to the callback: reject instead of pretending to run. */
       return new Promise((resolve, reject) => {
         const server = app.listen(port, host, error => {
-          if (error) { clearInterval(beat); this.http = null; reject(error); }
+          if (error) { this.rest(); this.http = null; reject(error); }
           else resolve(server);
         });
         this.http = server;
       });
     },
+    /* The exam server was stopped but School Box is still open: exam time stops too. */
+    rest() { clearInterval(beat); service.heartbeat(); resting = true; },
     async close() {
       clearInterval(beat);
       await study.close();
       if (this.http) await new Promise(resolve => this.http.close(resolve));
-      service.heartbeat();
-      box.close();
+      try { if (!resting) service.heartbeat(); } finally { box.close(); }
     }
   };
   return api;

@@ -31,7 +31,19 @@ them in its activity log, the student is told how many, and the teacher sees "la
 
 An answer that never reaches the exam server, because the phone is broken or never comes back, can't be recovered.
 
-**Outstanding:** putting an exam backup back from the School Box window. WAEC theory marking inside exams. The bank stores theory questions and marking points, but neither engine
+### Putting an exam backup back (`feat/phase-38-exam-restore`)
+
+Backups, "Put exams back". The code is `school-box/src/exam-restore.js`. How to use it: `school-box/SCHOOL_BOX_SETUP.md`, section 7.
+
+- The copy is brought to the computer and checked first: a School Box exam database, undamaged, complete, and not from a newer version. A refused file changes nothing.
+- The exams in use are copied to `exam-copies` beside the database, then replaced in one step. School Box never deletes those copies.
+- Remaining time is what it was when the copy was made. Answers saved after it aren't in it.
+- The GradePath link, AI key, backup folder, theme and school name of the computer stay. Another school's copy is refused when both are linked. A link locked to the old computer is dropped, so a spare computer must be linked again.
+- Results already on GradePath are sent again and recognised there. A paper finished differently after the restore shows as a conflict there; the first marks stay.
+- It is written in the activity log.
+- Also fixed: stopping the exam server from the window went on charging students for the time. Now it doesn't.
+
+**Outstanding:** WAEC theory marking inside exams. The bank stores theory questions and marking points, but neither engine
 collects or marks written answers. For now teachers can mark written work through Assignments. Also: results correction for
 centres (School Box has it), and tests with a full hall of devices.
 

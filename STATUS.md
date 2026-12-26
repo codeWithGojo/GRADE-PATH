@@ -7,6 +7,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 
 | Item | Status | Where |
 |---|---|---|
+| Phase 38: put an exam backup back from the School Box window | Built and tested on `feat/phase-38-exam-restore`; not merged, not released | `docs/CBT_RELIABILITY_AND_INTEGRATIONS.md` |
 | Phase 37: exam answers kept safe in School Box | Built and tested on `feat/phase-37-exam-safety`; not merged, not released | `docs/CBT_RELIABILITY_AND_INTEGRATIONS.md` |
 | Phase 36: GradePath 3.0 audit | Done on `feat/phase-36-audit`; not merged | `docs/GRADEPATH_3_AUDIT.md` |
 | Phase 33: Android app on the download page | Built on `feat/phase-33-android-download`; not merged. Shows "not out yet" until the owner's signing key is in GitHub and a version is published | `docs/DOWNLOADS.md` |

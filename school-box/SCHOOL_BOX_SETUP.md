@@ -73,8 +73,14 @@ In the window, click **Choose folder and back up now** and pick a USB flash driv
 runs, a new copy is made every **10 minutes**; the newest 20 are kept in a "GradePath backups" folder.
 Backups are safe to take during an exam.
 
-**To restore:** close School Box, copy the backup file you want to
-`%APPDATA%\GradePath School Box\school-box.sqlite` (keep the old file somewhere first), then reopen School Box.
+**To put exams back** (on this computer or a spare one with School Box installed):
+1. Stop the exam server.
+2. Open **Backups**, press **Choose an exam copy** under "Put exams back", and pick a file named `gradepath-box-…`. The time in the name is in UTC, one hour behind Nigeria.
+3. Check the date and the numbers School Box shows, then press **Use this copy**.
+4. Start the exam server. On a spare computer the address is different, so show students the new QR code.
+
+Students sign in again and continue with the time they had when the copy was made. Answers given after that copy must be given again.
+What was on the computer before is kept in its `exam-copies` folder. If the exams can't be read at all, School Box offers a backup when it opens.
 
 ## 8. Troubleshooting
 | Problem | What to do |

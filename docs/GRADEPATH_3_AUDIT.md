@@ -30,7 +30,7 @@ answers were found in School Box and reproduced. The real gaps are approval limi
 | F7 | Renewal reminders go out only when someone presses a button. No daily job exists | Schools aren't warned before a plan ends | Read in `vercel.json`, `admin/admin.js` |
 | F8 | `APPROVAL_CENTRE.md` says nobody is told about approvals. Notices were added in migration 028 | Wrong documentation | Read in `server/notices.mjs` |
 
-F1 to F5 are fixed on `feat/phase-37-exam-safety` and F8 is corrected there. F6 and F7 are open.
+F1 to F5 are fixed on `feat/phase-37-exam-safety` and F8 is corrected there. F6 is fixed on `feat/phase-38-exam-restore`, with one more found on the way: stopping the exam server from the window used up students' time. F7 is open.
 
 ## Backups (Neon project `gradepath`, read 26 Dec 2026)
 

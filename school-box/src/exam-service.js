@@ -78,13 +78,16 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
     .onConflictDoUpdate({ target: meta.key, set: { value: JSON.stringify(value) } }).run();
 
   let outages = readMeta("outages") || [];
-  const bootAt = clock();
-  const lastBeat = readMeta("heartbeat");
-  if (Number.isFinite(lastBeat) && bootAt - lastBeat > OUTAGE_AFTER_MS) {
-    outages = [...outages, [lastBeat, bootAt]].slice(-100);
-    writeMeta("outages", outages);
+  /* Called when School Box opens and each time the exam server starts: the time since the last heartbeat wasn't exam time. */
+  function startClock() {
+    const now = clock(), lastBeat = readMeta("heartbeat");
+    if (Number.isFinite(lastBeat) && now - lastBeat > OUTAGE_AFTER_MS) {
+      outages = [...outages, [lastBeat, now]].slice(-100);
+      writeMeta("outages", outages);
+    }
+    writeMeta("heartbeat", now);
   }
-  writeMeta("heartbeat", bootAt);
+  startClock();
 
   function heartbeat() { writeMeta("heartbeat", clock()); }
 
@@ -883,7 +886,7 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
 
   return {
     applyRoster, cloudQueue, markCloud, noteCloudAttempt, cloudCounts, failedUploads, retryFailedUploads, setting: readMeta, saveSetting: writeMeta, examOpen, log,
-    heartbeat, HEARTBEAT_MS, addQuestions, loadQuestionPack, addStudent, login, examsFor, createExam, setExamStatus, startSession, answer, submit, lateAnswers, resetLogin, results, corrections, view, publicQuestion,
+    heartbeat, startClock, HEARTBEAT_MS, addQuestions, loadQuestionPack, addStudent, login, examsFor, createExam, setExamStatus, startSession, answer, submit, lateAnswers, resetLogin, results, corrections, view, publicQuestion,
     addStaff, listStaff, createStaff, resetStaffPin, setStaffDisabled, changeOwnPin, overview, studentProfile, staffLogin, staffCount, listAdmins, resetAdminPin, health, changes, allExams, openExam, subjectSummary, createExamFromBank, importQuestions, importStudents, resetPin, listStudents, pauseExam, resumeExam, pauseStudent, resumeStudent, extend, closeExam, reportActivity, liveView
   };
 }

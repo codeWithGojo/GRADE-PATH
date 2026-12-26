@@ -10,10 +10,12 @@ const migrationsFolder = fileURLToPath(new URL("../drizzle", import.meta.url));
 
 export function openDatabase(path = ":memory:") {
   const sqlite = new Database(path);
-  sqlite.pragma("journal_mode = WAL");
-  sqlite.pragma("synchronous = FULL");
-  sqlite.pragma("busy_timeout = 5000");
-  const db = drizzle(sqlite, { schema: sqliteSchema });
-  migrate(db, { migrationsFolder });
-  return { db, sqlite, schema: sqliteSchema, close: () => sqlite.close() };
+  try {
+    sqlite.pragma("journal_mode = WAL");
+    sqlite.pragma("synchronous = FULL");
+    sqlite.pragma("busy_timeout = 5000");
+    const db = drizzle(sqlite, { schema: sqliteSchema });
+    migrate(db, { migrationsFolder });
+    return { db, sqlite, schema: sqliteSchema, close: () => sqlite.close() };
+  } catch (error) { sqlite.close(); throw error; } // an open file can't be replaced by a backup
 }
