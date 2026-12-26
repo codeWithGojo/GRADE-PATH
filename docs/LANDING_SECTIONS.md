@@ -26,7 +26,7 @@ Copy stays in the HTML (not a JavaScript data file) so search engines and link p
 
 ## When schools can sign up
 The owner chose on 26 December 2026 to lead with students until then. The page doesn't change by itself when school accounts are switched on. Change by hand:
-the third door in `lp-paths`, `lp-schools`, the School Box card in `lp-apps`, and "Can my school use GradePath?" in `lp-faq`. The earlier school-first page, with
+the third door in `lp-paths`, `lp-schools`, the School Box card in `lp-apps`, "Can my school use GradePath?" in `lp-faq`, and the School Box notice on the For schools page (`#schools`). The earlier school-first page, with
 its sections on results, fees and parents, is `index.html` at commit `6160fe9`; its pictures are still in `brand/site`.
 
 ## Pictures

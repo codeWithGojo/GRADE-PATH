@@ -8,7 +8,8 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Checked:** lint, build, 470 site and 95 Windows tests (2 skipped by default), smoke (24 pages), all seven visitors, pictures at 1440 and 390 px.
 - **Not checked:** real Safari and Firefox, a real phone. The Windows apps carry the old page until their next version.
 - **Exact next step:** the owner's yes to merge to `main`, which puts it live.
-- **Open:** the For schools page still says School Box can be downloaded with a code, but that download is closed until the code is set. `feat/phase-33-android-download` also edits this page's phone card.
+- **Also done:** the For schools page now says School Box isn't open for download yet. The exam server start test timed out once in the full run on a busy PC, then passed three times alone.
+- **Open:** the "Open School Box online" button on that page leads to a "not open yet" page. `feat/phase-33-android-download` also edits this page's phone card.
 
 ## Launch readiness check (26 Dec 2026)
 - **Branch:** `feat/phase-31-study-split`. Notes only; no code, database or setting changed.
