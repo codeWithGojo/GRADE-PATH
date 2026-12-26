@@ -1,0 +1,1686 @@
+{
+ "subject": "Principles of Accounts",
+ "batch": 4,
+ "passages": {},
+ "questions": [
+  {
+   "id": "ACC-1-0008",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-1",
+   "topic": "Nature and significance of bookkeeping and accounting",
+   "subtopic": "Accounting concepts",
+   "question": "A firm uses electricity in December but receives the bill in January. The cost is charged to December. The concept applied is",
+   "options": {
+    "A": "cost",
+    "B": "accruals",
+    "C": "money measurement",
+    "D": "business entity"
+   },
+   "correct_answer": "B",
+   "explanation": "Expenses belong to the period in which the benefit was used, whether or not they have been paid for. This is also called the matching concept.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply the accruals concept",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Nature and Significance of Book keeping (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-1-0009",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-1",
+   "topic": "Nature and significance of bookkeeping and accounting",
+   "subtopic": "Accounting concepts",
+   "question": "A trader values stock by FIFO one year, by LIFO the next and by average cost in the third. The profits of the three years cannot be fairly compared because the trader has ignored",
+   "options": {
+    "A": "realization",
+    "B": "dual aspect",
+    "C": "going concern",
+    "D": "consistency"
+   },
+   "correct_answer": "D",
+   "explanation": "The same method should be used from year to year unless there is a good reason to change it. Any change and its effect should be stated.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply consistency",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Nature and Significance of Book keeping (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-1-0010",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-1",
+   "topic": "Nature and significance of bookkeeping and accounting",
+   "subtopic": "Users of accounting information",
+   "question": "A bank is about to give a shop a loan for six months. Which figure in the accounts should interest the bank most?",
+   "options": {
+    "A": "The number of partners",
+    "B": "The cost of the building",
+    "C": "The total of trade discounts",
+    "D": "The current ratio"
+   },
+   "correct_answer": "D",
+   "explanation": "It shows whether the shop can pay short-term debts out of assets that will soon become cash. The building cannot be sold quickly.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a user with a need",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Nature and Significance of Book keeping (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-2-0013",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-2",
+   "topic": "Principles of double entry",
+   "subtopic": "Double entry",
+   "question": "A business has assets of ₦640,000 and owes creditors ₦150,000. The owner takes out ₦30,000 in cash, and a creditor is paid ₦50,000. What is the capital now?",
+   "options": {
+    "A": "₦490,000",
+    "B": "₦410,000",
+    "C": "₦560,000",
+    "D": "₦460,000"
+   },
+   "correct_answer": "D",
+   "explanation": "Capital was ₦490,000. Drawings reduce it to ₦460,000. Paying a creditor lowers cash and debts by the same amount, so capital does not change.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Work out the accounting equation",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Principles of Double Entry (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "640000-150000-30000"
+   }
+  },
+  {
+   "id": "ACC-2-0014",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-2",
+   "topic": "Principles of double entry",
+   "subtopic": "Books of original entry",
+   "question": "A trader buys a shop freezer on credit for his own use in the business. It should first be entered in the",
+   "options": {
+    "A": "purchases day book",
+    "B": "sales day book",
+    "C": "general journal",
+    "D": "returns inwards book"
+   },
+   "correct_answer": "C",
+   "explanation": "The purchases day book is only for goods bought to be sold again. Credit purchases of fixed assets go through the journal.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a transaction with its book",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Principles of Double Entry (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-2-0015",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-2",
+   "topic": "Principles of double entry",
+   "subtopic": "Ledger",
+   "question": "The account of Lawal in a trader's ledger has debits of ₦85,000 and credits of ₦97,000. If Lawal is a supplier, the balance shows that",
+   "options": {
+    "A": "he owes the trader ₦12,000",
+    "B": "the trader owes him ₦97,000",
+    "C": "the trader owes him ₦12,000",
+    "D": "the account is closed"
+   },
+   "correct_answer": "C",
+   "explanation": "The credit side is larger, so there is a credit balance of ₦12,000, which is a liability. A debit balance would mean that he owed the trader.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a ledger balance",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Principles of Double Entry (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-2-0016",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-2",
+   "topic": "Principles of double entry",
+   "subtopic": "Trial balance",
+   "question": "A trial balance has these items: cash ₦25,000, debtors ₦70,000, purchases ₦180,000, expenses ₦45,000, equipment ₦90,000, sales ₦260,000, creditors ₦50,000 and capital. How much is the capital?",
+   "options": {
+    "A": "₦150,000",
+    "B": "₦410,000",
+    "C": "₦100,000",
+    "D": "₦60,000"
+   },
+   "correct_answer": "C",
+   "explanation": "The debits add up to ₦410,000. The credits without capital are ₦310,000, so capital must be ₦100,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Work out capital from a trial balance",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Principles of Double Entry (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "25000+70000+180000+45000+90000-260000-50000"
+   }
+  },
+  {
+   "id": "ACC-2-0017",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-2",
+   "topic": "Principles of double entry",
+   "subtopic": "Errors",
+   "question": "A purchase of goods for ₦6,300 from Femi was left out of the books altogether. The trial balance still agrees. This is an error of",
+   "options": {
+    "A": "omission",
+    "B": "commission",
+    "C": "principle",
+    "D": "original entry"
+   },
+   "correct_answer": "A",
+   "explanation": "Neither the debit nor the credit was made. In an error of original entry, both entries are made, but with a wrong figure.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Classify errors",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Principles of Double Entry (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-2-0018",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-2",
+   "topic": "Principles of double entry",
+   "subtopic": "Errors",
+   "question": "Repairs to a building, ₦40,000, were debited to the building account. Which entry corrects the error?",
+   "options": {
+    "A": "Debit repairs, credit building",
+    "B": "Debit building, credit repairs",
+    "C": "Debit building, credit cash",
+    "D": "Debit cash, credit repairs"
+   },
+   "correct_answer": "A",
+   "explanation": "The expense must be charged to repairs and taken out of the asset. Until this is done, profit and assets are both too high by ₦40,000.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Correct an error of principle",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Principles of Double Entry (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-2-0019",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-2",
+   "topic": "Principles of double entry",
+   "subtopic": "Suspense account",
+   "question": "The debits of a trial balance exceed its credits by ₦4,200. It is found that a receipt of ₦1,500 from a debtor was entered in the cash book but not posted to the ledger. How much of the difference is still to be found?",
+   "options": {
+    "A": "₦5,700",
+    "B": "₦1,200",
+    "C": "₦2,700",
+    "D": "₦4,200"
+   },
+   "correct_answer": "C",
+   "explanation": "The missing posting is a credit of ₦1,500. When it is made, the difference falls to 4,200 - 1,500 = ₦2,700.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Work out a suspense balance",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Principles of Double Entry (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "4200-1500"
+   }
+  },
+  {
+   "id": "ACC-3-0003",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-3",
+   "topic": "Ethics, professional and regulatory bodies",
+   "subtopic": "Ethics",
+   "question": "An auditor owns many shares in the company whose accounts the auditor is about to check. The chief danger is to the auditor's",
+   "options": {
+    "A": "arithmetic",
+    "B": "independence",
+    "C": "technical training",
+    "D": "place of work"
+   },
+   "correct_answer": "B",
+   "explanation": "A person who gains from a high share price may hide bad news. The auditor should sell the shares or refuse the work.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge an ethical problem",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Ethics, Professional and Regulatory Bodies (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-3-0004",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-3",
+   "topic": "Ethics, professional and regulatory bodies",
+   "subtopic": "Professional bodies",
+   "question": "The body that issues accounting standards to be followed by companies in Nigeria is the",
+   "options": {
+    "A": "Financial Reporting Council",
+    "B": "Nigeria Customs Service",
+    "C": "Bureau of Public Enterprises",
+    "D": "National Pension Commission"
+   },
+   "correct_answer": "A",
+   "explanation": "The council was set up by an Act of 2011 and took over the work of the Nigerian Accounting Standards Board. ICAN and ANAN are professional bodies.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Distinguish regulatory bodies",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Ethics, Professional and Regulatory Bodies (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-4-0006",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-4",
+   "topic": "Cash book",
+   "subtopic": "Cash book",
+   "question": "A cash book opened with ₦18,000 in cash. Cash sales were ₦64,000, wages paid were ₦21,000, ₦35,000 was banked and ₦5,000 was drawn from the bank for office use. What is the closing cash balance?",
+   "options": {
+    "A": "₦26,000",
+    "B": "₦21,000",
+    "C": "₦31,000",
+    "D": "₦61,000"
+   },
+   "correct_answer": "C",
+   "explanation": "18,000 + 64,000 + 5,000 - 21,000 - 35,000 = ₦31,000. Money drawn from the bank for the office adds to cash.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a cash book balance",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Cash Book (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "18000+64000+5000-21000-35000"
+   }
+  },
+  {
+   "id": "ACC-4-0007",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-4",
+   "topic": "Cash book",
+   "subtopic": "Petty cash",
+   "question": "Under the imprest system, at any time the cash in the box plus the total of the vouchers not yet refunded should equal",
+   "options": {
+    "A": "the day's sales",
+    "B": "the imprest",
+    "C": "the bank balance",
+    "D": "the owner's drawings"
+   },
+   "correct_answer": "B",
+   "explanation": "This gives a quick check on the petty cashier. A smaller total shows that money or a voucher is missing.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the imprest system",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Cash Book (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-4-0008",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-4",
+   "topic": "Cash book",
+   "subtopic": "Cash book",
+   "question": "The totals of the discount columns of a cash book are not balanced against each other because they",
+   "options": {
+    "A": "belong to two different accounts",
+    "B": "are always equal",
+    "C": "are only copies of the bank column",
+    "D": "show goods returned"
+   },
+   "correct_answer": "A",
+   "explanation": "Discount allowed is an expense and discount received is a gain. Each total is posted to its own ledger account.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Interpret discount columns",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Cash Book (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-5-0008",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-5",
+   "topic": "Bank transactions and reconciliation statements",
+   "subtopic": "Bank reconciliation",
+   "question": "A cash book shows ₦73,500 at the bank. Unpresented cheques are ₦14,200, uncredited lodgements ₦9,800, and bank charges of ₦600 have not been entered in the cash book. What balance does the bank statement show?",
+   "options": {
+    "A": "₦77,300",
+    "B": "₦78,500",
+    "C": "₦68,500",
+    "D": "₦69,700"
+   },
+   "correct_answer": "A",
+   "explanation": "73,500 - 600 = 72,900 is the corrected cash book balance. Adding unpresented cheques and taking away lodgements not credited gives 72,900 + 14,200 - 9,800 = ₦77,300.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Work out the bank statement balance",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Bank Transactions and Reconciliation (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "73500-600+14200-9800"
+   }
+  },
+  {
+   "id": "ACC-5-0009",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-5",
+   "topic": "Bank transactions and reconciliation statements",
+   "subtopic": "Bank reconciliation",
+   "question": "A cheque from a customer was entered in the cash book and paid into the bank, but the bank statement does not yet show it. This item is",
+   "options": {
+    "A": "an unpresented cheque",
+    "B": "a direct credit",
+    "C": "an uncredited lodgement",
+    "D": "a standing order"
+   },
+   "correct_answer": "C",
+   "explanation": "It takes time for the bank to collect the money. An unpresented cheque is one that the business has written and the payee has not yet cashed.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret differences",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Bank Transactions and Reconciliation (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-5-0010",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-5",
+   "topic": "Bank transactions and reconciliation statements",
+   "subtopic": "Bank reconciliation",
+   "question": "A cheque for ₦5,400 paid to a supplier was entered in the cash book as ₦4,500. The cash book shows a balance of ₦32,000. What is the correct balance?",
+   "options": {
+    "A": "₦32,900",
+    "B": "₦31,100",
+    "C": "₦26,600",
+    "D": "₦27,500"
+   },
+   "correct_answer": "B",
+   "explanation": "Too little was taken out: 5,400 - 4,500 = ₦900. The balance must be reduced by ₦900 to ₦31,100.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Correct an error in the cash book",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Bank Transactions and Reconciliation (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "32000-(5400-4500)"
+   }
+  },
+  {
+   "id": "ACC-6-0017",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-6",
+   "topic": "Final accounts of a sole trader",
+   "subtopic": "Final accounts",
+   "question": "Sales are ₦520,000, returns inwards ₦20,000, opening stock ₦60,000, purchases ₦340,000, carriage inwards ₦15,000 and closing stock ₦75,000. What is the gross profit?",
+   "options": {
+    "A": "₦175,000",
+    "B": "₦180,000",
+    "C": "₦160,000",
+    "D": "₦145,000"
+   },
+   "correct_answer": "C",
+   "explanation": "Net sales are ₦500,000. Cost of goods sold is 60,000 + 340,000 + 15,000 - 75,000 = ₦340,000. The difference is ₦160,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate gross profit",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Final Accounts of a Sole (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "520000-20000-(60000+340000+15000-75000)"
+   }
+  },
+  {
+   "id": "ACC-6-0018",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-6",
+   "topic": "Final accounts of a sole trader",
+   "subtopic": "Final accounts",
+   "question": "Rent paid in a year was ₦130,000. At the start of the year ₦10,000 was owing, and at the end ₦20,000 had been paid in advance. What is the charge for the year?",
+   "options": {
+    "A": "₦140,000",
+    "B": "₦120,000",
+    "C": "₦160,000",
+    "D": "₦100,000"
+   },
+   "correct_answer": "D",
+   "explanation": "The payment covers ₦10,000 for last year and ₦20,000 for next year. The charge is 130,000 - 10,000 - 20,000 = ₦100,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Adjust for accruals and prepayments",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Final Accounts of a Sole (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "130000-10000-20000"
+   }
+  },
+  {
+   "id": "ACC-6-0019",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-6",
+   "topic": "Final accounts of a sole trader",
+   "subtopic": "Final accounts",
+   "question": "A trader took goods that cost ₦9,000 for the family's use and made no record. If this is corrected, the",
+   "options": {
+    "A": "cost of goods sold falls by ₦9,000",
+    "B": "sales rise by ₦9,000",
+    "C": "expenses rise by ₦9,000",
+    "D": "closing stock rises by ₦9,000"
+   },
+   "correct_answer": "A",
+   "explanation": "Purchases are credited and drawings debited, so gross profit rises by ₦9,000. The goods were neither sold nor lost in the business.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Find the effect of goods withdrawn",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Final Accounts of a Sole (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-6-0020",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-6",
+   "topic": "Final accounts of a sole trader",
+   "subtopic": "Depreciation",
+   "question": "A machine costs ₦600,000. Straight line depreciation would be ₦120,000 a year. By the reducing balance method the rate is 30%. How much greater is the charge by the second method in year 1?",
+   "options": {
+    "A": "₦180,000",
+    "B": "₦24,000",
+    "C": "₦54,000",
+    "D": "₦60,000"
+   },
+   "correct_answer": "D",
+   "explanation": "30% of ₦600,000 is ₦180,000, which is ₦60,000 more than ₦120,000. In later years the reducing balance charge becomes the smaller one.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Compare two methods",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Final Accounts of a Sole (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.3*600000-120000"
+   }
+  },
+  {
+   "id": "ACC-6-0021",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-6",
+   "topic": "Final accounts of a sole trader",
+   "subtopic": "Depreciation",
+   "question": "Equipment that cost ₦400,000 is depreciated at 25% a year on the reducing balance. What is the total depreciation after two years?",
+   "options": {
+    "A": "₦200,000",
+    "B": "₦225,000",
+    "C": "₦175,000",
+    "D": "₦75,000"
+   },
+   "correct_answer": "C",
+   "explanation": "Year 1 is ₦100,000 and year 2 is 25% of ₦300,000 = ₦75,000, a total of ₦175,000. The book value is then ₦225,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate accumulated depreciation",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Final Accounts of a Sole (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "400000-400000*0.75**2"
+   }
+  },
+  {
+   "id": "ACC-6-0022",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-6",
+   "topic": "Final accounts of a sole trader",
+   "subtopic": "Balance sheet",
+   "question": "For which business is a motor car a current asset?",
+   "options": {
+    "A": "A school that carries pupils",
+    "B": "A dealer who sells cars",
+    "C": "A taxi owner",
+    "D": "A hospital with an ambulance"
+   },
+   "correct_answer": "B",
+   "explanation": "The dealer holds cars for sale, so they are stock. The others keep the vehicles for use over several years, as fixed assets.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Classify assets",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Final Accounts of a Sole (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-6-0023",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-6",
+   "topic": "Final accounts of a sole trader",
+   "subtopic": "Capital and revenue expenditure",
+   "question": "A firm charged the cost of a new machine, ₦250,000, to the profit and loss account as an expense. Before depreciation, the effect is that",
+   "options": {
+    "A": "profit and fixed assets are both overstated",
+    "B": "profit and fixed assets are both understated",
+    "C": "profit is overstated and fixed assets are correct",
+    "D": "profit is correct and fixed assets are understated"
+   },
+   "correct_answer": "B",
+   "explanation": "A machine that lasts for years is capital expenditure. It should appear in the balance sheet, and only the depreciation is an expense.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Judge the effect of a wrong treatment",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Final Accounts of a Sole (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-7-0009",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-7",
+   "topic": "Stock valuation",
+   "subtopic": "Stock valuation",
+   "question": "A trader buys 80 units at ₦50, then 120 units at ₦60, and sells 150 units. By LIFO, what is the cost of the units sold?",
+   "options": {
+    "A": "₦8,700",
+    "B": "₦8,200",
+    "C": "₦8,400",
+    "D": "₦9,000"
+   },
+   "correct_answer": "A",
+   "explanation": "The last 120 units at ₦60 come first, ₦7,200, and then 30 at ₦50, ₦1,500, which gives ₦8,700. FIFO would give 4,000 + 4,200 = ₦8,200.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate cost of sales by LIFO",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Stock Valuation (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "120*60+30*50"
+   }
+  },
+  {
+   "id": "ACC-7-0010",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-7",
+   "topic": "Stock valuation",
+   "subtopic": "Stock valuation",
+   "question": "The closing stock of year 1 was undervalued by ₦10,000, and the stock of year 2 was right. The effect on profit is that",
+   "options": {
+    "A": "year 1 is too high and year 2 too low",
+    "B": "the two years are too low",
+    "C": "only year 1 is wrong",
+    "D": "year 1 is too low and year 2 too high"
+   },
+   "correct_answer": "D",
+   "explanation": "The closing stock of one year is the opening stock of the next. The error therefore turns round in year 2, and the total for the two years is right.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Trace the effect of a stock error",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Stock Valuation (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-7-0011",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-7",
+   "topic": "Stock valuation",
+   "subtopic": "Stock valuation",
+   "question": "Three kinds of goods have cost and net realizable value of ₦20,000 and ₦26,000, ₦35,000 and ₦30,000, and ₦15,000 and ₦19,000. At what total should the stock be shown, if each kind is taken separately?",
+   "options": {
+    "A": "₦70,000",
+    "B": "₦65,000",
+    "C": "₦75,000",
+    "D": "₦80,000"
+   },
+   "correct_answer": "B",
+   "explanation": "The lower figure of each kind is 20,000 + 30,000 + 15,000 = ₦65,000. Gains that have not been made are not counted.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Apply lower of cost and net realizable value",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Stock Valuation (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "20000+30000+15000"
+   }
+  },
+  {
+   "id": "ACC-8-0007",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-8",
+   "topic": "Control accounts and self-balancing ledgers",
+   "subtopic": "Control accounts",
+   "question": "A sales ledger control account shows ₦148,000, but the list of debtors' balances adds up to ₦145,500. One debtor's balance of ₦2,500 was left out of the list. The two now",
+   "options": {
+    "A": "differ by ₦5,000",
+    "B": "agree at ₦148,000",
+    "C": "agree at ₦145,500",
+    "D": "differ by ₦2,500"
+   },
+   "correct_answer": "B",
+   "explanation": "145,500 + 2,500 = ₦148,000. The control account was right, and only the list needed correcting.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Reconcile a control account",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Control Accounts (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-8-0008",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-8",
+   "topic": "Control accounts and self-balancing ledgers",
+   "subtopic": "Control accounts",
+   "question": "Creditors were ₦56,000 at the start of a month. During the month ₦98,000 was paid, discount received was ₦2,000 and returns outwards were ₦5,000. Creditors at the end were ₦61,000. What were the credit purchases?",
+   "options": {
+    "A": "₦103,000",
+    "B": "₦110,000",
+    "C": "₦100,000",
+    "D": "₦96,000"
+   },
+   "correct_answer": "B",
+   "explanation": "Purchases = 61,000 + 98,000 + 2,000 + 5,000 - 56,000 = ₦110,000. Everything that reduced the debts must be added back.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Work out credit purchases",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Control Accounts (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "61000+98000+2000+5000-56000"
+   }
+  },
+  {
+   "id": "ACC-8-0009",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-8",
+   "topic": "Control accounts and self-balancing ledgers",
+   "subtopic": "Control accounts",
+   "question": "Bad debts written off are entered in the sales ledger control account on the",
+   "options": {
+    "A": "debit side",
+    "B": "debit and credit sides",
+    "C": "opposite side to cash received",
+    "D": "credit side"
+   },
+   "correct_answer": "D",
+   "explanation": "They reduce what customers owe, just as cash received does. Both are therefore on the credit side.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Classify entries",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Control Accounts (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-9-0008",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-9",
+   "topic": "Incomplete records and single entry",
+   "subtopic": "Incomplete records",
+   "question": "Capital was ₦420,000 at the start of a year and ₦465,000 at the end. Profit for the year was ₦130,000 and the owner brought in no new capital. How much did the owner take out?",
+   "options": {
+    "A": "₦45,000",
+    "B": "₦175,000",
+    "C": "₦130,000",
+    "D": "₦85,000"
+   },
+   "correct_answer": "D",
+   "explanation": "Without drawings, capital would have been ₦550,000. It was ₦465,000, so drawings were ₦85,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find drawings",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Incomplete Records and Single Entry (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "420000+130000-465000"
+   }
+  },
+  {
+   "id": "ACC-9-0009",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-9",
+   "topic": "Incomplete records and single entry",
+   "subtopic": "Incomplete records",
+   "question": "Opening stock was ₦40,000, purchases were ₦260,000 and closing stock was ₦60,000. Gross profit is always 40% of sales. What were the sales?",
+   "options": {
+    "A": "₦400,000",
+    "B": "₦336,000",
+    "C": "₦240,000",
+    "D": "₦600,000"
+   },
+   "correct_answer": "A",
+   "explanation": "Cost of goods sold is ₦240,000, which is 60% of sales. Sales are 240,000 ÷ 0.6 = ₦400,000. Adding 40% of cost would give the wrong figure of ₦336,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find sales from cost and margin",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Incomplete Records and Single Entry (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(40000+260000-60000)/0.6"
+   }
+  },
+  {
+   "id": "ACC-9-0010",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-9",
+   "topic": "Incomplete records and single entry",
+   "subtopic": "Incomplete records",
+   "question": "In single entry, the statement of affairs is drawn up mainly to find",
+   "options": {
+    "A": "gross profit",
+    "B": "cash sales",
+    "C": "capital",
+    "D": "wages"
+   },
+   "correct_answer": "C",
+   "explanation": "It lists assets and liabilities at a date, and the difference is the capital. Comparing two such statements leads to the profit of the year.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Explain a statement of affairs",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Incomplete Records and Single Entry (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-10-0009",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-10",
+   "topic": "Manufacturing accounts",
+   "subtopic": "Manufacturing accounts",
+   "question": "A shoe factory pays for leather, wages of the shoemakers, rent of the factory and glue used in tiny amounts. Which of these form the prime cost?",
+   "options": {
+    "A": "Leather and shoemakers' wages",
+    "B": "Leather and factory rent",
+    "C": "Rent and glue",
+    "D": "Shoemakers' wages and rent"
+   },
+   "correct_answer": "A",
+   "explanation": "Prime cost is made up of direct materials, direct labour and direct expenses. Glue in tiny amounts is an indirect material, which is an overhead like the rent.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Classify manufacturing costs",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Manufacturing Accounts (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-10-0010",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-10",
+   "topic": "Manufacturing accounts",
+   "subtopic": "Manufacturing accounts",
+   "question": "A factory has a prime cost of ₦350,000 and overheads of ₦90,000. Work in progress was ₦25,000 at the start and ₦40,000 at the end. What is the cost of production?",
+   "options": {
+    "A": "₦425,000",
+    "B": "₦440,000",
+    "C": "₦455,000",
+    "D": "₦505,000"
+   },
+   "correct_answer": "A",
+   "explanation": "350,000 + 90,000 + 25,000 - 40,000 = ₦425,000. More unfinished work at the end means that less was completed in the year.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Adjust for work in progress",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Manufacturing Accounts (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "350000+90000+25000-40000"
+   }
+  },
+  {
+   "id": "ACC-10-0011",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-10",
+   "topic": "Manufacturing accounts",
+   "subtopic": "Manufacturing accounts",
+   "question": "Raw material stock was ₦22,000 at the start and ₦30,000 at the end. Purchases were ₦150,000, returns to suppliers ₦6,000 and carriage inwards ₦4,000. What did the raw materials used cost?",
+   "options": {
+    "A": "₦156,000",
+    "B": "₦140,000",
+    "C": "₦132,000",
+    "D": "₦148,000"
+   },
+   "correct_answer": "B",
+   "explanation": "22,000 + 150,000 - 6,000 + 4,000 - 30,000 = ₦140,000. Carriage inwards is a part of the cost of materials.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate cost of raw materials consumed",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Manufacturing Accounts (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "22000+150000-6000+4000-30000"
+   }
+  },
+  {
+   "id": "ACC-11-0008",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-11",
+   "topic": "Accounts of not-for-profit organisations",
+   "subtopic": "Not-for-profit organizations",
+   "question": "A club received ₦310,000 in subscriptions. This includes ₦25,000 for last year and ₦15,000 for next year. Members still owe ₦40,000 for this year. What is the income from subscriptions for this year?",
+   "options": {
+    "A": "₦270,000",
+    "B": "₦350,000",
+    "C": "₦390,000",
+    "D": "₦310,000"
+   },
+   "correct_answer": "D",
+   "explanation": "310,000 - 25,000 - 15,000 + 40,000 = ₦310,000. It equals the cash received only by chance, because the additions and deductions are the same.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate subscription income",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Accounts of Not-For-Profit (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-11-0009",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-11",
+   "topic": "Accounts of not-for-profit organisations",
+   "subtopic": "Not-for-profit organizations",
+   "question": "A club's income and expenditure account shows that income is greater than expenditure. The difference is called",
+   "options": {
+    "A": "a net profit",
+    "B": "a surplus",
+    "C": "a dividend",
+    "D": "a drawing"
+   },
+   "correct_answer": "B",
+   "explanation": "A club does not exist to make a profit. The surplus is added to its accumulated fund and is not shared among the members.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish terms",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Accounts of Not-For-Profit (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-11-0010",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-11",
+   "topic": "Accounts of not-for-profit organisations",
+   "subtopic": "Not-for-profit organizations",
+   "question": "A club's bar had an opening stock of ₦18,000, purchases of ₦142,000 and a closing stock of ₦20,000. Bar sales were ₦210,000 and the barman was paid ₦36,000. What was the bar profit?",
+   "options": {
+    "A": "₦70,000",
+    "B": "₦34,000",
+    "C": "₦32,000",
+    "D": "₦68,000"
+   },
+   "correct_answer": "B",
+   "explanation": "The drinks sold cost ₦140,000, so the gross profit was ₦70,000. After the barman's wages of ₦36,000, ₦34,000 is left for the club.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Work out bar profit",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Accounts of Not-For-Profit (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "210000-(18000+142000-20000)-36000"
+   }
+  },
+  {
+   "id": "ACC-12-0005",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-12",
+   "topic": "Departmental accounts",
+   "subtopic": "Departmental accounts",
+   "question": "Lighting of ₦72,000 is shared by three departments in the ratio of their number of lamps, which is 10, 8 and 6. How much is charged to the smallest department?",
+   "options": {
+    "A": "₦18,000",
+    "B": "₦12,000",
+    "C": "₦24,000",
+    "D": "₦30,000"
+   },
+   "correct_answer": "A",
+   "explanation": "There are 24 lamps, so each carries ₦3,000. The department with 6 lamps is charged ₦18,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Apportion expenses",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Departmental Accounts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "72000*6/24"
+   }
+  },
+  {
+   "id": "ACC-12-0006",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-12",
+   "topic": "Departmental accounts",
+   "subtopic": "Departmental accounts",
+   "question": "On which basis should the canteen cost of a shop be shared among its departments?",
+   "options": {
+    "A": "Number of workers",
+    "B": "Floor area",
+    "C": "Value of purchases",
+    "D": "Cost of equipment"
+   },
+   "correct_answer": "A",
+   "explanation": "The canteen is used by people. Floor area suits rent, and the cost of equipment suits depreciation.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose a basis for apportionment",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Departmental Accounts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-12-0007",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-12",
+   "topic": "Departmental accounts",
+   "subtopic": "Departmental accounts",
+   "question": "A shop keeps separate accounts for its food and clothing departments chiefly in order to",
+   "options": {
+    "A": "avoid keeping a cash book",
+    "B": "pay less rent",
+    "C": "compare their results",
+    "D": "hide a loss from the owner"
+   },
+   "correct_answer": "C",
+   "explanation": "A total profit may hide a weak department. The figures also help the owner to reward managers and decide what to expand.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the value of departmental accounts",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Departmental Accounts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-13-0006",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-13",
+   "topic": "Branch accounts",
+   "subtopic": "Branch accounts",
+   "question": "Goods that cost ₦240,000 are sent to a branch, which sells three quarters of them for ₦255,000 and still holds the rest. What is the branch's gross profit?",
+   "options": {
+    "A": "₦15,000",
+    "B": "₦75,000",
+    "C": "₦60,000",
+    "D": "₦195,000"
+   },
+   "correct_answer": "B",
+   "explanation": "The goods sold cost ₦180,000, so the gross profit is 255,000 - 180,000 = ₦75,000. The unsold goods are carried forward at cost.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Work out branch gross profit",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Branch Accounts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "255000-0.75*240000"
+   }
+  },
+  {
+   "id": "ACC-13-0007",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-13",
+   "topic": "Branch accounts",
+   "subtopic": "Branch accounts",
+   "question": "A head office invoices goods to its branches at selling price chiefly because this",
+   "options": {
+    "A": "makes missing stock easy to find",
+    "B": "raises the profit of the firm",
+    "C": "lowers the cost of the goods",
+    "D": "removes the need for a stock count"
+   },
+   "correct_answer": "A",
+   "explanation": "Sales plus stock left at selling price should equal the goods sent. Any difference shows loss or theft. The count is still needed.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the use of selling price",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Branch Accounts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-14-0005",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-14",
+   "topic": "Joint venture accounts",
+   "subtopic": "Joint venture",
+   "question": "Ngozi and Bako buy goods for ₦300,000 in a joint venture. Expenses are ₦40,000, and the goods are sold for ₦440,000. Bako first gets a commission of 5% on sales, and the rest of the profit is shared equally. How much does Bako receive from the profit and commission?",
+   "options": {
+    "A": "₦61,000",
+    "B": "₦50,000",
+    "C": "₦72,000",
+    "D": "₦39,000"
+   },
+   "correct_answer": "A",
+   "explanation": "The profit before commission is ₦100,000. Commission is ₦22,000, which leaves ₦78,000, or ₦39,000 each. Bako receives 22,000 + 39,000 = ₦61,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Share joint venture profit",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Joint Venture Accounts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.05*440000+(440000-340000-0.05*440000)/2"
+   }
+  },
+  {
+   "id": "ACC-14-0006",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-14",
+   "topic": "Joint venture accounts",
+   "subtopic": "Joint venture",
+   "question": "In a joint venture where each party keeps its own books, the memorandum joint venture account is used to",
+   "options": {
+    "A": "record drawings",
+    "B": "show the capital of each firm",
+    "C": "find the profit or loss",
+    "D": "list fixed assets"
+   },
+   "correct_answer": "C",
+   "explanation": "It brings together the costs and sales of all the parties. It is not a part of the double entry of any of them.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a joint venture account",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Joint Venture Accounts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-15-0012",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-15",
+   "topic": "Partnership accounts",
+   "subtopic": "Partnership",
+   "question": "Two partners have no agreement. One brought in ₦900,000 and the other ₦300,000. By law their profit is shared",
+   "options": {
+    "A": "in the ratio 3 : 1",
+    "B": "by order of the bank",
+    "C": "equally",
+    "D": "according to age"
+   },
+   "correct_answer": "C",
+   "explanation": "Without an agreement, profits and losses are shared equally and no interest on capital is paid. A clear deed avoids such surprises.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply the Partnership Act",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Partnership Accounts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-15-0013",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-15",
+   "topic": "Partnership accounts",
+   "subtopic": "Partnership",
+   "question": "A net profit of ₦240,000 is to be shared by P and Q in the ratio 2 : 1 after a salary of ₦60,000 to Q. Interest on drawings charged to P is ₦6,000. What is P's share of the remaining profit?",
+   "options": {
+    "A": "₦120,000",
+    "B": "₦124,000",
+    "C": "₦116,000",
+    "D": "₦160,000"
+   },
+   "correct_answer": "B",
+   "explanation": "The amount to be shared is 240,000 + 6,000 - 60,000 = ₦186,000. P's two thirds is ₦124,000. Interest on drawings adds to the profit for sharing.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Appropriate profit",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Partnership Accounts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(240000+6000-60000)*2/3"
+   }
+  },
+  {
+   "id": "ACC-15-0014",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-15",
+   "topic": "Partnership accounts",
+   "subtopic": "Partnership",
+   "question": "A and B share profits in the ratio 5 : 3. C is admitted, and goodwill of ₦160,000 is raised in the books. How much is credited to B's capital account?",
+   "options": {
+    "A": "₦100,000",
+    "B": "₦80,000",
+    "C": "₦60,000",
+    "D": "₦53,333"
+   },
+   "correct_answer": "C",
+   "explanation": "Goodwill was built up by the old partners, so it is shared in the old ratio: 3/8 of ₦160,000 = ₦60,000. C gets no part of it.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Treat goodwill on admission",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Partnership Accounts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "160000*3/8"
+   }
+  },
+  {
+   "id": "ACC-15-0015",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-15",
+   "topic": "Partnership accounts",
+   "subtopic": "Partnership",
+   "question": "On dissolution, the assets of a firm with a book value of ₦500,000 are sold for ₦430,000, and expenses are ₦10,000. X and Y share profits and losses in the ratio 3 : 1. What loss does X bear?",
+   "options": {
+    "A": "₦52,500",
+    "B": "₦80,000",
+    "C": "₦20,000",
+    "D": "₦60,000"
+   },
+   "correct_answer": "D",
+   "explanation": "The loss on realization is 70,000 + 10,000 = ₦80,000. X bears three quarters, ₦60,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Apply realization on dissolution",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Partnership Accounts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(500000-430000+10000)*3/4"
+   }
+  },
+  {
+   "id": "ACC-16-0012",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-16",
+   "topic": "Introduction to company accounts",
+   "subtopic": "Company accounts",
+   "question": "A company issues 80,000 shares of ₦2 at ₦2.75, payable in full on application. How much is received in cash?",
+   "options": {
+    "A": "₦160,000",
+    "B": "₦60,000",
+    "C": "₦240,000",
+    "D": "₦220,000"
+   },
+   "correct_answer": "D",
+   "explanation": "80,000 × 2.75 = ₦220,000. Of this, ₦160,000 goes to share capital and ₦60,000 to share premium.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Record the issue of shares",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Introduction to Company Accounts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "80000*2.75"
+   }
+  },
+  {
+   "id": "ACC-16-0013",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-16",
+   "topic": "Introduction to company accounts",
+   "subtopic": "Company accounts",
+   "question": "Which reserve of a company cannot be used to pay a cash dividend?",
+   "options": {
+    "A": "Share premium",
+    "B": "General reserve",
+    "C": "Retained profit",
+    "D": "Dividend equalization reserve"
+   },
+   "correct_answer": "A",
+   "explanation": "Share premium is a capital reserve and does not come from trading. It may be used to issue bonus shares or to write off issue expenses.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish reserves",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Introduction to Company Accounts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-16-0014",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-16",
+   "topic": "Introduction to company accounts",
+   "subtopic": "Company accounts",
+   "question": "A company's profit after tax is ₦900,000. It has ₦1,000,000 of 10% preference shares and 2,000,000 ordinary shares. What are the earnings per ordinary share?",
+   "options": {
+    "A": "45 kobo",
+    "B": "40 kobo",
+    "C": "90 kobo",
+    "D": "50 kobo"
+   },
+   "correct_answer": "B",
+   "explanation": "The preference dividend is ₦100,000, which leaves ₦800,000 for 2,000,000 ordinary shares, or 40 kobo each.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate earnings per share",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Introduction to Company Accounts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(900000-0.1*1000000)/2000000*100"
+   }
+  },
+  {
+   "id": "ACC-16-0015",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-16",
+   "topic": "Introduction to company accounts",
+   "subtopic": "Interpretation of accounts",
+   "question": "A firm's credit sales are ₦1,460,000 in a year of 365 days, and its debtors owe ₦240,000. On average, how many days do customers take to pay?",
+   "options": {
+    "A": "30",
+    "B": "6",
+    "C": "90",
+    "D": "60"
+   },
+   "correct_answer": "D",
+   "explanation": "Credit sales are ₦4,000 a day, so ₦240,000 is the sales of 60 days. If the firm allows 30 days, its collection is slow.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Interpret the debtors' collection period",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Introduction to Company Accounts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "240000/1460000*365"
+   }
+  },
+  {
+   "id": "ACC-17-0006",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-17",
+   "topic": "Public sector accounting",
+   "subtopic": "Public sector accounting",
+   "question": "Government accounts do not show a net profit chiefly because the aim of a government is",
+   "options": {
+    "A": "to hide its spending",
+    "B": "to sell shares",
+    "C": "to pay dividends",
+    "D": "to provide services"
+   },
+   "correct_answer": "D",
+   "explanation": "Success is judged by service and by keeping within the budget. For this reason, control of spending is the main purpose of the accounts.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish government accounts from business accounts",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Public Sector Accounting (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-17-0007",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-17",
+   "topic": "Public sector accounting",
+   "subtopic": "Public sector accounting",
+   "question": "A ministry has money left under \"travel\" but too little under \"stationery\", and gets approval to move some from one to the other. The transfer is called",
+   "options": {
+    "A": "imprest",
+    "B": "depreciation",
+    "C": "virement",
+    "D": "amortization"
+   },
+   "correct_answer": "C",
+   "explanation": "It changes the use of money that has already been voted. It does not add to the total sum of the budget.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain virement",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Public Sector Accounting (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-18-0004",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-18",
+   "topic": "Information technology in accounting",
+   "subtopic": "Information technology in accounting",
+   "question": "In a computerized accounts office, the clerk who enters payments should not be the person who approves them. The chief purpose of the rule is to",
+   "options": {
+    "A": "save electricity",
+    "B": "print faster",
+    "C": "make fraud harder",
+    "D": "reduce the number of files"
+   },
+   "correct_answer": "C",
+   "explanation": "Two people would have to act together to steal. Passwords that limit what each user can do serve the same purpose.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge a control in a computer system",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Information Technology in Accounting (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ACC-18-0005",
+   "subject": "Principles of Accounts",
+   "topic_code": "ACC-18",
+   "topic": "Information technology in accounting",
+   "subtopic": "Information technology in accounting",
+   "question": "In an accounting program, a credit sale is entered once, and the customer's account, the sales account and the stock record all change. The feature is known as",
+   "options": {
+    "A": "encryption",
+    "B": "formatting",
+    "C": "virtual memory",
+    "D": "integration"
+   },
+   "correct_answer": "D",
+   "explanation": "The parts of the program share the same data. It saves time, but one wrong entry also spreads to every part.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a feature of accounting software",
+   "syllabus_reference": "JAMB 2027 Principles of Accounts syllabus: Information Technology in Accounting (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}
