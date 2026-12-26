@@ -12,6 +12,7 @@ contextBridge.exposeInMainWorld("box", {
   installUpdate: () => ipcRenderer.invoke("box:update-install"),
   onUpdate: listener => ipcRenderer.on("box:update", (event, state) => listener(state)),
   backup: choose => ipcRenderer.invoke("box:backup", choose),
+  restoreExams: () => ipcRenderer.invoke("box:exam-restore"),
   setTheme: (choice, dark) => ipcRenderer.invoke("box:set-theme", choice, dark),
   openSchool: () => ipcRenderer.invoke("box:open-school"),
   schoolInfo: () => ipcRenderer.invoke("box:school-info"),

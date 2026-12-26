@@ -16,12 +16,6 @@ const checks = {
     while (await more.count()) await more.click(); assert.ok(await p.evaluate(() => document.activeElement.closest("#project-ideas")), "then goes to the first new entry");
     await p.locator("#project-level").selectOption("Beginner"); assert.ok(await rows.count() <= 12); assert.ok(await more.count() <= 1);
   },
-  async "project ideas and the student's own project lead to Dev Boyz with the title"() {
-    const p = await open("/final-year-projects", 390), first = p.locator("#project-ideas > *").first(), title = await first.locator("h3").innerText(), own = p.locator("#project-help"), topic = async link => new URL(await link.getAttribute("href")).searchParams.get("topic");
-    const link = first.getByRole("link", { name: /Dev Boyz/ }); assert.match(await link.getAttribute("href"), /^https:\/\/dev-boyz\.vercel\.app\/projects\.html\?topic=.+#contact$/); assert.equal(await topic(link), title); assert.match(await link.getAttribute("rel"), /noopener/);
-    assert.equal(await topic(own), null); await first.getByRole("button", { name: "Use this idea" }).tap(); assert.equal(await topic(own), title);
-    await p.locator("#project-title").fill("Fees & <results> #1"); assert.equal(await topic(own), "Fees & <results> #1"); await p.getByRole("button", { name: "Save project plan" }).tap(); await p.reload(); await p.locator("#project-help").waitFor(); assert.equal(await topic(own), "Fees & <results> #1");
-  },
   async "library filters stay after a refresh, and leave with the page"() {
     const p = await open("/question-library"); await p.locator("#lib-exam").selectOption("WAEC"); await p.locator("#lib-year").selectOption({ index: 1 }); assert.match(p.url(), /exam=WAEC&year=\d{4}/);
     const said = await p.locator("#lib-count").innerText(); await p.reload(); await p.waitForFunction(t => document.getElementById("lib-count").innerText === t, said); assert.equal(await p.locator("#lib-exam").inputValue(), "WAEC");

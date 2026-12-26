@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import QRCode from "qrcode";
 import { createController } from "../src/controller.js";
+import { isDamaged, putExamCopyBack } from "../src/exam-restore.js";
 import { createUpdates } from "../src/updates.js";
 import { createSchoolRecords } from "./school-records.js";
 import { openSite } from "./online-window.js";
@@ -20,6 +21,28 @@ async function withQr(state) {
 const BACKGROUND = { light: "#f5f5f6", dark: "#151619" };
 const savedTheme = () => { const theme = controller?.service.setting("theme"); return ["light", "dark"].includes(theme) ? theme : "system"; };
 const background = () => { const theme = savedTheme(); return BACKGROUND[theme === "system" ? (nativeTheme.shouldUseDarkColors ? "dark" : "light") : theme]; };
+
+const pickExamCopy = (parent, folder) => dialog.showOpenDialog(...[parent, { title: "Choose an exam backup", ...(folder ? { defaultPath: folder } : {}), properties: ["openFile"], filters: [{ name: "Exam backup", extensions: ["sqlite"] }] }].filter(Boolean));
+
+/* The exam database can't be read (a failing disk, for example), so the control panel can't open: offer a backup here instead. */
+async function openExams(options) {
+  let used = null;
+  for (;;) {
+    try {
+      const opened = createController(options);
+      if (used) opened.service.log(null, "backup.restore", { file: used.name, madeAt: used.madeAt });
+      return opened;
+    } catch (error) {
+      if (!isDamaged(error)) throw error;
+      const { response } = await dialog.showMessageBox({ type: "warning", title: "School Box Exam Server", buttons: ["Close School Box", "Choose a backup"], defaultId: 1, cancelId: 0, message: "The exams on this computer can't be read.", detail: "The file may be damaged. You can put a backup back: choose a file named gradepath-box from your backup folder. The damaged file is kept, not deleted." });
+      if (response !== 1) return null;
+      const picked = await pickExamCopy();
+      if (picked.canceled) continue;
+      try { used = await putExamCopyBack({ databasePath: options.databasePath, file: picked.filePaths[0], unprotect: options.cloud.unprotect }); }
+      catch (problem) { await dialog.showMessageBox({ type: "error", title: "School Box Exam Server", message: "That backup couldn't be used.", detail: problem.message }); }
+    }
+  }
+}
 
 /* Shown from launch until the control panel has something to draw. */
 function createSplash() {
@@ -76,7 +99,7 @@ app.whenReady().then(async () => {
   createSplash();
   /* The GradePath device secret is encrypted with the Windows user's key (DPAPI via safeStorage) before it is saved. */
   const canEncrypt = safeStorage.isEncryptionAvailable();
-  controller = createController({
+  controller = await openExams({
     databasePath: join(app.getPath("userData"), "school-box.sqlite"), port: Number(process.env.PORT) || 3000,
     cloud: {
       appVersion: app.getVersion(),
@@ -84,6 +107,7 @@ app.whenReady().then(async () => {
       unprotect: canEncrypt ? text => safeStorage.decryptString(Buffer.from(text, "base64")) : null
     }
   });
+  if (!controller) { app.exit(0); return; }
   ipcMain.handle("box:ai-status", async () => controller.assistant.status());
   ipcMain.handle("box:ai-key", async (event, key) => controller.assistant.saveKey(key));
   ipcMain.handle("box:cloud-status", async () => controller.cloud.status());
@@ -126,6 +150,21 @@ app.whenReady().then(async () => {
     const state = await withQr(await controller.backupNow(folder));
     await records.backupTo(state.backup.folder); // the school records go to the same place
     return state;
+  });
+  ipcMain.handle("box:exam-restore", async () => {
+    const { running, backup } = controller.status();
+    if (running) throw new Error("Stop the exam server first. Students can't write while exams are put back.");
+    const picked = await pickExamCopy(panel, backup.folder);
+    if (picked.canceled) return null;
+    const file = picked.filePaths[0], copy = controller.checkCopy(file);
+    const inside = c => [[c.exams, "exam"], [c.students, "student"], [c.submitted, "paper"], [c.writing, "unfinished paper"]].map(([n, what]) => n.toLocaleString() + " " + what + (n === 1 ? "" : "s")).join(", ").replace(/(\d papers?),/, "$1 handed in,");
+    const { response } = await dialog.showMessageBox(panel, { type: "question", title: "School Box Exam Server", buttons: ["Cancel", "Use this copy"], defaultId: 0, cancelId: 0,
+      message: "Put the exams back as they were on " + new Date(copy.madeAt).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" }) + "?",
+      detail: "In the copy: " + inside(copy) + ".\nOn this computer now: " + (copy.here ? inside(copy.here) + "." : "the exams can't be read.") +
+        "\n\nAnything done after the copy was made won't be there, answers included. What is on this computer now is kept in a separate file. Staff and students sign in with the PINs they had when the copy was made." });
+    if (response !== 1) return null;
+    const done = await controller.restore(file);
+    return { ...done, state: await withQr(controller.status()) };
   });
   ipcMain.handle("box:set-theme", async (event, choice, dark) => {
     if (!["light", "dark", "system"].includes(choice)) return false;
