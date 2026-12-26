@@ -543,12 +543,12 @@
    "topic_code": "HEC-B7",
    "topic": "Home surfaces",
    "subtopic": "Care of the home",
-   "question": "A room is to be cleaned thoroughly. Which order of work saves most effort?",
+   "question": "A room with a tiled floor is to be cleaned thoroughly. Which order of work saves most effort?",
    "options": {
-    "A": "Remove cobwebs, dust, sweep, mop",
-    "B": "Mop, sweep, dust, remove cobwebs",
-    "C": "Dust, mop, remove cobwebs, sweep",
-    "D": "Sweep, mop, dust, remove cobwebs"
+    "A": "Remove cobwebs, sweep, mop, polish",
+    "B": "Mop, sweep, polish, remove cobwebs",
+    "C": "Polish, mop, remove cobwebs, sweep",
+    "D": "Sweep, mop, polish, remove cobwebs"
    },
    "correct_answer": "A",
    "explanation": "Work should go from the top to the bottom, since dirt falls. If the floor is mopped first, it has to be cleaned again.",

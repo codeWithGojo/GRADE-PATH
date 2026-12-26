@@ -1062,15 +1062,15 @@
    "topic_code": "ACC-11",
    "topic": "Accounts of not-for-profit organisations",
    "subtopic": "Not-for-profit organizations",
-   "question": "A club received ₦310,000 in subscriptions. This includes ₦25,000 for last year and ₦15,000 for next year. Members still owe ₦40,000 for this year. What is the income from subscriptions for this year?",
+   "question": "A club received ₦310,000 in subscriptions. This includes ₦25,000 for last year and ₦15,000 for next year. Members still owe ₦50,000 for this year. What is the income from subscriptions for this year?",
    "options": {
     "A": "₦270,000",
-    "B": "₦350,000",
-    "C": "₦390,000",
-    "D": "₦310,000"
+    "B": "₦360,000",
+    "C": "₦400,000",
+    "D": "₦320,000"
    },
    "correct_answer": "D",
-   "explanation": "310,000 - 25,000 - 15,000 + 40,000 = ₦310,000. It equals the cash received only by chance, because the additions and deductions are the same.",
+   "explanation": "310,000 - 25,000 - 15,000 + 50,000 = ₦320,000. Money for other years is taken out, and what members still owe for this year is added.",
    "difficulty": "hard",
    "skill": "calculation",
    "learning_objective": "Calculate subscription income",
