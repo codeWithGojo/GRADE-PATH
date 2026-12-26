@@ -3,11 +3,12 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: a daily copy outside Neon (26 Dec 2026)
-- **Branch:** `feat/phase-39-outside-backups`, cut from `feat/phase-38-exam-restore`, with `main` @ `b5fab13` merged in, in `.claude/worktrees/audit`. Pushed; not merged, not deployed. No migration, and nothing was changed in Neon.
+- **Branch:** `feat/phase-39-outside-backups`, cut from `feat/phase-38-exam-restore`, with `main` @ `b5fab13` merged in, in `.claude/worktrees/audit`. Merged to `main` (`0e083eb`) on 26 Dec 2026 and live. No migration, and nothing was changed in Neon.
 - **Owner's decision:** keep copies outside Neon; no paid Neon plan.
 - **Done:** `npm run backup` (key, save, check, restore); a workflow and a read-only account in `ops/backup/`; `/api/jobs/daily` for plan reminders.
 - **Checked:** lint and build clean; site 479 of 479; School Box 111 of 114, 3 skipped by default. Every row compared after a restore; also run over a real connection with 60,000 accounts.
 - **Pull request:** https://github.com/codeWithGojo/GRADE-PATH/pull/31. Its portable Windows build failed because `school-box-portable.yml` never installed the web app's packages; already so on `main`, unnoticed because it runs only on pull requests that touch School Box. Fixed on the branch.
+- **Merge mistake, repaired:** `0e083eb` used the branch's own files and dropped the Dev Boyz links that had reached `main` a minute earlier. `fix/restore-dev-boyz` puts them back. Merge with `git merge`, never by reusing a branch's tree.
 - **Not checked:** a run on GitHub, against Neon, or Vercel's daily call.
 - **Exact next step:** the owner's setup in `docs/DATABASE_BACKUP_AND_RECOVERY.md`, once phases 36 to 39 are on `main`. Then phase 40, approval limits (new tables, migration 031 onwards).
 - **Open questions:** late answers, school data and AI companies, student photos, school prices and Paystack test keys.
@@ -27,6 +28,13 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Not checked:** a real hall, a real phone, an installed Windows app. The browser part of that test is skipped where Playwright isn't installed, GitHub included.
 - **Exact next step:** phase 38, putting an exam backup back from the School Box window. The fixes reach schools only with a new Windows version (0.3.10), when the owner asks for it.
 - **Open questions:** the five under "The owner decides" in the audit. Migration 030 is taken by `feat/phase-27-nigeria-discovered`, so new ones start at 031.
+
+## Checkpoint: final year projects lead to Dev Boyz (26 Dec 2026)
+- **Branch:** `feat/phase-40-dev-boyz-projects`, cut from `main` @ `b5fab13`, in `.claude/worktrees/devboyz`. Merged to `main` (`82bba00`) on 26 Dec 2026. No database change.
+- **Done:** every idea on Final Year Projects has "Get help with this", and a card under the tracker leads to Dev Boyz for the student's own project or more topics. The title fills in the form at `dev-boyz.vercel.app/projects.html?topic=`; nothing is sent until the student sends it on WhatsApp.
+- **Checked:** lint, 472 tests, build, the study browser checks, 1280, 390 (dark) and 320 px, and the live Dev Boyz form opening with the topic filled in.
+- **Exact next step:** the owner's yes to merge to `main`.
+- **Remember:** if the Dev Boyz site changes address or its form's `topic` setting, change `HELP` in `projects.js` and the two links in `index.html`. The Windows apps carry this from their next version.
 
 ## Before that: the home page leads with students (26 Dec 2026)
 - **Branch:** `feat/phase-34-students-first`, cut from `feat/phase-31-study-split`. Merged to `main` with the owner's yes on 26 Dec 2026, which puts it on the website. No database change.
