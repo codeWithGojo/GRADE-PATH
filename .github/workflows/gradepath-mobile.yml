@@ -53,8 +53,8 @@ jobs:
         env:
           KEYSTORE_BASE64: ${{ secrets.GRADEPATH_KEYSTORE_BASE64 }}
           GRADEPATH_KEYSTORE_PASSWORD: ${{ secrets.GRADEPATH_KEYSTORE_PASSWORD }}
-          GRADEPATH_KEY_ALIAS: ${{ secrets.GRADEPATH_KEY_ALIAS }}
-          GRADEPATH_KEY_PASSWORD: ${{ secrets.GRADEPATH_KEY_PASSWORD }}
+          GRADEPATH_KEY_ALIAS: ${{ secrets.GRADEPATH_KEY_ALIAS || 'gradepath' }}
+          GRADEPATH_KEY_PASSWORD: ${{ secrets.GRADEPATH_KEY_PASSWORD || secrets.GRADEPATH_KEYSTORE_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ]; then echo "No signing key is set, so no bundle was built."; exit 0; fi
           export GRADEPATH_KEYSTORE="$RUNNER_TEMP/gradepath.keystore"

@@ -31,7 +31,7 @@ Copy stays in the HTML (not a JavaScript data file) so search engines and link p
 `node scripts/site-shots.mjs brand/site`. A new file name must also be added to `server.mjs` (`staticFiles`) and `scripts/build.mjs` (`siteFiles`).
 
 ## Try it as a visitor
-`node scripts/site-testers.mjs [screenshot-folder]` sends seven made-up visitors through the site on a local copy. They use Chromium with each device's size and settings; real Safari and Firefox still need a person.
+`node scripts/site-testers.mjs [screenshot-folder]` sends eight made-up visitors through the site on a local copy. They use Chromium with each device's size and settings; real Safari and Firefox still need a person.
 
 Header (`lp-header`) links use `data-lp-scroll="<section id>"`. Remove the matching link if you remove a section.
 
