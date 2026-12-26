@@ -3,11 +3,12 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: the Android app on the download page (26 Dec 2026)
-- **Branch:** `feat/phase-33-android-download`, cut from `main` @ `8ac6874`, in `.claude/worktrees/android`. Not pushed, not merged, not live. No database change.
+- **Branch:** `feat/phase-33-android-download`, cut from `main` @ `8ac6874`, in `.claude/worktrees/android`. Merged (`main` = `0002ab1`) and live since 26 Dec 2026. No database change.
 - **Done:** `/download` offers the Android app with install steps, and says it isn't out yet until a version is published; the home page points phones there. A release workflow (`gradepath-android-release.yml`, tag `android-v1.0.0`) that signs, checks and publishes the APK; `npm run android:key` makes the owner's signing key. The website copy of the app updates from `/download` instead of Google Play. Steps: `docs/DOWNLOADS.md`.
 - **Checked:** the full site tests, lint, build, smoke, eight visitors (one downloads the APK from a pretend release); in `mobile/`, types, unit tests and the update and offline journeys; the key script with a throwaway key.
 - **Not checked:** the release workflow has never run, so there is no signed APK yet, and the app has never run on a real phone.
-- **Exact next step:** the owner's yes to merge; the owner makes the key and adds the two GitHub secrets; then push `android-v1.0.0`, and try the downloaded app on a real phone.
+- **After release:** GitHub's checks passed on `main` and both sites deployed. Live at 390 and 1280 px: no errors, the Windows download still gives 0.3.9, and the page says the Android app isn't out yet.
+- **Exact next step:** the owner makes the key and adds the two GitHub secrets; then push `android-v1.0.0`, and try the downloaded app on a real phone.
 - **Open questions:** is `com.gradepath.app` the right app id? It can't change once people have the app.
 
 ## Before that: Study Room split, formulas by topic, Study Pal coming soon (26 Dec 2026)
