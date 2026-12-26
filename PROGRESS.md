@@ -7,7 +7,8 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Done:** students first in the headline, pictures, menu, questions and search text; the CBT, results, fees and parents sections for schools are now one section marked "Not open yet". What to change when schools can sign up: `docs/LANDING_SECTIONS.md`.
 - **Checked:** on the merge with the Android download page: lint, build, 472 site and 95 Windows tests (2 skipped by default), smoke (24 pages), all eight visitors; before it, pictures at 1440 and 390 px.
 - **Not checked:** real Safari and Firefox, a real phone. The Windows apps carry the old page until their next version.
-- **Exact next step:** none for this page. The Windows apps carry it from their next version.
+- **After release:** live (`main` = `6af8a87`), GitHub's checks passed; 5 live pages at 1280 and 390 px had no errors. The browser tab still showed the old school title, set in `app.js`; fixed on the branch, all checks passed, not merged.
+- **Exact next step:** the owner's yes to push the tab title fix. The Windows apps carry the new page from their next version.
 - **Also done:** the For schools page now says School Box isn't open for download yet. The exam server start test timed out once in the full run on a busy PC, then passed three times alone.
 - **Open:** the "Open School Box online" button on that page leads to a "not open yet" page; the owner chose to keep it.
 

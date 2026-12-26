@@ -38,7 +38,7 @@ async function visitor(name, options, goal) {
     await audit(page, name + " " + label, problems);
     if (out) await page.screenshot({ path: join(out, name + "-" + label + ".png") });
   };
-  try { await page.goto(base + "/"); await page.locator("#landing-heading").waitFor(); await page.waitForTimeout(300); await look("home"); await goal(page, look); console.log("✓ " + name); }
+  try { await page.goto(base + "/"); await page.locator("#landing-heading").waitFor(); await page.waitForTimeout(300); assert.match(await page.title(), /^GradePath: free JAMB/); await look("home"); await goal(page, look); console.log("✓ " + name); }
   catch (error) { say("got stuck: " + error.message.split("\n").slice(0, 3).join(" ")); if (out) await page.screenshot({ path: join(out, name + "-stuck.png") }); }
   await context.close();
 }
