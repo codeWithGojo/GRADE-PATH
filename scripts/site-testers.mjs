@@ -1,4 +1,4 @@
-// Seven made-up visitors try the public site on a local copy, each with their own device, settings and goal.
+// Eight made-up visitors try the public site on a local copy, each with their own device, settings and goal.
 // They act in Chromium with that device's size and settings, so real Safari and Firefox still need a person.
 // Usage: node scripts/site-testers.mjs [screenshot-folder]   (needs Playwright, like scripts/smoke-pages.cjs)
 import assert from "node:assert/strict";
@@ -15,7 +15,7 @@ if (out) await mkdir(out, { recursive: true });
 
 const config = settings({ GRADEPATH_SCHOOL_BOX_CODE: CODE }); config.database = ":memory:";
 const release = name => "version: 9.9.9\nfiles:\n  - url: x\n    size: 142700000\npath: " + name + "\n";
-const { server } = createApp(config, async url => ({ ok: true, text: async () => release(/student/.test(String(url)) ? "GradePath-Student-Setup-9.9.9.exe" : "GradePath-School-Box-Setup-9.9.9.exe") }));
+const { server } = createApp(config, async url => ({ ok: true, status: 200, text: async () => /android\.json$/.test(String(url)) ? '{"version":"9.9.9","size":9000000}' : release(/student/.test(String(url)) ? "GradePath-Student-Setup-9.9.9.exe" : "GradePath-School-Box-Setup-9.9.9.exe") }));
 await new Promise(done => server.listen(0, "127.0.0.1", done));
 const base = "http://127.0.0.1:" + server.address().port, browser = await chromium.launch(), problems = [];
 
@@ -79,8 +79,13 @@ await Promise.all([
     await page.locator("#cbt-submit").tap(); await page.locator("#cbt-total").waitFor(); await look("mock-result");
   }),
   visitor("Lena, student, big iPhone, less motion", { ...device("iPhone 15 Pro Max"), reducedMotion: "reduce" }, async (page, look) => {
-    await page.locator("#lp-apps").scrollIntoViewIfNeeded(); await page.locator("#lp-apps").getByRole("link", { name: "Download for Windows" }).tap(); await heading(page, "Download GradePath"); await page.getByText("Version 9.9.9").waitFor(); await look("download");
+    await page.locator("#lp-apps").scrollIntoViewIfNeeded(); await page.locator("#lp-apps").getByRole("link", { name: "Download for Windows" }).tap(); await heading(page, "Download GradePath"); await page.getByText("Version 9.9.9 · 64-bit").waitFor(); await look("download");
     const [request] = await Promise.all([page.waitForRequest(/Student-Setup/), page.locator("#dl-student").tap()]); assert.match(request.url(), /Student-Setup-9\.9\.9\.exe$/);
+  }),
+  visitor("Kofi, student, Android phone", device("Pixel 5"), async (page, look) => {
+    await page.locator("#lp-apps").scrollIntoViewIfNeeded(); await page.locator("#lp-apps").getByRole("link", { name: "Get it on your phone" }).tap(); await heading(page, "Download GradePath"); await page.getByText("Version 9.9.9 · 9 MB").waitFor();
+    await page.locator("#dl-android-steps").scrollIntoViewIfNeeded(); await look("android");
+    const [request] = await Promise.all([page.waitForRequest(/\.apk$/), page.locator("#dl-android").tap()]); assert.match(request.url(), /gradepath-android\/GradePath-9\.9\.9\.apk$/);
   }),
   visitor("Arjun, university, large text, high contrast", { ...device("Galaxy S9+"), contrast: "more", forcedColors: "active" }, async (page, look) => {
     await page.addStyleTag({ content: "html { font-size: 130% !important; }" }).catch(() => {});
@@ -90,4 +95,4 @@ await Promise.all([
 ]);
 await browser.close(); server.close(); server.closeAllConnections?.();
 if (problems.length) { console.error([...new Set(problems)].join("\n")); process.exit(1); }
-console.log("All seven visitors did what they came for.");
+console.log("All eight visitors did what they came for.");

@@ -16,6 +16,8 @@
     "assets": "node scripts/assets.mjs",
     "sync": "npm run build && cap sync",
     "android:debug": "node scripts/android.mjs assembleDebug",
+    "android:apk": "node scripts/android.mjs assembleRelease",
+    "android:key": "node scripts/signing-key.mjs",
     "android:bundle": "node scripts/android.mjs bundleRelease"
   },
   "dependencies": {
