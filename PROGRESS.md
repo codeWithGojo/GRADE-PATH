@@ -3,14 +3,49 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: School Box apps redesigned, with springs on Motion (26 Dec 2026)
-- **Branch:** `feat/phase-35-school-box-elevate`, cut from `feat/phase-34-students-first`. Not merged, not pushed, not live. No database change, no server change.
+- **Branch:** `feat/phase-35-school-box-elevate`, cut from `feat/phase-34-students-first`. `main` @ `d61d88b` merged in for its pull request; not merged to `main`, not live. No database change, no server change.
 - **Done:** the staff page, exam page, control panel, starting and no-connection windows, Study room notice, GradePath Student's bar and start tiles, and School Box online. Navy menus with a light that travels, an overview led by who is writing, a seat map in the live room, a two-column exam page on computers. Rules: `DESIGN.md`, `docs/MOTION.md`.
 - **Library:** Framer Motion needs React, which GradePath doesn't use, so this is Motion, its plain JavaScript edition, already in the project.
 - **Checked:** lint, build, 474 site tests, 96 Windows app tests plus the 2 that open the real desktop app, the School Box online script, the motion script, contrast (80 pairs), pictures in both themes at 1366 and 390 px, and no sideways scroll at 360 and 768 px.
 - **Known:** with the site and Windows tests running together on this PC, three staff-record tests and the server start test failed once; each passed when run alone.
 - **Not checked:** axe (not installed here), a real phone, an installed copy of the Windows apps, a screen reader used by a person.
+- **Merge note:** `finished()` in `school-box/public/student.js` keeps both the late-answer handling from phase 37 and the new submitted mark.
 - **Exact next step:** the owner looks at the apps, then decides on merging and a new version of the Windows apps.
 - **Open:** the lesson video in "Answer faster" still shows the old exam page (`school-box/scripts/tutorial/make.mjs` makes it). GradePath Super Admin was left as it is: its different look is on purpose.
+
+## Before that: a daily copy outside Neon (26 Dec 2026)
+- **Branch:** `feat/phase-39-outside-backups`, cut from `feat/phase-38-exam-restore`, with `main` @ `b5fab13` merged in, in `.claude/worktrees/audit`. Merged to `main` (`0e083eb`) on 26 Dec 2026 and live. No migration, and nothing was changed in Neon.
+- **Owner's decision:** keep copies outside Neon; no paid Neon plan.
+- **Done:** `npm run backup` (key, save, check, restore); a workflow and a read-only account in `ops/backup/`; `/api/jobs/daily` for plan reminders.
+- **Checked:** lint and build clean; site 479 of 479; School Box 111 of 114, 3 skipped by default. Every row compared after a restore; also run over a real connection with 60,000 accounts.
+- **Pull request:** https://github.com/codeWithGojo/GRADE-PATH/pull/31. Its portable Windows build failed because `school-box-portable.yml` never installed the web app's packages; already so on `main`, unnoticed because it runs only on pull requests that touch School Box. Fixed on the branch.
+- **Merge mistake, repaired:** `0e083eb` used the branch's own files and dropped the Dev Boyz links that had reached `main` a minute earlier. `fix/restore-dev-boyz` puts them back. Merge with `git merge`, never by reusing a branch's tree.
+- **Not checked:** a run on GitHub, against Neon, or Vercel's daily call.
+- **Exact next step:** the owner's setup in `docs/DATABASE_BACKUP_AND_RECOVERY.md`, once phases 36 to 39 are on `main`. Then phase 40, approval limits (new tables, migration 031 onwards).
+- **Open questions:** late answers, school data and AI companies, student photos, school prices and Paystack test keys.
+
+## Before that: putting an exam backup back (26 Dec 2026)
+- **Branch:** `feat/phase-38-exam-restore`, cut from `feat/phase-37-exam-safety`, in `.claude/worktrees/audit`. Not pushed, not merged, not released. No database change.
+- **Done:** "Put exams back" under Backups in the School Box window; an offer to use a backup when the exams can't be read at start; exam time now stops while the exam server is stopped.
+- **Checked:** lint and build clean; site 472 of 472; School Box 111 of 114, and the 3 skipped by default passed when run with real windows (`SCHOOL_BOX_E2E=1`). Bad files, a full restore onto an empty second database and a failure in the last step are in `school-box/test/exam-restore.test.js`.
+- **Not checked:** a real spare computer, a real USB drive, the installed Windows app.
+- **Exact next step:** the owner asked to stop here. Next in the audit's plan is phase 39: a daily copy outside Neon, a restore check, a failure alert and a daily job for renewal reminders. It needs the owner's backup decision first.
+- **Open questions:** as below.
+
+## Before that: GradePath 3.0 audit, and exam answers kept safe (26 Dec 2026)
+- **Branch:** `feat/phase-37-exam-safety`, cut from `feat/phase-36-audit` (audit only), cut from `main` @ `0002ab1`, in `.claude/worktrees/audit`. Not pushed, not merged, not released. No database change.
+- **Done:** `docs/GRADEPATH_3_AUDIT.md`: what the "GradePath 3.0" brief asks for against the code, and the order of work. School Box no longer loses answers to a pause, a hurried Submit or a restarted exam server; answers that arrive after time runs out are recorded, and the student and teacher are told; the backup folder is remembered after a restart. `npm run lint` checks several files at a time.
+- **Checked:** lint and build clean; site 472 of 472; School Box 103 of 105, 2 skipped by default. `startup.test.js` missed its 15-second limit once with every suite running together; it passed alone and in a full School Box run by itself. Each fault was reproduced in a browser first and has a test in `school-box/test/answer-safety.test.js`.
+- **Not checked:** a real hall, a real phone, an installed Windows app. The browser part of that test is skipped where Playwright isn't installed, GitHub included.
+- **Exact next step:** phase 38, putting an exam backup back from the School Box window. The fixes reach schools only with a new Windows version (0.3.10), when the owner asks for it.
+- **Open questions:** the five under "The owner decides" in the audit. Migration 030 is taken by `feat/phase-27-nigeria-discovered`, so new ones start at 031.
+
+## Checkpoint: final year projects lead to Dev Boyz (26 Dec 2026)
+- **Branch:** `feat/phase-40-dev-boyz-projects`, cut from `main` @ `b5fab13`, in `.claude/worktrees/devboyz`. Merged to `main` (`82bba00`) on 26 Dec 2026. No database change.
+- **Done:** every idea on Final Year Projects has "Get help with this", and a card under the tracker leads to Dev Boyz for the student's own project or more topics. The title fills in the form at `dev-boyz.vercel.app/projects.html?topic=`; nothing is sent until the student sends it on WhatsApp.
+- **Checked:** lint, 472 tests, build, the study browser checks, 1280, 390 (dark) and 320 px, and the live Dev Boyz form opening with the topic filled in.
+- **Exact next step:** the owner's yes to merge to `main`.
+- **Remember:** if the Dev Boyz site changes address or its form's `topic` setting, change `HELP` in `projects.js` and the two links in `index.html`. The Windows apps carry this from their next version.
 
 ## Before that: the home page leads with students (26 Dec 2026)
 - **Branch:** `feat/phase-34-students-first`, cut from `feat/phase-31-study-split`. Merged to `main` with the owner's yes on 26 Dec 2026, which puts it on the website. No database change.

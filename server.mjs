@@ -249,6 +249,14 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       return;
     }
 
+    /* Once a day, from the "crons" in vercel.json: reminders for school, organisation and centre plans that are ending. Each goes out once. */
+    if (pathname === "/api/jobs/daily" && method === "GET") {
+      const sent = /^Bearer (.{1,300})$/.exec(request.headers.authorization || "")?.[1] || "";
+      if (!config.jobSecret || !timingSafeEqual(Buffer.from(digest(sent), "hex"), Buffer.from(digest(config.jobSecret), "hex"))) throw new AppError(404, "Page not found.");
+      json(response, 200, { reminders: plans ? (await plans.remind()).sent : 0 });
+      return;
+    }
+
     /* School Box devices are programs, not browsers: no cookie and no Origin. They prove themselves with the
        secret issued at registration (Authorization: Device <secret>); the school comes from that secret. */
     if (pathname.startsWith("/api/device/")) {

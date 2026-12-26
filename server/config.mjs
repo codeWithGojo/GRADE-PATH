@@ -35,7 +35,11 @@ export function settings(env = process.env) {
   const mailKey = env.RESEND_API_KEY?.trim() || "";
   const mailFrom = env.MAIL_FROM?.trim() || "";
   if (mailKey && !/^[^<>\r\n]+@[^<>\r\n]+$|^[^<>\r\n]+<[^<>\r\n@\s]+@[^<>\r\n]+>$/.test(mailFrom)) throw new Error("Set MAIL_FROM when RESEND_API_KEY is set.");
+  const jobSecret = env.CRON_SECRET?.trim() || "";
+  if (jobSecret && jobSecret.length < 32) throw new Error("Set CRON_SECRET to at least 32 random characters.");
   return {
+    /* Lets Vercel's daily call in (GET /api/jobs/daily). Unset: that address doesn't exist. */
+    jobSecret,
     trustProxy: env.TRUST_PROXY === "true", mail: { key: mailKey, from: mailFrom },
     host, port, publicOrigin, database: resolve(env.DATA_DIR || "./data", "gradepath.sqlite"),
     databaseUrl: env.DATABASE_URL || "",

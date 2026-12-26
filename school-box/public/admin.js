@@ -460,7 +460,7 @@
     $("result-rows").replaceChildren(...rows.map((row, i) => {
       const by = new Map(row.subjects.map(subject => [subject.name, subject]));
       const open = button("Corrections", () => showCorrections(exam, row).catch(failed)); open.setAttribute("aria-label", "Corrections for " + row.name);
-      return el("tr", {}, el("td", { textContent: row.position }), el("td", {}, button(row.name, () => openProfile(row.studentId), "name")), el("td", { textContent: row.loginId }),
+      return el("tr", {}, el("td", { textContent: row.position }), el("td", {}, button(row.name, () => openProfile(row.studentId), "name"), ...(row.late ? [" ", el("span", { className: "pill warn", textContent: plural(row.late, "late answer"), title: "Reached this computer after the exam ended, so not counted" })] : [])), el("td", { textContent: row.loginId }),
         ...names.map(name => { const subject = by.get(name); return el("td", { className: "num", textContent: subject ? subject.score : "–", title: subject ? subject.correct + " of " + subject.total + " correct" : "" }); }),
         el("td", { className: "num", textContent: row.score + " / " + row.maxScore }), el("td", { className: "num", textContent: scores[i] + "%" }), el("td", {}, open));
     }));
@@ -648,7 +648,7 @@
   /* ---- Activity (admins) ---- */
   const ACTIONS = {
     "study.settings": "Changed the Study room settings", "brand.save": "Changed the school logo and colour",
-    "exam.create": "Created an exam", "exam.open": "Opened an exam", "exam.pause": "Paused an exam", "exam.resume": "Resumed an exam", "exam.extend": "Added time", "exam.close": "Closed an exam",
+    "exam.create": "Created an exam", "exam.open": "Opened an exam", "exam.pause": "Paused an exam", "exam.resume": "Resumed an exam", "exam.extend": "Added time", "exam.close": "Closed an exam", "answers.late": "Answers arrived too late to count", "backup.restore": "Put an exam backup back",
     "student.pause": "Paused a student", "student.resume": "Resumed a student", "student.reset-login": "Reset a student's device", "student.reset-pin": "Gave a student a new PIN",
     "students.import": "Added students", "students.roster": "Updated class lists from GradePath", "questions.import": "Imported questions",
     "staff.create": "Added staff", "staff.reset-pin": "Gave staff a new PIN", "staff.disable": "Switched off an account", "staff.enable": "Switched on an account",
@@ -658,7 +658,7 @@
     const [log, all, people] = await Promise.all([api("/changes"), api("/exams"), api("/students")]);
     if (!still()) return;
     const titles = new Map(all.map(exam => [exam.id, exam.title])), names = new Map(people.map(person => [person.id, person.name]));
-    const detail = d => [d.title || titles.get(d.examId), d.studentId === "all" ? "everyone" : names.get(d.studentId), d.minutes && "+" + d.minutes + " min", d.count && d.count.toLocaleString(), d.loginId,
+    const detail = d => [d.title || titles.get(d.examId), d.studentId === "all" ? "everyone" : names.get(d.studentId), d.minutes && "+" + d.minutes + " min", d.count && d.count.toLocaleString(), d.loginId, d.madeAt && "copy from " + when(d.madeAt),
       d.added !== undefined && d.added + " added, " + d.updated + " updated"].filter(Boolean).join(" · ");
     $("activity-rows").replaceChildren(...log.map(row => el("tr", {}, el("td", { textContent: when(row.at) }), el("td", { textContent: row.staffName || "This server" }), el("td", { textContent: ACTIONS[row.action] || row.action }), el("td", { textContent: detail(row.detail) || "–" }))));
     empty("activity-empty", !log.length, "Nothing has been changed yet.");
