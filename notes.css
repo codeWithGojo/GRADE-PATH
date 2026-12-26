@@ -19,9 +19,9 @@
 .note-block { display: grid; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
 .note-block h3 { font-size: 1rem; }
 .note-block ul { display: grid; gap: 8px; margin: 0; padding-left: 16px; max-width: 72ch; }
-.note dl, .cram dl, .sheet-grid dl { margin: 0; display: grid; gap: 12px; }
-.note dt, .cram dt, .sheet-grid dt { font-weight: 600; }
-.note dd, .cram dd, .sheet-grid dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.note dl, .cram dl { margin: 0; display: grid; gap: 12px; }
+.note dt, .cram dt { font-weight: 600; }
+.note dd, .cram dd { margin: 2px 0 0; overflow-wrap: anywhere; }
 .note-definitions dl { grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px 24px; }
 .note-formulas dl, dl.note-formulas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
 .note-formulas div, .cram-formulas div { padding: 12px 12px; border-radius: var(--radius); background: var(--accent-soft); }
@@ -33,15 +33,13 @@ dd.is-covered { color: transparent; background: var(--line); border-radius: 8px;
 .note-turn { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 .note-turn button { white-space: normal; text-align: left; }
 .cram { display: grid; gap: 24px; }
-.cram > section, .sheet-section { display: grid; gap: 12px; }
-.cram-grid, .sheet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 16px; align-items: start; }
-.cram article, .sheet-grid article { display: grid; gap: 12px; }
+.cram > section { display: grid; gap: 12px; }
+.cram-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 16px; align-items: start; }
+.cram article { display: grid; gap: 12px; }
 .cram ul { margin: 0; padding-left: 16px; display: grid; gap: 4px; font-size: var(--text-sm); }
 #formula-calculators:not([hidden]) { display: grid; gap: var(--space-5); }
-#formula-sheet { display: grid; gap: 32px; }
-.sheet-subject { max-width: 340px; }
+#formula-sheet { display: grid; gap: 16px; }
 #formula-sheet[hidden] { display: none; }
-.sheet-grid button { justify-self: start; }
 #formula-views { justify-self: start; }
 .formula-group { margin: 16px 0 8px; font-size: var(--text-sm); font-weight: 600; color: var(--muted); }
 #formula-list > .formula-group:first-child { margin-top: 0; }

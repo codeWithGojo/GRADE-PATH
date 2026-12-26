@@ -690,11 +690,38 @@
         <!-- Study Room -->
         <section class="page" id="study" aria-labelledby="study-heading" hidden>
           <div class="page-heading"><h1 id="study-heading" tabindex="-1">Study Room</h1></div>
-          <div class="split">
-            <div class="stack">
-              <section class="card">
-                <h2 data-uni="Course and assessment" data-sec="Subject and assessment">Course and assessment</h2>
-                <form id="profile-form">
+          <!-- One job at a time; study.js shows the chosen part and keeps it in the address. -->
+          <div class="ws-tabs" id="study-tabs" role="tablist" aria-label="Study Room"><button type="button" role="tab" id="study-tab-plan" aria-controls="study-plan" data-part="plan">Weekly plan</button><button type="button" role="tab" id="study-tab-courses" aria-controls="study-courses" data-part="courses" data-uni="Courses" data-sec="Subjects">Courses</button><button type="button" role="tab" id="study-tab-materials" aria-controls="study-materials" data-part="materials">Materials</button><button type="button" role="tab" id="study-tab-notes" aria-controls="study-notes" data-part="notes">Notes</button></div>
+          <div class="split" id="study-plan" role="tabpanel" aria-labelledby="study-tab-plan" data-part="plan" hidden>
+            <section class="card">
+              <div class="section-head"><h2>My week</h2><button id="make-plan" type="button" class="quiet">Suggest sessions</button></div>
+              <div class="fields two">
+                <label class="field">Week of <input id="plan-week" type="date"></label>
+                <label class="field">Weekly goal (minutes) <input type="number" id="weekly-goal" min="5" max="10080" step="5" value="120"></label>
+              </div>
+              <progress id="weekly-progress" max="120" value="0" aria-label="Weekly study minutes completed"></progress>
+              <p id="week-summary" class="help"></p>
+              <div id="tasks" class="list"></div>
+              <button type="button" class="quiet" id="revision-reminder">Download this week as a calendar file</button>
+            </section>
+            <section class="card">
+              <h2>Add a study task</h2>
+              <form id="task-form">
+                  <div class="fields two">
+                    <label class="field full">Study task <input id="task-title" maxlength="120" placeholder="Solve five scheduling questions" required></label>
+                    <label class="field full"><span data-uni="Course (optional)" data-sec="Subject (optional)">Course (optional)</span> <input id="task-course" list="known-courses" maxlength="24" placeholder="CSC 304"></label>
+                    <label class="field">Date <input id="task-date" type="date" required></label>
+                    <label class="field">Minutes <input id="task-minutes" type="number" inputmode="decimal" min="5" max="300" value="25" required></label>
+                  </div>
+                  <button type="submit" class="primary">Add to plan</button>
+                  <p id="task-status" class="status" role="status"></p>
+                </form>
+            </section>
+          </div>
+          <div class="split" id="study-courses" role="tabpanel" aria-labelledby="study-tab-courses" data-part="courses" hidden>
+            <section class="card">
+              <h2 data-uni="Add or change a course" data-sec="Add or change a subject">Add or change a course</h2>
+              <form id="profile-form">
                   <div class="fields two">
                     <label class="field"><span data-uni="Course code" data-sec="Subject code">Course code</span> <input id="profile-code" list="known-courses" maxlength="24" placeholder="CSC 304" required></label>
                     <label class="field"><span data-uni="Course title" data-sec="Subject name">Course title</span> <input id="profile-name" maxlength="80" placeholder="Operating Systems"></label>
@@ -711,74 +738,57 @@
                   <button type="submit" class="primary" data-uni="Save course" data-sec="Save subject">Save course</button>
                   <p id="profile-status" class="status" role="status"></p>
                 </form>
-                <div id="profiles" class="list"></div>
-              </section>
-              <section class="card">
-                <div class="section-head"><h2>Weekly study plan</h2><button id="make-plan" type="button" class="quiet">Suggest sessions</button></div>
-                <form id="task-form">
-                  <div class="fields two">
-                    <label class="field full">Study task <input id="task-title" maxlength="120" placeholder="Solve five scheduling questions" required></label>
-                    <label class="field full"><span data-uni="Course (optional)" data-sec="Subject (optional)">Course (optional)</span> <input id="task-course" list="known-courses" maxlength="24" placeholder="CSC 304"></label>
-                    <label class="field">Date <input id="task-date" type="date" required></label>
-                    <label class="field">Minutes <input id="task-minutes" type="number" inputmode="decimal" min="5" max="300" value="25" required></label>
-                  </div>
-                  <button type="submit">Add to plan</button>
-                  <p id="task-status" class="status" role="status"></p>
-                </form>
-                <label class="field week-control">Week of <input id="plan-week" type="date"></label>
-                <label class="field">Weekly study goal (minutes)<input type="number" id="weekly-goal" min="5" max="10080" step="5" value="120"></label>
-                <progress id="weekly-progress" max="120" value="0" aria-label="Weekly study minutes completed"></progress>
-                <button type="button" class="quiet" id="revision-reminder">Download this week as a calendar file</button>
-                <p id="week-summary" class="help"></p>
-                <div id="tasks" class="list"></div>
-              </section>
-            </div>
-
-            <div class="stack">
-              <section class="card">
-                <h2>Find study materials</h2>
-                <label class="field">Search open resources <input type="search" id="resource-search" placeholder="Subject or topic"></label>
+            </section>
+            <section class="card">
+              <h2 data-uni="Courses to revise" data-sec="Subjects to revise">Courses to revise</h2>
+              <div id="profiles" class="list"></div>
+            </section>
+          </div>
+          <div class="split" id="study-materials" role="tabpanel" aria-labelledby="study-tab-materials" data-part="materials" hidden>
+            <section class="card">
+              <h2>Find study materials</h2>
+              <label class="field">Search open resources <input type="search" id="resource-search" placeholder="Subject or topic"></label>
                 <label class="field resource-course">Save under (optional) <input id="resource-course" list="known-courses" maxlength="24" placeholder="CSC 304"></label>
                 <div id="resources" class="list"></div>
                 <p id="resource-status" class="status" role="status"></p>
-              </section>
-              <section class="card">
-                <h2>My materials</h2>
-                <details class="sub-detail">
-                  <summary>Add a link or approved past paper</summary>
-                  <form id="material-form">
+            </section>
+            <section class="card">
+              <h2>My materials</h2>
+              <details class="sub-detail"><summary>Add a link or approved past paper</summary>
+              <form id="material-form">
                     <div class="fields two">
                       <label class="field full">Title <input id="material-title" maxlength="100" required></label>
                       <label class="field full">Link <input id="material-link" type="url" maxlength="2000" placeholder="https://…" required></label>
                       <label class="field">Course (optional) <input id="material-course" list="known-courses" maxlength="24"></label>
                       <label class="field">Topic (optional) <input id="material-topic" maxlength="60"></label>
                     </div>
-                    <button type="submit">Save material</button>
+                    <button type="submit" class="primary">Save material</button>
                   </form>
-                </details>
-                <p id="material-status" class="status" role="status"></p>
-                <div id="materials" class="list"></div>
-              </section>
-              <section class="card">
-                <h2>My notes</h2>
-                <p class="help">Notes stay on this device.</p>
-                <details class="sub-detail">
-                  <summary>Add notes</summary>
-                  <form id="note-form">
+              </details>
+              <p id="material-status" class="status" role="status"></p>
+              <div id="materials" class="list"></div>
+            </section>
+          </div>
+          <div class="split" id="study-notes" role="tabpanel" aria-labelledby="study-tab-notes" data-part="notes" hidden>
+            <section class="card">
+              <h2>Add notes</h2>
+              <form id="note-form">
                     <div class="fields two">
                       <label class="field">Title <input id="note-title" maxlength="100" placeholder="Week 3 lecture"></label>
                       <label class="field">Course (optional) <input id="note-course" list="known-courses" maxlength="24"></label>
                       <label class="field full">Upload a PDF, TXT, or Markdown file <input id="note-file" type="file" accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown"></label>
                       <label class="field full">Or paste your notes <textarea id="note-text" rows="4" maxlength="65000"></textarea></label>
                     </div>
-                    <button type="submit">Save notes</button>
+                    <button type="submit" class="primary">Save notes</button>
                   </form>
-                </details>
-                <p id="note-status" class="status" role="status"></p>
-                <label class="field">Search notes<input type="search" id="notes-search" placeholder="Title, course or note text"></label>
-                <div id="notes" class="list"></div>
-              </section>
-            </div>
+              <p id="note-status" class="status" role="status"></p>
+            </section>
+            <section class="card">
+              <h2>My notes</h2>
+              <p class="help">Notes stay on this device.</p>
+              <label class="field">Search notes <input type="search" id="notes-search" placeholder="Title, course or note text"></label>
+              <div id="notes" class="list"></div>
+            </section>
           </div>
           <datalist id="known-courses"></datalist>
         </section>
@@ -981,7 +991,7 @@
 
         <section class="page" id="tutor" aria-labelledby="tutor-heading" hidden>
           <div class="page-heading"><h1 id="tutor-heading" tabindex="-1">AI Study Pal</h1></div>
-          <p class="notice" id="tutor-closed" hidden><strong>Study Pal can't answer questions yet.</strong> For now, read the <a href="#topics">Study notes</a> or test yourself in <a href="#practice">Practice</a>.</p>
+          <p class="notice" id="tutor-closed" hidden><strong>Coming soon.</strong> AI Study Pal will explain topics from your own notes. For now, read the <a href="#topics">Study notes</a> or test yourself in <a href="#practice">Practice</a>.</p>
           <div class="split wide-left">
             <section class="card">
               <div class="pal-welcome"><div class="pal-mascot" id="pal-mascot" data-mood="idle">

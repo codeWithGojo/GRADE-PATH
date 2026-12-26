@@ -267,9 +267,9 @@
   }
 
   /* Moves to a page without reloading; other modules can listen for "gradepath-navigate". */
-  function go(current) {
+  function go(current, part = "") {
     const target = Routes.pathFor(current);
-    if (location.pathname !== target || location.hash) history.pushState(null, "", target);
+    if (location.pathname !== target || location.hash || part) history.pushState(null, "", target + (part ? "?part=" + part : ""));
     follow();
     window.dispatchEvent(new CustomEvent("gradepath-navigate", { detail: current }));
   }
@@ -281,7 +281,7 @@
     const id = anchor?.getAttribute("href").slice(1);
     if (!id || !Object.hasOwn(pageNames, id)) return;
     event.preventDefault();
-    go(id);
+    go(id, anchor.dataset.part);
   });
   window.addEventListener("popstate", follow);
 
@@ -349,6 +349,7 @@
     byId("hero-units").textContent = !hasResults ? "" : school ? state.schoolClass + " · View results" : current.units + " units · View results";
     const fill = (id, text, note, label, href) => byId(id).replaceChildren(...(text ? [text, ...(note ? [el("small", note)] : [])] : [link(label, href)]));
     fill("home-exam", exam && exam.name + (days === 0 ? " is today" : " in " + days + (days === 1 ? " day" : " days")), exam && C.dateText(exam.date), school ? "Add your exam date" : "Add an assessment date", school ? "#exams" : "#study");
+    if (!school && !exam) byId("home-exam").querySelector("a").dataset.part = "courses";
     fill("home-task", tasks[0]?.title, tasks.length > 1 ? "and " + (tasks.length - 1) + " more" : "", "Plan a study task", "#study");
     fill("home-quiz", lastQuiz && lastQuiz.correct + " / " + lastQuiz.total, lastQuiz?.topic, "Take a practice quiz", "#practice");
 

@@ -62,7 +62,7 @@ test("money, payroll, journals and results are told the same way; taking a reque
   await call(keeper, "POST journals", { memo: "Cash to the bank", lines: [{ accountId: account("Bank"), debit: "4000" }, { accountId: account("Cash in hand"), credit: "4000" }] });
   const all = Object.fromEntries(await Promise.all(STAFF.map(async u => [u.id, (await titles(u)).length]))), waiting = Object.fromEntries(await Promise.all(STAFF.map(async u => [u.id, (await f.centre.overview(u, S)).waiting.length])));
   assert.deepEqual(all, waiting); assert.deepEqual(await titles(owner), ["Journal to approve: Cash to the bank", "Payroll to approve: October 2026", "Request to approve: Diesel", "Results to approve: Biology, SS1"]);
-  assert.ok(!JSON.stringify(await call(owner, "GET my-notices")).includes("123"), "no pay or amounts in a notice");
+  assert.doesNotMatch(JSON.stringify(await call(owner, "GET my-notices")), /123,?456/, "no pay or amounts in a notice");
 
   await call(bursar, "POST finance-requests/:id/cancel", {}, diesel); assert.ok(!(await titles(owner)).includes("Request to approve: Diesel"));
   await call(owner, "POST payroll/:id/step", { step: "back", note: "Check Tolu" }, run.id); assert.deepEqual(await titles(officer), ["October 2026 payroll was sent back"]);

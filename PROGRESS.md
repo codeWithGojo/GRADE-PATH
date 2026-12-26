@@ -2,7 +2,13 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: GradePath Mobile for Android and iPhone (26 Dec 2026)
+## Latest checkpoint: Study Room split, formulas by topic, Study Pal coming soon (26 Dec 2026)
+- **Branch:** `feat/phase-31-study-split`, with `main` @ `da15935` merged in. Not merged to `main`, not live. No database change.
+- **Done:** the owner's three choices from `docs/UI_AUDIT.md`. The notices test no longer fails when a random id holds "123".
+- **Next step:** the owner's yes to publish; the Windows apps carry it from the next version (0.4.0 or 0.3.10).
+- **Open:** a GradePath "Are you sure?" box in place of the browser's own.
+
+## Before that: GradePath Mobile for Android and iPhone (26 Dec 2026)
 - **Branch:** `feat/phase-28-mobile`, cut from `main` @ `397f76a`, worked on in `.claude/worktrees/mobile`. Pushed 26 Dec, not merged, not live. No database change.
 - **Done:** the app in `mobile/` (Capacitor, TypeScript) for students, teachers, the school office, parents and invigilators; token sign-in, sign out everywhere and app versions on the server; Android and iPhone projects, icons, signing setup and a GitHub build workflow. Everything, with its limits: `docs/MOBILE_APP.md`.
 - **Checked:** 466 site tests, lint, build; in `mobile/`, type check, 9 unit tests, 13 journeys, and every screen at 320 and 360 px, light and dark.
@@ -10,13 +16,12 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Exact next step:** the owner tries the APK (GitHub Actions, GradePath Mobile, Artifacts) on a real phone; fix what that finds. The live server needs this branch before the app can sign in there.
 - **Open questions:** is `com.gradepath.app` the right app id (it can't change after the first upload)? A public privacy page is needed for both stores. Should push notifications be built (database change, plus Firebase and Apple keys)?
 
-## Earlier checkpoint: every screen audited and simplified (27 Dec 2026)
-- **Branch:** `feat/phase-30-simplify`, cut from `feat/phase-29-motion` (so it carries the animations too). Not merged, not live. No database change, no new dependency.
+## Earlier checkpoint: every screen audited and simplified (26 Dec 2026)
+- **Branch:** `feat/phase-30-simplify`, cut from `feat/phase-29-motion` (so it carries the animations too). Merged (`main` = `5b9ed24`) and live since 26 Dec 2026; tag `school-box-v0.3.9` published the same day. No database change.
 - **Done:** `docs/UI_AUDIT.md` (page by page, priorities, what changed, what needs a decision); before and after pictures in `docs/ui-audit/`.
-- **Next step:** the owner's yes to merge to `main` (this and the animations together); the Windows apps then need 0.3.9.
+- **After release:** GitHub's checks passed; 56 live page views at 1280 and 390 px had no errors; the download page gives 0.3.9 and both update files name it. The installers were not opened.
 - **Checked:** 464 site and 95 Windows tests (2 skipped by default), lint, build, smoke, contrast, every browser script, the new `scripts/e2e-study.mjs` (with axe in light, dark, phone and computer), all screens at 1440, 1280, 1024, 768 and 390 px.
 - **Not checked:** real Safari and Firefox, a real low-cost phone, a screen reader used by a person.
-- **Open:** the four design decisions at the end of `docs/UI_AUDIT.md`.
 
 ## Before that: animations throughout (25 Dec 2026)
 - **Branch:** `feat/phase-29-motion`, cut from `feat/phase-26-school-site`. Not merged, not live. No database change.
