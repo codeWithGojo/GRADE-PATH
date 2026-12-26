@@ -90,9 +90,13 @@ test("student page: no answer is lost to a dropped connection", { skip: !chromiu
       })),
       t.test("another student signs in on the same computer in between", () => scene(async s => {
         await s.restart(); await s.online(); await s.page.waitForSelector("#login:not([hidden])");
-        await s.signIn("ss3-002"); await s.start(); await s.page.keyboard.press("c"); await s.until(() => s.saved() === 2, "their own answer");
+        await s.signIn("ss3-002"); await s.start();
+        // They answer the whole subject, so also the question the first student's waiting answer is for (each paper has its own order).
+        const all = ids("Use of English").length;
+        for (let i = 0; i < all; i++) { await s.page.keyboard.press("a"); await s.page.keyboard.press("n"); }
+        await s.until(() => s.saved() === 1 + all, "their own answers");
         await s.restart(); await s.page.waitForSelector("#login:not([hidden])");
-        await s.signIn(); await s.start(); await s.until(() => s.saved() === 3, "the first student's answer was kept for them");
+        await s.signIn(); await s.start(); await s.until(() => s.saved() === 2 + all, "the first student's answer was kept for them");
       }))
     ]);
   } finally { await browser.close(); }

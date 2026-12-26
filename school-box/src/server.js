@@ -12,6 +12,7 @@ import { createStudy } from "./study.js";
 import { createBrand } from "./brand.js";
 import { createExamService, ExamError, TEMPLATES } from "./exam-service.js";
 import { studentsFromCsv, studentsFromXlsx, questionsFromCsv, questionsFromXlsx } from "./import.js";
+import { closeServer } from "./close-server.js";
 
 const FAILED_LOGIN_LIMIT = 8;          // per login ID, per window
 const FAILED_LOGIN_WINDOW_MS = 10 * 60_000;
@@ -272,7 +273,7 @@ export function createServer({ databasePath = ":memory:", schoolId = "school-1",
     async close() {
       clearInterval(beat);
       await study.close();
-      if (this.http) await new Promise(resolve => this.http.close(resolve));
+      if (this.http) await closeServer(this.http);
       try { if (!resting) service.heartbeat(); } finally { box.close(); }
     }
   };

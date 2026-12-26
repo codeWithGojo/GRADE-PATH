@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { ExamError } from "./exam-service.js";
 import { siteDir as defaultSite } from "./shared.js";
+import { closeServer } from "./close-server.js";
 
 const TICKET_MS = 60_000, SESSION_MS = 12 * 60 * 60_000, WORK_LIMIT = 2_000_000;
 /* Pages that need the online service. On the box they lead back to the workspace. */
@@ -125,6 +126,6 @@ export function createStudy({ service, assistant, brand = null, clock = () => Da
       if (!available) return Promise.resolve(null);
       return new Promise(resolve => { const server = app.listen(port, host, error => { http = error ? null : server; if (error) console.error("Study room could not start: " + error.message); resolve(http); }); });
     },
-    async close() { const server = http; http = null; if (server) await new Promise(resolve => { server.close(resolve); server.closeIdleConnections?.(); }); }
+    async close() { const server = http; http = null; if (server) await closeServer(server); }
   };
 }
