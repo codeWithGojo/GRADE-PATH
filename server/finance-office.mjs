@@ -4,7 +4,7 @@
 // limit (migration 030) needs its steps approved in turn, by different people; the limits are set in approval-limits.mjs.
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";
-import { rows, one, num, text, guarded, day, lagosDay, kobo, page, EMAIL, staffName as NAME } from "./school-kit.mjs";
+import { rows, one, num, inList, text, guarded, day, lagosDay, kobo, page, EMAIL, staffName as NAME } from "./school-kit.mjs";
 import { changes } from "./history.mjs";
 import { METHODS } from "./school-finance.mjs";
 
@@ -34,13 +34,19 @@ const kept = (work, options = {}) => guarded(work, { rules: RULES, missing: "Som
 
 export function createFinanceOffice(kit, { salariesPaid = async () => null } = {}) {
   const { now, newId } = kit, run = kit.withPermission;
-  const WAITS = sql`r.status = 'pending' AND r.steps <> '[]'`;
-  const LIST = sql`SELECT r.*, CASE WHEN ${WAITS} THEN gradepath.may_take_step(r.steps, r.step, r.campus_id) ELSE true END AS my_step, CASE WHEN ${WAITS} THEN gradepath.step_after(r.steps, r.step) END AS next_step,
-      CASE WHEN r.steps <> '[]' THEN (SELECT jsonb_agg(jsonb_build_object('by', a.decided_by, 'name', ${NAME(sql`a.decided_by`)}, 'step', a.step, 'at', a.decided_at) ORDER BY a.step) FROM gradepath.finance_approvals a WHERE a.request_id = r.id) END AS approvals, r.paid_on::text AS paid_day, k.name AS campus, ${NAME(sql`r.requested_by`)} AS asker, ${NAME(sql`r.decided_by`)} AS decider, s.full_name, c.name AS category, v.name AS vendor,
+  const LIST = sql`SELECT r.*, r.paid_on::text AS paid_day, k.name AS campus, ${NAME(sql`r.requested_by`)} AS asker, ${NAME(sql`r.decided_by`)} AS decider, s.full_name, c.name AS category, v.name AS vendor,
       i.number AS invoice, p.receipt_number AS receipt, o.receipt_number AS income_receipt, x.number AS expense_number
     FROM gradepath.finance_requests r JOIN gradepath.campuses k ON k.id = r.campus_id LEFT JOIN gradepath.students s ON s.id = r.student_id LEFT JOIN gradepath.finance_categories c ON c.id = r.category_id
       LEFT JOIN gradepath.vendors v ON v.id = r.vendor_id LEFT JOIN gradepath.invoices i ON i.id = r.invoice_id LEFT JOIN gradepath.fee_payments p ON p.id = r.payment_id
       LEFT JOIN gradepath.other_income o ON o.id = r.income_id LEFT JOIN gradepath.finance_requests x ON x.id = r.expense_id`;
+  /* Adds whose turn it is and who approved so far. Hundreds may wait at the same step, so each step at each campus is asked about once. */
+  async function withSteps(tx, list) {
+    const limited = list.filter(r => r.steps.length); if (!limited.length) return list.map(r => ({ ...r, my_step: true }));
+    const key = r => JSON.stringify([r.steps, r.step, r.campus_id]), turns = new Map(limited.filter(r => r.status === "pending").map(r => [key(r), r])), signed = Map.groupBy(await rows(tx, sql`SELECT a.request_id, a.decided_by AS by, ${NAME(sql`a.decided_by`)} AS name, a.step, a.decided_at AS at
+      FROM gradepath.finance_approvals a WHERE a.request_id IN (${inList(limited.map(r => r.id))}) ORDER BY a.step`), a => a.request_id);
+    for (const [k, r] of turns) turns.set(k, await one(tx, sql`SELECT gradepath.may_take_step(${JSON.stringify(r.steps)}::jsonb, ${r.step}::int, ${r.campus_id}) AS my_step, gradepath.step_after(${JSON.stringify(r.steps)}::jsonb, ${r.step}::int) AS next_step`));
+    return list.map(r => r.steps.length ? { ...r, ...(r.status === "pending" && turns.get(key(r))), approvals: signed.get(r.id) } : { ...r, my_step: true });
+  }
   const shape = (r, user, access) => {
     const at = key => access.covers(key, r.campus_id, null), pending = r.status === "pending", mine = r.requested_by === user.id, steps = r.steps, approved = r.approvals || [], before = approved.some(a => a.by === user.id);
     const why = !pending || !at("finance.approve") ? "" : mine ? RULES.finance_requests_two_people : before ? RULES.finance_same_person : !r.my_step ? "Your role doesn't approve this amount." : "";
@@ -59,7 +65,7 @@ export function createFinanceOffice(kit, { salariesPaid = async () => null } = {
   async function needRequest(tx, id) {
     const row = await one(tx, sql`${LIST} WHERE r.id = ${String(id)}`);
     if (!row) throw new AppError(404, "Request not found.");
-    return row;
+    return (await withSteps(tx, [row]))[0];
   }
   const how = (input, name) => {
     const method = String(input.method || ""), reference = text(input.reference, 80), paidOn = day(input.paidOn, { name }) || lagosDay(now());
@@ -110,11 +116,11 @@ export function createFinanceOffice(kit, { salariesPaid = async () => null } = {
     const { limit, offset } = page(query), status = clean(query.status, 20), kind = clean(query.kind, 20);
     const list = await rows(tx, sql`SELECT y.*, count(*) OVER()::int AS found FROM (${LIST}) y WHERE (${status} = '' OR y.status = ${status}) AND (${kind} = '' OR y.kind = ${kind}) ORDER BY (y.status = 'pending') DESC, y.requested_at DESC, y.id LIMIT ${limit} OFFSET ${offset}`);
     const waiting = num((await one(tx, sql`SELECT count(*)::int AS n FROM gradepath.finance_requests WHERE status = 'pending'`)).n);
-    return { requests: list.map(r => shape(r, user, access)), total: list[0]?.found ?? 0, waiting };
+    return { requests: (await withSteps(tx, list)).map(r => shape(r, user, access)), total: list[0]?.found ?? 0, waiting };
   });
 
   /* Requests this person can approve now, or asked for and still wait. */
-  const pending = async (tx, user, access) => (await rows(tx, sql`SELECT y.* FROM (${LIST}) y WHERE y.status = 'pending' AND (y.requested_by = ${user.id} OR ${access.can("finance.approve")}) ORDER BY y.requested_at, y.id LIMIT 500`))
+  const pending = async (tx, user, access) => (await withSteps(tx, await rows(tx, sql`SELECT y.* FROM (${LIST}) y WHERE y.status = 'pending' AND (y.requested_by = ${user.id} OR ${access.can("finance.approve")}) ORDER BY y.requested_at, y.id LIMIT 500`)))
     .map(r => ({ ...shape(r, user, access), mine: r.requested_by === user.id })).filter(r => r.mine || r.can.approve);
 
   const decide = (user, schoolId, id, input = {}) => run(user, schoolId, "finance.approve", (tx, roles, access) => kept(async () => {

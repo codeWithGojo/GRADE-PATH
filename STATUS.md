@@ -7,6 +7,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 
 | Item | Status | Where |
 |---|---|---|
+| Phase 45: approval limits by amount, role, kind and campus (migration 030) | Built and tested on `feat/phase-45-approval-limits`; not merged, not live, migration not applied | `docs/APPROVAL_LIMITS.md` |
 | Phase 42: School Box 0.3.11 with the new design, the 7,045 bank questions and a quicker start | Released 27 Dec 2026 (0.3.11) and merged to `main` | `GradePath-Question-Bank/reports/tracker.md` |
 | Phase 41: Windows apps 0.3.10, with quick Stop and shared-computer answers fixed | Released 27 Dec 2026 (0.3.10) and merged to `main` | `PROGRESS.md` |
 | Phase 35: School Box apps redesigned, with springs on Motion | Merged to `main` and live on the website since 27 Dec 2026; in the Windows apps from 0.3.11 | `DESIGN.md`, `docs/MOTION.md` |

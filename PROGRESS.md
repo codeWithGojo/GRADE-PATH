@@ -2,7 +2,17 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: new domain and technical SEO (27 Dec 2026)
+## Latest checkpoint: approval limits (27 Dec 2026)
+- **Branch:** `feat/phase-45-approval-limits`, cut from `main` @ `c11ffc0`, in `.claude/worktrees/audit`. Not pushed, merged or deployed. **Migration 030 is not applied to any Neon database.**
+- **Done:** which role approves how much, by kind and campus, with up to four steps; requests split into pieces count together. Server, School Box online pages, phone app and notices: `docs/APPROVAL_LIMITS.md`.
+- **Number:** 030, not 031 as older notes say: the runner refuses gaps. `feat/phase-27-nigeria-discovered` must renumber its 030 when it merges.
+- **Fixed on the way:** the list took 4.5 s with 500 limited requests waiting; now 0.1 s.
+- **Checked:** lint, build, site 501 of 501, School Box 115 of 118 (3 window tests skipped, none failed), both approval pages in Chromium.
+- **Not checked:** the phone app's changes (its packages aren't installed here; the type check finds nothing in the changed files), real Postgres on Neon.
+- **Exact next step:** with the owner's yes, rehearse 030 on a Neon copy, then `docs/RELEASE_030.md`. After that: stand-ins, deadlines, reminders and reports.
+- **Open questions:** none for this phase.
+
+## Before that: new domain and technical SEO (27 Dec 2026)
 - **Branch:** `feat/phase-43-domain-seo`, cut from `main` @ `d367762`. Not pushed, not deployed. No database change.
 - **Done:** the public address is `SITE_URL` in `server/site.mjs` (https://www.gradepath.name.ng). `scripts/pages.mjs` writes each page's head, structured data, robots.txt and sitemap.xml for both the build and the local server; titles and descriptions are in `routes.js`, where `noindex: true` keeps a page out of search and the sitemap. An inner page's HTML now opens on that page instead of the home page. Link preview picture: `node scripts/brand.mjs --share`.
 - **Kept on the old address:** where the Windows and mobile apps reach the service (`school-box/src/cloud.js`, `mobile/scripts/build.mjs`, two workflows). Don't redirect `/api` on the old address while installed apps use it.

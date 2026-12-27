@@ -48,7 +48,7 @@ Status words are the brief's own.
 | Item | Status | What exists | What is missing |
 |---|---|---|---|
 | 1. Approval Centre | Implemented and tested | One list for results, money, leave, payroll and journals. Nobody approves their own request (checked by the database). Authority is checked when deciding. Rejections need a reason. A request's amount can't be changed after it is sent. Notices, and a person's last 20 decisions | – |
-| 1. Limits by amount, role, type and campus; levels | Not implemented | Results have up to 4 steps in order; money has one step, any amount, any `finance.approve` holder | Everything else |
+| 1. Limits by amount, role, type and campus; levels | Built and tested on `feat/phase-45-approval-limits`, not merged or live | Money requests: `docs/APPROVAL_LIMITS.md` | By department, steps at the same time, payroll and journals |
 | 1. Splitting detection, stand-ins with an end date, deadlines, escalation, speed and workload reports | Not implemented | Request and decision times are stored, so reports can start from real data | All of it |
 | 2. Snapshots, copies outside Neon, alerts | Not implemented | Written steps and two rehearsals | See above |
 | 2. Tenant isolation, migration checks, health page | Implemented and tested | Forced row security, a restricted database role, `test/isolation.test.mjs`, `test/rls-security.test.mjs`, health in Super Admin | Health doesn't cover backups |
@@ -103,7 +103,7 @@ Status words are the brief's own.
 | 23. Tests | Implemented and tested | 574 passing | A real Postgres run in GitHub (tests use PGlite) |
 
 ### Loose ends in Git
-- `feat/phase-27-nigeria-discovered` already uses **migration 030**. New work starts at 031, or that branch is merged first.
+- `feat/phase-27-nigeria-discovered` already uses **migration 030**. The runner refuses gaps, so approval limits took 030 and that branch must renumber when it merges.
 - Unmerged and waiting for the owner: phases 27 (Nigeria), 32 (privacy and terms), 34 (students first). `parked/result-pins` stays parked.
 
 ## The plan
