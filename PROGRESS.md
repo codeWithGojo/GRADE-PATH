@@ -3,22 +3,30 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: approval limits (27 Dec 2026)
-- **Branch:** `feat/phase-45-approval-limits`, cut from `main` @ `c11ffc0`, in `.claude/worktrees/audit`. Not pushed, merged or deployed. Migration 030 is **not in production**; it was rehearsed on the Neon copy on 27 Dec 2026, all good (`docs/RELEASE_030.md`).
+- **Branch:** `feat/phase-45-approval-limits`, cut from `main` @ `c11ffc0`, in `.claude/worktrees/audit`. Pull request opened 27 Dec 2026; not merged or deployed. Migration 030 is **not in production**; it was rehearsed on the Neon copy on 27 Dec 2026, all good (`docs/RELEASE_030.md`).
 - **Done:** which role approves how much, by kind and campus, with up to four steps; requests split into pieces count together. Server, School Box online pages, phone app and notices: `docs/APPROVAL_LIMITS.md`.
 - **Number:** 030, not 031 as older notes say: the runner refuses gaps. `feat/phase-27-nigeria-discovered` must renumber its 030 when it merges.
 - **Fixed on the way:** the list took 4.5 s with 500 limited requests waiting; now 0.1 s.
 - **Checked:** lint, build, site 501 of 501, School Box 115 of 118 (3 window tests skipped, none failed), both approval pages in Chromium.
 - **Not checked:** the phone app's changes (its packages aren't installed here; the type check finds nothing in the changed files), the app running against Neon at 030.
-- **Exact next step:** with the owner's yes, push the branch and open a pull request; then back up, apply 030 to production and merge (`docs/RELEASE_030.md`, step 2 on; an old backup must go first, the branch limit is full). After that: stand-ins, deadlines, reminders and reports.
+- **Exact next step:** with the owner's yes, back up, apply 030 to production and merge (`docs/RELEASE_030.md`, step 2 on; an old backup must go first, the branch limit is full). After that: stand-ins, deadlines, reminders and reports.
 - **Open questions:** none for this phase.
 
+## Before that: mobile offline test fixed (27 Dec 2026)
+- **Branch:** `feat/phase-44-mobile-offline-test`, cut from `feat/phase-43-domain-seo` @ `bdef0b6` (`main` plus its release note). Not pushed, not merged. Test change only; no app or database change.
+- **Cause:** the Timetable opens on today, but the pretend school has Biology only on Tuesday and Friday, so the "offline" browser test failed on Sunday, Monday, Wednesday and Thursday. It now chooses Tuesday itself.
+- **Checked:** the old test with the phone set to each day of the week passes on Tuesday, Friday and Saturday only; the fixed one passes on all seven. Mobile browser tests 13 of 13, mobile unit tests and type check, lint, build, site 487 of 487.
+- **Exact next step:** the owner decides on pushing and merging. The sitemap still needs submitting in Google Search Console.
+- **Open questions:** as below.
+
 ## Before that: new domain and technical SEO (27 Dec 2026)
-- **Branch:** `feat/phase-43-domain-seo`, cut from `main` @ `d367762`. Not pushed, not deployed. No database change.
+- **Branch:** `feat/phase-43-domain-seo`, cut from `main` @ `d367762`. Merged to `main` with the owner's yes (`c11ffc0`, fast-forward, no pull request) and live on 27 Dec 2026. No database change.
 - **Done:** the public address is `SITE_URL` in `server/site.mjs` (https://www.gradepath.name.ng). `scripts/pages.mjs` writes each page's head, structured data, robots.txt and sitemap.xml for both the build and the local server; titles and descriptions are in `routes.js`, where `noindex: true` keeps a page out of search and the sitemap. An inner page's HTML now opens on that page instead of the home page. Link preview picture: `node scripts/brand.mjs --share`.
 - **Kept on the old address:** where the Windows and mobile apps reach the service (`school-box/src/cloud.js`, `mobile/scripts/build.mjs`, two workflows). Don't redirect `/api` on the old address while installed apps use it.
 - **Checked:** lint, build, site 487 of 487, 18 related School Box tests, 24 pages in Chromium with and without JavaScript. **Not checked:** the mobile build (its packages aren't installed here), the rest of the School Box tests, the installers.
 - **When Study Pal opens:** remove `noindex` from its line in `routes.js`.
-- **Exact next step:** the owner reviews, then pushes and merges.
+- **Known, not from this change:** the mobile browser test "offline" fails on `main` @ `d367762` too (`mobile/scripts/e2e.mjs:96`, waiting for "Biology"); the other 12 pass.
+- **Exact next step:** find out why the mobile "offline" test fails. The owner submits the sitemap in Google Search Console.
 - **Open questions:** when to send visitors from the old address to the new one. Work saved without an account stays in the browser under the old address.
 
 ## Before that: Windows apps 0.3.11 released (27 Dec 2026)

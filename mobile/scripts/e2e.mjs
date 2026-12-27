@@ -93,7 +93,7 @@ const journeys = {
     const f = await phone(); await f.signIn("bursar"); await f.tab("Academics"); await f.row("All students").click(); await f.row("Ada Obi").click(); await f.sees("Admission number"); return f;
   },
   async offline() {
-    const f = await phone(); await f.signIn("student"); await f.p.locator(".shortcut", { hasText: "Timetable" }).click(); await f.sees("Biology"); await f.back(); await f.p.locator(".shortcut", { hasText: "Results" }).click(); await f.row("First term").click(); await f.sees("Position"); await f.back(); await f.back();
+    const f = await phone(); await f.signIn("student"); await f.p.locator(".shortcut", { hasText: "Timetable" }).click(); await f.button("Tue", true).click(); await f.sees("Biology"); /* it opens on today, and Biology is on Tuesday and Friday */ await f.back(); await f.p.locator(".shortcut", { hasText: "Results" }).click(); await f.row("First term").click(); await f.sees("Position"); await f.back(); await f.back();
     await f.p.route("**/api/**", r => r.abort()); await f.p.reload(); await f.sees(/Ada$/); await f.p.locator(".shortcut", { hasText: "Results" }).click(); await f.row("First term").click(); await f.sees("Position"); await f.back(); await f.back(); await f.tab("Learn"); await f.row("Biology").click(); await f.p.locator("#main button.row").first().click(); await f.sees("Know by heart"); await f.back(); await f.back();
     await f.row("My courses").click(); await f.p.locator("#main").getByText(/No connection|Your subjects/).first().waitFor(); await f.p.screenshot({ path: "test-output/offline.png" }); return f;
   },
