@@ -3,16 +3,17 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: School Box 0.3.11, with the new design and the 7,045 bank questions (27 Dec 2026)
-- **Branch:** `feat/phase-42-question-bank-0.3.11`, in `.claude/worktrees/android`: `feat/phase-35-hard-questions`, `feat/phase-41-windows-0.3.10` (`2f36f71`) and `main` (`4ce21a6`, the School Box redesign) together. Not pushed, not merged, not released. No database change.
+- **Branch:** `feat/phase-42-question-bank-0.3.11`, in `.claude/worktrees/android`: `feat/phase-35-hard-questions`, `feat/phase-41-windows-0.3.10` (`2f36f71`) and `main` (`cad50a5`: the School Box redesign and 0.3.10) together. Merged to `main` on 27 Dec 2026 with the owner's yes; **not released** (no tag). No database change.
 - **Why:** the owner saw 2,970 questions in School Box 0.3.9. The eight question rounds since 25 Dec were only on `feat/phase-35-hard-questions`.
 - **Done:** School Box writes only new or changed questions when it starts (0.3 s for 7,199, from 4 to 5 s). Installer: `school-box/dist/GradePath School Box Setup 0.3.11.exe` (not in git). The first 0.3.11 build, with the old design, is in `school-box/dist/older/`.
 - **Checked:** lint and build clean; site 481 of 481; School Box 114 of 118 with the browser tests on, 3 window tests skipped in that run and passed separately (School management on the built app, the other two on the app from source). In the built app: a box made by 0.3.10 went from 2,970 to 7,197 questions, all marked not reviewed; the Question bank page shows the new design with no page errors.
 - **Known:** `startup.test.js` missed its 15-second limit in both full runs, once while running alone, then passed 3 of 3 (2.5 s, later about 6 s). Timing points to Windows being slow the first time it reads the packages (`express` took 6.4 s in a folder not read lately, 0.7 s after); not proven for that run.
 - **Not checked:** running the installer itself, or updating over an installed School Box. Browser tests used Playwright from `.claude/worktrees/upgrade` through `NODE_PATH`.
-- **Exact next step:** the owner tries the installer; then, with their yes, merge to `main` and release. Then round 9 of the bank.
+- **Before the merge, on the joined version:** lint, build, site 481 of 481, School Box 115 of 118 with 3 window tests skipped and none failing.
+- **Exact next step:** the owner tries the installer; then, with their yes, push the tag `school-box-v0.3.11`, which publishes both Windows apps. Then round 9 of the bank.
 
 ## Before that: hard questions towards the 20,000 (26 Dec 2026)
-- **Branch:** `feat/phase-35-hard-questions`, cut from `cabfb8a` (`feat/phase-33-android-download`), in `.claude/worktrees/android`. Not pushed, not merged, not live. No database change.
+- **Branch:** `feat/phase-35-hard-questions`, cut from `cabfb8a` (`feat/phase-33-android-download`), in `.claude/worktrees/android`. Merged to `main` with phase 42; every question is still a draft, so none is on the website. No database change.
 - **Goal (owner):** complete the bank, 800 in each of 25 subjects = 20,000, with more hard questions.
 - **Done, round 8:** 575 new questions, all hard: Islamic Studies 84, Economics 70, Geography 67, Physical and Health Education 65, Music 62, Biology 59, Commerce 58, Principles of Accounts 56, Chemistry 54. The bank now has 7,045 written (4,688 hard), 0 approved, 12,955 to write.
 - **Done, round 7:** 549 new questions, all hard: Mathematics 70, History 69, Agricultural Science 64, Biology 60, Chemistry 59, Home Economics 59, Principles of Accounts 58, Art 56, Literature in English 54.
