@@ -1,6 +1,6 @@
 /* The Approval Centre in School Box online: everything waiting for this person (results, money, leave, payroll and journals), what they
    asked for, and what they decided. Teachers also submit results here, and the approval steps are set under School setup. Every decision
-   goes to the part it belongs to, and the server checks it again. */
+   goes to the part it belongs to, and the server checks it again. The owner sets here how much each role may approve. */
 (function () {
   "use strict";
   const K = window.GradePathKit;
@@ -23,7 +23,7 @@
 
   function tabs({ school, info }) {
     const on = module => !info.modulesOff.includes(module), can = (...keys) => keys.some(key => info.permissions.includes(key)), wide = (...keys) => keys.some(key => info.wide.includes(key));
-    if (!info.approvals && !(on("finance") && can("finance.approve", "finance.expense", "finance.reverse", "finance.invoice")) && !(on("hr") && can("leave.manage")) && !(on("payroll") && wide("salary.approve", "salary.manage")) && !(on("accounting") && wide("ledger.approve", "ledger.post"))) return [];
+    if (!info.approvals && !(on("finance") && can("finance.approve", "finance.expense", "finance.reverse", "finance.invoice")) && !(on("hr") && can("leave.manage")) && !(on("payroll") && wide("salary.approve", "salary.manage")) && !(on("accounting") && wide("ledger.approve", "ledger.post")) && !(on("finance") && wide("finance.limits"))) return [];
     const api = (path, method, data) => call("/schools/" + school.id + "/" + path, method, data);
     manyCampuses = info.campuses.length > 1;
     return [{ id: "approvals", label: "Approval Centre", render: (panel, reload) => render(panel, reload, api, school, info) }];
@@ -32,9 +32,13 @@
   /* ---------- everything waiting ---------- */
   const small = text => text ? h("span", { className: "help ws-block" }, text) : "", days = n => plural(n, "working day");
   const KIND = { results: "Results", money: "Money", leave: "Leave", payroll: "Payroll", journals: "Journal" }, OUTCOME = { approve: "Approved", return: "Sent back" };
+  /* Where a money request stands under an approval limit. Also used on the Money page. */
+  const moneySteps = r => [r.waitingFor && small("Waiting for " + r.waitingFor + (r.steps.length > 1 ? " (step " + (r.step + 1) + " of " + r.steps.length + ")" : "")), ...(r.approvals || []).map(a => small("Approved by " + a.by + " as " + a.as + ", " + when(a.at))),
+    r.together && small(r.together.amount ? "Counted together with " + r.together.requests.join(", ") + ": " + money(r.together.amount) + " in all" : "Counted together with other recent requests about the same thing")].filter(Boolean);
+  const approved = r => r?.request?.waitingFor ? "Approved. It now goes to " + r.request.waitingFor + "." : "Approved.";
   /* What a decision needs to be made on, in plain words. */
   const about = i => i.kind === "results" ? [small(i.about), small("Step: " + i.stage + (i.steps > 1 ? " (" + (i.step + 1) + " of " + i.steps + ")" : ""))]
-    : i.kind === "money" ? [small([words(i.what), i.category, i.student, i.vendor, i.about, manyCampuses && i.campus].filter(Boolean).join(" · ")), small(i.reason)]
+    : i.kind === "money" ? [small([words(i.what), i.category, i.student, i.vendor, i.about, manyCampuses && i.campus].filter(Boolean).join(" · ")), small(i.reason), ...moneySteps(i)]
     : i.kind === "leave" ? [small(i.type + (i.paid ? "" : " (unpaid)") + ", " + date(i.startsOn) + (i.endsOn === i.startsOn ? "" : " to " + date(i.endsOn)) + ", " + days(i.days)), small(i.reason), i.can.approve && i.leftNow !== undefined ? small(i.leftNow - i.days < 0 ? days(i.days - i.leftNow) + " more than is left this year" : days(i.leftNow) + " left this year") : ""]
     : i.kind === "payroll" ? [small((i.extra ? "Extra payment, " : "") + i.people + (i.people === 1 ? " person" : " people") + ", take-home pay")]
     : [small(i.number + ", " + date(i.day) + (i.reverses ? ", reverses " + i.reverses : "")), ...i.lines.map(l => small(l.code + " " + l.name + ": " + (l.debit ? "debit " + money(l.debit) : "credit " + money(l.credit))))];
@@ -44,14 +48,15 @@
 
   let kindShown = "";
   async function render(panel, reload, api, school, info) {
-    const [centre, data] = await Promise.all([api("approval-centre"), info.approvals ? api("approvals").catch(error => { if (/current term/i.test(error.message)) return null; throw error; }) : null]);
+    const setsLimits = !info.modulesOff.includes("finance") && info.wide.includes("finance.limits");
+    const [centre, limits, data] = await Promise.all([api("approval-centre"), setsLimits ? api("approval-limits") : null, info.approvals ? api("approvals").catch(error => { if (/current term/i.test(error.message)) return null; throw error; }) : null]);
     const detail = h("div", {}), line = status(), again = ok => { if (ok) reload(); };
     const showResults = async id => { chosen = id; detail.replaceChildren(card(await api("approvals/" + id), reload, api)); };
     const open = work => button("Open", e => act(line, work, "", e.currentTarget).then(ok => ok && detail.scrollIntoView({ block: "nearest" })), "quiet");
     /* Marks and pay are only approved with the whole list in view. */
     const openItem = i => open(() => i.kind === "results" ? showResults(i.id) : window.GradePathPeople.runView(i.id, { api, school, reload }).then(view => detail.replaceChildren(view)));
     const reject = i => e => { const note = window.prompt("Why are you rejecting this?"); if (note) act(line, () => api(decidePath(i), "POST", { decision: "reject", note }), "Rejected.", e.currentTarget).then(again); };
-    const actions = i => ["results", "payroll"].includes(i.kind) ? [openItem(i)] : [button("Approve", e => act(line, () => api(decidePath(i), "POST", { decision: "approve" }), "Approved.", e.currentTarget).then(again), "primary"), button("Reject", reject(i))];
+    const actions = i => ["results", "payroll"].includes(i.kind) ? [openItem(i)] : [button("Approve", e => act(line, () => api(decidePath(i), "POST", { decision: "approve", ...(i.kind === "money" && { step: i.step }) }), approved, e.currentTarget).then(again), "primary"), button("Reject", reject(i))];
     const kinds = Object.keys(KIND).filter(k => centre.waiting.some(i => i.kind === k)); if (!kinds.includes(kindShown)) kindShown = "";
     const list = h("div", { className: "sb-cards" }), draw = () => list.replaceChildren(table([["Kind", i => tag(KIND[i.kind])], ["Request", what], ["Amount", amount, { num: 1 }], ["Asked by", i => [i.askedBy, small(when(i.askedAt))]], ["", actions]], centre.waiting.filter(i => !kindShown || i.kind === kindShown), { caption: "Waiting for you", empty: "Nothing is waiting for you." }));
     const pick = h("select", { onchange: () => { kindShown = pick.value; draw(); } }, [["", "Everything (" + centre.waiting.length + ")"], ...kinds.map(k => [k, KIND[k] + " (" + centre.waiting.filter(i => i.kind === k).length + ")"])].map(([value, text]) => h("option", { value, selected: value === kindShown }, text)));
@@ -65,6 +70,7 @@
     if (data) panel.append(...resultsPart(data, { api, reload, line, open: i => open(() => showResults(i.id)) }));
     else if (info.approvals) panel.append(h("p", { className: "notice" }, "Submitting results needs a current term. ", h("a", { href: "#terms" }, "Open Year and terms"), "."));
     if (centre.decided.length) panel.append(more("Your latest decisions", table([["Kind", d => tag(KIND[d.kind])], ["Request", d => [d.title, small(d.about)]], ["Decision", d => [OUTCOME[d.outcome] || words(d.outcome), small(d.note)]], ["When", d => when(d.at)]], centre.decided, { caption: "Your latest decisions" })));
+    if (limits) panel.append(limitsPart(limits, { api, reload, campuses: info.campuses.filter(c => c.status === "active") }));
     const back = data?.items.find(i => i.id === chosen) || centre.waiting.find(i => i.kind === "results" && i.id === chosen); // what was open stays open
     if (back) await showResults(back.id);
   }
@@ -93,6 +99,45 @@
     return box;
   }
 
+  /* ---------- how much each role may approve ---------- */
+  const upTo = (b, i) => b.upTo === null ? (i ? "Above that" : "Any amount") : "Up to " + money(b.upTo);
+  function limitsPart({ limits, roles, kinds, waiting }, { api, reload, campuses }) {
+    const line = status(), box = h("div", {}), save = v => api("approval-limits", "POST", v).then(r => { reload(); return r; });
+    const edit = l => { box.replaceChildren(limitEditor(l, { roles, kinds, campuses, save })); box.querySelector("select, input").focus(); };
+    const empty = [...new Set(limits.flatMap(l => l.bands.flatMap(b => b.roles)).filter(r => !r.holders).map(r => r.name))];
+    const part = more("Approval limits for money (" + (limits.length || "none") + ")", h("p", { className: "help" }, limits.length ? "Expenses, refunds, reversals, discounts and scholarships. The closest limit is used: one for the campus before one for the whole school, then one for that kind of request before one for every kind." : "No limits yet: anyone who can approve money can approve any amount. Set a limit to decide which role approves how much."),
+      waiting ? h("p", { className: "notice" }, plural(waiting, "request") + (waiting === 1 ? " is" : " are") + " already waiting. A change here applies only to requests sent after it.") : null,
+      empty.length ? h("p", { className: "notice" }, "Nobody has this role yet, so only the owner can approve its step: " + empty.join(", ") + ".") : null, line.el,
+      limits.length ? h("div", { className: "sb-cards" }, table([["For", l => [h("strong", {}, l.about), small(l.days ? "Requests within " + plural(l.days, "day") + " count together" : "Each request counts alone")]], ["Who approves", l => l.bands.map((b, i) => h("span", { className: "ws-block" }, upTo(b, i) + ": " + b.roles.map(r => r.name).join(", then ")))],
+        ["", l => [button("Change", () => edit(l), "quiet"), button("Remove", e => window.confirm("Remove this limit? New requests then follow the next closest limit, or need one approval of any amount if there is none.") && act(line, () => api("approval-limits/" + l.id + "/remove", "POST", {}), "Removed.", e.currentTarget).then(ok => ok && reload()), "quiet")]]], limits, { caption: "Approval limits" })) : null,
+      h("div", { className: "actions" }, button("Set a limit", () => edit(null))), box);
+    return part;
+  }
+  /* Amounts going up, and for each the roles that approve in turn. */
+  function limitEditor(limit, { roles, kinds, campuses, save }) {
+    const bands = limit ? limit.bands.map(b => ({ upTo: b.upTo === null ? "" : String(b.upTo / 100), roles: b.roles.map(r => r.id) })) : [{ upTo: "", roles: [""] }, { upTo: "", roles: [""] }];
+    const line = status(), list = h("div", {}), choose = (label, options, value, onchange) => h("label", { className: "field" }, label, h("select", { onchange: e => onchange(e.currentTarget.value) }, options.map(([v, text]) => h("option", { value: v, selected: v === value }, text))));
+    let kind = limit?.kind || "", campusId = limit?.campusId || "", days = limit ? limit.days : 7;
+    const redraw = find => { draw(); (find && list.querySelector(find))?.focus(); };
+    function draw() {
+      list.replaceChildren(...bands.map((b, i) => {
+        const last = i === bands.length - 1, name = last ? (i ? "Anything above that" : "Any amount") : "Amount " + (i + 1);
+        return h("fieldset", { className: "ws-box" }, h("legend", {}, name), h("div", { className: "fields ws-fields" },
+          last ? null : h("label", { className: "field" }, "Up to (₦)", h("input", { type: "text", inputMode: "decimal", maxLength: 16, value: b.upTo, id: "limit-amount-" + i, oninput: e => { b.upTo = e.currentTarget.value; } })),
+          b.roles.map((role, s) => choose(s ? "Then" : "Who approves", [["", s ? "No more steps" : "Choose a role"], ...roles.map(r => [r.id, r.name + (r.holders ? "" : " (nobody yet)")])], role, v => { if (s && !v) { b.roles.splice(s); redraw(); } else b.roles[s] = v; }))),
+          h("div", { className: "actions" }, b.roles.length < 4 ? button("Add a step", () => { b.roles.push(""); redraw("fieldset:nth-of-type(" + (i + 1) + ") label:last-of-type select"); }, "quiet") : null, last || bands.length < 2 ? null : button("Remove this amount", () => { bands.splice(i, 1); redraw("select"); }, "quiet")));
+      }));
+    }
+    draw();
+    const send = () => { if (bands.some(b => !b.roles[0])) throw new Error("Choose who approves each amount."); return save({ kind, campusId, days, bands: bands.map(b => ({ upTo: b.upTo, roles: b.roles.filter(Boolean) })) }); };
+    return h("section", { className: "ws-box", "aria-label": limit ? "Change a limit" : "Set a limit" }, h("h4", {}, limit ? limit.about : "Set a limit"),
+      limit ? null : h("div", { className: "fields ws-fields" }, choose("Kind of request", [["", "Every kind"], ...kinds.map(k => [k.id, k.name])], kind, v => { kind = v; }), campuses.length > 1 ? choose("Campus", [["", "Whole school"], ...campuses.map(c => [c.id, c.name])], campusId, v => { campusId = v; }) : null, h("p", { className: "help ws-wide" }, "If there is already a limit for the same kind and campus, this replaces it.")),
+      list, h("div", { className: "actions" }, button("Add an amount", () => { if (bands.length >= 6) { line.say("Six amounts at most.", "error"); return; } bands.splice(bands.length - 1, 0, { upTo: "", roles: [""] }); redraw("#limit-amount-" + (bands.length - 2)); }, "quiet")),
+      h("label", { className: "field ws-narrow" }, "Count requests together for (days)", h("input", { type: "number", min: 0, max: 90, value: days, oninput: e => { days = e.currentTarget.value; } }), h("span", { className: "help" }, "So one large amount can't pass as several small ones. Expenses count together for the same vendor, or the same person and category. The rest count together for the same student. 0 counts each request alone.")),
+      h("p", { className: "help" }, "Nobody approves their own request or approves twice. The owner can take any step. A scholarship given as a percentage takes the highest amount. For someone like a director, first create a role under Roles that can approve money."),
+      line.el, h("div", { className: "actions" }, button("Save limit", e => act(line, send, "Saved.", e.currentTarget), "primary")));
+  }
+
   /* ---------- the steps (School setup) ---------- */
   const WHO = [["results.review", "Anyone who can review results, like a head of department"], ["results.approve", "Anyone who can give final approval, like the principal"]];
   async function settingsPart(api, refresh, headTitle) {
@@ -104,5 +149,5 @@
         onsubmit: v => save([0, 1, 2, 3].filter(i => v["name" + i].trim()).map(i => ({ name: v["name" + i], permission: v["who" + i] }))) }))].filter(Boolean);
   }
 
-  window.GradePathApprovals = { tabs, submit, settingsPart, stateText };
+  window.GradePathApprovals = { tabs, submit, settingsPart, stateText, moneySteps, approved };
 })();
