@@ -8,7 +8,7 @@ let chromium = null;
 try { ({ chromium } = createRequire(import.meta.url)("playwright")); } catch { /* not installed: skip */ }
 
 test("staff page shell", { skip: !chromium && "Playwright not installed" }, async () => {
-  const box = createServer();
+  const box = createServer({ withQuestionPack: true });
   box.service.addStaff({ loginId: "ADM-1", pin: "135790", name: "Test Admin", role: "admin" });
   box.service.addStaff({ loginId: "INV-1", pin: "246813", name: "Test Invigilator", role: "invigilator" });
   box.service.importStudents(Array.from({ length: 60 }, (_, i) => ({ name: "Student " + String(i + 1).padStart(2, "0"), className: i % 2 ? "SS2" : "SS3" })));
@@ -36,6 +36,8 @@ test("staff page shell", { skip: !chromium && "Playwright not installed" }, asyn
     await signIn("ADM-1", "135790");
     assert.equal(await page.getAttribute("#login-pin", "type"), "password", "hidden again after signing in");
     assert.match(await page.textContent("#overview-stats"), /Students60/);
+    const bank = box.service.overview(), note = await page.textContent("#overview-stats .stat:last-child small");
+    assert.ok(bank.unreviewed > 1000); assert.equal(note, bank.unreviewed.toLocaleString() + " not reviewed by a teacher", "the bank is not called ready while no teacher has checked it");
 
     await page.click("#nav a[href='#/students']");
     await page.waitForSelector("#student-rows tr");

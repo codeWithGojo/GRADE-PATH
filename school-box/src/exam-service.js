@@ -528,7 +528,7 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
 
   function overview() {
     const list = allExams();
-    const people = listStudents();
+    const people = listStudents(), bank = subjectSummary();
     const averages = db.select({ examId: sessions.examId, score: sessions.score, maxScore: sessions.maxScore, submittedAt: sessions.submittedAt })
       .from(sessions).where(and(eq(sessions.schoolId, schoolId), eq(sessions.status, "submitted"))).all();
     const byExam = new Map();
@@ -543,7 +543,7 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
       .sort((a, b) => b.last - a.last).slice(0, 6);
     return {
       students: people.length, classes: new Set(people.map(row => row.className).filter(Boolean)).size,
-      questions: subjectSummary().reduce((sum, row) => sum + row.count, 0),
+      questions: bank.reduce((sum, row) => sum + row.count, 0), unreviewed: bank.reduce((sum, row) => sum + row.unreviewed, 0),
       exams: { draft: list.filter(e => e.status === "draft").length, open: list.filter(e => e.status === "open").length, closed: list.filter(e => e.status === "closed").length },
       papers: averages.length, ...health(), current: list.filter(exam => exam.status === "open"), performance, cloud: cloudCounts()
     };

@@ -228,7 +228,7 @@
       stat("Students", data.students, plural(data.classes, "class", "classes"), can("teach") ? "#/students" : ""),
       stat("Exams", data.exams.draft + data.exams.open + data.exams.closed, data.exams.draft + " draft, " + data.exams.open + " open, " + data.exams.closed + " closed", "#/exams"),
       stat("Papers submitted", data.papers, "across all exams"),
-      stat("Questions", data.questions, "ready to use", can("teach") ? "#/questions" : ""));
+      stat("Questions", data.questions, data.unreviewed ? data.unreviewed.toLocaleString() + " not reviewed by a teacher" : "ready to use", can("teach") ? "#/questions" : ""));
     $("overview-writing").textContent = data.writing.toLocaleString();
     $("overview-writing").parentElement.toggleAttribute("data-on", data.writing > 0);
     $("overview-writing-text").textContent = (data.writing === 1 ? "student" : "students") + " writing now · " + plural(data.online, "device") + " online";

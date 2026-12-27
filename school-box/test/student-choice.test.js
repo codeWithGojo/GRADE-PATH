@@ -101,6 +101,7 @@ test("the real box carries the syllabus question bank and says how much of it no
     assert.ok(row.unreviewed <= row.count);
   }
   assert.ok(summary.find(s => s.subject === "Use of English").count >= 60);
+  assert.equal(server.service.overview().unreviewed, summary.reduce((sum, row) => sum + row.unreviewed, 0), "the Overview gives the same number");
 });
 
 test("a question dropped from the pack leaves new exams but stays in exams already made", () => {
