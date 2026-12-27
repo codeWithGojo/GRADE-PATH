@@ -3,12 +3,13 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: new domain and technical SEO (27 Dec 2026)
-- **Branch:** `feat/phase-43-domain-seo`, cut from `main` @ `d367762`. Not pushed, not deployed. No database change.
+- **Branch:** `feat/phase-43-domain-seo`, cut from `main` @ `d367762`. Merged to `main` with the owner's yes (`c11ffc0`, fast-forward, no pull request) and live on 27 Dec 2026. No database change.
 - **Done:** the public address is `SITE_URL` in `server/site.mjs` (https://www.gradepath.name.ng). `scripts/pages.mjs` writes each page's head, structured data, robots.txt and sitemap.xml for both the build and the local server; titles and descriptions are in `routes.js`, where `noindex: true` keeps a page out of search and the sitemap. An inner page's HTML now opens on that page instead of the home page. Link preview picture: `node scripts/brand.mjs --share`.
 - **Kept on the old address:** where the Windows and mobile apps reach the service (`school-box/src/cloud.js`, `mobile/scripts/build.mjs`, two workflows). Don't redirect `/api` on the old address while installed apps use it.
 - **Checked:** lint, build, site 487 of 487, 18 related School Box tests, 24 pages in Chromium with and without JavaScript. **Not checked:** the mobile build (its packages aren't installed here), the rest of the School Box tests, the installers.
 - **When Study Pal opens:** remove `noindex` from its line in `routes.js`.
-- **Exact next step:** the owner reviews, then pushes and merges.
+- **Known, not from this change:** the mobile browser test "offline" fails on `main` @ `d367762` too (`mobile/scripts/e2e.mjs:96`, waiting for "Biology"); the other 12 pass.
+- **Exact next step:** find out why the mobile "offline" test fails. The owner submits the sitemap in Google Search Console.
 - **Open questions:** when to send visitors from the old address to the new one. Work saved without an account stays in the browser under the old address.
 
 ## Before that: Windows apps 0.3.11 released (27 Dec 2026)
