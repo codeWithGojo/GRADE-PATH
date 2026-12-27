@@ -2,7 +2,14 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: new domain and technical SEO (27 Dec 2026)
+## Latest checkpoint: mobile offline test fixed (27 Dec 2026)
+- **Branch:** `feat/phase-44-mobile-offline-test`, cut from `feat/phase-43-domain-seo` @ `bdef0b6` (`main` plus its release note). Not pushed, not merged. Test change only; no app or database change.
+- **Cause:** the Timetable opens on today, but the pretend school has Biology only on Tuesday and Friday, so the "offline" browser test failed on Sunday, Monday, Wednesday and Thursday. It now chooses Tuesday itself.
+- **Checked:** the old test with the phone set to each day of the week passes on Tuesday, Friday and Saturday only; the fixed one passes on all seven. Mobile browser tests 13 of 13, mobile unit tests and type check, lint, build, site 487 of 487.
+- **Exact next step:** the owner decides on pushing and merging. The sitemap still needs submitting in Google Search Console.
+- **Open questions:** as below.
+
+## Before that: new domain and technical SEO (27 Dec 2026)
 - **Branch:** `feat/phase-43-domain-seo`, cut from `main` @ `d367762`. Merged to `main` with the owner's yes (`c11ffc0`, fast-forward, no pull request) and live on 27 Dec 2026. No database change.
 - **Done:** the public address is `SITE_URL` in `server/site.mjs` (https://www.gradepath.name.ng). `scripts/pages.mjs` writes each page's head, structured data, robots.txt and sitemap.xml for both the build and the local server; titles and descriptions are in `routes.js`, where `noindex: true` keeps a page out of search and the sitemap. An inner page's HTML now opens on that page instead of the home page. Link preview picture: `node scripts/brand.mjs --share`.
 - **Kept on the old address:** where the Windows and mobile apps reach the service (`school-box/src/cloud.js`, `mobile/scripts/build.mjs`, two workflows). Don't redirect `/api` on the old address while installed apps use it.
