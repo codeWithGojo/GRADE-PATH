@@ -7,9 +7,9 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 
 | Item | Status | Where |
 |---|---|---|
-| Phase 42: School Box 0.3.11 with the new design, the 7,045 bank questions and a quicker start | Merged to `main` 27 Dec 2026; **not released** | `GradePath-Question-Bank/reports/tracker.md` |
+| Phase 42: School Box 0.3.11 with the new design, the 7,045 bank questions and a quicker start | Released 27 Dec 2026 (0.3.11) and merged to `main` | `GradePath-Question-Bank/reports/tracker.md` |
 | Phase 41: Windows apps 0.3.10, with quick Stop and shared-computer answers fixed | Released 27 Dec 2026 (0.3.10) and merged to `main` | `PROGRESS.md` |
-| Phase 35: School Box apps redesigned, with springs on Motion | Merged to `main` and live on the website since 27 Dec 2026; in the Windows apps from 0.3.11 (not released yet) | `DESIGN.md`, `docs/MOTION.md` |
+| Phase 35: School Box apps redesigned, with springs on Motion | Merged to `main` and live on the website since 27 Dec 2026; in the Windows apps from 0.3.11 | `DESIGN.md`, `docs/MOTION.md` |
 | Phase 39: daily locked copy outside Neon, daily plan reminders | Merged to `main` 26 Dec 2026; **not running** until the owner sets it up | `docs/DATABASE_BACKUP_AND_RECOVERY.md` |
 | Phase 38: put an exam backup back from the School Box window | Built and tested on `feat/phase-38-exam-restore`; merged to `main` 26 Dec 2026, released in 0.3.10 | `docs/CBT_RELIABILITY_AND_INTEGRATIONS.md` |
 | Phase 37: exam answers kept safe in School Box | Built and tested on `feat/phase-37-exam-safety`; merged to `main` 26 Dec 2026, released in 0.3.10 | `docs/CBT_RELIABILITY_AND_INTEGRATIONS.md` |
