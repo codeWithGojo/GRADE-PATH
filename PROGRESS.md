@@ -2,7 +2,17 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: School Box 0.3.11, with the new design and the 7,045 bank questions (27 Dec 2026)
+## Latest checkpoint: Windows apps 0.3.11 built and tested as packaged apps (27 Dec 2026)
+- **Branch:** `feat/phase-42-windows-0.3.11`, in `.claude/worktrees/audit`: `main` (`068144d`) plus test changes only. Not pushed, not merged, **not released** (no tag). No database change.
+- **Done:** both installers built from this branch: `school-box/dist/GradePath School Box Setup 0.3.11.exe` and `school-box/dist-student/GradePath-Student-Setup-0.3.11.exe` (not in git). They hold the same app code as the build in `.claude/worktrees/android`.
+- **Fixed:** the real-window tests shared fixed ports, so anything else on port 3917 made them time out waiting for "running". Each run now has its own. That reproduces the unexplained 0.3.10 timeout exactly, but what held the port that time wasn't seen.
+- **Checked:** lint, build, site 481 of 481; School Box 115 of 118, and the 3 skipped by default passed with real windows (two of them on the packaged app). In the packaged app an exam half written in 0.3.10 went on, kept its answer and was submitted, 5 of 5. The packaged student app opens.
+- **Known, also in 0.3.10:** the School Box window counts papers every 3 seconds, so for up to 3 seconds Stop can ask about a paper just submitted, or not ask about one just started. Answers are saved either way.
+- **Not checked:** running the installers, updating an installed copy, a real exam hall.
+- **Exact next step:** the owner tries the installer. With their yes: merge this branch to `main`, then push the tag `school-box-v0.3.11`, which publishes both apps.
+- **Open questions:** should schools get the bank questions before a teacher has reviewed them? All are marked not reviewed.
+
+## Before that: School Box 0.3.11, with the new design and the 7,045 bank questions (27 Dec 2026)
 - **Branch:** `feat/phase-42-question-bank-0.3.11`, in `.claude/worktrees/android`: `feat/phase-35-hard-questions`, `feat/phase-41-windows-0.3.10` (`2f36f71`) and `main` (`cad50a5`: the School Box redesign and 0.3.10) together. Merged to `main` on 27 Dec 2026 with the owner's yes; **not released** (no tag). No database change.
 - **Why:** the owner saw 2,970 questions in School Box 0.3.9. The eight question rounds since 25 Dec were only on `feat/phase-35-hard-questions`.
 - **Done:** School Box writes only new or changed questions when it starts (0.3 s for 7,199, from 4 to 5 s). Installer: `school-box/dist/GradePath School Box Setup 0.3.11.exe` (not in git). The first 0.3.11 build, with the old design, is in `school-box/dist/older/`.
