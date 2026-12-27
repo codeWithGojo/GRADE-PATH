@@ -8,11 +8,11 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Item | Status | Where |
 |---|---|---|
 | Phase 42: School Box 0.3.11 with the new design, the 7,045 bank questions and a quicker start | Built and tested on `feat/phase-42-question-bank-0.3.11`; not merged, not released | `GradePath-Question-Bank/reports/tracker.md` |
-| Phase 35: School Box apps redesigned, with springs on Motion | Merged to `main` 26 Dec 2026; in the 0.3.11 test build, not released | `DESIGN.md`, `docs/MOTION.md` |
-| Phase 41: Windows apps 0.3.10, with quick Stop and shared-computer answers fixed | Built and tested on `feat/phase-41-windows-0.3.10`; not merged, **not released** | `PROGRESS.md` |
+| Phase 41: Windows apps 0.3.10, with quick Stop and shared-computer answers fixed | Released 27 Dec 2026 (0.3.10) and merged to `main` | `PROGRESS.md` |
+| Phase 35: School Box apps redesigned, with springs on Motion | Merged to `main`; not in Windows apps 0.3.10, so it needs the next version | `DESIGN.md`, `docs/MOTION.md` |
 | Phase 39: daily locked copy outside Neon, daily plan reminders | Merged to `main` 26 Dec 2026; **not running** until the owner sets it up | `docs/DATABASE_BACKUP_AND_RECOVERY.md` |
-| Phase 38: put an exam backup back from the School Box window | Built and tested on `feat/phase-38-exam-restore`; merged to `main` 26 Dec 2026, not released | `docs/CBT_RELIABILITY_AND_INTEGRATIONS.md` |
-| Phase 37: exam answers kept safe in School Box | Built and tested on `feat/phase-37-exam-safety`; merged to `main` 26 Dec 2026, not released | `docs/CBT_RELIABILITY_AND_INTEGRATIONS.md` |
+| Phase 38: put an exam backup back from the School Box window | Built and tested on `feat/phase-38-exam-restore`; merged to `main` 26 Dec 2026, released in 0.3.10 | `docs/CBT_RELIABILITY_AND_INTEGRATIONS.md` |
+| Phase 37: exam answers kept safe in School Box | Built and tested on `feat/phase-37-exam-safety`; merged to `main` 26 Dec 2026, released in 0.3.10 | `docs/CBT_RELIABILITY_AND_INTEGRATIONS.md` |
 | Phase 36: GradePath 3.0 audit | Done on `feat/phase-36-audit`; merged to `main` 26 Dec 2026 | `docs/GRADEPATH_3_AUDIT.md` |
 | Phase 34: home page leads with students until schools can sign up | Merged to `main` 26 Dec 2026; not yet in the Windows apps | `docs/LANDING_SECTIONS.md` |
 | Phase 40: final year projects lead to Dev Boyz | Merged to `main` 26 Dec 2026 | `projects.js` |
