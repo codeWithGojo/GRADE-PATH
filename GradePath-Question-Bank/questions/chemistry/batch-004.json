@@ -1,0 +1,1090 @@
+{
+ "subject": "Chemistry",
+ "batch": 4,
+ "passages": {},
+ "questions": [
+  {
+   "id": "CHM-2-0015",
+   "subject": "Chemistry",
+   "topic_code": "CHM-2",
+   "topic": "Chemical combination",
+   "subtopic": "Limiting reagent",
+   "question": "6.5 g of zinc is added to 100 cm³ of 1.0 mol dm⁻³ hydrochloric acid. What volume of hydrogen is formed at s.t.p.? [Zn = 65, molar volume at s.t.p. = 22.4 dm³]",
+   "options": {
+    "A": "2.24 dm³",
+    "B": "4.48 dm³",
+    "C": "1.12 dm³",
+    "D": "0.56 dm³"
+   },
+   "correct_answer": "C",
+   "explanation": "There is 0.1 mol of zinc but only 0.1 mol of acid, and each mole of zinc needs 2 mol of acid. The acid runs out and gives 0.05 mol of hydrogen, which is 1.12 dm³.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a gas volume from a limiting reagent",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Combination (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.1/2*22.4"
+   }
+  },
+  {
+   "id": "CHM-2-0016",
+   "subject": "Chemistry",
+   "topic_code": "CHM-2",
+   "topic": "Chemical combination",
+   "subtopic": "Analysis of mixtures",
+   "question": "2.0 g of a mixture of sodium chloride and anhydrous sodium trioxocarbonate(IV) needs 20 cm³ of 1.0 mol dm⁻³ hydrochloric acid for complete neutralization. Find the percentage of sodium trioxocarbonate(IV). [Na₂CO₃ = 106]",
+   "options": {
+    "A": "47%",
+    "B": "53%",
+    "C": "27%",
+    "D": "94%"
+   },
+   "correct_answer": "B",
+   "explanation": "0.02 mol of acid neutralizes 0.01 mol of Na₂CO₃, which is 1.06 g. As a percentage of 2.0 g this is 53%. Sodium chloride does not react with the acid.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the composition of a mixture by titration",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Combination (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.02/2*106/2*100"
+   }
+  },
+  {
+   "id": "CHM-2-0017",
+   "subject": "Chemistry",
+   "topic_code": "CHM-2",
+   "topic": "Chemical combination",
+   "subtopic": "Gay-Lussac's law",
+   "question": "What volume of air, containing 20% oxygen by volume, is needed to burn 50 cm³ of propane, C₃H₈, completely?",
+   "options": {
+    "A": "250 cm³",
+    "B": "750 cm³",
+    "C": "1,250 cm³",
+    "D": "1,000 cm³"
+   },
+   "correct_answer": "C",
+   "explanation": "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O, so 250 cm³ of oxygen is needed. Oxygen is one fifth of the air, so 5 × 250 = 1,250 cm³ of air is needed.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a volume of air for combustion",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Combination (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "50*5/0.2"
+   }
+  },
+  {
+   "id": "CHM-2-0018",
+   "subject": "Chemistry",
+   "topic_code": "CHM-2",
+   "topic": "Chemical combination",
+   "subtopic": "The mole",
+   "question": "How many oxygen atoms are there in 4.9 g of tetraoxosulphate(VI) acid? [H₂SO₄ = 98, Avogadro's number = $6.02 \\times 10^{23}$]",
+   "options": {
+    "A": "$3.01 \\times 10^{22}$",
+    "B": "$6.02 \\times 10^{23}$",
+    "C": "$1.20 \\times 10^{23}$",
+    "D": "$2.41 \\times 10^{24}$"
+   },
+   "correct_answer": "C",
+   "explanation": "4.9 g is 0.05 mol of the acid. Each molecule has 4 oxygen atoms, so there are 0.05 × 4 × 6.02 × 10²³ = 1.20 × 10²³ atoms.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Count atoms in a sample",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Combination (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.05*4*6.02e23"
+   }
+  },
+  {
+   "id": "CHM-3-0012",
+   "subject": "Chemistry",
+   "topic_code": "CHM-3",
+   "topic": "Kinetic theory of matter and gas laws",
+   "subtopic": "Ideal gas equation",
+   "question": "Find the density of carbon(IV) oxide at 27 °C and 2.0 atm. [CO₂ = 44, R = 0.082 dm³ atm K⁻¹ mol⁻¹]",
+   "options": {
+    "A": "3.58 g dm⁻³",
+    "B": "1.79 g dm⁻³",
+    "C": "1.96 g dm⁻³",
+    "D": "39.7 g dm⁻³"
+   },
+   "correct_answer": "A",
+   "explanation": "Density = PM/(RT) = 2.0 × 44 ÷ (0.082 × 300) = 3.58 g dm⁻³. The value 1.96 g dm⁻³ is the density at s.t.p.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the density of a gas",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Kinetic Theory of Matter and Gas Laws (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2*44/(0.082*300)"
+   }
+  },
+  {
+   "id": "CHM-3-0013",
+   "subject": "Chemistry",
+   "topic_code": "CHM-3",
+   "topic": "Kinetic theory of matter and gas laws",
+   "subtopic": "Real gases",
+   "question": "A real gas differs most from an ideal gas at",
+   "options": {
+    "A": "low pressure and high temperature",
+    "B": "low pressure and low temperature",
+    "C": "high pressure and low temperature",
+    "D": "high pressure and high temperature"
+   },
+   "correct_answer": "C",
+   "explanation": "At high pressure the molecules take up a noticeable part of the volume, and at low temperature they move slowly enough for their attractions to matter. The ideal model leaves out these two facts.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "State when a gas departs from ideal behaviour",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Kinetic Theory of Matter and Gas Laws (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-4-0021",
+   "subject": "Chemistry",
+   "topic_code": "CHM-4",
+   "topic": "Atomic structure and bonding",
+   "subtopic": "Quantum numbers",
+   "question": "Which set of values of the quantum numbers n, l and m is not possible for an electron?",
+   "options": {
+    "A": "n = 3, l = 2, m = -2",
+    "B": "n = 2, l = 1, m = -1",
+    "C": "n = 4, l = 0, m = 0",
+    "D": "n = 2, l = 2, m = 0"
+   },
+   "correct_answer": "D",
+   "explanation": "The value of l can only run from 0 to n - 1. For n = 2 it can be 0 or 1, so l = 2 is impossible. There is no 2d orbital.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Recognize an impossible set of quantum numbers",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Atomic Structure and Bonding (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-4-0022",
+   "subject": "Chemistry",
+   "topic_code": "CHM-4",
+   "topic": "Atomic structure and bonding",
+   "subtopic": "Hydrogen bonding",
+   "question": "In which list are the hydrogen halides arranged in order of increasing boiling point?",
+   "options": {
+    "A": "HCl, HBr, HI, HF",
+    "B": "HF, HCl, HBr, HI",
+    "C": "HI, HBr, HCl, HF",
+    "D": "HCl, HF, HBr, HI"
+   },
+   "correct_answer": "A",
+   "explanation": "From HCl to HI the van der Waals forces grow with the number of electrons. Hydrogen fluoride is out of line because of the strong hydrogen bonds between its molecules, so it boils highest.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Explain an order of boiling points",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Atomic Structure and Bonding (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-4-0023",
+   "subject": "Chemistry",
+   "topic_code": "CHM-4",
+   "topic": "Atomic structure and bonding",
+   "subtopic": "Ionic radii",
+   "question": "The ions O²⁻, F⁻, Na⁺ and Al³⁺ have the same number of electrons. Which has the smallest radius?",
+   "options": {
+    "A": "Na⁺",
+    "B": "F⁻",
+    "C": "Al³⁺",
+    "D": "O²⁻"
+   },
+   "correct_answer": "C",
+   "explanation": "Each ion has 10 electrons. Aluminium has the most protons, 13, so it pulls the same number of electrons in most strongly and is the smallest.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare ions with the same electrons",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Atomic Structure and Bonding (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-6-0005",
+   "subject": "Chemistry",
+   "topic_code": "CHM-6",
+   "topic": "Water",
+   "subtopic": "Hardness of water",
+   "question": "Temporarily hard water contains 0.162 g of calcium hydrogentrioxocarbonate(IV) in each dm³. What mass of calcium hydroxide softens 500 dm³ of it? [Ca(HCO₃)₂ = 162, Ca(OH)₂ = 74]",
+   "options": {
+    "A": "18.5 g",
+    "B": "37 g",
+    "C": "81 g",
+    "D": "74 g"
+   },
+   "correct_answer": "B",
+   "explanation": "500 dm³ contains 81 g, or 0.5 mol, of the salt. Ca(HCO₃)₂ + Ca(OH)₂ → 2CaCO₃ + 2H₂O, so 0.5 mol of lime is needed, which is 37 g.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the lime needed to soften water",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Water (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "500*0.162/162*74"
+   }
+  },
+  {
+   "id": "CHM-7-0007",
+   "subject": "Chemistry",
+   "topic_code": "CHM-7",
+   "topic": "Solubility",
+   "subtopic": "Solubility",
+   "question": "25 cm³ of a saturated solution of potassium trioxonitrate(V) left 5.05 g of the dry salt on evaporation. Find its solubility in mol dm⁻³. [KNO₃ = 101]",
+   "options": {
+    "A": "0.5",
+    "B": "0.05",
+    "C": "2.0",
+    "D": "5.0"
+   },
+   "correct_answer": "C",
+   "explanation": "5.05 g is 0.05 mol of the salt. In 1 dm³ there would be 0.05 × 1,000/25 = 2.0 mol.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a solubility from a saturated solution",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Solubility (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "5.05/101/0.025"
+   }
+  },
+  {
+   "id": "CHM-9-0012",
+   "subject": "Chemistry",
+   "topic_code": "CHM-9",
+   "topic": "Acids, bases and salts",
+   "subtopic": "Volumetric analysis",
+   "question": "0.45 g of a dibasic acid is exactly neutralized by 100 cm³ of 0.10 mol dm⁻³ sodium hydroxide. Find the relative molecular mass of the acid.",
+   "options": {
+    "A": "90",
+    "B": "45",
+    "C": "180",
+    "D": "22.5"
+   },
+   "correct_answer": "A",
+   "explanation": "0.01 mol of sodium hydroxide is used. A dibasic acid needs 2 mol of alkali per mole, so there is 0.005 mol of acid and its molar mass is 0.45 ÷ 0.005 = 90.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a molar mass by titration",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Acids, Bases and Salts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.45/(0.1*0.1/2)"
+   }
+  },
+  {
+   "id": "CHM-9-0013",
+   "subject": "Chemistry",
+   "topic_code": "CHM-9",
+   "topic": "Acids, bases and salts",
+   "subtopic": "pH",
+   "question": "10 cm³ of hydrochloric acid of pH 1 is diluted with water to 1 dm³. Find the pH of the new solution.",
+   "options": {
+    "A": "2",
+    "B": "3",
+    "C": "1.1",
+    "D": "10"
+   },
+   "correct_answer": "B",
+   "explanation": "The acid is diluted 100 times, so the concentration of hydrogen ions falls from 10⁻¹ to 10⁻³ mol dm⁻³. The pH rises by 2 to 3.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the pH after dilution",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Acids, Bases and Salts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "-log10(0.1*10/1000)"
+   }
+  },
+  {
+   "id": "CHM-9-0014",
+   "subject": "Chemistry",
+   "topic_code": "CHM-9",
+   "topic": "Acids, bases and salts",
+   "subtopic": "Hydrolysis of salts",
+   "question": "Equal volumes of 0.1 mol dm⁻³ ethanoic acid and 0.1 mol dm⁻³ sodium hydroxide are mixed. The solution formed is slightly alkaline because",
+   "options": {
+    "A": "some of the sodium hydroxide is left over",
+    "B": "ethanoate ions take hydrogen ions from water",
+    "C": "sodium ions react with water to give an alkali",
+    "D": "ethanoic acid does not react completely with alkalis"
+   },
+   "correct_answer": "B",
+   "explanation": "The amounts are equal, so nothing is left over. Ethanoate is the ion of a weak acid. It takes hydrogen ions from water and leaves an excess of hydroxide ions.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Predict the pH of a salt solution",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Acids, Bases and Salts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-10-0008",
+   "subject": "Chemistry",
+   "topic_code": "CHM-10",
+   "topic": "Oxidation and reduction",
+   "subtopic": "Oxidation numbers",
+   "question": "When iodine is titrated with sodium thiosulphate, S₂O₃²⁻ becomes S₄O₆²⁻. The average oxidation number of sulphur changes from",
+   "options": {
+    "A": "+2 to +3",
+    "B": "+4 to +5",
+    "C": "+2.5 to +2",
+    "D": "+2 to +2.5"
+   },
+   "correct_answer": "D",
+   "explanation": "In S₂O₃²⁻, 2x - 6 = -2 gives x = +2. In S₄O₆²⁻, 4x - 12 = -2 gives x = +2.5. The rise shows that the ion is oxidized by the iodine.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Follow a change in oxidation number",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Oxidation and Reduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-10-0009",
+   "subject": "Chemistry",
+   "topic_code": "CHM-10",
+   "topic": "Oxidation and reduction",
+   "subtopic": "Redox equations",
+   "question": "How many moles of iron(II) ions are oxidized by one mole of potassium heptaoxodichromate(VI) in acid solution?",
+   "options": {
+    "A": "5",
+    "B": "3",
+    "C": "6",
+    "D": "2"
+   },
+   "correct_answer": "C",
+   "explanation": "Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O. Each of the two chromium atoms gains 3 electrons, and each Fe²⁺ gives one, so 6 mol are oxidized.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Use the half-equations of a redox reaction",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Oxidation and Reduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2*(6-3)"
+   }
+  },
+  {
+   "id": "CHM-11-0010",
+   "subject": "Chemistry",
+   "topic_code": "CHM-11",
+   "topic": "Electrolysis",
+   "subtopic": "Faraday's second law",
+   "question": "The same quantity of electricity deposits 2.16 g of silver and 0.347 g of a metal M of relative atomic mass 52. Find the charge number of the ion of M. [Ag = 108]",
+   "options": {
+    "A": "1",
+    "B": "2",
+    "C": "6",
+    "D": "3"
+   },
+   "correct_answer": "D",
+   "explanation": "2.16 g of silver needs 0.02 mol of electrons. 0.347 g of M is 0.00667 mol, and 0.02 ÷ 0.00667 = 3, so the ion is M³⁺.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the charge on an ion",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Electrolysis (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(2.16/108)/(0.347/52)"
+   }
+  },
+  {
+   "id": "CHM-11-0011",
+   "subject": "Chemistry",
+   "topic_code": "CHM-11",
+   "topic": "Electrolysis",
+   "subtopic": "Electrolysis of brine",
+   "question": "During the electrolysis of concentrated sodium chloride solution with graphite electrodes, the solution becomes alkaline because",
+   "options": {
+    "A": "sodium metal formed at the cathode reacts with the graphite",
+    "B": "hydrogen and chlorine are given off, leaving sodium and hydroxide ions",
+    "C": "oxygen given off at the anode dissolves in the water",
+    "D": "chlorine reacts with water to form an alkali"
+   },
+   "correct_answer": "B",
+   "explanation": "Hydrogen ions are discharged at the cathode and chloride ions at the anode. Sodium and hydroxide ions are left behind, so sodium hydroxide builds up in the solution.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Explain a change in the electrolyte",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Electrolysis (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-11-0012",
+   "subject": "Chemistry",
+   "topic_code": "CHM-11",
+   "topic": "Electrolysis",
+   "subtopic": "Electrochemical cells",
+   "question": "The standard electrode potentials of Zn²⁺/Zn and Ag⁺/Ag are -0.76 V and +0.80 V. Find the e.m.f. of a cell made from the two electrodes.",
+   "options": {
+    "A": "0.04 V",
+    "B": "1.56 V",
+    "C": "2.36 V",
+    "D": "0.84 V"
+   },
+   "correct_answer": "B",
+   "explanation": "E = E(cathode) - E(anode) = 0.80 - (-0.76) = 1.56 V. The electrode potential is not multiplied when the silver equation is doubled, so 2.36 V is wrong.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the e.m.f. of a cell",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Electrolysis (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.80+0.76"
+   }
+  },
+  {
+   "id": "CHM-12-0008",
+   "subject": "Chemistry",
+   "topic_code": "CHM-12",
+   "topic": "Energy changes",
+   "subtopic": "Bond energies",
+   "question": "The bond energies of H-H, Cl-Cl and H-Cl are 436, 242 and 431 kJ mol⁻¹. Find the enthalpy change for H₂ + Cl₂ → 2HCl.",
+   "options": {
+    "A": "+184 kJ",
+    "B": "-92 kJ",
+    "C": "+247 kJ",
+    "D": "-184 kJ"
+   },
+   "correct_answer": "D",
+   "explanation": "Breaking bonds takes in 436 + 242 = 678 kJ and forming two H-Cl bonds gives out 862 kJ. The change is 678 - 862 = -184 kJ, so the reaction is exothermic.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate an enthalpy change from bond energies",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Energy Changes (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "436+242-2*431"
+   }
+  },
+  {
+   "id": "CHM-12-0009",
+   "subject": "Chemistry",
+   "topic_code": "CHM-12",
+   "topic": "Energy changes",
+   "subtopic": "Hess's law",
+   "question": "C + O₂ → CO₂, ΔH = -394 kJ; CO + ½O₂ → CO₂, ΔH = -283 kJ. Find the enthalpy change for C + ½O₂ → CO.",
+   "options": {
+    "A": "-677 kJ",
+    "B": "-111 kJ",
+    "C": "+111 kJ",
+    "D": "-339 kJ"
+   },
+   "correct_answer": "B",
+   "explanation": "Subtracting the second equation from the first leaves C + ½O₂ → CO. The enthalpy change is -394 - (-283) = -111 kJ.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Apply Hess's law",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Energy Changes (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "-394+283"
+   }
+  },
+  {
+   "id": "CHM-12-0010",
+   "subject": "Chemistry",
+   "topic_code": "CHM-12",
+   "topic": "Energy changes",
+   "subtopic": "Enthalpy of combustion",
+   "question": "Burning 0.46 g of ethanol raised the temperature of 200 g of water by 12 °C. Find the enthalpy of combustion of ethanol from these figures. [C₂H₅OH = 46, specific heat capacity of water = 4.2 J g⁻¹ K⁻¹]",
+   "options": {
+    "A": "-10.1 kJ mol⁻¹",
+    "B": "-504 kJ mol⁻¹",
+    "C": "-2,016 kJ mol⁻¹",
+    "D": "-1,008 kJ mol⁻¹"
+   },
+   "correct_answer": "D",
+   "explanation": "The water gains 200 × 4.2 × 12 = 10,080 J from 0.01 mol of ethanol, so a mole gives 1,008 kJ. The true value is larger because much heat is lost to the air.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find an enthalpy of combustion by experiment",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Energy Changes (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "-200*4.2*12/0.01/1000"
+   }
+  },
+  {
+   "id": "CHM-13-0006",
+   "subject": "Chemistry",
+   "topic_code": "CHM-13",
+   "topic": "Rates of chemical reaction",
+   "subtopic": "Rate laws",
+   "question": "The rate of a reaction is proportional to [A]²[B]. If the concentration of A is doubled and that of B is halved, the rate is multiplied by",
+   "options": {
+    "A": "4",
+    "B": "1",
+    "C": "8",
+    "D": "2"
+   },
+   "correct_answer": "D",
+   "explanation": "Doubling A multiplies the rate by 2² = 4, and halving B multiplies it by ½. The overall effect is 4 × ½ = 2.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Use a rate law",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Rates of Chemical Reaction (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2**2*0.5"
+   }
+  },
+  {
+   "id": "CHM-13-0007",
+   "subject": "Chemistry",
+   "topic_code": "CHM-13",
+   "topic": "Rates of chemical reaction",
+   "subtopic": "Surface area",
+   "question": "Granulated zinc in excess dilute acid is replaced by the same mass of zinc powder, with nothing else changed. A graph of volume of hydrogen against time now shows",
+   "options": {
+    "A": "a larger final volume, reached sooner",
+    "B": "the same final volume, reached later",
+    "C": "a smaller final volume, reached sooner",
+    "D": "the same final volume, reached sooner"
+   },
+   "correct_answer": "D",
+   "explanation": "The powder has a greater surface, so the reaction is faster and the graph is steeper at first. The mass of zinc is the same, so the total volume of hydrogen does not change.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Predict the effect of particle size",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Rates of Chemical Reaction (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-14-0006",
+   "subject": "Chemistry",
+   "topic_code": "CHM-14",
+   "topic": "Chemical equilibria",
+   "subtopic": "Equilibrium constant",
+   "question": "1.0 mol of hydrogen and 1.0 mol of iodine were heated in a 1 dm³ vessel. At equilibrium there was 1.6 mol of hydrogen iodide. Find the equilibrium constant for H₂ + I₂ ⇌ 2HI.",
+   "options": {
+    "A": "64",
+    "B": "8",
+    "C": "40",
+    "D": "16"
+   },
+   "correct_answer": "A",
+   "explanation": "Forming 1.6 mol of HI uses 0.8 mol of each element, leaving 0.2 mol of each. K = 1.6² ÷ (0.2 × 0.2) = 64.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate an equilibrium constant",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Equilibra (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1.6**2/(0.2*0.2)"
+   }
+  },
+  {
+   "id": "CHM-14-0007",
+   "subject": "Chemistry",
+   "topic_code": "CHM-14",
+   "topic": "Chemical equilibria",
+   "subtopic": "Equilibrium constant",
+   "question": "Which change alters the value of the equilibrium constant of a gaseous reaction?",
+   "options": {
+    "A": "Raising the temperature",
+    "B": "Raising the pressure",
+    "C": "Adding a catalyst",
+    "D": "Adding more of a reactant"
+   },
+   "correct_answer": "A",
+   "explanation": "Pressure and concentration can move the position of equilibrium, but the constant stays the same. A catalyst changes only the rates. Only a change of temperature alters the constant.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "State what changes an equilibrium constant",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Equilibra (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-15-0014",
+   "subject": "Chemistry",
+   "topic_code": "CHM-15",
+   "topic": "Non-metals and their compounds",
+   "subtopic": "Chlorine",
+   "question": "The products formed when chlorine is passed into hot, concentrated sodium hydroxide are water, sodium chloride and",
+   "options": {
+    "A": "sodium oxochlorate(I)",
+    "B": "sodium trioxochlorate(V)",
+    "C": "sodium tetraoxochlorate(VII)",
+    "D": "sodium hydride"
+   },
+   "correct_answer": "B",
+   "explanation": "3Cl₂ + 6NaOH → 5NaCl + NaClO₃ + 3H₂O when hot and concentrated. The oxochlorate(I), used as bleach, forms with cold dilute alkali.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "State the products of chlorine with hot alkali",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Non-metals and Their Compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-15-0015",
+   "subject": "Chemistry",
+   "topic_code": "CHM-15",
+   "topic": "Non-metals and their compounds",
+   "subtopic": "Contact process",
+   "question": "In the Contact process, sulphur(VI) oxide is dissolved in concentrated tetraoxosulphate(VI) acid instead of water because with water it",
+   "options": {
+    "A": "forms an acid mist that is hard to collect",
+    "B": "does not react at room temperature",
+    "C": "is reduced to sulphur(IV) oxide",
+    "D": "poisons the catalyst used"
+   },
+   "correct_answer": "A",
+   "explanation": "The reaction with water gives out so much heat that the acid boils into a fine mist. Dissolving the gas in the acid gives oleum, which is then safely diluted.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain a step in the Contact process",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Non-metals and Their Compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-16-0010",
+   "subject": "Chemistry",
+   "topic_code": "CHM-16",
+   "topic": "Metals and their compounds",
+   "subtopic": "Activity series",
+   "question": "Metal P displaces metal Q from a solution of its salt. Metal R displaces P from a solution of its salt. Q has no reaction with dilute acids. In order of increasing reactivity the metals are",
+   "options": {
+    "A": "R, P, Q",
+    "B": "Q, P, R",
+    "C": "P, Q, R",
+    "D": "Q, R, P"
+   },
+   "correct_answer": "B",
+   "explanation": "A metal displaces a less reactive one, so P is above Q and R is above P. Q is the least reactive, which agrees with its lack of reaction with dilute acids.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Deduce an order of reactivity",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Metals and their compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-16-0011",
+   "subject": "Chemistry",
+   "topic_code": "CHM-16",
+   "topic": "Metals and their compounds",
+   "subtopic": "Corrosion",
+   "question": "A galvanized iron sheet does not rust even where the zinc coating is scratched, mainly because",
+   "options": {
+    "A": "zinc gives up electrons more readily than iron",
+    "B": "zinc oxide spreads over the bare iron",
+    "C": "iron cannot react with oxygen near zinc",
+    "D": "zinc conducts electricity better than iron"
+   },
+   "correct_answer": "A",
+   "explanation": "Zinc is higher than iron in the activity series. It loses electrons and corrodes first, so the iron stays unchanged. A tin coating does the opposite once it is scratched.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain protection by a more reactive metal",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Metals and their compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0023",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Formula of a hydrocarbon",
+   "question": "0.1 mol of a hydrocarbon burns completely to give 8.96 dm³ of carbon(IV) oxide at s.t.p. and 7.2 g of water. The hydrocarbon is [H₂O = 18, molar volume at s.t.p. = 22.4 dm³]",
+   "options": {
+    "A": "C₄H₈",
+    "B": "C₄H₁₀",
+    "C": "C₃H₆",
+    "D": "C₂H₄"
+   },
+   "correct_answer": "A",
+   "explanation": "8.96 dm³ is 0.4 mol of CO₂, so each molecule has 4 carbon atoms. 7.2 g is 0.4 mol of water, which holds 0.8 mol of hydrogen atoms, so there are 8 hydrogen atoms.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a formula from combustion products",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0024",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Isomerism",
+   "question": "How many structural isomers have the molecular formula C₃H₆Cl₂?",
+   "options": {
+    "A": "3",
+    "B": "5",
+    "C": "4",
+    "D": "2"
+   },
+   "correct_answer": "C",
+   "explanation": "The chlorine atoms can be on carbons 1 and 1, 1 and 2, 1 and 3, or 2 and 2. That gives four structural isomers.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Count the isomers of a halogen compound",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0025",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Alkanoates",
+   "question": "A sweet-smelling liquid of formula C₃H₆O₂ is boiled with sodium hydroxide solution and gives sodium ethanoate and methanol. The liquid is",
+   "options": {
+    "A": "ethyl methanoate",
+    "B": "propanoic acid",
+    "C": "methyl propanoate",
+    "D": "methyl ethanoate"
+   },
+   "correct_answer": "D",
+   "explanation": "The acid part is ethanoate and the alkanol is methanol, so the ester is methyl ethanoate. Ethyl methanoate has the same formula but would give sodium methanoate and ethanol.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify an ester from its hydrolysis products",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0026",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Alkynes",
+   "question": "Which reagent distinguishes but-1-yne from but-2-yne?",
+   "options": {
+    "A": "Bromine in tetrachloromethane",
+    "B": "Ammoniacal silver trioxonitrate(V)",
+    "C": "Acidified potassium tetraoxomanganate(VII)",
+    "D": "Hydrogen with a nickel catalyst"
+   },
+   "correct_answer": "B",
+   "explanation": "Only an alkyne with its triple bond at the end of the chain has a hydrogen atom that silver can replace, giving a white precipitate. The other reagents react with any triple bond.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish between two alkynes",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0027",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Fermentation",
+   "question": "What is the greatest mass of ethanol that can be obtained by fermenting 90 g of glucose? [C₆H₁₂O₆ = 180, C₂H₅OH = 46]",
+   "options": {
+    "A": "46 g",
+    "B": "92 g",
+    "C": "23 g",
+    "D": "44 g"
+   },
+   "correct_answer": "A",
+   "explanation": "C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂. 90 g is 0.5 mol of glucose, which gives 1 mol of ethanol, or 46 g. The 44 g is the mass of the carbon(IV) oxide.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a yield of ethanol",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "90/180*2*46"
+   }
+  },
+  {
+   "id": "CHM-17-0028",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Polymers",
+   "question": "A sample of polyethene has an average relative molecular mass of 56,000. About how many ethene units are in each chain? [C = 12, H = 1]",
+   "options": {
+    "A": "2,000",
+    "B": "1,000",
+    "C": "4,000",
+    "D": "3,500"
+   },
+   "correct_answer": "A",
+   "explanation": "Each ethene unit, C₂H₄, has a mass of 28, and nothing is lost when they join. The number of units is 56,000 ÷ 28 = 2,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the number of units in a polymer",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "56000/28"
+   }
+  },
+  {
+   "id": "CHM-17-0029",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Alkanols",
+   "question": "Which of these alkanols is not readily oxidized by acidified potassium heptaoxodichromate(VI)?",
+   "options": {
+    "A": "Butan-1-ol",
+    "B": "Butan-2-ol",
+    "C": "2-methylpropan-2-ol",
+    "D": "2-methylpropan-1-ol"
+   },
+   "correct_answer": "C",
+   "explanation": "In a tertiary alkanol the carbon that carries the -OH group has no hydrogen atom to lose. Primary alkanols give alkanals and secondary ones give alkanones.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare the oxidation of alkanols",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0030",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Addition reactions",
+   "question": "The main product of the reaction between propene and hydrogen bromide is",
+   "options": {
+    "A": "1-bromopropane",
+    "B": "1,2-dibromopropane",
+    "C": "3-bromopropene",
+    "D": "2-bromopropane"
+   },
+   "correct_answer": "D",
+   "explanation": "By Markovnikov's rule, hydrogen joins the carbon of the double bond that already has more hydrogen atoms. The bromine therefore goes to the middle carbon.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Predict the main product of an addition",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

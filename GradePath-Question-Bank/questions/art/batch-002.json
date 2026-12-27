@@ -1,0 +1,1439 @@
+{
+ "subject": "Art",
+ "batch": 2,
+ "passages": {},
+ "questions": [
+  {
+   "id": "ART-A1-0004",
+   "subject": "Art",
+   "topic_code": "ART-A1",
+   "topic": "Classification of art",
+   "subtopic": "Classification of art",
+   "question": "Which list contains only works of the fine arts in their usual sense?",
+   "options": {
+    "A": "Oil painting, stone carving, pencil drawing",
+    "B": "Textile print, clay pot, leather bag",
+    "C": "Poster, oil painting, school crest",
+    "D": "Drama, dance, poetry"
+   },
+   "correct_answer": "A",
+   "explanation": "Fine art is made mainly for beauty and expression. Pots, bags, textiles and posters serve a practical purpose and belong to applied art, and drama and dance are performing arts.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Classify works of art",
+   "syllabus_reference": "JAMB 2027 Art syllabus: CLASSIFICATION OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A2-0007",
+   "subject": "Art",
+   "topic_code": "ART-A2",
+   "topic": "Elements and principles of art",
+   "subtopic": "Colour",
+   "question": "Mixing a primary colour with the secondary colour next to it on the wheel gives a tertiary colour. Which mixture gives one?",
+   "options": {
+    "A": "Red and yellow",
+    "B": "Blue and red",
+    "C": "Orange and blue",
+    "D": "Red and orange"
+   },
+   "correct_answer": "D",
+   "explanation": "Red with orange gives red-orange. Red with yellow, and blue with red, give secondary colours, while orange and blue are opposites and give a dull brown or grey.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify tertiary colours",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ELEMENTS AND PRINCIPLES OF (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A2-0008",
+   "subject": "Art",
+   "topic_code": "ART-A2",
+   "topic": "Elements and principles of art",
+   "subtopic": "Colour",
+   "question": "An artist adds black to pure red. The result, compared with the pure colour, is",
+   "options": {
+    "A": "a shade of lower value",
+    "B": "a tint of higher value",
+    "C": "a complementary hue",
+    "D": "a purer red of higher intensity"
+   },
+   "correct_answer": "A",
+   "explanation": "Value is the lightness or darkness of a colour. Black lowers it and gives a shade, and white raises it and gives a tint. Neither makes the colour purer.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish between tint, tone and shade",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ELEMENTS AND PRINCIPLES OF (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A2-0009",
+   "subject": "Art",
+   "topic_code": "ART-A2",
+   "topic": "Elements and principles of art",
+   "subtopic": "Colour harmony",
+   "question": "A textile designer uses yellow, yellow-green and green for a pattern. The colour scheme is",
+   "options": {
+    "A": "complementary",
+    "B": "triadic",
+    "C": "monochromatic",
+    "D": "analogous"
+   },
+   "correct_answer": "D",
+   "explanation": "These colours lie next to one another on the colour wheel, so they blend quietly. A monochromatic scheme uses tints and shades of only one colour.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify an analogous colour scheme",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ELEMENTS AND PRINCIPLES OF (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A2-0010",
+   "subject": "Art",
+   "topic_code": "ART-A2",
+   "topic": "Elements and principles of art",
+   "subtopic": "Principles of design",
+   "question": "In a figure drawing the head is one third of the height of an adult body, so the figure looks like a small child. The principle that has been missed is",
+   "options": {
+    "A": "rhythm",
+    "B": "variety",
+    "C": "texture",
+    "D": "proportion"
+   },
+   "correct_answer": "D",
+   "explanation": "Proportion is the relation of the size of the parts to one another and to the whole. An adult is usually drawn about seven and a half heads tall. Texture is an element, not a principle.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish between proportion and balance",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ELEMENTS AND PRINCIPLES OF (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A2-0011",
+   "subject": "Art",
+   "topic_code": "ART-A2",
+   "topic": "Elements and principles of art",
+   "subtopic": "Elements of design",
+   "question": "A painter uses fine brush strokes to make a smooth canvas look like rough tree bark. The texture is",
+   "options": {
+    "A": "tactile",
+    "B": "visual",
+    "C": "natural",
+    "D": "accidental"
+   },
+   "correct_answer": "B",
+   "explanation": "It is seen but cannot be felt, so it is visual or implied texture. Tactile texture can be felt with the fingers, as in a rough pot.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish between actual and implied texture",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ELEMENTS AND PRINCIPLES OF (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A2-0012",
+   "subject": "Art",
+   "topic_code": "ART-A2",
+   "topic": "Elements and principles of art",
+   "subtopic": "Figure drawing",
+   "question": "An artist draws an adult figure 45 cm tall by the rule of seven and a half heads. How long should the head be?",
+   "options": {
+    "A": "7.5 cm",
+    "B": "5 cm",
+    "C": "9 cm",
+    "D": "6 cm"
+   },
+   "correct_answer": "D",
+   "explanation": "The height is divided by the number of heads: 45 ÷ 7.5 = 6 cm. The same unit is then used to place the chest, waist and knees.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate proportions of a figure",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ELEMENTS AND PRINCIPLES OF (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "45/7.5"
+   }
+  },
+  {
+   "id": "ART-A3-0005",
+   "subject": "Art",
+   "topic_code": "ART-A3",
+   "topic": "Art terms",
+   "subtopic": "Art terms",
+   "question": "A sculptor makes a panel in which the figures stand out more than half of their thickness from the background but are still joined to it. This is",
+   "options": {
+    "A": "low relief",
+    "B": "sculpture in the round",
+    "C": "intaglio",
+    "D": "high relief"
+   },
+   "correct_answer": "D",
+   "explanation": "In low, or bas, relief the figures stand out only a little. Sculpture in the round is free on all sides, and intaglio is cut below the surface.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish between terms of sculpture",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART TERMS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A3-0006",
+   "subject": "Art",
+   "topic_code": "ART-A3",
+   "topic": "Art terms",
+   "subtopic": "Art terms",
+   "question": "A painter lays oil colour on so thickly that the marks of the knife stand out on the canvas. The technique is",
+   "options": {
+    "A": "impasto",
+    "B": "glazing",
+    "C": "sfumato",
+    "D": "wash"
+   },
+   "correct_answer": "A",
+   "explanation": "Glazing uses thin, clear layers, sfumato is a soft blending of edges, and a wash is thin colour in much water.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a painting technique",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART TERMS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A3-0007",
+   "subject": "Art",
+   "topic_code": "ART-A3",
+   "topic": "Art terms",
+   "subtopic": "Art terms",
+   "question": "A picture made by fixing small pieces of coloured glass or stone in cement is a",
+   "options": {
+    "A": "collage",
+    "B": "montage",
+    "C": "fresco",
+    "D": "mosaic"
+   },
+   "correct_answer": "D",
+   "explanation": "A collage is made by pasting paper, cloth and other materials, and a montage joins photographs. A fresco is painted on wet plaster.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish between collage and mosaic",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART TERMS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A3-0008",
+   "subject": "Art",
+   "topic_code": "ART-A3",
+   "topic": "Art terms",
+   "subtopic": "Art terms",
+   "question": "An artist draws the outline of a hand without looking at the paper and follows the edge slowly with the eye. The exercise is",
+   "options": {
+    "A": "cross-hatching",
+    "B": "blind contour drawing",
+    "C": "stippling",
+    "D": "technical drawing"
+   },
+   "correct_answer": "B",
+   "explanation": "It trains the eye and the hand to work together. Cross-hatching and stippling are ways of shading with lines and dots.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a type of drawing",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART TERMS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B1-0007",
+   "subject": "Art",
+   "topic_code": "ART-B1",
+   "topic": "Historical dimensions of art",
+   "subtopic": "Prehistoric art",
+   "question": "The Venus of Willendorf is a small figure of a woman with very large breasts and hips and no face. Many scholars link these features with",
+   "options": {
+    "A": "royal power",
+    "B": "fertility",
+    "C": "war",
+    "D": "trade"
+   },
+   "correct_answer": "B",
+   "explanation": "The parts that concern childbirth are made large, and the rest is left out. The figure dates from the Old Stone Age, so the purpose can only be inferred.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret prehistoric art",
+   "syllabus_reference": "JAMB 2027 Art syllabus: HISTORICAL DIMENSIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B1-0008",
+   "subject": "Art",
+   "topic_code": "ART-B1",
+   "topic": "Historical dimensions of art",
+   "subtopic": "Egyptian art",
+   "question": "In a wall painting from ancient Egypt, the Pharaoh is drawn much larger than the servants beside him mainly because",
+   "options": {
+    "A": "he stood nearer to the artist",
+    "B": "the servants were children",
+    "C": "size showed importance",
+    "D": "linear perspective made him larger"
+   },
+   "correct_answer": "C",
+   "explanation": "This is called hierarchical scale. Egyptian artists did not use perspective to show distance, so size had a social meaning.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain a rule of Egyptian art",
+   "syllabus_reference": "JAMB 2027 Art syllabus: HISTORICAL DIMENSIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B1-0009",
+   "subject": "Art",
+   "topic_code": "ART-B1",
+   "topic": "Historical dimensions of art",
+   "subtopic": "Greek art",
+   "question": "Which is the correct order of these periods of Greek art?",
+   "options": {
+    "A": "Classical, Archaic, Hellenistic",
+    "B": "Hellenistic, Classical, Archaic",
+    "C": "Archaic, Classical, Hellenistic",
+    "D": "Archaic, Hellenistic, Classical"
+   },
+   "correct_answer": "C",
+   "explanation": "Archaic figures were stiff, with a fixed smile. Classical figures were calm and ideal, and Hellenistic ones showed strong movement and feeling.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Order the periods of Greek art",
+   "syllabus_reference": "JAMB 2027 Art syllabus: HISTORICAL DIMENSIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B1-0010",
+   "subject": "Art",
+   "topic_code": "ART-B1",
+   "topic": "Historical dimensions of art",
+   "subtopic": "Gothic art",
+   "question": "Which group of features marks a Gothic cathedral?",
+   "options": {
+    "A": "Pointed arches, flying buttresses, stained glass",
+    "B": "Round arches, thick walls, small windows",
+    "C": "Domes, minarets, geometric tiles",
+    "D": "Flat roofs, steel frames, glass walls"
+   },
+   "correct_answer": "A",
+   "explanation": "Buttresses carry the thrust of the roof, so the walls could be opened for large windows. Round arches with thick walls belong to the Romanesque style.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify features of Gothic architecture",
+   "syllabus_reference": "JAMB 2027 Art syllabus: HISTORICAL DIMENSIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B1-0011",
+   "subject": "Art",
+   "topic_code": "ART-B1",
+   "topic": "Historical dimensions of art",
+   "subtopic": "Renaissance art",
+   "question": "The ceiling of the Sistine Chapel in Rome was painted by",
+   "options": {
+    "A": "Michelangelo",
+    "B": "Raphael",
+    "C": "Donatello",
+    "D": "Titian"
+   },
+   "correct_answer": "A",
+   "explanation": "He painted it between 1508 and 1512, although he thought of himself chiefly as a sculptor. Raphael painted \"The School of Athens\" in the same palace.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Match an artist with a work",
+   "syllabus_reference": "JAMB 2027 Art syllabus: HISTORICAL DIMENSIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B1-0012",
+   "subject": "Art",
+   "topic_code": "ART-B1",
+   "topic": "Historical dimensions of art",
+   "subtopic": "Modern art movements",
+   "question": "A painting shows melting clocks lying in an empty dream-like landscape. It belongs to",
+   "options": {
+    "A": "Impressionism",
+    "B": "Surrealism",
+    "C": "Pop Art",
+    "D": "Realism"
+   },
+   "correct_answer": "B",
+   "explanation": "Surrealists such as Salvador Dali drew on dreams and the unconscious mind. Pop Art used images of advertising and everyday goods.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish between modern art movements",
+   "syllabus_reference": "JAMB 2027 Art syllabus: HISTORICAL DIMENSIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B1-0013",
+   "subject": "Art",
+   "topic_code": "ART-B1",
+   "topic": "Historical dimensions of art",
+   "subtopic": "Modern art movements",
+   "question": "Around 1907 Picasso painted faces with sharp planes and simplified features. These changes are widely linked with his interest in",
+   "options": {
+    "A": "Chinese ink landscapes",
+    "B": "Roman portrait busts",
+    "C": "African masks",
+    "D": "Indian miniatures"
+   },
+   "correct_answer": "C",
+   "explanation": "He saw African and Iberian sculpture in Paris before finishing \"Les Demoiselles d'Avignon\". The bold, simplified forms helped to open the way to Cubism.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Explain African influence on modern art",
+   "syllabus_reference": "JAMB 2027 Art syllabus: HISTORICAL DIMENSIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B2-0005",
+   "subject": "Art",
+   "topic_code": "ART-B2",
+   "topic": "Traditional African art",
+   "subtopic": "Traditional African art",
+   "question": "The head is often carved large in traditional African figures mainly because it was regarded as",
+   "options": {
+    "A": "the seat of wisdom and character",
+    "B": "the easiest part to carve",
+    "C": "the lightest part of the wood",
+    "D": "a mark of European influence"
+   },
+   "correct_answer": "A",
+   "explanation": "Size was used to show meaning and not to copy nature. Among the Yoruba, ori, the head, is linked with a person's destiny.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain a feature of African sculpture",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL AFRICAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B2-0006",
+   "subject": "Art",
+   "topic_code": "ART-B2",
+   "topic": "Traditional African art",
+   "subtopic": "Traditional African art",
+   "question": "The Bambara, Dogon and Senufo, who are known for wood carving, live mainly in",
+   "options": {
+    "A": "Kenya and Tanzania",
+    "B": "Mali and the Ivory Coast area",
+    "C": "South Africa and Lesotho",
+    "D": "Egypt and the Sudan"
+   },
+   "correct_answer": "B",
+   "explanation": "They belong to the savanna of West Africa. The Dogon live along the Bandiagara cliffs in Mali.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Match a style with its people",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL AFRICAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B2-0007",
+   "subject": "Art",
+   "topic_code": "ART-B2",
+   "topic": "Traditional African art",
+   "subtopic": "Traditional African art",
+   "question": "The small cast brass figures used by the Asante were made mainly for",
+   "options": {
+    "A": "decorating doors",
+    "B": "holding palm oil",
+    "C": "weighing gold dust",
+    "D": "printing cloth"
+   },
+   "correct_answer": "C",
+   "explanation": "Gold dust served as money, and each weight balanced a fixed amount. Many weights stood for proverbs, so they were useful and meaningful.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify the use of a weight",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL AFRICAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B3-0007",
+   "subject": "Art",
+   "topic_code": "ART-B3",
+   "topic": "Traditional Nigerian art",
+   "subtopic": "Nok art",
+   "question": "A terracotta head has triangular eyes with pierced pupils and an elaborate hairstyle. It most likely belongs to",
+   "options": {
+    "A": "Nok",
+    "B": "Ife",
+    "C": "Benin",
+    "D": "Igbo-Ukwu"
+   },
+   "correct_answer": "A",
+   "explanation": "Pierced eyes, nostrils and mouth and a cylinder or cone shape mark the Nok style. Ife heads are much closer to nature and often have fine lines on the face.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Recognize features of Nok sculpture",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL NIGERIAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B3-0008",
+   "subject": "Art",
+   "topic_code": "ART-B3",
+   "topic": "Traditional Nigerian art",
+   "subtopic": "Igbo-Ukwu art",
+   "question": "The richly dressed burial and the vessels found at Igbo-Ukwu are generally taken as evidence of",
+   "options": {
+    "A": "a camp of European traders",
+    "B": "a school for painters",
+    "C": "a person of high religious or political rank",
+    "D": "an oil-producing community"
+   },
+   "correct_answer": "C",
+   "explanation": "The dead person sat with beads, a crown and a staff, and the vessels were finely cast. Objects of this kind show wealth and special skill in about the ninth century.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Identify the finds at Igbo-Ukwu",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL NIGERIAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B3-0009",
+   "subject": "Art",
+   "topic_code": "ART-B3",
+   "topic": "Traditional Nigerian art",
+   "subtopic": "Benin art",
+   "question": "On many Benin plaques the Oba is shown in the centre and larger than his attendants, and his legs may take the form of mudfish. The mudfish stand for",
+   "options": {
+    "A": "his trade in dried fish",
+    "B": "his illness in old age",
+    "C": "his defeat in war",
+    "D": "his link with the world of spirits and the sea"
+   },
+   "correct_answer": "D",
+   "explanation": "The mudfish can live in water and on land, so it stood for the power of the Oba in the two worlds of men and spirits. His size shows his rank.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Explain a feature of Benin plaques",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL NIGERIAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B3-0010",
+   "subject": "Art",
+   "topic_code": "ART-B3",
+   "topic": "Traditional Nigerian art",
+   "subtopic": "Casting",
+   "question": "Which order is followed in casting bronze by the lost-wax method?",
+   "options": {
+    "A": "Clay mould, pouring of metal, wax model, melting out of wax",
+    "B": "Pouring of metal, wax model, clay mould, melting out of wax",
+    "C": "Wax model, clay mould, melting out of wax, pouring of metal",
+    "D": "Wax model, pouring of metal, clay mould, melting out of wax"
+   },
+   "correct_answer": "C",
+   "explanation": "The model in wax is covered with clay and heated so that the wax runs out. Molten metal fills the space, and the mould is broken to free the work, so each cast is unique.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Order the steps of the lost-wax process",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL NIGERIAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B4-0004",
+   "subject": "Art",
+   "topic_code": "ART-B4",
+   "topic": "Nigerian crafts",
+   "subtopic": "Nigerian crafts",
+   "question": "Adire eleko differs from adire oniko because in adire eleko the design is made with",
+   "options": {
+    "A": "tied raffia",
+    "B": "starch paste",
+    "C": "coloured threads",
+    "D": "a wooden loom"
+   },
+   "correct_answer": "B",
+   "explanation": "Cassava starch is painted or stencilled on the cloth and keeps the dye out. In adire oniko the cloth is tied before it is dyed.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish between textile crafts",
+   "syllabus_reference": "JAMB 2027 Art syllabus: NIGERIAN CRAFTS (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B4-0005",
+   "subject": "Art",
+   "topic_code": "ART-B4",
+   "topic": "Nigerian crafts",
+   "subtopic": "Nigerian crafts",
+   "question": "Which pair of a craft and a Nigerian town is correct?",
+   "options": {
+    "A": "Akwete: weaving",
+    "B": "Abuja (Suleja): glass beads",
+    "C": "Bida: tie-dye with indigo pits",
+    "D": "Kano: bronze casting"
+   },
+   "correct_answer": "A",
+   "explanation": "Akwete in Abia State is famous for its cloth woven by women. Suleja is known for pottery, Bida for glass and brass, and Kano for its dye pits.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a craft with its centre",
+   "syllabus_reference": "JAMB 2027 Art syllabus: NIGERIAN CRAFTS (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B4-0006",
+   "subject": "Art",
+   "topic_code": "ART-B4",
+   "topic": "Nigerian crafts",
+   "subtopic": "Weaving",
+   "question": "In weaving, the threads that are stretched along the length of the loom are the",
+   "options": {
+    "A": "weft",
+    "B": "selvedge",
+    "C": "heddle",
+    "D": "warp"
+   },
+   "correct_answer": "D",
+   "explanation": "The weft is passed over and under the warp from side to side. The selvedge is the firm edge of the cloth, and the heddle is a part of the loom that lifts the warp threads.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Distinguish between parts of a woven cloth",
+   "syllabus_reference": "JAMB 2027 Art syllabus: NIGERIAN CRAFTS (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B5-0007",
+   "subject": "Art",
+   "topic_code": "ART-B5",
+   "topic": "Contemporary Nigerian arts and artists",
+   "subtopic": "Contemporary Nigerian artists",
+   "question": "Which pair of an artist and the work for which the artist is known is correct?",
+   "options": {
+    "A": "Ladi Kwali: oil painting",
+    "B": "Bruce Onobrakpeya: printmaking",
+    "C": "Susanne Wenger: photography",
+    "D": "Lamidi Fakeye: pottery"
+   },
+   "correct_answer": "B",
+   "explanation": "Onobrakpeya developed deep etching and plastography. Ladi Kwali was a potter, Susanne Wenger worked on the shrines of Osogbo, and Fakeye was a wood carver.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a Nigerian artist with a medium",
+   "syllabus_reference": "JAMB 2027 Art syllabus: DEVELOPMENT IN CONTEMPORARY (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B5-0008",
+   "subject": "Art",
+   "topic_code": "ART-B5",
+   "topic": "Contemporary Nigerian arts and artists",
+   "subtopic": "Art schools and workshops",
+   "question": "Artists of the Osogbo workshops of the 1960s, such as Twins Seven-Seven, differed from those trained at Zaria because they",
+   "options": {
+    "A": "copied European old masters",
+    "B": "worked only in marble",
+    "C": "learnt in short informal workshops",
+    "D": "were all from Northern Nigeria"
+   },
+   "correct_answer": "C",
+   "explanation": "Ulli Beier and Georgina Beier encouraged people without formal art training to work freely. Their pictures draw on Yoruba stories and imagination.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the character of the Osogbo school",
+   "syllabus_reference": "JAMB 2027 Art syllabus: DEVELOPMENT IN CONTEMPORARY (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B5-0009",
+   "subject": "Art",
+   "topic_code": "ART-B5",
+   "topic": "Contemporary Nigerian arts and artists",
+   "subtopic": "Contemporary Nigerian artists",
+   "question": "The potter whose portrait appears on the ₦20 note, and who was trained at the Abuja Pottery Centre, is",
+   "options": {
+    "A": "Nike Okundaye",
+    "B": "Clara Etso Ugbodaga-Ngu",
+    "C": "Afi Ekong",
+    "D": "Ladi Kwali"
+   },
+   "correct_answer": "D",
+   "explanation": "She worked with Michael Cardew and joined traditional forms with glazed stoneware. Nike Okundaye is known for adire and textile art.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Identify a female pioneer",
+   "syllabus_reference": "JAMB 2027 Art syllabus: DEVELOPMENT IN CONTEMPORARY (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B5-0010",
+   "subject": "Art",
+   "topic_code": "ART-B5",
+   "topic": "Contemporary Nigerian arts and artists",
+   "subtopic": "Festivals and museums",
+   "question": "Visitors are often forbidden to use flash when taking pictures of old textiles and paintings in a museum mainly because strong light",
+   "options": {
+    "A": "melts the varnish at once",
+    "B": "cracks the glass of the cases",
+    "C": "draws dust to the surface",
+    "D": "can fade colours over time"
+   },
+   "correct_answer": "D",
+   "explanation": "Light brings about slow chemical changes in dyes and pigments. For the same reason, such works are shown in dim rooms.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Judge the purpose of a museum rule",
+   "syllabus_reference": "JAMB 2027 Art syllabus: DEVELOPMENT IN CONTEMPORARY (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C1-0007",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Perspective",
+   "question": "A student draws a building from one corner, so that its two visible sides go back to left and right. The drawing needs",
+   "options": {
+    "A": "two vanishing points",
+    "B": "one vanishing point",
+    "C": "no vanishing point",
+    "D": "a vanishing point below the ground"
+   },
+   "correct_answer": "A",
+   "explanation": "In angular perspective, each set of side lines runs to its own point on the eye level. One point is enough when the front of the object faces the viewer.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish between types of perspective",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C1-0008",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Perspective",
+   "question": "In a picture the tops of tables and cups are clearly seen as wide ellipses. The eye level of the artist must have been",
+   "options": {
+    "A": "below the objects",
+    "B": "exactly level with their tops",
+    "C": "above the objects",
+    "D": "behind the objects"
+   },
+   "correct_answer": "C",
+   "explanation": "We see the upper surface of a thing only when we look down on it. At eye level, the top of a cup would look like a straight line.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret the position of the eye level",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C1-0009",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Printmaking",
+   "question": "A two-colour lino print is made by the reduction method from one block. After the light colour is printed on all the sheets, the artist should next",
+   "options": {
+    "A": "wash the light colour off the sheets",
+    "B": "cut away the parts that are to stay light",
+    "C": "print the dark colour on a new block",
+    "D": "glue back the pieces cut earlier"
+   },
+   "correct_answer": "B",
+   "explanation": "The areas removed cannot take the second ink, so the light colour shows there. The same block is then inked with the darker colour. The block is destroyed as the work goes on.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Work out the order of printing colours",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C1-0010",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Printmaking",
+   "question": "Ink is pushed with a squeegee through a mesh on which some areas are blocked. The printing process is",
+   "options": {
+    "A": "lithography",
+    "B": "etching",
+    "C": "serigraphy",
+    "D": "woodcut"
+   },
+   "correct_answer": "C",
+   "explanation": "Serigraphy is screen printing, and it is widely used for T-shirts and posters. Lithography depends on the fact that oil and water do not mix.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish between printing processes",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C1-0011",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Pottery",
+   "question": "A student makes a square clay box from flat pieces rolled to an even thickness. The method is",
+   "options": {
+    "A": "coiling",
+    "B": "slab building",
+    "C": "pinching",
+    "D": "throwing"
+   },
+   "correct_answer": "B",
+   "explanation": "Slabs are cut and joined with slip. Coiling uses ropes of clay, pinching starts from a ball, and throwing needs a wheel and gives round forms.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose a method of making pots",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C1-0012",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Pottery",
+   "question": "A clay loses 12% of its length in drying and firing. How long must a tile be made if it is to measure 22 cm after firing?",
+   "options": {
+    "A": "24.64 cm",
+    "B": "25 cm",
+    "C": "19.36 cm",
+    "D": "34 cm"
+   },
+   "correct_answer": "B",
+   "explanation": "The finished length is 88% of the wet length, so the wet length is 22 ÷ 0.88 = 25 cm. Adding 12% of 22 cm gives a tile that ends up too small.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the shrinkage of clay",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "22/0.88"
+   }
+  },
+  {
+   "id": "ART-C1-0013",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Lettering",
+   "question": "Letters that have small strokes at the ends of their main lines are called",
+   "options": {
+    "A": "serif",
+    "B": "sans serif",
+    "C": "script",
+    "D": "block shadow"
+   },
+   "correct_answer": "A",
+   "explanation": "Roman letters are of this kind. \"Sans serif\" means without such strokes, and script letters look like joined handwriting.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Distinguish between styles of lettering",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C1-0014",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Enlargement",
+   "question": "A drawing 12 cm by 18 cm is enlarged by the grid method for a wall panel 2.4 m wide, the width being the shorter side. What is the height of the enlarged picture?",
+   "options": {
+    "A": "3.6 m",
+    "B": "1.6 m",
+    "C": "2.46 m",
+    "D": "4.32 m"
+   },
+   "correct_answer": "A",
+   "explanation": "The scale is 240 ÷ 12 = 20, so the height is 18 × 20 = 360 cm, or 3.6 m. The two sides must grow by the same factor, or the picture will be out of shape.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate an enlargement by grid",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2.4/12*18"
+   }
+  },
+  {
+   "id": "ART-C1-0015",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Photography",
+   "question": "A photographer divides the view into nine equal parts and places the main subject where the lines cross, not in the centre. This is the",
+   "options": {
+    "A": "golden hour",
+    "B": "rule of odds",
+    "C": "law of closure",
+    "D": "rule of thirds"
+   },
+   "correct_answer": "D",
+   "explanation": "The off-centre position often gives a more lively picture. The golden hour is the time of soft light just after sunrise or before sunset.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply a rule of composition",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C1-0016",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Computer graphics",
+   "question": "A photograph looks rough and blocky when a small copy is printed on a large banner because the photograph is made up of",
+   "options": {
+    "A": "mathematical curves",
+    "B": "layers of varnish",
+    "C": "a fixed number of pixels",
+    "D": "too many vectors"
+   },
+   "correct_answer": "C",
+   "explanation": "Each pixel is spread over a larger space and becomes visible. A vector drawing is worked out afresh at each size and stays sharp.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish between raster and vector images",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C2-0004",
+   "subject": "Art",
+   "topic_code": "ART-C2",
+   "topic": "Tools, materials and equipment",
+   "subtopic": "Tools and materials",
+   "question": "An artist needs a very dark, soft pencil for deep shadows. The best choice is",
+   "options": {
+    "A": "HB",
+    "B": "2H",
+    "C": "6H",
+    "D": "6B"
+   },
+   "correct_answer": "D",
+   "explanation": "B stands for black, and the lead gets softer and darker as the number rises. H stands for hard, and hard pencils give light, thin lines.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a pencil grade with its use",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TOOLS, MATERIALS AND (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C2-0005",
+   "subject": "Art",
+   "topic_code": "ART-C2",
+   "topic": "Tools, materials and equipment",
+   "subtopic": "Tools and materials",
+   "question": "A canvas is coated with primer before it is painted in oil colour chiefly to",
+   "options": {
+    "A": "make the canvas transparent",
+    "B": "stop oil from soaking into the cloth",
+    "C": "give the finished work its shine",
+    "D": "keep the paint from ever drying"
+   },
+   "correct_answer": "B",
+   "explanation": "Oil can rot unprotected cloth, and paint that soaks in looks dull. The shine comes from varnish, which is put on after the painting is dry.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the use of a primer",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TOOLS, MATERIALS AND (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C2-0006",
+   "subject": "Art",
+   "topic_code": "ART-C2",
+   "topic": "Tools, materials and equipment",
+   "subtopic": "Tools and materials",
+   "question": "Watercolour differs from poster colour mainly because watercolour is",
+   "options": {
+    "A": "transparent",
+    "B": "mixed with oil",
+    "C": "used only on walls",
+    "D": "made without pigment"
+   },
+   "correct_answer": "A",
+   "explanation": "The white of the paper shines through it, so light areas are left unpainted. Poster colour is opaque and can cover what is below it.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish between painting media",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TOOLS, MATERIALS AND (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C2-0007",
+   "subject": "Art",
+   "topic_code": "ART-C2",
+   "topic": "Tools, materials and equipment",
+   "subtopic": "Sculpture tools and methods",
+   "question": "Which of these is a subtractive process?",
+   "options": {
+    "A": "Modelling a head in clay",
+    "B": "Welding rods into a bird",
+    "C": "Carving a stool from a log",
+    "D": "Building a figure with papier mache"
+   },
+   "correct_answer": "C",
+   "explanation": "In a subtractive process material is taken away until the form is left. A mistake is hard to correct. The others build up the work by adding pieces.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish between additive and subtractive methods",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TOOLS, MATERIALS AND (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-D1-0003",
+   "subject": "Art",
+   "topic_code": "ART-D1",
+   "topic": "Art appreciation",
+   "subtopic": "Art appreciation",
+   "question": "\"The heavy dark colours and the bent figures suggest the sadness of the refugees.\" In art criticism this statement belongs to the stage of",
+   "options": {
+    "A": "description",
+    "B": "interpretation",
+    "C": "judgement",
+    "D": "framing"
+   },
+   "correct_answer": "B",
+   "explanation": "The writer explains the meaning of what is seen. Description only lists what is there, and judgement says how good the work is, with reasons.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Order the steps of art criticism",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART APPRECIATION (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-D1-0004",
+   "subject": "Art",
+   "topic_code": "ART-D1",
+   "topic": "Art appreciation",
+   "subtopic": "Art appreciation",
+   "question": "Two artists paint the same market. One uses soft natural colours and the other uses flat, bright shapes. The two works differ mainly in",
+   "options": {
+    "A": "subject matter",
+    "B": "style",
+    "C": "the place shown",
+    "D": "the use of figures as models"
+   },
+   "correct_answer": "B",
+   "explanation": "The subject, a market, is the same. Style is the special manner in which an artist handles line, colour and form.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish between form and content",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART APPRECIATION (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-D2-0003",
+   "subject": "Art",
+   "topic_code": "ART-D2",
+   "topic": "Meaning and functions of art in society",
+   "subtopic": "Functions of art",
+   "question": "A road safety office puts up a poster that shows a crash and the words \"Speed kills\". The chief function of the art is",
+   "options": {
+    "A": "decoration",
+    "B": "religious worship",
+    "C": "communication",
+    "D": "trade by barter"
+   },
+   "correct_answer": "C",
+   "explanation": "The poster gives a message that can be understood at a glance. It may be well designed, but its main aim is to warn and inform.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a function of art",
+   "syllabus_reference": "JAMB 2027 Art syllabus: MEANING AND FUNCTIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-D3-0003",
+   "subject": "Art",
+   "topic_code": "ART-D3",
+   "topic": "Art entrepreneurship",
+   "subtopic": "Art entrepreneurship",
+   "question": "A student spends ₦4,500 on materials for a bag and works on it for 5 hours, valued at ₦900 an hour. If a profit of 20% is added to the total cost, what is the selling price?",
+   "options": {
+    "A": "₦10,800",
+    "B": "₦9,000",
+    "C": "₦5,400",
+    "D": "₦9,900"
+   },
+   "correct_answer": "A",
+   "explanation": "The cost is 4,500 + 5 × 900 = ₦9,000. Adding 20% gives ₦10,800. Many beginners forget to count the value of their own time.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the price of a craft item",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART ENTREPRENEURSHIP (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(4500+5*900)*1.2"
+   }
+  },
+  {
+   "id": "ART-D3-0004",
+   "subject": "Art",
+   "topic_code": "ART-D3",
+   "topic": "Art entrepreneurship",
+   "subtopic": "Careers in art",
+   "question": "A publisher wants pictures for a children's story book and a layout that joins the pictures with the text. The two specialists needed are",
+   "options": {
+    "A": "a curator and a potter",
+    "B": "a sculptor and a weaver",
+    "C": "an illustrator and a graphic designer",
+    "D": "an architect and a photographer's model"
+   },
+   "correct_answer": "C",
+   "explanation": "The illustrator makes the pictures, and the graphic designer arranges type and images on the page. The others have skills that do not meet this need.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a career with a task",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART ENTREPRENEURSHIP (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

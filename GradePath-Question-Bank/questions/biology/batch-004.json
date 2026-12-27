@@ -1,0 +1,1081 @@
+{
+ "subject": "Biology",
+ "batch": 4,
+ "passages": {},
+ "questions": [
+  {
+   "id": "BIO-D2-0012",
+   "subject": "Biology",
+   "topic_code": "BIO-D2",
+   "topic": "Heredity",
+   "subtopic": "Sex linkage",
+   "question": "A colour-blind woman marries a man with normal vision. Which of their children will be colour-blind?",
+   "options": {
+    "A": "Every daughter but no son",
+    "B": "Half of the sons and half of the daughters",
+    "C": "No child of either sex",
+    "D": "Every son but no daughter"
+   },
+   "correct_answer": "D",
+   "explanation": "Colour blindness is recessive and carried on the X chromosome. Each son gets his only X from his mother, so he is colour-blind. Each daughter gets a normal X from her father and is a carrier.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Predict the inheritance of a sex-linked character",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Heredity (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D2-0013",
+   "subject": "Biology",
+   "topic_code": "BIO-D2",
+   "topic": "Heredity",
+   "subtopic": "Incomplete dominance",
+   "question": "In a certain plant, a cross between red and white flowers always gives pink flowers. If a pink-flowered plant is crossed with a white-flowered one, the offspring are expected to be",
+   "options": {
+    "A": "all pink",
+    "B": "half red and half white",
+    "C": "half pink and half white",
+    "D": "three quarters pink and one quarter white"
+   },
+   "correct_answer": "C",
+   "explanation": "The pink plant is RW and the white is WW. Half of the offspring get R from the pink parent and are pink (RW). The other half are WW and white.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Predict a cross with incomplete dominance",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Heredity (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D2-0014",
+   "subject": "Biology",
+   "topic_code": "BIO-D2",
+   "topic": "Heredity",
+   "subtopic": "Gametes",
+   "question": "How many genetically different kinds of gametes can an organism of genotype AaBbCc produce, if the three genes are on different chromosomes?",
+   "options": {
+    "A": "6",
+    "B": "3",
+    "C": "8",
+    "D": "16"
+   },
+   "correct_answer": "C",
+   "explanation": "Each gene gives two choices of allele and the three are sorted independently, so there are 2 × 2 × 2 = 8 kinds of gametes.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Count the kinds of gametes",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Heredity (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2**3"
+   }
+  },
+  {
+   "id": "BIO-D2-0015",
+   "subject": "Biology",
+   "topic_code": "BIO-D2",
+   "topic": "Heredity",
+   "subtopic": "ABO blood groups",
+   "question": "A man of blood group A and a woman of blood group B have a child of blood group O. What is the probability that their next child will be of blood group AB?",
+   "options": {
+    "A": "$\\frac{1}{2}$",
+    "B": "$\\frac{3}{4}$",
+    "C": "0",
+    "D": "$\\frac{1}{4}$"
+   },
+   "correct_answer": "D",
+   "explanation": "A child of group O needs an O allele from each parent, so the parents are AO and BO. Their children can be AB, AO, BO or OO, each with a chance of 1/4.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a probability from a known child",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Heredity (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1/4"
+   }
+  },
+  {
+   "id": "BIO-D2-0016",
+   "subject": "Biology",
+   "topic_code": "BIO-D2",
+   "topic": "Heredity",
+   "subtopic": "Nucleic acids",
+   "question": "Part of a strand of DNA has the bases A T G C C A. The messenger RNA made on this strand has the bases",
+   "options": {
+    "A": "U A C G G U",
+    "B": "T A C G G T",
+    "C": "A U G C C A",
+    "D": "U A C C C U"
+   },
+   "correct_answer": "A",
+   "explanation": "A in DNA pairs with U in RNA, T with A, G with C and C with G. RNA has uracil in place of thymine, so a sequence with T in it is DNA.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Write the base sequence of messenger RNA",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Heredity (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A1-0011",
+   "subject": "Biology",
+   "topic_code": "BIO-A1",
+   "topic": "Living organisms",
+   "subtopic": "Surface area and volume",
+   "question": "Two cube-shaped cells have sides of 1 unit and 4 units. The surface area to volume ratio of the smaller cell is how many times that of the larger?",
+   "options": {
+    "A": "16",
+    "B": "64",
+    "C": "2",
+    "D": "4"
+   },
+   "correct_answer": "D",
+   "explanation": "The ratio for a cube is 6s²/s³ = 6/s. It is 6 for the small cell and 1.5 for the large, so it is 4 times as great. This is why large animals need transport systems.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Compare surface area to volume ratios",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Living organisms (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "6/(6/4)"
+   }
+  },
+  {
+   "id": "BIO-A1-0012",
+   "subject": "Biology",
+   "topic_code": "BIO-A1",
+   "topic": "Living organisms",
+   "subtopic": "Microscopy",
+   "question": "In a photograph taken at a magnification of 900, a cell is 45 mm long. What is its actual length?",
+   "options": {
+    "A": "50 μm",
+    "B": "5 μm",
+    "C": "500 μm",
+    "D": "20 μm"
+   },
+   "correct_answer": "A",
+   "explanation": "Actual length = image length ÷ magnification = 45 mm ÷ 900 = 0.05 mm, which is 50 μm.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the actual size of a specimen",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Living organisms (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "45*1000/900"
+   }
+  },
+  {
+   "id": "BIO-A1-0013",
+   "subject": "Biology",
+   "topic_code": "BIO-A1",
+   "topic": "Living organisms",
+   "subtopic": "Viruses",
+   "question": "Viruses are often said to be on the border between living and non-living things because they",
+   "options": {
+    "A": "can be seen only with an electron microscope",
+    "B": "cause diseases in plants and animals",
+    "C": "multiply only inside living cells",
+    "D": "contain protein and a nucleic acid"
+   },
+   "correct_answer": "C",
+   "explanation": "Outside a host cell a virus shows no sign of life and may even be crystallized. Inside a living cell it is copied. Its size and the harm it does are not the reason.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain why viruses are hard to classify",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Living organisms (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A2-0011",
+   "subject": "Biology",
+   "topic_code": "BIO-A2",
+   "topic": "Evolution among plants and animals",
+   "subtopic": "Classification of vertebrates",
+   "question": "A whale is placed in the same class as a bat and not with the sharks chiefly because the whale",
+   "options": {
+    "A": "has a streamlined body",
+    "B": "has a backbone",
+    "C": "lives in the sea",
+    "D": "feeds its young on milk"
+   },
+   "correct_answer": "D",
+   "explanation": "Milk glands are a mark of mammals. A streamlined body is an adaptation to swimming, a backbone is found in all three animals, and a habitat is not used to classify.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Use important features in classification",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Evolution among the following (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A3-0006",
+   "subject": "Biology",
+   "topic_code": "BIO-A3",
+   "topic": "Structural, functional and behavioural adaptations",
+   "subtopic": "Adaptation to dry places",
+   "question": "Sunken stomata reduce the loss of water from a leaf because",
+   "options": {
+    "A": "they stay closed throughout the day",
+    "B": "they are fewer than ordinary stomata",
+    "C": "light cannot reach the guard cells",
+    "D": "moist air collects in the pits above them"
+   },
+   "correct_answer": "D",
+   "explanation": "Still, moist air in each pit makes the difference in moisture between the leaf and the air just outside it smaller, so water vapour diffuses out more slowly.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain how sunken stomata save water",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: behavioural (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-A3-0007",
+   "subject": "Biology",
+   "topic_code": "BIO-A3",
+   "topic": "Structural, functional and behavioural adaptations",
+   "subtopic": "Colour adaptation",
+   "question": "Many fishes are dark on the upper side and pale on the under side. This makes the fish",
+   "options": {
+    "A": "able to absorb heat from the sun",
+    "B": "hard to see from above and from below",
+    "C": "easy for its mates to recognize",
+    "D": "appear larger than it really is"
+   },
+   "correct_answer": "B",
+   "explanation": "From above, the dark back matches the deep water. From below, the pale belly matches the bright surface. The pattern hides the fish from its enemies and from its prey.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain countershading",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: behavioural (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B1-0005",
+   "subject": "Biology",
+   "topic_code": "BIO-B1",
+   "topic": "Internal structure of a flowering plant and mammal",
+   "subtopic": "Tissues of the root and stem",
+   "question": "A cross-section of a young plant organ shows xylem in the shape of a star at the centre, with phloem between its arms. The section was cut from the",
+   "options": {
+    "A": "root of a dicotyledon",
+    "B": "stem of a dicotyledon",
+    "C": "stem of a monocotyledon",
+    "D": "leaf of a dicotyledon"
+   },
+   "correct_answer": "A",
+   "explanation": "A central star of xylem is found in dicotyledonous roots, where it resists pulling. In a dicotyledonous stem the bundles form a ring, and in a monocotyledonous stem they are scattered.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Tell a root from a stem in section",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Internal structure of a flowering plant (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0016",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Photosynthesis",
+   "question": "A destarched leaf with green and white patches is partly covered with black paper and left in sunlight. When tested with iodine, the only parts that turn blue-black are those that were",
+   "options": {
+    "A": "green and uncovered",
+    "B": "green and covered",
+    "C": "white and uncovered",
+    "D": "white and covered"
+   },
+   "correct_answer": "A",
+   "explanation": "Starch forms only where there is chlorophyll and light. The covered green part lacks light and the uncovered white part lacks chlorophyll, so the test shows that each is needed.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret an experiment on photosynthesis",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0017",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Digestion",
+   "question": "A gallstone blocks a patient's bile duct completely. Digestion of which food will suffer most?",
+   "options": {
+    "A": "Boiled white rice",
+    "B": "Roasted lean beef",
+    "C": "Fried plantain in palm oil",
+    "D": "Ripe pawpaw"
+   },
+   "correct_answer": "C",
+   "explanation": "Bile breaks fat into tiny drops so that lipase can act on it. Without bile much of the oil passes out undigested. Starch, protein and sugar do not need bile.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Predict the effect of a blocked duct",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0018",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Compensation point",
+   "question": "At the compensation point of a green leaf,",
+   "options": {
+    "A": "photosynthesis stops while respiration goes on",
+    "B": "photosynthesis and respiration go on at equal rates",
+    "C": "respiration stops while photosynthesis goes on",
+    "D": "photosynthesis reaches its highest rate"
+   },
+   "correct_answer": "B",
+   "explanation": "At this light intensity, the carbon(IV) oxide given out in respiration is all used in photosynthesis, so there is no net exchange of gases. The two processes are still going on.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the compensation point",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B2-0019",
+   "subject": "Biology",
+   "topic_code": "BIO-B2",
+   "topic": "Nutrition",
+   "subtopic": "Dentition",
+   "question": "The dental formula of a dog is i 3/3, c 1/1, pm 4/4, m 2/3. How many teeth has it altogether?",
+   "options": {
+    "A": "21",
+    "B": "42",
+    "C": "44",
+    "D": "40"
+   },
+   "correct_answer": "B",
+   "explanation": "The formula covers one side of the mouth: 10 teeth above and 11 below, a total of 21. The two sides together have 42.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the number of teeth from a dental formula",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Nutrition (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2*(3+3+1+1+4+4+2+3)"
+   }
+  },
+  {
+   "id": "BIO-B3-0011",
+   "subject": "Biology",
+   "topic_code": "BIO-B3",
+   "topic": "Transport",
+   "subtopic": "Heart output",
+   "question": "A heart pumps 70 cm³ of blood at each beat and beats 72 times a minute. What volume of blood does it pump in 5 minutes?",
+   "options": {
+    "A": "5.04 dm³",
+    "B": "2.52 dm³",
+    "C": "25.2 dm³",
+    "D": "50.4 dm³"
+   },
+   "correct_answer": "C",
+   "explanation": "In one minute it pumps 70 × 72 = 5,040 cm³, or 5.04 dm³. In 5 minutes it pumps 25.2 dm³.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the output of the heart",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Transport (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "70*72*5/1000"
+   }
+  },
+  {
+   "id": "BIO-B3-0012",
+   "subject": "Biology",
+   "topic_code": "BIO-B3",
+   "topic": "Transport",
+   "subtopic": "Double circulation",
+   "question": "A baby is born with a hole in the wall between the two ventricles. The most direct result is that",
+   "options": {
+    "A": "oxygenated and deoxygenated blood mix",
+    "B": "blood cannot reach the lungs",
+    "C": "blood flows backwards in the veins",
+    "D": "the heart stops filling with blood"
+   },
+   "correct_answer": "A",
+   "explanation": "The wall normally keeps the two kinds of blood apart. Mixing lowers the oxygen carried to the body, so the baby tires easily and may look blue.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Predict the effect of a hole in the heart",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Transport (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B3-0013",
+   "subject": "Biology",
+   "topic_code": "BIO-B3",
+   "topic": "Transport",
+   "subtopic": "Translocation",
+   "question": "A complete ring of bark is removed from a woody stem. After some weeks the stem swells just above the ring because",
+   "options": {
+    "A": "water from the roots cannot pass up",
+    "B": "mineral salts collect above the wound",
+    "C": "the xylem has been cut through",
+    "D": "food made in the leaves cannot pass down"
+   },
+   "correct_answer": "D",
+   "explanation": "The phloem is part of the bark and is removed with it, while the xylem stays in place. Sugars moving down from the leaves gather above the ring and feed growth there.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a ringing experiment",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Transport (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B4-0008",
+   "subject": "Biology",
+   "topic_code": "BIO-B4",
+   "topic": "Respiration",
+   "subtopic": "Oxygen debt",
+   "question": "A sprinter goes on breathing deeply for some minutes after a race mainly to obtain oxygen to",
+   "options": {
+    "A": "make more red blood cells",
+    "B": "cool the muscles directly",
+    "C": "break down lactic acid",
+    "D": "turn fat into glucose"
+   },
+   "correct_answer": "C",
+   "explanation": "During the race the muscles respired partly without oxygen and made lactic acid. Extra oxygen is then needed to oxidize some of it and rebuild the rest into glycogen.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain breathing after exercise",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Respiration (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B5-0008",
+   "subject": "Biology",
+   "topic_code": "BIO-B5",
+   "topic": "Excretion",
+   "subtopic": "Kidney function",
+   "question": "The kidneys of a man filter 180 dm³ of fluid in a day and pass out 1.5 dm³ of urine. What percentage of the fluid is reabsorbed?",
+   "options": {
+    "A": "99.2%",
+    "B": "90.8%",
+    "C": "83.3%",
+    "D": "0.83%"
+   },
+   "correct_answer": "A",
+   "explanation": "The volume reabsorbed is 178.5 dm³. As a percentage of 180 dm³ this is 99.2%. Most of it is taken back in the first coiled tubule.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the water taken back by the kidneys",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Excretion (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(180-1.5)/180*100"
+   }
+  },
+  {
+   "id": "BIO-B5-0009",
+   "subject": "Biology",
+   "topic_code": "BIO-B5",
+   "topic": "Excretion",
+   "subtopic": "The liver",
+   "question": "If a person's liver stops working, the amount of which substance in the blood falls?",
+   "options": {
+    "A": "Ammonia",
+    "B": "Alcohol after drinking",
+    "C": "Urea",
+    "D": "Bile pigment"
+   },
+   "correct_answer": "C",
+   "explanation": "The liver makes urea from the ammonia produced when amino acids are broken down. If it fails, less urea is made and the poisonous ammonia builds up.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Predict the effect of liver failure",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Excretion (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B5-0010",
+   "subject": "Biology",
+   "topic_code": "BIO-B5",
+   "topic": "Excretion",
+   "subtopic": "Osmoregulation",
+   "question": "A person's pituitary gland fails to release antidiuretic hormone. The person will",
+   "options": {
+    "A": "pass small volumes of concentrated urine",
+    "B": "pass urine that contains glucose",
+    "C": "stop producing urine",
+    "D": "pass large volumes of dilute urine"
+   },
+   "correct_answer": "D",
+   "explanation": "The hormone makes the collecting ducts let water back into the blood. Without it, most of that water is lost in the urine and the person is always thirsty. Glucose in urine points to a lack of insulin.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Predict the effect of a missing hormone",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Excretion (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B6-0009",
+   "subject": "Biology",
+   "topic_code": "BIO-B6",
+   "topic": "Support and movement",
+   "subtopic": "Levers in the body",
+   "question": "The biceps muscle is attached 4 cm from the elbow joint. What force must it exert to hold the forearm level with a 20 N load in the hand, 32 cm from the joint? [Ignore the weight of the forearm]",
+   "options": {
+    "A": "20 N",
+    "B": "160 N",
+    "C": "2.5 N",
+    "D": "128 N"
+   },
+   "correct_answer": "B",
+   "explanation": "Taking moments about the elbow: F × 4 = 20 × 32, so F = 160 N. The muscle exerts more force than the load, but its small shortening moves the hand a long way.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Apply moments to the forearm",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Support and movement (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "20*32/4"
+   }
+  },
+  {
+   "id": "BIO-B7-0011",
+   "subject": "Biology",
+   "topic_code": "BIO-B7",
+   "topic": "Reproduction",
+   "subtopic": "Twins",
+   "question": "A woman gives birth to twins, a boy and a girl. The twins must have come from",
+   "options": {
+    "A": "two eggs fertilized by two sperms",
+    "B": "one egg fertilized by one sperm",
+    "C": "one egg fertilized by two sperms",
+    "D": "two eggs fertilized by one sperm"
+   },
+   "correct_answer": "A",
+   "explanation": "Twins of different sexes have different sex chromosomes, so they cannot come from one zygote that divided. Each came from a separate egg and a separate sperm.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain the origin of twins",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Reproduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B7-0012",
+   "subject": "Biology",
+   "topic_code": "BIO-B7",
+   "topic": "Reproduction",
+   "subtopic": "Pollination",
+   "question": "In a certain flower the anthers shed their pollen before the stigmas of the same flower are ready to receive it. This arrangement",
+   "options": {
+    "A": "favours self-pollination",
+    "B": "favours cross-pollination",
+    "C": "prevents all pollination",
+    "D": "makes insects unnecessary"
+   },
+   "correct_answer": "B",
+   "explanation": "When the stigma is ready, the flower's own pollen has gone. The pollen it receives must come from a younger flower, often on another plant, which gives more variation.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the effect of protandry",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Reproduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B8-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-B8",
+   "topic": "Growth",
+   "subtopic": "Germination",
+   "question": "The dry mass of germinating seeds falls for the first few days and then rises. The fall is mainly due to",
+   "options": {
+    "A": "the loss of water from the seeds",
+    "B": "the growth of the first roots",
+    "C": "the use of stored food in respiration",
+    "D": "the lack of mineral salts in the soil"
+   },
+   "correct_answer": "C",
+   "explanation": "Dry mass leaves out water. Before the first leaves open, the seedling makes no food and burns its store to get energy. The mass rises once photosynthesis outruns respiration.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Explain a change in dry mass",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Growth (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B9-0012",
+   "subject": "Biology",
+   "topic_code": "BIO-B9",
+   "topic": "Co-ordination and control",
+   "subtopic": "Auxins",
+   "question": "The tip of a young shoot is cut off. A block of agar containing auxin is placed on the left half of the cut end, and the shoot is kept in the dark. The shoot will",
+   "options": {
+    "A": "bend towards the left",
+    "B": "bend towards the right",
+    "C": "grow straight up",
+    "D": "stop growing"
+   },
+   "correct_answer": "B",
+   "explanation": "The auxin moves straight down the left side, and the cells there lengthen more. A side that grows longer pushes the shoot over to the opposite side, the right.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Predict the result of an auxin experiment",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Co-ordination and control (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-B9-0013",
+   "subject": "Biology",
+   "topic_code": "BIO-B9",
+   "topic": "Co-ordination and control",
+   "subtopic": "The eye",
+   "question": "A student looks up from a distant tree to a book in her hand. In each of her eyes the",
+   "options": {
+    "A": "ciliary muscles contract and the lens becomes thicker",
+    "B": "ciliary muscles relax and the lens becomes thinner",
+    "C": "ciliary muscles contract and the lens becomes thinner",
+    "D": "suspensory ligaments tighten and the lens becomes thicker"
+   },
+   "correct_answer": "A",
+   "explanation": "Near objects need more bending of light. The ring of ciliary muscle contracts, the ligaments slacken and the elastic lens becomes thicker and more powerful.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Describe accommodation",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Co-ordination and control (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C1-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-C1",
+   "topic": "Factors affecting distribution of organisms",
+   "subtopic": "Osmosis in aquatic animals",
+   "question": "A freshwater fish that is moved suddenly into sea water is most likely to die because",
+   "options": {
+    "A": "water leaves its body by osmosis",
+    "B": "water enters its body by osmosis",
+    "C": "sea water contains no dissolved oxygen",
+    "D": "salt blocks its nostrils"
+   },
+   "correct_answer": "A",
+   "explanation": "Sea water is more concentrated than the body fluids of a freshwater fish. Water passes out through its gills, and the fish has no means of replacing it fast enough.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Predict the effect of a change of habitat",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Factors affecting the distribution (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C5-0007",
+   "subject": "Biology",
+   "topic_code": "BIO-C5",
+   "topic": "Ecology of populations",
+   "subtopic": "Sampling",
+   "question": "A quadrat of area 0.25 m² is thrown 20 times at random in a field of 500 m². A total of 60 plants of one species is counted. Estimate the number of these plants in the field.",
+   "options": {
+    "A": "1,500",
+    "B": "6,000",
+    "C": "3,000",
+    "D": "12,000"
+   },
+   "correct_answer": "B",
+   "explanation": "The area sampled is 20 × 0.25 = 5 m², so the density is 60 ÷ 5 = 12 plants per m². The field has about 12 × 500 = 6,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Estimate a population with a quadrat",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: The Ecology of Populations (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "60/(20*0.25)*500"
+   }
+  },
+  {
+   "id": "BIO-C5-0008",
+   "subject": "Biology",
+   "topic_code": "BIO-C5",
+   "topic": "Ecology of populations",
+   "subtopic": "Ecological pyramids",
+   "question": "One large tree feeds thousands of caterpillars, which feed a few birds. The pyramid of numbers has a narrow base, but the pyramid of biomass does not, because",
+   "options": {
+    "A": "the caterpillars are heavier than the tree",
+    "B": "one tree has a far greater mass than all the caterpillars",
+    "C": "the birds eat leaves as well as caterpillars",
+    "D": "energy is not lost between the tree and the caterpillars"
+   },
+   "correct_answer": "B",
+   "explanation": "A pyramid of numbers counts the tree as one, whatever its size. When the organisms are weighed, the producer has the largest mass, so that pyramid is upright.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Explain an unusual pyramid of numbers",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: The Ecology of Populations (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C5-0009",
+   "subject": "Biology",
+   "topic_code": "BIO-C5",
+   "topic": "Ecology of populations",
+   "subtopic": "Population growth",
+   "question": "A population of 2,000 antelopes had 300 births, 180 deaths, 50 arrivals and 70 departures in a year. Find its rate of growth for the year.",
+   "options": {
+    "A": "5%",
+    "B": "15%",
+    "C": "6%",
+    "D": "11%"
+   },
+   "correct_answer": "A",
+   "explanation": "The net change is 300 - 180 + 50 - 70 = 100. As a percentage of 2,000 this is 5%. Leaving out movement gives the wrong 6%.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a rate of population growth",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: The Ecology of Populations (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(300-180+50-70)/2000*100"
+   }
+  },
+  {
+   "id": "BIO-C7-0006",
+   "subject": "Biology",
+   "topic_code": "BIO-C7",
+   "topic": "Humans and environment",
+   "subtopic": "Water pollution",
+   "question": "Fertilizer washed into a pond first makes algae grow thickly, and later the fish die. The fish die mainly because",
+   "options": {
+    "A": "the fertilizer dissolves the gills of the fish",
+    "B": "bacteria feeding on dead algae use up the oxygen",
+    "C": "the algae eat the eggs of the fish",
+    "D": "the algae release too much oxygen into the water"
+   },
+   "correct_answer": "B",
+   "explanation": "The thick growth shades the lower algae, which die. Bacteria that decay them multiply and take oxygen from the water faster than it is replaced. This is called eutrophication.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain how fertilizer harms a pond",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Humans and Environment (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-C7-0007",
+   "subject": "Biology",
+   "topic_code": "BIO-C7",
+   "topic": "Humans and environment",
+   "subtopic": "Biological magnification",
+   "question": "A pesticide that does not break down is sprayed on a lake in small amounts. Years later it is most concentrated in the",
+   "options": {
+    "A": "small fish that eat plankton",
+    "B": "birds that eat large fish",
+    "C": "plankton in the water",
+    "D": "water of the lake"
+   },
+   "correct_answer": "B",
+   "explanation": "Each animal keeps nearly all the poison it eats, so the amount in the body grows at every step of the food chain. The top feeders carry the most.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the build-up of a poison in a food chain",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Humans and Environment (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-D3-0006",
+   "subject": "Biology",
+   "topic_code": "BIO-D3",
+   "topic": "Biotechnology",
+   "subtopic": "Genetic engineering",
+   "question": "In making human insulin by genetic engineering, the human gene is usually carried into the bacterium by a",
+   "options": {
+    "A": "ribosome",
+    "B": "red blood cell",
+    "C": "chloroplast",
+    "D": "plasmid"
+   },
+   "correct_answer": "D",
+   "explanation": "A plasmid is a small ring of DNA found in bacteria. It is cut open, the insulin gene is joined in, and the plasmid is put back. The bacterium then makes insulin as it multiplies.",
+   "difficulty": "medium",
+   "skill": "knowledge",
+   "learning_objective": "Describe how a human gene is put into a bacterium",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Biotechnology (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-E1-0004",
+   "subject": "Biology",
+   "topic_code": "BIO-E1",
+   "topic": "Theories of evolution",
+   "subtopic": "Darwin's theory",
+   "question": "Which point was Darwin unable to explain satisfactorily when he published his theory of natural selection?",
+   "options": {
+    "A": "Why more offspring are born than survive",
+    "B": "That members of a species differ from one another",
+    "C": "That organisms compete for food and space",
+    "D": "How variations are passed to offspring"
+   },
+   "correct_answer": "D",
+   "explanation": "Overproduction, variation and competition were observations on which he built the theory. The laws of heredity, worked out by Mendel, were not known to him.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Identify a gap in Darwin's theory",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Theories of evolution (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "BIO-E1-0005",
+   "subject": "Biology",
+   "topic_code": "BIO-E1",
+   "topic": "Theories of evolution",
+   "subtopic": "Adaptive radiation",
+   "question": "On a group of islands, several species of finch with very different beaks are found to descend from one kind of finch from the mainland. This is an example of",
+   "options": {
+    "A": "convergent evolution",
+    "B": "artificial selection",
+    "C": "adaptive radiation",
+    "D": "inheritance of acquired characters"
+   },
+   "correct_answer": "C",
+   "explanation": "One ancestor gave rise to several forms, each suited to a different food. In convergent evolution, unrelated organisms come to look alike because they live in the same way.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Recognize adaptive radiation",
+   "syllabus_reference": "JAMB 2027 Biology syllabus: Theories of evolution (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

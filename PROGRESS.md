@@ -2,7 +2,32 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: Windows apps 0.3.10 released (27 Dec 2026)
+## Latest checkpoint: School Box 0.3.11, with the new design and the 7,045 bank questions (27 Dec 2026)
+- **Branch:** `feat/phase-42-question-bank-0.3.11`, in `.claude/worktrees/android`: `feat/phase-35-hard-questions`, `feat/phase-41-windows-0.3.10` (`2f36f71`) and `main` (`cad50a5`: the School Box redesign and 0.3.10) together. Merged to `main` on 27 Dec 2026 with the owner's yes; **not released** (no tag). No database change.
+- **Why:** the owner saw 2,970 questions in School Box 0.3.9. The eight question rounds since 25 Dec were only on `feat/phase-35-hard-questions`.
+- **Done:** School Box writes only new or changed questions when it starts (0.3 s for 7,199, from 4 to 5 s). Installer: `school-box/dist/GradePath School Box Setup 0.3.11.exe` (not in git). The first 0.3.11 build, with the old design, is in `school-box/dist/older/`.
+- **Checked:** lint and build clean; site 481 of 481; School Box 114 of 118 with the browser tests on, 3 window tests skipped in that run and passed separately (School management on the built app, the other two on the app from source). In the built app: a box made by 0.3.10 went from 2,970 to 7,197 questions, all marked not reviewed; the Question bank page shows the new design with no page errors.
+- **Known:** `startup.test.js` missed its 15-second limit in both full runs, once while running alone, then passed 3 of 3 (2.5 s, later about 6 s). Timing points to Windows being slow the first time it reads the packages (`express` took 6.4 s in a folder not read lately, 0.7 s after); not proven for that run.
+- **Not checked:** running the installer itself, or updating over an installed School Box. Browser tests used Playwright from `.claude/worktrees/upgrade` through `NODE_PATH`.
+- **Before the merge, on the joined version:** lint, build, site 481 of 481, School Box 115 of 118 with 3 window tests skipped and none failing.
+- **Exact next step:** the owner tries the installer; then, with their yes, push the tag `school-box-v0.3.11`, which publishes both Windows apps. Then round 9 of the bank.
+
+## Before that: hard questions towards the 20,000 (26 Dec 2026)
+- **Branch:** `feat/phase-35-hard-questions`, cut from `cabfb8a` (`feat/phase-33-android-download`), in `.claude/worktrees/android`. Merged to `main` with phase 42; every question is still a draft, so none is on the website. No database change.
+- **Goal (owner):** complete the bank, 800 in each of 25 subjects = 20,000, with more hard questions.
+- **Done, round 8:** 575 new questions, all hard: Islamic Studies 84, Economics 70, Geography 67, Physical and Health Education 65, Music 62, Biology 59, Commerce 58, Principles of Accounts 56, Chemistry 54. The bank now has 7,045 written (4,688 hard), 0 approved, 12,955 to write.
+- **Done, round 7:** 549 new questions, all hard: Mathematics 70, History 69, Agricultural Science 64, Biology 60, Chemistry 59, Home Economics 59, Principles of Accounts 58, Art 56, Literature in English 54.
+- **Done, round 6:** 577 new questions, all hard: Computer Studies 76, Physics 74, Physical and Health Education 66, Islamic Studies 64, Music 63, Economics 60, Art 58, Geography 58, Commerce 58.
+- **Done, round 4:** 552 new questions, all hard: History 66, Computer Studies 65, Islamic Studies 64, Commerce 61, Economics 61, Geography 60, Principles of Accounts 59, Art 59, Home Economics 57.
+- **Done, round 5:** 531 new questions, all hard: Agricultural Science 71, Physical and Health Education 61, Biology 60, Music 59, Chemistry 57, Commerce 56, Principles of Accounts 56, Home Economics 56, Geography 55.
+- **Done, round 3:** 524 new questions, all hard: Computer Studies 64, History 60, Agricultural Science 59, Music 59, Art 58, Economics 57, Physical and Health Education 57, Islamic Studies 56, Home Economics 54.
+- **Done, round 2:** 464 new questions, all hard: Physical and Health Education 58, Music 56, Geography 53, Principles of Accounts 52, History 52, Islamic Studies 51, Art 51, Commerce 50, Home Economics 41.
+- **Done, round 1:** 455 new questions (453 hard, 2 medium): Mathematics 71, Use of English 59, Computer Studies 56, Agricultural Science 53, Physics 52, Chemistry 38, Biology 38, Literature 33, Economics 32, Government 23.
+- **Checked:** every batch passed the automatic checks (one right answer, calculations worked out again, no repeats). Every question was read again with the answers hidden; that changed one answer choice in round 1 and the wording of two questions in round 2, four in round 3, five in round 4, none in round 5, seven in round 6, four in round 7 and one in round 8 (no wrong answers found since round 1). The same assistant wrote and re-read them, so this does not replace a teacher.
+- **Exact next step:** round 9, starting with the subjects furthest behind: History 314, Physics 315, Agricultural Science 317, Computer Studies 319, Mathematics 321, Home Economics 329, Literature in English 330, Art 335, Principles of Accounts 357; then more in every subject. Write a sheet, `node scripts/qbank/compile.mjs <subject> <sheet.txt> --dry`, save it, `npm run qbank`, commit.
+- **Open questions:** who are the named teachers that approve questions? Nothing reaches the website until they do. French, Arabic, Hausa, Igbo and Yoruba need a fluent reviewer, and the set-book topics need the books.
+
+## Before that: Windows apps 0.3.10 released (27 Dec 2026)
 - **Branch:** `feat/phase-41-windows-0.3.10`, cut from `main` @ `d61d88b`, in `.claude/worktrees/audit`. Released with the owner's yes: tag `school-box-v0.3.10` is on `2f36f71`, the commit the owner's test installer was built from. Then merged into `main`. No database change.
 - **Done:** version 0.3.10, carrying phases 37 and 38 and the current website. Testing the packaged app found two faults that 0.3.9 has too, both fixed: Stop and closing the app could hang for up to a minute while a browser held a spare connection; on a shared computer, a student choosing an answer dropped another student's waiting answer to the same question.
 - **Checked:** lint, build, site 479 of 479; School Box 113 of 116, and the 3 skipped by default passed with real windows. The packaged School Box ran the exam server window test six times and the School management one once, opened data made by 0.3.9, and passed its database self-check; the packaged student app opens.
@@ -14,7 +39,7 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Open questions:** as below.
 
 ## Before that: School Box apps redesigned, with springs on Motion (26 Dec 2026)
-- **Branch:** `feat/phase-35-school-box-elevate`, cut from `feat/phase-34-students-first`. `main` @ `d61d88b` merged in for its pull request. Merged to `main` (`4ce21a6`, pull request 32) with the owner's yes on 27 Dec 2026 and live on the website; not in Windows apps 0.3.10. No database change, no server change.
+- **Branch:** `feat/phase-35-school-box-elevate`, cut from `feat/phase-34-students-first`. `main` @ `d61d88b` merged in for its pull request. Merged to `main` (`4ce21a6`, pull request 32) with the owner's yes on 27 Dec 2026 and live on the website; in the Windows apps from 0.3.11. No database change, no server change.
 - **Done:** the staff page, exam page, control panel, starting and no-connection windows, Study room notice, GradePath Student's bar and start tiles, and School Box online. Navy menus with a light that travels, an overview led by who is writing, a seat map in the live room, a two-column exam page on computers. Rules: `DESIGN.md`, `docs/MOTION.md`.
 - **Library:** Framer Motion needs React, which GradePath doesn't use, so this is Motion, its plain JavaScript edition, already in the project.
 - **Checked:** lint, build, 474 site tests, 96 Windows app tests plus the 2 that open the real desktop app, the School Box online script, the motion script, contrast (80 pairs), pictures in both themes at 1366 and 390 px, and no sideways scroll at 360 and 768 px.
@@ -22,7 +47,7 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Not checked:** axe (not installed here), a real phone, an installed copy of the Windows apps, a screen reader used by a person.
 - **Merge note:** `finished()` in `school-box/public/student.js` keeps both the late-answer handling from phase 37 and the new submitted mark.
 - **After release:** all 7 GitHub checks passed; 4 live pages at 1280 and 390 px had no errors.
-- **Exact next step:** try the exam page on a real phone, then Windows apps 0.3.11 when the owner asks for it.
+- **Exact next step:** try the exam page on a real phone before 0.3.11 is released.
 - **Open:** the lesson video in "Answer faster" still shows the old exam page (`school-box/scripts/tutorial/make.mjs` makes it). GradePath Super Admin was left as it is: its different look is on purpose.
 
 ## Before that: a daily copy outside Neon (26 Dec 2026)

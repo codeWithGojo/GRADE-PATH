@@ -1,0 +1,1557 @@
+{
+ "subject": "Literature in English",
+ "batch": 6,
+ "passages": {
+  "LIT-B6-borehole": {
+   "title": "An original poem for appreciation",
+   "text": "They came with a drum and a ribbon of red,\nThe big men from the capital town.\nThey cut it and clapped. \"Now you'll drink,\" they said,\nAnd they drank from their bottles, and left before sundown."
+  },
+  "LIT-B6-letter": {
+   "title": "An original prose passage for appreciation",
+   "text": "Mama Ebun could not read, but she knew the letter by heart. Every Sunday she unfolded it, smoothed it on her knee and let her lips move, while the children sat very still. \"He says the snow is deep this year,\" she told them, \"and that he will come home for Christmas.\" No one mentioned that the paper had gone brown at the folds, or that it was now the ninth Christmas. When Tobi, who was seven and had just learnt his letters, leaned over her arm and opened his mouth, his sister pinched him, hard. \"Read it again, Mama,\" she said."
+  },
+  "LIT-B6-court": {
+   "title": "An original extract from a play",
+   "text": "CHIEF: Bring in the thief.\n(Two guards push in a thin man holding a yam.)\nCHIEF: You took this yam from the palace barn?\nMAN: I took one, my lord, from a barn of nine thousand.\nCHIEF: And do you know whose yams they are?\nMAN: Yes, my lord. I planted them.\n(Silence. The CHIEF looks at his rings.)\nCHIEF: (to the guards) Clear the court. The sun is too hot for justice today."
+  },
+  "LIT-B6-mirror": {
+   "title": "An original poem for appreciation",
+   "text": "My father's coat hangs on the door,\nToo wide for me, too long, too grey.\nI wore it once, and wore no more:\nIt walked me round his world all day.\nNow I have sons, and I am broad,\nAnd someone, laughing, calls me \"Sir\".\nI reach; the coat gives no reward.\nIt fits. I weep. It does not stir."
+  }
+ },
+ "questions": [
+  {
+   "id": "LIT-5-0021",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen poetry",
+   "question": "In the poem, the fact that the big men \"drank from their bottles\" mainly suggests that they",
+   "options": {
+    "A": "did not trust the water they gave",
+    "B": "had brought water for the villagers",
+    "C": "were tired from the long journey",
+    "D": "had never tasted clean water"
+   },
+   "correct_answer": "A",
+   "explanation": "They tell the people to drink but use their own water. The detail quietly shows that the gift may be worthless.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret an ironic detail",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B6-borehole",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0022",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen poetry",
+   "question": "The poet's attitude to the big men is best described as",
+   "options": {
+    "A": "grateful",
+    "B": "fearful",
+    "C": "mocking",
+    "D": "worshipful"
+   },
+   "correct_answer": "C",
+   "explanation": "The drum, ribbon and clapping make a show of a small deed. The last line then shows how little the men cared.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret an ironic detail",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B6-borehole",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0023",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen poetry",
+   "question": "The words \"a drum and a ribbon of red\" are used chiefly to suggest",
+   "options": {
+    "A": "the danger of war",
+    "B": "empty ceremony",
+    "C": "the wealth of the village",
+    "D": "the sound of running water"
+   },
+   "correct_answer": "B",
+   "explanation": "These are the signs of an official opening. Nothing in the stanza shows that water ever came.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret an ironic detail",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B6-borehole",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0024",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen poetry",
+   "question": "That the men \"left before sundown\" adds to the meaning of the poem by showing that they",
+   "options": {
+    "A": "feared wild animals on the road",
+    "B": "had no wish to stay with the people",
+    "C": "had finished the work very well",
+    "D": "were sent away by the villagers"
+   },
+   "correct_answer": "B",
+   "explanation": "The visit was only for show. The poem says nothing of animals or of anger among the villagers.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret an ironic detail",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B6-borehole",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0025",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen poetry",
+   "question": "The words \"Now you'll drink\" are best read as",
+   "options": {
+    "A": "an order that the villagers refuse to obey",
+    "B": "a prayer for rain in the dry season",
+    "C": "a promise that the visitors do not keep",
+    "D": "a joke that the villagers make"
+   },
+   "correct_answer": "C",
+   "explanation": "The big men speak to the people, but only the men themselves are seen to drink. The gap between the promise and the last line carries the poet's criticism.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret an ironic detail",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B6-borehole",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0026",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen prose",
+   "question": "The paper that \"had gone brown at the folds\" mainly tells the reader that the letter",
+   "options": {
+    "A": "was written on cheap paper",
+    "B": "is old and has been opened often",
+    "C": "was burnt by accident",
+    "D": "had never been opened before"
+   },
+   "correct_answer": "B",
+   "explanation": "Paper darkens and wears with time and handling. The detail prepares us for the \"ninth Christmas\".",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Infer from a detail",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B6-letter",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0027",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen prose",
+   "question": "The sister pinches Tobi chiefly in order to",
+   "options": {
+    "A": "punish him for being rude to her",
+    "B": "stop him from tearing the letter",
+    "C": "protect their mother's hope",
+    "D": "show that she can read better"
+   },
+   "correct_answer": "C",
+   "explanation": "Tobi is about to read out what the letter really says. The girl then asks their mother to go on, which shows kindness.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Infer from a detail",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B6-letter",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0028",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen prose",
+   "question": "The words \"she knew the letter by heart\" become ironic because Mama Ebun",
+   "options": {
+    "A": "has forgotten who wrote it",
+    "B": "reads better than her children",
+    "C": "tells what she wishes it said",
+    "D": "dislikes the person who wrote it"
+   },
+   "correct_answer": "C",
+   "explanation": "The promise to come for Christmas has been repeated for nine years. What she knows is her own hope and not the text.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Infer from a detail",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B6-letter",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0029",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen prose",
+   "question": "The point of view in the passage is that of",
+   "options": {
+    "A": "Tobi as an adult",
+    "B": "Mama Ebun herself",
+    "C": "the son who wrote the letter",
+    "D": "a narrator outside the story"
+   },
+   "correct_answer": "D",
+   "explanation": "All the characters are spoken of as \"she\", \"he\" and \"they\". No \"I\" takes part in the events.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Infer from a detail",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B6-letter",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0030",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen prose",
+   "question": "The dominant feeling that the passage creates in the reader is",
+   "options": {
+    "A": "amusement",
+    "B": "pity",
+    "C": "horror",
+    "D": "envy"
+   },
+   "correct_answer": "B",
+   "explanation": "The mother waits for one who may never come, and the children share the burden in silence. Nothing in the passage aims at laughter or fear.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Infer from a detail",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B6-letter",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0031",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen prose",
+   "question": "Which statement best expresses the theme of the passage?",
+   "options": {
+    "A": "Children should be taught to read early",
+    "B": "Letters are better than telephones",
+    "C": "Love may prefer hope to the truth",
+    "D": "Travel makes people rich"
+   },
+   "correct_answer": "C",
+   "explanation": "The mother holds on to the letter, and the daughter chooses to guard the illusion. The other statements are not what the scene is about.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Infer from a detail",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B6-letter",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0032",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen drama",
+   "question": "The stage direction \"The CHIEF looks at his rings\" is best understood as a sign of the Chief's",
+   "options": {
+    "A": "shame or discomfort",
+    "B": "pride in his victory",
+    "C": "wish to give a present",
+    "D": "failing eyesight"
+   },
+   "correct_answer": "A",
+   "explanation": "The man's answer has turned the charge round. The Chief avoids his eyes, and the rings remind us of the wealth that others have made.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a stage direction",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B6-court",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0033",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen drama",
+   "question": "The effect of the man's words \"I planted them\" is to",
+   "options": {
+    "A": "prove that he did not take the yam",
+    "B": "make the owner look like the thief",
+    "C": "show that he cannot count",
+    "D": "beg the guards for pity"
+   },
+   "correct_answer": "B",
+   "explanation": "He admits taking the yam. But he shows that the yams came from his own labour, so the audience asks who has robbed whom.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a stage direction",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B6-court",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0034",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen drama",
+   "question": "When the Chief says that the sun \"is too hot for justice today\", he is really",
+   "options": {
+    "A": "caring for the health of the guards",
+    "B": "announcing the end of the dry season",
+    "C": "avoiding a case that he cannot win",
+    "D": "praising the fairness of his court"
+   },
+   "correct_answer": "C",
+   "explanation": "The heat is only an excuse. The words are ironic, because it is the truth that has become too hot for him.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a stage direction",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B6-court",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0035",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen drama",
+   "question": "The contrast between \"one\" and \"nine thousand\" is used by the man chiefly to stress",
+   "options": {
+    "A": "how well he has learnt arithmetic",
+    "B": "how badly the barn was guarded",
+    "C": "the poor quality of the harvest",
+    "D": "the gap between the poor and the powerful"
+   },
+   "correct_answer": "D",
+   "explanation": "One yam means food for him and almost nothing to the palace. The numbers make the injustice clear.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a stage direction",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B6-court",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0036",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen drama",
+   "question": "The tone of the man's speeches is best described as",
+   "options": {
+    "A": "noisy and insulting",
+    "B": "playful and careless",
+    "C": "calm and pointed",
+    "D": "confused and tearful"
+   },
+   "correct_answer": "C",
+   "explanation": "He keeps saying \"my lord\" and speaks in short, exact sentences. The quiet manner makes his words strike harder.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a stage direction",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B6-court",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0037",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen poetry",
+   "question": "In the poem, the coat stands chiefly for",
+   "options": {
+    "A": "the father's place and duties",
+    "B": "the coldness of the weather",
+    "C": "the poverty of the family",
+    "D": "a present from a friend"
+   },
+   "correct_answer": "A",
+   "explanation": "As a boy the speaker could not fill it, and as a man he can. The coat is therefore more than a piece of clothing.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a symbol",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B6-mirror",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0038",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen poetry",
+   "question": "\"It walked me round his world all day\" is an example of",
+   "options": {
+    "A": "simile",
+    "B": "litotes",
+    "C": "onomatopoeia",
+    "D": "personification"
+   },
+   "correct_answer": "D",
+   "explanation": "The coat is given the power to lead the wearer. No word such as \"like\" is used to compare two things.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a symbol",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B6-mirror",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0039",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen poetry",
+   "question": "The speaker most probably weeps when the coat fits because he",
+   "options": {
+    "A": "sees that he has taken his dead father's place",
+    "B": "wishes to buy a newer coat",
+    "C": "finds that it has been torn",
+    "D": "is angry with his sons"
+   },
+   "correct_answer": "A",
+   "explanation": "The coat that \"does not stir\" suggests that its owner is gone. To fit it is to know that one's own youth is gone as well.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a symbol",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B6-mirror",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0040",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen poetry",
+   "question": "The short sentences in the last line have the effect of",
+   "options": {
+    "A": "making the poem sound cheerful",
+    "B": "hiding the meaning from the reader",
+    "C": "copying the noise of a crowd",
+    "D": "slowing the line and stressing the grief"
+   },
+   "correct_answer": "D",
+   "explanation": "Each full stop makes the reader pause. The three plain statements leave the feeling bare.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a symbol",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B6-mirror",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0041",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Appreciation of unseen poetry",
+   "question": "The change that takes place between the fourth and fifth lines is a change in",
+   "options": {
+    "A": "time",
+    "B": "speaker",
+    "C": "place",
+    "D": "language"
+   },
+   "correct_answer": "A",
+   "explanation": "\"Once\" belongs to boyhood and \"Now\" to manhood. The same person speaks throughout.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a symbol",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B6-mirror",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1A-0008",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1A",
+   "topic": "Drama: types",
+   "subtopic": "Drama: types",
+   "question": "A play shows ordinary, middle-class people facing a serious problem of divorce law, and it ends without a clear answer so that the audience will argue about it. It is best called",
+   "options": {
+    "A": "a farce",
+    "B": "a masque",
+    "C": "a miracle play",
+    "D": "a problem play"
+   },
+   "correct_answer": "D",
+   "explanation": "Such drama deals with a social question of its time. Ibsen's \"A Doll's House\" is a famous example.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a type of drama",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Tragicomedy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1A-0009",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1A",
+   "topic": "Drama: types",
+   "subtopic": "Drama: types",
+   "question": "A play has two lovers kept apart by a foolish father, disguises, mistaken identity and a wedding at the end. The one feature that most clearly marks it as a comedy is",
+   "options": {
+    "A": "the happy union at the end",
+    "B": "the presence of lovers",
+    "C": "the foolish father",
+    "D": "the use of disguise"
+   },
+   "correct_answer": "A",
+   "explanation": "Lovers, fathers and disguise may also appear in tragedy. It is the movement from trouble to harmony that makes it a comedy.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare tragedy and comedy",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Tragicomedy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1A-0010",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1A",
+   "topic": "Drama: types",
+   "subtopic": "Drama: types",
+   "question": "In an old play the characters are called Good Deeds, Knowledge, Death and Everyman. The play is a morality play because its characters",
+   "options": {
+    "A": "stand for ideas",
+    "B": "are kings and queens",
+    "C": "speak in prose",
+    "D": "are taken from history"
+   },
+   "correct_answer": "A",
+   "explanation": "It teaches a moral lesson through persons who represent qualities. Such a method is a form of allegory.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify features of a morality play",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Tragicomedy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1B-0013",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1B",
+   "topic": "Drama: dramatic techniques",
+   "subtopic": "Drama: dramatic techniques",
+   "question": "A character opens a play by telling the audience what has happened before the action begins. The opening speech is",
+   "options": {
+    "A": "an epilogue",
+    "B": "a prologue",
+    "C": "an interlude",
+    "D": "an aside"
+   },
+   "correct_answer": "B",
+   "explanation": "The word means a speech that comes before. An epilogue comes at the end of the play.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a dramatic device",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Dramatic Techniques (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1B-0014",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1B",
+   "topic": "Drama: dramatic techniques",
+   "subtopic": "Drama: dramatic techniques",
+   "question": "A playwright lets the audience hear footsteps coming nearer and nearer while the hero searches slowly for a key. The device used is chiefly",
+   "options": {
+    "A": "catharsis",
+    "B": "bathos",
+    "C": "soliloquy",
+    "D": "suspense"
+   },
+   "correct_answer": "D",
+   "explanation": "The audience is kept anxious about what will happen. Catharsis is the relief that comes at the end of a tragedy.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the use of suspense",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Dramatic Techniques (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1B-0015",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1B",
+   "topic": "Drama: dramatic techniques",
+   "subtopic": "Drama: dramatic techniques",
+   "question": "In a play, the villagers put on a short piece about a greedy king while their own greedy king watches them. The device of the play within the play is used here mainly to",
+   "options": {
+    "A": "give the actors a rest",
+    "B": "change the place of the action",
+    "C": "make the king forget his sorrow",
+    "D": "hold up a mirror to the king"
+   },
+   "correct_answer": "D",
+   "explanation": "The inner play repeats the situation of the outer one. The king, like the audience, may see himself in it.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret the play within a play",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Dramatic Techniques (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1B-0016",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1B",
+   "topic": "Drama: dramatic techniques",
+   "subtopic": "Drama: dramatic techniques",
+   "question": "A fire officer's own house burns down because he forgot to turn off a stove. If this happens in a play, it is an example of",
+   "options": {
+    "A": "verbal irony",
+    "B": "dramatic irony",
+    "C": "situational irony",
+    "D": "comic relief"
+   },
+   "correct_answer": "C",
+   "explanation": "The result is the opposite of what one would expect. Dramatic irony needs an audience that knows what a character does not.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish kinds of irony",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Dramatic Techniques (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1D-0068",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1D",
+   "topic": "Drama: Antony and Cleopatra",
+   "subtopic": "Antony and Cleopatra",
+   "question": "In \"Antony and Cleopatra\", feasting, music and perfume belong to Egypt, while maps, messengers and treaties belong to Rome. The contrast helps the audience to see",
+   "options": {
+    "A": "why Rome has no wealth",
+    "B": "that Egypt always wins its wars",
+    "C": "pleasure and duty pulling at Antony",
+    "D": "that Caesar loves Cleopatra"
+   },
+   "correct_answer": "C",
+   "explanation": "Each place stands for a way of life. Antony wants the two and cannot keep them together.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a contrast of settings",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Antony and Cleopatra (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1D-0069",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1D",
+   "topic": "Drama: Antony and Cleopatra",
+   "subtopic": "Antony and Cleopatra",
+   "question": "Early in the play Antony says, \"These strong Egyptian fetters I must break.\" The word \"fetters\" shows that he sees his love as",
+   "options": {
+    "A": "a gift from the gods",
+    "B": "a joke between friends",
+    "C": "a kind of bondage",
+    "D": "a source of military strength"
+   },
+   "correct_answer": "C",
+   "explanation": "Fetters are chains for prisoners. The line shows that he knows his danger, although he does not escape it.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a contrast of settings",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Antony and Cleopatra (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1D-0070",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1D",
+   "topic": "Drama: Antony and Cleopatra",
+   "subtopic": "Antony and Cleopatra",
+   "question": "Enobarbus says of Cleopatra, \"she makes hungry / Where most she satisfies.\" The statement is",
+   "options": {
+    "A": "a pun",
+    "B": "an understatement",
+    "C": "an apostrophe",
+    "D": "a paradox"
+   },
+   "correct_answer": "D",
+   "explanation": "It seems impossible that satisfying should cause hunger. It means that the more one sees of her, the more one wants.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a contrast of settings",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Antony and Cleopatra (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1D-0071",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1D",
+   "topic": "Drama: Antony and Cleopatra",
+   "subtopic": "Antony and Cleopatra",
+   "question": "Antony sends his schoolmaster as his messenger to Caesar after Actium. Caesar's officers take this as a sign that Antony",
+   "options": {
+    "A": "wishes to teach Caesar",
+    "B": "has forgotten the war",
+    "C": "has won the battle",
+    "D": "has few followers left"
+   },
+   "correct_answer": "D",
+   "explanation": "He once had kings to carry his messages. The small detail measures how far he has fallen.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a contrast of settings",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Antony and Cleopatra (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1D-0072",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1D",
+   "topic": "Drama: Antony and Cleopatra",
+   "subtopic": "Antony and Cleopatra",
+   "question": "When Cleopatra says before her death, \"Give me my robe, put on my crown\", she is preparing chiefly to",
+   "options": {
+    "A": "meet Caesar in Rome",
+    "B": "die as a queen",
+    "C": "lead her army again",
+    "D": "marry Dolabella"
+   },
+   "correct_answer": "B",
+   "explanation": "She adds that she has \"immortal longings\". By her dress and manner she takes from Caesar the triumph that he wanted.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a contrast of settings",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Antony and Cleopatra (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1D-0073",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1D",
+   "topic": "Drama: Antony and Cleopatra",
+   "subtopic": "Antony and Cleopatra",
+   "question": "Caesar's praise of Antony after his death, following so much hard fighting against him, chiefly shows that Caesar",
+   "options": {
+    "A": "respects the greatness of his rival",
+    "B": "regrets coming to Egypt",
+    "C": "fears the ghost of Antony",
+    "D": "has forgiven Cleopatra's debts"
+   },
+   "correct_answer": "A",
+   "explanation": "He weeps and calls him his brother and partner. The praise also raises Antony in the eyes of the audience.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a contrast of settings",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Antony and Cleopatra (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2A-0007",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2A",
+   "topic": "Prose: types",
+   "subtopic": "Prose: types",
+   "question": "A novel is set in Benin in 1897. The Oba and the British officers in it really lived, but the young palace servant who tells the story is invented. It is best called",
+   "options": {
+    "A": "a biography",
+    "B": "a fable",
+    "C": "a historical novel",
+    "D": "a science fiction novel"
+   },
+   "correct_answer": "C",
+   "explanation": "It mixes real events with imagined characters. A biography must keep to facts about a real person.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a type of prose",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Prose fiction (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2A-0008",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2A",
+   "topic": "Prose: types",
+   "subtopic": "Prose: types",
+   "question": "A short story tells how a tortoise loses a race of words with a bird, and ends, \"Think before you speak.\" It is a fable and not a parable chiefly because",
+   "options": {
+    "A": "it teaches a lesson",
+    "B": "it is short",
+    "C": "its characters are animals",
+    "D": "it is written in prose"
+   },
+   "correct_answer": "C",
+   "explanation": "A parable also teaches, but through human beings and everyday events. The parable of the prodigal son is an example.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish a fable and a parable",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Prose fiction (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2A-0009",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2A",
+   "topic": "Prose: types",
+   "subtopic": "Prose: types",
+   "question": "A novel describes a farm where animals drive out the farmer and are then ruled by pigs who become just like him. Since the events stand for a political revolution, the novel is",
+   "options": {
+    "A": "an allegory",
+    "B": "a travelogue",
+    "C": "an autobiography",
+    "D": "an epistolary novel"
+   },
+   "correct_answer": "A",
+   "explanation": "The surface story carries a second meaning all through. The description fits George Orwell's \"Animal Farm\".",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify satire in prose",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Prose fiction (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2B-0012",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2B",
+   "topic": "Prose: narrative techniques",
+   "subtopic": "Prose: narrative techniques",
+   "question": "A narrator says again and again that he never drinks, yet he keeps losing his way home and cannot remember his evenings. The writer wants the reader to see that the narrator is",
+   "options": {
+    "A": "omniscient",
+    "B": "absent",
+    "C": "objective",
+    "D": "unreliable"
+   },
+   "correct_answer": "D",
+   "explanation": "The facts that he reports do not agree with what he claims. An omniscient narrator would know and tell the truth.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the reliability of a narrator",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Narrative Techniques (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2B-0013",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2B",
+   "topic": "Prose: narrative techniques",
+   "subtopic": "Prose: narrative techniques",
+   "question": "A novel opens with a man standing in court to be sentenced and then goes back to his childhood. This way of beginning is called",
+   "options": {
+    "A": "in medias res",
+    "B": "deus ex machina",
+    "C": "denouement",
+    "D": "anticlimax"
+   },
+   "correct_answer": "A",
+   "explanation": "The Latin words mean \"into the middle of things\". The reader wants to know how the man came to be there.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a beginning in the middle",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Narrative Techniques (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2B-0014",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2B",
+   "topic": "Prose: narrative techniques",
+   "subtopic": "Prose: narrative techniques",
+   "question": "Which sentence shows a character's anger instead of simply telling of it?",
+   "options": {
+    "A": "She was a very angry woman",
+    "B": "Everyone knew about her temper",
+    "C": "Her cup broke in her tightening hand",
+    "D": "Anger was her greatest fault"
+   },
+   "correct_answer": "C",
+   "explanation": "The reader works out the feeling from what happens. The other sentences name the anger directly.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish showing and telling",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Narrative Techniques (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2B-0015",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2B",
+   "topic": "Prose: narrative techniques",
+   "subtopic": "Prose: narrative techniques",
+   "question": "A story of a lonely old teacher is set in a school during the long vacation, with chairs on the desks and dust in the light. The setting is effective chiefly because it",
+   "options": {
+    "A": "explains how schools are built",
+    "B": "reflects the character's loneliness",
+    "C": "makes the plot move faster",
+    "D": "shows that the teacher is lazy"
+   },
+   "correct_answer": "B",
+   "explanation": "The empty rooms match his empty days. Setting can carry feeling as well as place and time.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret setting as atmosphere",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Narrative Techniques (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3A-0009",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3A",
+   "topic": "Poetry: types",
+   "subtopic": "Poetry: types",
+   "question": "A poem gives a shepherd's feelings about the simple life of the fields and makes city life seem false. It is best described as",
+   "options": {
+    "A": "an epic",
+    "B": "a dirge",
+    "C": "a limerick",
+    "D": "a pastoral"
+   },
+   "correct_answer": "D",
+   "explanation": "Pastoral poetry praises country life, often through shepherds. A dirge mourns the dead.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish lyric and narrative",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Panegyric (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3A-0010",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3A",
+   "topic": "Poetry: types",
+   "subtopic": "Poetry: types",
+   "question": "In a poem, one speaker talks to a silent visitor about a painting of his late wife, and little by little shows his own cruelty. The poem is",
+   "options": {
+    "A": "a ballad",
+    "B": "a dramatic monologue",
+    "C": "a nursery rhyme",
+    "D": "a haiku"
+   },
+   "correct_answer": "B",
+   "explanation": "There is one speaker, a silent listener and a character who gives himself away. Browning's \"My Last Duchess\" is the best known example.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a dramatic monologue",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Panegyric (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3A-0011",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3A",
+   "topic": "Poetry: types",
+   "subtopic": "Poetry: types",
+   "question": "A sonnet asks a question in its first eight lines and answers it in the last six. This division is typical of the",
+   "options": {
+    "A": "Shakespearean sonnet",
+    "B": "Petrarchan sonnet",
+    "C": "heroic couplet",
+    "D": "free verse poem"
+   },
+   "correct_answer": "B",
+   "explanation": "It has an octave and a sestet, with a turn between them. A Shakespearean sonnet has three quatrains and a couplet.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish kinds of sonnet",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Panegyric (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3B-0012",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3B",
+   "topic": "Poetry: poetic devices",
+   "subtopic": "Poetry: poetic devices",
+   "question": "\"He passed a sleepless night\" gives to the night a word that belongs to the man. The figure of speech is",
+   "options": {
+    "A": "euphemism",
+    "B": "transferred epithet",
+    "C": "alliteration",
+    "D": "antithesis"
+   },
+   "correct_answer": "B",
+   "explanation": "The man, not the night, was without sleep. The adjective has been moved from one noun to another.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a transferred epithet",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Poetic devices (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3B-0013",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3B",
+   "topic": "Poetry: poetic devices",
+   "subtopic": "Poetry: poetic devices",
+   "question": "\"All the world's a stage, / And all the men and women merely players.\" The comparison is developed further by the word",
+   "options": {
+    "A": "world",
+    "B": "players",
+    "C": "men",
+    "D": "women"
+   },
+   "correct_answer": "B",
+   "explanation": "Since the world is called a stage, the people on it become actors. Carrying a metaphor on in this way is known as extending it.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish metaphor and simile in use",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Poetic devices (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3B-0014",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3B",
+   "topic": "Poetry: poetic devices",
+   "subtopic": "Poetry: poetic devices",
+   "question": "\"To err is human; to forgive, divine.\" The line gains its force chiefly from",
+   "options": {
+    "A": "onomatopoeia",
+    "B": "antithesis",
+    "C": "hyperbole",
+    "D": "pun"
+   },
+   "correct_answer": "B",
+   "explanation": "Two opposite ideas are set side by side in balanced form. The line is by Alexander Pope.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify antithesis",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Poetic devices (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3B-0015",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3B",
+   "topic": "Poetry: poetic devices",
+   "subtopic": "Poetry: poetic devices",
+   "question": "\"The slimy snake slid silently past.\" The repeated \"s\" sound is most suitable here because it",
+   "options": {
+    "A": "suggests the movement of the snake",
+    "B": "makes the line rhyme with the next",
+    "C": "shows that the speaker is laughing",
+    "D": "gives the snake a human voice"
+   },
+   "correct_answer": "A",
+   "explanation": "The soft hissing fits the sense. This use of the \"s\" sound is a kind of alliteration known as sibilance.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the effect of sound",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Poetic devices (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3D-0028",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3D",
+   "topic": "Poetry: prescribed non-African poems",
+   "subtopic": "She Walks in Beauty",
+   "question": "In \"She Walks in Beauty\", the woman is compared with a night of \"cloudless climes and starry skies\". The word \"cloudless\" is important because it suggests that her beauty is",
+   "options": {
+    "A": "cold and distant",
+    "B": "soon to pass away",
+    "C": "hidden from the poet",
+    "D": "without fault"
+   },
+   "correct_answer": "D",
+   "explanation": "Nothing dims the light of such a night. The poem goes on to stress her harmony and innocence.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a detail of form",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: She Walks in Beauty (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3D-0029",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3D",
+   "topic": "Poetry: prescribed non-African poems",
+   "subtopic": "The Nun's Priest's Tale",
+   "question": "In \"The Nun's Priest's Tale\", Chauntecleer proves with many learned examples that dreams come true, and then flies down from the beam all the same. Chaucer uses this chiefly to laugh at",
+   "options": {
+    "A": "people who cannot read",
+    "B": "learning that is not acted upon",
+    "C": "the dreams of poor widows",
+    "D": "the skill of farmers"
+   },
+   "correct_answer": "B",
+   "explanation": "The cock wins the argument and ignores his own conclusion. His pride and his love for Pertelote are stronger than his books.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret the frame of a tale",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: She Walks in Beauty (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-4-0019",
+   "subject": "Literature in English",
+   "topic_code": "LIT-4",
+   "topic": "General literary terms and principles",
+   "subtopic": "General literary terms and principles",
+   "question": "A critic writes, \"The poem is about a storm, but it is really about the loss of faith.\" The critic is separating the poem's",
+   "options": {
+    "A": "subject from its theme",
+    "B": "rhyme from its rhythm",
+    "C": "setting from its plot",
+    "D": "author from its persona"
+   },
+   "correct_answer": "A",
+   "explanation": "The subject is what is described, and the theme is what it means. A storm often serves as an image of trouble in the mind.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish theme and subject",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: GENERAL LITERARY TERMS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-4-0020",
+   "subject": "Literature in English",
+   "topic_code": "LIT-4",
+   "topic": "General literary terms and principles",
+   "subtopic": "General literary terms and principles",
+   "question": "In play after play we meet the greedy landlord, the clever servant and the boastful soldier, who never surprise us. Such figures are called",
+   "options": {
+    "A": "round characters",
+    "B": "tragic heroes",
+    "C": "narrators",
+    "D": "stock characters"
+   },
+   "correct_answer": "D",
+   "explanation": "The audience knows them as types at once. Round characters have depth and may change.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a stock character",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: GENERAL LITERARY TERMS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-4-0021",
+   "subject": "Literature in English",
+   "topic_code": "LIT-4",
+   "topic": "General literary terms and principles",
+   "subtopic": "General literary terms and principles",
+   "question": "\"He lost his country, his family, his honour and his umbrella.\" The last item produces",
+   "options": {
+    "A": "an anticlimax",
+    "B": "an elegy",
+    "C": "a refrain",
+    "D": "a soliloquy"
+   },
+   "correct_answer": "A",
+   "explanation": "The list falls suddenly from great things to a trifle. Writers often use the drop for humour.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify an anticlimax",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: GENERAL LITERARY TERMS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-4-0022",
+   "subject": "Literature in English",
+   "topic_code": "LIT-4",
+   "topic": "General literary terms and principles",
+   "subtopic": "General literary terms and principles",
+   "question": "A writer calls the same small house \"a cosy nest\" in one draft and \"a cramped hole\" in another. The change is chiefly one of",
+   "options": {
+    "A": "connotation",
+    "B": "plot",
+    "C": "metre",
+    "D": "setting"
+   },
+   "correct_answer": "A",
+   "explanation": "The phrases point to the same thing but carry different feelings. The choice of words shapes the reader's attitude.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret diction",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: GENERAL LITERARY TERMS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

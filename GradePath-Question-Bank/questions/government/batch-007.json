@@ -1,0 +1,652 @@
+{
+ "subject": "Government",
+ "batch": 7,
+ "passages": {},
+ "questions": [
+  {
+   "id": "GOV-1.1-0019",
+   "subject": "Government",
+   "topic_code": "GOV-1.1",
+   "topic": "Basic concepts in government",
+   "subtopic": "Power, authority and influence",
+   "question": "A popular musician persuades thousands of young people to register to vote, though he holds no office. He has exercised",
+   "options": {
+    "A": "political authority",
+    "B": "sovereignty",
+    "C": "political influence",
+    "D": "legal power"
+   },
+   "correct_answer": "C",
+   "explanation": "Influence changes what people do without force or the right to command. Authority would need an office or a rule that gives him that right.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Distinguish between related concepts",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Basic Concepts in Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.1-0020",
+   "subject": "Government",
+   "topic_code": "GOV-1.1",
+   "topic": "Basic concepts in government",
+   "subtopic": "State and nation",
+   "question": "A people share a language, a history and a sense of belonging together, but they live under the governments of three countries. They are best described as",
+   "options": {
+    "A": "a state without a nation",
+    "B": "a nation without a state of its own",
+    "C": "a federation of three states",
+    "D": "a confederation"
+   },
+   "correct_answer": "B",
+   "explanation": "A nation is a community of feeling and culture. A state needs a territory, a government and sovereignty, which this people do not have as one body.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Distinguish a nation from a state",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Basic Concepts in Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.2-0015",
+   "subject": "Government",
+   "topic_code": "GOV-1.2",
+   "topic": "Forms of government",
+   "subtopic": "Forms of government",
+   "question": "In a certain country, a small group of generals governs in its own interest and allows no elections. In Aristotle's terms this government is",
+   "options": {
+    "A": "a polity",
+    "B": "an oligarchy",
+    "C": "a monarchy",
+    "D": "an aristocracy"
+   },
+   "correct_answer": "B",
+   "explanation": "Aristotle classed governments by the number who rule and in whose interest. Rule by a few for the common good is aristocracy; rule by a few for themselves is oligarchy.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply Aristotle's classification",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Forms of Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.3-0019",
+   "subject": "Government",
+   "topic_code": "GOV-1.3",
+   "topic": "Arms of government",
+   "subtopic": "Arms of government",
+   "question": "A court declares that a law passed by the legislature is contrary to the constitution and therefore void. The court has used its power of",
+   "options": {
+    "A": "judicial review",
+    "B": "delegated legislation",
+    "C": "impeachment",
+    "D": "prerogative of mercy"
+   },
+   "correct_answer": "A",
+   "explanation": "Judicial review lets the courts test laws and executive acts against the constitution. Impeachment belongs to the legislature and mercy to the executive.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply the idea of judicial review",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Arms of Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.3-0020",
+   "subject": "Government",
+   "topic_code": "GOV-1.3",
+   "topic": "Arms of government",
+   "subtopic": "Bicameral legislature",
+   "question": "The strongest argument for a second legislative chamber in a federation is that it",
+   "options": {
+    "A": "protects smaller states from being outvoted",
+    "B": "makes the passing of laws quicker",
+    "C": "reduces the cost of government",
+    "D": "removes the need for a supreme court"
+   },
+   "correct_answer": "A",
+   "explanation": "Seats in one house follow population, which favours large states. Equal seats in the other, as in the Nigerian Senate, give small states a fair voice. Two houses are slower and dearer.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Weigh the merits of two houses",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Arms of Government (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.4-0014",
+   "subject": "Government",
+   "topic_code": "GOV-1.4",
+   "topic": "Structures of governance",
+   "subtopic": "Federal and unitary systems",
+   "question": "A central government creates local councils, gives them duties and can abolish them by an ordinary law. The country's structure is",
+   "options": {
+    "A": "federal",
+    "B": "confederal",
+    "C": "quasi-federal",
+    "D": "unitary"
+   },
+   "correct_answer": "D",
+   "explanation": "In a unitary state all power belongs to the centre and local bodies exist at its pleasure. In a federation the units get their powers from the constitution and cannot be abolished so easily.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Identify a structure from its features",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Structures of Governance (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.5-0015",
+   "subject": "Government",
+   "topic_code": "GOV-1.5",
+   "topic": "Systems of governance",
+   "subtopic": "Parliamentary system",
+   "question": "In a parliamentary system, the lower house passes a vote of no confidence in the government. By convention the prime minister should",
+   "options": {
+    "A": "appeal to the supreme court",
+    "B": "veto the decision",
+    "C": "resign or ask for a new election",
+    "D": "wait until the end of a fixed term"
+   },
+   "correct_answer": "C",
+   "explanation": "The cabinet stays in office only while it has the support of the majority in the lower house. Fixed terms and vetoes are features of the presidential system.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Predict the result of a vote of no confidence",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Systems of Governance (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.5-0016",
+   "subject": "Government",
+   "topic_code": "GOV-1.5",
+   "topic": "Systems of governance",
+   "subtopic": "Presidential and parliamentary systems",
+   "question": "Which feature of a parliamentary system most clearly departs from the separation of powers?",
+   "options": {
+    "A": "Judges are appointed for a long term",
+    "B": "Ministers are also members of the legislature",
+    "C": "Elections are held at intervals",
+    "D": "Civil servants keep their posts when governments change"
+   },
+   "correct_answer": "B",
+   "explanation": "When the same persons make and carry out laws, the executive and the legislature are fused. The other features are found in presidential systems too.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Compare the two systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Systems of Governance (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.6-0015",
+   "subject": "Government",
+   "topic_code": "GOV-1.6",
+   "topic": "Political ideologies",
+   "subtopic": "Political ideologies",
+   "question": "In Marxist theory, socialism differs from the final stage of communism because under socialism",
+   "options": {
+    "A": "private property has fully returned",
+    "B": "there are no longer any workers",
+    "C": "the state still exists",
+    "D": "factories belong to foreign owners"
+   },
+   "correct_answer": "C",
+   "explanation": "Marxists held that the state would control production during socialism and \"wither away\" once classes had disappeared under communism.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish socialism from communism",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Political Ideologies (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.7-0015",
+   "subject": "Government",
+   "topic_code": "GOV-1.7",
+   "topic": "Constitution",
+   "subtopic": "Constitutions",
+   "question": "The British Parliament can change any part of the constitution by an ordinary majority. The British constitution is therefore described as",
+   "options": {
+    "A": "flexible",
+    "B": "rigid",
+    "C": "federal",
+    "D": "written"
+   },
+   "correct_answer": "A",
+   "explanation": "A flexible constitution is changed in the same way as an ordinary law. A rigid one, such as that of Nigeria, needs a special procedure and majority.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Distinguish between written and flexible constitutions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Constitution (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.8-0017",
+   "subject": "Government",
+   "topic_code": "GOV-1.8",
+   "topic": "Principles of democratic government",
+   "subtopic": "Separation of powers",
+   "question": "The Nigerian president appoints ministers, but the Senate must confirm them. This arrangement is an example of",
+   "options": {
+    "A": "delegated legislation",
+    "B": "checks and balances",
+    "C": "collective responsibility",
+    "D": "rule of law"
+   },
+   "correct_answer": "B",
+   "explanation": "Each arm is given some control over the acts of another, so that none becomes too strong. Collective responsibility concerns the unity of a cabinet.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply checks and balances",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Principles of Democratic Government (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.8-0018",
+   "subject": "Government",
+   "topic_code": "GOV-1.8",
+   "topic": "Principles of democratic government",
+   "subtopic": "Rule of law",
+   "question": "Which of these acts is contrary to Dicey's idea of the rule of law?",
+   "options": {
+    "A": "Fining a minister who broke a traffic law",
+    "B": "Trying a rich man and a poor man in the same court",
+    "C": "Holding a man for months without charging him in court",
+    "D": "Freeing a prisoner whose guilt was not proved"
+   },
+   "correct_answer": "C",
+   "explanation": "The rule of law means that no one is punished except for a breach of law proved in an ordinary court, and that all are equal before the law. Detention without charge breaks the first of these.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Identify a breach of the rule of law",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Principles of Democratic Government (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.9-0014",
+   "subject": "Government",
+   "topic_code": "GOV-1.9",
+   "topic": "Processes of legislation",
+   "subtopic": "Legislative process",
+   "question": "A bill in the Nigerian National Assembly is examined in detail, clause by clause, at the",
+   "options": {
+    "A": "first reading",
+    "B": "committee stage",
+    "C": "third reading",
+    "D": "assent stage"
+   },
+   "correct_answer": "B",
+   "explanation": "The first reading introduces the title, and the second debates the general principles. The committee then goes through the clauses, and the third reading takes the final vote.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Put the stages of a bill in order",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Processes of Legislation (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.11-0018",
+   "subject": "Government",
+   "topic_code": "GOV-1.11",
+   "topic": "The electoral process",
+   "subtopic": "Electoral systems",
+   "question": "In a constituency, candidates P, Q, R and S score 30%, 28%, 24% and 18% of the votes. P is declared elected under the simple majority system. What percentage of voters did not choose the winner?",
+   "options": {
+    "A": "30%",
+    "B": "28%",
+    "C": "42%",
+    "D": "70%"
+   },
+   "correct_answer": "D",
+   "explanation": "P needs only more votes than any other single candidate. Together 100 - 30 = 70% of the voters preferred someone else, which is the chief criticism of this system.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a weakness of simple majority voting",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Electoral Process (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "28+24+18"
+   }
+  },
+  {
+   "id": "GOV-1.12-0014",
+   "subject": "Government",
+   "topic_code": "GOV-1.12",
+   "topic": "Political parties and party systems",
+   "subtopic": "Party systems",
+   "question": "A country allows many parties, but one of them has won every general election for forty years. This is best described as a",
+   "options": {
+    "A": "dominant-party system",
+    "B": "one-party state",
+    "C": "two-party system",
+    "D": "zero-party system"
+   },
+   "correct_answer": "A",
+   "explanation": "Opposition is legal and takes part in elections, so it is not a one-party state. The same party simply goes on winning.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Identify a party system",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Political Parties and Party Systems (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.13-0011",
+   "subject": "Government",
+   "topic_code": "GOV-1.13",
+   "topic": "Pressure groups",
+   "subtopic": "Pressure groups",
+   "question": "The essential difference between a pressure group and a political party is that a pressure group",
+   "options": {
+    "A": "has no rules or officers",
+    "B": "is always concerned with wages",
+    "C": "does not seek to form the government",
+    "D": "is not allowed to criticize the government"
+   },
+   "correct_answer": "C",
+   "explanation": "Pressure groups try to influence policy from outside. Parties put up candidates in order to win power and govern. Many pressure groups are well organized and deal with causes, not wages.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish a pressure group from a party",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Pressure Groups (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-1.15-0012",
+   "subject": "Government",
+   "topic_code": "GOV-1.15",
+   "topic": "The civil service",
+   "subtopic": "Civil service",
+   "question": "A permanent secretary serves loyally under a minister of one party and then under a minister of a rival party. This shows the civil service principle of",
+   "options": {
+    "A": "anonymity",
+    "B": "expertise",
+    "C": "hierarchy",
+    "D": "neutrality"
+   },
+   "correct_answer": "D",
+   "explanation": "A neutral civil servant carries out the policy of whichever government is in power. Anonymity means that the minister, not the official, takes public praise or blame.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply the idea of political neutrality",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Civil Service (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.1-0014",
+   "subject": "Government",
+   "topic_code": "GOV-2.1",
+   "topic": "Pre-colonial polities",
+   "subtopic": "Pre-colonial administration",
+   "question": "British indirect rule met its greatest difficulties in the Igbo area mainly because the traditional society there",
+   "options": {
+    "A": "had no strong central rulers",
+    "B": "was under the control of the Sokoto Caliphate",
+    "C": "had already adopted a parliamentary system",
+    "D": "was ruled by one powerful emperor"
+   },
+   "correct_answer": "A",
+   "explanation": "Most Igbo communities shared authority among elders, age grades and titled men. The warrant chiefs whom the British created had no standing in custom, and resentment led to protests such as that of 1929.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Compare traditional political systems",
+   "syllabus_reference": "JAMB 2027 Government syllabus: colonial Polities (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.4-0013",
+   "subject": "Government",
+   "topic_code": "GOV-2.4",
+   "topic": "Constitutional development in Nigeria",
+   "subtopic": "Constitutional development",
+   "question": "Which constitution first gave Nigeria a federal structure with a clear division of powers between the centre and the regions?",
+   "options": {
+    "A": "The Clifford Constitution of 1922",
+    "B": "The Richards Constitution of 1946",
+    "C": "The Macpherson Constitution of 1951",
+    "D": "The Lyttelton Constitution of 1954"
+   },
+   "correct_answer": "D",
+   "explanation": "The Clifford Constitution brought in the elective principle, and that of Richards created regional councils. The 1951 constitution gave the regions limited powers, but true federalism came in 1954.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Compare colonial constitutions",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Constitutional Development in Nigeria (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.9-0015",
+   "subject": "Government",
+   "topic_code": "GOV-2.9",
+   "topic": "Structure and workings of Nigerian federalism",
+   "subtopic": "Federal character",
+   "question": "The principle of federal character in the Nigerian constitution is meant chiefly to",
+   "options": {
+    "A": "prevent any group from dominating the government",
+    "B": "choose only the most highly qualified candidates",
+    "C": "give every state the same revenue",
+    "D": "reduce the number of public officers"
+   },
+   "correct_answer": "A",
+   "explanation": "It requires that appointments reflect the diversity of the country, in order to promote unity and loyalty. Its critics say that merit may suffer.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the purpose of federal character",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Structure and Workings (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-2.12-0014",
+   "subject": "Government",
+   "topic_code": "GOV-2.12",
+   "topic": "The military in Nigerian politics",
+   "subtopic": "Military rule",
+   "question": "The first legal step taken by successful coup leaders in Nigeria was usually to",
+   "options": {
+    "A": "hold a referendum on the coup",
+    "B": "ask the courts to approve their action",
+    "C": "suspend parts of the constitution and rule by decree",
+    "D": "call a meeting of all political parties"
+   },
+   "correct_answer": "C",
+   "explanation": "Decrees took the place of laws passed by a legislature and could not be challenged in court. This weakened both the separation of powers and the rule of law.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the legal effect of a coup",
+   "syllabus_reference": "JAMB 2027 Government syllabus: The Military in Nigerian Politics (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-3.2-0008",
+   "subject": "Government",
+   "topic_code": "GOV-3.2",
+   "topic": "Nigeria's foreign policy",
+   "subtopic": "Nigerian foreign policy",
+   "question": "In the \"concentric circles\" approach to Nigeria's foreign policy, the innermost circle, which comes first, is",
+   "options": {
+    "A": "the member states of the Commonwealth",
+    "B": "the permanent members of the Security Council",
+    "C": "the countries that buy Nigeria's oil",
+    "D": "Nigeria and its close neighbours"
+   },
+   "correct_answer": "D",
+   "explanation": "The approach is linked with Ibrahim Gambari. It begins with Nigeria and its neighbours, then moves outwards to West Africa, the rest of Africa and the wider world.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the \"concentric circles\" idea",
+   "syllabus_reference": "JAMB 2027 Government syllabus: Foreign Policy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GOV-4.1-0017",
+   "subject": "Government",
+   "topic_code": "GOV-4.1",
+   "topic": "International organizations",
+   "subtopic": "United Nations",
+   "question": "Fourteen members of the UN Security Council vote for a resolution on a matter of substance, and one permanent member votes against it. The resolution",
+   "options": {
+    "A": "passes, because it has nine votes",
+    "B": "fails, because of the veto",
+    "C": "passes to the World Court for a decision",
+    "D": "becomes law after one month"
+   },
+   "correct_answer": "B",
+   "explanation": "Such a resolution needs at least nine votes in favour and no negative vote from any of the five permanent members. A single \"no\" from one of them defeats it.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply the veto rule",
+   "syllabus_reference": "JAMB 2027 Government syllabus: International Organizations (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}
