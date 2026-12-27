@@ -3,10 +3,10 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: Windows apps 0.3.11 built and tested as packaged apps (27 Dec 2026)
-- **Branch:** `feat/phase-42-windows-0.3.11`, in `.claude/worktrees/audit`: `main` (`068144d`) plus test changes only. Not pushed, not merged, **not released** (no tag). No database change.
-- **Done:** both installers built from this branch: `school-box/dist/GradePath School Box Setup 0.3.11.exe` and `school-box/dist-student/GradePath-Student-Setup-0.3.11.exe` (not in git). They hold the same app code as the build in `.claude/worktrees/android`.
+- **Branch:** `feat/phase-42-windows-0.3.11`, in `.claude/worktrees/audit`: `main` (`068144d`) plus the Overview wording (`6d86922`) and test changes. Not pushed, not merged, **not released** (no tag). No database change.
+- **Done:** both installers built from this branch: `school-box/dist/GradePath School Box Setup 0.3.11.exe` and `school-box/dist-student/GradePath-Student-Setup-0.3.11.exe` (not in git). Asked for by the owner: the Overview now says how many questions no teacher has reviewed, instead of "ready to use". The 0.3.11 build in `.claude/worktrees/android` doesn't have this; use the one here.
 - **Fixed:** the real-window tests shared fixed ports, so anything else on port 3917 made them time out waiting for "running". Each run now has its own. That reproduces the unexplained 0.3.10 timeout exactly, but what held the port that time wasn't seen.
-- **Checked:** lint, build, site 481 of 481; School Box 115 of 118, and the 3 skipped by default passed with real windows (two of them on the packaged app). In the packaged app an exam half written in 0.3.10 went on, kept its answer and was submitted, 5 of 5. The packaged student app opens.
+- **Checked:** lint, build, site 481 of 481; School Box 115 of 118, and the 3 skipped by default passed with real windows (two of them on the packaged app). In the packaged app an exam half written in 0.3.10 went on, kept its answer and was submitted, 5 of 5, and 3 of 3 after the wording change. The packaged student app opens.
 - **Known, also in 0.3.10:** the School Box window counts papers every 3 seconds, so for up to 3 seconds Stop can ask about a paper just submitted, or not ask about one just started. Answers are saved either way.
 - **Not checked:** running the installers, updating an installed copy, a real exam hall.
 - **Exact next step:** the owner tries the installer. With their yes: merge this branch to `main`, then push the tag `school-box-v0.3.11`, which publishes both apps.
