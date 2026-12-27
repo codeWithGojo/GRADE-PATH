@@ -1,0 +1,1735 @@
+{
+ "subject": "Economics",
+ "batch": 5,
+ "passages": {},
+ "questions": [
+  {
+   "id": "ECO-1-0010",
+   "subject": "Economics",
+   "topic_code": "ECO-1",
+   "topic": "Economics as a science",
+   "subtopic": "Basic concepts",
+   "question": "Sade can spend Saturday sewing for ₦6,000 or tutoring for ₦9,000. She goes instead to a concert with a free ticket and pays ₦2,000 for transport. What is the full cost of the concert to her?",
+   "options": {
+    "A": "₦11,000",
+    "B": "₦2,000",
+    "C": "₦17,000",
+    "D": "₦9,000"
+   },
+   "correct_answer": "A",
+   "explanation": "She gives up the better of the two jobs, ₦9,000, and pays ₦2,000. The ₦6,000 is not added, because she could not have done both jobs.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Work out opportunity cost with money and time",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Economics as a science (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "9000+2000"
+   }
+  },
+  {
+   "id": "ECO-1-0011",
+   "subject": "Economics",
+   "topic_code": "ECO-1",
+   "topic": "Economics as a science",
+   "subtopic": "Basic concepts",
+   "question": "A disease kills a tenth of a country's workers. On a diagram, the country's production possibility curve will",
+   "options": {
+    "A": "shift outwards",
+    "B": "stay where it is",
+    "C": "become a point",
+    "D": "shift inwards"
+   },
+   "correct_answer": "D",
+   "explanation": "Fewer resources mean that less of every good can be made. Unemployment, by contrast, is shown by a point inside a curve that has not moved.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a shift of the production possibility curve",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Economics as a science (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-2-0005",
+   "subject": "Economics",
+   "topic_code": "ECO-2",
+   "topic": "Economic systems",
+   "subtopic": "Economic systems",
+   "question": "In a pure market economy, a village is too poor to pay for a clinic. The clinic will most likely",
+   "options": {
+    "A": "be built by the planners",
+    "B": "be built at a loss by private firms",
+    "C": "be paid for out of taxes",
+    "D": "not be built, though it is needed"
+   },
+   "correct_answer": "D",
+   "explanation": "Production follows demand that is backed by money, not need. This is one reason why mixed economies give the state a part in health care.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge a feature of capitalism",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Economic Systems (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-2-0006",
+   "subject": "Economics",
+   "topic_code": "ECO-2",
+   "topic": "Economic systems",
+   "subtopic": "Economic systems",
+   "question": "In a system where every worker gets the same pay whatever the work done, output per worker tends to be low chiefly because",
+   "options": {
+    "A": "there are no factories",
+    "B": "workers own private farms",
+    "C": "prices change every day",
+    "D": "extra effort brings no reward"
+   },
+   "correct_answer": "D",
+   "explanation": "The incentive to work hard is weak. Supporters of equality accept some loss of output for a fairer share of income.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Compare incentives under different systems",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Economic Systems (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-3-0009",
+   "subject": "Economics",
+   "topic_code": "ECO-3",
+   "topic": "Methods and tools of economic analysis",
+   "subtopic": "Tools of economic analysis",
+   "question": "A line on a graph has the equation C = 200 + 0.75Y, where C is consumption and Y is income. The figure 200 shows",
+   "options": {
+    "A": "consumption when income is zero",
+    "B": "the income of the richest person",
+    "C": "the rise in consumption for each naira",
+    "D": "the amount that is saved"
+   },
+   "correct_answer": "A",
+   "explanation": "People must eat even without income, so they borrow or use savings. The slope, 0.75, shows how much of each extra naira is spent.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Read a linear equation",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Methods and Tools of Economic Analysis (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-3-0010",
+   "subject": "Economics",
+   "topic_code": "ECO-3",
+   "topic": "Methods and tools of economic analysis",
+   "subtopic": "Tools of economic analysis",
+   "question": "The daily wages of seven workers are ₦3,000, ₦3,500, ₦2,800, ₦9,000, ₦3,200, ₦3,600 and ₦2,900. By how much is the mean greater than the median?",
+   "options": {
+    "A": "₦1,000",
+    "B": "₦200",
+    "C": "₦800",
+    "D": "₦4,000"
+   },
+   "correct_answer": "C",
+   "explanation": "The total is ₦28,000, so the mean is ₦4,000. In order, the middle wage is ₦3,200. One very high wage pulls the mean up by ₦800.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a median from data",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Methods and Tools of Economic Analysis (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(3000+3500+2800+9000+3200+3600+2900)/7-3200"
+   }
+  },
+  {
+   "id": "ECO-3-0011",
+   "subject": "Economics",
+   "topic_code": "ECO-3",
+   "topic": "Methods and tools of economic analysis",
+   "subtopic": "Tools of economic analysis",
+   "question": "On a pie chart of a state's budget, education takes 72° and health 45°. Health receives ₦30 bn. How much does education receive?",
+   "options": {
+    "A": "₦72 bn",
+    "B": "₦18.75 bn",
+    "C": "₦57 bn",
+    "D": "₦48 bn"
+   },
+   "correct_answer": "D",
+   "explanation": "Each degree stands for 30 ÷ 45 = ₦0.667 bn, so 72° stands for ₦48 bn.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Read a pie chart",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Methods and Tools of Economic Analysis (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "72/45*30"
+   }
+  },
+  {
+   "id": "ECO-4-0016",
+   "subject": "Economics",
+   "topic_code": "ECO-4",
+   "topic": "Theory of demand",
+   "subtopic": "Demand",
+   "question": "At ₦50, Ali buys 4 kg of beans a month, Bose 7 kg and Chike 5 kg. At ₦40 each of them buys 2 kg more. By how many kilograms does the quantity demanded in this market rise?",
+   "options": {
+    "A": "6",
+    "B": "2",
+    "C": "22",
+    "D": "16"
+   },
+   "correct_answer": "A",
+   "explanation": "Market demand is the sum of the demands of all buyers. It rises from 16 to 22 kg, that is, by 6 kg.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Derive market demand",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Demand (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "3*2"
+   }
+  },
+  {
+   "id": "ECO-4-0017",
+   "subject": "Economics",
+   "topic_code": "ECO-4",
+   "topic": "Theory of demand",
+   "subtopic": "Demand",
+   "question": "People hear that sugar will be very scarce next month. Although its price has already risen, they buy more today. The cause is",
+   "options": {
+    "A": "a fall in their income",
+    "B": "the law of diminishing returns",
+    "C": "expectation of a further rise",
+    "D": "a fall in the cost of sugar"
+   },
+   "correct_answer": "C",
+   "explanation": "They want to avoid paying even more later. The demand curve has moved to the right, so this does not disprove the law of demand.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a cause of abnormal demand",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Demand (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-4-0018",
+   "subject": "Economics",
+   "topic_code": "ECO-4",
+   "topic": "Theory of demand",
+   "subtopic": "Elasticity of demand",
+   "question": "The income elasticity of demand for air travel is 2.5. If incomes rise by 6% and prices do not change, how many tickets will an airline sell in place of 2,000?",
+   "options": {
+    "A": "2,300",
+    "B": "2,120",
+    "C": "2,500",
+    "D": "2,150"
+   },
+   "correct_answer": "A",
+   "explanation": "Demand rises by 2.5 × 6% = 15%, so sales become 2,000 × 1.15 = 2,300. The good is a luxury, since its elasticity is above 1.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Use elasticity to find a new quantity",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Demand (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2000*(1+2.5*0.06)"
+   }
+  },
+  {
+   "id": "ECO-4-0019",
+   "subject": "Economics",
+   "topic_code": "ECO-4",
+   "topic": "Theory of demand",
+   "subtopic": "Elasticity of demand",
+   "question": "A government wants a large and steady income from a new tax on one good. It should choose a good for which demand is",
+   "options": {
+    "A": "perfectly elastic",
+    "B": "price elastic",
+    "C": "price inelastic",
+    "D": "falling every year"
+   },
+   "correct_answer": "C",
+   "explanation": "Buyers will not cut their purchases much when the tax raises the price. This is one reason why cigarettes, petrol and drinks are taxed.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Relate elasticity to tax revenue",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Demand (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-5-0010",
+   "subject": "Economics",
+   "topic_code": "ECO-5",
+   "topic": "Theory of consumer behaviour",
+   "subtopic": "Consumer behaviour",
+   "question": "Good X costs ₦5 and good Y ₦20. A consumer is in equilibrium when the marginal utility of Y is 48. What is the marginal utility of X?",
+   "options": {
+    "A": "12",
+    "B": "192",
+    "C": "48",
+    "D": "9.6"
+   },
+   "correct_answer": "A",
+   "explanation": "In equilibrium MU divided by price is the same for each good: 48 ÷ 20 = 2.4, and 2.4 × 5 = 12.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Apply equi-marginal utility",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Consumer Behaviour (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "48/20*5"
+   }
+  },
+  {
+   "id": "ECO-5-0011",
+   "subject": "Economics",
+   "topic_code": "ECO-5",
+   "topic": "Theory of consumer behaviour",
+   "subtopic": "Consumer behaviour",
+   "question": "A budget line meets the axis of good Y at 40 units and the axis of good X at 25 units. If income is ₦2,000, what is the price of X?",
+   "options": {
+    "A": "₦80",
+    "B": "₦50",
+    "C": "₦25",
+    "D": "₦130"
+   },
+   "correct_answer": "A",
+   "explanation": "If all the income is spent on X, 25 units are bought, so the price is 2,000 ÷ 25 = ₦80. The price of Y is ₦50.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Interpret the slope of a budget line",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Consumer Behaviour (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2000/25"
+   }
+  },
+  {
+   "id": "ECO-5-0012",
+   "subject": "Economics",
+   "topic_code": "ECO-5",
+   "topic": "Theory of consumer behaviour",
+   "subtopic": "Consumer behaviour",
+   "question": "The demand for a good is Q = 100 - 2P. At a price of ₦30, what is the total consumer surplus?",
+   "options": {
+    "A": "₦800",
+    "B": "₦1,200",
+    "C": "₦400",
+    "D": "₦200"
+   },
+   "correct_answer": "C",
+   "explanation": "Demand falls to zero at ₦50, and at ₦30 the quantity is 40. The surplus is the triangle ½ × (50 - 30) × 40 = ₦400.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate consumer surplus from a demand curve",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Consumer Behaviour (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.5*(50-30)*40"
+   }
+  },
+  {
+   "id": "ECO-6-0009",
+   "subject": "Economics",
+   "topic_code": "ECO-6",
+   "topic": "Theory of supply",
+   "subtopic": "Supply",
+   "question": "The government removes a tax that was charged on each bag of cement. The supply curve of cement will",
+   "options": {
+    "A": "shift to the left",
+    "B": "become vertical",
+    "C": "stay the same while price rises",
+    "D": "shift to the right"
+   },
+   "correct_answer": "D",
+   "explanation": "The cost of supplying each bag falls, so more is offered at every price. A tax works in the opposite direction.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish a change in supply",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Supply (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-6-0010",
+   "subject": "Economics",
+   "topic_code": "ECO-6",
+   "topic": "Theory of supply",
+   "subtopic": "Supply",
+   "question": "When the price of a good rises from ₦80 to ₦100, the quantity supplied rises from 400 to 460 units. What is the elasticity of supply, using the first values as the base?",
+   "options": {
+    "A": "0.6",
+    "B": "1.67",
+    "C": "0.15",
+    "D": "3.0"
+   },
+   "correct_answer": "A",
+   "explanation": "Quantity rises by 15% and price by 25%, and 15 ÷ 25 = 0.6. Supply is inelastic, because it changes by a smaller percentage than price.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate elasticity of supply",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Supply (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(60/400)/(20/80)"
+   }
+  },
+  {
+   "id": "ECO-6-0011",
+   "subject": "Economics",
+   "topic_code": "ECO-6",
+   "topic": "Theory of supply",
+   "subtopic": "Supply",
+   "question": "Land in the centre of a city can be used for shops, for houses or for a car park. The supply of land for these uses is",
+   "options": {
+    "A": "joint",
+    "B": "competitive",
+    "C": "composite",
+    "D": "perfectly elastic in total"
+   },
+   "correct_answer": "B",
+   "explanation": "More land for one use means less for the others. In joint supply, more of one product brings more of the other.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify types of supply",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Supply (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-7-0011",
+   "subject": "Economics",
+   "topic_code": "ECO-7",
+   "topic": "Theory of price determination",
+   "subtopic": "Price determination",
+   "question": "Demand is Qd = 200 - 5P and supply is Qs = 3P + 40. Bad weather cuts supply by 24 units at every price. What is the new equilibrium price?",
+   "options": {
+    "A": "₦20",
+    "B": "₦23",
+    "C": "₦17",
+    "D": "₦26"
+   },
+   "correct_answer": "B",
+   "explanation": "The new supply is 3P + 16. Setting 200 - 5P = 3P + 16 gives 8P = 184 and P = ₦23. Before the bad weather it was ₦20.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the effect of a shift in supply",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Price Determination (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(200-16)/8"
+   }
+  },
+  {
+   "id": "ECO-7-0012",
+   "subject": "Economics",
+   "topic_code": "ECO-7",
+   "topic": "Theory of price determination",
+   "subtopic": "Price controls",
+   "question": "The government sets a minimum wage above the wage at which the demand for labour equals its supply. Simple theory predicts",
+   "options": {
+    "A": "more jobs than people seeking work",
+    "B": "no change in the labour market",
+    "C": "a fall in the wages of all workers",
+    "D": "more people seeking work than jobs"
+   },
+   "correct_answer": "D",
+   "explanation": "At the higher wage, firms want fewer workers and more people offer to work. How large the effect is depends on the elasticity of demand for labour.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge a minimum wage",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Price Determination (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-7-0013",
+   "subject": "Economics",
+   "topic_code": "ECO-7",
+   "topic": "Theory of price determination",
+   "subtopic": "Price determination",
+   "question": "Tea and coffee are substitutes. A disease destroys much of the coffee crop. In the market for tea, we should expect",
+   "options": {
+    "A": "a lower price and less tea sold",
+    "B": "a higher price and less tea sold",
+    "C": "no change in price or quantity",
+    "D": "a higher price and more tea sold"
+   },
+   "correct_answer": "D",
+   "explanation": "Coffee becomes dear, so buyers turn to tea. The demand for tea rises along its supply curve, which raises both price and quantity.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a change in two markets",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Price Determination (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-8-0010",
+   "subject": "Economics",
+   "topic_code": "ECO-8",
+   "topic": "Theory of production",
+   "subtopic": "Production",
+   "question": "The total product of labour is 0, 8, 20, 30, 36 and 38 units with 0 to 5 workers. Which worker has the greatest marginal product?",
+   "options": {
+    "A": "The first",
+    "B": "The third",
+    "C": "The second",
+    "D": "The fifth"
+   },
+   "correct_answer": "C",
+   "explanation": "The marginal products are 8, 12, 10, 6 and 2. Diminishing returns begin with the third worker, although total product goes on rising.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate average and marginal product",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Production (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-8-0011",
+   "subject": "Economics",
+   "topic_code": "ECO-8",
+   "topic": "Theory of production",
+   "subtopic": "Production",
+   "question": "A bakery can add workers and flour this week, but it needs a year to build a second oven. In this week the bakery is in the",
+   "options": {
+    "A": "long run",
+    "B": "short run",
+    "C": "market period with no change",
+    "D": "very long run"
+   },
+   "correct_answer": "B",
+   "explanation": "In the short run at least one factor is fixed. In the long run every factor can be changed.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish short run and long run",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Production (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-8-0012",
+   "subject": "Economics",
+   "topic_code": "ECO-8",
+   "topic": "Theory of production",
+   "subtopic": "Economies of scale",
+   "question": "When a company grows very large, orders pass through many managers, workers feel that nobody knows them, and decisions are slow. Average cost rises. This is due to",
+   "options": {
+    "A": "managerial diseconomies",
+    "B": "financial economies",
+    "C": "external economies",
+    "D": "increasing returns"
+   },
+   "correct_answer": "A",
+   "explanation": "Control and contact become harder. Large firms try to avoid the problem by dividing themselves into smaller units.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a diseconomy of scale",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: The Theory of Production (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-9-0012",
+   "subject": "Economics",
+   "topic_code": "ECO-9",
+   "topic": "Theory of costs and revenue",
+   "subtopic": "Costs",
+   "question": "A firm's fixed cost is ₦900. Its average variable cost is ₦40 at 30 units. What is its total cost at that output?",
+   "options": {
+    "A": "₦1,200",
+    "B": "₦940",
+    "C": "₦2,700",
+    "D": "₦2,100"
+   },
+   "correct_answer": "D",
+   "explanation": "Total variable cost is 40 × 30 = ₦1,200. Adding the fixed cost of ₦900 gives ₦2,100.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Complete a cost table",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Theory of Costs and Revenue (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "900+40*30"
+   }
+  },
+  {
+   "id": "ECO-9-0013",
+   "subject": "Economics",
+   "topic_code": "ECO-9",
+   "topic": "Theory of costs and revenue",
+   "subtopic": "Costs",
+   "question": "As output rises, average fixed cost",
+   "options": {
+    "A": "falls at first and then rises",
+    "B": "stays the same",
+    "C": "becomes zero at full output",
+    "D": "falls all the time but never becomes zero"
+   },
+   "correct_answer": "D",
+   "explanation": "The same total is shared by more and more units. It is average variable cost, not average fixed cost, that falls and then rises.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Interpret average fixed cost",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Theory of Costs and Revenue (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-9-0014",
+   "subject": "Economics",
+   "topic_code": "ECO-9",
+   "topic": "Theory of costs and revenue",
+   "subtopic": "Revenue",
+   "question": "A firm can sell 1, 2, 3, 4 or 5 units at prices of ₦20, ₦18, ₦16, ₦14 and ₦12 each. At what output does marginal revenue first fall below ₦10?",
+   "options": {
+    "A": "4 units",
+    "B": "3 units",
+    "C": "5 units",
+    "D": "2 units"
+   },
+   "correct_answer": "A",
+   "explanation": "Total revenue is 20, 36, 48, 56 and 60, so marginal revenue is 20, 16, 12, 8 and 4. It first falls below ₦10 at the fourth unit.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the output of greatest revenue",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Theory of Costs and Revenue (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-10-0011",
+   "subject": "Economics",
+   "topic_code": "ECO-10",
+   "topic": "Market structures",
+   "subtopic": "Market structures",
+   "question": "A firm is the only seller of a product and faces a downward-sloping demand curve. How much control does it have over its market?",
+   "options": {
+    "A": "It sets price and also sells any output it likes",
+    "B": "It sets price or output, not the two together",
+    "C": "It must accept a price fixed by other firms",
+    "D": "It can raise price without any loss of sales"
+   },
+   "correct_answer": "B",
+   "explanation": "Its demand curve slopes down. If it sets a high price, buyers decide how much they will take.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge the power of a monopolist",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Market Structures (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-10-0012",
+   "subject": "Economics",
+   "topic_code": "ECO-10",
+   "topic": "Market structures",
+   "subtopic": "Market structures",
+   "question": "Several oil-exporting countries agree on how much each will produce so as to keep up the price. They form",
+   "options": {
+    "A": "a perfect market",
+    "B": "a monopsony",
+    "C": "a cartel",
+    "D": "a duopoly"
+   },
+   "correct_answer": "C",
+   "explanation": "Members act together almost like one seller. The agreement is weak, because each can gain by selling a little more than its share.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a cartel",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Market Structures (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-10-0013",
+   "subject": "Economics",
+   "topic_code": "ECO-10",
+   "topic": "Market structures",
+   "subtopic": "Market structures",
+   "question": "In a district, one mill is the only buyer of cotton from thousands of farmers. The mill has the power of",
+   "options": {
+    "A": "a monopolist",
+    "B": "a monopsonist",
+    "C": "an oligopolist",
+    "D": "a price taker"
+   },
+   "correct_answer": "B",
+   "explanation": "It is a single buyer and can keep the price low. A monopolist is a single seller. A cooperative would give the farmers more strength.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify the features of monopsony",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Market Structures (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-11-0012",
+   "subject": "Economics",
+   "topic_code": "ECO-11",
+   "topic": "National income",
+   "subtopic": "National income",
+   "question": "A country's GDP is ₦2,500 bn. Its citizens abroad earn ₦180 bn, and foreigners in the country earn ₦420 bn. What is its gross national product?",
+   "options": {
+    "A": "₦2,740 bn",
+    "B": "₦2,680 bn",
+    "C": "₦2,260 bn",
+    "D": "₦2,080 bn"
+   },
+   "correct_answer": "C",
+   "explanation": "GNP = GDP + 180 - 420 = ₦2,260 bn. Where foreign firms earn more than citizens abroad, GNP is smaller than GDP.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate GNP from GDP",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: National Income (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2500+180-420"
+   }
+  },
+  {
+   "id": "ECO-11-0013",
+   "subject": "Economics",
+   "topic_code": "ECO-11",
+   "topic": "National income",
+   "subtopic": "National income",
+   "question": "Which payment should be counted when national income is measured by the income method?",
+   "options": {
+    "A": "A pension paid to a widow",
+    "B": "The salary of a nurse",
+    "C": "A gift from a father to his son",
+    "D": "Money won in a lottery"
+   },
+   "correct_answer": "B",
+   "explanation": "The nurse receives a reward for a service produced now. The others are transfers, for which nothing is produced in return.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Classify what counts in national income",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: National Income (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-11-0014",
+   "subject": "Economics",
+   "topic_code": "ECO-11",
+   "topic": "National income",
+   "subtopic": "National income",
+   "question": "When national income rises from ₦600 bn to ₦750 bn, consumption rises from ₦500 bn to ₦620 bn. What is the marginal propensity to save?",
+   "options": {
+    "A": "0.8",
+    "B": "0.17",
+    "C": "0.83",
+    "D": "0.2"
+   },
+   "correct_answer": "D",
+   "explanation": "Consumption takes 120 of the extra 150, so the marginal propensity to consume is 0.8. The rest, 0.2, is saved.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the marginal propensity to consume",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: National Income (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1-(620-500)/(750-600)"
+   }
+  },
+  {
+   "id": "ECO-11-0015",
+   "subject": "Economics",
+   "topic_code": "ECO-11",
+   "topic": "National income",
+   "subtopic": "National income",
+   "question": "Which pair is made up of leakages from the circular flow of income?",
+   "options": {
+    "A": "Exports and investment",
+    "B": "Investment and taxes",
+    "C": "Savings and imports",
+    "D": "Government spending and exports"
+   },
+   "correct_answer": "C",
+   "explanation": "Leakages take money out of the flow: savings, taxes and imports. Investment, government spending and exports put money in.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare injections and leakages",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: National Income (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-12-0011",
+   "subject": "Economics",
+   "topic_code": "ECO-12",
+   "topic": "Money and inflation",
+   "subtopic": "Money",
+   "question": "The price index rises from 100 to 160. By what percentage has the value of money fallen?",
+   "options": {
+    "A": "37.5%",
+    "B": "60%",
+    "C": "62.5%",
+    "D": "40%"
+   },
+   "correct_answer": "A",
+   "explanation": "A naira now buys 100 ÷ 160 = 0.625 of what it bought before, a fall of 37.5%. The 60% is the rise in prices.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Work out the value of money",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Money and Inflation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(1-100/160)*100"
+   }
+  },
+  {
+   "id": "ECO-12-0012",
+   "subject": "Economics",
+   "topic_code": "ECO-12",
+   "topic": "Money and inflation",
+   "subtopic": "Inflation",
+   "question": "Inflation is caused by too much spending when factories are already working at full capacity. The most suitable policy is to",
+   "options": {
+    "A": "print more money to help buyers",
+    "B": "lower taxes on incomes",
+    "C": "raise the wages of all workers",
+    "D": "raise interest rates and cut spending"
+   },
+   "correct_answer": "D",
+   "explanation": "The need is to bring down total demand. The other three would add to it and drive prices higher.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge a cure for inflation",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Money and Inflation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-12-0013",
+   "subject": "Economics",
+   "topic_code": "ECO-12",
+   "topic": "Money and inflation",
+   "subtopic": "Demand for money",
+   "question": "In Keynes's theory, people hold more idle money when interest rates are low mainly because they",
+   "options": {
+    "A": "expect bond prices to fall later",
+    "B": "need it for bus fares",
+    "C": "fear a sudden illness",
+    "D": "cannot find a bank"
+   },
+   "correct_answer": "A",
+   "explanation": "When interest is low, bond prices are high and likely to drop. Bus fares belong to the transactions motive and illness to the precautionary one.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the speculative motive",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Money and Inflation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-13-0008",
+   "subject": "Economics",
+   "topic_code": "ECO-13",
+   "topic": "Financial institutions",
+   "subtopic": "Financial institutions",
+   "question": "Which of these is dealt in on the money market and not on the capital market?",
+   "options": {
+    "A": "Ordinary shares",
+    "B": "Treasury bills",
+    "C": "Debentures",
+    "D": "Government bonds of 20 years"
+   },
+   "correct_answer": "B",
+   "explanation": "Treasury bills are short-term loans to the government, usually for 91 to 364 days. The others supply long-term finance.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish money market instruments",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Financial Institutions (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-13-0009",
+   "subject": "Economics",
+   "topic_code": "ECO-13",
+   "topic": "Financial institutions",
+   "subtopic": "Financial institutions",
+   "question": "Banks must keep 12.5% of deposits in cash. If the public deposits an extra ₦60 bn in cash, by how much can total deposits rise in the end?",
+   "options": {
+    "A": "₦420 bn",
+    "B": "₦75 bn",
+    "C": "₦480 bn",
+    "D": "₦750 bn"
+   },
+   "correct_answer": "C",
+   "explanation": "The multiplier is 1 ÷ 0.125 = 8, so deposits can rise to 60 × 8 = ₦480 bn in all. Of this, ₦420 bn is credit created by the banks.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the credit multiplier",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Financial Institutions (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "60/0.125"
+   }
+  },
+  {
+   "id": "ECO-13-0010",
+   "subject": "Economics",
+   "topic_code": "ECO-13",
+   "topic": "Financial institutions",
+   "subtopic": "Central banking",
+   "question": "A commercial bank is sound, but it runs short of cash on a day of heavy withdrawals and no other bank will help. The central bank lends to it. It is acting as",
+   "options": {
+    "A": "lender of last resort",
+    "B": "banker to the government",
+    "C": "agent for the stock exchange",
+    "D": "owner of the commercial bank"
+   },
+   "correct_answer": "A",
+   "explanation": "The aim is to prevent a panic from spreading. The rate that it charges for such loans influences other interest rates.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a function of the central bank",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Financial Institutions (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-14-0010",
+   "subject": "Economics",
+   "topic_code": "ECO-14",
+   "topic": "Public finance",
+   "subtopic": "Public finance",
+   "question": "The first ₦200,000 of yearly income is tax free, the next ₦300,000 is taxed at 10% and the rest at 20%. How much tax is paid on an income of ₦900,000?",
+   "options": {
+    "A": "₦180,000",
+    "B": "₦140,000",
+    "C": "₦80,000",
+    "D": "₦110,000"
+   },
+   "correct_answer": "D",
+   "explanation": "10% of ₦300,000 is ₦30,000, and 20% of the remaining ₦400,000 is ₦80,000. The total is ₦110,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate tax and disposable income",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Public Finance (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.1*300000+0.2*400000"
+   }
+  },
+  {
+   "id": "ECO-14-0011",
+   "subject": "Economics",
+   "topic_code": "ECO-14",
+   "topic": "Public finance",
+   "subtopic": "Public finance",
+   "question": "A tax costs ₦90 million to collect and brings in ₦100 million. Which principle of a good tax does it break?",
+   "options": {
+    "A": "Certainty",
+    "B": "Convenience",
+    "C": "Economy",
+    "D": "Equity"
+   },
+   "correct_answer": "C",
+   "explanation": "The cost of collection should be small compared with the yield. Certainty means that people know what they must pay and when.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the canons of taxation",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Public Finance (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-14-0012",
+   "subject": "Economics",
+   "topic_code": "ECO-14",
+   "topic": "Public finance",
+   "subtopic": "Public finance",
+   "question": "The demand for matches is inelastic and their supply is elastic. When a tax is put on matches, most of the burden falls on",
+   "options": {
+    "A": "makers",
+    "B": "buyers",
+    "C": "the government",
+    "D": "importers of cars"
+   },
+   "correct_answer": "B",
+   "explanation": "Buyers have no close substitute, while makers can easily turn to other goods. The side of the market that can react less pays more.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Trace the incidence of a tax",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Public Finance (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-15-0005",
+   "subject": "Economics",
+   "topic_code": "ECO-15",
+   "topic": "Economic growth and development",
+   "subtopic": "Growth and development",
+   "question": "In a year, a country's real national income grows by 7.12% and its population by 3%. What is the growth in real income per head?",
+   "options": {
+    "A": "4%",
+    "B": "10.12%",
+    "C": "4.12%",
+    "D": "2.37%"
+   },
+   "correct_answer": "A",
+   "explanation": "Income per head changes by 1.0712 ÷ 1.03 = 1.04, a rise of 4%. Taking 3 from 7.12 gives only a rough answer.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate real growth per head",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Economic Growth and Development (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-15-0006",
+   "subject": "Economics",
+   "topic_code": "ECO-15",
+   "topic": "Economic growth and development",
+   "subtopic": "Growth and development",
+   "question": "In the \"vicious circle of poverty\", low income leads to low saving, and this leads to low investment. The next result, which starts the circle again, is",
+   "options": {
+    "A": "high exports",
+    "B": "a small population",
+    "C": "low output per worker",
+    "D": "a high rate of interest abroad"
+   },
+   "correct_answer": "C",
+   "explanation": "With few tools and little training, workers produce little and remain poor. Foreign capital or better use of savings may break the circle.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the vicious circle of poverty",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Economic Growth and Development (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-16-0003",
+   "subject": "Economics",
+   "topic_code": "ECO-16",
+   "topic": "Agriculture in Nigeria",
+   "subtopic": "Agriculture in Nigeria",
+   "question": "When land is divided among all the sons at each inheritance, farming suffers in the long run mainly because the plots become",
+   "options": {
+    "A": "too fertile",
+    "B": "too small for machines",
+    "C": "too costly to weed by hand",
+    "D": "the property of the state"
+   },
+   "correct_answer": "B",
+   "explanation": "A farmer may also own several strips far apart. Cooperative use of land or consolidation can reduce the problem.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Judge a problem of land tenure",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Agriculture in Nigeria (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-16-0004",
+   "subject": "Economics",
+   "topic_code": "ECO-16",
+   "topic": "Agriculture in Nigeria",
+   "subtopic": "Agriculture in Nigeria",
+   "question": "A marketing agency promises farmers ₦300 a kilogram for cotton. The market price falls to ₦260, and 2,000 tonnes are sold. How much must the agency pay to make up the difference?",
+   "options": {
+    "A": "₦8 million",
+    "B": "₦80 million",
+    "C": "₦520 million",
+    "D": "₦600 million"
+   },
+   "correct_answer": "B",
+   "explanation": "The difference is ₦40 on each of 2,000,000 kg, which comes to ₦80 million.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the effect of price support",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Agriculture in Nigeria (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(300-260)*2000*1000/1000000"
+   }
+  },
+  {
+   "id": "ECO-17-0003",
+   "subject": "Economics",
+   "topic_code": "ECO-17",
+   "topic": "Industry and industrialization",
+   "subtopic": "Industry",
+   "question": "A bottling plant for soft drinks is usually built close to a large city. The best reason is that",
+   "options": {
+    "A": "bottles can be made only in cities",
+    "B": "the drink spoils in one hour",
+    "C": "water and bottles are heavy to carry",
+    "D": "city land is always cheaper"
+   },
+   "correct_answer": "C",
+   "explanation": "The syrup is light, and the water added makes the product heavy. Such weight-gaining industries are drawn to their market.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Explain the location of industry",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Industry and Industrialization (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-17-0004",
+   "subject": "Economics",
+   "topic_code": "ECO-17",
+   "topic": "Industry and industrialization",
+   "subtopic": "Industrialization",
+   "question": "A government protects a new steel factory by a tariff and says that it will be removed in ten years. The argument is based on",
+   "options": {
+    "A": "dumping",
+    "B": "comparative cost",
+    "C": "revenue from exports",
+    "D": "infant industry"
+   },
+   "correct_answer": "D",
+   "explanation": "The new firm needs time to learn and to grow large enough to compete. The danger is that it may never become efficient.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the infant industry argument",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Industry and Industrialization (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-18-0003",
+   "subject": "Economics",
+   "topic_code": "ECO-18",
+   "topic": "Natural resources and the Nigerian economy",
+   "subtopic": "Natural resources",
+   "question": "An oil country wants its people to gain after the oil is finished. The wisest use of the present revenue is to",
+   "options": {
+    "A": "cut all taxes to nothing for a year",
+    "B": "invest in schools, power and roads",
+    "C": "import more consumer goods",
+    "D": "raise the pay of ministers"
+   },
+   "correct_answer": "B",
+   "explanation": "Oil is a wasting asset, so it should be changed into other assets that will go on producing income.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge the use of oil revenue",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Natural Resources (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-18-0004",
+   "subject": "Economics",
+   "topic_code": "ECO-18",
+   "topic": "Natural resources and the Nigerian economy",
+   "subtopic": "Nigerian economy",
+   "question": "The government stops fixing the price of petrol and lets private firms import and sell it. This is best described as",
+   "options": {
+    "A": "nationalization",
+    "B": "deregulation",
+    "C": "indigenization",
+    "D": "devaluation"
+   },
+   "correct_answer": "B",
+   "explanation": "The state removes its controls and leaves price to the market. Nationalization would move private firms into public hands.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain deregulation",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Natural Resources (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-19-0006",
+   "subject": "Economics",
+   "topic_code": "ECO-19",
+   "topic": "Business organizations",
+   "subtopic": "Business organizations",
+   "question": "A private limited company, unlike a public one,",
+   "options": {
+    "A": "has unlimited liability",
+    "B": "must sell shares on the stock exchange",
+    "C": "limits the transfer of its shares",
+    "D": "has no legal existence"
+   },
+   "correct_answer": "C",
+   "explanation": "Members usually need the consent of the others before they sell. Both kinds of company have limited liability and a separate legal existence.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare private and public companies",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Business Organizations (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-19-0007",
+   "subject": "Economics",
+   "topic_code": "ECO-19",
+   "topic": "Business organizations",
+   "subtopic": "Business organizations",
+   "question": "A company has ₦60 million of ordinary shares, ₦20 million of 8% preference shares and ₦20 million of 10% debentures. Its profit before interest is ₦15.6 million and there is no tax. What percentage return is left for the ordinary shareholders on their capital?",
+   "options": {
+    "A": "26%",
+    "B": "15.6%",
+    "C": "20%",
+    "D": "22.7%"
+   },
+   "correct_answer": "C",
+   "explanation": "Interest takes ₦2 million and the preference dividend ₦1.6 million, which leaves ₦12 million. This is 20% of ₦60 million.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate gearing",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Business Organizations (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(15.6-0.1*20-0.08*20)/60*100"
+   }
+  },
+  {
+   "id": "ECO-20-0006",
+   "subject": "Economics",
+   "topic_code": "ECO-20",
+   "topic": "Population",
+   "subtopic": "Population",
+   "question": "A country's output per head is at its highest with 30 million people. When the population reaches 38 million, with the same land and methods, the country is",
+   "options": {
+    "A": "overpopulated",
+    "B": "underpopulated",
+    "C": "at its optimum",
+    "D": "without any growth"
+   },
+   "correct_answer": "A",
+   "explanation": "The optimum is the size at which output per head is greatest. New land or better methods would raise the optimum itself.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret optimum population",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Population (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-20-0007",
+   "subject": "Economics",
+   "topic_code": "ECO-20",
+   "topic": "Population",
+   "subtopic": "Population",
+   "question": "A town's population doubles every 25 years. If it is 40,000 now, what will it be in 75 years?",
+   "options": {
+    "A": "320,000",
+    "B": "120,000",
+    "C": "240,000",
+    "D": "160,000"
+   },
+   "correct_answer": "A",
+   "explanation": "There are three periods of 25 years: 40,000, 80,000, 160,000 and then 320,000. Multiplying by three would be wrong.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the doubling of a population",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Population (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "40000*2**3"
+   }
+  },
+  {
+   "id": "ECO-21-0012",
+   "subject": "Economics",
+   "topic_code": "ECO-21",
+   "topic": "International trade",
+   "subtopic": "International trade",
+   "question": "Country A can make both cloth and wine with less labour than country B. Trade can still benefit both countries as long as",
+   "options": {
+    "A": "their wages are equal",
+    "B": "they use one currency",
+    "C": "A stops making both goods",
+    "D": "their opportunity costs are different"
+   },
+   "correct_answer": "D",
+   "explanation": "What matters is comparative and not absolute advantage. Each country makes the good in which its sacrifice of the other good is smaller.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret gains from trade",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: International Trade (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-21-0013",
+   "subject": "Economics",
+   "topic_code": "ECO-21",
+   "topic": "International trade",
+   "subtopic": "International trade",
+   "question": "A phone costs 150 dollars abroad. The exchange rate is ₦1,400 to the dollar, and a tariff of 20% is charged on the naira value. What is the price after the tariff?",
+   "options": {
+    "A": "₦210,000",
+    "B": "₦42,000",
+    "C": "₦230,000",
+    "D": "₦252,000"
+   },
+   "correct_answer": "D",
+   "explanation": "150 × 1,400 = ₦210,000, and 20% of this is ₦42,000, which gives ₦252,000. A fall in the naira would raise the tax as well as the price.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate landed cost with a tariff",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: International Trade (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "150*1400*1.2"
+   }
+  },
+  {
+   "id": "ECO-21-0014",
+   "subject": "Economics",
+   "topic_code": "ECO-21",
+   "topic": "International trade",
+   "subtopic": "Balance of payments",
+   "question": "A country with a lasting balance of payments deficit limits the amount of foreign money that importers can buy. This measure is",
+   "options": {
+    "A": "a tariff",
+    "B": "exchange control",
+    "C": "export promotion",
+    "D": "a customs union"
+   },
+   "correct_answer": "B",
+   "explanation": "It cuts imports directly by rationing foreign exchange. It may also create a black market in foreign money.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a remedy for a deficit",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: International Trade (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-22-0004",
+   "subject": "Economics",
+   "topic_code": "ECO-22",
+   "topic": "International economic organizations",
+   "subtopic": "International economic organizations",
+   "question": "Which body works to lower barriers to trade among its members and settles disputes about trade rules?",
+   "options": {
+    "A": "World Trade Organization",
+    "B": "World Bank",
+    "C": "International Monetary Fund",
+    "D": "UNICEF"
+   },
+   "correct_answer": "A",
+   "explanation": "It took the place of GATT in 1995. The World Bank lends for development, and the IMF helps members with balance of payments problems.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Match a body with its aim",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: International Economic Organizations (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-22-0005",
+   "subject": "Economics",
+   "topic_code": "ECO-22",
+   "topic": "International economic organizations",
+   "subtopic": "International economic organizations",
+   "question": "A group of countries has no duties among its members and one common tariff on goods from outside. It is",
+   "options": {
+    "A": "a free trade area",
+    "B": "a customs union",
+    "C": "an economic union with one currency",
+    "D": "a cartel"
+   },
+   "correct_answer": "B",
+   "explanation": "In a free trade area, each member keeps its own tariff against others. A common market would add the free movement of labour and capital.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish stages of integration",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: International Economic Organizations (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-23-0009",
+   "subject": "Economics",
+   "topic_code": "ECO-23",
+   "topic": "Factors of production and their theories",
+   "subtopic": "Factors of production",
+   "question": "Two jobs need the same training, but one is dangerous and pays more. The higher pay is best explained by",
+   "options": {
+    "A": "its lower value to society",
+    "B": "the need to attract workers to it",
+    "C": "the greater number who want it",
+    "D": "the law of comparative cost"
+   },
+   "correct_answer": "B",
+   "explanation": "Fewer people are ready to take the risk, so supply is smaller. Such pay makes up for the disadvantages of the work.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Explain differences in wages",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Factors of Production (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ECO-23-0010",
+   "subject": "Economics",
+   "topic_code": "ECO-23",
+   "topic": "Factors of production and their theories",
+   "subtopic": "Factors of production",
+   "question": "Which factor of production is completely immobile geographically?",
+   "options": {
+    "A": "Labour",
+    "B": "Capital",
+    "C": "Land",
+    "D": "Enterprise"
+   },
+   "correct_answer": "C",
+   "explanation": "A plot cannot be moved, though its use may change. Workers, machines and managers can go to another place, at some cost.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain mobility of factors",
+   "syllabus_reference": "JAMB 2027 Economics syllabus: Factors of Production (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

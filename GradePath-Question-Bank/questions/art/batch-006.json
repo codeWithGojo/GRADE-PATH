@@ -1,0 +1,1579 @@
+{
+ "subject": "Art",
+ "batch": 6,
+ "passages": {},
+ "questions": [
+  {
+   "id": "ART-A1-0011",
+   "subject": "Art",
+   "topic_code": "ART-A1",
+   "topic": "Classification of art",
+   "subtopic": "Classification of art",
+   "question": "A weaver makes one large hanging that shows a village scene and is never meant to cover a bed or a body. Judged by its purpose, the hanging belongs to",
+   "options": {
+    "A": "applied art",
+    "B": "performing art",
+    "C": "literary art",
+    "D": "fine art"
+   },
+   "correct_answer": "D",
+   "explanation": "It is made to be looked at, although the method is that of a craft. A blanket made on the same loom would be applied art.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Classify by use and form",
+   "syllabus_reference": "JAMB 2027 Art syllabus: CLASSIFICATION OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A1-0012",
+   "subject": "Art",
+   "topic_code": "ART-A1",
+   "topic": "Classification of art",
+   "subtopic": "Classification of art",
+   "question": "Which of these works can be fully seen only by walking round it?",
+   "options": {
+    "A": "A carved door panel",
+    "B": "An etching on paper",
+    "C": "A mosaic on a floor",
+    "D": "A free-standing bronze figure"
+   },
+   "correct_answer": "D",
+   "explanation": "A sculpture in the round has depth on every side. A door panel is relief work and is seen from the front.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish two and three dimensions",
+   "syllabus_reference": "JAMB 2027 Art syllabus: CLASSIFICATION OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A2-0030",
+   "subject": "Art",
+   "topic_code": "ART-A2",
+   "topic": "Elements and principles of art",
+   "subtopic": "Elements and principles of art",
+   "question": "A designer puts thick, jagged lines on the cover of a book about a riot, and thin, flowing lines on one about a river. The choice shows that lines can",
+   "options": {
+    "A": "replace all colour",
+    "B": "show only outlines",
+    "C": "give the exact size of things",
+    "D": "express feeling"
+   },
+   "correct_answer": "D",
+   "explanation": "Sharp, broken lines suggest violence, and gentle curves suggest calm. A line can do more than mark an edge.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret the effect of line",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ELEMENTS AND PRINCIPLES OF (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A2-0031",
+   "subject": "Art",
+   "topic_code": "ART-A2",
+   "topic": "Elements and principles of art",
+   "subtopic": "Elements and principles of art",
+   "question": "A long, narrow hall looks like a tunnel. To make the far wall seem nearer, it should be painted",
+   "options": {
+    "A": "pale blue",
+    "B": "light grey",
+    "C": "warm red",
+    "D": "cool green"
+   },
+   "correct_answer": "C",
+   "explanation": "Warm, strong colours seem to come forward. Cool and pale colours seem to move away and would make the hall look longer.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the effect of colour in space",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ELEMENTS AND PRINCIPLES OF (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A2-0032",
+   "subject": "Art",
+   "topic_code": "ART-A2",
+   "topic": "Elements and principles of art",
+   "subtopic": "Elements and principles of art",
+   "question": "On the colour wheel, the colours on each side of violet are blue-violet and red-violet. A split-complementary scheme built on yellow would use yellow with",
+   "options": {
+    "A": "violet and black",
+    "B": "orange and green",
+    "C": "blue-violet and red-violet",
+    "D": "red and blue"
+   },
+   "correct_answer": "C",
+   "explanation": "The scheme takes the two neighbours of the opposite colour, and violet lies opposite yellow. The contrast is softer than that of a full complementary pair.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a split-complementary scheme",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ELEMENTS AND PRINCIPLES OF (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A2-0033",
+   "subject": "Art",
+   "topic_code": "ART-A2",
+   "topic": "Elements and principles of art",
+   "subtopic": "Elements and principles of art",
+   "question": "A room setting has curved chairs, a round table, a curved lamp and one sharp square stool. If the stool is changed for a round one, the design gains in",
+   "options": {
+    "A": "contrast",
+    "B": "harmony",
+    "C": "perspective",
+    "D": "movement"
+   },
+   "correct_answer": "B",
+   "explanation": "Like shapes agree with one another. The square stool gave contrast, which may be wanted if it is planned.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge harmony in design",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ELEMENTS AND PRINCIPLES OF (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A2-0034",
+   "subject": "Art",
+   "topic_code": "ART-A2",
+   "topic": "Elements and principles of art",
+   "subtopic": "Elements and principles of art",
+   "question": "A designer wants a panel whose length and width are in the ratio 8 : 5. If the length is 2 m, what should the width be, in centimetres?",
+   "options": {
+    "A": "320",
+    "B": "125",
+    "C": "160",
+    "D": "25"
+   },
+   "correct_answer": "B",
+   "explanation": "200 cm × 5/8 = 125 cm. This ratio is close to the \"golden\" proportion that many artists have liked.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate with proportion",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ELEMENTS AND PRINCIPLES OF (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "200*5/8"
+   }
+  },
+  {
+   "id": "ART-A3-0021",
+   "subject": "Art",
+   "topic_code": "ART-A3",
+   "topic": "Art terms",
+   "subtopic": "Art terms",
+   "question": "A painter puts a thin, clear layer of blue oil colour over a dry yellow passage, and it looks green. The clear layer is called a",
+   "options": {
+    "A": "glaze",
+    "B": "gesso",
+    "C": "mordant",
+    "D": "slip"
+   },
+   "correct_answer": "A",
+   "explanation": "Light passes through the glaze and comes back from the colour below. Gesso is a white ground laid under the paint.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Use a term correctly",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART TERMS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A3-0022",
+   "subject": "Art",
+   "topic_code": "ART-A3",
+   "topic": "Art terms",
+   "subtopic": "Art terms",
+   "question": "A painting has a balanced arrangement, but a critic says that its \"medium\" is unsuitable for a wall in the rain. The critic is speaking of the",
+   "options": {
+    "A": "size of the picture",
+    "B": "material with which it was made",
+    "C": "person who paid for it",
+    "D": "place where it hangs"
+   },
+   "correct_answer": "B",
+   "explanation": "Medium means the material, such as oil, poster colour or acrylic. Poster colour would wash off in the rain.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish terms in painting",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART TERMS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A3-0023",
+   "subject": "Art",
+   "topic_code": "ART-A3",
+   "topic": "Art terms",
+   "subtopic": "Art terms",
+   "question": "An artist changes the shapes of a tree little by little until only a few curves are left, but the tree can still be guessed. The work is best called",
+   "options": {
+    "A": "semi-abstract",
+    "B": "photo-realistic",
+    "C": "a still life",
+    "D": "a caricature"
+   },
+   "correct_answer": "A",
+   "explanation": "Something of the natural object remains. In a fully abstract work no object could be recognized.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a kind of picture",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART TERMS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-A3-0024",
+   "subject": "Art",
+   "topic_code": "ART-A3",
+   "topic": "Art terms",
+   "subtopic": "Art terms",
+   "question": "A cartoonist draws a politician with a huge mouth and a tiny head. The drawing is a caricature because it",
+   "options": {
+    "A": "exaggerates features to make a point",
+    "B": "copies the face exactly",
+    "C": "has no human subject",
+    "D": "is made of glued paper"
+   },
+   "correct_answer": "A",
+   "explanation": "The large mouth suggests one who talks more than he thinks. Exact copying would make a portrait.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret caricature",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART TERMS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B1-0045",
+   "subject": "Art",
+   "topic_code": "ART-B1",
+   "topic": "Historical dimensions of art",
+   "subtopic": "Historical dimensions of art",
+   "question": "The Egyptian pyramids and the Taj Mahal in India were built in very different times and lands. Their common purpose was to be",
+   "options": {
+    "A": "palaces",
+    "B": "temples for daily prayer",
+    "C": "markets",
+    "D": "tombs"
+   },
+   "correct_answer": "D",
+   "explanation": "The pyramids held dead Pharaohs, and the Taj Mahal was built by Shah Jahan for his wife. Neither was made for living people to dwell in.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate a building to belief",
+   "syllabus_reference": "JAMB 2027 Art syllabus: HISTORICAL DIMENSIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B1-0046",
+   "subject": "Art",
+   "topic_code": "ART-B1",
+   "topic": "Historical dimensions of art",
+   "subtopic": "Historical dimensions of art",
+   "question": "A Greek marble group shows a priest and his sons fighting with great snakes, with twisted bodies and faces full of pain. Its strong emotion is typical of the",
+   "options": {
+    "A": "Geometric period",
+    "B": "Archaic period",
+    "C": "early Classical period",
+    "D": "Hellenistic period"
+   },
+   "correct_answer": "D",
+   "explanation": "The Laocoön group is the example. Classical works were calmer and more balanced.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare Greek periods",
+   "syllabus_reference": "JAMB 2027 Art syllabus: HISTORICAL DIMENSIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B1-0047",
+   "subject": "Art",
+   "topic_code": "ART-B1",
+   "topic": "Historical dimensions of art",
+   "subtopic": "Historical dimensions of art",
+   "question": "In a Gothic church, flying buttresses stand outside the walls and lean against them. They made it possible to have",
+   "options": {
+    "A": "lower roofs of straw",
+    "B": "walls without any stone",
+    "C": "higher walls with large windows",
+    "D": "rooms below the ground"
+   },
+   "correct_answer": "C",
+   "explanation": "The buttresses carry the sideways push of the vault. The walls could then be opened for stained glass.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a feature of architecture",
+   "syllabus_reference": "JAMB 2027 Art syllabus: HISTORICAL DIMENSIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B1-0048",
+   "subject": "Art",
+   "topic_code": "ART-B1",
+   "topic": "Historical dimensions of art",
+   "subtopic": "Historical dimensions of art",
+   "question": "Claude Monet painted the same haystacks and the same cathedral front many times. He did this mainly in order to",
+   "options": {
+    "A": "improve his drawing of stones",
+    "B": "record changes of light",
+    "C": "sell copies to farmers",
+    "D": "learn the rules of perspective"
+   },
+   "correct_answer": "B",
+   "explanation": "The subject stayed the same while the hour and weather changed. Light and colour were his real subject.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify an Impressionist aim",
+   "syllabus_reference": "JAMB 2027 Art syllabus: HISTORICAL DIMENSIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B1-0049",
+   "subject": "Art",
+   "topic_code": "ART-B1",
+   "topic": "Historical dimensions of art",
+   "subtopic": "Historical dimensions of art",
+   "question": "A painter said that nature should be treated through the cylinder, the sphere and the cone. His solid, planned forms led the way to Cubism. He was",
+   "options": {
+    "A": "Claude Monet",
+    "B": "Salvador Dalí",
+    "C": "Paul Cézanne",
+    "D": "Leonardo da Vinci"
+   },
+   "correct_answer": "C",
+   "explanation": "Picasso and Braque learnt from him. Monet was more interested in passing light than in solid form.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare artists after Impressionism",
+   "syllabus_reference": "JAMB 2027 Art syllabus: HISTORICAL DIMENSIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B1-0050",
+   "subject": "Art",
+   "topic_code": "ART-B1",
+   "topic": "Historical dimensions of art",
+   "subtopic": "Historical dimensions of art",
+   "question": "Islamic buildings such as mosques are decorated mostly with writing, plants and geometric patterns. The main reason is that",
+   "options": {
+    "A": "images of living beings are avoided there",
+    "B": "the artists could not draw people",
+    "C": "stone cannot be carved into figures",
+    "D": "colour is not allowed in them"
+   },
+   "correct_answer": "A",
+   "explanation": "The rule guards against the worship of images. Fine lettering of verses from the Qur'an became a great art.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate an art to its use in religion",
+   "syllabus_reference": "JAMB 2027 Art syllabus: HISTORICAL DIMENSIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B1-0051",
+   "subject": "Art",
+   "topic_code": "ART-B1",
+   "topic": "Historical dimensions of art",
+   "subtopic": "Historical dimensions of art",
+   "question": "A French painter of the nineteenth century showed poor men breaking stones by the road, life size and without any beauty added. His aim fits the movement called",
+   "options": {
+    "A": "Rococo",
+    "B": "Surrealism",
+    "C": "Mannerism",
+    "D": "Realism"
+   },
+   "correct_answer": "D",
+   "explanation": "Gustave Courbet wished to paint life as it was. Rococo art was light and playful and served the rich.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret Romanticism and Realism",
+   "syllabus_reference": "JAMB 2027 Art syllabus: HISTORICAL DIMENSIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B2-0020",
+   "subject": "Art",
+   "topic_code": "ART-B2",
+   "topic": "Traditional African art",
+   "subtopic": "Traditional African art",
+   "question": "Masks of the Senufo and of the Dan look very different, but dancers use them all. What a maker of any mask for dancing must think of first is that it",
+   "options": {
+    "A": "can be worn and moved in",
+    "B": "must look like a real face",
+    "C": "should be made of metal",
+    "D": "must be small enough for a pocket"
+   },
+   "correct_answer": "A",
+   "explanation": "A mask is part of a performance. Its form may be far from nature, but the wearer must see, breathe and dance.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate form to function",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL AFRICAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B2-0021",
+   "subject": "Art",
+   "topic_code": "ART-B2",
+   "topic": "Traditional African art",
+   "subtopic": "Traditional African art",
+   "question": "Beaded crowns and thrones covered with thousands of coloured beads are linked with the kings of the grasslands of",
+   "options": {
+    "A": "Egypt",
+    "B": "Kenya",
+    "C": "Cameroon",
+    "D": "Namibia"
+   },
+   "correct_answer": "C",
+   "explanation": "Beads were costly, so they showed royal wealth. Yoruba kings also wear beaded crowns.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a people by its work",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL AFRICAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B2-0022",
+   "subject": "Art",
+   "topic_code": "ART-B2",
+   "topic": "Traditional African art",
+   "subtopic": "Traditional African art",
+   "question": "Old paintings on rocks in the middle of the Sahara show cattle, hippopotamuses and people who seem to swim. A historian would use them as evidence that the Sahara",
+   "options": {
+    "A": "has always been a desert",
+    "B": "was part of the sea",
+    "C": "had no people until lately",
+    "D": "was once much wetter"
+   },
+   "correct_answer": "D",
+   "explanation": "Such animals need water and grass. The artists painted what they saw or knew.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret rock art",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL AFRICAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B2-0023",
+   "subject": "Art",
+   "topic_code": "ART-B2",
+   "topic": "Traditional African art",
+   "subtopic": "Traditional African art",
+   "question": "Adinkra cloth of the Akan people is printed with small signs, each with its own name and meaning. The cloth is therefore a way of",
+   "options": {
+    "A": "counting money",
+    "B": "sending a message",
+    "C": "telling the hour",
+    "D": "measuring land"
+   },
+   "correct_answer": "B",
+   "explanation": "Each sign stands for a saying or an idea, and the wearer chooses it with care. The cloth was once worn mainly at funerals.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the meaning of a colour or sign",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL AFRICAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B2-0024",
+   "subject": "Art",
+   "topic_code": "ART-B2",
+   "topic": "Traditional African art",
+   "subtopic": "Traditional African art",
+   "question": "An old wooden figure from a shrine has a thick crust of dried palm oil, blood and chalk. A museum keeper should not scrape it off because the crust",
+   "options": {
+    "A": "is what holds the wood together",
+    "B": "was put there by the museum",
+    "C": "makes the figure lighter",
+    "D": "is evidence of how it was used"
+   },
+   "correct_answer": "D",
+   "explanation": "It records the offerings made to the figure over many years. Cleaning would destroy part of its history.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain the wear on old objects",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL AFRICAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B3-0027",
+   "subject": "Art",
+   "topic_code": "ART-B3",
+   "topic": "Traditional Nigerian art",
+   "subtopic": "Traditional Nigerian art",
+   "question": "A visitor sees two terracotta heads. One has a natural mouth and soft cheeks, and the other has pierced triangular eyes and a tube-like head. They are respectively from",
+   "options": {
+    "A": "Nok and Ife",
+    "B": "Ife and Nok",
+    "C": "Benin and Ife",
+    "D": "Nok and Esie"
+   },
+   "correct_answer": "B",
+   "explanation": "Naturalism marks the art of Ife. Nok heads are stylized and much older.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare Nok and Ife heads",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL NIGERIAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B3-0028",
+   "subject": "Art",
+   "topic_code": "ART-B3",
+   "topic": "Traditional Nigerian art",
+   "subtopic": "Traditional Nigerian art",
+   "question": "The leopard appears again and again in the art of the Benin palace, in ivory and in brass. It was used mainly because it was a symbol of the",
+   "options": {
+    "A": "wisdom of old women",
+    "B": "poverty of the hunters",
+    "C": "friendship with Europe",
+    "D": "power of the Oba"
+   },
+   "correct_answer": "D",
+   "explanation": "The leopard was called the king of the bush. Only the Oba could order one to be killed.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret Benin leopards",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL NIGERIAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B3-0029",
+   "subject": "Art",
+   "topic_code": "ART-B3",
+   "topic": "Traditional Nigerian art",
+   "subtopic": "Traditional Nigerian art",
+   "question": "The makers of the Igbo-Ukwu bronzes copied ropes, insects and beads in thin metal. Such fine detail was possible mainly because they first shaped the objects in",
+   "options": {
+    "A": "solid iron",
+    "B": "wax or a like soft material",
+    "C": "dry wood",
+    "D": "hard stone"
+   },
+   "correct_answer": "B",
+   "explanation": "In lost-wax casting, metal takes the place of the soft model. Every small mark on the model appears on the bronze.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a technique in Igbo-Ukwu bronzes",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL NIGERIAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B3-0030",
+   "subject": "Art",
+   "topic_code": "ART-B3",
+   "topic": "Traditional Nigerian art",
+   "subtopic": "Traditional Nigerian art",
+   "question": "Mbari houses were left to fall down after much labour had gone into them. For the people, this was right because the most important thing was the",
+   "options": {
+    "A": "act of making them for the deity",
+    "B": "money paid by visitors",
+    "C": "strength of the walls",
+    "D": "fame of a single artist"
+   },
+   "correct_answer": "A",
+   "explanation": "The work itself was the offering. A new house would be made when the deity asked for another.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret Igbo Mbari",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL NIGERIAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B3-0031",
+   "subject": "Art",
+   "topic_code": "ART-B3",
+   "topic": "Traditional Nigerian art",
+   "subtopic": "Traditional Nigerian art",
+   "question": "Epa masks of the north-eastern Yoruba carry tall carvings of riders, mothers and leaders and can be very heavy. In the dance, the young men who wear them show",
+   "options": {
+    "A": "skill in weaving",
+    "B": "knowledge of writing",
+    "C": "wealth in cattle",
+    "D": "strength and skill"
+   },
+   "correct_answer": "D",
+   "explanation": "The wearer may have to jump with the mask on his head. The figures honour heroes and the roles that hold a town together.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate Epa masks to their use",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TRADITIONAL NIGERIAN ART (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B4-0019",
+   "subject": "Art",
+   "topic_code": "ART-B4",
+   "topic": "Nigerian crafts",
+   "subtopic": "Nigerian crafts",
+   "question": "Traditional potters often fire pots in the open, covered with grass and wood. Compared with firing in a kiln, open firing usually gives pots that are",
+   "options": {
+    "A": "harder and glassy",
+    "B": "free of any smoke marks",
+    "C": "softer and more porous",
+    "D": "shining with glaze"
+   },
+   "correct_answer": "C",
+   "explanation": "The heat is lower and uneven. Such pots cool water well but break more easily.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Trace a process in pottery firing",
+   "syllabus_reference": "JAMB 2027 Art syllabus: NIGERIAN CRAFTS (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B4-0020",
+   "subject": "Art",
+   "topic_code": "ART-B4",
+   "topic": "Nigerian crafts",
+   "subtopic": "Nigerian crafts",
+   "question": "Before dyeing, new cotton cloth is washed well to take out the starch. If this is not done, the",
+   "options": {
+    "A": "cloth will become longer",
+    "B": "colour will never dry",
+    "C": "dye will not enter evenly",
+    "D": "threads will melt"
+   },
+   "correct_answer": "C",
+   "explanation": "Starch from the factory blocks the dye. The cloth would come out with pale patches.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a step in dyeing",
+   "syllabus_reference": "JAMB 2027 Art syllabus: NIGERIAN CRAFTS (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B4-0021",
+   "subject": "Art",
+   "topic_code": "ART-B4",
+   "topic": "Nigerian crafts",
+   "subtopic": "Nigerian crafts",
+   "question": "A weaver uses a flat wooden blade to beat each new crosswise thread close to the last one. The thread that is being beaten is the",
+   "options": {
+    "A": "warp",
+    "B": "heddle",
+    "C": "selvedge",
+    "D": "weft"
+   },
+   "correct_answer": "D",
+   "explanation": "The weft passes from side to side through the warp. The selvedge is the firm edge of the cloth.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish weaving and knitting terms",
+   "syllabus_reference": "JAMB 2027 Art syllabus: NIGERIAN CRAFTS (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B4-0022",
+   "subject": "Art",
+   "topic_code": "ART-B4",
+   "topic": "Nigerian crafts",
+   "subtopic": "Nigerian crafts",
+   "question": "Cane is soaked in water for some hours before a chair is woven with it. The soaking makes the cane",
+   "options": {
+    "A": "grow longer roots",
+    "B": "change its colour to red",
+    "C": "bend without breaking",
+    "D": "resist all insects"
+   },
+   "correct_answer": "C",
+   "explanation": "Dry cane is stiff and snaps. As the wet cane dries, it tightens and holds its new shape.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the value of cane work",
+   "syllabus_reference": "JAMB 2027 Art syllabus: NIGERIAN CRAFTS (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B5-0025",
+   "subject": "Art",
+   "topic_code": "ART-B5",
+   "topic": "Contemporary Nigerian arts and artists",
+   "subtopic": "Contemporary Nigerian arts and artists",
+   "question": "Which of these artists is best known for paintings and drawings that use the lines of traditional uli?",
+   "options": {
+    "A": "Lamidi Fakeye",
+    "B": "Obiora Udechukwu",
+    "C": "Aina Onabolu",
+    "D": "Ladi Kwali"
+   },
+   "correct_answer": "B",
+   "explanation": "He studied and taught at Nsukka, where uli was developed in modern art. Fakeye was a wood carver, and Ladi Kwali a potter.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match an artist with a style",
+   "syllabus_reference": "JAMB 2027 Art syllabus: DEVELOPMENT IN CONTEMPORARY (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B5-0026",
+   "subject": "Art",
+   "topic_code": "ART-B5",
+   "topic": "Contemporary Nigerian arts and artists",
+   "subtopic": "Contemporary Nigerian arts and artists",
+   "question": "Aina Onabolu painted portraits of Lagos people in a careful European manner early in the twentieth century. In the colonial setting, his work was important because it",
+   "options": {
+    "A": "ended the carving of wood",
+    "B": "was the first art made in Nigeria",
+    "C": "proved that Africans could master that art",
+    "D": "refused all European materials"
+   },
+   "correct_answer": "C",
+   "explanation": "Many Europeans then said that Africans had no such ability. He also pressed for art to be taught in schools.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret Onabolu's aim",
+   "syllabus_reference": "JAMB 2027 Art syllabus: DEVELOPMENT IN CONTEMPORARY (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B5-0027",
+   "subject": "Art",
+   "topic_code": "ART-B5",
+   "topic": "Contemporary Nigerian arts and artists",
+   "subtopic": "Contemporary Nigerian arts and artists",
+   "question": "The bronze figure of Sango in front of the electric power building in Lagos shows a Yoruba god of thunder. The subject was well chosen because Sango is linked with",
+   "options": {
+    "A": "iron",
+    "B": "lightning",
+    "C": "the sea",
+    "D": "farming"
+   },
+   "correct_answer": "B",
+   "explanation": "Lightning is electricity in nature. Ogun is the god of iron, and Olokun is linked with the sea.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a sculptor",
+   "syllabus_reference": "JAMB 2027 Art syllabus: DEVELOPMENT IN CONTEMPORARY (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-B5-0028",
+   "subject": "Art",
+   "topic_code": "ART-B5",
+   "topic": "Contemporary Nigerian arts and artists",
+   "subtopic": "Contemporary Nigerian arts and artists",
+   "question": "Artists of the Osogbo school painted myths and spirits in strong colours, though most had never been to art college. Critics who admire them praise chiefly their",
+   "options": {
+    "A": "exact perspective",
+    "B": "imagination",
+    "C": "skill in portraits from life",
+    "D": "knowledge of anatomy"
+   },
+   "correct_answer": "B",
+   "explanation": "Ulli Beier, Susanne Wenger and Georgina Beier encouraged them to follow their own vision. Academic rules were not the aim.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a workshop's result",
+   "syllabus_reference": "JAMB 2027 Art syllabus: DEVELOPMENT IN CONTEMPORARY (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C1-0046",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Artistic skills, techniques and processes",
+   "question": "A student draws a road that goes to the horizon, but the two edges remain parallel on the paper. The road seems to",
+   "options": {
+    "A": "go far into the distance",
+    "B": "curve to the left",
+    "C": "stand up like a wall",
+    "D": "lie below the ground"
+   },
+   "correct_answer": "C",
+   "explanation": "The edges should come closer together and meet at the vanishing point. Without this the eye reads no depth.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Solve a drawing problem",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C1-0047",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Artistic skills, techniques and processes",
+   "question": "Light falls on a ball from the upper left. The cast shadow on the table will lie",
+   "options": {
+    "A": "to the upper left of the ball",
+    "B": "all round the ball",
+    "C": "to the lower right of the ball",
+    "D": "on the top of the ball"
+   },
+   "correct_answer": "C",
+   "explanation": "A shadow falls on the side away from the light. The darkest part of the ball itself is also on that side.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge shading",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C1-0048",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Artistic skills, techniques and processes",
+   "question": "A banner is 3 m wide. A title of 12 letters and 1 space is to fill it with 15 cm left free at each end. Each letter and the space take the same width. How wide is each, to the nearest centimetre?",
+   "options": {
+    "A": "23 cm",
+    "B": "21 cm",
+    "C": "25 cm",
+    "D": "18 cm"
+   },
+   "correct_answer": "B",
+   "explanation": "300 - 30 = 270 cm for 13 equal parts, and 270 ÷ 13 is about 20.8 cm. This is 21 cm to the nearest centimetre.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Judge the lettering of a banner",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "round((300-2*15)/13)"
+   }
+  },
+  {
+   "id": "ART-C1-0049",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Artistic skills, techniques and processes",
+   "question": "A student models a head in clay round a heavy core of clay and wants to fire it. After shaping, the student should first",
+   "options": {
+    "A": "paint it with oil colour",
+    "B": "put it straight in a hot kiln",
+    "C": "cover it with wax",
+    "D": "hollow it out"
+   },
+   "correct_answer": "D",
+   "explanation": "Thick clay dries unevenly and may burst in the fire. The walls should be of an even thickness.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Sequence a modelling task",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C1-0050",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Artistic skills, techniques and processes",
+   "question": "In a print of three colours, the red falls a little to the side of the black outline all through the edition. The fault lies in the",
+   "options": {
+    "A": "registration",
+    "B": "composition",
+    "C": "choice of subject",
+    "D": "signature"
+   },
+   "correct_answer": "A",
+   "explanation": "Each sheet must meet each block in exactly the same place. Marks or pins are used to guide the paper.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret registration in printing",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C1-0051",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Artistic skills, techniques and processes",
+   "question": "A photograph has 3,000 pixels along its width. If it is printed at 300 pixels to the inch, how wide will the print be?",
+   "options": {
+    "A": "10 inches",
+    "B": "100 inches",
+    "C": "3 inches",
+    "D": "30 inches"
+   },
+   "correct_answer": "A",
+   "explanation": "3,000 ÷ 300 = 10. A wider print would spread the same pixels more thinly and look less sharp.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Judge the resolution of an image",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "3000/300"
+   }
+  },
+  {
+   "id": "ART-C1-0052",
+   "subject": "Art",
+   "topic_code": "ART-C1",
+   "topic": "Artistic skills, techniques and processes",
+   "subtopic": "Artistic skills, techniques and processes",
+   "question": "A designer has drawn one leaf and needs a wreath of twelve equal leaves in a circle. In a drawing program the quickest way is to",
+   "options": {
+    "A": "draw each leaf again by hand",
+    "B": "copy the leaf and turn it by 12° each time",
+    "C": "enlarge one leaf twelve times",
+    "D": "copy and turn the leaf by 30° each time"
+   },
+   "correct_answer": "D",
+   "explanation": "A circle has 360°, and 360 ÷ 12 = 30. Turning by 12° would place thirty leaves in the circle.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a computer tool",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ARTISTIC SKILLS, TECHNIQUES (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C2-0018",
+   "subject": "Art",
+   "topic_code": "ART-C2",
+   "topic": "Tools, materials and equipment",
+   "subtopic": "Tools, materials and equipment",
+   "question": "A student cleans a brush used with acrylic paint only on the next day and finds it hard. The brush is spoilt because acrylic paint",
+   "options": {
+    "A": "cannot be dissolved after it dries",
+    "B": "never becomes dry",
+    "C": "is made with beeswax",
+    "D": "needs turpentine from the start"
+   },
+   "correct_answer": "A",
+   "explanation": "Acrylic is thinned with water while it is wet, but it dries to a plastic. The brush must be washed at once.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a material with its thinner",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TOOLS, MATERIALS AND (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C2-0019",
+   "subject": "Art",
+   "topic_code": "ART-C2",
+   "topic": "Tools, materials and equipment",
+   "subtopic": "Tools, materials and equipment",
+   "question": "To mix plaster of Paris, the powder is sprinkled into the water until small islands show. After mixing it soon becomes warm and hard. For a large mould the student should therefore",
+   "options": {
+    "A": "mix it the day before",
+    "B": "add more water after it sets",
+    "C": "have everything ready before mixing",
+    "D": "put it in a refrigerator"
+   },
+   "correct_answer": "C",
+   "explanation": "The time for working is only some minutes. Water added later makes the plaster weak.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the use of plaster",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TOOLS, MATERIALS AND (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C2-0020",
+   "subject": "Art",
+   "topic_code": "ART-C2",
+   "topic": "Tools, materials and equipment",
+   "subtopic": "Tools, materials and equipment",
+   "question": "A carver removes large pieces of wood quickly with an adze and finishes with a knife. The adze would be a poor tool for the finishing because it",
+   "options": {
+    "A": "takes off too much at a stroke",
+    "B": "is too light in the hand",
+    "C": "works only on clay",
+    "D": "leaves the wood wet"
+   },
+   "correct_answer": "A",
+   "explanation": "Large tools serve for roughing out. Small blades give control over details.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a tool for wood carving",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TOOLS, MATERIALS AND (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-C2-0021",
+   "subject": "Art",
+   "topic_code": "ART-C2",
+   "topic": "Tools, materials and equipment",
+   "subtopic": "Tools, materials and equipment",
+   "question": "A rural school has no poster colour. Coloured earth is ground and sieved. To make it stick to paper, the teacher should mix it with",
+   "options": {
+    "A": "kerosene",
+    "B": "gum or thin starch",
+    "C": "plain water only",
+    "D": "dry sand"
+   },
+   "correct_answer": "B",
+   "explanation": "Paint needs a binder to hold the pigment. With water alone the colour would rub off when dry.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Improvise a material",
+   "syllabus_reference": "JAMB 2027 Art syllabus: TOOLS, MATERIALS AND (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-D1-0011",
+   "subject": "Art",
+   "topic_code": "ART-D1",
+   "topic": "Art appreciation",
+   "subtopic": "Art appreciation",
+   "question": "A visitor says of a painting, \"There are five women, a well and a red sky.\" The visitor has so far only",
+   "options": {
+    "A": "described the work",
+    "B": "judged the work",
+    "C": "interpreted the work",
+    "D": "compared it with others"
+   },
+   "correct_answer": "A",
+   "explanation": "The statement names what can be seen. Meaning and value come later.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Order the study of a work",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART APPRECIATION (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-D1-0012",
+   "subject": "Art",
+   "topic_code": "ART-D1",
+   "topic": "Art appreciation",
+   "subtopic": "Art appreciation",
+   "question": "People travel to see the Olumo Rock and also the Benin bronzes. In art appreciation, the rock differs from the bronzes because its form",
+   "options": {
+    "A": "has no texture",
+    "B": "was not planned by an artist",
+    "C": "cannot be called beautiful",
+    "D": "is of no interest to history"
+   },
+   "correct_answer": "B",
+   "explanation": "It is a natural phenomenon, while the bronzes are man-made. Each can give pleasure to the eye.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a natural object",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART APPRECIATION (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-D1-0013",
+   "subject": "Art",
+   "topic_code": "ART-D1",
+   "topic": "Art appreciation",
+   "subtopic": "Art appreciation",
+   "question": "A mask looks frightening in a museum, but in its village it is worn to protect children at a festival. To understand it well, one must know the",
+   "options": {
+    "A": "setting in which it is used",
+    "B": "weight of the glass case",
+    "C": "price of a ticket",
+    "D": "name of the museum guard"
+   },
+   "correct_answer": "A",
+   "explanation": "Meaning depends on the culture and the occasion. The form alone may mislead a stranger.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret context",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART APPRECIATION (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-D2-0008",
+   "subject": "Art",
+   "topic_code": "ART-D2",
+   "topic": "Meaning and functions of art in society",
+   "subtopic": "Meaning and functions of art in society",
+   "question": "A town puts up a statue of a teacher who opened its first school. The chief purpose of the statue is to",
+   "options": {
+    "A": "keep her memory alive",
+    "B": "teach the children to carve",
+    "C": "hide an empty space",
+    "D": "show the price of bronze"
+   },
+   "correct_answer": "A",
+   "explanation": "It is a commemorative work. Statues, stamps and coins often serve this purpose.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a commemorative function",
+   "syllabus_reference": "JAMB 2027 Art syllabus: MEANING AND FUNCTIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-D2-0009",
+   "subject": "Art",
+   "topic_code": "ART-D2",
+   "topic": "Meaning and functions of art in society",
+   "subtopic": "Meaning and functions of art in society",
+   "question": "Among some peoples, a carved figure is placed in a shrine and given offerings before planting begins. Here the figure serves mainly as",
+   "options": {
+    "A": "a toy for the farmers",
+    "B": "a link with the spirit world",
+    "C": "a sign of private wealth",
+    "D": "a guide to the road"
+   },
+   "correct_answer": "B",
+   "explanation": "The offering is meant for the power that the figure represents. The function is religious.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the use of art in ritual",
+   "syllabus_reference": "JAMB 2027 Art syllabus: MEANING AND FUNCTIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-D2-0010",
+   "subject": "Art",
+   "topic_code": "ART-D2",
+   "topic": "Meaning and functions of art in society",
+   "subtopic": "Meaning and functions of art in society",
+   "question": "At a national festival, dancers of each state wear cloth and beads of their own area. The dress serves chiefly to",
+   "options": {
+    "A": "protect them from cold",
+    "B": "make all states look alike",
+    "C": "show cultural identity",
+    "D": "reduce the cost of travel"
+   },
+   "correct_answer": "C",
+   "explanation": "Viewers can tell the area from the dress. The festival as a whole shows variety within one nation.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret art and identity",
+   "syllabus_reference": "JAMB 2027 Art syllabus: MEANING AND FUNCTIONS OF ART (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-D3-0011",
+   "subject": "Art",
+   "topic_code": "ART-D3",
+   "topic": "Art entrepreneurship",
+   "subtopic": "Art entrepreneurship",
+   "question": "A potter spends ₦60,000 on clay, firewood and glaze for 80 cups and pays a helper ₦20,000. Ten cups break in the kiln. At what price must each good cup be sold to make a profit of 40% on cost?",
+   "options": {
+    "A": "₦1,600",
+    "B": "₦1,400",
+    "C": "₦1,143",
+    "D": "₦2,000"
+   },
+   "correct_answer": "A",
+   "explanation": "The cost is ₦80,000, and with 40% profit the sales must be ₦112,000. Only 70 cups are left, so each sells for ₦1,600.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a wholesale price",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART ENTREPRENEURSHIP (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(60000+20000)*1.4/(80-10)"
+   }
+  },
+  {
+   "id": "ART-D3-0012",
+   "subject": "Art",
+   "topic_code": "ART-D3",
+   "topic": "Art entrepreneurship",
+   "subtopic": "Art entrepreneurship",
+   "question": "A designer gives the same logo to two different companies and is paid by each. This is wrong mainly because",
+   "options": {
+    "A": "logos should never be sold",
+    "B": "companies must draw their own logos",
+    "C": "a logo can be used only once",
+    "D": "a logo must identify one company"
+   },
+   "correct_answer": "D",
+   "explanation": "A logo works by being different from others. The first buyer has paid for the right to use the design alone.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a business decision",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART ENTREPRENEURSHIP (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "ART-D3-0013",
+   "subject": "Art",
+   "topic_code": "ART-D3",
+   "topic": "Art entrepreneurship",
+   "subtopic": "Art entrepreneurship",
+   "question": "A theatre needs someone to paint backgrounds, choose furniture for the stage and make a palace look real. It should employ",
+   "options": {
+    "A": "a museum curator",
+    "B": "a cartographer",
+    "C": "a stage designer",
+    "D": "a potter"
+   },
+   "correct_answer": "C",
+   "explanation": "The work is known as set design. A curator cares for a collection.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a career",
+   "syllabus_reference": "JAMB 2027 Art syllabus: ART ENTREPRENEURSHIP (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

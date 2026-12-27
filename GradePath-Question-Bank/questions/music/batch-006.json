@@ -1,0 +1,1748 @@
+{
+ "subject": "Music",
+ "batch": 6,
+ "passages": {},
+ "questions": [
+  {
+   "id": "MUS-A1-0020",
+   "subject": "Music",
+   "topic_code": "MUS-A1",
+   "topic": "The staff, clefs, notes and rests",
+   "subtopic": "The staff, clefs, notes and rests",
+   "question": "In the bass clef, a note stands on the second ledger line below the staff. Its name is",
+   "options": {
+    "A": "E",
+    "B": "D",
+    "C": "B",
+    "D": "C"
+   },
+   "correct_answer": "D",
+   "explanation": "The bottom line is G, so the first ledger line below is E and the second is C. This note is two octaves below middle C.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Name notes on ledger lines",
+   "syllabus_reference": "JAMB 2027 Music syllabus: The staff (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-A1-0021",
+   "subject": "Music",
+   "topic_code": "MUS-A1",
+   "topic": "The staff, clefs, notes and rests",
+   "subtopic": "The staff, clefs, notes and rests",
+   "question": "How many semiquavers are needed to fill the time of a double-dotted crotchet?",
+   "options": {
+    "A": "6",
+    "B": "7",
+    "C": "8",
+    "D": "5"
+   },
+   "correct_answer": "B",
+   "explanation": "A crotchet is worth 4 semiquavers, the first dot adds 2 and the second dot adds 1. One dot alone would give 6.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Convert note values",
+   "syllabus_reference": "JAMB 2027 Music syllabus: The staff (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "4+2+1"
+   }
+  },
+  {
+   "id": "MUS-A1-0022",
+   "subject": "Music",
+   "topic_code": "MUS-A1",
+   "topic": "The staff, clefs, notes and rests",
+   "subtopic": "The staff, clefs, notes and rests",
+   "question": "On the great staff, a pianist reads the top line of the bass staff and the bottom line of the treble staff. Going up, the notes between these two are",
+   "options": {
+    "A": "A, B, C",
+    "B": "C, D, E",
+    "C": "B, C",
+    "D": "B, C, D"
+   },
+   "correct_answer": "D",
+   "explanation": "The top bass line is A and the bottom treble line is E. Middle C is in the centre, on its own ledger line, with B below it and D above it.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare staves in a piano score",
+   "syllabus_reference": "JAMB 2027 Music syllabus: The staff (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-A1-0023",
+   "subject": "Music",
+   "topic_code": "MUS-A1",
+   "topic": "The staff, clefs, notes and rests",
+   "subtopic": "The staff, clefs, notes and rests",
+   "question": "A pupil writes a minim on the top line of the treble staff with its stem going up from the right side. By the usual rule, the stem should go",
+   "options": {
+    "A": "down, from the right side",
+    "B": "up, from the left side",
+    "C": "across the staff",
+    "D": "down, from the left side"
+   },
+   "correct_answer": "D",
+   "explanation": "Stems go down for notes above the middle line, so that they stay close to the staff. A stem that goes down is joined to the left of the note head.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Correct a mistake in writing",
+   "syllabus_reference": "JAMB 2027 Music syllabus: The staff (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-A2-0017",
+   "subject": "Music",
+   "topic_code": "MUS-A2",
+   "topic": "Time signature",
+   "subtopic": "Time signature",
+   "question": "Each bar of a piece holds two dotted minims and nothing else, and the conductor beats two in a bar. The time signature is",
+   "options": {
+    "A": "$\\frac{3}{2}$",
+    "B": "$\\frac{2}{2}$",
+    "C": "$\\frac{6}{8}$",
+    "D": "$\\frac{6}{4}$"
+   },
+   "correct_answer": "D",
+   "explanation": "Two dotted minims equal six crotchets, felt as two groups of three. In $\\frac{3}{2}$ the same length would be felt as three minims.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a time signature from a bar",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Time-signature (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-A2-0018",
+   "subject": "Music",
+   "topic_code": "MUS-A2",
+   "topic": "Time signature",
+   "subtopic": "Time signature",
+   "question": "A waltz in $\\frac{3}{4}$ has 60 bars and is played with 72 dotted minims in a minute. How many seconds does it last?",
+   "options": {
+    "A": "50",
+    "B": "150",
+    "C": "72",
+    "D": "43"
+   },
+   "correct_answer": "A",
+   "explanation": "A dotted minim fills one whole bar, so 72 bars are played in a minute. Counting three beats in each bar at this speed would give the wrong answer.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the length of a performance",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Time-signature (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "60/72*60"
+   }
+  },
+  {
+   "id": "MUS-A2-0019",
+   "subject": "Music",
+   "topic_code": "MUS-A2",
+   "topic": "Time signature",
+   "subtopic": "Time signature",
+   "question": "In $\\frac{6}{8}$ time, the bar crotchet – quaver – crotchet – quaver is correctly written. In $\\frac{3}{4}$ time, a bar of six quavers is usually beamed in",
+   "options": {
+    "A": "two groups of three",
+    "B": "one group of six and a rest",
+    "C": "three groups of two",
+    "D": "six separate notes"
+   },
+   "correct_answer": "C",
+   "explanation": "The beams show the beats, and $\\frac{3}{4}$ has three crotchet beats. Two groups of three would suggest $\\frac{6}{8}$.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Group notes correctly",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Time-signature (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-A2-0020",
+   "subject": "Music",
+   "topic_code": "MUS-A2",
+   "topic": "Time signature",
+   "subtopic": "Time signature",
+   "question": "In a bar of $\\frac{6}{8}$, a composer writes three crotchets instead of two dotted crotchets. For that bar the listener hears a change from two beats to three. This effect is called",
+   "options": {
+    "A": "rubato",
+    "B": "hemiola",
+    "C": "ostinato",
+    "D": "fermata"
+   },
+   "correct_answer": "B",
+   "explanation": "The bar keeps its length, but the accents are moved. It is common in African drumming and in some European dances.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a rhythm across the beat",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Time-signature (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-A3-0024",
+   "subject": "Music",
+   "topic_code": "MUS-A3",
+   "topic": "Key signatures and scales",
+   "subtopic": "Key signatures and scales",
+   "question": "The relative major of a certain minor key has three flats. The minor key is",
+   "options": {
+    "A": "A minor",
+    "B": "G minor",
+    "C": "E flat minor",
+    "D": "C minor"
+   },
+   "correct_answer": "D",
+   "explanation": "Three flats belong to E flat major, and its relative minor lies a minor third lower, on C. The two keys share one signature.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Find a key from its relative",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Key-signatures and scales (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-A3-0025",
+   "subject": "Music",
+   "topic_code": "MUS-A3",
+   "topic": "Key signatures and scales",
+   "subtopic": "Key signatures and scales",
+   "question": "In E melodic minor, two notes are raised on the way up that are not raised on the way down. They are",
+   "options": {
+    "A": "C, D",
+    "B": "F, G",
+    "C": "G, A",
+    "D": "D, E"
+   },
+   "correct_answer": "A",
+   "explanation": "The sixth and seventh degrees of E minor are C and D, and they become C sharp and D sharp. Coming down, the scale is the same as the natural minor.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Compare forms of the minor scale",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Key-signatures and scales (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-A3-0026",
+   "subject": "Music",
+   "topic_code": "MUS-A3",
+   "topic": "Key signatures and scales",
+   "subtopic": "Key signatures and scales",
+   "question": "How many notes do the scales of D major and A major have in common?",
+   "options": {
+    "A": "6",
+    "B": "5",
+    "C": "7",
+    "D": "4"
+   },
+   "correct_answer": "A",
+   "explanation": "D major has F sharp and C sharp, and A major has these and G sharp as well. Only the G is different, so six of the seven notes are shared.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Count common notes",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Key-signatures and scales (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "6"
+   }
+  },
+  {
+   "id": "MUS-A3-0027",
+   "subject": "Music",
+   "topic_code": "MUS-A3",
+   "topic": "Key signatures and scales",
+   "subtopic": "Key signatures and scales",
+   "question": "The supertonic of a major scale is B. What is the subdominant of the same scale?",
+   "options": {
+    "A": "E",
+    "B": "C sharp",
+    "C": "D",
+    "D": "F sharp"
+   },
+   "correct_answer": "C",
+   "explanation": "If B is the second degree, the key is A major. Its fourth degree is D, counted A, B, C sharp, D.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Name degrees of the scale",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Key-signatures and scales (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-A4-0011",
+   "subject": "Music",
+   "topic_code": "MUS-A4",
+   "topic": "Keyboard setting and enharmonic equivalents",
+   "subtopic": "Keyboard setting and enharmonic equivalents",
+   "question": "A pianist plays the chord D flat – F – A flat. Written with sharps instead of flats, the same keys are",
+   "options": {
+    "A": "C sharp – E sharp – G sharp",
+    "B": "C sharp – F sharp – G sharp",
+    "C": "C – E – G",
+    "D": "D sharp – F – A sharp"
+   },
+   "correct_answer": "A",
+   "explanation": "D flat is C sharp, F is E sharp and A flat is G sharp. Writing E sharp and not F keeps the chord looking like thirds.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Rename a chord on the keyboard",
+   "syllabus_reference": "JAMB 2027 Music syllabus: enharmonic (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-A4-0012",
+   "subject": "Music",
+   "topic_code": "MUS-A4",
+   "topic": "Keyboard setting and enharmonic equivalents",
+   "subtopic": "Keyboard setting and enharmonic equivalents",
+   "question": "On a piano, a player begins on the black key between F and G and moves up five semitones. The key reached is",
+   "options": {
+    "A": "A sharp",
+    "B": "C",
+    "C": "B",
+    "D": "B flat"
+   },
+   "correct_answer": "C",
+   "explanation": "The five steps from F sharp are G, G sharp, A, A sharp and B. Five semitones make a perfect fourth.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Find a key by counting",
+   "syllabus_reference": "JAMB 2027 Music syllabus: enharmonic (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-A5-0016",
+   "subject": "Music",
+   "topic_code": "MUS-A5",
+   "topic": "Intervals",
+   "subtopic": "Intervals",
+   "question": "What is the interval from B flat up to F sharp?",
+   "options": {
+    "A": "Perfect 5th",
+    "B": "Augmented 5th",
+    "C": "Minor 6th",
+    "D": "Diminished 5th"
+   },
+   "correct_answer": "B",
+   "explanation": "From B flat up to F is a perfect fifth, and the sharp makes it a semitone wider. It sounds like a minor sixth, but the letter names B to F make it a fifth.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Work out an interval with accidentals",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Intervals (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-A5-0017",
+   "subject": "Music",
+   "topic_code": "MUS-A5",
+   "topic": "Intervals",
+   "subtopic": "Intervals",
+   "question": "A singer goes up a major sixth and then up a minor third. How far is the last note from the first?",
+   "options": {
+    "A": "A minor 7th",
+    "B": "A major 9th",
+    "C": "One octave",
+    "D": "A diminished 7th"
+   },
+   "correct_answer": "C",
+   "explanation": "The two intervals have 9 and 3 semitones, which make 12. They are inversions of each other, and an interval with its inversion always makes an octave.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Relate two intervals",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Intervals (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-A5-0018",
+   "subject": "Music",
+   "topic_code": "MUS-A5",
+   "topic": "Intervals",
+   "subtopic": "Intervals",
+   "question": "Which note lies a minor seventh below F?",
+   "options": {
+    "A": "G flat",
+    "B": "A flat",
+    "C": "G sharp",
+    "D": "G"
+   },
+   "correct_answer": "D",
+   "explanation": "A minor seventh has ten semitones, and counting down ten from F gives G. From G flat up to F would be a major seventh.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Find a note below",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Intervals (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-A6-0021",
+   "subject": "Music",
+   "topic_code": "MUS-A6",
+   "topic": "Musical terms, signs and abbreviations",
+   "subtopic": "Musical terms, signs and abbreviations",
+   "question": "A song begins \"Lento, dolce\", and in the middle is marked \"più mosso\". At the middle the singers should become",
+   "options": {
+    "A": "softer",
+    "B": "sweeter",
+    "C": "slower",
+    "D": "quicker"
+   },
+   "correct_answer": "D",
+   "explanation": "Più mosso means \"more movement\". Lento is slow and dolce is sweetly, so the change is one of speed.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a set of directions",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Definition of simple musical terms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-A6-0022",
+   "subject": "Music",
+   "topic_code": "MUS-A6",
+   "topic": "Musical terms, signs and abbreviations",
+   "subtopic": "Musical terms, signs and abbreviations",
+   "question": "In a piece of 16 written bars, bar 8 is marked as the first ending and has a repeat sign, and bar 9 is marked as the second ending. How many bars are heard when the piece is played to the end?",
+   "options": {
+    "A": "24",
+    "B": "32",
+    "C": "16",
+    "D": "23"
+   },
+   "correct_answer": "D",
+   "explanation": "The first ending is left out the second time through. The player goes from bar 7 straight to bar 9.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Count bars in a piece with repeats",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Definition of simple musical terms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "8+7+8"
+   }
+  },
+  {
+   "id": "MUS-A6-0023",
+   "subject": "Music",
+   "topic_code": "MUS-A6",
+   "topic": "Musical terms, signs and abbreviations",
+   "subtopic": "Musical terms, signs and abbreviations",
+   "question": "A short curved line joins the notes G and A in a violin part. The player should",
+   "options": {
+    "A": "hold the G for the time of the two notes",
+    "B": "play the two notes very short",
+    "C": "play the two notes in one smooth bow",
+    "D": "leave out the second note"
+   },
+   "correct_answer": "C",
+   "explanation": "The notes are different, so the line is a slur and asks for smooth playing. It would be a tie only if the two notes had the same pitch.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Tell similar signs apart",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Definition of simple musical terms (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-A7-0013",
+   "subject": "Music",
+   "topic_code": "MUS-A7",
+   "topic": "Transcription",
+   "subtopic": "Transcription",
+   "question": "The tune s, – d – r – m is sung in the key of D major, with s, as the soh below doh. The notes on the staff are",
+   "options": {
+    "A": "G – D – E – F sharp",
+    "B": "A – D – E – F",
+    "C": "B – D – E – F sharp",
+    "D": "A – D – E – F sharp"
+   },
+   "correct_answer": "D",
+   "explanation": "Doh is D, and the soh below it is A. Me in D major is F sharp, as the key signature shows.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Move from solfa to staff",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Transcription of music from staff (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-A7-0014",
+   "subject": "Music",
+   "topic_code": "MUS-A7",
+   "topic": "Transcription",
+   "subtopic": "Transcription",
+   "question": "The melody E – F sharp – G – B is in E minor. Transposed to C minor, it becomes",
+   "options": {
+    "A": "C – D – E – G",
+    "B": "C – D – E flat – G",
+    "C": "C – D flat – E flat – G",
+    "D": "C – E flat – F – G"
+   },
+   "correct_answer": "B",
+   "explanation": "Each note moves down a major third. The melody uses the degrees 1, 2, 3 and 5 of the minor scale, and these are kept in the new key.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Transpose down",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Transcription of music from staff (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-A7-0015",
+   "subject": "Music",
+   "topic_code": "MUS-A7",
+   "topic": "Transcription",
+   "subtopic": "Transcription",
+   "question": "A piece for piano is in F major. A clarinet in B flat, which sounds a major second lower than written, is to play the same tune. The clarinet part should be in",
+   "options": {
+    "A": "G major",
+    "B": "E flat major",
+    "C": "F major",
+    "D": "B flat major"
+   },
+   "correct_answer": "A",
+   "explanation": "The written notes must be a major second higher than the sounds wanted. A piece in F major is therefore written in G major.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Write for a transposing instrument",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Transcription of music from staff (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-B1-0019",
+   "subject": "Music",
+   "topic_code": "MUS-B1",
+   "topic": "Triads and chord progressions",
+   "subtopic": "Triads and chord progressions",
+   "question": "The notes D – F – A – C are played together in C major. The chord is a seventh chord built on the",
+   "options": {
+    "A": "supertonic",
+    "B": "dominant",
+    "C": "leading note",
+    "D": "mediant"
+   },
+   "correct_answer": "A",
+   "explanation": "D is the second degree of C major, and the notes rise from it in thirds. The dominant seventh in this key is G – B – D – F.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a seventh chord",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Triads and their inversions (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-B1-0020",
+   "subject": "Music",
+   "topic_code": "MUS-B1",
+   "topic": "Triads and chord progressions",
+   "subtopic": "Triads and chord progressions",
+   "question": "A bar in G major has the melody notes D – F sharp – A. Which single primary triad fits all three notes?",
+   "options": {
+    "A": "D major",
+    "B": "G major",
+    "C": "C major",
+    "D": "B minor"
+   },
+   "correct_answer": "A",
+   "explanation": "The three notes are the triad on the fifth degree, chord V. G major has no F sharp or A, and C major has none of the three.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose chords for a melody",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Triads and their inversions (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-B1-0021",
+   "subject": "Music",
+   "topic_code": "MUS-B1",
+   "topic": "Triads and chord progressions",
+   "subtopic": "Triads and chord progressions",
+   "question": "The chord of A minor is chord vi in C major. In G major the same chord is",
+   "options": {
+    "A": "chord iii",
+    "B": "chord vi",
+    "C": "chord ii",
+    "D": "chord IV"
+   },
+   "correct_answer": "C",
+   "explanation": "A is the second degree of G major. Because it belongs to the two keys, it is useful for moving from one to the other.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Find a chord shared by keys",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Triads and their inversions (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-B1-0022",
+   "subject": "Music",
+   "topic_code": "MUS-B1",
+   "topic": "Triads and chord progressions",
+   "subtopic": "Triads and chord progressions",
+   "question": "In four parts, a C major triad is written with the bass on C, the tenor on G, the alto on E and the soprano on C. The chord is",
+   "options": {
+    "A": "in first inversion with the third doubled",
+    "B": "in root position with the fifth doubled",
+    "C": "in second inversion with the root doubled",
+    "D": "in root position with the root doubled"
+   },
+   "correct_answer": "D",
+   "explanation": "The lowest note decides the position, and here it is the root. C appears twice, which is the most usual note to double.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a chord arrangement",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Triads and their inversions (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-B2-0010",
+   "subject": "Music",
+   "topic_code": "MUS-B2",
+   "topic": "Kinds of motion",
+   "subtopic": "Kinds of motion",
+   "question": "First the bass falls from C to A while the soprano rises from E to F. Then the bass stays on A while the soprano rises to A. The two motions, in order, are",
+   "options": {
+    "A": "contrary and oblique",
+    "B": "similar and oblique",
+    "C": "oblique and contrary",
+    "D": "contrary and parallel"
+   },
+   "correct_answer": "A",
+   "explanation": "In the first move the parts go in opposite directions. In the second, one part stays still while the other moves.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Describe two moves",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Kinds of motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-B2-0011",
+   "subject": "Music",
+   "topic_code": "MUS-B2",
+   "topic": "Kinds of motion",
+   "subtopic": "Kinds of motion",
+   "question": "Soprano and alto sing E – C, then F – D, then G – E, the alto below the soprano. A teacher finds no fault in this parallel motion because the parts move in",
+   "options": {
+    "A": "fifths",
+    "B": "octaves",
+    "C": "fourths",
+    "D": "thirds"
+   },
+   "correct_answer": "D",
+   "explanation": "Parallel thirds and sixths are pleasant and are often used. Parallel fifths and octaves are avoided because the parts lose their independence.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Detect a fault in part writing",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Kinds of motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-B3-0012",
+   "subject": "Music",
+   "topic_code": "MUS-B3",
+   "topic": "Cadences",
+   "subtopic": "Cadences",
+   "question": "A hymn in D major ends a phrase with a chord of G – B – D followed by a chord of D – F sharp – A. The cadence is",
+   "options": {
+    "A": "plagal",
+    "B": "perfect",
+    "C": "imperfect",
+    "D": "interrupted"
+   },
+   "correct_answer": "A",
+   "explanation": "G major is chord IV in D major, and it moves to chord I. A perfect cadence would begin with A – C sharp – E.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Name a cadence from notes",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Cadences in major keys (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-B3-0013",
+   "subject": "Music",
+   "topic_code": "MUS-B3",
+   "topic": "Cadences",
+   "subtopic": "Cadences",
+   "question": "A song has four phrases. The composer wants the first three to feel open and only the last to feel finished. The cadence at the end of the fourth phrase should be",
+   "options": {
+    "A": "imperfect",
+    "B": "interrupted",
+    "C": "a half close",
+    "D": "perfect"
+   },
+   "correct_answer": "D",
+   "explanation": "Dominant to tonic gives the strongest ending. Imperfect and interrupted cadences leave the listener waiting for more.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Choose cadences for a short song",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Cadences in major keys (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-B4-0010",
+   "subject": "Music",
+   "topic_code": "MUS-B4",
+   "topic": "Non-harmonic tones",
+   "subtopic": "Non-harmonic tones",
+   "question": "Over a chord of F major, the tune moves A – B flat – C. On which note is the non-harmonic tone, and what kind is it?",
+   "options": {
+    "A": "B flat, a passing note",
+    "B": "A, an auxiliary note",
+    "C": "C, a passing note",
+    "D": "B flat, an auxiliary note"
+   },
+   "correct_answer": "A",
+   "explanation": "A and C belong to the chord, and B flat fills the step between them. An auxiliary note would return to the note that it left.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Name a decorating note",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Non-harmonic tones (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-B4-0011",
+   "subject": "Music",
+   "topic_code": "MUS-B4",
+   "topic": "Non-harmonic tones",
+   "subtopic": "Non-harmonic tones",
+   "question": "In a 9 – 8 suspension above a bass note C, the note held over from the last chord is",
+   "options": {
+    "A": "B, which rises to C",
+    "B": "F, which falls to E",
+    "C": "D, which falls to C",
+    "D": "E, which falls to D"
+   },
+   "correct_answer": "C",
+   "explanation": "D is a ninth above the bass, and it falls by step to the octave. F falling to E above C would be a 4 – 3 suspension.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Resolve a suspension",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Non-harmonic tones (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-B5-0015",
+   "subject": "Music",
+   "topic_code": "MUS-B5",
+   "topic": "Modulation and elementary composition",
+   "subtopic": "Modulation and elementary composition",
+   "question": "A tune in D minor begins to use E natural, F sharp and B flat, and ends its phrase on G. It has most likely moved to",
+   "options": {
+    "A": "F major",
+    "B": "G minor",
+    "C": "A minor",
+    "D": "D major"
+   },
+   "correct_answer": "B",
+   "explanation": "F sharp is the raised leading note of G minor, and B flat belongs to its key signature. G is the subdominant of D minor, so the two keys are closely related.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Follow a change of key",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Modulation (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-B5-0016",
+   "subject": "Music",
+   "topic_code": "MUS-B5",
+   "topic": "Modulation and elementary composition",
+   "subtopic": "Modulation and elementary composition",
+   "question": "A composer writes a melody and then lets a second voice sing the same melody two beats later, note for note, to the end. The piece is",
+   "options": {
+    "A": "a rondo",
+    "B": "a canon",
+    "C": "a recitative",
+    "D": "an overture"
+   },
+   "correct_answer": "B",
+   "explanation": "Exact imitation all through makes a canon, and a round is one kind. In a fugue, only the subject is imitated and then free music follows.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Recognize a device",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Modulation (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-B5-0017",
+   "subject": "Music",
+   "topic_code": "MUS-B5",
+   "topic": "Modulation and elementary composition",
+   "subtopic": "Modulation and elementary composition",
+   "question": "In setting the words \"Nigéria, my home\" a student puts the weak syllable \"-a\" on the strongest beat and on the highest, longest note. The setting is weak because",
+   "options": {
+    "A": "the accents of words and music disagree",
+    "B": "the words are too short for a song",
+    "C": "a long note can never be sung softly",
+    "D": "the melody uses too few notes"
+   },
+   "correct_answer": "A",
+   "explanation": "Strong syllables should fall on strong beats. A wrong accent makes the words hard to understand and sounds unnatural.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge the setting of words",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Modulation (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-C1-0019",
+   "subject": "Music",
+   "topic_code": "MUS-C1",
+   "topic": "Nigerian folksongs and traditional music",
+   "subtopic": "Nigerian folksongs and traditional music",
+   "question": "At a wrestling match in an Igbo village, drummers quicken the beat and call out the nicknames of a wrestler. The music chiefly serves to",
+   "options": {
+    "A": "stir up the wrestler and the crowd",
+    "B": "tell the time of the next match",
+    "C": "teach children to count",
+    "D": "bring the match to an end"
+   },
+   "correct_answer": "A",
+   "explanation": "Praise and quick rhythms give courage and excitement. The music is a part of the event and not just an ornament.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate a song to its use",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Nigerian folksongs (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-C1-0020",
+   "subject": "Music",
+   "topic_code": "MUS-C1",
+   "topic": "Nigerian folksongs and traditional music",
+   "subtopic": "Nigerian folksongs and traditional music",
+   "question": "In a Yoruba song the leader starts the next line before the chorus has quite finished its answer. The result is called",
+   "options": {
+    "A": "strict unison singing",
+    "B": "unaccompanied solo singing",
+    "C": "overlapping call and response",
+    "D": "parallel organum"
+   },
+   "correct_answer": "C",
+   "explanation": "The two parts sound together for a moment. In simple call and response, each side waits for the other to finish.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Compare musical textures",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Nigerian folksongs (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-C1-0021",
+   "subject": "Music",
+   "topic_code": "MUS-C1",
+   "topic": "Nigerian folksongs and traditional music",
+   "subtopic": "Nigerian folksongs and traditional music",
+   "question": "A chant that was sung only by hunters at a funeral is now performed on a concert stage for paying visitors. The change that matters most is in the music's",
+   "options": {
+    "A": "scale and notes",
+    "B": "function and setting",
+    "C": "language and words",
+    "D": "country of origin"
+   },
+   "correct_answer": "B",
+   "explanation": "The sounds may be the same, but the reason for singing them has changed. Traditional music takes much of its meaning from its occasion.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge a change in a tradition",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Nigerian folksongs (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-C1-0022",
+   "subject": "Music",
+   "topic_code": "MUS-C1",
+   "topic": "Nigerian folksongs and traditional music",
+   "subtopic": "Nigerian folksongs and traditional music",
+   "question": "Ijala, a Yoruba chant full of praises of animals and of Ogun, is performed mainly by",
+   "options": {
+    "A": "weavers",
+    "B": "traders",
+    "C": "hunters",
+    "D": "fishermen"
+   },
+   "correct_answer": "C",
+   "explanation": "Ogun is the god of iron, and hunters use iron weapons. The chant shows their knowledge of the forest and its animals.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match chants with their singers",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Nigerian folksongs (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-C2-0019",
+   "subject": "Music",
+   "topic_code": "MUS-C2",
+   "topic": "African instruments and classification",
+   "subtopic": "African instruments and classification",
+   "question": "A player hits the strings of a wooden box with two small sticks. The instrument is classed as a chordophone and not an idiophone because the sound starts from the",
+   "options": {
+    "A": "sticks",
+    "B": "strings",
+    "C": "wooden box",
+    "D": "player's hands"
+   },
+   "correct_answer": "B",
+   "explanation": "The system of Hornbostel and Sachs asks what vibrates first, and not how it is played. The box only makes the sound louder.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Classify by what vibrates",
+   "syllabus_reference": "JAMB 2027 Music syllabus: INSTRUMENTS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-C2-0020",
+   "subject": "Music",
+   "topic_code": "MUS-C2",
+   "topic": "African instruments and classification",
+   "subtopic": "African instruments and classification",
+   "question": "A player of the Igbo oja, a small wooden flute, closes one more finger hole and hears a lower note. The note is lower because the",
+   "options": {
+    "A": "wood has become thicker",
+    "B": "column of air has become longer",
+    "C": "player blows with less force",
+    "D": "air inside has become colder"
+   },
+   "correct_answer": "B",
+   "explanation": "A longer column of air vibrates more slowly. Opening a hole makes the column shorter and the note higher.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain how pitch changes on a flute",
+   "syllabus_reference": "JAMB 2027 Music syllabus: INSTRUMENTS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-C2-0021",
+   "subject": "Music",
+   "topic_code": "MUS-C2",
+   "topic": "African instruments and classification",
+   "subtopic": "African instruments and classification",
+   "question": "Which group contains only membranophones?",
+   "options": {
+    "A": "Ekwe, ogene, udu",
+    "B": "Goje, kora, molo",
+    "C": "Bata, dundun, atumpan",
+    "D": "Kakaki, algaita, oja"
+   },
+   "correct_answer": "C",
+   "explanation": "Each of the first three has a stretched skin. The second group are idiophones, the third have strings and the fourth are blown.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Group instruments by family",
+   "syllabus_reference": "JAMB 2027 Music syllabus: INSTRUMENTS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-C2-0022",
+   "subject": "Music",
+   "topic_code": "MUS-C2",
+   "topic": "African instruments and classification",
+   "subtopic": "African instruments and classification",
+   "question": "The ogene is often made with two iron bells of different sizes joined at the handle. The smaller bell gives a note that is",
+   "options": {
+    "A": "lower than that of the larger",
+    "B": "higher than that of the larger",
+    "C": "equal to that of the larger",
+    "D": "without any clear beginning"
+   },
+   "correct_answer": "B",
+   "explanation": "A smaller body of the same metal vibrates faster. With two pitches the player can make a pattern that guides the whole group.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Compare two bells",
+   "syllabus_reference": "JAMB 2027 Music syllabus: INSTRUMENTS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-C3-0016",
+   "subject": "Music",
+   "topic_code": "MUS-C3",
+   "topic": "Nigerian and African traditional and popular musicians",
+   "subtopic": "Nigerian and African traditional and popular musicians",
+   "question": "Which pair of a musician and a style is correct?",
+   "options": {
+    "A": "Sikiru Ayinde Barrister: juju",
+    "B": "Bobby Benson: highlife",
+    "C": "King Sunny Ade: fuji",
+    "D": "Oliver de Coque: apala"
+   },
+   "correct_answer": "B",
+   "explanation": "Bobby Benson led a famous dance band in Lagos and sang \"Taxi Driver\". Barrister was a leader of fuji, and Sunny Ade is known for juju.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a musician with a style",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Evolution and Development of African Popular (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-C3-0017",
+   "subject": "Music",
+   "topic_code": "MUS-C3",
+   "topic": "Nigerian and African traditional and popular musicians",
+   "subtopic": "Nigerian and African traditional and popular musicians",
+   "question": "Juju and fuji are each sung mainly in Yoruba. A clear difference is that juju gives an important place to the",
+   "options": {
+    "A": "guitar",
+    "B": "talking drum",
+    "C": "praise of patrons",
+    "D": "chorus of singers"
+   },
+   "correct_answer": "A",
+   "explanation": "Several guitars are at the heart of a juju band, while fuji is built on drums and voices. The other three features are found in the two styles.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Compare two related styles",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Evolution and Development of African Popular (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-C3-0018",
+   "subject": "Music",
+   "topic_code": "MUS-C3",
+   "topic": "Nigerian and African traditional and popular musicians",
+   "subtopic": "Nigerian and African traditional and popular musicians",
+   "question": "Which pair of an African musician and a country is correct?",
+   "options": {
+    "A": "Salif Keita: Mali",
+    "B": "Hugh Masekela: Ghana",
+    "C": "Angélique Kidjo: Kenya",
+    "D": "E. T. Mensah: Senegal"
+   },
+   "correct_answer": "A",
+   "explanation": "Salif Keita is a singer from Mali. Masekela came from South Africa, Kidjo comes from Benin, and E. T. Mensah of Ghana was a leader of highlife.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Relate a singer to a country",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Evolution and Development of African Popular (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-C4-0012",
+   "subject": "Music",
+   "topic_code": "MUS-C4",
+   "topic": "Nigerian and African art musicians",
+   "subtopic": "Nigerian and African art musicians",
+   "question": "Samuel Akpabot, a Nigerian art composer, wrote for Western wind instruments together with African drums and bells. A problem that he had to solve was that",
+   "options": {
+    "A": "the instruments are not tuned alike",
+    "B": "drums cannot be played with other instruments",
+    "C": "bells may be used only in churches",
+    "D": "wind players cannot read music"
+   },
+   "correct_answer": "A",
+   "explanation": "African bells and xylophones often do not match the notes of the piano or trumpet. The composer has to choose and tune with care.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Describe the task of an art composer",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Knowledge of the lives and music (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-C4-0013",
+   "subject": "Music",
+   "topic_code": "MUS-C4",
+   "topic": "Nigerian and African art musicians",
+   "subtopic": "Nigerian and African art musicians",
+   "question": "Joshua Uzoigwe wrote a set of piano pieces called \"Talking Drums\", in which the pianist's two hands play different rhythms, as drummers do. The pieces are an example of",
+   "options": {
+    "A": "Gregorian chant",
+    "B": "electronic music",
+    "C": "African pianism",
+    "D": "juju music"
+   },
+   "correct_answer": "C",
+   "explanation": "The piano, a Western instrument, is made to follow African ways of playing. The idea was put forward by Akin Euba and used by other composers.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Recognize a style of composition",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Knowledge of the lives and music (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-D1-0020",
+   "subject": "Music",
+   "topic_code": "MUS-D1",
+   "topic": "Historical development of Western music and composers",
+   "subtopic": "Historical development of Western music and composers",
+   "question": "A choir sings a piece in which five equal voices imitate one another, with no instruments and with smooth lines. It most likely comes from the",
+   "options": {
+    "A": "Romantic period",
+    "B": "Classical period",
+    "C": "Renaissance",
+    "D": "twentieth century"
+   },
+   "correct_answer": "C",
+   "explanation": "Unaccompanied sacred music in many equal voices was perfected by Palestrina and others. Classical music gives most of the tune to one part.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Place a feature in its period",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Historical development of Western music (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-D1-0021",
+   "subject": "Music",
+   "topic_code": "MUS-D1",
+   "topic": "Historical development of Western music and composers",
+   "subtopic": "Historical development of Western music and composers",
+   "question": "Composers after about 1770 wrote more marks such as crescendo in keyboard music than Bach had done. One main reason was that the piano, unlike the harpsichord, could",
+   "options": {
+    "A": "play more than one note at a time",
+    "B": "be tuned to different keys",
+    "C": "be used in a church",
+    "D": "play louder or softer by touch"
+   },
+   "correct_answer": "D",
+   "explanation": "The harpsichord plucks its strings with about the same force each time. The hammers of the piano follow the strength of the player's fingers.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Explain a change in an instrument",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Historical development of Western music (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-D1-0022",
+   "subject": "Music",
+   "topic_code": "MUS-D1",
+   "topic": "Historical development of Western music and composers",
+   "subtopic": "Historical development of Western music and composers",
+   "question": "Which pair of a composer and a work is correct?",
+   "options": {
+    "A": "Handel: \"The Magic Flute\"",
+    "B": "Bach: \"Swan Lake\"",
+    "C": "Haydn: \"The Creation\"",
+    "D": "Chopin: \"Messiah\""
+   },
+   "correct_answer": "C",
+   "explanation": "\"The Creation\" is an oratorio by Haydn. \"Swan Lake\" is a ballet by Tchaikovsky, and Chopin wrote mainly for the piano.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a composer with works",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Historical development of Western music (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-D1-0023",
+   "subject": "Music",
+   "topic_code": "MUS-D1",
+   "topic": "Historical development of Western music and composers",
+   "subtopic": "Historical development of Western music and composers",
+   "question": "Beethoven is often placed between two periods. His music keeps Classical forms, but it looks forward to the Romantic period mainly by its",
+   "options": {
+    "A": "use of plain chant",
+    "B": "strong personal feeling",
+    "C": "return to the figured bass",
+    "D": "refusal to use an orchestra"
+   },
+   "correct_answer": "B",
+   "explanation": "His symphonies became longer, louder and more dramatic. Later composers took this freedom of expression further.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Recognize a bridge between two periods",
+   "syllabus_reference": "JAMB 2027 Music syllabus: Historical development of Western music (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-D2-0022",
+   "subject": "Music",
+   "topic_code": "MUS-D2",
+   "topic": "Music forms and media",
+   "subtopic": "Music forms and media",
+   "question": "A movement states two themes in different keys, takes them through many keys and then repeats the two in the tonic. The form is",
+   "options": {
+    "A": "strophic form",
+    "B": "sonata form",
+    "C": "rondo form",
+    "D": "binary dance form"
+   },
+   "correct_answer": "B",
+   "explanation": "The three stages are exposition, development and recapitulation. In a rondo, one main theme keeps coming back between other sections.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a form from a plan",
+   "syllabus_reference": "JAMB 2027 Music syllabus: MUSIC FORMS AND MEDIA (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-D2-0023",
+   "subject": "Music",
+   "topic_code": "MUS-D2",
+   "topic": "Music forms and media",
+   "subtopic": "Music forms and media",
+   "question": "In an opera, a singer tells what has happened in music that follows the natural speed of speech, with a few chords below. Soon after, a tuneful song expresses the feelings. The two are",
+   "options": {
+    "A": "an aria and a chorus",
+    "B": "an overture and a recitative",
+    "C": "a recitative and an aria",
+    "D": "an aria and an overture"
+   },
+   "correct_answer": "C",
+   "explanation": "The recitative carries the story forward quickly. The aria stops the action so that the character can express an emotion.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish parts of an opera",
+   "syllabus_reference": "JAMB 2027 Music syllabus: MUSIC FORMS AND MEDIA (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-D2-0024",
+   "subject": "Music",
+   "topic_code": "MUS-D2",
+   "topic": "Music forms and media",
+   "subtopic": "Music forms and media",
+   "question": "A concert has a string quartet, then a piano trio and last a wind quintet. No player appears twice. How many players are needed?",
+   "options": {
+    "A": "12",
+    "B": "11",
+    "C": "13",
+    "D": "10"
+   },
+   "correct_answer": "A",
+   "explanation": "A quartet has four players, a trio three and a quintet five. A piano trio has one piano, a violin and a cello, not three pianos.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Count players in a group",
+   "syllabus_reference": "JAMB 2027 Music syllabus: MUSIC FORMS AND MEDIA (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "4+3+5"
+   }
+  },
+  {
+   "id": "MUS-D2-0025",
+   "subject": "Music",
+   "topic_code": "MUS-D2",
+   "topic": "Music forms and media",
+   "subtopic": "Music forms and media",
+   "question": "A part in a choir runs from the F just below the bass staff up to middle C and stays mostly low. It should be given to the",
+   "options": {
+    "A": "tenors",
+    "B": "altos",
+    "C": "trebles",
+    "D": "basses"
+   },
+   "correct_answer": "D",
+   "explanation": "Low F to middle C is the normal range of a bass. A tenor would find the lowest notes too weak.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose the right voice",
+   "syllabus_reference": "JAMB 2027 Music syllabus: MUSIC FORMS AND MEDIA (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-E1-0014",
+   "subject": "Music",
+   "topic_code": "MUS-E1",
+   "topic": "Black musicians and African-American forms",
+   "subtopic": "Black musicians and African-American forms",
+   "question": "Rhythm and blues, rock and roll and soul were each new styles, but they share the twelve-bar pattern, blue notes and call and response. This shows that they",
+   "options": {
+    "A": "were copied from opera",
+    "B": "grew out of the blues",
+    "C": "began in the same year",
+    "D": "used the same singers"
+   },
+   "correct_answer": "B",
+   "explanation": "Musicians took a known form and gave it new speeds and instruments. The blues itself goes back to work songs and spirituals.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Trace a line of influence",
+   "syllabus_reference": "JAMB 2027 Music syllabus: An overview of the following black musicians (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-E1-0015",
+   "subject": "Music",
+   "topic_code": "MUS-E1",
+   "topic": "Black musicians and African-American forms",
+   "subtopic": "Black musicians and African-American forms",
+   "question": "Slaves in America sang \"Steal away to Jesus\" while they planned to escape at night. The song had a double meaning because it could",
+   "options": {
+    "A": "be sung in English and in Latin",
+    "B": "have two different tunes at once",
+    "C": "be heard as worship and used as a signal",
+    "D": "praise the owner and mock him"
+   },
+   "correct_answer": "C",
+   "explanation": "The owners heard only a religious song. Such hidden messages helped people to meet or to run away.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret the words of spirituals",
+   "syllabus_reference": "JAMB 2027 Music syllabus: An overview of the following black musicians (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-E1-0016",
+   "subject": "Music",
+   "topic_code": "MUS-E1",
+   "topic": "Black musicians and African-American forms",
+   "subtopic": "Black musicians and African-American forms",
+   "question": "In scat singing, made famous by Louis Armstrong and Ella Fitzgerald, the singer",
+   "options": {
+    "A": "speaks in rhyme over a strong beat",
+    "B": "uses syllables without meaning, like an instrument",
+    "C": "sings a holy text without any beat",
+    "D": "tells a long story in simple verses"
+   },
+   "correct_answer": "B",
+   "explanation": "The voice makes up a solo in the way that a trumpet does. Speaking in rhyme over a beat describes rap.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Compare vocal styles",
+   "syllabus_reference": "JAMB 2027 Music syllabus: An overview of the following black musicians (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-E2-0011",
+   "subject": "Music",
+   "topic_code": "MUS-E2",
+   "topic": "Nationalism in Nigerian music",
+   "subtopic": "Nationalism in Nigerian music",
+   "question": "Before independence, a Lagos church musician replaced a translated English hymn with a new Yoruba tune and Yoruba drums. The change was nationalist mainly because it",
+   "options": {
+    "A": "was meant to be sung by soldiers",
+    "B": "gave value to local language and music",
+    "C": "praised the colonial governor",
+    "D": "used only foreign instruments"
+   },
+   "correct_answer": "B",
+   "explanation": "People were showing that worship did not have to sound European. The movement in music went side by side with the political one.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the purpose of a composition",
+   "syllabus_reference": "JAMB 2027 Music syllabus: nationalism in Nigerian music (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "MUS-E2-0012",
+   "subject": "Music",
+   "topic_code": "MUS-E2",
+   "topic": "Nationalism in Nigerian music",
+   "subtopic": "Nationalism in Nigerian music",
+   "question": "\"Nigeria, We Hail Thee\" says that \"though tribe and tongue may differ, in brotherhood we stand\". The line supports nationalism by calling for",
+   "options": {
+    "A": "the use of one language only",
+    "B": "war against other countries",
+    "C": "the return of colonial rule",
+    "D": "unity among different peoples"
+   },
+   "correct_answer": "D",
+   "explanation": "It admits the differences and puts brotherhood above them. The song became the national anthem again in 2024.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare two national anthems",
+   "syllabus_reference": "JAMB 2027 Music syllabus: nationalism in Nigerian music (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

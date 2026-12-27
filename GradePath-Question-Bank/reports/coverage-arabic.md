@@ -1,4 +1,4 @@
-# Arabic: syllabus coverage (2026-12-25)
+# Arabic: syllabus coverage (2026-12-26)
 
 Each topic heading was found in JAMB's 2027 syllabus PDF at the page shown.
 

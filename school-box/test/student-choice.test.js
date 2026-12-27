@@ -119,6 +119,21 @@ test("a question dropped from the pack leaves new exams but stays in exams alrea
   } finally { db.close(); }
 });
 
+test("starting again writes only the questions that changed, so a big bank doesn't slow the start", () => {
+  let now = 1000;
+  const db = openDatabase();
+  try {
+    const service = createExamService({ ...db, schoolId: "school-1", clock: () => now });
+    service.loadQuestionPack(content);
+    now = 2000;
+    const [first, ...rest] = content.questions;
+    service.loadQuestionPack({ ...content, questions: [{ ...first, topic: "A new topic" }, ...rest] });
+    const written = db.sqlite.prepare("select id, topic, data from questions where updated_at = 2000").all();
+    assert.deepEqual(written.map(row => [row.id, row.topic, JSON.parse(row.data).topic]), [[first.id, "A new topic", "A new topic"]]);
+    assert.equal(db.sqlite.prepare("select count(*) n from questions").get().n, content.questions.length);
+  } finally { db.close(); }
+});
+
 test("over the LAN: the real box loads the pack, the student sends their picks to /api/session/start", async () => {
   const server = createServer({ withQuestionPack: true });
   const http = await server.listen(0, "127.0.0.1");

@@ -1,0 +1,1669 @@
+{
+ "subject": "Chemistry",
+ "batch": 6,
+ "passages": {},
+ "questions": [
+  {
+   "id": "CHM-1-0012",
+   "subject": "Chemistry",
+   "topic_code": "CHM-1",
+   "topic": "Separation of mixtures and purification",
+   "subtopic": "Separation of mixtures and purification",
+   "question": "Iron filings, sand and common salt are mixed. Which steps recover all three in the best order?",
+   "options": {
+    "A": "Evaporation, magnet, water, filtration",
+    "B": "Magnet, water, filtration, evaporation",
+    "C": "Water, evaporation, filtration, magnet",
+    "D": "Filtration, magnet, evaporation, water"
+   },
+   "correct_answer": "B",
+   "explanation": "The magnet takes out the iron while it is dry. Water then dissolves the salt only, and filtering leaves the sand.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose a sequence of separation",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Separation of Mixtures (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-1-0013",
+   "subject": "Chemistry",
+   "topic_code": "CHM-1",
+   "topic": "Separation of mixtures and purification",
+   "subtopic": "Separation of mixtures and purification",
+   "question": "A liquid begins to boil at 100 °C, but its boiling point rises slowly as it goes on boiling. The liquid is most probably",
+   "options": {
+    "A": "a solution of a solid in water",
+    "B": "pure water",
+    "C": "a pure compound",
+    "D": "an element"
+   },
+   "correct_answer": "A",
+   "explanation": "As water leaves, the solution becomes more concentrated and boils at a higher temperature. A pure liquid boils at one steady temperature.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge purity by boiling",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Separation of Mixtures (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-1-0014",
+   "subject": "Chemistry",
+   "topic_code": "CHM-1",
+   "topic": "Separation of mixtures and purification",
+   "subtopic": "Separation of mixtures and purification",
+   "question": "A solution contains the green pigments of a leaf in ethanol. The pigments can be recovered as a solid while the ethanol is also saved by",
+   "options": {
+    "A": "filtration",
+    "B": "distillation",
+    "C": "evaporation in an open dish",
+    "D": "decantation"
+   },
+   "correct_answer": "B",
+   "explanation": "The ethanol vapour is condensed and collected. In an open dish the ethanol would be lost to the air.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose a method by solubility",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Separation of Mixtures (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-2-0023",
+   "subject": "Chemistry",
+   "topic_code": "CHM-2",
+   "topic": "Chemical combination",
+   "subtopic": "Chemical combination",
+   "question": "0.30 g of a hydrocarbon gives 0.88 g of carbon(IV) oxide and 0.54 g of water when it burns completely. What is its empirical formula? [C = 12, H = 1, O = 16]",
+   "options": {
+    "A": "CH₂",
+    "B": "CH₃",
+    "C": "CH₄",
+    "D": "C₃H₈"
+   },
+   "correct_answer": "B",
+   "explanation": "Carbon is 0.88 × 12/44 = 0.24 g = 0.02 mol, and hydrogen is 0.54 × 2/18 = 0.06 g = 0.06 mol. The ratio is 1 : 3.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find an empirical formula from combustion",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Combination (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-2-0024",
+   "subject": "Chemistry",
+   "topic_code": "CHM-2",
+   "topic": "Chemical combination",
+   "subtopic": "Chemical combination",
+   "question": "32 g of sulphur is burnt and all the sulphur(IV) oxide is changed to sulphur(VI) oxide with a yield of 75%. What mass of sulphur(VI) oxide is obtained? [S = 32, O = 16]",
+   "options": {
+    "A": "80 g",
+    "B": "48 g",
+    "C": "60 g",
+    "D": "24 g"
+   },
+   "correct_answer": "C",
+   "explanation": "One mole of sulphur gives at most one mole, or 80 g, of SO₃. 75% of this is 60 g.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate with percentage yield",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Combination (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "80*0.75"
+   }
+  },
+  {
+   "id": "CHM-2-0025",
+   "subject": "Chemistry",
+   "topic_code": "CHM-2",
+   "topic": "Chemical combination",
+   "subtopic": "Chemical combination",
+   "question": "What volume of water must be added to 50 cm³ of 2.0 mol dm⁻³ hydrochloric acid to make it 0.40 mol dm⁻³?",
+   "options": {
+    "A": "250 cm³",
+    "B": "100 cm³",
+    "C": "125 cm³",
+    "D": "200 cm³"
+   },
+   "correct_answer": "D",
+   "explanation": "The final volume is 50 × 2.0 ÷ 0.40 = 250 cm³. As 50 cm³ is already there, 200 cm³ is added.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Use molar concentration and dilution",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Combination (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "50*2/0.4-50"
+   }
+  },
+  {
+   "id": "CHM-2-0026",
+   "subject": "Chemistry",
+   "topic_code": "CHM-2",
+   "topic": "Chemical combination",
+   "subtopic": "Chemical combination",
+   "question": "How many ions in all are there in 0.05 mol of calcium chloride, CaCl₂? [Avogadro constant = 6.0 × 10²³ mol⁻¹]",
+   "options": {
+    "A": "3.0 × 10²²",
+    "B": "6.0 × 10²²",
+    "C": "9.0 × 10²²",
+    "D": "1.8 × 10²³"
+   },
+   "correct_answer": "C",
+   "explanation": "Each unit gives one Ca²⁺ and two Cl⁻, so there is 0.15 mol of ions. 0.15 × 6.0 × 10²³ = 9.0 × 10²².",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Count particles in a mixture",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Combination (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-3-0018",
+   "subject": "Chemistry",
+   "topic_code": "CHM-3",
+   "topic": "Kinetic theory of matter and gas laws",
+   "subtopic": "Kinetic theory of matter and gas laws",
+   "question": "How many moles of gas are there in 8.31 dm³ at 200 kPa and 400 K? [R = 8.31 J K⁻¹ mol⁻¹]",
+   "options": {
+    "A": "2.0",
+    "B": "0.25",
+    "C": "0.50",
+    "D": "5.0"
+   },
+   "correct_answer": "C",
+   "explanation": "n = PV/RT = (200 × 8.31) ÷ (8.31 × 400) = 0.50. Kilopascals multiplied by dm³ give joules.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Use the ideal gas equation",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Kinetic Theory of Matter and Gas Laws (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "200*8.31/(8.31*400)"
+   }
+  },
+  {
+   "id": "CHM-3-0019",
+   "subject": "Chemistry",
+   "topic_code": "CHM-3",
+   "topic": "Kinetic theory of matter and gas laws",
+   "subtopic": "Kinetic theory of matter and gas laws",
+   "question": "Which of these contains the greatest number of molecules at the same conditions? [H = 1, N = 14, O = 16, Ne = 20]",
+   "options": {
+    "A": "4 g of hydrogen",
+    "B": "28 g of nitrogen",
+    "C": "32 g of oxygen",
+    "D": "20 g of neon"
+   },
+   "correct_answer": "A",
+   "explanation": "4 g of hydrogen is 2 moles, while each of the others is 1 mole. The lightest gas has the most particles for its mass.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Compare particles in gases",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Kinetic Theory of Matter and Gas Laws (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-3-0020",
+   "subject": "Chemistry",
+   "topic_code": "CHM-3",
+   "topic": "Kinetic theory of matter and gas laws",
+   "subtopic": "Kinetic theory of matter and gas laws",
+   "question": "A pure solid is heated steadily. The temperature rises, stays level for four minutes and rises again. During the level part there is",
+   "options": {
+    "A": "only solid",
+    "B": "only liquid",
+    "C": "solid and liquid together",
+    "D": "only gas"
+   },
+   "correct_answer": "C",
+   "explanation": "The heat is used to pull the particles apart, not to make them move faster. The temperature rises again when the last solid has melted.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a change of state graph",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Kinetic Theory of Matter and Gas Laws (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-3-0021",
+   "subject": "Chemistry",
+   "topic_code": "CHM-3",
+   "topic": "Kinetic theory of matter and gas laws",
+   "subtopic": "Kinetic theory of matter and gas laws",
+   "question": "A sealed tin holds air at 100 kPa and 27 °C. It is heated to 177 °C. What is the pressure inside?",
+   "options": {
+    "A": "656 kPa",
+    "B": "67 kPa",
+    "C": "150 kPa",
+    "D": "115 kPa"
+   },
+   "correct_answer": "C",
+   "explanation": "The volume is fixed, so P/T is constant: 100 × 450 ÷ 300 = 150 kPa. Celsius temperatures must be changed to kelvin first.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the pressure after a change",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Kinetic Theory of Matter and Gas Laws (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "100*450/300"
+   }
+  },
+  {
+   "id": "CHM-4-0029",
+   "subject": "Chemistry",
+   "topic_code": "CHM-4",
+   "topic": "Atomic structure and bonding",
+   "subtopic": "Atomic structure and bonding",
+   "question": "An atom has the configuration 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵ 4s². The element is",
+   "options": {
+    "A": "chromium (atomic number 24)",
+    "B": "manganese (atomic number 25)",
+    "C": "iron (atomic number 26)",
+    "D": "bromine (atomic number 35)"
+   },
+   "correct_answer": "B",
+   "explanation": "The electrons add up to 25. Chromium has 3d⁵ 4s¹, with one electron fewer.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify an element by configuration",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Atomic Structure and Bonding (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-4-0030",
+   "subject": "Chemistry",
+   "topic_code": "CHM-4",
+   "topic": "Atomic structure and bonding",
+   "subtopic": "Atomic structure and bonding",
+   "question": "Element P has two outer electrons and element Q has seven. The compound that they form is most likely",
+   "options": {
+    "A": "ionic, with formula PQ₂",
+    "B": "ionic, with formula P₂Q",
+    "C": "covalent, with formula PQ",
+    "D": "covalent, with formula P₂Q₇"
+   },
+   "correct_answer": "A",
+   "explanation": "P loses two electrons and each Q gains one. So two atoms of Q are needed for each P.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Predict a formula",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Atomic Structure and Bonding (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-4-0031",
+   "subject": "Chemistry",
+   "topic_code": "CHM-4",
+   "topic": "Atomic structure and bonding",
+   "subtopic": "Atomic structure and bonding",
+   "question": "When nitrogen-14 (atomic number 7) is struck by a neutron, carbon-14 (atomic number 6) is formed. The other particle given out is",
+   "options": {
+    "A": "an electron",
+    "B": "an alpha particle",
+    "C": "a proton",
+    "D": "a gamma ray"
+   },
+   "correct_answer": "C",
+   "explanation": "The mass numbers are 14 + 1 = 14 + 1, and the charges are 7 + 0 = 6 + 1. The particle has mass 1 and charge 1.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Complete a nuclear equation",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Atomic Structure and Bonding (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-4-0032",
+   "subject": "Chemistry",
+   "topic_code": "CHM-4",
+   "topic": "Atomic structure and bonding",
+   "subtopic": "Atomic structure and bonding",
+   "question": "A water molecule is bent, while a carbon(IV) oxide molecule is straight. Water is bent mainly because its oxygen atom has",
+   "options": {
+    "A": "two lone pairs of electrons",
+    "B": "a larger mass than carbon",
+    "C": "two double bonds",
+    "D": "no electrons left over"
+   },
+   "correct_answer": "A",
+   "explanation": "The lone pairs push the bonding pairs together. The carbon atom in CO₂ has no lone pair.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare shapes of molecules",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Atomic Structure and Bonding (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-4-0033",
+   "subject": "Chemistry",
+   "topic_code": "CHM-4",
+   "topic": "Atomic structure and bonding",
+   "subtopic": "Atomic structure and bonding",
+   "question": "Aluminium is a better conductor of electricity than sodium. The best explanation is that each aluminium atom gives to the metal",
+   "options": {
+    "A": "more neutrons",
+    "B": "more protons to move",
+    "C": "more free electrons",
+    "D": "fewer layers of atoms"
+   },
+   "correct_answer": "C",
+   "explanation": "Aluminium gives three electrons and sodium only one. Protons do not move in a metal.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate properties to the metallic bond",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Atomic Structure and Bonding (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-5-0006",
+   "subject": "Chemistry",
+   "topic_code": "CHM-5",
+   "topic": "Air",
+   "subtopic": "Air",
+   "question": "A candle burns in a closed jar of air until it goes out. A test shows that some oxygen is still there. The candle went out because",
+   "options": {
+    "A": "nitrogen had begun to burn",
+    "B": "the wax had all been used",
+    "C": "there was too little oxygen for burning",
+    "D": "the jar had become empty"
+   },
+   "correct_answer": "C",
+   "explanation": "A flame needs more than about 16% of oxygen in the air. The candle does not remove all of the gas.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret an experiment on air",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Air (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-5-0007",
+   "subject": "Chemistry",
+   "topic_code": "CHM-5",
+   "topic": "Air",
+   "subtopic": "Air",
+   "question": "Argon, and not air, surrounds a hot metal while it is being welded. The argon is needed to",
+   "options": {
+    "A": "make the metal burn faster",
+    "B": "cool the metal at once",
+    "C": "give the metal its colour",
+    "D": "keep oxygen from the metal"
+   },
+   "correct_answer": "D",
+   "explanation": "Hot metal would form an oxide in air, which weakens the joint. Argon does not react.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the use of noble gases",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Air (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-6-0008",
+   "subject": "Chemistry",
+   "topic_code": "CHM-6",
+   "topic": "Water",
+   "subtopic": "Water",
+   "question": "A sample of water forms scum with soap before boiling and also after boiling. After washing soda is added it lathers well. The water has",
+   "options": {
+    "A": "temporary hardness only",
+    "B": "no hardness",
+    "C": "only dissolved oxygen",
+    "D": "permanent hardness"
+   },
+   "correct_answer": "D",
+   "explanation": "Boiling removes only temporary hardness. Washing soda removes the calcium and magnesium ions in each case.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare kinds of hardness",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Water (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-6-0009",
+   "subject": "Chemistry",
+   "topic_code": "CHM-6",
+   "topic": "Water",
+   "subtopic": "Water",
+   "question": "In a waterworks, alum is added before the water goes to the filter beds. Alum helps by",
+   "options": {
+    "A": "killing all the germs",
+    "B": "joining fine particles so they settle",
+    "C": "removing the salt",
+    "D": "giving the water a taste"
+   },
+   "correct_answer": "B",
+   "explanation": "The small particles come together in larger lumps. Germs are killed later by chlorine.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Trace the treatment of water",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Water (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-7-0011",
+   "subject": "Chemistry",
+   "topic_code": "CHM-7",
+   "topic": "Solubility",
+   "subtopic": "Solubility",
+   "question": "The solubility of a salt is 40 g in 100 g of water at 60 °C. How much water is needed to dissolve 90 g of the salt at this temperature?",
+   "options": {
+    "A": "36 g",
+    "B": "225 g",
+    "C": "150 g",
+    "D": "360 g"
+   },
+   "correct_answer": "B",
+   "explanation": "100 g of water dissolves 40 g, so 90 g needs 90 × 100 ÷ 40 = 225 g of water.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate from a solubility curve",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Solubility (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "90*100/40"
+   }
+  },
+  {
+   "id": "CHM-7-0012",
+   "subject": "Chemistry",
+   "topic_code": "CHM-7",
+   "topic": "Solubility",
+   "subtopic": "Solubility",
+   "question": "The solubility of a salt at 25 °C is 1.5 mol dm⁻³. If 0.6 mol of it is shaken with water to make 500 cm³ of mixture, how many moles remain undissolved?",
+   "options": {
+    "A": "0.15",
+    "B": "0.9",
+    "C": "0.3",
+    "D": "0"
+   },
+   "correct_answer": "D",
+   "explanation": "500 cm³ can hold 0.75 mol, which is more than the 0.6 mol added. The solution is unsaturated.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Judge an unsaturated solution",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Solubility (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-7-0013",
+   "subject": "Chemistry",
+   "topic_code": "CHM-7",
+   "topic": "Solubility",
+   "subtopic": "Solubility",
+   "question": "A doctor's drip must pass through the finest filter and stay clear for months. The liquid must therefore be a",
+   "options": {
+    "A": "suspension",
+    "B": "emulsion",
+    "C": "gel",
+    "D": "true solution"
+   },
+   "correct_answer": "D",
+   "explanation": "Its particles are single molecules or ions. The larger particles of a suspension would settle or block the filter.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish false and true solutions",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Solubility (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-8-0006",
+   "subject": "Chemistry",
+   "topic_code": "CHM-8",
+   "topic": "Environmental pollution",
+   "subtopic": "Environmental pollution",
+   "question": "Carbon(IV) oxide in the air makes the earth warmer mainly because it",
+   "options": {
+    "A": "burns in the upper air",
+    "B": "traps heat given off by the ground",
+    "C": "destroys the ozone layer",
+    "D": "gives out light at night"
+   },
+   "correct_answer": "B",
+   "explanation": "It lets sunlight in but absorbs the heat that goes back. Thinning of the ozone layer is caused by other gases, such as CFCs.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the cause of a warmer earth",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Environmental Pollution (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-8-0007",
+   "subject": "Chemistry",
+   "topic_code": "CHM-8",
+   "topic": "Environmental pollution",
+   "subtopic": "Environmental pollution",
+   "question": "Lead compounds were once added to petrol. Their use has been stopped in most countries because lead",
+   "options": {
+    "A": "harms the brain and nerves",
+    "B": "makes the engine too cold",
+    "C": "turns petrol into water",
+    "D": "uses up the oxygen in lakes"
+   },
+   "correct_answer": "A",
+   "explanation": "Lead builds up in the body, and children suffer most. It also spoils the catalyst in the exhaust pipe.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret heavy metal poisoning",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Environmental Pollution (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-9-0019",
+   "subject": "Chemistry",
+   "topic_code": "CHM-9",
+   "topic": "Acids, bases and salts",
+   "subtopic": "Acids, bases and salts",
+   "question": "What is the pH of a 0.01 mol dm⁻³ solution of sodium hydroxide? [Kw = 1.0 × 10⁻¹⁴ mol² dm⁻⁶]",
+   "options": {
+    "A": "2",
+    "B": "12",
+    "C": "10",
+    "D": "14"
+   },
+   "correct_answer": "B",
+   "explanation": "[OH⁻] = 10⁻², so [H⁺] = 10⁻¹⁴ ÷ 10⁻² = 10⁻¹² and the pH is 12. A pH of 2 would be that of a strong acid of the same concentration.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the pH after dilution of a base",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Acids, Bases and Salts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "14-2"
+   }
+  },
+  {
+   "id": "CHM-9-0020",
+   "subject": "Chemistry",
+   "topic_code": "CHM-9",
+   "topic": "Acids, bases and salts",
+   "subtopic": "Acids, bases and salts",
+   "question": "What volume of 0.10 mol dm⁻³ tetraoxosulphate(VI) acid is needed to neutralize 40 cm³ of 0.25 mol dm⁻³ sodium hydroxide?",
+   "options": {
+    "A": "100 cm³",
+    "B": "25 cm³",
+    "C": "16 cm³",
+    "D": "50 cm³"
+   },
+   "correct_answer": "D",
+   "explanation": "The base has 0.010 mol, which needs 0.005 mol of the acid, since each mole of H₂SO₄ gives two H⁺. 0.005 ÷ 0.10 = 0.050 dm³.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the volume for neutralization",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Acids, Bases and Salts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "40*0.25/2/0.1"
+   }
+  },
+  {
+   "id": "CHM-9-0021",
+   "subject": "Chemistry",
+   "topic_code": "CHM-9",
+   "topic": "Acids, bases and salts",
+   "subtopic": "Acids, bases and salts",
+   "question": "The best way to make pure crystals of sodium chloride from an acid and a base is by",
+   "options": {
+    "A": "titration, then evaporation",
+    "B": "adding sodium to the acid",
+    "C": "mixing two insoluble solids",
+    "D": "filtering the acid from the base"
+   },
+   "correct_answer": "A",
+   "explanation": "The two solutions are soluble, so an indicator is needed to find the exact amounts. Sodium metal reacts with acid too violently.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose a method for a salt",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Acids, Bases and Salts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-9-0022",
+   "subject": "Chemistry",
+   "topic_code": "CHM-9",
+   "topic": "Acids, bases and salts",
+   "subtopic": "Acids, bases and salts",
+   "question": "Blue copper(II) tetraoxosulphate(VI) crystals turn white when heated and blue again when a liquid is added. This liquid must contain",
+   "options": {
+    "A": "petrol",
+    "B": "copper ions",
+    "C": "water",
+    "D": "an acid"
+   },
+   "correct_answer": "C",
+   "explanation": "The white powder is anhydrous, and water restores the blue crystals. The change is used as a test for water.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret water of crystallization",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Acids, Bases and Salts (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-10-0012",
+   "subject": "Chemistry",
+   "topic_code": "CHM-10",
+   "topic": "Oxidation and reduction",
+   "subtopic": "Oxidation and reduction",
+   "question": "When the equation Cu + HNO₃ → Cu(NO₃)₂ + NO + H₂O is balanced with the smallest whole numbers, the number in front of HNO₃ is",
+   "options": {
+    "A": "4",
+    "B": "2",
+    "C": "6",
+    "D": "8"
+   },
+   "correct_answer": "D",
+   "explanation": "3Cu + 8HNO₃ → 3Cu(NO₃)₂ + 2NO + 4H₂O. Two of the eight are reduced to NO, and the other six supply the trioxonitrate(V) ions of the salt.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Balance a redox equation",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Oxidation and Reduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-10-0013",
+   "subject": "Chemistry",
+   "topic_code": "CHM-10",
+   "topic": "Oxidation and reduction",
+   "subtopic": "Oxidation and reduction",
+   "question": "In which of these compounds does chlorine have the oxidation number +5?",
+   "options": {
+    "A": "KClO",
+    "B": "KClO₄",
+    "C": "KCl",
+    "D": "KClO₃"
+   },
+   "correct_answer": "D",
+   "explanation": "1 + x + 3(-2) = 0 gives x = +5. In KClO it is +1, in KClO₄ +7 and in KCl -1.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Find an oxidation number",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Oxidation and Reduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-10-0014",
+   "subject": "Chemistry",
+   "topic_code": "CHM-10",
+   "topic": "Oxidation and reduction",
+   "subtopic": "Oxidation and reduction",
+   "question": "Zinc displaces iron from its salt solution, and iron displaces tin. Which is the strongest reducing agent?",
+   "options": {
+    "A": "Iron",
+    "B": "Tin",
+    "C": "Tin ions",
+    "D": "Zinc"
+   },
+   "correct_answer": "D",
+   "explanation": "The metal that gives up its electrons most easily is the strongest reducing agent. Tin ions tend to take electrons.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare reducing agents",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Oxidation and Reduction (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-11-0016",
+   "subject": "Chemistry",
+   "topic_code": "CHM-11",
+   "topic": "Electrolysis",
+   "subtopic": "Electrolysis",
+   "question": "For how many seconds must a current of 2.0 A flow to deposit 1.27 g of copper from a copper(II) salt? [Cu = 63.5, F = 96,500 C mol⁻¹]",
+   "options": {
+    "A": "1,930",
+    "B": "965",
+    "C": "3,860",
+    "D": "7,720"
+   },
+   "correct_answer": "A",
+   "explanation": "1.27 g is 0.02 mol and needs 0.04 mol of electrons, or 3,860 C. At 2.0 A this takes 1,930 s.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the time for a deposit",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Electrolysis (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1.27/63.5*2*96500/2"
+   }
+  },
+  {
+   "id": "CHM-11-0017",
+   "subject": "Chemistry",
+   "topic_code": "CHM-11",
+   "topic": "Electrolysis",
+   "subtopic": "Electrolysis",
+   "question": "Molten lead(II) bromide is electrolysed with carbon electrodes. What is seen at the positive electrode?",
+   "options": {
+    "A": "A brown vapour",
+    "B": "A grey molten metal",
+    "C": "A colourless gas that burns",
+    "D": "A blue solution"
+   },
+   "correct_answer": "A",
+   "explanation": "Bromide ions lose electrons and form bromine. Molten lead collects at the negative electrode.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Predict products at electrodes",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Electrolysis (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-11-0018",
+   "subject": "Chemistry",
+   "topic_code": "CHM-11",
+   "topic": "Electrolysis",
+   "subtopic": "Electrolysis",
+   "question": "In purifying copper, the impure anode loses 10.0 g while the pure cathode gains 9.6 g. The best explanation of the 0.4 g is that it is",
+   "options": {
+    "A": "impurities that did not deposit",
+    "B": "copper changed into energy",
+    "C": "water taken from the solution",
+    "D": "electrons lost by the cathode"
+   },
+   "correct_answer": "A",
+   "explanation": "Unreactive impurities such as silver fall as mud below the anode. More reactive ones stay in the solution.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret purification of copper",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Electrolysis (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-12-0014",
+   "subject": "Chemistry",
+   "topic_code": "CHM-12",
+   "topic": "Energy changes",
+   "subtopic": "Energy changes",
+   "question": "The bond energies in kJ mol⁻¹ are N≡N 946, H-H 436 and N-H 391. Find the enthalpy change for N₂ + 3H₂ → 2NH₃.",
+   "options": {
+    "A": "+92 kJ",
+    "B": "-1,400 kJ",
+    "C": "-478 kJ",
+    "D": "-92 kJ"
+   },
+   "correct_answer": "D",
+   "explanation": "Breaking takes 946 + 3 × 436 = 2,254 kJ, and making six N-H bonds gives 2,346 kJ. The difference of 92 kJ is given out.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Use bond energies",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Energy Changes (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-12-0015",
+   "subject": "Chemistry",
+   "topic_code": "CHM-12",
+   "topic": "Energy changes",
+   "subtopic": "Energy changes",
+   "question": "The heat of neutralization is about -57 kJ mol⁻¹ for any strong acid with any strong base. This is because the reaction is in each case",
+   "options": {
+    "A": "Na⁺ + Cl⁻ → NaCl",
+    "B": "2H⁺ → H₂",
+    "C": "H⁺ + OH⁻ → H₂O",
+    "D": "the melting of ice"
+   },
+   "correct_answer": "C",
+   "explanation": "Strong acids and bases are fully ionized, and the other ions take no part. With a weak acid some energy is used in ionizing it.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret the heat of neutralization",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Energy Changes (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-12-0016",
+   "subject": "Chemistry",
+   "topic_code": "CHM-12",
+   "topic": "Energy changes",
+   "subtopic": "Energy changes",
+   "question": "A reaction has a positive enthalpy change and a positive entropy change. It will take place by itself",
+   "options": {
+    "A": "only at low temperatures",
+    "B": "only at high temperatures",
+    "C": "at every temperature",
+    "D": "at no temperature"
+   },
+   "correct_answer": "B",
+   "explanation": "ΔG = ΔH - TΔS becomes negative when TΔS is larger than ΔH. This needs a large T.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Decide spontaneity",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Energy Changes (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-12-0017",
+   "subject": "Chemistry",
+   "topic_code": "CHM-12",
+   "topic": "Energy changes",
+   "subtopic": "Energy changes",
+   "question": "When 8.0 g of ammonium trioxonitrate(V) dissolves in water, 2.6 kJ is absorbed. Find the enthalpy of solution. [NH₄NO₃ = 80]",
+   "options": {
+    "A": "-26 kJ mol⁻¹",
+    "B": "+2.6 kJ mol⁻¹",
+    "C": "+26 kJ mol⁻¹",
+    "D": "+208 kJ mol⁻¹"
+   },
+   "correct_answer": "C",
+   "explanation": "8.0 g is 0.10 mol, so one mole absorbs 26 kJ. Heat is taken in, so the sign is positive and the water becomes colder.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the heat of solution",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Energy Changes (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-13-0011",
+   "subject": "Chemistry",
+   "topic_code": "CHM-13",
+   "topic": "Rates of chemical reaction",
+   "subtopic": "Rates of chemical reaction",
+   "question": "When the concentration of a reactant is doubled, the rate becomes four times as great. When it is made three times as great, the rate is 9 times as great. The order with respect to it is",
+   "options": {
+    "A": "1",
+    "B": "3",
+    "C": "2",
+    "D": "0"
+   },
+   "correct_answer": "C",
+   "explanation": "The rate changes as the square of the concentration: 2² = 4 and 3² = 9. In a first order reaction it would only double.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the order from data",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Rates of Chemical Reaction (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "log10(9)/log10(3)"
+   }
+  },
+  {
+   "id": "CHM-13-0012",
+   "subject": "Chemistry",
+   "topic_code": "CHM-13",
+   "topic": "Rates of chemical reaction",
+   "subtopic": "Rates of chemical reaction",
+   "question": "In the reaction of sodium thiosulphate with acid, a cross under the flask disappears after some time. When the thiosulphate is diluted with water, the time is longer because",
+   "options": {
+    "A": "the particles have more energy",
+    "B": "the particles meet less often",
+    "C": "no sulphur is formed",
+    "D": "the acid becomes stronger"
+   },
+   "correct_answer": "B",
+   "explanation": "There are fewer particles in each cm³. The same amount of sulphur is formed more slowly.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret the effect of concentration",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Rates of Chemical Reaction (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-13-0013",
+   "subject": "Chemistry",
+   "topic_code": "CHM-13",
+   "topic": "Rates of chemical reaction",
+   "subtopic": "Rates of chemical reaction",
+   "question": "Hydrogen peroxide was decomposed with and without manganese(IV) oxide. The two graphs of the volume of oxygen end at the same height. This shows that the catalyst",
+   "options": {
+    "A": "does not change the amount made",
+    "B": "does not change the speed",
+    "C": "is used up in the reaction",
+    "D": "gives off oxygen itself"
+   },
+   "correct_answer": "A",
+   "explanation": "A catalyst brings the end sooner, but the amount depends on the peroxide. The oxide can be recovered unchanged.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a graph of a catalyst",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Rates of Chemical Reaction (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-14-0010",
+   "subject": "Chemistry",
+   "topic_code": "CHM-14",
+   "topic": "Chemical equilibria",
+   "subtopic": "Chemical equilibria",
+   "question": "The equation is Fe³⁺ (yellow) + SCN⁻ (colourless) ⇌ FeSCN²⁺ (red). A little more iron(III) chloride is added to the mixture. The mixture becomes",
+   "options": {
+    "A": "deeper red",
+    "B": "colourless",
+    "C": "pale green",
+    "D": "cloudy white"
+   },
+   "correct_answer": "A",
+   "explanation": "The system uses up some of the added iron(III) ions and makes more of the red ion. This is Le Chatelier's principle.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Predict a shift",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Equilibra (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-14-0011",
+   "subject": "Chemistry",
+   "topic_code": "CHM-14",
+   "topic": "Chemical equilibria",
+   "subtopic": "Chemical equilibria",
+   "question": "For A + B ⇌ C + D, one mole each of A and B is mixed, and at equilibrium 0.75 mol of C is present. Find the equilibrium constant.",
+   "options": {
+    "A": "3",
+    "B": "9",
+    "C": "0.56",
+    "D": "1.5"
+   },
+   "correct_answer": "B",
+   "explanation": "0.25 mol each of A and B is left, so K = (0.75 × 0.75) ÷ (0.25 × 0.25) = 9.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate Kc for a simple case",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Equilibra (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.75**2/0.25**2"
+   }
+  },
+  {
+   "id": "CHM-14-0012",
+   "subject": "Chemistry",
+   "topic_code": "CHM-14",
+   "topic": "Chemical equilibria",
+   "subtopic": "Chemical equilibria",
+   "question": "In the Haber process, a temperature of about 450 °C is used although a lower one gives a higher yield. The reason is that at a lower temperature",
+   "options": {
+    "A": "the ammonia would explode",
+    "B": "nitrogen would turn to oxygen",
+    "C": "the pressure could not be raised",
+    "D": "the reaction would be too slow"
+   },
+   "correct_answer": "D",
+   "explanation": "Industry needs a fair yield in a short time. The catalyst also works best at this temperature.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a compromise in industry",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Chemical Equilibra (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-15-0021",
+   "subject": "Chemistry",
+   "topic_code": "CHM-15",
+   "topic": "Non-metals and their compounds",
+   "subtopic": "Non-metals and their compounds",
+   "question": "A colourless gas with the smell of rotten eggs turns lead(II) ethanoate paper black. The gas is",
+   "options": {
+    "A": "sulphur(IV) oxide",
+    "B": "ammonia",
+    "C": "hydrogen sulphide",
+    "D": "hydrogen chloride"
+   },
+   "correct_answer": "C",
+   "explanation": "Black lead(II) sulphide is formed. Sulphur(IV) oxide has a choking smell like burning matches.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a gas by its reactions",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Non-metals and Their Compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-15-0022",
+   "subject": "Chemistry",
+   "topic_code": "CHM-15",
+   "topic": "Non-metals and their compounds",
+   "subtopic": "Non-metals and their compounds",
+   "question": "Ammonia is collected by upward delivery (downward displacement of air) and not over water because it is",
+   "options": {
+    "A": "heavier than air and insoluble",
+    "B": "coloured and poisonous",
+    "C": "as heavy as air and unreactive",
+    "D": "lighter than air and very soluble"
+   },
+   "correct_answer": "D",
+   "explanation": "Its relative molecular mass is 17, against about 29 for air. It would dissolve in the water at once.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose a way to collect a gas",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Non-metals and Their Compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-15-0023",
+   "subject": "Chemistry",
+   "topic_code": "CHM-15",
+   "topic": "Non-metals and their compounds",
+   "subtopic": "Non-metals and their compounds",
+   "question": "Equal masses of diamond and graphite are burnt completely in oxygen. They give equal masses of carbon(IV) oxide. This proves that they",
+   "options": {
+    "A": "have the same structure",
+    "B": "are the same element",
+    "C": "have the same density",
+    "D": "conduct equally well"
+   },
+   "correct_answer": "B",
+   "explanation": "Allotropes are forms of one element. They differ in the way the atoms are arranged.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare allotropes",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Non-metals and Their Compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-15-0024",
+   "subject": "Chemistry",
+   "topic_code": "CHM-15",
+   "topic": "Non-metals and their compounds",
+   "subtopic": "Non-metals and their compounds",
+   "question": "Copper does not react with dilute hydrochloric acid but dissolves in trioxonitrate(V) acid. The reason is that trioxonitrate(V) acid is",
+   "options": {
+    "A": "a weaker acid",
+    "B": "a strong oxidizing agent",
+    "C": "a strong reducing agent",
+    "D": "free of water"
+   },
+   "correct_answer": "B",
+   "explanation": "Copper cannot displace hydrogen from acids. HNO₃ takes electrons from it and gives oxides of nitrogen, not hydrogen.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the action of a trioxonitrate(V)",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Non-metals and Their Compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-16-0016",
+   "subject": "Chemistry",
+   "topic_code": "CHM-16",
+   "topic": "Metals and their compounds",
+   "subtopic": "Metals and their compounds",
+   "question": "Three metals are put in cold water. X reacts quickly, Y does not react but gives hydrogen with steam, and Z does not react with either. The metals could be",
+   "options": {
+    "A": "copper, zinc, calcium",
+    "B": "zinc, calcium, copper",
+    "C": "calcium, zinc, copper",
+    "D": "calcium, copper, zinc"
+   },
+   "correct_answer": "C",
+   "explanation": "Calcium reacts with cold water, and zinc with steam. Copper is below hydrogen in the series.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Order metals by reaction",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Metals and their compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-16-0017",
+   "subject": "Chemistry",
+   "topic_code": "CHM-16",
+   "topic": "Metals and their compounds",
+   "subtopic": "Metals and their compounds",
+   "question": "A white salt gives a brick-red flame, and its solution gives a white precipitate with silver trioxonitrate(V) that dissolves in ammonia. The salt is",
+   "options": {
+    "A": "calcium chloride",
+    "B": "sodium chloride",
+    "C": "calcium trioxocarbonate(IV)",
+    "D": "potassium iodide"
+   },
+   "correct_answer": "A",
+   "explanation": "The brick-red flame is that of calcium, and the precipitate is silver chloride. Silver iodide is yellow and does not dissolve in ammonia.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a flame and a precipitate test",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Metals and their compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-16-0018",
+   "subject": "Chemistry",
+   "topic_code": "CHM-16",
+   "topic": "Metals and their compounds",
+   "subtopic": "Metals and their compounds",
+   "question": "Steel is harder than pure iron mainly because the small carbon atoms",
+   "options": {
+    "A": "stop the layers from sliding",
+    "B": "take away the electrons",
+    "C": "melt at a low temperature",
+    "D": "turn the iron into a salt"
+   },
+   "correct_answer": "A",
+   "explanation": "In pure iron, rows of equal atoms slip over one another. Atoms of another size upset the rows.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the effect of alloying",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Metals and their compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-16-0019",
+   "subject": "Chemistry",
+   "topic_code": "CHM-16",
+   "topic": "Metals and their compounds",
+   "subtopic": "Metals and their compounds",
+   "question": "Aluminium is a reactive metal, but aluminium pots do not corrode in moist air as iron does. This is because aluminium",
+   "options": {
+    "A": "is covered by a tight oxide layer",
+    "B": "does not react with oxygen",
+    "C": "is mixed with copper",
+    "D": "is heavier than iron"
+   },
+   "correct_answer": "A",
+   "explanation": "The thin layer sticks to the metal and keeps air and water out. Rust flakes off and lets the attack go on.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret passivity",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Metals and their compounds (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0038",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Organic compounds",
+   "question": "A hydrocarbon has the empirical formula CH₂ and a vapour density of 35. What is its molecular formula? [C = 12, H = 1]",
+   "options": {
+    "A": "C₂H₄",
+    "B": "C₅H₁₀",
+    "C": "C₃H₆",
+    "D": "C₁₀H₂₀"
+   },
+   "correct_answer": "B",
+   "explanation": "The relative molecular mass is 2 × 35 = 70, and 70 ÷ 14 = 5. So the formula is five times CH₂.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a formula from vapour density",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0039",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Organic compounds",
+   "question": "Propan-1-ol is boiled for a long time with an excess of acidified potassium heptaoxodichromate(VI). The product is",
+   "options": {
+    "A": "propanone",
+    "B": "propene",
+    "C": "propane",
+    "D": "propanoic acid"
+   },
+   "correct_answer": "D",
+   "explanation": "A primary alkanol is first changed to an alkanal and then to an acid. Propanone comes from propan-2-ol.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Predict oxidation products",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0040",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Organic compounds",
+   "question": "Ethene and ethane each react with chlorine. In the reaction of ethane, unlike that of ethene,",
+   "options": {
+    "A": "no light is needed",
+    "B": "hydrogen chloride is also formed",
+    "C": "a double bond is broken",
+    "D": "only one product is possible"
+   },
+   "correct_answer": "B",
+   "explanation": "In ethane a chlorine atom takes the place of a hydrogen atom. Ethene simply adds the chlorine across its double bond.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare alkanes and alkenes",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0041",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Organic compounds",
+   "question": "A polymer has the repeating unit –CH₂–CH(CH₃)–. The monomer from which it is made is",
+   "options": {
+    "A": "propene",
+    "B": "ethene",
+    "C": "propane",
+    "D": "but-2-ene"
+   },
+   "correct_answer": "A",
+   "explanation": "The double bond of CH₂=CH(CH₃) opens so that the molecules can join. An alkane has no double bond to open.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a monomer",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0042",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Organic compounds",
+   "question": "Petrol made of branched alkanes is better for car engines than petrol made of straight-chain ones because it",
+   "options": {
+    "A": "gives no heat",
+    "B": "does not evaporate",
+    "C": "burns without knocking",
+    "D": "contains no carbon"
+   },
+   "correct_answer": "C",
+   "explanation": "The straight chains explode too early in the cylinder. A high octane number shows smooth burning.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the octane rating",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CHM-17-0043",
+   "subject": "Chemistry",
+   "topic_code": "CHM-17",
+   "topic": "Organic compounds",
+   "subtopic": "Organic compounds",
+   "question": "Starch solution is boiled with dilute acid for some time. It then gives no colour with iodine but reduces Fehling's solution. The starch has been changed into",
+   "options": {
+    "A": "cellulose",
+    "B": "glycerol",
+    "C": "ethanol",
+    "D": "glucose"
+   },
+   "correct_answer": "D",
+   "explanation": "The long chains are broken by water into simple sugar units. Yeast would then be needed to make ethanol.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Trace hydrolysis of a carbohydrate",
+   "syllabus_reference": "JAMB 2027 Chemistry syllabus: Organic Compounds (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

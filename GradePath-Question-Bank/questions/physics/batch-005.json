@@ -1,0 +1,2131 @@
+{
+ "subject": "Physics",
+ "batch": 5,
+ "passages": {},
+ "questions": [
+  {
+   "id": "PHY-1-0010",
+   "subject": "Physics",
+   "topic_code": "PHY-1",
+   "topic": "Measurements and units",
+   "subtopic": "Measurements and units",
+   "question": "The speed v of waves on deep water depends on g and the wavelength λ. Which form is dimensionally correct, where k is a pure number?",
+   "options": {
+    "A": "v = kgλ",
+    "B": "v = k√(g/λ)",
+    "C": "v = kg/λ",
+    "D": "v = k√(gλ)"
+   },
+   "correct_answer": "D",
+   "explanation": "The product gλ has dimensions of length squared over time squared, so its square root is a speed. The method cannot give the value of k.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Test an equation by dimensions",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: MEASUREMENTS AND UNITS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-1-0011",
+   "subject": "Physics",
+   "topic_code": "PHY-1",
+   "topic": "Measurements and units",
+   "subtopic": "Measurements and units",
+   "question": "A vernier calliper reads 0.03 cm when its jaws are closed. With a rod between the jaws, the main scale shows 2.4 cm and the 7th vernier line (0.01 cm each) is in line. What is the true diameter?",
+   "options": {
+    "A": "2.47 cm",
+    "B": "2.44 cm",
+    "C": "2.50 cm",
+    "D": "2.37 cm"
+   },
+   "correct_answer": "B",
+   "explanation": "The reading is 2.47 cm, and the zero error of 0.03 cm must be taken away. Adding it would double the mistake.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Read a vernier calliper with a zero error",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: MEASUREMENTS AND UNITS (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2.4+0.07-0.03"
+   }
+  },
+  {
+   "id": "PHY-2-0008",
+   "subject": "Physics",
+   "topic_code": "PHY-2",
+   "topic": "Scalars and vectors",
+   "subtopic": "Scalars and vectors",
+   "question": "Rain falls vertically at 8 m s⁻¹ while a cyclist rides on a level road at 6 m s⁻¹. At what speed does the rain seem to strike the cyclist?",
+   "options": {
+    "A": "14 m s⁻¹",
+    "B": "10 m s⁻¹",
+    "C": "2 m s⁻¹",
+    "D": "7 m s⁻¹"
+   },
+   "correct_answer": "B",
+   "explanation": "The relative velocity has components of 8 and 6 at right angles, so it is √(64 + 36) = 10 m s⁻¹. It seems to come from the front.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a relative velocity",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Scalars and Vectors (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "sqrt(8**2+6**2)"
+   }
+  },
+  {
+   "id": "PHY-2-0009",
+   "subject": "Physics",
+   "topic_code": "PHY-2",
+   "topic": "Scalars and vectors",
+   "subtopic": "Scalars and vectors",
+   "question": "A load of 200 N lies on a smooth plane inclined at 30° to the horizontal. What force parallel to the plane holds it at rest?",
+   "options": {
+    "A": "173 N",
+    "B": "100 N",
+    "C": "200 N",
+    "D": "115 N"
+   },
+   "correct_answer": "B",
+   "explanation": "The component down the plane is 200 sin 30° = 100 N. The other component, 173 N, presses on the plane.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Resolve a weight on a slope",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Scalars and Vectors (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "200*0.5"
+   }
+  },
+  {
+   "id": "PHY-3-0019",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Motion",
+   "question": "A bus moves off from rest and reaches 12 m s⁻¹ in 6 s. It keeps this speed for 20 s and then stops in 4 s. What is its average speed for the whole journey?",
+   "options": {
+    "A": "12 m s⁻¹",
+    "B": "6 m s⁻¹",
+    "C": "9 m s⁻¹",
+    "D": "10 m s⁻¹"
+   },
+   "correct_answer": "D",
+   "explanation": "The distance is 36 + 240 + 24 = 300 m in 30 s, which is 10 m s⁻¹. The area under the graph gives the distance.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Use a velocity-time graph",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(0.5*12*6+12*20+0.5*12*4)/30"
+   }
+  },
+  {
+   "id": "PHY-3-0020",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Motion",
+   "question": "A ball is kicked at 20 m s⁻¹ at 45° to level ground. How far away does it land? [g = 10 m s⁻²]",
+   "options": {
+    "A": "20 m",
+    "B": "80 m",
+    "C": "28 m",
+    "D": "40 m"
+   },
+   "correct_answer": "D",
+   "explanation": "The range is u² sin 2θ ÷ g = 400 × 1 ÷ 10 = 40 m. This is the greatest range for that speed.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the range of a projectile",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "20**2/10"
+   }
+  },
+  {
+   "id": "PHY-3-0021",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Motion",
+   "question": "A body in simple harmonic motion has an amplitude of 0.05 m and an angular speed of 20 rad s⁻¹. What is its speed as it passes through the centre?",
+   "options": {
+    "A": "20 m s⁻¹",
+    "B": "1.0 m s⁻¹",
+    "C": "0.25 m s⁻¹",
+    "D": "4.0 m s⁻¹"
+   },
+   "correct_answer": "B",
+   "explanation": "The greatest speed is ωA = 20 × 0.05 = 1.0 m s⁻¹, and it occurs at the centre. At the ends the speed is zero.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Interpret simple harmonic motion",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "20*0.05"
+   }
+  },
+  {
+   "id": "PHY-3-0022",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Motion",
+   "question": "A simple pendulum has a period of 2.0 s. Its length is made 2.25 times as long at the same place. What is its new period?",
+   "options": {
+    "A": "4.5 s",
+    "B": "3.0 s",
+    "C": "2.5 s",
+    "D": "1.3 s"
+   },
+   "correct_answer": "B",
+   "explanation": "The period varies as the square root of the length, so it is 2.0 × √2.25 = 3.0 s. The mass of the bob has no effect.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Change the length of a pendulum",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2*sqrt(2.25)"
+   }
+  },
+  {
+   "id": "PHY-3-0023",
+   "subject": "Physics",
+   "topic_code": "PHY-3",
+   "topic": "Motion",
+   "subtopic": "Motion",
+   "question": "Masses of 3 kg and 2 kg hang from the ends of a light string over a smooth pulley. What is the acceleration of the system when it is let go? [g = 10 m s⁻²]",
+   "options": {
+    "A": "2 m s⁻²",
+    "B": "10 m s⁻²",
+    "C": "5 m s⁻²",
+    "D": "6 m s⁻²"
+   },
+   "correct_answer": "A",
+   "explanation": "The driving force is (3 - 2) × 10 = 10 N, and the total mass is 5 kg. 10 ÷ 5 = 2 m s⁻².",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the tension between connected bodies",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Motion (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(3-2)*10/(3+2)"
+   }
+  },
+  {
+   "id": "PHY-4-0009",
+   "subject": "Physics",
+   "topic_code": "PHY-4",
+   "topic": "Gravitational field",
+   "subtopic": "Gravitational field",
+   "question": "A planet has twice the mass and twice the radius of the earth. What is the acceleration of free fall on its surface? [g on earth = 10 m s⁻²]",
+   "options": {
+    "A": "10 m s⁻²",
+    "B": "5 m s⁻²",
+    "C": "20 m s⁻²",
+    "D": "2.5 m s⁻²"
+   },
+   "correct_answer": "B",
+   "explanation": "g varies as M ÷ R², which is 2 ÷ 4 = half of the earth's value. The larger radius has more effect than the larger mass.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Compare g on two planets",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Gravitational field (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "10*2/2**2"
+   }
+  },
+  {
+   "id": "PHY-4-0010",
+   "subject": "Physics",
+   "topic_code": "PHY-4",
+   "topic": "Gravitational field",
+   "subtopic": "Gravitational field",
+   "question": "An astronaut floats inside a space station that circles the earth 400 km up. The best explanation is that",
+   "options": {
+    "A": "the astronaut and station fall together",
+    "B": "there is no gravity at that height",
+    "C": "the station has no mass in orbit",
+    "D": "air pressure pushes the astronaut up"
+   },
+   "correct_answer": "A",
+   "explanation": "Gravity there is still almost nine-tenths of its surface value. The floor gives no support force, so the astronaut feels weightless.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain weightlessness",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Gravitational field (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-5-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-5",
+   "topic": "Equilibrium of forces",
+   "subtopic": "Equilibrium of forces",
+   "question": "A uniform plank of weight 100 N and length 4 m rests on supports at its ends. A child of weight 300 N stands 1 m from the left support. What is the upward force of the left support?",
+   "options": {
+    "A": "125 N",
+    "B": "225 N",
+    "C": "200 N",
+    "D": "275 N"
+   },
+   "correct_answer": "D",
+   "explanation": "Moments about the right end give 4L = 300 × 3 + 100 × 2 = 1,100, so L = 275 N. The right support carries the other 125 N.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Apply the principle of moments to a bridge",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Equilibrium of Forces (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(300*3+100*2)/4"
+   }
+  },
+  {
+   "id": "PHY-5-0008",
+   "subject": "Physics",
+   "topic_code": "PHY-5",
+   "topic": "Equilibrium of forces",
+   "subtopic": "Equilibrium of forces",
+   "question": "A lamp of weight 40 N hangs by a cord. A horizontal string pulls it aside until the cord makes 45° with the vertical. What is the tension in the horizontal string?",
+   "options": {
+    "A": "40 N",
+    "B": "56.6 N",
+    "C": "28.3 N",
+    "D": "20 N"
+   },
+   "correct_answer": "A",
+   "explanation": "The horizontal pull equals W tan 45° = 40 N. The tension in the cord itself is larger, 56.6 N.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the third of three forces in balance",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Equilibrium of Forces (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "40*1"
+   }
+  },
+  {
+   "id": "PHY-6-0010",
+   "subject": "Physics",
+   "topic_code": "PHY-6",
+   "topic": "Work, energy and power",
+   "subtopic": "Work, energy and power",
+   "question": "A force on a body rises evenly from 0 to 60 N while the body moves 5 m in its direction. How much work is done?",
+   "options": {
+    "A": "300 J",
+    "B": "150 J",
+    "C": "12 J",
+    "D": "60 J"
+   },
+   "correct_answer": "B",
+   "explanation": "The mean force is 30 N, and 30 × 5 = 150 J. This is the area of the triangle under the graph of force against distance.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the work of a changing force",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Work, Energy and Power (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.5*60*5"
+   }
+  },
+  {
+   "id": "PHY-6-0011",
+   "subject": "Physics",
+   "topic_code": "PHY-6",
+   "topic": "Work, energy and power",
+   "subtopic": "Work, energy and power",
+   "question": "A car engine gives 30 kW at a steady speed of 25 m s⁻¹ on a level road. What is the total resisting force?",
+   "options": {
+    "A": "750 N",
+    "B": "12,000 N",
+    "C": "1,200 N",
+    "D": "833 N"
+   },
+   "correct_answer": "C",
+   "explanation": "At steady speed the driving force equals the resistance: F = P ÷ v = 30,000 ÷ 25 = 1,200 N.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Link power, force and speed",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Work, Energy and Power (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "30000/25"
+   }
+  },
+  {
+   "id": "PHY-6-0012",
+   "subject": "Physics",
+   "topic_code": "PHY-6",
+   "topic": "Work, energy and power",
+   "subtopic": "Work, energy and power",
+   "question": "A car moving at 15 m s⁻¹ stops in 20 m when its brakes are fully applied. In what distance would it stop from 30 m s⁻¹ with the same braking force?",
+   "options": {
+    "A": "80 m",
+    "B": "40 m",
+    "C": "60 m",
+    "D": "20 m"
+   },
+   "correct_answer": "A",
+   "explanation": "The kinetic energy is four times as great, so the same force must act over four times the distance. This is why speeding is dangerous.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a braking distance",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Work, Energy and Power (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "20*(30/15)**2"
+   }
+  },
+  {
+   "id": "PHY-7-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-7",
+   "topic": "Friction",
+   "subtopic": "Friction",
+   "question": "A block just begins to slide when its plane is tilted at 37° to the horizontal. What is the coefficient of static friction? [sin 37° = 0.60, cos 37° = 0.80]",
+   "options": {
+    "A": "0.60",
+    "B": "0.75",
+    "C": "0.80",
+    "D": "1.33"
+   },
+   "correct_answer": "B",
+   "explanation": "At the point of sliding, μ = tan θ = 0.60 ÷ 0.80 = 0.75. The mass of the block does not matter.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the angle of friction",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Friction (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.60/0.80"
+   }
+  },
+  {
+   "id": "PHY-7-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-7",
+   "topic": "Friction",
+   "subtopic": "Friction",
+   "question": "Oil between two moving metal parts of an engine makes them last longer mainly because the",
+   "options": {
+    "A": "weight of the parts becomes zero",
+    "B": "metal becomes harder than before",
+    "C": "oil makes the parts expand",
+    "D": "surfaces no longer rub directly"
+   },
+   "correct_answer": "D",
+   "explanation": "A thin film of oil keeps the surfaces apart, so only layers of liquid slide past each other. Less heat is made and less metal is worn away.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Judge the effect of a lubricant",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Friction (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-8-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-8",
+   "topic": "Simple machines",
+   "subtopic": "Simple machines",
+   "question": "A gear with 20 teeth drives a gear with 80 teeth. If the efficiency is 90%, what is the mechanical advantage?",
+   "options": {
+    "A": "4.0",
+    "B": "3.6",
+    "C": "0.225",
+    "D": "4.4"
+   },
+   "correct_answer": "B",
+   "explanation": "The velocity ratio is 80 ÷ 20 = 4, and M.A. = 0.90 × 4 = 3.6.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Combine gears",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Simple Machines (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.9*80/20"
+   }
+  },
+  {
+   "id": "PHY-8-0008",
+   "subject": "Physics",
+   "topic_code": "PHY-8",
+   "topic": "Simple machines",
+   "subtopic": "Simple machines",
+   "question": "A wheel and axle has radii of 30 cm and 5 cm. An effort of 50 N raises a load of 240 N. What is its efficiency?",
+   "options": {
+    "A": "125%",
+    "B": "48%",
+    "C": "80%",
+    "D": "96%"
+   },
+   "correct_answer": "C",
+   "explanation": "V.R. = 30 ÷ 5 = 6 and M.A. = 240 ÷ 50 = 4.8. The efficiency is 4.8 ÷ 6 = 80%.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Use a wheel and axle",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Simple Machines (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(240/50)/(30/5)*100"
+   }
+  },
+  {
+   "id": "PHY-9-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-9",
+   "topic": "Elasticity",
+   "subtopic": "Elasticity",
+   "question": "A wire is loaded past its elastic limit, and then the whole load is taken off. The wire will",
+   "options": {
+    "A": "return exactly to its first length",
+    "B": "stay longer than it was at first",
+    "C": "become shorter than it was at first",
+    "D": "break at once in the middle"
+   },
+   "correct_answer": "B",
+   "explanation": "Beyond the elastic limit part of the stretch is permanent. Hooke's law is obeyed only up to the limit of proportionality.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Read a load-extension graph",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Elasticity (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-9-0008",
+   "subject": "Physics",
+   "topic_code": "PHY-9",
+   "topic": "Elasticity",
+   "subtopic": "Elasticity",
+   "question": "Two springs of force constants 300 N m⁻¹ and 600 N m⁻¹ are joined end to end. What is the total extension under a load of 12 N?",
+   "options": {
+    "A": "4 cm",
+    "B": "6 cm",
+    "C": "2 cm",
+    "D": "1.3 cm"
+   },
+   "correct_answer": "B",
+   "explanation": "Each spring carries the full 12 N, so they stretch by 4 cm and 2 cm, or 6 cm in all.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Combine springs",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Elasticity (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(12/300+12/600)*100"
+   }
+  },
+  {
+   "id": "PHY-10-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-10",
+   "topic": "Pressure",
+   "subtopic": "Pressure",
+   "question": "A brick of mass 3 kg measures 20 cm by 10 cm by 5 cm. What is the greatest pressure that it can exert on a table? [g = 10 m s⁻²]",
+   "options": {
+    "A": "1,500 N m⁻²",
+    "B": "6,000 N m⁻²",
+    "C": "3,000 N m⁻²",
+    "D": "600 N m⁻²"
+   },
+   "correct_answer": "B",
+   "explanation": "The pressure is greatest on the smallest face, 0.10 × 0.05 = 0.005 m². 30 ÷ 0.005 = 6,000 N m⁻².",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Compare pressures of a brick",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Pressure (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "30/(0.1*0.05)"
+   }
+  },
+  {
+   "id": "PHY-10-0008",
+   "subject": "Physics",
+   "topic_code": "PHY-10",
+   "topic": "Pressure",
+   "subtopic": "Pressure",
+   "question": "A mercury manometer joined to a gas supply shows mercury 12 cm higher in the arm that is open to the air. The barometer reads 76 cm of mercury. What is the pressure of the gas?",
+   "options": {
+    "A": "88 cmHg",
+    "B": "64 cmHg",
+    "C": "12 cmHg",
+    "D": "76 cmHg"
+   },
+   "correct_answer": "A",
+   "explanation": "The gas holds up the air pressure and an extra 12 cm of mercury: 76 + 12 = 88 cmHg. If the open arm were lower, the 12 cm would be taken away.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the pressure of a trapped gas",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Pressure (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "76+12"
+   }
+  },
+  {
+   "id": "PHY-11-0008",
+   "subject": "Physics",
+   "topic_code": "PHY-11",
+   "topic": "Liquids at rest",
+   "subtopic": "Liquids at rest",
+   "question": "A raft of volume 0.5 m³ is made of wood of density 600 kg m⁻³. What is the greatest mass that it can carry in fresh water without sinking? [Density of water = 1,000 kg m⁻³]",
+   "options": {
+    "A": "300 kg",
+    "B": "500 kg",
+    "C": "800 kg",
+    "D": "200 kg"
+   },
+   "correct_answer": "D",
+   "explanation": "When it is just covered it pushes away 500 kg of water, and its own mass is 300 kg. The other 200 kg is the load.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the load that a raft can carry",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Liquids At Rest (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.5*(1000-600)"
+   }
+  },
+  {
+   "id": "PHY-11-0009",
+   "subject": "Physics",
+   "topic_code": "PHY-11",
+   "topic": "Liquids at rest",
+   "subtopic": "Liquids at rest",
+   "question": "A stone of volume 0.002 m³ and weight 50 N hangs fully under water from a string. What is the tension in the string? [Density of water = 1,000 kg m⁻³, g = 10 m s⁻²]",
+   "options": {
+    "A": "20 N",
+    "B": "50 N",
+    "C": "70 N",
+    "D": "30 N"
+   },
+   "correct_answer": "D",
+   "explanation": "The upthrust equals the weight of the water pushed aside, 0.002 × 1,000 × 10 = 20 N. The string carries the other 30 N.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the apparent weight in a liquid",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Liquids At Rest (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "50-0.002*1000*10"
+   }
+  },
+  {
+   "id": "PHY-12-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-12",
+   "topic": "Temperature and its measurement",
+   "subtopic": "Temperature and its measurement",
+   "question": "The temperature of a furnace at about 1,400 °C must be read continuously from a distance. The most suitable thermometer is",
+   "options": {
+    "A": "a thermocouple",
+    "B": "a mercury thermometer",
+    "C": "an alcohol thermometer",
+    "D": "a clinical thermometer"
+   },
+   "correct_answer": "A",
+   "explanation": "Its small junction of metals with high melting points can stand the heat, and wires carry the signal away. Glass thermometers would melt or burst.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose a thermometer",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Temperature and Its Measurement (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-12-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-12",
+   "topic": "Temperature and its measurement",
+   "subtopic": "Temperature and its measurement",
+   "question": "At what temperature do the Celsius and Fahrenheit scales give the same reading?",
+   "options": {
+    "A": "0°",
+    "B": "32°",
+    "C": "-40°",
+    "D": "-32°"
+   },
+   "correct_answer": "C",
+   "explanation": "Put F = C in F = 1.8C + 32, so 0.8C = -32 and C = -40. At every higher temperature the Fahrenheit number is larger.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Convert between scales",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Temperature and Its Measurement (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-13-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-13",
+   "topic": "Thermal expansion",
+   "subtopic": "Thermal expansion",
+   "question": "A brass plate has a hole of area 10.00 cm² at 20 °C. By how much does the area of the hole grow when the plate is heated to 120 °C? [Linear expansivity of brass = 2.0 × 10⁻⁵ K⁻¹]",
+   "options": {
+    "A": "0.02 cm²",
+    "B": "0.06 cm²",
+    "C": "0.04 cm²",
+    "D": "0.40 cm²"
+   },
+   "correct_answer": "C",
+   "explanation": "The hole grows as if it were made of brass: 10 × 2 × 2.0 × 10⁻⁵ × 100 = 0.04 cm². It does not close up when heated.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find an area expansion",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Thermal Expansion (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "10*2*0.00002*100"
+   }
+  },
+  {
+   "id": "PHY-13-0008",
+   "subject": "Physics",
+   "topic_code": "PHY-13",
+   "topic": "Thermal expansion",
+   "subtopic": "Thermal expansion",
+   "question": "A steel ring is slightly too small to fit over a wheel at room temperature. The usual way to fit it is to",
+   "options": {
+    "A": "heat the ring only",
+    "B": "cool the ring only",
+    "C": "heat the wheel only",
+    "D": "cool the ring and heat the wheel"
+   },
+   "correct_answer": "A",
+   "explanation": "The ring expands, slips on and grips tightly as it cools. Heating the wheel would make the fit worse.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply unequal expansion",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Thermal Expansion (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-14-0008",
+   "subject": "Physics",
+   "topic_code": "PHY-14",
+   "topic": "Gas laws",
+   "subtopic": "Gas laws",
+   "question": "A gas has a volume of 600 cm³ at 27 °C and a pressure of 100 kPa. What is its volume at 127 °C and 160 kPa?",
+   "options": {
+    "A": "800 cm³",
+    "B": "375 cm³",
+    "C": "281 cm³",
+    "D": "500 cm³"
+   },
+   "correct_answer": "D",
+   "explanation": "V = 600 × (100/160) × (400/300) = 500 cm³. Temperatures must be in kelvin.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Use the general gas equation",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Gas Laws (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "600*100/160*400/300"
+   }
+  },
+  {
+   "id": "PHY-14-0009",
+   "subject": "Physics",
+   "topic_code": "PHY-14",
+   "topic": "Gas laws",
+   "subtopic": "Gas laws",
+   "question": "A gas has a density of 1.2 kg m⁻³ at 300 K. What is its density at 400 K and the same pressure?",
+   "options": {
+    "A": "1.60 kg m⁻³",
+    "B": "1.20 kg m⁻³",
+    "C": "0.68 kg m⁻³",
+    "D": "0.90 kg m⁻³"
+   },
+   "correct_answer": "D",
+   "explanation": "At constant pressure the volume is in proportion to T, so the density is in inverse proportion: 1.2 × 300/400 = 0.90.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Relate density to pressure and temperature",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Gas Laws (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1.2*300/400"
+   }
+  },
+  {
+   "id": "PHY-15-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-15",
+   "topic": "Quantity of heat",
+   "subtopic": "Quantity of heat",
+   "question": "An electric shower rated 4.2 kW warms water from 25 °C to 45 °C. How many kilograms of water flow through it in one minute? [Specific heat capacity of water = 4,200 J kg⁻¹ K⁻¹]",
+   "options": {
+    "A": "0.05",
+    "B": "1.3",
+    "C": "3.0",
+    "D": "6.0"
+   },
+   "correct_answer": "C",
+   "explanation": "In a minute 252,000 J is supplied, and each kilogram takes 4,200 × 20 = 84,000 J. 252,000 ÷ 84,000 = 3.0 kg.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a flow rate",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Quantity of Heat (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "4200*60/(4200*20)"
+   }
+  },
+  {
+   "id": "PHY-15-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-15",
+   "topic": "Quantity of heat",
+   "subtopic": "Quantity of heat",
+   "question": "Water falls 84 m over a cliff. If all the energy goes to warm the water, by how much does its temperature rise? [c = 4,200 J kg⁻¹ K⁻¹, g = 10 m s⁻²]",
+   "options": {
+    "A": "0.20 K",
+    "B": "2.0 K",
+    "C": "0.02 K",
+    "D": "5.0 K"
+   },
+   "correct_answer": "A",
+   "explanation": "mgh = mcθ, so θ = 10 × 84 ÷ 4,200 = 0.20 K. The mass cancels out.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Turn potential energy into heat",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Quantity of Heat (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "10*84/4200"
+   }
+  },
+  {
+   "id": "PHY-16-0008",
+   "subject": "Physics",
+   "topic_code": "PHY-16",
+   "topic": "Change of state",
+   "subtopic": "Change of state",
+   "question": "A hot liquid is left to cool. Its temperature falls, stays at 80 °C for five minutes and then falls again. During the five minutes the substance is",
+   "options": {
+    "A": "changing from solid to liquid",
+    "B": "a solid that loses no heat",
+    "C": "changing from liquid to solid",
+    "D": "a liquid that takes in heat"
+   },
+   "correct_answer": "C",
+   "explanation": "It still gives out heat, but this is latent heat of fusion, so the temperature stays steady. 80 °C is its freezing point.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a cooling curve",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Change of State (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-16-0009",
+   "subject": "Physics",
+   "topic_code": "PHY-16",
+   "topic": "Change of state",
+   "subtopic": "Change of state",
+   "question": "The heat that changes 0.5 kg of water at 100 °C completely into steam is used to melt ice at 0 °C instead. What mass of ice does it melt? [Latent heats: vaporization 2,260 kJ kg⁻¹, fusion 336 kJ kg⁻¹]",
+   "options": {
+    "A": "3.36 kg",
+    "B": "0.074 kg",
+    "C": "6.73 kg",
+    "D": "1.68 kg"
+   },
+   "correct_answer": "A",
+   "explanation": "The heat is 0.5 × 2,260 = 1,130 kJ, and 1,130 ÷ 336 = 3.36 kg. Boiling needs far more heat for each kilogram than melting.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Combine latent heat steps",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Change of State (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.5*2260/336"
+   }
+  },
+  {
+   "id": "PHY-17-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-17",
+   "topic": "Vapours",
+   "subtopic": "Vapours",
+   "question": "A closed space contains a liquid and its saturated vapour. The volume is made smaller while the temperature is kept the same. The vapour pressure",
+   "options": {
+    "A": "doubles when the volume is halved",
+    "B": "falls to zero as the space is filled",
+    "C": "stays the same as some vapour condenses",
+    "D": "rises until the liquid boils"
+   },
+   "correct_answer": "C",
+   "explanation": "Saturated vapour pressure depends only on temperature. An unsaturated vapour would roughly obey Boyle's law instead.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Compare saturated and unsaturated vapours",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Vapours (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-17-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-17",
+   "topic": "Vapours",
+   "subtopic": "Vapours",
+   "question": "Mist often forms over a river early in the morning mainly because the",
+   "options": {
+    "A": "river gives out carbon dioxide",
+    "B": "air is cooled below its dew point",
+    "C": "sun dries the air near the water",
+    "D": "wind carries smoke from the town"
+   },
+   "correct_answer": "B",
+   "explanation": "Moist air that cools below the dew point can no longer hold all its vapour. Tiny drops then form round dust particles.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain mist formation",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Vapours (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-18-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-18",
+   "topic": "Structure of matter and kinetic theory",
+   "subtopic": "Structure of matter and kinetic theory",
+   "question": "By what factor must the kelvin temperature of a gas be raised to double the root mean square speed of its molecules?",
+   "options": {
+    "A": "2",
+    "B": "1.41",
+    "C": "8",
+    "D": "4"
+   },
+   "correct_answer": "D",
+   "explanation": "The mean kinetic energy, ½mv², is proportional to T. Twice the speed means four times the energy and therefore four times the temperature.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Relate speed and temperature",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Structure of Matter and Kinetic Theory (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2**2"
+   }
+  },
+  {
+   "id": "PHY-18-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-18",
+   "topic": "Structure of matter and kinetic theory",
+   "subtopic": "Structure of matter and kinetic theory",
+   "question": "A liquid that evaporates becomes cooler because the molecules that leave it",
+   "options": {
+    "A": "have more than the average energy",
+    "B": "have less than the average energy",
+    "C": "take up air from the room",
+    "D": "join together at the surface"
+   },
+   "correct_answer": "A",
+   "explanation": "Only fast molecules can escape the pull of their neighbours. The average energy of those left behind is lower.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain cooling by evaporation",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Structure of Matter and Kinetic Theory (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-19-0004",
+   "subject": "Physics",
+   "topic_code": "PHY-19",
+   "topic": "Heat transfer",
+   "subtopic": "Heat transfer",
+   "question": "A window pane 0.5 cm thick has an area of 2 m². Its faces are at 24 °C and 22 °C. How much heat passes through each second? [Thermal conductivity of glass = 0.8 W m⁻¹ K⁻¹]",
+   "options": {
+    "A": "6.4 J",
+    "B": "320 J",
+    "C": "640 J",
+    "D": "16 J"
+   },
+   "correct_answer": "C",
+   "explanation": "The rate is kAθ ÷ d = 0.8 × 2 × 2 ÷ 0.005 = 640 J each second. The thickness must be in metres.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate heat conduction",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Heat Transfer (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.8*2*2/0.005"
+   }
+  },
+  {
+   "id": "PHY-19-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-19",
+   "topic": "Heat transfer",
+   "subtopic": "Heat transfer",
+   "question": "Two equal cans, one dull black and one shiny silver, are filled with water at 90 °C and left in a cool room. After ten minutes the water in the black can is",
+   "options": {
+    "A": "hotter, as black absorbs more",
+    "B": "at the same temperature as the other",
+    "C": "cooler, as black radiates more",
+    "D": "hotter, as silver radiates more"
+   },
+   "correct_answer": "C",
+   "explanation": "A dull black surface is a good radiator as well as a good absorber. The can is hotter than the room, so it loses more than it gains.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge surfaces for radiation",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Heat Transfer (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-20-0008",
+   "subject": "Physics",
+   "topic_code": "PHY-20",
+   "topic": "Waves",
+   "subtopic": "Waves",
+   "question": "Water waves of wavelength 6 cm travel at 30 cm s⁻¹ in deep water. In shallow water their speed is 20 cm s⁻¹. What is the wavelength there?",
+   "options": {
+    "A": "4 cm",
+    "B": "9 cm",
+    "C": "6 cm",
+    "D": "5 cm"
+   },
+   "correct_answer": "A",
+   "explanation": "The frequency stays at 30 ÷ 6 = 5 Hz, so the wavelength is 20 ÷ 5 = 4 cm. A slower wave has a shorter wavelength.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Use the wave equation in two media",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Waves (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "20/(30/6)"
+   }
+  },
+  {
+   "id": "PHY-20-0009",
+   "subject": "Physics",
+   "topic_code": "PHY-20",
+   "topic": "Waves",
+   "subtopic": "Waves",
+   "question": "Two points on a progressive wave are 0.15 m apart. The wavelength is 0.60 m. What is their phase difference in degrees?",
+   "options": {
+    "A": "45",
+    "B": "180",
+    "C": "60",
+    "D": "90"
+   },
+   "correct_answer": "D",
+   "explanation": "A full wavelength is 360°, and 0.15 ÷ 0.60 is a quarter of it, or 90°.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the phase difference",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Waves (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.15/0.60*360"
+   }
+  },
+  {
+   "id": "PHY-20-0010",
+   "subject": "Physics",
+   "topic_code": "PHY-20",
+   "topic": "Waves",
+   "subtopic": "Waves",
+   "question": "Two loudspeakers give the same note in step. At a point where the sound is very faint, the paths from the two speakers differ by",
+   "options": {
+    "A": "one full wavelength",
+    "B": "half a wavelength",
+    "C": "two full wavelengths",
+    "D": "nothing at all"
+   },
+   "correct_answer": "B",
+   "explanation": "A crest from one speaker then meets a trough from the other. A difference of a whole number of wavelengths gives a loud sound.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply interference conditions",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Waves (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-21-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-21",
+   "topic": "Propagation of sound waves",
+   "subtopic": "Propagation of sound waves",
+   "question": "A blow is struck on a long iron pipe 1,020 m from a listener, who hears two sounds. How many seconds pass between them? [Speed of sound: air 340 m s⁻¹, iron 5,100 m s⁻¹]",
+   "options": {
+    "A": "3.0",
+    "B": "2.8",
+    "C": "0.2",
+    "D": "3.2"
+   },
+   "correct_answer": "B",
+   "explanation": "The times are 1,020 ÷ 340 = 3.0 s in air and 1,020 ÷ 5,100 = 0.2 s in iron. The sound in the iron comes first.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Time a sound in two media",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Propagation of Sound Waves (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1020/340-1020/5100"
+   }
+  },
+  {
+   "id": "PHY-21-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-21",
+   "topic": "Propagation of sound waves",
+   "subtopic": "Propagation of sound waves",
+   "question": "Which change will increase the speed of sound in the air of a room?",
+   "options": {
+    "A": "Raising the pressure only",
+    "B": "Making the sound louder",
+    "C": "Raising the temperature",
+    "D": "Making the pitch higher"
+   },
+   "correct_answer": "C",
+   "explanation": "The speed varies as the square root of the kelvin temperature. A change of pressure at the same temperature changes the density as well, and the two effects cancel.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Judge factors that affect the speed of sound",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Propagation of Sound Waves (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-22-0009",
+   "subject": "Physics",
+   "topic_code": "PHY-22",
+   "topic": "Characteristics of sound waves",
+   "subtopic": "Characteristics of sound waves",
+   "question": "A string 60 cm long gives a note of 300 Hz. To what length must it be shortened, at the same tension, to give 450 Hz?",
+   "options": {
+    "A": "40 cm",
+    "B": "90 cm",
+    "C": "45 cm",
+    "D": "30 cm"
+   },
+   "correct_answer": "A",
+   "explanation": "The frequency is in inverse proportion to the length: 60 × 300 ÷ 450 = 40 cm.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Use the laws of strings",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Characteristics of Sound Waves (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "60*300/450"
+   }
+  },
+  {
+   "id": "PHY-22-0010",
+   "subject": "Physics",
+   "topic_code": "PHY-22",
+   "topic": "Characteristics of sound waves",
+   "subtopic": "Characteristics of sound waves",
+   "question": "An open pipe is 0.85 m long. What is the frequency of its first overtone? [Speed of sound = 340 m s⁻¹; ignore end correction]",
+   "options": {
+    "A": "200 Hz",
+    "B": "300 Hz",
+    "C": "400 Hz",
+    "D": "100 Hz"
+   },
+   "correct_answer": "C",
+   "explanation": "The fundamental is v ÷ 2L = 200 Hz, and an open pipe gives all the harmonics, so the first overtone is 400 Hz.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find an overtone of an open pipe",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Characteristics of Sound Waves (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2*340/(2*0.85)"
+   }
+  },
+  {
+   "id": "PHY-23-0003",
+   "subject": "Physics",
+   "topic_code": "PHY-23",
+   "topic": "Light energy",
+   "subtopic": "Light energy",
+   "question": "During an eclipse of the sun, a town sees the sun completely covered for two minutes. The town lies in the moon's",
+   "options": {
+    "A": "umbra",
+    "B": "penumbra",
+    "C": "focus",
+    "D": "orbit"
+   },
+   "correct_answer": "A",
+   "explanation": "In the umbra no light from any part of the sun arrives. People in the penumbra see a partial eclipse.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a solar eclipse",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Light Energy (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-24-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-24",
+   "topic": "Reflection of light at plane and curved surfaces",
+   "subtopic": "Reflection of light at plane and curved surfaces",
+   "question": "A ray of light strikes a plane mirror. The mirror is turned through 15° while the ray stays the same. Through what angle does the reflected ray turn?",
+   "options": {
+    "A": "15°",
+    "B": "7.5°",
+    "C": "45°",
+    "D": "30°"
+   },
+   "correct_answer": "D",
+   "explanation": "The angle of incidence and that of reflection each change by 15°, so the reflected ray turns through 30°.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Turn a mirror",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Reflection of Light at Plane and Curved (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2*15"
+   }
+  },
+  {
+   "id": "PHY-24-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-24",
+   "topic": "Reflection of light at plane and curved surfaces",
+   "subtopic": "Reflection of light at plane and curved surfaces",
+   "question": "A dentist's concave mirror has a focal length of 6 cm. At what distance from a tooth must it be held to give an upright image three times as large?",
+   "options": {
+    "A": "8 cm",
+    "B": "2 cm",
+    "C": "18 cm",
+    "D": "4 cm"
+   },
+   "correct_answer": "D",
+   "explanation": "For an upright, virtual image v = -3u, so 1/u - 1/(3u) = 1/6 and u = 4 cm. At 8 cm the image would also be three times as large, but upside down.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the position for an upright image",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Reflection of Light at Plane and Curved (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "6*2/3"
+   }
+  },
+  {
+   "id": "PHY-25-0009",
+   "subject": "Physics",
+   "topic_code": "PHY-25",
+   "topic": "Refraction of light",
+   "subtopic": "Refraction of light",
+   "question": "The refractive index of a glass is 1.5. Light has a wavelength of 600 nm in air. What is its wavelength in the glass?",
+   "options": {
+    "A": "900 nm",
+    "B": "600 nm",
+    "C": "400 nm",
+    "D": "450 nm"
+   },
+   "correct_answer": "C",
+   "explanation": "Light slows down by a factor of 1.5 while its frequency stays the same, so the wavelength is 600 ÷ 1.5 = 400 nm.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the speed of light in glass",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Refraction of Light Through (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "600/1.5"
+   }
+  },
+  {
+   "id": "PHY-25-0010",
+   "subject": "Physics",
+   "topic_code": "PHY-25",
+   "topic": "Refraction of light",
+   "subtopic": "Refraction of light",
+   "question": "A coin lies under a glass block 6 cm thick with a refractive index of 1.5. Through what distance does the coin seem to be raised, when seen from above?",
+   "options": {
+    "A": "4 cm",
+    "B": "3 cm",
+    "C": "2 cm",
+    "D": "9 cm"
+   },
+   "correct_answer": "C",
+   "explanation": "The apparent depth is 6 ÷ 1.5 = 4 cm, so the coin seems to be 2 cm higher.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Work out a displaced image",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Refraction of Light Through (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "6-6/1.5"
+   }
+  },
+  {
+   "id": "PHY-26-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-26",
+   "topic": "Optical instruments",
+   "subtopic": "Optical instruments",
+   "question": "A converging lens of focal length 5 cm is used as a magnifying glass, with the image at the near point, 25 cm from the eye. What is its magnifying power?",
+   "options": {
+    "A": "5",
+    "B": "4",
+    "C": "125",
+    "D": "6"
+   },
+   "correct_answer": "D",
+   "explanation": "For an image at the near point it is 1 + D/f = 1 + 25/5 = 6. If the image were at infinity, it would be 5.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the magnifying power of a simple microscope",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Optical Instruments (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1+25/5"
+   }
+  },
+  {
+   "id": "PHY-26-0008",
+   "subject": "Physics",
+   "topic_code": "PHY-26",
+   "topic": "Optical instruments",
+   "subtopic": "Optical instruments",
+   "question": "To make a sharp image of a near object after a distant one, the human eye and a simple camera differ, because the eye changes the",
+   "options": {
+    "A": "distance of the lens from the retina",
+    "B": "focal length of its lens",
+    "C": "size of the retina",
+    "D": "colour of the iris"
+   },
+   "correct_answer": "B",
+   "explanation": "The ciliary muscles make the lens fatter. In the camera, the lens itself is moved farther from the film.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Compare the eye and the camera",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Optical Instruments (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-27-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-27",
+   "topic": "Dispersion of light and electromagnetic spectrum",
+   "subtopic": "Dispersion of light and electromagnetic spectrum",
+   "question": "Which radiation is used to kill germs on surgical tools and is also partly stopped by the ozone layer?",
+   "options": {
+    "A": "Infrared",
+    "B": "Microwaves",
+    "C": "Radio waves",
+    "D": "Ultraviolet"
+   },
+   "correct_answer": "D",
+   "explanation": "Its photons carry enough energy to damage the cells of germs. Infrared and longer waves mainly have a heating effect.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose radiation for a purpose",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Dispersion of light and colours (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-28-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-28",
+   "topic": "Electrostatics",
+   "subtopic": "Electrostatics",
+   "question": "Two parallel plates 4 cm apart have a potential difference of 200 V. What is the electric field strength between them?",
+   "options": {
+    "A": "5,000 V m⁻¹",
+    "B": "50 V m⁻¹",
+    "C": "800 V m⁻¹",
+    "D": "8 V m⁻¹"
+   },
+   "correct_answer": "A",
+   "explanation": "E = V ÷ d = 200 ÷ 0.04 = 5,000 V m⁻¹. The distance must be changed to metres.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the field between plates",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electrostatics (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "200/0.04"
+   }
+  },
+  {
+   "id": "PHY-28-0008",
+   "subject": "Physics",
+   "topic_code": "PHY-28",
+   "topic": "Electrostatics",
+   "subtopic": "Electrostatics",
+   "question": "A positive rod is held near an uncharged metal ball. The ball is touched with a finger, the finger is removed, and then the rod is taken away. The ball now has",
+   "options": {
+    "A": "a negative charge",
+    "B": "a positive charge",
+    "C": "no charge",
+    "D": "the same charge as the rod"
+   },
+   "correct_answer": "A",
+   "explanation": "Electrons come from the earth through the finger, drawn by the rod. They remain when the finger is removed first.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain charging by induction",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electrostatics (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-29-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-29",
+   "topic": "Capacitors",
+   "subtopic": "Capacitors",
+   "question": "Two 4 μF capacitors are joined in parallel across 50 V. What total charge do they store?",
+   "options": {
+    "A": "400 μC",
+    "B": "100 μC",
+    "C": "200 μC",
+    "D": "800 μC"
+   },
+   "correct_answer": "A",
+   "explanation": "Their combined capacitance is 8 μF, and Q = CV = 8 × 50 = 400 μC. In series they would store only 100 μC.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the charge stored by capacitors in parallel",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Capacitors (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "8*50"
+   }
+  },
+  {
+   "id": "PHY-30-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-30",
+   "topic": "Electric cells",
+   "subtopic": "Electric cells",
+   "question": "The voltage across a cell is 1.50 V when no current flows and 1.20 V when it gives 0.60 A. What is its internal resistance?",
+   "options": {
+    "A": "2.0 Ω",
+    "B": "2.5 Ω",
+    "C": "0.50 Ω",
+    "D": "0.18 Ω"
+   },
+   "correct_answer": "C",
+   "explanation": "The lost voltage is 0.30 V, and 0.30 ÷ 0.60 = 0.50 Ω. The value of 2.0 Ω is that of the outside resistor.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the internal resistance from two readings",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electric Cells (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(1.5-1.2)/0.6"
+   }
+  },
+  {
+   "id": "PHY-31-0013",
+   "subject": "Physics",
+   "topic_code": "PHY-31",
+   "topic": "Current electricity",
+   "subtopic": "Current electricity",
+   "question": "A wire 2 m long has a cross-sectional area of 5 × 10⁻⁷ m² and a resistivity of 4.9 × 10⁻⁷ Ω m. What is its resistance?",
+   "options": {
+    "A": "1.96 Ω",
+    "B": "0.98 Ω",
+    "C": "0.49 Ω",
+    "D": "4.9 Ω"
+   },
+   "correct_answer": "A",
+   "explanation": "R = ρL ÷ A = 4.9 × 10⁻⁷ × 2 ÷ (5 × 10⁻⁷) = 1.96 Ω. A longer wire has more resistance, and a thicker one has less.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Work out the resistance of a wire",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Current Electricity (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "4.9*2/5"
+   }
+  },
+  {
+   "id": "PHY-31-0014",
+   "subject": "Physics",
+   "topic_code": "PHY-31",
+   "topic": "Current electricity",
+   "subtopic": "Current electricity",
+   "question": "A current of 6 A enters a junction and divides between a 4 Ω and an 8 Ω resistor in parallel. What current passes through the 8 Ω resistor?",
+   "options": {
+    "A": "2 A",
+    "B": "4 A",
+    "C": "3 A",
+    "D": "6 A"
+   },
+   "correct_answer": "A",
+   "explanation": "The voltage is the same on the two, so the currents are in the ratio 8 : 4. The larger resistor takes the smaller share, 6 × 4/12 = 2 A.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Share current between branches",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Current Electricity (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "6*4/12"
+   }
+  },
+  {
+   "id": "PHY-32-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-32",
+   "topic": "Electrical energy and power",
+   "subtopic": "Electrical energy and power",
+   "question": "A heater marked 1,000 W, 240 V is used on a 180 V supply. What power does it give, if its resistance does not change?",
+   "options": {
+    "A": "750 W",
+    "B": "1,000 W",
+    "C": "1,778 W",
+    "D": "562.5 W"
+   },
+   "correct_answer": "D",
+   "explanation": "The power varies as the square of the voltage: 1,000 × (180/240)² = 562.5 W. This is why heaters work slowly when the voltage is low.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the effect of low voltage",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electrical Energy and Power (PDF page 15)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1000*(180/240)**2"
+   }
+  },
+  {
+   "id": "PHY-33-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-33",
+   "topic": "Magnets and magnetic fields",
+   "subtopic": "Magnets and magnetic fields",
+   "question": "A freely hung magnetic needle points straight down at a certain place on the earth. The place is",
+   "options": {
+    "A": "the magnetic equator",
+    "B": "a magnetic pole",
+    "C": "a tropic",
+    "D": "a point on the prime meridian"
+   },
+   "correct_answer": "B",
+   "explanation": "The angle of dip is 90° there. At the magnetic equator the needle lies level.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret the angle of dip",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Magnets and Magnetic Fields (PDF page 15)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-34-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-34",
+   "topic": "Force on a current-carrying conductor",
+   "subtopic": "Force on a current-carrying conductor",
+   "question": "A proton moves into a uniform magnetic field at right angles to the field lines. Its path becomes",
+   "options": {
+    "A": "a straight line at rising speed",
+    "B": "a circle at constant speed",
+    "C": "a parabola at rising speed",
+    "D": "a straight line at falling speed"
+   },
+   "correct_answer": "B",
+   "explanation": "The force is always at right angles to the motion, so it does no work and only turns the proton. An electric field between plates would give a parabola.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Find the path of a charged particle",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Force on a Current-Carrying Conductor (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-35-0007",
+   "subject": "Physics",
+   "topic_code": "PHY-35",
+   "topic": "Electromagnetic induction",
+   "subtopic": "Electromagnetic induction",
+   "question": "A rod 0.5 m long moves at 8 m s⁻¹ at right angles to a magnetic field of 0.25 T. What e.m.f. is induced between its ends?",
+   "options": {
+    "A": "4.0 V",
+    "B": "0.125 V",
+    "C": "1.0 V",
+    "D": "2.0 V"
+   },
+   "correct_answer": "C",
+   "explanation": "E = BLv = 0.25 × 0.5 × 8 = 1.0 V. The rod must cut the field lines; if it moved along them, no e.m.f. would be induced.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the e.m.f. in a moving rod",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electromagnetic Induction (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.25*0.5*8"
+   }
+  },
+  {
+   "id": "PHY-35-0008",
+   "subject": "Physics",
+   "topic_code": "PHY-35",
+   "topic": "Electromagnetic induction",
+   "subtopic": "Electromagnetic induction",
+   "question": "Power of 100 kW is sent through cables of total resistance 2 Ω at 10,000 V. How much power is lost as heat in the cables?",
+   "options": {
+    "A": "20 W",
+    "B": "2,000 W",
+    "C": "200 W",
+    "D": "50 kW"
+   },
+   "correct_answer": "C",
+   "explanation": "The current is 100,000 ÷ 10,000 = 10 A, and I²R = 100 × 2 = 200 W. At a lower voltage the current and the loss would be much greater.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Explain high voltage transmission",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Electromagnetic Induction (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(100000/10000)**2*2"
+   }
+  },
+  {
+   "id": "PHY-36-0009",
+   "subject": "Physics",
+   "topic_code": "PHY-36",
+   "topic": "Simple a.c. circuits",
+   "subtopic": "Simple a.c. circuits",
+   "question": "A coil of 0.1 H is in series with a capacitor of 10 μF. At what angular frequency is the current greatest?",
+   "options": {
+    "A": "100 rad s⁻¹",
+    "B": "159 rad s⁻¹",
+    "C": "10,000 rad s⁻¹",
+    "D": "1,000 rad s⁻¹"
+   },
+   "correct_answer": "D",
+   "explanation": "At resonance ω = 1 ÷ √(LC) = 1 ÷ √(10⁻⁶) = 1,000 rad s⁻¹. The ordinary frequency is this value divided by 2π, about 159 Hz.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find a resonant frequency",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Simple A. C. Circuits (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1/sqrt(0.1*0.00001)"
+   }
+  },
+  {
+   "id": "PHY-37-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-37",
+   "topic": "Conduction of electricity through liquids and gases",
+   "subtopic": "Conduction of electricity through liquids and gases",
+   "question": "The same charge passes through solutions of silver nitrate and copper(II) sulphate. If 10.8 g of silver is deposited, what mass of copper is deposited? [Ag = 108, Cu = 64]",
+   "options": {
+    "A": "3.2 g",
+    "B": "6.4 g",
+    "C": "12.8 g",
+    "D": "1.6 g"
+   },
+   "correct_answer": "A",
+   "explanation": "10.8 g is 0.1 mole of silver and needs 0.1 mole of electrons. Each copper ion takes two electrons, so 0.05 × 64 = 3.2 g.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Use Faraday's second law",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Conduction of Electricity Through (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "10.8/108/2*64"
+   }
+  },
+  {
+   "id": "PHY-38-0010",
+   "subject": "Physics",
+   "topic_code": "PHY-38",
+   "topic": "Elementary modern physics",
+   "subtopic": "Elementary modern physics",
+   "question": "Uranium-238 (atomic number 92) gives out one alpha particle and then two beta particles. What is the atomic number of the final nucleus?",
+   "options": {
+    "A": "90",
+    "B": "88",
+    "C": "92",
+    "D": "94"
+   },
+   "correct_answer": "C",
+   "explanation": "The alpha takes away 2, giving 90, and each beta adds 1, giving 92. The product is uranium-234, an isotope of the first nucleus.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Balance a decay series",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Elementary Modern Physics (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "92-2+2"
+   }
+  },
+  {
+   "id": "PHY-38-0011",
+   "subject": "Physics",
+   "topic_code": "PHY-38",
+   "topic": "Elementary modern physics",
+   "subtopic": "Elementary modern physics",
+   "question": "In a nuclear reaction 2 mg of matter is changed into energy. How many megajoules are released? [c = 3.0 × 10⁸ m s⁻¹]",
+   "options": {
+    "A": "600",
+    "B": "1,800",
+    "C": "180,000",
+    "D": "90,000"
+   },
+   "correct_answer": "C",
+   "explanation": "E = mc² = 2 × 10⁻⁶ × 9 × 10¹⁶ = 1.8 × 10¹¹ J, or 180,000 MJ. The mass must first be put in kilograms.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the energy from mass",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Elementary Modern Physics (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.000002*9*10**16/10**6"
+   }
+  },
+  {
+   "id": "PHY-39-0005",
+   "subject": "Physics",
+   "topic_code": "PHY-39",
+   "topic": "Introductory electronics",
+   "subtopic": "Introductory electronics",
+   "question": "A p-n junction diode is joined to a cell with its p-side to the negative terminal. The diode",
+   "options": {
+    "A": "conducts well, as it is forward biased",
+    "B": "hardly conducts, as it is reverse biased",
+    "C": "gives a larger voltage than the cell",
+    "D": "changes direct current into a.c."
+   },
+   "correct_answer": "B",
+   "explanation": "The depletion layer becomes wider and stops the main carriers. Only a tiny leakage current flows.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret the biasing of a diode",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Introductory Electronics (PDF page 18)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "PHY-39-0006",
+   "subject": "Physics",
+   "topic_code": "PHY-39",
+   "topic": "Introductory electronics",
+   "subtopic": "Introductory electronics",
+   "question": "When a piece of pure silicon is warmed, its resistance",
+   "options": {
+    "A": "rises, as in a copper wire",
+    "B": "does not change at all",
+    "C": "becomes zero at once",
+    "D": "falls, as more carriers are set free"
+   },
+   "correct_answer": "D",
+   "explanation": "Heat frees electrons from their bonds and leaves holes. In a metal the number of free electrons is fixed, and stronger vibrations raise the resistance.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the effect of heat on a semiconductor",
+   "syllabus_reference": "JAMB 2027 Physics syllabus: Introductory Electronics (PDF page 18)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}
