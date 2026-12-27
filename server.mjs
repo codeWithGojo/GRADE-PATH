@@ -39,11 +39,11 @@ import { createPractice } from "./server/practice.mjs";
 export const staticFiles = new Map([
   ...Routes.routes.map(route => [route.path, "index.html"]),
   ...Routes.demos.map(route => [route.path, "demo.html"]), ["/demo.css", "demo.css"], ["/demo-data.js", "demo-data.js"], ["/demo.js", "demo.js"],
-  ["/school", "school.html"], ["/school-app.css", "school-app.css"], ["/404.html", "404.html"], ["/404.css", "404.css"], ["/", "index.html"], ["/index.html", "index.html"], ["/sw.js","sw.js"], ["/surfaces.js","surfaces.js"], ["/pal-mascot.js","pal-mascot.js"], ["/robots.txt", "robots.txt"], ["/sitemap.xml", "sitemap.xml"],
+  ["/school", "school.html"], ["/school-app.css", "school-app.css"], ["/404.html", "404.html"], ["/404.css", "404.css"], ["/", "index.html"], ["/index.html", "index.html"], ["/sw.js","sw.js"], ["/surfaces.js","surfaces.js"], ["/pal-mascot.js","pal-mascot.js"],
   ...["tokens", "styles", "feedback", "surfaces", "learn", "landing", "cbt", "practice", "notes"].map(name => ["/" + name + ".css", name + ".css"]),
   ...["motion-lib", "motion-ui", "routes", "core", "catalog", "learn-core", "learn-content", "history-study", "history-extra", "history-peoples", "history-modern", "history-diagrams", "formulas-more", "languages-content", "learn", "landing", "account-lifecycle-ui", "app", "grades", "study", "exams", "ai-lab", "ai-lab-ui", "online", "school", "project-ideas", "projects", "experience", "appearance",
     "errors", "bank", "bank-jamb", "bank-content", "qbank", "frequency", "cbt", "cbt-ui", "library-ui", "practice-centre-core", "practice-centre-ui", "notes-ui", "retention", "quota", "schools", "schools-ui", "school-admin-ui", "academics-ui", "insights-ui", "platform-ui", "settings-ui", "university-ui", "parents-ui", "workspace-kit", "school-brand", "school-parts", "school-app", "school-start", "finance-ui", "accounting-ui", "people-ui", "support-ui", "approvals-ui", "programmes-ui", "documents-ui", "sheets", "import-ui", "finder", "trends-ui", "notices-ui", "school-setup-ui", "school-ops-ui", "plans-ui", "exam-screen", "jamb-ui", "student-ui", "centre-ui"].map(name => ["/" + name + ".js", name + ".js"]),
-  ...["fraunces.woff2", "fraunces-italic.woff2", "inter.woff"].map(name => ["/vendor/fonts/" + name, "vendor/fonts/" + name]), ...["favicon.svg", "favicon.ico", "site.webmanifest", "brand/app-icon.svg", "brand/icon-192.png", "brand/icon-512.png", "brand/icon-maskable-512.png", "brand/apple-touch-icon.png"].map(name => ["/" + name, name]), ["/vendor/pdf.min.mjs", "vendor/pdf.min.mjs"],
+  ...["fraunces.woff2", "fraunces-italic.woff2", "inter.woff"].map(name => ["/vendor/fonts/" + name, "vendor/fonts/" + name]), ...["favicon.svg", "favicon.ico", "site.webmanifest", "brand/app-icon.svg", "brand/icon-192.png", "brand/icon-512.png", "brand/icon-maskable-512.png", "brand/apple-touch-icon.png", "brand/og-image.png"].map(name => ["/" + name, name]), ["/vendor/pdf.min.mjs", "vendor/pdf.min.mjs"],
   ...["school-results", "school-report-card", "school-fees", "parent-phone", "cbt", "student", "mock-phone"].map(name => ["/brand/site/" + name + ".webp", "brand/site/" + name + ".webp"]),
   ["/vendor/pdf.worker.min.mjs", "vendor/pdf.worker.min.mjs"]
 ]);
@@ -205,6 +205,7 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       const file = staticFiles.get(pathname);
       let data = await readFile(resolve(root, file));
       if (["index.html", "school.html"].includes(file)) data = Buffer.from((await import("./scripts/bundles.mjs")).bundlePage(data.toString("utf8")).html);
+      if (["index.html", "demo.html"].includes(file)) { const { pageHtml, pageAt } = await import("./scripts/pages.mjs"); data = Buffer.from(pageHtml(data.toString("utf8"), pageAt(pathname))); }
       if (file === "sw.js") {
         const { bundlePage, bundleWorker } = await import("./scripts/bundles.mjs");
         data = Buffer.from(bundleWorker(data.toString("utf8"), bundlePage(await readFile(resolve(root, "index.html"), "utf8")).bundles).replace("__BUILD__", localBuild));
@@ -214,6 +215,12 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
         "Content-Type": contentTypes[type], "Content-Security-Policy": mainPolicy,
         "Cache-Control": "no-cache", "Content-Length": data.length
       });
+      response.end(method === "HEAD" ? undefined : data);
+      return;
+    }
+    if (["/robots.txt", "/sitemap.xml"].includes(pathname) && ["GET", "HEAD"].includes(method)) {
+      const pages = await import("./scripts/pages.mjs"), data = Buffer.from(pathname === "/robots.txt" ? pages.robotsTxt() : pages.sitemapXml());
+      response.writeHead(200, { "Content-Type": contentTypes[pathname.split(".").at(-1)], "Cache-Control": "no-cache", "Content-Length": data.length });
       response.end(method === "HEAD" ? undefined : data);
       return;
     }

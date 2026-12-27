@@ -18,7 +18,7 @@ execFileSync(process.execPath, [fileURLToPath(new URL("../../scripts/build.mjs",
 /* School management on this computer: the website's server with every file it serves or loads. It reads nothing outside this folder. */
 const school = new URL("school/", target), from = new URL("../../", import.meta.url), { staticFiles } = await import("../../server.mjs");
 rmSync(school, { recursive: true, force: true });
-const list = new Set([...staticFiles.values(), "server.mjs", "cbt.js", "bank.js", "bank-content.js", "bank-jamb.js", "qbank.js", "retention.js", "school-brand.js", "practice-centre-core.js", "core.js", "routes.js", "scripts/bundles.mjs"]);
+const list = new Set([...staticFiles.values(), "server.mjs", "cbt.js", "bank.js", "bank-content.js", "bank-jamb.js", "qbank.js", "retention.js", "school-brand.js", "practice-centre-core.js", "core.js", "routes.js", "scripts/bundles.mjs", "scripts/pages.mjs"]);
 for (const file of list) { const to = new URL(file, school); mkdirSync(new URL(".", to), { recursive: true }); copyFileSync(new URL(file, from), to); }
 for (const [folder, keep] of [["server/", /^(?!admin-).*\.mjs$/], ["migrations/postgres/", /\.up\.sql$/]]) {
   mkdirSync(new URL(folder, school), { recursive: true });

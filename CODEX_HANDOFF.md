@@ -4,7 +4,7 @@ Prepared 24 November 2026 after the V4 red redesign. Read this file first, then 
 
 - **Product:** GradePath, a study workspace for Nigerian secondary and university students. Owner: Dev Boyz / Favour Imegu.
 - **Repo:** https://github.com/codeWithGojo/GRADE-PATH (local clone: `C:\Users\FAVOUR\Documents\GRADE-PATH`)
-- **Production:** https://gradepath-theta.vercel.app/ (Vercel project `gradepath`, team `favour12`). The site deploys automatically from `main`.
+- **Production:** https://www.gradepath.name.ng/ (Vercel project `gradepath`, team `favour12`). The site deploys automatically from `main`.
 - **Plus price:** ₦1,000/month (test mode only; live charging is off).
 
 ## 1. Current state (read before doing anything)

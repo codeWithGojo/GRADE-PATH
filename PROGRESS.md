@@ -2,7 +2,16 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: Windows apps 0.3.11 released (27 Dec 2026)
+## Latest checkpoint: new domain and technical SEO (27 Dec 2026)
+- **Branch:** `feat/phase-43-domain-seo`, cut from `main` @ `d367762`. Not pushed, not deployed. No database change.
+- **Done:** the public address is `SITE_URL` in `server/site.mjs` (https://www.gradepath.name.ng). `scripts/pages.mjs` writes each page's head, structured data, robots.txt and sitemap.xml for both the build and the local server; titles and descriptions are in `routes.js`, where `noindex: true` keeps a page out of search and the sitemap. An inner page's HTML now opens on that page instead of the home page. Link preview picture: `node scripts/brand.mjs --share`.
+- **Kept on the old address:** where the Windows and mobile apps reach the service (`school-box/src/cloud.js`, `mobile/scripts/build.mjs`, two workflows). Don't redirect `/api` on the old address while installed apps use it.
+- **Checked:** lint, build, site 487 of 487, 18 related School Box tests, 24 pages in Chromium with and without JavaScript. **Not checked:** the mobile build (its packages aren't installed here), the rest of the School Box tests, the installers.
+- **When Study Pal opens:** remove `noindex` from its line in `routes.js`.
+- **Exact next step:** the owner reviews, then pushes and merges.
+- **Open questions:** when to send visitors from the old address to the new one. Work saved without an account stays in the browser under the old address.
+
+## Before that: Windows apps 0.3.11 released (27 Dec 2026)
 - **Branch:** `feat/phase-42-windows-0.3.11`, in `.claude/worktrees/audit`: `main` (`068144d`) plus the Overview wording (`6d86922`) and test changes. Released with the owner's yes: merged to `main` and tagged `school-box-v0.3.11`, both at `55d14ca`. Both published installers match their checksums. No database change.
 - **Done:** both installers built from this branch: `school-box/dist/GradePath School Box Setup 0.3.11.exe` and `school-box/dist-student/GradePath-Student-Setup-0.3.11.exe` (not in git). Asked for by the owner: the Overview now says how many questions no teacher has reviewed, instead of "ready to use". The 0.3.11 build in `.claude/worktrees/android` doesn't have this; use the one here.
 - **Fixed:** the real-window tests shared fixed ports, so anything else on port 3917 made them time out waiting for "running". Each run now has its own. That reproduces the unexplained 0.3.10 timeout exactly, but what held the port that time wasn't seen.

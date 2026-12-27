@@ -1,5 +1,5 @@
 // Builds every GradePath logo file from one drawing: node scripts/brand.mjs
-// SVGs need nothing. PNG and ICO files need Playwright (falls back to School Box's copy); pass --svg to skip them.
+// SVGs need nothing. PNG and ICO files need Playwright (falls back to School Box's copy); pass --svg to skip them, or --share for the link preview picture alone.
 // The wordmark is Inter SemiBold (SIL Open Font License), hand-spaced and stored as outlines, so no font is needed to show it.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -59,10 +59,26 @@ function ico(images) {
   return Buffer.concat([head, ...images.map(image => image.png)]);
 }
 
-async function pictures() {
+async function openBrowser() {
   const require = createRequire(import.meta.url);
   let playwright; try { playwright = require("playwright"); } catch { playwright = createRequire(at("school-box/package.json"))("playwright"); }
-  const browser = await playwright.chromium.launch(), page = await browser.newPage();
+  return playwright.chromium.launch();
+}
+
+/* The picture shown when someone shares a GradePath link, 1200 by 630. Its words are the home page's own. */
+async function shareImage(browser) {
+  const font = async (name, file, type) => `@font-face{font-family:${name};src:url(data:font/${type};base64,${(await readFile(at("vendor/fonts/" + file))).toString("base64")})}`;
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  await page.setContent(`<style>${await font("Fraunces", "fraunces.woff2", "woff2")}${await font("Inter", "inter.woff", "woff")}
+    body{margin:0;box-sizing:border-box;width:1200px;height:630px;padding:76px 84px;background:${navy};color:${white};display:flex;flex-direction:column;justify-content:space-between}
+    svg{width:360px;display:block} h1{margin:0;font:600 92px/1.04 Fraunces,serif;letter-spacing:-.025em} em{font-style:normal;color:${amber}} p{margin:0;font:400 33px/1.4 Inter,sans-serif}</style>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="${logoBox}">${logo(white, amber)}</svg><h1>Pass the exam.<br><em>Know your grade.</em></h1><p>Free JAMB, WAEC, NECO and BECE practice, and a CGPA calculator</p>`);
+  await page.evaluate(() => document.fonts.ready);
+  await writeFile(at("brand/og-image.png"), await page.screenshot());
+}
+
+async function pictures() {
+  const browser = await openBrowser(), page = await browser.newPage();
   const draw = async (size, inside) => {
     await page.setViewportSize({ width: size, height: size });
     await page.setContent(`<body style="margin:0"><svg style="display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}">${inside}</svg>`);
@@ -77,10 +93,12 @@ async function pictures() {
   await mkdir(at("school-box/build/"), { recursive: true });
   const sizes = []; for (const size of [16, 24, 32, 48, 64, 128, 256]) sizes.push(await icon(size));
   await writeFile(at("school-box/build/icon.ico"), ico(sizes));
+  await shareImage(browser);
   await browser.close();
 }
 
 if (process.argv[1] && import.meta.url.endsWith("/" + process.argv[1].replaceAll("\\", "/").split("/").pop())) {
+  if (process.argv.includes("--share")) { const browser = await openBrowser(); await shareImage(browser); await browser.close(); console.log("Share picture written."); process.exit(0); }
   await mkdir(at("brand/"), { recursive: true });
   for (const [path, text] of Object.entries(FILES)) await writeFile(at(path), text);
   for (const path of PAGES) { const html = await readFile(at(path), "utf8"), next = place(html); if (next !== html) await writeFile(at(path), next); }

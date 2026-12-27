@@ -4,7 +4,7 @@ Prepared for Favour (Gojo), 13 November 2026.
 
 ## Current outcome
 
-**Production:** https://gradepath-theta.vercel.app/
+**Production:** https://www.gradepath.name.ng/
 
 GradePath is a working browser-based study workspace with separate University and Secondary modes. It is built with plain HTML, CSS and JavaScript so the owner can edit it in VS Code without a frontend framework. The downloadable source also includes an optional Node/SQLite backend for accounts, AI tutoring, Paystack subscriptions and cohort benchmarks. That backend is not running on the public Vercel deployment.
 
@@ -93,7 +93,7 @@ Copy `.env.example` to `.env` only when configuring the local backend. Never com
 - Vercel team slug: `favour12`.
 - Existing project: `gradepath` (`prj_Cll2LzDgAMCwA9yWiyVPbdmgNJGP`).
 - Verified production deployment: `dpl_Fz6EnZ9JZDB9UjSvMH9zRYKv1fQD`, status READY.
-- Canonical public URL: https://gradepath-theta.vercel.app/
+- Canonical public URL: https://www.gradepath.name.ng/ (`SITE_URL` in `server/site.mjs`)
 - Framework: none; build command `npm run build`; output directory `dist`.
 - `/api/status` is rewritten to a static status response reporting online services disabled. Public account/AI/checkout controls reflect that state.
 - Server files, tests, database contents and environment secrets are excluded from the static asset output.

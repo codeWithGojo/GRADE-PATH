@@ -2,7 +2,7 @@
 
 GradePath is a study workspace for university and secondary-school students. The website is plain HTML, CSS, and JavaScript, so you can edit it directly in VS Code.
 
-**Live site:** https://gradepath-theta.vercel.app/
+**Live site:** https://www.gradepath.name.ng/
 
 GradePath supports separate **University** and **Secondary** modes. Change the mode in Settings; your choice is remembered, and each mode keeps its own results and Study Room (`docs/EDUCATION_MODES.md`). University mode uses weighted GPA/CGPA. Secondary mode uses subject marks and term averages for JSS 1–SS 3, with a separate WAEC, NECO and JAMB preparation page. Study Room, Practice and Coding Lab are shared.
 

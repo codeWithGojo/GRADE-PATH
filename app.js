@@ -250,10 +250,8 @@
       if (anchor.getAttribute("href") === "#" + current || dockGroup) anchor.setAttribute("aria-current", "page");
       else anchor.removeAttribute("aria-current");
     }
-    document.title = landing ? "GradePath: free JAMB, WAEC, NECO and BECE practice and CGPA calculator"
-      : state.mode === "university" && (current === "overview" || current === "grades")
-        ? "CGPA Calculator for Nigerian Universities (5.0 and 4.0) | GradePath"
-        : pageNames[current] + " | GradePath";
+    const found = Routes.routes.find(r => r.page === current);
+    document.title = landing ? Routes.home.title : (found.noindex ? pageNames[current] : found.title) + " | GradePath";
     if (toldMode && Routes.modeFor(current) !== state.mode) { toldMode = false; notify(""); }
     pageListeners.forEach(fn => fn(current));
     away?.();
@@ -274,11 +272,12 @@
     window.dispatchEvent(new CustomEvent("gradepath-navigate", { detail: current }));
   }
 
-  /* In-app links are written as href="#page"; follow them as real addresses. */
+  /* In-app links are written as href="#page"; follow them as real addresses. The home page's links are real addresses already,
+     so search engines can follow them. */
   document.addEventListener("click", event => {
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const anchor = event.target.closest("a[href^='#']");
-    const id = anchor?.getAttribute("href").slice(1);
+    const anchor = event.target.closest("a[href^='#'], #landing a[href^='/']"), href = anchor?.getAttribute("href");
+    const id = href?.startsWith("/") ? Routes.pageFor(href) : href?.slice(1);
     if (!id || !Object.hasOwn(pageNames, id)) return;
     event.preventDefault();
     go(id, anchor.dataset.part);

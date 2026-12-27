@@ -4,20 +4,21 @@ import { build } from "esbuild";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { notesFile, slugs } from "../../scripts/notes.mjs";
+import { SITE_URL } from "../../server/site.mjs";
 
 const at = path => fileURLToPath(new URL("../" + path, import.meta.url));
 export const alias = Object.fromEntries(Object.entries({ practice: "practice-centre-core.js", bank: "bank.js", "bank-content": "bank-content.js", quota: "quota.js", core: "core.js" }).map(([name, file]) => ["@gradepath/" + name, at("../" + file)]));
 
 export async function buildApp({ web = false, watch = false } = {}) {
-  const site = (process.env.GRADEPATH_API || "https://gradepath-theta.vercel.app").replace(/\/+$/, "");
+  const service = (process.env.GRADEPATH_API || "https://gradepath-theta.vercel.app").replace(/\/+$/, "");
   /* A sign-in token must never travel in the clear. */
-  if (!URL.canParse(site) || new URL(site).protocol !== "https:" || new URL(site).origin !== site) throw new Error("GRADEPATH_API must be an https:// address with nothing after the name.");
+  if (!URL.canParse(service) || new URL(service).protocol !== "https:" || new URL(service).origin !== service) throw new Error("GRADEPATH_API must be an https:// address with nothing after the name.");
   const { version } = JSON.parse(await readFile(at("package.json"), "utf8")), out = at("www");
   await rm(out, { recursive: true, force: true }); await mkdir(out + "/notes", { recursive: true });
   const result = await build({
     entryPoints: { app: at("src/main.ts") }, outdir: out, bundle: true, format: "esm", target: ["chrome90", "safari15.4"], minify: !watch, sourcemap: web, metafile: true, logLevel: "warning", alias,
     loader: { ".woff": "file", ".woff2": "file", ".svg": "dataurl" }, assetNames: "fonts/[name]",
-    define: { __API__: JSON.stringify(web ? "" : site), __SITE__: JSON.stringify(site), __VERSION__: JSON.stringify(version), __IOS_STORE__: JSON.stringify(process.env.GRADEPATH_IOS_STORE || ""), __FROM_WEBSITE__: JSON.stringify(process.env.GRADEPATH_FROM_WEBSITE === "1") }
+    define: { __API__: JSON.stringify(web ? "" : service), __SITE__: JSON.stringify(SITE_URL), __VERSION__: JSON.stringify(version), __IOS_STORE__: JSON.stringify(process.env.GRADEPATH_IOS_STORE || ""), __FROM_WEBSITE__: JSON.stringify(process.env.GRADEPATH_FROM_WEBSITE === "1") }
   });
   await cp(at("src/index.html"), out + "/index.html");
   for (const name of ["index", ...slugs()]) await writeFile(`${out}/notes/${name}.json`, JSON.stringify(notesFile(name)));

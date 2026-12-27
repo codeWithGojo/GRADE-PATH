@@ -6,7 +6,7 @@ import updaterPackage from "electron-updater";
 import { createUpdates } from "../src/updates.js";
 import { createStudentApp, fileStore } from "./app.js";
 
-const NAME = "GradePath Student", ORIGIN = "gradepath://app", ONLINE = "https://gradepath-theta.vercel.app/workspace";
+const NAME = "GradePath Student", ORIGIN = "gradepath://app", ONLINE = "https://www.gradepath.name.ng/workspace";
 const WEB = { contextIsolation: true, nodeIntegration: false, sandbox: true };
 let main = null, exam = null;
 

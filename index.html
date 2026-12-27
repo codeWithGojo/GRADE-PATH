@@ -1,15 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-NG">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Free JAMB, WAEC, NECO and BECE practice, JAMB mocks, study notes and a CGPA calculator for Nigerian students. No account needed.">
-  <link rel="canonical" href="https://gradepath-theta.vercel.app/">
+  <!-- seo: scripts/pages.mjs puts the title, description, address and link previews here, from routes.js -->
   <meta name="theme-color" content="#0f1b2d">
-  <meta property="og:title" content="GradePath: free exam practice and CGPA calculator">
-  <meta property="og:description" content="Free JAMB, WAEC, NECO and BECE practice, JAMB mocks, study notes and a CGPA calculator. No account needed.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://gradepath-theta.vercel.app/">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
@@ -17,7 +12,6 @@
   <link rel="preload" href="vendor/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <script src="errors.js"></script>
   <script src="appearance.js"></script>
-  <title>GradePath: free JAMB, WAEC, NECO and BECE practice and CGPA calculator</title>
   <!-- bundle: app-styles -->
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
@@ -120,12 +114,12 @@
         <a href="#" data-lp-scroll="lp-schools">For schools</a>
         <a href="#" data-lp-scroll="lp-apps">Download apps</a>
         <a href="#" data-lp-scroll="lp-faq">Questions</a>
-        <a class="lp-links-extra" href="#account">Sign in</a>
-        <a class="lp-links-extra lp-links-cta" href="#overview">Open workspace</a>
+        <a class="lp-links-extra" href="/account">Sign in</a>
+        <a class="lp-links-extra lp-links-cta" href="/workspace">Open workspace</a>
       </nav>
       <div class="lp-header-actions">
-        <a class="lp-signin" href="#account">Sign in</a>
-        <a class="button primary lp-open" href="#overview" data-magnetic>Open workspace</a>
+        <a class="lp-signin" href="/account">Sign in</a>
+        <a class="button primary lp-open" href="/workspace" data-magnetic>Open workspace</a>
         <button class="lp-menu" id="lp-menu" type="button" aria-expanded="false" aria-controls="lp-links"><span class="lp-menu-lines" aria-hidden="true"></span><span class="lp-menu-label">Menu</span></button>
       </div>
     </header>
@@ -138,8 +132,8 @@
           <h1 id="landing-heading" tabindex="-1" class="lp-hero-title"><span class="lp-line">Pass the exam.</span> <em class="lp-line">Know your grade.</em></h1>
           <p class="lp-hero-lead">Free practice for JAMB, WAEC, NECO and BECE, with every answer explained. Study notes, a study calendar and a CGPA calculator in the same place.</p>
           <div class="lp-hero-actions">
-            <a class="button primary lp-cta" href="#overview" data-magnetic>Open student workspace</a>
-            <a class="button lp-cta-2" href="#cbt">Try a JAMB mock</a>
+            <a class="button primary lp-cta" href="/workspace" data-magnetic>Open student workspace</a>
+            <a class="button lp-cta-2" href="/jamb-cbt">Try a JAMB mock</a>
           </div>
           <p class="lp-hero-demos">Look around first: <a class="lp-text-link" href="/demo/student">a sample student's dashboard</a></p>
         </div>
@@ -163,12 +157,12 @@
           <article class="lp-path" data-reveal>
             <h3>I'm in secondary school</h3>
             <p>Practise for your exam, plan the week and keep your term results from JSS 1 to SS 3.</p>
-            <p class="lp-path-go"><a class="lp-text-link" href="#overview" data-enter="secondary">Open the secondary workspace</a></p>
+            <p class="lp-path-go"><a class="lp-text-link" href="/workspace" data-enter="secondary">Open the secondary workspace</a></p>
           </article>
           <article class="lp-path" data-reveal>
             <h3>I'm in university</h3>
             <p>Work out your CGPA, keep your courses and timetable, and see the grades you need to reach your class.</p>
-            <p class="lp-path-go"><a class="lp-text-link" href="#overview" data-enter="university">Open the university workspace</a></p>
+            <p class="lp-path-go"><a class="lp-text-link" href="/workspace" data-enter="university">Open the university workspace</a></p>
           </article>
           <article class="lp-path" data-reveal>
             <h3>I'm with a school, or a parent</h3>
@@ -183,10 +177,10 @@
       <section class="lp-section lp-paper lp-exams" id="lp-exams" aria-labelledby="lp-exams-title">
         <header class="lp-section-head" data-reveal><h2 id="lp-exams-title">Pick your exam.</h2><p>Free practice with an explanation for every answer. Wrong answers come back later until you get them right.</p></header>
         <div class="lp-exam-grid" data-reveal>
-          <a class="lp-exam" href="#exams" data-enter="secondary" data-open-exam="BECE"><strong>BECE</strong><span>Junior WAEC, for JSS&nbsp;3</span></a>
-          <a class="lp-exam" href="#exams" data-enter="secondary" data-open-exam="WAEC"><strong>WAEC</strong><span>Subject plans and practice, for SS&nbsp;3</span></a>
-          <a class="lp-exam" href="#exams" data-enter="secondary" data-open-exam="NECO"><strong>NECO</strong><span>Subject plans and practice, for SS&nbsp;3</span></a>
-          <a class="lp-exam" href="#cbt"><strong>JAMB</strong><span>Four subjects, two hours, scored out of 400</span></a>
+          <a class="lp-exam" href="/exam-prep" data-enter="secondary" data-open-exam="BECE"><strong>BECE</strong><span>Junior WAEC, for JSS&nbsp;3</span></a>
+          <a class="lp-exam" href="/exam-prep" data-enter="secondary" data-open-exam="WAEC"><strong>WAEC</strong><span>Subject plans and practice, for SS&nbsp;3</span></a>
+          <a class="lp-exam" href="/exam-prep" data-enter="secondary" data-open-exam="NECO"><strong>NECO</strong><span>Subject plans and practice, for SS&nbsp;3</span></a>
+          <a class="lp-exam" href="/jamb-cbt"><strong>JAMB</strong><span>Four subjects, two hours, scored out of 400</span></a>
         </div>
         <p class="lp-fineprint">Questions are written for GradePath and labelled that way. They are not official past papers, many still wait for a teacher's review, and some mocks are shorter than the real exam while we write more.</p>
       </section>
@@ -202,7 +196,7 @@
             <li>Short on time? Take a practice mock of 1 to 4 subjects, with answers explained as you go</li>
             <li>On a computer, answer with the keyboard</li>
           </ul>
-          <div class="lp-hero-actions"><a class="button primary" href="#cbt">Start a mock</a></div>
+          <div class="lp-hero-actions"><a class="button primary" href="/jamb-cbt">Start a mock</a></div>
         </div>
         <figure class="lp-window" data-reveal><img src="/brand/site/cbt.webp" width="1280" height="800" loading="lazy" alt="The CBT screen: a question, four options, a two-hour timer and a grid showing the questions already answered"></figure>
       </section>
@@ -212,14 +206,14 @@
       <section class="lp-section lp-light" id="lp-more" aria-labelledby="lp-more-title">
         <header class="lp-section-head" data-reveal><h2 id="lp-more-title">Free tools for every student.</h2></header>
         <div class="lp-more-grid" data-reveal>
-          <a class="lp-more-card" href="#topics"><strong>Study notes</strong><span>Summaries, definitions and must-know points for each JAMB topic.</span></a>
-          <a class="lp-more-card" href="#formulas"><strong>Formula library</strong><span>Formulas by topic, with worked examples and calculators.</span></a>
-          <a class="lp-more-card" href="#library"><strong>Question library</strong><span>Browse by exam, subject and topic, and see what comes up most.</span></a>
-          <a class="lp-more-card" href="#practice"><strong>Mistake notebook</strong><span>The questions you missed, brought back for review.</span></a>
-          <a class="lp-more-card" href="#calendar"><strong>Study calendar</strong><span>Tests, exams and revision in one month view.</span></a>
-          <a class="lp-more-card" href="#history"><strong>Nigerian History</strong><span>Source-cited stories across five eras. Drafts awaiting a historian's review.</span></a>
-          <a class="lp-more-card" href="#coding"><strong>AI Testing Lab</strong><span>Catch the bugs in software an AI wrote. No coding needed.</span></a>
-          <a class="lp-more-card" href="#tutor"><strong>AI Study Pal</strong><span>Explains topics from your own notes and shows its sources.</span><span class="lp-pal-status" id="lp-pal-status" data-state="checking"><span class="lp-dot" aria-hidden="true"></span><span id="lp-pal-status-text">Checking whether Study Pal is on…</span></span></a>
+          <a class="lp-more-card" href="/study-notes"><strong>Study notes</strong><span>Summaries, definitions and must-know points for each JAMB topic.</span></a>
+          <a class="lp-more-card" href="/formulas"><strong>Formula library</strong><span>Formulas by topic, with worked examples and calculators.</span></a>
+          <a class="lp-more-card" href="/question-library"><strong>Question library</strong><span>Browse by exam, subject and topic, and see what comes up most.</span></a>
+          <a class="lp-more-card" href="/practice"><strong>Mistake notebook</strong><span>The questions you missed, brought back for review.</span></a>
+          <a class="lp-more-card" href="/study-calendar"><strong>Study calendar</strong><span>Tests, exams and revision in one month view.</span></a>
+          <a class="lp-more-card" href="/nigerian-history"><strong>Nigerian History</strong><span>Source-cited stories across five eras. Drafts awaiting a historian's review.</span></a>
+          <a class="lp-more-card" href="/ai-testing-lab"><strong>AI Testing Lab</strong><span>Catch the bugs in software an AI wrote. No coding needed.</span></a>
+          <a class="lp-more-card" href="/study-pal"><strong>AI Study Pal</strong><span>Explains topics from your own notes and shows its sources.</span><span class="lp-pal-status" id="lp-pal-status" data-state="checking"><span class="lp-dot" aria-hidden="true"></span><span id="lp-pal-status-text">Checking whether Study Pal is on…</span></span></a>
         </div>
       </section>
       <!-- ===== SECTION END: lp-more ===== -->
@@ -229,7 +223,7 @@
         <div class="lp-copy" data-reveal>
           <h2 id="lp-grades-title">In university? Know your CGPA before the school tells you.</h2>
           <p>Add your courses, units and grades. Preview a semester before you save it, and see the average you need on your remaining units to reach a target.</p>
-          <div class="lp-hero-actions"><a class="button primary" href="#grades" data-enter="university">Open the CGPA calculator</a><a class="lp-text-link" href="/demo/student">See a student's dashboard</a></div>
+          <div class="lp-hero-actions"><a class="button primary" href="/cgpa-calculator" data-enter="university">Open the CGPA calculator</a><a class="lp-text-link" href="/demo/student">See a student's dashboard</a></div>
           <p class="lp-fineprint">Results follow the grade points and retake rule you set. Check your school's handbook. GradePath is not an official transcript.</p>
         </div>
         <form class="lp-mini-gpa" id="lp-mini-gpa" aria-labelledby="lp-mini-title" data-reveal>
@@ -246,7 +240,7 @@
           <h2 id="lp-schools-title">For schools, opening soon.</h2>
           <p>GradePath will also run the school side: CBT exams on the school's own Wi-Fi, results and report cards, fees, and a page for each parent.</p>
           <p class="lp-soon"><strong>Not open yet.</strong> Schools and parents can't sign up online today. The pictures and demo use made-up people.</p>
-          <p class="lp-path-go"><a class="lp-text-link" href="#schools">See what schools will get</a><a class="lp-text-link" href="/demo/parent">Open the parent demo</a></p>
+          <p class="lp-path-go"><a class="lp-text-link" href="/for-schools">See what schools will get</a><a class="lp-text-link" href="/demo/parent">Open the parent demo</a></p>
         </div>
         <figure class="lp-window" data-reveal><img src="/brand/site/school-results.webp" width="1280" height="800" loading="lazy" alt="A class's results in GradePath: positions, subject scores, totals and averages, with a report card button for each student"></figure>
       </section>
@@ -260,19 +254,19 @@
             <h3>GradePath Student</h3>
             <p class="lp-app-for">Windows 10 or 11. Free for anyone.</p>
             <p>Notes, practice and JAMB mocks with no internet, and a way into your school's exams on its Wi-Fi.</p>
-            <a class="button primary" href="#download">Download for Windows</a>
+            <a class="button primary" href="/download">Download for Windows</a>
           </article>
           <article class="lp-app" data-reveal>
             <h3>School Box, the exam server</h3>
             <p class="lp-app-for">For schools, opening soon. Needs a code from GradePath.</p>
             <p>Runs your exams and keeps your school's records on one computer.</p>
-            <a class="button" href="#download" data-open-code>Enter your code</a>
+            <a class="button" href="/download" data-open-code>Enter your code</a>
           </article>
           <article class="lp-app" data-reveal>
             <h3>On a phone or tablet</h3>
             <p class="lp-app-for">Android, iPhone and iPad. Free for anyone.</p>
             <p>Get the Android app, or open the workspace in any browser and choose "Add to Home screen". Study tools keep working offline after your first visit.</p>
-            <a class="button" href="#download">Get it on your phone</a>
+            <a class="button" href="/download">Get it on your phone</a>
           </article>
         </div>
       </section>
@@ -287,7 +281,7 @@
           <details><summary>Can I study without internet?</summary><p>Yes, after your first visit. Notes, practice and mocks open again without a connection on the same phone or computer. On Windows, GradePath Student works offline too.</p></details>
           <details><summary>What happens if the light goes during a mock?</summary><p>Your answers are saved as you work. Open the mock again on the same device and carry on from where you stopped.</p></details>
           <details><summary>Where is my work kept?</summary><p>In your own browser, unless you sign in and choose to sync it. Clearing your browser's data removes work you haven't synced.</p></details>
-          <details><summary>Can my school use GradePath?</summary><p>Not online yet. School accounts are opening soon, and School Box, the exam server for schools, needs a code from GradePath. <a href="#schools">See what schools will get</a>.</p></details>
+          <details><summary>Can my school use GradePath?</summary><p>Not online yet. School accounts are opening soon, and School Box, the exam server for schools, needs a code from GradePath. <a href="/for-schools">See what schools will get</a>.</p></details>
         </div>
       </section>
       <!-- ===== SECTION END: lp-faq ===== -->
@@ -296,15 +290,15 @@
       <section class="lp-section lp-start" id="lp-start" aria-labelledby="lp-start-title">
         <h2 id="lp-start-title" data-reveal>Start with one subject.</h2>
         <div class="lp-start-actions" data-reveal>
-          <a class="button lp-cta-light" href="#overview" data-magnetic>Open student workspace</a>
+          <a class="button lp-cta-light" href="/workspace" data-magnetic>Open student workspace</a>
           <a class="lp-text-link" href="#" data-lp-scroll="lp-apps">Get the apps</a>
-          <a class="lp-text-link" href="#account" data-create-account>Create an account to sync across devices</a>
+          <a class="lp-text-link" href="/account" data-create-account>Create an account to sync across devices</a>
         </div>
       </section>
       <!-- ===== SECTION END: lp-start ===== -->
     </main>
 
-    <a class="button primary lp-sticky-cta" href="#overview">Open student workspace</a>
+    <a class="button primary lp-sticky-cta" href="/workspace">Open student workspace</a>
     <!-- ===== SECTION START: lp-footer ===== -->
     <footer class="lp-footer" id="lp-footer">
       <div class="lp-footer-brand">
@@ -312,10 +306,10 @@
         <p class="lp-tagline">Smarter Academic Progress</p>
         <p>Free exam practice, study tools and a CGPA calculator for Nigerian students. Your study data stays in this browser unless you sign in and choose to sync it.</p>
       </div>
-      <nav aria-label="Product"><h2>Product</h2><a href="#overview">Workspace</a><a href="/demo/student">Student demo</a><a href="/demo/parent">Parent demo</a><a href="#schools">For schools</a><a href="#download">Download apps</a><a href="#grades" data-enter="university">CGPA calculator</a><a href="#calendar">Study calendar</a><a href="#tutor">AI Study Pal</a></nav>
-      <nav aria-label="Learning"><h2>Learning</h2><a href="#topics">Study notes</a><a href="#history">Nigerian History</a><a href="#formulas">Formula library</a><a href="#practice">Practice</a><a href="#coding">AI Testing Lab</a></nav>
+      <nav aria-label="Product"><h2>Product</h2><a href="/workspace">Workspace</a><a href="/demo/student">Student demo</a><a href="/demo/parent">Parent demo</a><a href="/for-schools">For schools</a><a href="/download">Download apps</a><a href="/cgpa-calculator" data-enter="university">CGPA calculator</a><a href="/study-calendar">Study calendar</a><a href="/study-pal">AI Study Pal</a></nav>
+      <nav aria-label="Learning"><h2>Learning</h2><a href="/study-notes">Study notes</a><a href="/nigerian-history">Nigerian History</a><a href="/formulas">Formula library</a><a href="/practice">Practice</a><a href="/ai-testing-lab">AI Testing Lab</a></nav>
       <nav aria-label="Official exam resources"><h2>Official resources</h2><a href="https://waeconline.org.ng/e-learning/" target="_blank" rel="noopener noreferrer">WAEC e-Learning</a><a href="https://neco.gov.ng/exams/ssce-internal" target="_blank" rel="noopener noreferrer">NECO SSCE</a><a href="https://ibass.jamb.gov.ng/" target="_blank" rel="noopener noreferrer">JAMB IBASS</a></nav>
-      <nav aria-label="Account"><h2>Account</h2><a href="#account">Sign in</a><a href="#account" data-create-account>Create an account</a><a href="#account">Export or delete your data</a></nav>
+      <nav aria-label="Account"><h2>Account</h2><a href="/account">Sign in</a><a href="/account" data-create-account>Create an account</a><a href="/account">Export or delete your data</a></nav>
       <p class="lp-footer-base"><span>© <span data-year>2026</span> GradePath. Developed by Dev Boyz <span data-contact></span></span><span>Practice content is original. Exam names belong to their bodies.</span></p>
     </footer>
     <!-- ===== SECTION END: lp-footer ===== -->

@@ -11,6 +11,7 @@
 // Knowing an admission number gives nothing: every lookup starts from the signed-in user's own consented links.
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { sql } from "drizzle-orm";
+import { SITE_URL } from "./site.mjs";
 import { AppError, clean } from "./store.mjs";
 
 export const CONSENT_VERSION = "2026-12-v1";
@@ -93,7 +94,7 @@ export function createGuardians(tenancy, academics, {
       WHERE n.email_status = 'pending' AND n.email_attempts < 3 ORDER BY n.created_at LIMIT ${Math.min(500, Math.max(1, limit))}`));
     let sent = 0, failed = 0;
     for (const item of waiting) {
-      const site = publicOrigin || "https://gradepath-theta.vercel.app";
+      const site = publicOrigin || SITE_URL;
       // A staff email never names the person, the amount or the reason: those stay behind the sign-in.
       const ok = await channels.email.send(item.staff ? {
         to: item.email, subject: STAFF_EMAIL[item.kind] + " at " + item.school_name,
@@ -101,7 +102,7 @@ export function createGuardians(tenancy, academics, {
       } : {
         to: item.email, subject: item.title,
         text: item.title + "\n\n" + (item.kind === "announcement" ? "A new announcement from " : "An update from ") + item.school_name
-          + ". Sign in to GradePath to see it: " + (publicOrigin || "https://gradepath-theta.vercel.app") + "/#parents\n\n"
+          + ". Sign in to GradePath to see it: " + site + "/#parents\n\n"
           + "You get these emails because you're linked to a student at " + item.school_name + ". You can turn them off on the Parents page."
       }).catch(() => false);
       await tenancy.withContext({ platform: true }, tx => tx.execute(sql`UPDATE gradepath.notifications
