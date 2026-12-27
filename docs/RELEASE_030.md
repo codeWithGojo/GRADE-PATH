@@ -1,15 +1,24 @@
 # Releasing migration 030 (approval limits)
 
-Not in production yet. It adds two tables and four columns and replaces two functions; it changes no existing request.
+**In production since 27 Dec 2026; the code is not merged yet.** It adds two tables and four columns and replaces two functions; it changes no existing request.
 
 1. **Rehearse on a Neon copy. Done 27 Dec 2026**, results below.
-2. Back up `production`, then apply 030. The project has 10 branches, its limit, so a backup branch needs an old one deleted first, with the owner's yes (`pre-025-20261224` is the oldest backup). The website already running keeps working: with no limits set, the old way of approving still passes.
-3. Merge and deploy the code, which expects version 30. Check `/api/health` and that Super Admin shows 30.
+2. **Back up and apply. Done 27 Dec 2026**, results below. Backup: `pre-030-20261227` (`br-nameless-resonance-bg1f0htn`). `pre-025-20261224` was deleted at the owner's request to make room; it held the same 2 accounts and no schools, at version 24. The website already running keeps working: with no limits set, the old way of approving still passes.
+3. Next: merge and deploy the code (pull request 34), which expects version 30. Check `/api/health` and that Super Admin shows 30.
 
 **Undo:** `030_approval_limits.down.sql`, after putting the older code back. It refuses while a request sent under a limit still waits, because anyone could then approve it. Limits and the record of
 earlier steps are lost; requests and money are not.
 
 **Number:** `feat/phase-27-nigeria-discovered` also has a 030. The migration runner refuses gaps, so this one couldn't be 031. That branch must renumber before it merges.
+
+## Production (27 Dec 2026)
+
+- All 7 checks on pull request 34 passed first, including Android and iPhone.
+- The backup matched production in all 153 tables before the update.
+- Applied in one transaction that would have cancelled itself unless the script's MD5, the version, all 11 fingerprints at 029 and at 030, and the older tables' data were as expected. They were.
+- Afterwards: version 30, 2 accounts, no schools, no limits. The app's own login reads the new tables.
+- The live student site, still on the old code, answers 200 on its home, school, practice and download pages, `/api/status` and `/api/announcements`.
+- Not checked: a real sign-in. Until the merge, Super Admin's Health page expects 29 and the database is at 30.
 
 ## Rehearsal results (27 Dec 2026)
 

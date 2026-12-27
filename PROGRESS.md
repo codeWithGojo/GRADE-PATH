@@ -3,13 +3,13 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: approval limits (27 Dec 2026)
-- **Branch:** `feat/phase-45-approval-limits`, cut from `main` @ `c11ffc0`, in `.claude/worktrees/audit`. Pull request opened 27 Dec 2026; not merged or deployed. Migration 030 is **not in production**; it was rehearsed on the Neon copy on 27 Dec 2026, all good (`docs/RELEASE_030.md`).
+- **Branch:** `feat/phase-45-approval-limits`, cut from `main` @ `c11ffc0`, in `.claude/worktrees/audit`. Pull request opened 27 Dec 2026; not merged or deployed. Migration 030 is **in production** since 27 Dec 2026, after a rehearsal and the backup `pre-030-20261227` (`docs/RELEASE_030.md`).
 - **Done:** which role approves how much, by kind and campus, with up to four steps; requests split into pieces count together. Server, School Box online pages, phone app and notices: `docs/APPROVAL_LIMITS.md`.
 - **Number:** 030, not 031 as older notes say: the runner refuses gaps. `feat/phase-27-nigeria-discovered` must renumber its 030 when it merges.
 - **Fixed on the way:** the list took 4.5 s with 500 limited requests waiting; now 0.1 s.
 - **Checked:** lint, build, site 501 of 501, School Box 115 of 118 (3 window tests skipped, none failed), both approval pages in Chromium.
 - **Not checked:** the phone app's changes (its packages aren't installed here; the type check finds nothing in the changed files), the app running against Neon at 030.
-- **Exact next step:** with the owner's yes, back up, apply 030 to production and merge (`docs/RELEASE_030.md`, step 2 on; an old backup must go first, the branch limit is full). After that: stand-ins, deadlines, reminders and reports.
+- **Exact next step:** with the owner's yes, merge pull request 34, then check the live sites and that Super Admin shows version 30 (`docs/RELEASE_030.md`, step 3). After that: stand-ins, deadlines, reminders and reports.
 - **Open questions:** none for this phase.
 
 ## Before that: mobile offline test fixed (27 Dec 2026)
