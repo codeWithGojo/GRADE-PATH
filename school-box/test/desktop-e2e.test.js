@@ -11,12 +11,14 @@ import { fileURLToPath } from "node:url";
 const require = createRequire(import.meta.url);
 let electronLauncher = null;
 try { ({ _electron: electronLauncher } = require("playwright")); } catch { /* not installed */ }
+/* Each run has its own ports: two runs at once on one computer used to stop each other's server from starting. */
+const PORT = 20000 + process.pid % 20000 * 2;
 const run = process.env.SCHOOL_BOX_E2E === "1" && electronLauncher;
 
 test("desktop app: first admin, server with address and QR, backup, stop", { skip: !run && "set SCHOOL_BOX_E2E=1 (needs a display)" }, async () => {
   const root = resolve(fileURLToPath(new URL("..", import.meta.url))); // no trailing slash: it breaks quoting on Windows
   const userData = mkdtempSync(join(tmpdir(), "box-ud-")), usb = mkdtempSync(join(tmpdir(), "box-usb-"));
-  const app = await electronLauncher.launch({ executablePath: require("electron"), args: ["--no-sandbox", "--user-data-dir=" + userData, root], env: { ...process.env, PORT: "3917" } });
+  const app = await electronLauncher.launch({ executablePath: require("electron"), args: ["--no-sandbox", "--user-data-dir=" + userData, root], env: { ...process.env, PORT: String(PORT) } });
   try {
     const isPanel = page => page.url().endsWith("/panel.html");
     const win = app.windows().find(isPanel) || await app.waitForEvent("window", { predicate: async page => { await page.waitForLoadState(); return isPanel(page); } });
@@ -25,9 +27,9 @@ test("desktop app: first admin, server with address and QR, backup, stop", { ski
     await win.click("#admin-form button[type=submit]");
     await win.waitForSelector("#admin-setup", { state: "hidden" });
     await win.waitForFunction(() => /running/.test(document.getElementById("state").textContent));
-    assert.match(await win.textContent("#url"), /^http:\/\/.+:3917$/);
+    assert.match(await win.textContent("#url"), new RegExp("^http://.+:" + PORT + "$"));
     assert.equal(await win.isVisible("#qr"), true);
-    assert.equal((await fetch("http://127.0.0.1:3917/api/health")).status, 200);
+    assert.equal((await fetch("http://127.0.0.1:" + PORT + "/api/health")).status, 200);
     /* Staff sign-in through "Open staff page", then forgotten-PIN recovery and sign-in with the new PIN. */
     const signIn = async pin => {
       const [staffWin] = await Promise.all([app.waitForEvent("window"), win.evaluate(() => document.getElementById("staff").click())]);
@@ -88,7 +90,7 @@ test("desktop app: first admin, server with address and QR, backup, stop", { ski
     await win.click("#nav a[data-view=server]");
     await win.click("#toggle");
     await win.waitForFunction(() => /stopped/.test(document.getElementById("state").textContent));
-    await assert.rejects(fetch("http://127.0.0.1:3917/api/health"));
+    await assert.rejects(fetch("http://127.0.0.1:" + PORT + "/api/health"));
   } finally {
     await app.close();
     rmSync(userData, { recursive: true, force: true }); rmSync(usb, { recursive: true, force: true });
@@ -102,7 +104,7 @@ test("exams that can't be read: School Box offers a backup when it opens", { ski
   const file = (await box.backupNow(join(userData, "usb"))).backup.last.file; await box.close();
   writeFileSync(join(userData, "school-box.sqlite"), "x".repeat(20_000));
   writeFileSync(stub, "const { dialog } = require('electron'); global.asked = []; dialog.showMessageBox = async (...all) => { global.asked.push(all.at(-1).message); return { response: 1 }; }; dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [" + JSON.stringify(file) + "] });");
-  const app = await electronLauncher.launch({ executablePath: require("electron"), args: ["-r", stub, "--no-sandbox", "--user-data-dir=" + userData, root], env: { ...process.env, PORT: "3927" } });
+  const app = await electronLauncher.launch({ executablePath: require("electron"), args: ["-r", stub, "--no-sandbox", "--user-data-dir=" + userData, root], env: { ...process.env, PORT: String(PORT + 4) } });
   try {
     const isPanel = page => page.url().endsWith("/panel.html");
     const win = app.windows().find(isPanel) || await app.waitForEvent("window", { predicate: async page => { await page.waitForLoadState(); return isPanel(page); } });

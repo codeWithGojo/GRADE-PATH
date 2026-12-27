@@ -12,7 +12,7 @@ const run = process.env.SCHOOL_BOX_E2E === "1" && electron, packaged = process.e
 
 test("School management opens from the top right, already in, and keeps what was typed", { skip: !run && "set SCHOOL_BOX_E2E=1 (needs a display)" }, async () => {
   const root = resolve(fileURLToPath(new URL("..", import.meta.url))), userData = mkdtempSync(join(tmpdir(), "box-school-")), errors = [];
-  const launch = () => electron.launch({ executablePath: packaged || require("electron"), args: ["--no-sandbox", "--user-data-dir=" + userData, ...(packaged ? [] : [root])], env: { ...process.env, PORT: "3927", SCHOOL_BOX_AUTOSTART: "0" } });
+  const launch = () => electron.launch({ executablePath: packaged || require("electron"), args: ["--no-sandbox", "--user-data-dir=" + userData, ...(packaged ? [] : [root])], env: { ...process.env, PORT: String(20000 + process.pid % 20000 * 2), SCHOOL_BOX_AUTOSTART: "0" } });
   const panelOf = async app => { const is = p => p.url().endsWith("/panel.html"); return app.windows().find(is) || app.waitForEvent("window", { predicate: async p => { await p.waitForLoadState(); return is(p); } }); };
   /* The menu keeps its groups closed until one is wanted: open it first, as a person does. */
   const go = async (win, href) => { const link = win.locator('#sb-nav a[href="' + href + '"]').first(); await link.waitFor({ state: "attached" }); if (!await link.isVisible()) await link.locator("xpath=ancestor::*[contains(@class,'sb-group')]").locator("> button").click(); await link.click(); };
