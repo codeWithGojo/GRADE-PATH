@@ -2,7 +2,17 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: mobile offline test fixed (27 Dec 2026)
+## Latest checkpoint: approval limits (27 Dec 2026)
+- **Branch:** `feat/phase-45-approval-limits`, cut from `main` @ `c11ffc0`, in `.claude/worktrees/audit`. Pull request opened 27 Dec 2026; not merged or deployed. Migration 030 is **in production** since 27 Dec 2026, after a rehearsal and the backup `pre-030-20261227` (`docs/RELEASE_030.md`).
+- **Done:** which role approves how much, by kind and campus, with up to four steps; requests split into pieces count together. Server, School Box online pages, phone app and notices: `docs/APPROVAL_LIMITS.md`.
+- **Number:** 030, not 031 as older notes say: the runner refuses gaps. `feat/phase-27-nigeria-discovered` must renumber its 030 when it merges.
+- **Fixed on the way:** the list took 4.5 s with 500 limited requests waiting; now 0.1 s.
+- **Checked:** lint, build, site 501 of 501, School Box 115 of 118 (3 window tests skipped, none failed), both approval pages in Chromium.
+- **Not checked:** the phone app's changes (its packages aren't installed here; the type check finds nothing in the changed files), the app running against Neon at 030.
+- **Exact next step:** with the owner's yes, merge pull request 34, then check the live sites and that Super Admin shows version 30 (`docs/RELEASE_030.md`, step 3). After that: stand-ins, deadlines, reminders and reports.
+- **Open questions:** none for this phase.
+
+## Before that: mobile offline test fixed (27 Dec 2026)
 - **Branch:** `feat/phase-44-mobile-offline-test`, cut from `feat/phase-43-domain-seo` @ `bdef0b6` (`main` plus its release note). Not pushed, not merged. Test change only; no app or database change.
 - **Cause:** the Timetable opens on today, but the pretend school has Biology only on Tuesday and Friday, so the "offline" browser test failed on Sunday, Monday, Wednesday and Thursday. It now chooses Tuesday itself.
 - **Checked:** the old test with the phone set to each day of the week passes on Tuesday, Friday and Saturday only; the fixed one passes on all seven. Mobile browser tests 13 of 13, mobile unit tests and type check, lint, build, site 487 of 487.

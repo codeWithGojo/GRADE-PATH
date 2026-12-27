@@ -14,6 +14,7 @@ import { createTrends } from "./trends.mjs";
 import { createNotices } from "./notices.mjs";
 import { createApprovals } from "./approvals.mjs";
 import { createApprovalCentre } from "./approval-centre.mjs";
+import { createApprovalLimits } from "./approval-limits.mjs";
 import { createLeave } from "./leave.mjs";
 import { createPayroll } from "./payroll.mjs";
 import { createAccounting } from "./accounting.mjs";
@@ -36,7 +37,7 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
   const coursework = createCoursework(kit, guardians);
   const leave = createLeave(kit), payroll = createPayroll(kit), accounting = createAccounting(kit);
   const office = createFinanceOffice(kit, { salariesPaid: payroll.paidOut }), finance = createSchoolFinance(kit, guardians, office.ask);
-  const programmes = createProgrammes(kit, academics), approvals = createApprovals(kit, academics);
+  const programmes = createProgrammes(kit, academics), approvals = createApprovals(kit, academics), approvalLimits = createApprovalLimits(kit);
   const deciding = { results: approvals, money: office, leave, payroll, journals: accounting }, centre = createApprovalCentre(kit, deciding), notices = createNotices(kit, { guardians, services: deciding });
   const trends = createTrends(kit), look = createLook(kit), jamb = createJamb(kit), documents = createDocuments(kit, { academics, programmes, finance, look, guardians }), portal = createPortal(kit, { look, jamb, documents, guardians, academics, attendance, timetable, coursework, finance, programmes, centre, notices });
 
@@ -139,6 +140,9 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
       // Results approval
       "GET approval-stages": () => approvals.getStages(user, schoolId),
       "POST approval-stages": () => write(input => approvals.saveStages(user, schoolId, input)),
+      "GET approval-limits": () => approvalLimits.list(user, schoolId),
+      "POST approval-limits": () => write(input => approvalLimits.save(user, schoolId, input)),
+      "POST approval-limits/:id/remove": () => write(() => approvalLimits.remove(user, schoolId, itemId)),
       "GET approvals": () => approvals.list(user, schoolId, q),
       "POST approvals": async () => created(await told(write(input => approvals.submit(user, schoolId, input)), "asked", "results", r => r.id)),
       "GET approvals/:id": () => approvals.detail(user, schoolId, itemId),
@@ -288,5 +292,5 @@ export function createSchoolFeatures(tenancy, { guardians, academics, limits = n
     };
   }
 
-  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, office, portal, access, programmes, approvals, centre, leave, payroll, jamb, accounting, documents, finder, bulk, look, trends, notices } };
+  return { publicRoute, personalRoute, schoolRoutes, kit, services: { admissions, attendance, timetable, coursework, finance, office, portal, access, programmes, approvals, approvalLimits, centre, leave, payroll, jamb, accounting, documents, finder, bulk, look, trends, notices } };
 }

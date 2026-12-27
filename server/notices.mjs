@@ -97,7 +97,7 @@ export function createNotices(kit, { guardians, services }) {
     await settle(schoolId, kind, id);
     const r = await tenancy.inSchool(user.id, schoolId, STAFF, tx => one(tx, OUTCOME[kind](id)));
     if (!r) return;
-    if (r.status === "submitted") return tellApprovers(user, schoolId, kind, id);
+    if (["submitted", "pending"].includes(r.status)) return tellApprovers(user, schoolId, kind, id);
     if (!SAID[r.status] || !r.asker || r.asker === user.id) return;
     await add(schoolId, [{ userId: r.asker, kind: "decision", title: r.title + SAID[r.status], body: clean(r.note || "", 400), ref: ["staff:decision", kind, id, r.status + "-" + (r.at ?? now())].join(":") }]);
   });

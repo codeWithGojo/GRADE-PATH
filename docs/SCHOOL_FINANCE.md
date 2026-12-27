@@ -15,7 +15,7 @@ One person asks and another approves. Nothing changes until then, and nobody app
 | Scholarship, a percentage or a fixed amount | `finance.invoice` | Comes off every new invoice until it is ended |
 | Expense | `finance.expense` | Lets it be marked as paid. It counts in the statement from that day |
 
-`finance.approve` approves all of them. A discount typed while sending an invoice is a request too: the invoice goes out in full first.
+`finance.approve` approves all of them, unless the owner set limits by amount and role (`docs/APPROVAL_LIMITS.md`). A discount typed while sending an invoice is a request too: the invoice goes out in full first.
 
 The database enforces this itself: a line that lowers a bill must name its approved request, an invoice must equal the sum of its lines, and a payment is
 reversed only by an approved request. `test/finance.test.mjs` tries to get round each in direct SQL.

@@ -5,7 +5,7 @@ One page in School Box online with everything that waits for a person's decision
 | Kind | Who finds it there | Decided from |
 |---|---|---|
 | Results | Whoever holds the step it is at (`results.review` or `results.approve`), for their campus and department, in any term | The opened marks |
-| Money: expenses, refunds, reversals, discounts, scholarships | `finance.approve`, for their campus | The list |
+| Money: expenses, refunds, reversals, discounts, scholarships | `finance.approve`, for their campus, and the step's role if the school set limits (`docs/APPROVAL_LIMITS.md`) | The list |
 | Leave | `leave.manage`, for the staff they cover | The list |
 | Payroll | `salary.approve`, whole school | The opened payslips |
 | Journals | `ledger.approve`, whole school | The list, with every line shown |
