@@ -1,0 +1,1810 @@
+{
+ "subject": "Computer Studies",
+ "batch": 3,
+ "passages": {},
+ "questions": [
+  {
+   "id": "CMP-A1-0006",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-A1",
+   "topic": "History of computing",
+   "subtopic": "History of computing",
+   "question": "Hollerith's machine reduced the time needed to count the 1890 census of the United States chiefly because it",
+   "options": {
+    "A": "stored its program in memory",
+    "B": "read data from punched cards by electricity",
+    "C": "used transistors in place of valves",
+    "D": "sent the results through a network"
+   },
+   "correct_answer": "B",
+   "explanation": "Holes in the cards let electric circuits close and turn counters. Stored programs and transistors came more than fifty years later.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Compare early computing machines",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: History of computing (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-A1-0007",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-A1",
+   "topic": "History of computing",
+   "subtopic": "History of computing",
+   "question": "Which list gives the main components of the first four generations of computers in the right order?",
+   "options": {
+    "A": "Transistor, vacuum tube, integrated circuit, microprocessor",
+    "B": "Vacuum tube, integrated circuit, transistor, microprocessor",
+    "C": "Integrated circuit, transistor, vacuum tube, microprocessor",
+    "D": "Vacuum tube, transistor, integrated circuit, microprocessor"
+   },
+   "correct_answer": "D",
+   "explanation": "Each change made computers smaller, faster and more reliable. Valves gave much heat and often failed, and the microprocessor put a whole CPU on one chip.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Order the electronic components of computers",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: History of computing (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-A2-0004",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-A2",
+   "topic": "Classification of computing devices",
+   "subtopic": "Classification of computers",
+   "question": "A national bank needs one machine that lets thousands of branch terminals update accounts at the same time without stopping. The most suitable type is",
+   "options": {
+    "A": "a palmtop",
+    "B": "an analogue computer",
+    "C": "a gaming console",
+    "D": "a mainframe"
+   },
+   "correct_answer": "D",
+   "explanation": "Mainframes are built for very many users and transactions with great reliability. A supercomputer is for heavy calculation on one problem.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Choose a type of computer for a task",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Classification of computing devices (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-A2-0005",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-A2",
+   "topic": "Classification of computing devices",
+   "subtopic": "Classification of computers",
+   "question": "The computer inside a washing machine is best described as",
+   "options": {
+    "A": "general-purpose and portable",
+    "B": "special-purpose and embedded",
+    "C": "analogue and mainframe",
+    "D": "general-purpose and multi-user"
+   },
+   "correct_answer": "B",
+   "explanation": "It is built into another machine and does one job only. A laptop is general-purpose, because different programs make it do different tasks.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish special-purpose from general-purpose computers",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Classification of computing devices (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-B1-0016",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-B1",
+   "topic": "Overview of computing systems",
+   "subtopic": "Logic gates",
+   "question": "How many of the four input combinations of a two-input NAND gate give an output of 1?",
+   "options": {
+    "A": "3",
+    "B": "1",
+    "C": "2",
+    "D": "4"
+   },
+   "correct_answer": "A",
+   "explanation": "NAND is the opposite of AND. The output is 0 only when the two inputs are 1, so the other three combinations give 1.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Work out a NAND gate",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Overview of Computing Systems (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2**2-1"
+   }
+  },
+  {
+   "id": "CMP-B1-0017",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-B1",
+   "topic": "Overview of computing systems",
+   "subtopic": "Logic gates",
+   "question": "The two inputs of a NAND gate are joined together and given the same signal A. The circuit works as",
+   "options": {
+    "A": "an AND gate",
+    "B": "an OR gate",
+    "C": "a NOT gate",
+    "D": "an XOR gate"
+   },
+   "correct_answer": "C",
+   "explanation": "When A is 1 the inputs are 1, 1 and the output is 0. When A is 0 the output is 1. The signal is always reversed.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Build a gate from other gates",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Overview of Computing Systems (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-B1-0018",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-B1",
+   "topic": "Overview of computing systems",
+   "subtopic": "Logic circuits",
+   "question": "For which inputs is the expression A AND (NOT A OR B) equal to 1?",
+   "options": {
+    "A": "A = 0 and B = 1 only",
+    "B": "A = 1 with any value of B",
+    "C": "A = 1 and B = 1 only",
+    "D": "B = 1 with any value of A"
+   },
+   "correct_answer": "C",
+   "explanation": "A must be 1 for the AND. NOT A is then 0, so B must be 1 to make the bracket 1. The expression is the same as A AND B.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Simplify a logic expression",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Overview of Computing Systems (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-B1-0019",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-B1",
+   "topic": "Overview of computing systems",
+   "subtopic": "Computer hardware",
+   "question": "A processor has an address bus of 16 lines, and each address holds one byte. How many kilobytes of memory can it address, if 1 KB is 1,024 bytes?",
+   "options": {
+    "A": "16",
+    "B": "64",
+    "C": "128",
+    "D": "32"
+   },
+   "correct_answer": "B",
+   "explanation": "Sixteen lines give 2¹⁶ = 65,536 different addresses. Dividing by 1,024 gives 64 KB. Each extra line doubles the memory.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the memory addressed by a bus",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Overview of Computing Systems (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2**16/1024"
+   }
+  },
+  {
+   "id": "CMP-B1-0020",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-B1",
+   "topic": "Overview of computing systems",
+   "subtopic": "Computer hardware",
+   "question": "A processor runs at 2 gigahertz. How many clock cycles does it complete in 5 milliseconds?",
+   "options": {
+    "A": "400 million",
+    "B": "2.5 million",
+    "C": "100 million",
+    "D": "10 million"
+   },
+   "correct_answer": "D",
+   "explanation": "2 GHz is 2,000,000,000 cycles in a second. In 0.005 s there are 2,000,000,000 × 0.005 = 10,000,000 cycles.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the time of one clock cycle",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Overview of Computing Systems (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2000*0.005"
+   }
+  },
+  {
+   "id": "CMP-B1-0021",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-B1",
+   "topic": "Overview of computing systems",
+   "subtopic": "Computer hardware",
+   "question": "A solid state drive starts a computer faster than a hard disk drive of the same size mainly because it",
+   "options": {
+    "A": "loses its contents when power is off",
+    "B": "holds more data for each naira",
+    "C": "is a part of the CPU",
+    "D": "has no moving parts to wait for"
+   },
+   "correct_answer": "D",
+   "explanation": "A hard disk must turn and move its head to reach the data. A solid state drive reads its chips directly. It keeps data without power, although it usually costs more per gigabyte.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Compare storage devices",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Overview of Computing Systems (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-B1-0022",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-B1",
+   "topic": "Overview of computing systems",
+   "subtopic": "Computer hardware",
+   "question": "Cache memory makes a computer faster because it",
+   "options": {
+    "A": "stores files after the power is off",
+    "B": "keeps often-used data close to the CPU",
+    "C": "adds more space to the hard disk",
+    "D": "changes programs into machine code"
+   },
+   "correct_answer": "B",
+   "explanation": "The CPU is much quicker than RAM and would have to wait. The small, very fast cache holds the instructions and data that are needed again and again.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the use of cache memory",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Overview of Computing Systems (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-B1-0023",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-B1",
+   "topic": "Overview of computing systems",
+   "subtopic": "Systems software",
+   "question": "While a document is being printed, a user goes on typing another. The operating system puts the print jobs in a queue on the disk. This is called",
+   "options": {
+    "A": "spooling",
+    "B": "booting",
+    "C": "compiling",
+    "D": "defragmentation"
+   },
+   "correct_answer": "A",
+   "explanation": "A printer is slow, so the jobs wait in the queue and the processor is free for other work. Defragmentation puts the parts of files together on a disk.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a function of an operating system",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Overview of Computing Systems (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-B1-0024",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-B1",
+   "topic": "Overview of computing systems",
+   "subtopic": "Systems software",
+   "question": "Which of these programs belongs to a different class of software from the other three?",
+   "options": {
+    "A": "Disk defragmenter",
+    "B": "Antivirus program",
+    "C": "Spreadsheet",
+    "D": "File compressor"
+   },
+   "correct_answer": "C",
+   "explanation": "A spreadsheet is application software, used for the user's own work. The others are utilities, which look after the computer system.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Classify software",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Overview of Computing Systems (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-B2-0011",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-B2",
+   "topic": "Data and information",
+   "subtopic": "Number bases",
+   "question": "What is the decimal value of the octal number 257?",
+   "options": {
+    "A": "111",
+    "B": "599",
+    "C": "201",
+    "D": "175"
+   },
+   "correct_answer": "D",
+   "explanation": "2 × 64 + 5 × 8 + 7 = 128 + 40 + 7 = 175. The place values of base 8 are 64, 8 and 1. Using base 16 gives the wrong 599.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Convert from octal to decimal",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Data and Information (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "base(257,8)"
+   }
+  },
+  {
+   "id": "CMP-B2-0012",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-B2",
+   "topic": "Data and information",
+   "subtopic": "Number bases",
+   "question": "The binary number 101110011 written in octal is",
+   "options": {
+    "A": "173",
+    "B": "371",
+    "C": "653",
+    "D": "563"
+   },
+   "correct_answer": "D",
+   "explanation": "Group the digits in threes from the right: 101, 110, 011. These are 5, 6 and 3. The hexadecimal form, from groups of four, is 173.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Convert from binary to octal",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Data and Information (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-B2-0013",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-B2",
+   "topic": "Data and information",
+   "subtopic": "Number bases",
+   "question": "What is the result of the binary subtraction 11001 - 1110?",
+   "options": {
+    "A": "1011",
+    "B": "1101",
+    "C": "111",
+    "D": "1001"
+   },
+   "correct_answer": "A",
+   "explanation": "In decimal this is 25 - 14 = 11, and 11 in binary is 1011. Changing to decimal is a quick way to check the borrowing.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Subtract binary numbers",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Data and Information (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-B2-0014",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-B2",
+   "topic": "Data and information",
+   "subtopic": "Data representation",
+   "question": "In 8-bit two's complement, the number -5 is written as",
+   "options": {
+    "A": "11111011",
+    "B": "10000101",
+    "C": "11111010",
+    "D": "00000101"
+   },
+   "correct_answer": "A",
+   "explanation": "+5 is 00000101. Changing every bit gives 11111010, and adding 1 gives 11111011. The form 10000101 is sign and magnitude.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Work with signed binary numbers",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Data and Information (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-B2-0015",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-B2",
+   "topic": "Data and information",
+   "subtopic": "Data representation",
+   "question": "What is the largest whole number that can be stored in one byte as an unsigned integer?",
+   "options": {
+    "A": "256",
+    "B": "255",
+    "C": "127",
+    "D": "511"
+   },
+   "correct_answer": "B",
+   "explanation": "Eight bits give 2⁸ = 256 different patterns, but the first of them stands for 0, so the largest number is 255. The value 127 is the limit when one bit shows the sign.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Find the range of an unsigned integer",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Data and Information (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-B2-0016",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-B2",
+   "topic": "Data and information",
+   "subtopic": "Data representation",
+   "question": "Sound is recorded with 8,000 samples a second, and each sample uses 16 bits. How many bytes are needed for one minute of sound on one channel?",
+   "options": {
+    "A": "7,680,000",
+    "B": "128,000",
+    "C": "960,000",
+    "D": "480,000"
+   },
+   "correct_answer": "C",
+   "explanation": "16 bits are 2 bytes, so each second needs 16,000 bytes, and 60 seconds need 960,000. Forgetting to change bits to bytes gives 7,680,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the size of a sound file",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Data and Information (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "8000*16/8*60"
+   }
+  },
+  {
+   "id": "CMP-B2-0017",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-B2",
+   "topic": "Data and information",
+   "subtopic": "Data processing",
+   "question": "Which order of steps is followed when a school produces its results by computer?",
+   "options": {
+    "A": "Processing, collection, output, input, storage",
+    "B": "Collection, input, processing, output, storage",
+    "C": "Input, output, collection, processing, storage",
+    "D": "Output, processing, input, collection, storage"
+   },
+   "correct_answer": "B",
+   "explanation": "The marks must be collected and typed in before totals can be worked out. The reports are then produced, and the records are kept for later use.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Put the stages of data processing in order",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Data and Information (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-B2-0018",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-B2",
+   "topic": "Data and information",
+   "subtopic": "Data processing",
+   "question": "A program refuses an age of 430 but accepts 34 when the clerk should have typed 43. The mistake was not found because a range check can only",
+   "options": {
+    "A": "compare the entry with the paper form",
+    "B": "correct spelling mistakes",
+    "C": "reject values that are not reasonable",
+    "D": "check that the clerk is allowed in"
+   },
+   "correct_answer": "C",
+   "explanation": "This is validation. Finding 34 in place of 43 needs verification, such as typing the data twice or reading it against the form.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish between verification and validation",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Data and Information (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-C1-0005",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-C1",
+   "topic": "Word processing package",
+   "subtopic": "Word processing",
+   "question": "The first line of every paragraph in a long report must be moved in by 1 cm, and later perhaps by 2 cm. The best method is to",
+   "options": {
+    "A": "press the space bar before each line",
+    "B": "type a full stop at the start",
+    "C": "insert a table for each paragraph",
+    "D": "change the paragraph style"
+   },
+   "correct_answer": "D",
+   "explanation": "A change to the style alters every paragraph at once. Spaces have to be put in and taken out by hand and do not give an exact distance.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Choose a word processing feature",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Word Processing package (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-C1-0006",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-C1",
+   "topic": "Word processing package",
+   "subtopic": "Word processing",
+   "question": "Which text would be placed in a header and not in a footnote?",
+   "options": {
+    "A": "The source of one quotation",
+    "B": "The meaning of one difficult word",
+    "C": "The chapter title on every page",
+    "D": "A comment on a single table"
+   },
+   "correct_answer": "C",
+   "explanation": "A header repeats at the top of every page. A footnote is linked to one point in the text and appears at the foot of that page only.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish between header and footnote",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Word Processing package (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-C2-0008",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-C2",
+   "topic": "Spreadsheet package",
+   "subtopic": "Spreadsheet formulas",
+   "question": "Cell B5 contains the formula =SUM(B1:B4). A new row is inserted between rows 2 and 3. The formula, which is now in cell B6, reads",
+   "options": {
+    "A": "=SUM(B1:B4)",
+    "B": "=SUM(B2:B5)",
+    "C": "=SUM(B1:B6)",
+    "D": "=SUM(B1:B5)"
+   },
+   "correct_answer": "D",
+   "explanation": "The rows below the new one move down, so the end of the range, B4, becomes B5, and the new cell is counted. A range that went on to B6 would include the cell with the formula itself.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Predict how a range changes",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Spreadsheet package (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-C2-0009",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-C2",
+   "topic": "Spreadsheet package",
+   "subtopic": "Spreadsheet formulas",
+   "question": "Cells A1 to A6 hold 40, 55, 62, 38, 71 and 55. What is displayed by the formula =COUNTIF(A1:A6,\">=55\")?",
+   "options": {
+    "A": "243",
+    "B": "2",
+    "C": "4",
+    "D": "3"
+   },
+   "correct_answer": "C",
+   "explanation": "The function counts the cells that satisfy the condition: 55, 62, 71 and 55. It does not add them, which SUMIF would do to give 243.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Use a counting function",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Spreadsheet package (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-C2-0010",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-C2",
+   "topic": "Spreadsheet package",
+   "subtopic": "Spreadsheet charts",
+   "question": "A clinic wants to show how the number of malaria cases rose and fell over 24 months. The best type of chart is a",
+   "options": {
+    "A": "pie chart",
+    "B": "doughnut chart",
+    "C": "line chart",
+    "D": "single stacked bar"
+   },
+   "correct_answer": "C",
+   "explanation": "A line chart shows change over time clearly. A pie or doughnut chart shows the parts of one whole at one time.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Choose a chart",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Spreadsheet package (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-C3-0006",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-C3",
+   "topic": "Database package",
+   "subtopic": "Database design",
+   "question": "In a school database, each class has many students, but each student belongs to one class. The relationship from CLASS to STUDENT is",
+   "options": {
+    "A": "one-to-one",
+    "B": "many-to-many",
+    "C": "one-to-many",
+    "D": "none-to-one"
+   },
+   "correct_answer": "C",
+   "explanation": "One record in CLASS is linked to many in STUDENT. If a student could take several subjects and each subject had many students, that relationship would be many-to-many.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a relationship",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Database package (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-C3-0007",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-C3",
+   "topic": "Database package",
+   "subtopic": "Database queries",
+   "question": "A table of goods has these prices: pen 100, book 500, bag 4,000, ruler 150, shoe 4,000. A query sorts them by price from the highest, and then by name in alphabetical order. Which record comes second?",
+   "options": {
+    "A": "Bag",
+    "B": "Book",
+    "C": "Ruler",
+    "D": "Shoe"
+   },
+   "correct_answer": "D",
+   "explanation": "Bag and shoe have the same highest price, so the names decide: bag is first and shoe second. The second sort key is used only when the first is equal.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Predict the result of a query",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Database package (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-C4-0003",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-C4",
+   "topic": "Graphics package",
+   "subtopic": "Graphics",
+   "question": "In a picture, each pixel is stored in 8 bits. How many different colours can it show?",
+   "options": {
+    "A": "8",
+    "B": "64",
+    "C": "16",
+    "D": "256"
+   },
+   "correct_answer": "D",
+   "explanation": "Each extra bit doubles the number of patterns, so 8 bits give 2⁸ = 256. A picture of 24 bits per pixel can show more than 16 million colours.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the number of colours",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Graphics Package (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2**8"
+   }
+  },
+  {
+   "id": "CMP-C5-0003",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-C5",
+   "topic": "Presentation package",
+   "subtopic": "Presentation",
+   "question": "Which slide is most likely to help an audience in a large hall?",
+   "options": {
+    "A": "A few key points in large type",
+    "B": "A full page of text in small type",
+    "C": "Yellow words on a white background",
+    "D": "Six different animations on one line"
+   },
+   "correct_answer": "A",
+   "explanation": "People cannot read much while they listen. Small type, poor contrast and too much movement take attention from the speaker.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge the design of a slide",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Presentation Package (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-C6-0003",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-C6",
+   "topic": "Web design package",
+   "subtopic": "Web design",
+   "question": "A web page contains the code for an ordered list with three items. When it is opened in a browser, the items appear",
+   "options": {
+    "A": "with round bullets",
+    "B": "with the numbers 1, 2 and 3",
+    "C": "in one line without any marks",
+    "D": "as three separate web pages"
+   },
+   "correct_answer": "B",
+   "explanation": "The tag for an ordered list is ol, and the browser numbers the items. The tag ul gives an unordered list with bullets.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Predict the result of HTML code",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Web Design Package (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-C6-0004",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-C6",
+   "topic": "Web design package",
+   "subtopic": "Web design",
+   "question": "A website of 60 pages keeps its colours and fonts in one CSS file. The chief advantage is that",
+   "options": {
+    "A": "one change alters the look of every page",
+    "B": "the pages need no HTML",
+    "C": "visitors cannot copy the text",
+    "D": "the site works without a server"
+   },
+   "correct_answer": "A",
+   "explanation": "The content stays in the HTML of each page, and the style is kept in one place. This saves time and keeps the pages alike.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the use of CSS",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Web Design Package (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-D1-0005",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-D1",
+   "topic": "Concept of computer files",
+   "subtopic": "Computer files",
+   "question": "In a file of students, the letters \"Ada\" are part of the entry for one student's first name. \"First name\" is best described as a",
+   "options": {
+    "A": "record",
+    "B": "field",
+    "C": "file",
+    "D": "character"
+   },
+   "correct_answer": "B",
+   "explanation": "A field is one kind of fact kept for every student. All the fields of one student form a record, and all the records form the file.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate the terms used for files",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Concept of Computer Files (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-D1-0006",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-D1",
+   "topic": "Concept of computer files",
+   "subtopic": "File organization",
+   "question": "A company prepares the pay of all its 5,000 workers once a month from one file. The most suitable file organization is",
+   "options": {
+    "A": "sequential",
+    "B": "random with hashing",
+    "C": "a list kept on paper",
+    "D": "unsorted with no key"
+   },
+   "correct_answer": "A",
+   "explanation": "Every record is needed in each run, so reading them in order wastes no time. Direct access is better when only a few records are wanted at once.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Choose a file organization",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Concept of Computer Files (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-D2-0004",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-D2",
+   "topic": "Handling computer files",
+   "subtopic": "File handling",
+   "question": "A school makes a full backup of 24 GB each Sunday and copies only the changes, 1.5 GB a day, on the other six days. How much space is needed for four weeks of backups?",
+   "options": {
+    "A": "96 GB",
+    "B": "102 GB",
+    "C": "168 GB",
+    "D": "132 GB"
+   },
+   "correct_answer": "D",
+   "explanation": "Each week needs 24 + 6 × 1.5 = 33 GB, and four weeks need 132 GB. A full backup every day would take 672 GB.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate storage for a backup",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Handling Computer Files (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "4*(24+6*1.5)"
+   }
+  },
+  {
+   "id": "CMP-D2-0005",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-D2",
+   "topic": "Handling computer files",
+   "subtopic": "File handling",
+   "question": "A file named \"songs.zip\" of 40 MB becomes 52 MB after it is opened with a utility. This shows that the file was",
+   "options": {
+    "A": "encrypted by a virus",
+    "B": "corrupted",
+    "C": "deleted",
+    "D": "compressed"
+   },
+   "correct_answer": "D",
+   "explanation": "Compression stores data in fewer bytes and allows several files to be sent as one. The full size returns when the file is extracted.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a file extension",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Handling Computer Files (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-E1-0003",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-E1",
+   "topic": "Booting and shutting down",
+   "subtopic": "Booting",
+   "question": "A cold boot differs from a warm boot because in a cold boot the computer",
+   "options": {
+    "A": "keeps all the open programs in memory",
+    "B": "starts from the state of having no power",
+    "C": "does not load the operating system",
+    "D": "starts only in a cool room"
+   },
+   "correct_answer": "B",
+   "explanation": "The power-on self-test checks the hardware after the power comes on. A warm boot restarts a machine that is already on, and it also reloads the operating system.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish between types of booting",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Booting and shutting down process (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-E2-0004",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-E2",
+   "topic": "Computer maintenance",
+   "subtopic": "Computer maintenance",
+   "question": "A computer gives three beeps when it is switched on and shows nothing on the screen. The fans turn normally. The first thing to check is whether the",
+   "options": {
+    "A": "memory modules are properly fitted",
+    "B": "mouse needs a new battery",
+    "C": "printer has paper",
+    "D": "internet connection is working"
+   },
+   "correct_answer": "A",
+   "explanation": "Beeps before anything is displayed come from the power-on self-test and usually point to memory or the video card. The other items do not stop a computer from starting.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Diagnose a fault",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Computer Maintenance (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-E3-0002",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-E3",
+   "topic": "Computer room management",
+   "subtopic": "Computer room management",
+   "question": "Water must not be used on a fire in a computer that is still connected to the mains because water",
+   "options": {
+    "A": "conducts electricity",
+    "B": "burns at a high temperature",
+    "C": "turns plastic into metal",
+    "D": "makes no difference to any fire"
+   },
+   "correct_answer": "A",
+   "explanation": "A person holding the bucket or hose may be killed by a shock. The supply should be switched off and a carbon(IV) oxide extinguisher used.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain a safety measure",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Computer Room Management (PDF page 11)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-F1-0004",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-F1",
+   "topic": "Communication systems and applications of ICT",
+   "subtopic": "Communication systems",
+   "question": "A photograph of 6 megabytes is sent at 4 megabits per second. If nothing else uses the line, how many seconds does it take?",
+   "options": {
+    "A": "1.5",
+    "B": "24",
+    "C": "3",
+    "D": "12"
+   },
+   "correct_answer": "D",
+   "explanation": "6 megabytes are 6 × 8 = 48 megabits, and 48 ÷ 4 = 12 seconds. Dividing 6 by 4 mixes bytes with bits.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a transfer time",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Communication Systems (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "6*8/4"
+   }
+  },
+  {
+   "id": "CMP-F2-0006",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-F2",
+   "topic": "Networking",
+   "subtopic": "Networking",
+   "question": "In a ring network, each computer passes data on to the next in one direction. The chief weakness is that",
+   "options": {
+    "A": "one broken computer can stop the whole ring",
+    "B": "every computer needs a cable to all the others",
+    "C": "a central switch must be bought",
+    "D": "data can never reach the sender"
+   },
+   "correct_answer": "A",
+   "explanation": "The path is broken at the point of failure. In a star network, only the computer whose cable fails is cut off.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare network topologies",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Networking (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-F2-0007",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-F2",
+   "topic": "Networking",
+   "subtopic": "Networking",
+   "question": "In a client-server network, unlike a peer-to-peer one,",
+   "options": {
+    "A": "every computer has the same duties",
+    "B": "no cable or radio link is needed",
+    "C": "files and users are managed from a central computer",
+    "D": "the network can have only two computers"
+   },
+   "correct_answer": "C",
+   "explanation": "The server provides services that clients ask for. Peer-to-peer is cheaper for a few computers, but security and backup are left to each user.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish between network models",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Networking (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-F2-0008",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-F2",
+   "topic": "Networking",
+   "subtopic": "Networking",
+   "question": "In an IPv4 address there are 32 bits. If the first 24 bits show the network, how many different patterns are possible for the part that shows the computer?",
+   "options": {
+    "A": "24",
+    "B": "32",
+    "C": "128",
+    "D": "256"
+   },
+   "correct_answer": "D",
+   "explanation": "The part for the computer has 32 - 24 = 8 bits, which give 2⁸ = 256 patterns. Two of them are normally kept for special use, which leaves 254 for machines.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Count the addresses in a network",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Networking (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2**(32-24)"
+   }
+  },
+  {
+   "id": "CMP-F3-0006",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-F3",
+   "topic": "World Wide Web, internet and e-mail",
+   "subtopic": "Internet",
+   "question": "When a user types a web address, a DNS server is needed in order to",
+   "options": {
+    "A": "check the spelling of the page",
+    "B": "store the user's password",
+    "C": "find the IP address that matches the name",
+    "D": "change the page into another language"
+   },
+   "correct_answer": "C",
+   "explanation": "Computers find each other by number, while people remember names more easily. The DNS works like a telephone directory.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the work of the domain name system",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: World Wide Web (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-F3-0007",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-F3",
+   "topic": "World Wide Web, internet and e-mail",
+   "subtopic": "Internet",
+   "question": "Which statement about the internet and the World Wide Web is correct?",
+   "options": {
+    "A": "The Web is one service that runs on the internet",
+    "B": "The internet is one page of the Web",
+    "C": "The two names mean the same thing",
+    "D": "The Web existed before the internet"
+   },
+   "correct_answer": "A",
+   "explanation": "The internet is the worldwide network of cables, routers and rules. E-mail and file transfer also run on it. The Web of linked pages began about 1990.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish between the internet and the World Wide Web",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: World Wide Web (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-F4-0004",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-F4",
+   "topic": "Cables and connectors",
+   "subtopic": "Cables and connectors",
+   "question": "A teacher wants to send sound and high-quality pictures from a laptop to a projector through one cable. The best port to use is",
+   "options": {
+    "A": "VGA",
+    "B": "RJ-11",
+    "C": "PS/2",
+    "D": "HDMI"
+   },
+   "correct_answer": "D",
+   "explanation": "VGA carries pictures only. RJ-11 is for telephone lines, and PS/2 was used for old keyboards and mice.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a port to its use",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Cables and Connectors (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-G1-0004",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-G1",
+   "topic": "Programming languages",
+   "subtopic": "Programming languages",
+   "question": "Which language lets a user write \"SELECT name FROM students WHERE score > 70\" and leave the method of searching to the computer?",
+   "options": {
+    "A": "Machine language",
+    "B": "A fourth generation language",
+    "C": "Assembly language",
+    "D": "A second generation language"
+   },
+   "correct_answer": "B",
+   "explanation": "The user says what is wanted and not how to find it. SQL is an example. In a third generation language, such as BASIC, the steps have to be written.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Order the generations of languages",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Programming Language (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-G2-0007",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-G2",
+   "topic": "High level languages and BASIC",
+   "subtopic": "BASIC programs",
+   "question": "How many times is \"X\" printed by this BASIC program? 10 FOR I = 1 TO 3, 20 FOR J = 1 TO I, 30 PRINT \"X\", 40 NEXT J, 50 NEXT I",
+   "options": {
+    "A": "6",
+    "B": "9",
+    "C": "3",
+    "D": "4"
+   },
+   "correct_answer": "A",
+   "explanation": "The inner loop runs once when I is 1, twice when it is 2 and three times when it is 3: 1 + 2 + 3 = 6. It would be 9 if J always went up to 3.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Trace a nested loop",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: High Level Languages (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1+2+3"
+   }
+  },
+  {
+   "id": "CMP-G2-0008",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-G2",
+   "topic": "High level languages and BASIC",
+   "subtopic": "BASIC programs",
+   "question": "What is printed by the BASIC statement PRINT INT(17 / 5) + SQR(16)?",
+   "options": {
+    "A": "7.4",
+    "B": "7",
+    "C": "19",
+    "D": "8"
+   },
+   "correct_answer": "B",
+   "explanation": "INT(3.4) gives 3, the whole number not greater than 3.4, and SQR(16) gives 4. The sum is 7.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Use BASIC functions",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: High Level Languages (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-G2-0009",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-G2",
+   "topic": "High level languages and BASIC",
+   "subtopic": "BASIC programs",
+   "question": "What is printed by this BASIC program? 10 LET N = 1, 20 LET N = N * 3, 30 IF N < 50 THEN GOTO 20, 40 PRINT N",
+   "options": {
+    "A": "27",
+    "B": "50",
+    "C": "81",
+    "D": "243"
+   },
+   "correct_answer": "C",
+   "explanation": "N becomes 3, 9, 27 and 81. At 27 the condition is still true, so the program goes back once more. At 81 it is false, and 81 is printed.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Trace a loop with a condition",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: High Level Languages (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "3**4"
+   }
+  },
+  {
+   "id": "CMP-G2-0010",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-G2",
+   "topic": "High level languages and BASIC",
+   "subtopic": "BASIC programs",
+   "question": "In standard BASIC, the name of a variable that holds text, such as a person's name, must end with",
+   "options": {
+    "A": "a percent sign",
+    "B": "a dollar sign",
+    "C": "a full stop",
+    "D": "a question mark"
+   },
+   "correct_answer": "B",
+   "explanation": "The dollar sign shows a string variable. In many versions of BASIC, a percent sign shows an integer variable, and a name with no sign at the end holds an ordinary number.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Recognize the name of a string variable",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: High Level Languages (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-G3-0009",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-G3",
+   "topic": "Algorithms, flowcharts and program development",
+   "subtopic": "Algorithms",
+   "question": "An algorithm reads the numbers 7, 12, 5, 20 and 9. It starts with M = 0 and replaces M by each number that is greater than M. How many times is M changed?",
+   "options": {
+    "A": "5",
+    "B": "3",
+    "C": "2",
+    "D": "4"
+   },
+   "correct_answer": "B",
+   "explanation": "M changes to 7, then to 12 and then to 20. The numbers 5 and 9 are smaller than M at the time. The final value is the largest number.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Trace an algorithm with a condition",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Program Development (PDF page 18)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-G3-0010",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-G3",
+   "topic": "Algorithms, flowcharts and program development",
+   "subtopic": "Sorting",
+   "question": "The list 5, 2, 8, 1 is sorted into rising order by bubble sort, which compares neighbours from the left. What is the list after the first full pass?",
+   "options": {
+    "A": "1, 2, 5, 8",
+    "B": "2, 5, 1, 8",
+    "C": "2, 5, 8, 1",
+    "D": "1, 5, 2, 8"
+   },
+   "correct_answer": "B",
+   "explanation": "5 and 2 are exchanged, 5 and 8 stay, and 8 and 1 are exchanged. The largest number has moved to the end. More passes are needed to finish the sort.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Trace a bubble sort",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Program Development (PDF page 18)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-G3-0011",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-G3",
+   "topic": "Algorithms, flowcharts and program development",
+   "subtopic": "Flowcharts",
+   "question": "In a flowchart, the step \"Read the score of a student\" is placed in a",
+   "options": {
+    "A": "rectangle",
+    "B": "parallelogram",
+    "C": "diamond",
+    "D": "circle"
+   },
+   "correct_answer": "B",
+   "explanation": "The parallelogram stands for input and output. A rectangle is for a process, such as adding, and a small circle joins parts of a chart.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Recognize a flowchart symbol",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Program Development (PDF page 18)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-G3-0012",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-G3",
+   "topic": "Algorithms, flowcharts and program development",
+   "subtopic": "Program development",
+   "question": "A programmer types PRNT in place of PRINT, and the program does not run. This is",
+   "options": {
+    "A": "a syntax error",
+    "B": "a logic error",
+    "C": "a run-time error",
+    "D": "an overflow error"
+   },
+   "correct_answer": "A",
+   "explanation": "The rules of the language have been broken, so the translator cannot accept the line. A logic error lets the program run but gives a wrong result.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish between types of error",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Program Development (PDF page 18)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-G3-0013",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-G3",
+   "topic": "Algorithms, flowcharts and program development",
+   "subtopic": "Testing",
+   "question": "A program must accept marks from 0 to 100. Which set of test data checks the limits best?",
+   "options": {
+    "A": "40, 50, 60 and 70",
+    "B": "1, 2, 3 and 4",
+    "C": "-1, 0, 100 and 101",
+    "D": "200, 300, 400 and 500"
+   },
+   "correct_answer": "C",
+   "explanation": "Mistakes such as using > in place of >= appear at the edges. The set has the two last valid values and the two nearest invalid ones.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Choose test data",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Program Development (PDF page 18)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-H1-0004",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-H1",
+   "topic": "Artificial intelligence",
+   "subtopic": "Artificial intelligence",
+   "question": "A program holds the rules used by skilled doctors, asks the user questions and suggests a disease with its reasons. It is best described as",
+   "options": {
+    "A": "a word processor",
+    "B": "a computer virus",
+    "C": "an expert system",
+    "D": "a search engine"
+   },
+   "correct_answer": "C",
+   "explanation": "It has a knowledge base and an inference engine that applies the rules. A search engine finds pages but does not reason about one patient.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish between applications of AI",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Definition of AI (PDF page 19)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-H1-0005",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-H1",
+   "topic": "Artificial intelligence",
+   "subtopic": "Artificial intelligence",
+   "question": "A chatbot gives a student a clear and confident answer with a book title that no library can find. The best conclusion is that the chatbot",
+   "options": {
+    "A": "has access to secret books",
+    "B": "never uses data from the past",
+    "C": "checks every fact before it answers",
+    "D": "can produce false statements that sound true"
+   },
+   "correct_answer": "D",
+   "explanation": "Such programs build likely sentences from patterns in their training data. A user should check important facts in a source that can be trusted.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge a claim about an AI tool",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Definition of AI (PDF page 19)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-H2-0003",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-H2",
+   "topic": "Fundamentals of robotics",
+   "subtopic": "Robotics",
+   "question": "A robot slows down as its sensor shows that it is getting close to a wall. The use of the sensor's signal to change the movement is called",
+   "options": {
+    "A": "feedback control",
+    "B": "data entry",
+    "C": "open-loop control",
+    "D": "manual control"
+   },
+   "correct_answer": "A",
+   "explanation": "The result of the action is measured and used to correct it. In open-loop control, the robot would go on for a fixed time whatever was in front of it.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the use of feedback",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Fundamentals of Robotics (PDF page 19)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-I1-0003",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-I1",
+   "topic": "Ethical issues",
+   "subtopic": "Ethical issues",
+   "question": "A program may be used free for 30 days, after which the user must pay or stop using it. It is",
+   "options": {
+    "A": "shareware",
+    "B": "freeware",
+    "C": "open-source software",
+    "D": "pirated software"
+   },
+   "correct_answer": "A",
+   "explanation": "Freeware costs nothing for as long as it is used. Open-source software also lets people read and change its code.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish between types of software licence",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Ethical issues (PDF page 20)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-I2-0006",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-I2",
+   "topic": "Computer security and cyber risks",
+   "subtopic": "Computer security",
+   "question": "How many different PINs of four digits are possible if each digit may be any of 0 to 9 and digits may be repeated?",
+   "options": {
+    "A": "10,000",
+    "B": "5,040",
+    "C": "9,999",
+    "D": "6,561"
+   },
+   "correct_answer": "A",
+   "explanation": "There are 10 choices in each place, so 10 × 10 × 10 × 10 = 10,000. If no digit could be repeated, there would be 5,040.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the number of PINs",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Computer Security (PDF page 20)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-I2-0007",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-I2",
+   "topic": "Computer security and cyber risks",
+   "subtopic": "Computer security",
+   "question": "A bank asks for a password and then for a code sent to the customer's phone. This is safer than a password alone because a thief would need",
+   "options": {
+    "A": "a longer password only",
+    "B": "two different kinds of proof",
+    "C": "the name of the customer",
+    "D": "a faster computer"
+   },
+   "correct_answer": "B",
+   "explanation": "The password is something that is known, and the phone is something that is held. Stealing one of them is not enough.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain two-factor authentication",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Computer Security (PDF page 20)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-I2-0008",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-I2",
+   "topic": "Computer security and cyber risks",
+   "subtopic": "Computer security",
+   "question": "A program offered as a free game also opens a secret way into the computer for a stranger. It is",
+   "options": {
+    "A": "a worm",
+    "B": "a firewall",
+    "C": "a Trojan horse",
+    "D": "spam"
+   },
+   "correct_answer": "C",
+   "explanation": "It looks useful but hides a harmful purpose. A worm spreads by itself through a network, and spam is unwanted mail.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish between malicious programs",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Computer Security (PDF page 20)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "CMP-I3-0002",
+   "subject": "Computer Studies",
+   "topic_code": "CMP-I3",
+   "topic": "Careers in computing",
+   "subtopic": "Careers in computing",
+   "question": "A hospital wants someone to control who can see its patient records, keep the tables in order and restore them after a fault. It should employ a",
+   "options": {
+    "A": "web designer",
+    "B": "computer engineer",
+    "C": "database administrator",
+    "D": "graphic artist"
+   },
+   "correct_answer": "C",
+   "explanation": "The post is concerned with the storage, safety and speed of a database. A computer engineer designs and repairs hardware.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a career with a duty",
+   "syllabus_reference": "JAMB 2027 Computer Studies syllabus: Potentials for Higher Studies (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

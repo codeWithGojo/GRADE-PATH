@@ -1,0 +1,1585 @@
+{
+ "subject": "Commerce",
+ "batch": 5,
+ "passages": {},
+ "questions": [
+  {
+   "id": "COM-1-0007",
+   "subject": "Commerce",
+   "topic_code": "COM-1",
+   "topic": "Commerce",
+   "subtopic": "Commerce",
+   "question": "A company in Kaduna assembles bicycles, and another firm insures the finished bicycles while they are sent to shops. The insurance firm belongs to",
+   "options": {
+    "A": "commerce",
+    "B": "manufacturing",
+    "C": "extractive industry",
+    "D": "construction"
+   },
+   "correct_answer": "A",
+   "explanation": "Insurance is an aid to trade. It helps goods to reach the buyer but does not change their form.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish commerce from e-commerce and industry",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Commerce (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-1-0008",
+   "subject": "Commerce",
+   "topic_code": "COM-1",
+   "topic": "Commerce",
+   "subtopic": "Commerce",
+   "question": "When good roads and markets reach a village, its farmers begin to grow far more than they eat. The change shows that commerce",
+   "options": {
+    "A": "replaces farming",
+    "B": "encourages greater production",
+    "C": "makes money useless",
+    "D": "lowers the quality of land"
+   },
+   "correct_answer": "B",
+   "explanation": "A farmer has a reason to produce a surplus only if it can be sold. Trade and production therefore grow together.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Judge the effect of commerce on production",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Commerce (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-2-0006",
+   "subject": "Commerce",
+   "topic_code": "COM-2",
+   "topic": "Occupation",
+   "subtopic": "Occupation",
+   "question": "Which of these persons is in a commercial occupation?",
+   "options": {
+    "A": "A bank clerk",
+    "B": "A dentist",
+    "C": "A carpenter",
+    "D": "A fisherman"
+   },
+   "correct_answer": "A",
+   "explanation": "Banking is an aid to trade. The dentist gives a direct service, the carpenter works in construction and the fisherman in extraction.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Classify occupations",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Occupation (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-2-0007",
+   "subject": "Commerce",
+   "topic_code": "COM-2",
+   "topic": "Occupation",
+   "subtopic": "Occupation",
+   "question": "In a coastal village most adults fish, while in an inland village most of them farm. The best explanation is the difference in",
+   "options": {
+    "A": "the age of the people",
+    "B": "natural resources",
+    "C": "the laws of trade",
+    "D": "the number of schools"
+   },
+   "correct_answer": "B",
+   "explanation": "People use what their area offers. Education and wages can later change the pattern.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge the factors in choice of occupation",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Occupation (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-3-0010",
+   "subject": "Commerce",
+   "topic_code": "COM-3",
+   "topic": "Production",
+   "subtopic": "Production",
+   "question": "Aba is known for shoes and garments, and Ilorin for pottery and weaving. This pattern is called",
+   "options": {
+    "A": "division by process",
+    "B": "mass unemployment",
+    "C": "direct production",
+    "D": "territorial specialization"
+   },
+   "correct_answer": "D",
+   "explanation": "Each area uses its own skills and materials and trades with others. Division by process splits one job into several tasks.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish division of labour and specialization by area",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Production (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-3-0011",
+   "subject": "Commerce",
+   "topic_code": "COM-3",
+   "topic": "Production",
+   "subtopic": "Production",
+   "question": "A bakery has fixed costs of ₦120,000 a day, and each loaf costs ₦400 in materials. By how much does the cost of a loaf fall when output rises from 400 to 600 loaves a day?",
+   "options": {
+    "A": "₦100",
+    "B": "₦300",
+    "C": "₦200",
+    "D": "₦500"
+   },
+   "correct_answer": "A",
+   "explanation": "The fixed cost of each loaf falls from 120,000 ÷ 400 = ₦300 to 120,000 ÷ 600 = ₦200. The material cost does not change.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the cost per unit at a larger scale",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Production (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "120000/400-120000/600"
+   }
+  },
+  {
+   "id": "COM-3-0012",
+   "subject": "Commerce",
+   "topic_code": "COM-3",
+   "topic": "Production",
+   "subtopic": "Production",
+   "question": "A farmer uses land that belongs to someone else, money borrowed from a bank and six workers. The payments to these three, in order, are",
+   "options": {
+    "A": "wages, rent, interest",
+    "B": "rent, interest, wages",
+    "C": "interest, profit, rent",
+    "D": "rent, wages, interest"
+   },
+   "correct_answer": "B",
+   "explanation": "Land earns rent, capital earns interest and labour earns wages. What is left for the farmer is profit.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match factors with rewards",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Production (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-4-0023",
+   "subject": "Commerce",
+   "topic_code": "COM-4",
+   "topic": "Trade",
+   "subtopic": "Home trade",
+   "question": "A wholesaler puts loose beans into labelled 2 kg bags for shops. The function performed is",
+   "options": {
+    "A": "granting of credit",
+    "B": "packaging and branding",
+    "C": "market research",
+    "D": "insurance of stock"
+   },
+   "correct_answer": "B",
+   "explanation": "It saves the retailer's time and gives the goods a name. Granting credit would let the shop pay later.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a function of the wholesaler",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Trade (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-4-0024",
+   "subject": "Commerce",
+   "topic_code": "COM-4",
+   "topic": "Trade",
+   "subtopic": "Home trade",
+   "question": "A small corner shop stays in business beside a large supermarket whose prices are lower. The most likely reason is that the corner shop",
+   "options": {
+    "A": "buys more cheaply than the supermarket",
+    "B": "has a wider choice of goods",
+    "C": "spends more on television adverts",
+    "D": "opens late and gives credit to neighbours"
+   },
+   "correct_answer": "D",
+   "explanation": "Nearness, personal service and credit can matter more than price. The supermarket gains from buying in bulk.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Compare a supermarket and a corner shop",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Trade (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-4-0025",
+   "subject": "Commerce",
+   "topic_code": "COM-4",
+   "topic": "Trade",
+   "subtopic": "Foreign trade",
+   "question": "Which of these is an invisible import of Nigeria?",
+   "options": {
+    "A": "Wheat bought from Canada",
+    "B": "Cocoa sold to Holland",
+    "C": "A Nigerian's hotel bill in Ghana",
+    "D": "A foreign ship's payment for port services in Lagos"
+   },
+   "correct_answer": "C",
+   "explanation": "Money leaves Nigeria for a service. Wheat is a visible import, and payments by foreigners in Lagos are invisible exports.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret an invisible item",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Trade (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-4-0026",
+   "subject": "Commerce",
+   "topic_code": "COM-4",
+   "topic": "Trade",
+   "subtopic": "Foreign trade",
+   "question": "Goods have a c.i.f. value of ₦2,000,000. Import duty is 20% and port charges are ₦150,000. If the importer has 500 units and wants a profit of 10% on the total cost, what is the price of each?",
+   "options": {
+    "A": "₦5,100",
+    "B": "₦5,610",
+    "C": "₦5,280",
+    "D": "₦5,250"
+   },
+   "correct_answer": "B",
+   "explanation": "The total cost is 2,000,000 + 400,000 + 150,000 = ₦2,550,000, or ₦5,100 a unit. Adding 10% gives ₦5,610.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate import duty and landed cost",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Trade (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(2000000*1.2+150000)/500*1.1"
+   }
+  },
+  {
+   "id": "COM-4-0027",
+   "subject": "Commerce",
+   "topic_code": "COM-4",
+   "topic": "Trade",
+   "subtopic": "Foreign trade",
+   "question": "An exporter who does not know a foreign buyer prefers payment by documentary letter of credit mainly because",
+   "options": {
+    "A": "a bank promises to pay",
+    "B": "the goods need no insurance",
+    "C": "no documents are used",
+    "D": "the price is always lower"
+   },
+   "correct_answer": "A",
+   "explanation": "The bank pays when the right shipping documents are shown. The exporter depends on the bank and not on the unknown buyer.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the use of a letter of credit",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Trade (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-4-0028",
+   "subject": "Commerce",
+   "topic_code": "COM-4",
+   "topic": "Trade",
+   "subtopic": "Foreign trade",
+   "question": "A foreign firm sells tiles in Nigeria for less than it charges at home in order to drive local makers out. This is called",
+   "options": {
+    "A": "dumping",
+    "B": "entrepôt trade",
+    "C": "counter-trade",
+    "D": "smuggling"
+   },
+   "correct_answer": "A",
+   "explanation": "A special duty can be charged to protect local firms. Smuggling is bringing in goods secretly without paying duty.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish dumping",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Trade (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-5-0018",
+   "subject": "Commerce",
+   "topic_code": "COM-5",
+   "topic": "Purchase and sale of goods",
+   "subtopic": "Purchase and sale",
+   "question": "A shop buys goods with a list price of ₦400,000 at a trade discount of 30% and a cash discount of 5% for prompt payment. It sells them at the list price. How much profit does it make if it pays promptly?",
+   "options": {
+    "A": "₦120,000",
+    "B": "₦140,000",
+    "C": "₦134,000",
+    "D": "₦126,000"
+   },
+   "correct_answer": "C",
+   "explanation": "The invoice is ₦280,000, and 5% off that leaves ₦266,000 to pay. The profit is 400,000 - 266,000 = ₦134,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Order the working of an agreement for discount",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Purchase and Sale of Goods (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "400000-400000*0.7*0.95"
+   }
+  },
+  {
+   "id": "COM-5-0019",
+   "subject": "Commerce",
+   "topic_code": "COM-5",
+   "topic": "Purchase and sale of goods",
+   "subtopic": "Purchase and sale",
+   "question": "A storekeeper signs a paper brought by the driver to show that 50 cartons have arrived in good order. The paper is a",
+   "options": {
+    "A": "delivery note",
+    "B": "price list",
+    "C": "quotation",
+    "D": "statement of account"
+   },
+   "correct_answer": "A",
+   "explanation": "The seller keeps the signed copy as proof. A statement of account lists all dealings of a month and the sum owed.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a delivery note",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Purchase and Sale of Goods (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-5-0020",
+   "subject": "Commerce",
+   "topic_code": "COM-5",
+   "topic": "Purchase and sale of goods",
+   "subtopic": "Purchase and sale",
+   "question": "The letters \"E. & O.E.\" at the foot of an invoice allow the seller to",
+   "options": {
+    "A": "charge interest at once",
+    "B": "correct a mistake later",
+    "C": "refuse to deliver",
+    "D": "take back the goods at any time"
+   },
+   "correct_answer": "B",
+   "explanation": "They stand for \"errors and omissions excepted\". If a sum was wrongly added, the seller is not bound by it.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret e. & o.e.",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Purchase and Sale of Goods (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-5-0021",
+   "subject": "Commerce",
+   "topic_code": "COM-5",
+   "topic": "Purchase and sale of goods",
+   "subtopic": "Purchase and sale",
+   "question": "A buyer has paid more than half of the hire purchase price of a freezer and then loses his job. The best step for him is to",
+   "options": {
+    "A": "sell the freezer to a friend",
+    "B": "hide the freezer and stop paying",
+    "C": "talk to the seller about new terms",
+    "D": "paint it and claim that it is his"
+   },
+   "correct_answer": "C",
+   "explanation": "The freezer still belongs to the seller, so selling it would be wrong in law. The seller often prefers late payments to a returned machine.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge hire purchase from the buyer's side",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Purchase and Sale of Goods (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-6-0031",
+   "subject": "Commerce",
+   "topic_code": "COM-6",
+   "topic": "Aids to trade",
+   "subtopic": "Banking",
+   "question": "Hauwa has ₦2 million that she will not need for a year and wants the highest interest. She should open a",
+   "options": {
+    "A": "current account",
+    "B": "savings account",
+    "C": "fixed deposit account",
+    "D": "domiciliary account for travel"
+   },
+   "correct_answer": "C",
+   "explanation": "The bank can lend the money for the whole period, so it pays more. A current account usually pays no interest.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish types of account",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Aids-to-trade (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-6-0032",
+   "subject": "Commerce",
+   "topic_code": "COM-6",
+   "topic": "Aids to trade",
+   "subtopic": "Banking",
+   "question": "A bank lends ₦500,000 for one year at 18% simple interest but takes the interest at the start. How much cash does the borrower receive?",
+   "options": {
+    "A": "₦590,000",
+    "B": "₦500,000",
+    "C": "₦482,000",
+    "D": "₦410,000"
+   },
+   "correct_answer": "D",
+   "explanation": "The interest of ₦90,000 is taken first, which leaves ₦410,000. The true rate is therefore more than 18%.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the interest on a loan with a discount",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Aids-to-trade (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "500000-0.18*500000"
+   }
+  },
+  {
+   "id": "COM-6-0033",
+   "subject": "Commerce",
+   "topic_code": "COM-6",
+   "topic": "Aids to trade",
+   "subtopic": "Insurance",
+   "question": "An insurance company can pay a large claim from a person who has paid only a few premiums because",
+   "options": {
+    "A": "many other people also pay premiums",
+    "B": "the government pays each claim",
+    "C": "the claimant must return the money",
+    "D": "the company prints money"
+   },
+   "correct_answer": "A",
+   "explanation": "Only a few of the insured suffer a loss in any year. The contributions of all form the pool.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the pooling of risks",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Aids-to-trade (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-6-0034",
+   "subject": "Commerce",
+   "topic_code": "COM-6",
+   "topic": "Aids to trade",
+   "subtopic": "Insurance",
+   "question": "Life cover is called assurance and not insurance chiefly because the event",
+   "options": {
+    "A": "can be prevented by care",
+    "B": "is sure to happen",
+    "C": "never happens to the young",
+    "D": "is caused by the insured"
+   },
+   "correct_answer": "B",
+   "explanation": "Only the time of death is unknown. A fire or theft may never happen at all.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish insurance and assurance",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Aids-to-trade (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-6-0035",
+   "subject": "Commerce",
+   "topic_code": "COM-6",
+   "topic": "Aids to trade",
+   "subtopic": "Insurance",
+   "question": "Goods worth ₦3,000,000 are on a ship with other cargo worth ₦7,000,000, and the ship is worth ₦10,000,000. To save the ship in a storm, cargo worth ₦2,000,000 is thrown into the sea. If the owners share the loss in proportion to value, how much falls on the first goods?",
+   "options": {
+    "A": "₦600,000",
+    "B": "₦2,000,000",
+    "C": "₦300,000",
+    "D": "₦1,000,000"
+   },
+   "correct_answer": "C",
+   "explanation": "The total value is ₦20,000,000, and the first goods are 3/20 of it: 3/20 × 2,000,000 = ₦300,000. This is a general average loss.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a marine loss",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Aids-to-trade (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "3/20*2000000"
+   }
+  },
+  {
+   "id": "COM-6-0036",
+   "subject": "Commerce",
+   "topic_code": "COM-6",
+   "topic": "Aids to trade",
+   "subtopic": "Transport",
+   "question": "A hospital in Yola needs a rare vaccine from Lagos today. The vaccine weighs 2 kg. The best means of transport is air because",
+   "options": {
+    "A": "air freight is the cheapest",
+    "B": "the load is too heavy for a car",
+    "C": "speed matters more than cost",
+    "D": "aircraft stop at each village"
+   },
+   "correct_answer": "C",
+   "explanation": "The small mass makes the high cost per kilogram bearable. Cement or yam would not be sent in this way.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Compare means of transport by cost and time",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Aids-to-trade (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-6-0037",
+   "subject": "Commerce",
+   "topic_code": "COM-6",
+   "topic": "Aids to trade",
+   "subtopic": "Communication",
+   "question": "A manager wants to discuss a plan with branch managers in six states, see their faces and show them charts, without anybody travelling. The best choice is",
+   "options": {
+    "A": "a registered letter",
+    "B": "a video conference",
+    "C": "a notice board",
+    "D": "a telex message"
+   },
+   "correct_answer": "B",
+   "explanation": "People can speak, see and share documents at the same time. It saves the cost and time of travel.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a means of communication",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Aids-to-trade (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-6-0038",
+   "subject": "Commerce",
+   "topic_code": "COM-6",
+   "topic": "Aids to trade",
+   "subtopic": "Warehousing",
+   "question": "The owner of goods in a public warehouse can sell them without moving them by",
+   "options": {
+    "A": "sending a pay-in slip",
+    "B": "burning the receipt",
+    "C": "passing on the warehouse warrant",
+    "D": "changing the lock"
+   },
+   "correct_answer": "C",
+   "explanation": "The warrant is a document of title. Whoever holds it, properly endorsed, can claim the goods.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the use of a dock warrant",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Aids-to-trade (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-6-0039",
+   "subject": "Commerce",
+   "topic_code": "COM-6",
+   "topic": "Aids to trade",
+   "subtopic": "Advertising",
+   "question": "A maker of baby food wants to show mothers all over the country how to prepare it, with movement and sound. The best medium is",
+   "options": {
+    "A": "a classified newspaper advert",
+    "B": "television",
+    "C": "a neon sign",
+    "D": "a trade catalogue"
+   },
+   "correct_answer": "B",
+   "explanation": "Viewers can watch the steps and hear the words. A neon sign can only show a name.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose an advertising medium",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Aids-to-trade (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-7-0018",
+   "subject": "Commerce",
+   "topic_code": "COM-7",
+   "topic": "Business units",
+   "subtopic": "Business units",
+   "question": "A partner in a limited partnership has put in ₦500,000, takes no part in management and is known to be a limited partner. If the firm fails with large debts, this partner can lose",
+   "options": {
+    "A": "all his personal property",
+    "B": "nothing at all",
+    "C": "twice the capital",
+    "D": "only the ₦500,000"
+   },
+   "correct_answer": "D",
+   "explanation": "A limited partner's risk ends with the capital. At least one general partner must have unlimited liability.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the position of a minor partner",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Business Units (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-7-0019",
+   "subject": "Commerce",
+   "topic_code": "COM-7",
+   "topic": "Business units",
+   "subtopic": "Business units",
+   "question": "A public corporation differs from a public limited company because the corporation is",
+   "options": {
+    "A": "owned by its shareholders",
+    "B": "registered as a partnership",
+    "C": "set up by an Act or law",
+    "D": "run only for private profit"
+   },
+   "correct_answer": "C",
+   "explanation": "It is owned by the state, and its powers are stated in the law that creates it. A company is registered under the Companies and Allied Matters Act.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish statutory corporations",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Business Units (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-7-0020",
+   "subject": "Commerce",
+   "topic_code": "COM-7",
+   "topic": "Business units",
+   "subtopic": "Business units",
+   "question": "Company H owns 70% of the shares of company S, and each keeps its own name. Company S is",
+   "options": {
+    "A": "a branch of H",
+    "B": "a partner of H",
+    "C": "a creditor of H",
+    "D": "a subsidiary of H"
+   },
+   "correct_answer": "D",
+   "explanation": "H is the holding company and can choose the directors of S. A branch would have no separate legal existence.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a holding company",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Business Units (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-7-0021",
+   "subject": "Commerce",
+   "topic_code": "COM-7",
+   "topic": "Business units",
+   "subtopic": "Business units",
+   "question": "Two airlines join and then use one booking office and one repair shop in each city. The main gain is",
+   "options": {
+    "A": "higher taxes on each ticket",
+    "B": "more competition for passengers",
+    "C": "the loss of all routes",
+    "D": "lower costs by avoiding duplication"
+   },
+   "correct_answer": "D",
+   "explanation": "The same work was being done twice. Passengers may suffer, however, because there is now less competition.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Judge the advantages of mergers",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Business Units (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-7-0022",
+   "subject": "Commerce",
+   "topic_code": "COM-7",
+   "topic": "Business units",
+   "subtopic": "Business units",
+   "question": "A company cannot pay its debts, and a court orders it to close. The person who sells its assets and pays the creditors is the",
+   "options": {
+    "A": "promoter",
+    "B": "liquidator",
+    "C": "auditor",
+    "D": "underwriter"
+   },
+   "correct_answer": "B",
+   "explanation": "The promoter brings a company into being, and the liquidator brings it to an end. Shareholders are paid only if something is left.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret winding up",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Business Units (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-8-0015",
+   "subject": "Commerce",
+   "topic_code": "COM-8",
+   "topic": "Financing business",
+   "subtopic": "Financing business",
+   "question": "A trader starts a year with a capital of ₦800,000 and makes a net profit of ₦168,000. What percentage return has been earned on the capital?",
+   "options": {
+    "A": "21%",
+    "B": "4.8%",
+    "C": "17.4%",
+    "D": "16.8%"
+   },
+   "correct_answer": "A",
+   "explanation": "168,000 ÷ 800,000 = 21%. The trader can compare this with what the money would have earned in a bank.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the return on capital",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Financing Business (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "168000/800000*100"
+   }
+  },
+  {
+   "id": "COM-8-0016",
+   "subject": "Commerce",
+   "topic_code": "COM-8",
+   "topic": "Financing business",
+   "subtopic": "Financing business",
+   "question": "Of all the kinds of capital of a company, the one that states the greatest amount that it could raise by shares under its registration is the",
+   "options": {
+    "A": "authorized capital",
+    "B": "paid-up capital",
+    "C": "called-up capital",
+    "D": "working capital"
+   },
+   "correct_answer": "A",
+   "explanation": "Less than this may be issued, and less than that may have been paid. Working capital is current assets less current liabilities.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish authorized and paid-up capital",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Financing Business (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-8-0017",
+   "subject": "Commerce",
+   "topic_code": "COM-8",
+   "topic": "Financing business",
+   "subtopic": "Financing business",
+   "question": "A shop gets goods on 1 June, sells them all for cash by 20 June and pays the supplier on 30 June. The shop has used",
+   "options": {
+    "A": "trade credit as short-term finance",
+    "B": "a long-term loan",
+    "C": "share capital",
+    "D": "an overdraft"
+   },
+   "correct_answer": "A",
+   "explanation": "The supplier has in fact financed the stock for a month. The danger comes when goods are not sold in time.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge trade credit",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Financing Business (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-8-0018",
+   "subject": "Commerce",
+   "topic_code": "COM-8",
+   "topic": "Financing business",
+   "subtopic": "Financing business",
+   "question": "A business has current assets of ₦750,000 and current liabilities of ₦300,000. It uses ₦100,000 of its cash to pay creditors and ₦80,000 to buy a machine. What is its working capital now?",
+   "options": {
+    "A": "₦450,000",
+    "B": "₦270,000",
+    "C": "₦350,000",
+    "D": "₦370,000"
+   },
+   "correct_answer": "D",
+   "explanation": "Paying creditors lowers the two sides equally, so it has no effect. Buying the machine lowers current assets: 450,000 - 80,000 = ₦370,000.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a working capital change",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Financing Business (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(750000-100000-80000)-(300000-100000)"
+   }
+  },
+  {
+   "id": "COM-9-0005",
+   "subject": "Commerce",
+   "topic_code": "COM-9",
+   "topic": "Trade associations",
+   "subtopic": "Trade associations",
+   "question": "Workers of a bank form a body to bargain with the owners for better pay. The body is a",
+   "options": {
+    "A": "trade association",
+    "B": "trade union",
+    "C": "chamber of commerce",
+    "D": "consumers' association"
+   },
+   "correct_answer": "B",
+   "explanation": "Its members are workers. A trade association is made up of businesses in the same trade.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish a trade union",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Trade Associations (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-9-0006",
+   "subject": "Commerce",
+   "topic_code": "COM-9",
+   "topic": "Trade associations",
+   "subtopic": "Trade associations",
+   "question": "Many shoppers complain that the scales of a market are false, but each one alone is ignored. The best action is to",
+   "options": {
+    "A": "join in a consumers' association",
+    "B": "buy only at night",
+    "C": "use smaller bags",
+    "D": "pay with old notes"
+   },
+   "correct_answer": "A",
+   "explanation": "A group can test the scales, tell the authorities and warn the public. One voice has little weight.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge the role of consumers' associations",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Trade Associations (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-10-0009",
+   "subject": "Commerce",
+   "topic_code": "COM-10",
+   "topic": "Money",
+   "subtopic": "Money",
+   "question": "A potter wants rice, but the rice farmer does not want pots. The trade fails because of",
+   "options": {
+    "A": "a shortage of money",
+    "B": "the high price of pots",
+    "C": "a lack of transport",
+    "D": "a lack of double coincidence of wants"
+   },
+   "correct_answer": "D",
+   "explanation": "In barter, each side must want what the other offers. Money solves the problem, since everybody accepts it.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a problem of barter",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Money (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-10-0010",
+   "subject": "Commerce",
+   "topic_code": "COM-10",
+   "topic": "Money",
+   "subtopic": "Money",
+   "question": "The exchange rate moves from ₦1,200 to ₦1,500 for one dollar. By how much does the naira cost of a machine priced at 8,000 dollars rise?",
+   "options": {
+    "A": "₦2,400,000",
+    "B": "₦12,000,000",
+    "C": "₦300",
+    "D": "₦9,600,000"
+   },
+   "correct_answer": "A",
+   "explanation": "Each dollar costs ₦300 more, and 8,000 × 300 = ₦2,400,000. The dollar price itself has not changed.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the effect of an exchange rate",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Money (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "8000*(1500-1200)"
+   }
+  },
+  {
+   "id": "COM-11-0012",
+   "subject": "Commerce",
+   "topic_code": "COM-11",
+   "topic": "Stock exchange",
+   "subtopic": "Stock exchange",
+   "question": "A company's profit is just enough to pay the holders of its 8% preference shares. The ordinary shareholders will receive",
+   "options": {
+    "A": "8% as well",
+    "B": "half of the profit",
+    "C": "their capital back",
+    "D": "no dividend that year"
+   },
+   "correct_answer": "D",
+   "explanation": "Preference holders are paid first at a fixed rate. In a very good year, however, ordinary shares may earn far more.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Distinguish preference and ordinary shares in a poor year",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Stock Exchange (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-11-0013",
+   "subject": "Commerce",
+   "topic_code": "COM-11",
+   "topic": "Stock exchange",
+   "subtopic": "Stock exchange",
+   "question": "An investor owns 2,400 shares. The company makes a bonus issue of one new share for every four held, and then pays a dividend of 30 kobo a share. How much dividend does the investor receive?",
+   "options": {
+    "A": "₦720",
+    "B": "₦900",
+    "C": "₦180",
+    "D": "₦3,600"
+   },
+   "correct_answer": "B",
+   "explanation": "The bonus adds 2,400 ÷ 4 = 600 shares, so there are 3,000. The dividend is 3,000 × ₦0.30 = ₦900.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate holdings after a bonus issue",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Stock Exchange (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(2400+2400/4)*0.30"
+   }
+  },
+  {
+   "id": "COM-11-0014",
+   "subject": "Commerce",
+   "topic_code": "COM-11",
+   "topic": "Stock exchange",
+   "subtopic": "Stock exchange",
+   "question": "A teacher in Gusau wants to buy shares that are listed on the exchange. The purchase must be made through",
+   "options": {
+    "A": "a customs agent",
+    "B": "the company's typist",
+    "C": "an auctioneer",
+    "D": "a stockbroker"
+   },
+   "correct_answer": "D",
+   "explanation": "Only licensed dealing members trade on the exchange. The broker charges a commission.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify the function of a broker",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Stock Exchange (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-12-0013",
+   "subject": "Commerce",
+   "topic_code": "COM-12",
+   "topic": "Elements of business management",
+   "subtopic": "Business management",
+   "question": "Managers meet in November to set the sales target for the next year and decide how to reach it. They are",
+   "options": {
+    "A": "controlling",
+    "B": "staffing",
+    "C": "planning",
+    "D": "auditing"
+   },
+   "correct_answer": "C",
+   "explanation": "Planning looks ahead and comes first among the functions. Control compares the results with the plan later.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify the planning function",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Elements of Business Management (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-12-0014",
+   "subject": "Commerce",
+   "topic_code": "COM-12",
+   "topic": "Elements of business management",
+   "subtopic": "Business management",
+   "question": "A fire breaks out in a factory. The manager gives short orders without asking for opinions. This style is",
+   "options": {
+    "A": "autocratic, and suitable here",
+    "B": "democratic, and too slow",
+    "C": "laissez-faire, and dangerous",
+    "D": "bureaucratic, and by letter"
+   },
+   "correct_answer": "A",
+   "explanation": "In an emergency quick orders save lives. In normal times, asking workers for their views usually brings better results.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge a style of leadership",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Elements of Business Management (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-12-0015",
+   "subject": "Commerce",
+   "topic_code": "COM-12",
+   "topic": "Elements of business management",
+   "subtopic": "Business management",
+   "question": "A supervisor is told to finish a job by Friday but may not give orders to the workers who must do it. The principle that is broken is that",
+   "options": {
+    "A": "workers should be paid by the hour",
+    "B": "authority should match responsibility",
+    "C": "each plan should be written",
+    "D": "profit should be shared"
+   },
+   "correct_answer": "B",
+   "explanation": "Nobody can answer fairly for work that he has no power to direct. Delegation must pass on the power as well as the duty.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain authority and responsibility",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Elements of Business Management (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-13-0010",
+   "subject": "Commerce",
+   "topic_code": "COM-13",
+   "topic": "Elements of marketing",
+   "subtopic": "Marketing",
+   "question": "In a town, 60,000 crates of drinks are sold a month. Brand X sells 15,000 of them. If the total market grows by 20% and X sells 21,600, what is its new share?",
+   "options": {
+    "A": "25%",
+    "B": "36%",
+    "C": "30%",
+    "D": "45%"
+   },
+   "correct_answer": "C",
+   "explanation": "The new market is 60,000 × 1.2 = 72,000 crates, and 21,600 ÷ 72,000 = 30%. It was 25% before.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate market share",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Elements of Marketing (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "21600/(60000*1.2)*100"
+   }
+  },
+  {
+   "id": "COM-13-0011",
+   "subject": "Commerce",
+   "topic_code": "COM-13",
+   "topic": "Elements of marketing",
+   "subtopic": "Marketing",
+   "question": "A newspaper writes a story about a company that has given books to schools. The company did not pay for the story. In marketing this is",
+   "options": {
+    "A": "advertising",
+    "B": "personal selling",
+    "C": "publicity",
+    "D": "a sales discount"
+   },
+   "correct_answer": "C",
+   "explanation": "Readers trust it more because it is not paid for, but the company cannot control what is written.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish publicity",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Elements of Marketing (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-13-0012",
+   "subject": "Commerce",
+   "topic_code": "COM-13",
+   "topic": "Elements of marketing",
+   "subtopic": "Marketing",
+   "question": "A phone company offers cheap night calls for students and large data plans for offices. The company is dividing its market mainly by",
+   "options": {
+    "A": "the weather",
+    "B": "the needs of the buyers",
+    "C": "the colour of the phones",
+    "D": "the cost of its masts"
+   },
+   "correct_answer": "B",
+   "explanation": "Each group receives an offer that suits it. A single plan for all would please few of them.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge market segmentation",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Elements of Marketing (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-13-0013",
+   "subject": "Commerce",
+   "topic_code": "COM-13",
+   "topic": "Elements of marketing",
+   "subtopic": "Marketing",
+   "question": "A medicine is sold in brown bottles with a tight cap mainly because the package must",
+   "options": {
+    "A": "make the medicine taste sweet",
+    "B": "raise the tax on it",
+    "C": "hide its name",
+    "D": "protect the contents from light and air"
+   },
+   "correct_answer": "D",
+   "explanation": "Protection is the first duty of a package. It also carries information and helps to sell the goods.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Judge packaging",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Elements of Marketing (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-14-0012",
+   "subject": "Commerce",
+   "topic_code": "COM-14",
+   "topic": "Legal aspects of business",
+   "subtopic": "Legal aspects",
+   "question": "Amina posts a letter offering to sell her shop for ₦5 million \"if you reply by Friday\". Bode replies on the next Monday. Legally",
+   "options": {
+    "A": "there is a contract",
+    "B": "Amina must accept a lower price",
+    "C": "the offer had already ended",
+    "D": "the shop belongs to Bode"
+   },
+   "correct_answer": "C",
+   "explanation": "An offer that has a time limit ends with it. Bode's letter is at most a new offer that Amina may refuse.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge an acceptance",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Legal Aspects of Business (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-14-0013",
+   "subject": "Commerce",
+   "topic_code": "COM-14",
+   "topic": "Legal aspects of business",
+   "subtopic": "Legal aspects",
+   "question": "A car is sold as new, but it is found to have been driven for 60,000 km. The buyer may return it because the seller has broken",
+   "options": {
+    "A": "a minor warranty",
+    "B": "a rule of transport",
+    "C": "the buyer's own promise",
+    "D": "a condition of the contract"
+   },
+   "correct_answer": "D",
+   "explanation": "A condition goes to the root of the contract. Breach of a mere warranty gives a right only to damages.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish condition and warranty",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Legal Aspects of Business (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-14-0014",
+   "subject": "Commerce",
+   "topic_code": "COM-14",
+   "topic": "Legal aspects of business",
+   "subtopic": "Legal aspects",
+   "question": "A musician finds that a shop is selling copies of an album that were made without permission. The right that has been broken is",
+   "options": {
+    "A": "copyright",
+    "B": "patent",
+    "C": "trade mark",
+    "D": "franchise"
+   },
+   "correct_answer": "A",
+   "explanation": "Copyright protects songs, books and films. A patent protects an invention, and a trade mark a name or sign.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret copyright",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Legal Aspects of Business (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-15-0007",
+   "subject": "Commerce",
+   "topic_code": "COM-15",
+   "topic": "Information and communication technology",
+   "subtopic": "ICT",
+   "question": "A buyer gets an e-mail that looks like the bank's and asks for the PIN of a card. The buyer should",
+   "options": {
+    "A": "reply with the PIN",
+    "B": "send half of the PIN",
+    "C": "delete it and call the bank",
+    "D": "forward it to friends with the PIN"
+   },
+   "correct_answer": "C",
+   "explanation": "A real bank never asks for a PIN. The trick is known as phishing.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge the security of online trade",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Information and Communication (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-15-0008",
+   "subject": "Commerce",
+   "topic_code": "COM-15",
+   "topic": "Information and communication technology",
+   "subtopic": "ICT",
+   "question": "Each evening a chain of shops sends its sales figures to the head office computer, which prints a list of the goods that sell fastest. The managers use the list mainly to",
+   "options": {
+    "A": "clean the shops",
+    "B": "draw the company's logo",
+    "C": "train new cashiers",
+    "D": "decide what to buy next"
+   },
+   "correct_answer": "D",
+   "explanation": "Information is of use only when it helps in decisions. Slow goods can be reduced and fast ones ordered in time.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a management information system",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Information and Communication (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-16-0007",
+   "subject": "Commerce",
+   "topic_code": "COM-16",
+   "topic": "Business environment and social responsibility",
+   "subtopic": "Business environment",
+   "question": "People in an area begin to prefer food without sugar for the sake of their health, and a drinks company changes its recipe. The change comes from the",
+   "options": {
+    "A": "legal environment",
+    "B": "physical environment",
+    "C": "political environment",
+    "D": "social environment"
+   },
+   "correct_answer": "D",
+   "explanation": "Tastes, habits and beliefs belong to the social environment. A tax on sugar would be legal or political.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Classify the environment of business",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Business Environment and Social (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "COM-16-0008",
+   "subject": "Commerce",
+   "topic_code": "COM-16",
+   "topic": "Business environment and social responsibility",
+   "subtopic": "Social responsibility",
+   "question": "A factory can save ₦2 million a year by pouring waste into a river from which a village drinks. The responsible choice is to",
+   "options": {
+    "A": "pour it in at night",
+    "B": "ask the village to move",
+    "C": "pay for proper treatment",
+    "D": "pay for an advert about clean water"
+   },
+   "correct_answer": "C",
+   "explanation": "The owners' gain would be the villagers' illness. In the long run, fines and a bad name may cost more than the saving.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge a conflict of interests",
+   "syllabus_reference": "JAMB 2027 Commerce syllabus: Business Environment and Social (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

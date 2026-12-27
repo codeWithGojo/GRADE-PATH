@@ -1,0 +1,1161 @@
+{
+ "subject": "Home Economics",
+ "batch": 2,
+ "passages": {},
+ "questions": [
+  {
+   "id": "HEC-A3-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-A3",
+   "topic": "Interrelationship with other subjects",
+   "subtopic": "Interrelationship with other subjects",
+   "question": "A cook adds a little lemon juice to cut apples to stop them from turning brown. The explanation of this comes from",
+   "options": {
+    "A": "geography",
+    "B": "chemistry",
+    "C": "history",
+    "D": "commerce"
+   },
+   "correct_answer": "B",
+   "explanation": "Browning is caused by an enzyme that acts with oxygen. The acid in lemon juice slows the enzyme. The study of such reactions belongs to chemistry.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate home economics to science",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Interrelationship of Home Economics (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B1-0004",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B1",
+   "topic": "Principles of home management",
+   "subtopic": "Decision-making",
+   "question": "After a family has recognized a problem, the next step in making a decision is to",
+   "options": {
+    "A": "accept responsibility for the result",
+    "B": "look for possible solutions",
+    "C": "carry out the decision",
+    "D": "judge how well the plan worked"
+   },
+   "correct_answer": "B",
+   "explanation": "The usual order is to define the problem, seek alternatives, think through each, choose one and accept the responsibility. A choice made before alternatives are known may be poor.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Put the steps of decision-making in order",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Principles of Home Management (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B1-0005",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B1",
+   "topic": "Principles of home management",
+   "subtopic": "Goals and standards",
+   "question": "\"The kitchen floor must be mopped twice a day until no mark is left on it\" is an example of a",
+   "options": {
+    "A": "value",
+    "B": "goal",
+    "C": "standard",
+    "D": "resource"
+   },
+   "correct_answer": "C",
+   "explanation": "A standard measures how well something should be done. A goal is an aim to be reached, and a value is a belief about what is important.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish between goals, values and standards",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Principles of Home Management (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B2-0004",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B2",
+   "topic": "Resources",
+   "subtopic": "Family budget",
+   "question": "A family with a monthly income of ₦240,000 spends 40% on food, 1/6 on rent, ₦38,000 on transport and ₦30,000 on school needs. How much is left for savings?",
+   "options": {
+    "A": "₦76,000",
+    "B": "₦36,000",
+    "C": "₦66,000",
+    "D": "₦104,000"
+   },
+   "correct_answer": "B",
+   "explanation": "Food takes ₦96,000 and rent ₦40,000. With transport and school needs the total is ₦204,000, so 240,000 - 204,000 = ₦36,000 is left.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate savings from a budget",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Resources (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "240000-0.4*240000-240000/6-38000-30000"
+   }
+  },
+  {
+   "id": "HEC-B2-0005",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B2",
+   "topic": "Resources",
+   "subtopic": "Family income",
+   "question": "A family lives rent-free in its own house and eats vegetables from its garden. These benefits are part of the family's",
+   "options": {
+    "A": "real income",
+    "B": "money income",
+    "C": "fixed expenditure",
+    "D": "credit"
+   },
+   "correct_answer": "A",
+   "explanation": "Real income is all the goods and services that a family enjoys, whether or not cash is received. Without the house and garden, money would have to be spent on them.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish between kinds of family income",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Resources (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B2-0006",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B2",
+   "topic": "Resources",
+   "subtopic": "Energy and time management",
+   "question": "Mama Tayo sits on a high stool to iron and keeps the starch, hanger and basket within reach. This saves mainly",
+   "options": {
+    "A": "electricity",
+    "B": "fabric",
+    "C": "money income",
+    "D": "human energy"
+   },
+   "correct_answer": "D",
+   "explanation": "Sitting and short reaches cut down needless movement and strain. This is work simplification, which saves effort and usually time as well.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply work simplification",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Resources (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B3-0004",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B3",
+   "topic": "Family living",
+   "subtopic": "Family relationships",
+   "question": "A mother sets clear rules, explains the reasons for them and listens to her children's views. Her style of parenting is",
+   "options": {
+    "A": "authoritative",
+    "B": "authoritarian",
+    "C": "permissive",
+    "D": "neglectful"
+   },
+   "correct_answer": "A",
+   "explanation": "It joins firm limits with warmth and discussion. An authoritarian parent demands obedience without reasons, and a permissive one sets few limits.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge a pattern of parenting",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Family Living (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B4-0003",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B4",
+   "topic": "Marriage and reproductive health",
+   "subtopic": "Marriage",
+   "question": "A man may have only one wife while the marriage lasts, and a certificate is issued by a government registry. This is",
+   "options": {
+    "A": "customary marriage",
+    "B": "polygynous marriage",
+    "C": "statutory marriage",
+    "D": "cohabitation"
+   },
+   "correct_answer": "C",
+   "explanation": "Marriage under the Act is monogamous, and to marry another person while it lasts is an offence. Customary law allows a man to have more than one wife.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish between types of marriage",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Marriage and Reproductive Health (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B5-0005",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B5",
+   "topic": "Pregnancy and childbirth",
+   "subtopic": "Pregnancy",
+   "question": "The first day of a woman's last menstrual period was 10 March. By adding nine months and seven days, her baby is expected on about",
+   "options": {
+    "A": "10 December",
+    "B": "3 December",
+    "C": "17 November",
+    "D": "17 December"
+   },
+   "correct_answer": "D",
+   "explanation": "Nine months from 10 March is 10 December, and seven days more give 17 December. The date is only an estimate, and few babies arrive exactly on it.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate an expected date of delivery",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Pregnancy and childbirth (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B5-0006",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B5",
+   "topic": "Pregnancy and childbirth",
+   "subtopic": "Pregnancy",
+   "question": "Folic acid is given to women before and early in pregnancy chiefly to reduce the risk of",
+   "options": {
+    "A": "defects of the baby's spine and brain",
+    "B": "a very large baby",
+    "C": "night blindness in the mother",
+    "D": "tooth decay in the baby"
+   },
+   "correct_answer": "A",
+   "explanation": "The tube from which the brain and spinal cord develop closes within the first month, often before a woman knows that she is pregnant. Green leaves and beans also supply the vitamin.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain a nutrient need in pregnancy",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Pregnancy and childbirth (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B5-0007",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B5",
+   "topic": "Pregnancy and childbirth",
+   "subtopic": "Child development",
+   "question": "A baby can sit without support but cannot yet walk. If the child is developing normally, the most likely age is",
+   "options": {
+    "A": "2 months",
+    "B": "3 months",
+    "C": "24 months",
+    "D": "8 months"
+   },
+   "correct_answer": "D",
+   "explanation": "Most babies sit alone at about 6 to 8 months and walk at about 12 to 15 months. Children differ, so these ages are only a guide.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a child's stage of development",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Pregnancy and childbirth (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B6-0003",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B6",
+   "topic": "Housing the family",
+   "subtopic": "Housing and home decoration",
+   "question": "In a sitting room, a bright painting is hung above a plain sofa so that the eye goes to it first. The painting serves as the",
+   "options": {
+    "A": "background",
+    "B": "transition",
+    "C": "rhythm",
+    "D": "centre of interest"
+   },
+   "correct_answer": "D",
+   "explanation": "The plain sofa does not compete with it, so the painting attracts attention first. This use of emphasis is a principle of good design.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply the principles of design",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Housing the family (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B6-0004",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B6",
+   "topic": "Housing the family",
+   "subtopic": "Flower arrangement",
+   "question": "As a guide, the tallest stem in a vase should be one and a half times the height of the vase. For a vase 24 cm high, the tallest stem should stand above it by about",
+   "options": {
+    "A": "24 cm",
+    "B": "48 cm",
+    "C": "36 cm",
+    "D": "16 cm"
+   },
+   "correct_answer": "C",
+   "explanation": "1.5 × 24 = 36 cm. A much shorter stem makes the vase look too heavy, and a much taller one looks as if it may fall over.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Apply proportion in flower arrangement",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Housing the family (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1.5*24"
+   }
+  },
+  {
+   "id": "HEC-B7-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B7",
+   "topic": "Home surfaces",
+   "subtopic": "Care of the home",
+   "question": "Water with a little vinegar is used to clean a brass tray, but it must be rinsed and dried at once mainly because",
+   "options": {
+    "A": "acid left on the metal attacks it",
+    "B": "vinegar makes brass float",
+    "C": "brass dissolves in clean water",
+    "D": "vinegar leaves oil on the tray"
+   },
+   "correct_answer": "A",
+   "explanation": "The acid removes tarnish quickly, but if it stays on it goes on acting on the metal and leaves marks. Drying also stops new tarnish and water stains.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Choose a cleaning method",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Home surfaces (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B8-0004",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B8",
+   "topic": "Sanitation in the home",
+   "subtopic": "Water purification",
+   "question": "Muddy water is treated with alum before it is filtered because the alum",
+   "options": {
+    "A": "kills all the germs in the water",
+    "B": "adds iron to the water",
+    "C": "turns the mud into salt",
+    "D": "makes fine particles join and settle"
+   },
+   "correct_answer": "D",
+   "explanation": "The larger clumps sink and are easily removed. Alum does not kill germs, so the water must still be boiled or treated with chlorine.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain methods of water purification",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Sanitation in the Home (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B8-0005",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B8",
+   "topic": "Sanitation in the home",
+   "subtopic": "Family health",
+   "question": "Four members of a family who ate from the same pot of stew have vomiting and stomach pains within six hours. The most likely cause is",
+   "options": {
+    "A": "malaria",
+    "B": "food poisoning",
+    "C": "measles",
+    "D": "tuberculosis"
+   },
+   "correct_answer": "B",
+   "explanation": "The short time, the shared food and the stomach signs point to food. Malaria needs a mosquito bite and takes a week or more to show, and the other two spread through the air.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Distinguish between communicable diseases",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Sanitation in the Home (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B9-0004",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B9",
+   "topic": "Consumer education",
+   "subtopic": "Consumer education",
+   "question": "Brand X sells 400 g of milk powder for ₦2,800 and brand Y sells 900 g for ₦5,400. How much is saved on each 100 g by buying brand Y?",
+   "options": {
+    "A": "₦700",
+    "B": "₦600",
+    "C": "₦100",
+    "D": "₦260"
+   },
+   "correct_answer": "C",
+   "explanation": "Brand X costs ₦700 for 100 g and brand Y ₦600, so ₦100 is saved. The larger pack is a better buy only if the milk is used before it spoils.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the better buy",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Consumer Education (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2800/4-5400/9"
+   }
+  },
+  {
+   "id": "HEC-B9-0005",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B9",
+   "topic": "Consumer education",
+   "subtopic": "Consumer rights",
+   "question": "A label on a tin of fish has no expiry date, and the shopkeeper refuses to tell the buyer. The consumer right that is denied is the right to",
+   "options": {
+    "A": "information",
+    "B": "choose",
+    "C": "redress",
+    "D": "a clean environment"
+   },
+   "correct_answer": "A",
+   "explanation": "A buyer needs facts on content, date and use in order to choose wisely and safely. Redress is the right to have a complaint settled after a loss.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply consumer rights",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Consumer Education (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C1-0006",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C1",
+   "topic": "Foods and nutrition",
+   "subtopic": "Energy value of food",
+   "question": "A snack contains 45 g of carbohydrate, 6 g of protein and 12 g of fat. Taking 4 kcal per gram for carbohydrate and protein and 9 kcal per gram for fat, what percentage of its energy comes from fat, to the nearest whole number?",
+   "options": {
+    "A": "19%",
+    "B": "65%",
+    "C": "35%",
+    "D": "53%"
+   },
+   "correct_answer": "C",
+   "explanation": "The energy is 45 × 4 + 6 × 4 + 12 × 9 = 180 + 24 + 108 = 312 kcal. Fat gives 108 ÷ 312 = 35%, although it is only 19% of the mass.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the energy in a meal",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Foods and Nutrition (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "round(108/312*100)"
+   }
+  },
+  {
+   "id": "HEC-C1-0007",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C1",
+   "topic": "Foods and nutrition",
+   "subtopic": "Vitamins",
+   "question": "Carrots cooked with a little oil supply more vitamin A to the body than carrots boiled in water because",
+   "options": {
+    "A": "oil contains vitamin C",
+    "B": "carrots contain no water",
+    "C": "boiling turns carotene into starch",
+    "D": "carotene dissolves in fat"
+   },
+   "correct_answer": "D",
+   "explanation": "Carotene is changed to vitamin A in the body and is absorbed together with fat. Cooking also softens the cell walls and sets more of it free.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain why some vitamins are better taken with fat",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Foods and Nutrition (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C1-0008",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C1",
+   "topic": "Foods and nutrition",
+   "subtopic": "Minerals",
+   "question": "Many people in a mountain village have a swelling at the front of the neck. The best public measure is to",
+   "options": {
+    "A": "give everyone iron tablets",
+    "B": "supply more palm oil",
+    "C": "add iodine to the salt sold there",
+    "D": "boil all drinking water"
+   },
+   "correct_answer": "C",
+   "explanation": "The swelling is goitre, an enlarged thyroid gland caused by a lack of iodine. Soils far from the sea often contain little of it, so salt is a cheap way of supplying it.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate a mineral to a deficiency disease",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Foods and Nutrition (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C1-0009",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C1",
+   "topic": "Foods and nutrition",
+   "subtopic": "Protein quality",
+   "question": "Which single plant food supplies protein of the highest quality, close to that of animal foods?",
+   "options": {
+    "A": "Soya beans",
+    "B": "Cassava",
+    "C": "Yam",
+    "D": "White rice"
+   },
+   "correct_answer": "A",
+   "explanation": "Soya contains all the essential amino acids in useful amounts. Rice lacks enough lysine, and cassava and yam have very little protein of any kind.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge the quality of plant proteins",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Foods and Nutrition (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C2-0004",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C2",
+   "topic": "Meal planning",
+   "subtopic": "Meal planning",
+   "question": "Which supper is most suitable for an elderly man with high blood pressure and few teeth?",
+   "options": {
+    "A": "Dried stockfish with salted crackers",
+    "B": "Fried beef with salted chips",
+    "C": "Soft-cooked beans with vegetables and little salt",
+    "D": "Instant noodles with two seasoning cubes"
+   },
+   "correct_answer": "C",
+   "explanation": "He needs little sodium and food that is easy to chew. The beans give protein and fibre. The other meals are high in salt or hard to eat.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Plan a meal for a special need",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Meal planning (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C2-0005",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C2",
+   "topic": "Meal planning",
+   "subtopic": "Table service",
+   "question": "At a wedding with 300 guests and few waiters, food is set out on long tables and the guests serve themselves. The style is",
+   "options": {
+    "A": "Russian service",
+    "B": "English service",
+    "C": "tray service",
+    "D": "buffet service"
+   },
+   "correct_answer": "D",
+   "explanation": "A buffet needs little space and few servers. In Russian service, waiters serve each guest from a dish, and in English service the host serves at the table.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose a style of meal service",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Meal planning (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C3-0004",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C3",
+   "topic": "Cookers and cooking",
+   "subtopic": "Methods of cooking",
+   "question": "Tough meat from the leg of an old cow is best cooked by",
+   "options": {
+    "A": "stewing slowly in liquid",
+    "B": "grilling for a few minutes",
+    "C": "frying quickly in shallow oil",
+    "D": "roasting at a high heat for a short time"
+   },
+   "correct_answer": "A",
+   "explanation": "Long, gentle, moist heat turns the tough connective tissue into soft gelatine. Quick dry methods make it still harder and suit only tender cuts.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Match a cut of meat to a cooking method",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Cookers and cooking (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C3-0005",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C3",
+   "topic": "Cookers and cooking",
+   "subtopic": "Methods of cooking",
+   "question": "Food cooks much faster in a pressure cooker than in an open pot because",
+   "options": {
+    "A": "steam is cooler than boiling water",
+    "B": "water boils at a higher temperature under pressure",
+    "C": "the food loses all its water",
+    "D": "heat reaches the food only by radiation"
+   },
+   "correct_answer": "B",
+   "explanation": "The trapped steam raises the pressure, and water boils at about 120 °C in place of 100 °C. Food is cooked in about a third of the time and fuel is saved.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain heat transfer in cooking",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Cookers and cooking (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C4-0003",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C4",
+   "topic": "Flours and uses",
+   "subtopic": "Raising agents",
+   "question": "Baking powder can raise a cake without yeast because it contains",
+   "options": {
+    "A": "living cells that feed on sugar",
+    "B": "oil that expands in the oven",
+    "C": "an acid and an alkali that give off gas when wet",
+    "D": "salt that turns into steam"
+   },
+   "correct_answer": "C",
+   "explanation": "The gas is carbon(IV) oxide. A little starch in the tin keeps the powder dry. The mixture should go into the oven soon after it is wetted, before the gas is lost.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the action of a raising agent",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Flours and uses (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C5-0003",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C5",
+   "topic": "Basic mixtures",
+   "subtopic": "Pastry",
+   "question": "Shortcrust pastry comes out hard and tough. The most likely cause is",
+   "options": {
+    "A": "too much fat in the mixture",
+    "B": "too much water and kneading",
+    "C": "a very hot oven at the start",
+    "D": "the use of plain soft flour"
+   },
+   "correct_answer": "B",
+   "explanation": "Water and handling develop the gluten in the flour, which makes the pastry tough. Too much fat has the opposite effect and makes it crumbly.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Diagnose a fault in pastry",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Basic mixtures (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C5-0004",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C5",
+   "topic": "Basic mixtures",
+   "subtopic": "Batters and doughs",
+   "question": "Shortcrust pastry uses flour and fat in the ratio 2 : 1 by mass. If 750 g of the dry mixture is needed, what mass of fat is used?",
+   "options": {
+    "A": "375 g",
+    "B": "500 g",
+    "C": "150 g",
+    "D": "250 g"
+   },
+   "correct_answer": "D",
+   "explanation": "The mixture has 2 + 1 = 3 parts, so fat is 750 ÷ 3 = 250 g and flour 500 g. Taking half of the whole confuses the ratio with a fraction.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate quantities by proportion",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Basic mixtures (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "750/3"
+   }
+  },
+  {
+   "id": "HEC-C6-0003",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C6",
+   "topic": "Scientific methods in foods and nutrition",
+   "subtopic": "Food tests",
+   "question": "A little food is shaken with sodium hydroxide solution, and a few drops of copper(II) tetraoxosulphate(VI) are added. A violet colour shows the presence of",
+   "options": {
+    "A": "protein",
+    "B": "starch",
+    "C": "reducing sugar",
+    "D": "fat"
+   },
+   "correct_answer": "A",
+   "explanation": "This is the biuret test. Starch gives blue-black with iodine, reducing sugars give brick red with Benedict's or Fehling's solution when heated, and fat leaves a clear spot on paper.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a nutrient from a food test",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Scientific methods in Foods (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C7-0002",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C7",
+   "topic": "The kitchen",
+   "subtopic": "Kitchen planning",
+   "question": "A long, narrow kitchen has cupboards and equipment along two facing walls, with a passage between them. The plan is",
+   "options": {
+    "A": "corridor",
+    "B": "L-shaped",
+    "C": "U-shaped",
+    "D": "island"
+   },
+   "correct_answer": "A",
+   "explanation": "It is also called a galley kitchen, and it saves steps in a small space. In an L-shape two walls that meet are used, and in a U-shape three walls.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose a kitchen plan",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: The Kitchen (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C8-0004",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C8",
+   "topic": "Kitchen safety and hygiene",
+   "subtopic": "Food hygiene",
+   "question": "Cooked rice should be cooled quickly and put in a refrigerator, and not left overnight in a warm kitchen, because",
+   "options": {
+    "A": "rice turns into sugar in the cold",
+    "B": "bacteria multiply quickly in warm, moist food",
+    "C": "cold air adds vitamins to the rice",
+    "D": "warm rice gives off a poisonous gas"
+   },
+   "correct_answer": "B",
+   "explanation": "Some spores live through boiling and grow if rice stays warm. They may leave a poison that later heating does not destroy.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain safe storage of cooked food",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Kitchen safety and hygiene (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C9-0003",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C9",
+   "topic": "Food storage and preservation",
+   "subtopic": "Food preservation",
+   "question": "In which pair is the method of preservation correctly matched with the way it works?",
+   "options": {
+    "A": "Freezing: slows the growth of germs",
+    "B": "Drying: adds acid to the food",
+    "C": "Canning: leaves germs alive in fresh air",
+    "D": "Pickling in vinegar: removes all the water"
+   },
+   "correct_answer": "A",
+   "explanation": "Drying takes away the water that germs need, canning kills them by heat and seals out new ones, and vinegar supplies acid. Freezing does not kill them all, so thawed food should be used soon.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Match a preservation method to its principle",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Food Storage and Preservation (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C9-0004",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C9",
+   "topic": "Food storage and preservation",
+   "subtopic": "Food preservation",
+   "question": "Vegetables are dipped in boiling water for a minute or two before they are frozen mainly in order to",
+   "options": {
+    "A": "stop the action of enzymes",
+    "B": "cook them completely",
+    "C": "add minerals to them",
+    "D": "make them freeze more slowly"
+   },
+   "correct_answer": "A",
+   "explanation": "Enzymes go on working slowly even in a freezer and spoil colour, flavour and vitamins. The vegetables are then cooled at once in cold water so that they do not cook.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain blanching",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Food Storage and Preservation (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-D1-0005",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D1",
+   "topic": "Fibre and fabrics",
+   "subtopic": "Fibres and fabrics",
+   "question": "A thread shrinks from a flame, melts and leaves a hard bead that cannot be crushed with the fingers. The fibre is most likely",
+   "options": {
+    "A": "cotton",
+    "B": "wool",
+    "C": "linen",
+    "D": "polyester"
+   },
+   "correct_answer": "D",
+   "explanation": "Synthetic fibres melt because they are plastics. Cotton and linen burn like paper and leave a soft grey ash, and wool smells of burning hair.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a fibre by a burning test",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Fibre and Fabrics (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-D1-0006",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D1",
+   "topic": "Fibre and fabrics",
+   "subtopic": "Fabric construction",
+   "question": "A knitted vest stretches more than a woven shirt of the same fibre because knitted fabric is made of",
+   "options": {
+    "A": "threads crossed at right angles",
+    "B": "loops that can change shape",
+    "C": "fibres glued together",
+    "D": "thicker cotton plants"
+   },
+   "correct_answer": "B",
+   "explanation": "The loops open out when pulled and spring back afterwards. In weaving, warp and weft threads are held almost straight, so the cloth gives little except on the cross.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish between woven and knitted fabrics",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Fibre and Fabrics (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-D2-0004",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D2",
+   "topic": "Sewing equipment and garment construction",
+   "subtopic": "Clothing construction",
+   "question": "A gathered skirt needs a width of twice the waist measurement, with 4 cm added for the seams. For a waist of 68 cm, what width of fabric is needed?",
+   "options": {
+    "A": "136 cm",
+    "B": "144 cm",
+    "C": "140 cm",
+    "D": "72 cm"
+   },
+   "correct_answer": "C",
+   "explanation": "Twice 68 cm is 136 cm. Adding 4 cm for seams gives 140 cm. The fullness is added before the seams, which are not gathered.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the fabric needed",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Sewing equipment and garment (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2*68+4"
+   }
+  },
+  {
+   "id": "HEC-D2-0005",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D2",
+   "topic": "Sewing equipment and garment construction",
+   "subtopic": "Sewing faults",
+   "question": "A sewing machine makes loose loops on the under side of the fabric. The first thing to check is the",
+   "options": {
+    "A": "colour of the thread",
+    "B": "length of the fabric",
+    "C": "height of the sewing table",
+    "D": "tension of the upper thread"
+   },
+   "correct_answer": "D",
+   "explanation": "When the upper tension is too loose, or the thread is not between the tension discs, the lower thread pulls it down into loops. Rethreading the machine often cures the fault.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Diagnose a fault in machine stitching",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Sewing equipment and garment (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-D2-0006",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D2",
+   "topic": "Sewing equipment and garment construction",
+   "subtopic": "Style and figure types",
+   "question": "A short, plump woman wishes to look taller and slimmer. The best choice for her dress is",
+   "options": {
+    "A": "broad horizontal stripes",
+    "B": "large bright flowers",
+    "C": "narrow vertical stripes",
+    "D": "a wide belt in a different colour"
+   },
+   "correct_answer": "C",
+   "explanation": "Lines that run up and down lead the eye along the height. Horizontal lines and contrasting belts cut the figure across and make it look wider.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose a style for a figure type",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Sewing equipment and garment (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-D3-0004",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D3",
+   "topic": "Laundry and care of clothes",
+   "subtopic": "Laundry work",
+   "question": "Soap forms a scum and wastes away in hard water, but a synthetic detergent does not, because the detergent",
+   "options": {
+    "A": "contains no cleaning substance",
+    "B": "does not form insoluble salts with calcium",
+    "C": "removes all water from the clothes",
+    "D": "turns hard water into ice"
+   },
+   "correct_answer": "B",
+   "explanation": "Calcium and magnesium in hard water join with soap to form scum, which can turn clothes grey. Washing soda may be added to soften the water before soap is used.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the use of a laundry agent",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Laundry and care of clothes (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-D3-0005",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D3",
+   "topic": "Laundry and care of clothes",
+   "subtopic": "Care symbols",
+   "question": "A care label on a dress shows a triangle with a cross through it. The dress should not be",
+   "options": {
+    "A": "ironed",
+    "B": "bleached",
+    "C": "washed by hand",
+    "D": "dried in the shade"
+   },
+   "correct_answer": "B",
+   "explanation": "The triangle stands for bleach. A tub stands for washing, an iron for ironing and a square for drying, and a cross through any of them forbids the treatment.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a care label",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Laundry and care of clothes (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

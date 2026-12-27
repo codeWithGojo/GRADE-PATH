@@ -1,0 +1,1583 @@
+{
+ "subject": "Home Economics",
+ "batch": 5,
+ "passages": {},
+ "questions": [
+  {
+   "id": "HEC-A1-0005",
+   "subject": "Home Economics",
+   "topic_code": "HEC-A1",
+   "topic": "Home economics: meaning and importance",
+   "subtopic": "Meaning of home economics",
+   "question": "A class learns to turn worn shirts into cushion covers and shopping bags. The aim of home economics that is best served is",
+   "options": {
+    "A": "preparing pupils for sport",
+    "B": "following each new fashion",
+    "C": "wise use of resources",
+    "D": "buying more for the home"
+   },
+   "correct_answer": "C",
+   "explanation": "Old things are given a new use, which saves money and cuts waste. Skill in sewing is gained at the same time.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret an objective of the subject",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Home Economics (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-A2-0004",
+   "subject": "Home Economics",
+   "topic_code": "HEC-A2",
+   "topic": "Areas and careers in home economics",
+   "subtopic": "Areas and careers",
+   "question": "Mr Danladi visits farmers' families, shows them how to store grain and teaches better feeding. His work is that of",
+   "options": {
+    "A": "a hospital ward attendant",
+    "B": "a textile chemist",
+    "C": "a restaurant cashier",
+    "D": "a home economics extension worker"
+   },
+   "correct_answer": "D",
+   "explanation": "Extension workers carry useful knowledge to people where they live. They teach by showing, not only by talking.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a career with an area",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Careers in Home Economics (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-A3-0005",
+   "subject": "Home Economics",
+   "topic_code": "HEC-A3",
+   "topic": "Interrelationship with other subjects",
+   "subtopic": "Relationship with other subjects",
+   "question": "In choosing colours for a room and in icing a cake attractively, home economics draws mostly on",
+   "options": {
+    "A": "geography",
+    "B": "chemistry",
+    "C": "commerce",
+    "D": "fine art"
+   },
+   "correct_answer": "D",
+   "explanation": "Colour, line, balance and proportion are elements and principles of design. Chemistry helps to explain why the cake rises.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate the subject to art",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Interrelationship of Home Economics (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B1-0010",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B1",
+   "topic": "Principles of home management",
+   "subtopic": "Home management",
+   "question": "A mother lists her tasks for Saturday in order of importance, with the time for each. By noon a visitor has taken up two hours. The best step is to",
+   "options": {
+    "A": "keep to the list and ignore the visitor",
+    "B": "give up all the tasks for the day",
+    "C": "do the least important tasks first",
+    "D": "change the plan and drop minor tasks"
+   },
+   "correct_answer": "D",
+   "explanation": "A good plan is flexible. The list shows at once which tasks can wait until another day.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the use of a time plan",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Principles of Home Management (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B1-0011",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B1",
+   "topic": "Principles of home management",
+   "subtopic": "Home management",
+   "question": "A family decides to move to another town. This decision leads to others about schools, work and housing. The first decision is called",
+   "options": {
+    "A": "a routine decision",
+    "B": "a central decision",
+    "C": "a habit",
+    "D": "a goal conflict"
+   },
+   "correct_answer": "B",
+   "explanation": "Other decisions, known as satellite decisions, depend on it. A routine decision, such as what to buy for soup, is made often and with little thought.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish types of decision",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Principles of Home Management (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B2-0013",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B2",
+   "topic": "Resources",
+   "subtopic": "Family resources",
+   "question": "A 1,200 W iron is used for 5 hours a week. If electricity costs ₦210 for each kilowatt-hour, what is the cost of ironing in four weeks?",
+   "options": {
+    "A": "₦1,260",
+    "B": "₦5,040",
+    "C": "₦50,400",
+    "D": "₦4,200"
+   },
+   "correct_answer": "B",
+   "explanation": "1.2 kW × 5 h × 4 = 24 kWh, and 24 × 210 = ₦5,040. Ironing all the clothes at one time saves the heat used to warm the iron.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the cost of electricity",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Resources (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "1.2*5*4*210"
+   }
+  },
+  {
+   "id": "HEC-B2-0014",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B2",
+   "topic": "Resources",
+   "subtopic": "Family resources",
+   "question": "A family can save only ₦2,000 a week and wants the money to be safe and to grow. The best choice is",
+   "options": {
+    "A": "a box under the bed",
+    "B": "a loan to a stranger",
+    "C": "a savings account in a bank",
+    "D": "a current account without interest"
+   },
+   "correct_answer": "C",
+   "explanation": "The bank keeps the money safe and adds interest, however small. Money in a box can be stolen and loses value as prices rise.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge a method of saving",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Resources (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B2-0015",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B2",
+   "topic": "Resources",
+   "subtopic": "Family resources",
+   "question": "A family wants a gas cooker that costs ₦168,000. It already has ₦42,000 and can save ₦10,500 a month. For how many months must it save?",
+   "options": {
+    "A": "12",
+    "B": "16",
+    "C": "4",
+    "D": "20"
+   },
+   "correct_answer": "A",
+   "explanation": "The sum still needed is 168,000 - 42,000 = ₦126,000, and 126,000 ÷ 10,500 = 12. Leaving out the money already saved would give 16.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate savings needed for a goal",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Resources (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(168000-42000)/10500"
+   }
+  },
+  {
+   "id": "HEC-B3-0009",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B3",
+   "topic": "Family living",
+   "subtopic": "Family living",
+   "question": "A grandmother tells folk stories and teaches a child how to greet elders. The function of the family that is being carried out is",
+   "options": {
+    "A": "socialization",
+    "B": "reproduction",
+    "C": "economic support",
+    "D": "protection from danger"
+   },
+   "correct_answer": "A",
+   "explanation": "The child learns the ways and values of the society. School and friends continue the work later.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a function of the family",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Family Living (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B3-0010",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B3",
+   "topic": "Family living",
+   "subtopic": "Family relationships",
+   "question": "A boy of three begins to wet his bed again after the birth of a baby sister. The parents should mainly",
+   "options": {
+    "A": "give him more attention",
+    "B": "punish him each morning",
+    "C": "send him to live elsewhere",
+    "D": "compare him with the baby"
+   },
+   "correct_answer": "A",
+   "explanation": "He fears that he has lost his place. Letting him help with the baby and giving him time of his own usually ends the problem.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge the handling of sibling jealousy",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Family Living (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B4-0008",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B4",
+   "topic": "Marriage and reproductive health",
+   "subtopic": "Marriage",
+   "question": "The period of engagement differs from courtship because at engagement the couple has",
+   "options": {
+    "A": "begun to share one home",
+    "B": "promised to marry each other",
+    "C": "received a court certificate",
+    "D": "only just met each other"
+   },
+   "correct_answer": "B",
+   "explanation": "During courtship the two people are still finding out whether they suit each other. A marriage certificate comes later.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish engagement from marriage",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Marriage and Reproductive Health (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B4-0009",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B4",
+   "topic": "Marriage and reproductive health",
+   "subtopic": "Reproductive health",
+   "question": "A couple wants to space their children and also to lower the risk of sexually transmitted infections. The method that serves the two aims is",
+   "options": {
+    "A": "the pill",
+    "B": "the calendar method",
+    "C": "an injection of hormones",
+    "D": "the condom"
+   },
+   "correct_answer": "D",
+   "explanation": "A condom is a barrier to sperm and to many germs. Hormones prevent ovulation but give no protection from infections.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the choice of a family planning method",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Marriage and Reproductive Health (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B5-0014",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B5",
+   "topic": "Pregnancy and childbirth",
+   "subtopic": "Pregnancy",
+   "question": "Which sign in the third month of pregnancy means that the woman should see a doctor without delay?",
+   "options": {
+    "A": "Slight sickness in the morning",
+    "B": "Bleeding from the vagina",
+    "C": "Passing urine more often",
+    "D": "Tenderness of the breasts"
+   },
+   "correct_answer": "B",
+   "explanation": "Bleeding may mean a threatened miscarriage. The others are common in early pregnancy and usually pass.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a sign of danger",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Pregnancy and childbirth (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B5-0015",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B5",
+   "topic": "Pregnancy and childbirth",
+   "subtopic": "Childbirth and care",
+   "question": "The stump of a newborn baby's cord should be kept clean and dry, and cow dung must never be put on it, mainly because dung may carry",
+   "options": {
+    "A": "vitamin A",
+    "B": "tetanus germs",
+    "C": "lice eggs",
+    "D": "head cold"
+   },
+   "correct_answer": "B",
+   "explanation": "The spores live in soil and animal waste and enter through the open stump. Vaccination of the mother in pregnancy gives further protection.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the care of the umbilical cord",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Pregnancy and childbirth (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B5-0016",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B5",
+   "topic": "Pregnancy and childbirth",
+   "subtopic": "Child development",
+   "question": "Two children of two years sit side by side, and each builds a separate tower without talking to the other. This is called",
+   "options": {
+    "A": "co-operative play",
+    "B": "parallel play",
+    "C": "solitary reading",
+    "D": "team play"
+   },
+   "correct_answer": "B",
+   "explanation": "It is normal at this age. Playing together with shared rules usually comes later, from about four years.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret types of play",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Pregnancy and childbirth (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B6-0011",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B6",
+   "topic": "Housing the family",
+   "subtopic": "Housing",
+   "question": "A nurse is posted to a new town for eighteen months only. The most sensible housing choice is to",
+   "options": {
+    "A": "build a house",
+    "B": "buy a plot and wait",
+    "C": "rent a small flat",
+    "D": "live in a hotel"
+   },
+   "correct_answer": "C",
+   "explanation": "Building ties up money and takes longer than the stay. A hotel costs too much for many months.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge whether to rent or build",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Housing the family (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B6-0012",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B6",
+   "topic": "Housing the family",
+   "subtopic": "Interior decoration",
+   "question": "A bedroom has cream walls, a brown rug and beige curtains, all of them shades and tints of one colour. The scheme is",
+   "options": {
+    "A": "complementary",
+    "B": "triadic",
+    "C": "contrasting",
+    "D": "monochromatic"
+   },
+   "correct_answer": "D",
+   "explanation": "One colour is used in light and dark forms, which gives a calm effect. Complementary colours lie opposite each other on the colour wheel.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Apply colour schemes",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Housing the family (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B6-0013",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B6",
+   "topic": "Housing the family",
+   "subtopic": "Interior decoration",
+   "question": "A room measures 4.5 m by 4 m. Tiles are sold in boxes that each cover 1.5 m² and cost ₦7,200. What is the cost of the tiles for the floor?",
+   "options": {
+    "A": "₦129,600",
+    "B": "₦57,600",
+    "C": "₦43,200",
+    "D": "₦86,400"
+   },
+   "correct_answer": "D",
+   "explanation": "The floor is 18 m² and needs 18 ÷ 1.5 = 12 boxes, and 12 × 7,200 = ₦86,400. A few extra tiles are usually bought for breakages.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the cost of floor covering",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Housing the family (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "4.5*4/1.5*7200"
+   }
+  },
+  {
+   "id": "HEC-B7-0007",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B7",
+   "topic": "Home surfaces",
+   "subtopic": "Care of surfaces",
+   "question": "An aluminium pot has a dark stain inside. The stain can be removed safely by",
+   "options": {
+    "A": "soaking it in caustic soda",
+    "B": "boiling strong washing soda in it",
+    "C": "boiling water with lemon in it",
+    "D": "leaving bleach in it overnight"
+   },
+   "correct_answer": "C",
+   "explanation": "A weak acid lifts the dark film. Alkalis such as washing soda and caustic soda attack aluminium.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose a cleaning agent for a metal",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Home surfaces (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B7-0008",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B7",
+   "topic": "Home surfaces",
+   "subtopic": "Care of surfaces",
+   "question": "Which task belongs to the special, or seasonal, cleaning of a bedroom and not to the daily one?",
+   "options": {
+    "A": "Making the bed",
+    "B": "Sweeping the floor",
+    "C": "Washing the curtains",
+    "D": "Emptying the waste basket"
+   },
+   "correct_answer": "C",
+   "explanation": "Curtains gather dust slowly and are washed a few times a year. The others must be done each day to keep the room fresh.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Order daily and special cleaning",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Home surfaces (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B8-0010",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B8",
+   "topic": "Sanitation in the home",
+   "subtopic": "Sanitation",
+   "question": "A family has broken glass, tins and used batteries to throw away. The safest method is to",
+   "options": {
+    "A": "send them to a controlled tip",
+    "B": "add them to the compost",
+    "C": "burn them in the yard",
+    "D": "drop them in the gutter"
+   },
+   "correct_answer": "A",
+   "explanation": "They do not rot or burn, and batteries release poisons. Open gutters blocked by refuse cause flooding.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a method of refuse disposal",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Sanitation in the Home (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B8-0011",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B8",
+   "topic": "Sanitation in the home",
+   "subtopic": "Sanitation",
+   "question": "A pit latrine should be dug at least 15 to 30 m from a well and on lower ground mainly in order to",
+   "options": {
+    "A": "make the digging easier",
+    "B": "keep germs out of the water",
+    "C": "hide it from visitors",
+    "D": "save the cost of a roof"
+   },
+   "correct_answer": "B",
+   "explanation": "Liquid from the pit soaks through the soil and could reach the well. Water moves downhill, so the well should be higher.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret the siting of a pit latrine",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Sanitation in the Home (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B9-0010",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B9",
+   "topic": "Consumer education",
+   "subtopic": "Consumer education",
+   "question": "A fan stops working two months after it was bought, and the card that came with it promises free repair within a year. The buyer should first",
+   "options": {
+    "A": "open the fan and try to repair it at home",
+    "B": "throw the fan away and buy a new one",
+    "C": "take the fan, card and receipt to the seller",
+    "D": "report the seller to the police at once"
+   },
+   "correct_answer": "C",
+   "explanation": "Opening the fan usually ends the guarantee. The receipt proves the date of purchase.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the meaning of a guarantee",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Consumer Education (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-B9-0011",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B9",
+   "topic": "Consumer education",
+   "subtopic": "Consumer education",
+   "question": "Shop A sells cloth at ₦2,400 a metre with 15% off. Shop B sells the same cloth at ₦2,100 a metre. How much is saved by buying 6 m from shop A?",
+   "options": {
+    "A": "₦60",
+    "B": "₦1,800",
+    "C": "₦2,160",
+    "D": "₦360"
+   },
+   "correct_answer": "D",
+   "explanation": "Shop A's price after the discount is ₦2,040, which is ₦60 less for each metre. For 6 m the saving is ₦360.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Compare the real cost of two offers",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Consumer Education (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(2100-2400*0.85)*6"
+   }
+  },
+  {
+   "id": "HEC-B9-0012",
+   "subject": "Home Economics",
+   "topic_code": "HEC-B9",
+   "topic": "Consumer education",
+   "subtopic": "Consumer education",
+   "question": "An advert says, \"A famous footballer drinks this malt, so should you.\" The advert mainly appeals to",
+   "options": {
+    "A": "facts about food value",
+    "B": "the price of the drink",
+    "C": "the wish to be like a star",
+    "D": "the law on fair trading"
+   },
+   "correct_answer": "C",
+   "explanation": "It gives no reason that concerns the drink itself. A wise buyer compares the label, the price and the need.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret advertising",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Consumer Education (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C1-0018",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C1",
+   "topic": "Foods and nutrition",
+   "subtopic": "Foods and nutrition",
+   "question": "A woman of 60 has weak bones that break easily. In her younger years, her meals were most probably short of",
+   "options": {
+    "A": "iodine",
+    "B": "calcium",
+    "C": "sodium",
+    "D": "fibre"
+   },
+   "correct_answer": "B",
+   "explanation": "Bones store calcium up to early adult life and lose it slowly later. Milk, small fish eaten with the bones and green leaves supply it.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate a mineral to its function",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Foods and Nutrition (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C1-0019",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C1",
+   "topic": "Foods and nutrition",
+   "subtopic": "Foods and nutrition",
+   "question": "Brown rice is more nourishing than polished white rice mainly because polishing removes",
+   "options": {
+    "A": "the bran and germ",
+    "B": "most of the starch",
+    "C": "the water inside the grain",
+    "D": "the natural sugar"
+   },
+   "correct_answer": "A",
+   "explanation": "The outer layers hold most of the B vitamins, minerals and fibre. The part that remains is nearly pure starch.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the loss of nutrients in milling",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Foods and Nutrition (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C1-0020",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C1",
+   "topic": "Foods and nutrition",
+   "subtopic": "Foods and nutrition",
+   "question": "A child stumbles in dim light, and the eyes are dry. Which food would be of most help?",
+   "options": {
+    "A": "White rice",
+    "B": "Table salt",
+    "C": "Red palm oil",
+    "D": "Groundnut cake"
+   },
+   "correct_answer": "C",
+   "explanation": "The signs point to a lack of vitamin A, which the body makes from carotene. Palm oil that has been bleached loses its carotene.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a deficiency from a sign",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Foods and Nutrition (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C1-0021",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C1",
+   "topic": "Foods and nutrition",
+   "subtopic": "Foods and nutrition",
+   "question": "An adult needs about 0.8 g of protein a day for each kilogram of body mass. A man of 65 kg has eaten 28 g by afternoon. How many more grams does he need that day?",
+   "options": {
+    "A": "24",
+    "B": "52",
+    "C": "37",
+    "D": "80"
+   },
+   "correct_answer": "A",
+   "explanation": "His daily need is 0.8 × 65 = 52 g, and 52 - 28 = 24 g. Growing children need more for each kilogram.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate protein needs",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Foods and Nutrition (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.8*65-28"
+   }
+  },
+  {
+   "id": "HEC-C2-0012",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C2",
+   "topic": "Meal planning",
+   "subtopic": "Meal planning",
+   "question": "A patient has a high fever and little appetite. The best meal plan is",
+   "options": {
+    "A": "one large meal in the evening",
+    "B": "fried meat with much pepper",
+    "C": "no food until the fever ends",
+    "D": "small, frequent, liquid meals"
+   },
+   "correct_answer": "D",
+   "explanation": "Fluids replace the water lost in sweat, and small amounts are easier to take. The body needs food to fight the illness.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Plan for an invalid with fever",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Meal planning (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C2-0013",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C2",
+   "topic": "Meal planning",
+   "subtopic": "Meal planning",
+   "question": "A dinner has cream soup, fish in white sauce, mashed potato and vanilla pudding. The chief fault of the menu is the lack of",
+   "options": {
+    "A": "foods that supply energy",
+    "B": "foods that have been cooked",
+    "C": "contrast in colour and texture",
+    "D": "dishes that contain milk"
+   },
+   "correct_answer": "C",
+   "explanation": "Nearly everything is pale and soft. Carrots, green beans or a crisp salad would improve it.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge variety in a menu",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Meal planning (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C2-0014",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C2",
+   "topic": "Meal planning",
+   "subtopic": "Meal planning",
+   "question": "Soup for 8 people takes ₦3,200 of meat, ₦1,400 of vegetables and ₦600 of oil and seasoning, and ₦2,000 of garri is eaten with it. What is the cost of the meal for each person?",
+   "options": {
+    "A": "₦650",
+    "B": "₦720",
+    "C": "₦7,200",
+    "D": "₦900"
+   },
+   "correct_answer": "D",
+   "explanation": "The total is 3,200 + 1,400 + 600 + 2,000 = ₦7,200, and 7,200 ÷ 8 = ₦900. Leaving out the garri would give ₦650.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the cost of a meal per head",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Meal planning (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(3200+1400+600+2000)/8"
+   }
+  },
+  {
+   "id": "HEC-C3-0011",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C3",
+   "topic": "Cookers and cooking",
+   "subtopic": "Cooking methods",
+   "question": "A piece of meat is browned in fat and then cooked slowly in a covered pan with a little liquid on a bed of vegetables. The method is",
+   "options": {
+    "A": "braising",
+    "B": "poaching",
+    "C": "grilling",
+    "D": "deep frying"
+   },
+   "correct_answer": "A",
+   "explanation": "It joins roasting with stewing. Poaching uses liquid just below boiling point and needs no browning.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge braising",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Cookers and cooking (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C3-0012",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C3",
+   "topic": "Cookers and cooking",
+   "subtopic": "Cooking methods",
+   "question": "Butter is not suitable for deep frying mainly because it",
+   "options": {
+    "A": "contains no energy",
+    "B": "cannot melt in a pan",
+    "C": "burns at a low temperature",
+    "D": "makes food dry"
+   },
+   "correct_answer": "C",
+   "explanation": "It contains milk solids that turn brown and smoke early. Groundnut oil can be heated much more before it smokes.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain the choice of fat for frying",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Cookers and cooking (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C3-0013",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C3",
+   "topic": "Cookers and cooking",
+   "subtopic": "Cookers",
+   "question": "Which practice saves most fuel when beans are cooked?",
+   "options": {
+    "A": "Using a small pot on a wide flame",
+    "B": "Stirring often with the lid off",
+    "C": "Adding cold water every few minutes",
+    "D": "Soaking them and covering the pot"
+   },
+   "correct_answer": "D",
+   "explanation": "Soaked beans soften faster, and a lid keeps in the steam. A flame that spreads beyond the pot only heats the air.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the saving of fuel",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Cookers and cooking (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C4-0008",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C4",
+   "topic": "Flours and uses",
+   "subtopic": "Flours",
+   "question": "Bread made from cassava flour alone does not rise well mainly because the flour",
+   "options": {
+    "A": "has no gluten to hold the gas",
+    "B": "contains too much protein",
+    "C": "kills the yeast at once",
+    "D": "has no starch in it"
+   },
+   "correct_answer": "A",
+   "explanation": "The gas made by the yeast escapes. This is why bakers mix it with wheat flour, which forms an elastic dough.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain why cassava flour alone gives poor bread",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Flours and uses (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C4-0009",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C4",
+   "topic": "Flours and uses",
+   "subtopic": "Flours",
+   "question": "Flour kept for months in an open bag has small moving insects and a musty smell. The insects are most likely",
+   "options": {
+    "A": "bed bugs",
+    "B": "termites",
+    "C": "fleas",
+    "D": "weevils"
+   },
+   "correct_answer": "D",
+   "explanation": "Flour should be kept in a dry, airtight tin, and old flour should not be mixed with new. Musty flour should not be used.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret the storage of flour",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Flours and uses (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C5-0009",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C5",
+   "topic": "Basic mixtures",
+   "subtopic": "Basic mixtures",
+   "question": "A mixture of 100 g of flour, 250 ml of milk and an egg flows easily from a spoon. It is best described as a",
+   "options": {
+    "A": "stiff dough",
+    "B": "soft dough",
+    "C": "thin batter",
+    "D": "shortcrust pastry"
+   },
+   "correct_answer": "C",
+   "explanation": "There is much more liquid than flour, so it pours. A dough has so little liquid that it can be handled and rolled.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a mixture by its proportions",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Basic mixtures (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C5-0010",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C5",
+   "topic": "Basic mixtures",
+   "subtopic": "Basic mixtures",
+   "question": "A cake recipe uses flour, sugar, fat and eggs in the ratio 4 : 2 : 2 : 1 by mass. A baker has 600 g of sugar and plenty of the other ingredients. What total mass of mixture can be made?",
+   "options": {
+    "A": "2,400 g",
+    "B": "5,400 g",
+    "C": "2,700 g",
+    "D": "1,350 g"
+   },
+   "correct_answer": "C",
+   "explanation": "One part is 600 ÷ 2 = 300 g, and the nine parts weigh 9 × 300 = 2,700 g. The sugar sets the limit because it is the ingredient in short supply.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Scale a recipe by its flour",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Basic mixtures (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "600/2*(4+2+2+1)"
+   }
+  },
+  {
+   "id": "HEC-C5-0011",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C5",
+   "topic": "Basic mixtures",
+   "subtopic": "Basic mixtures",
+   "question": "Puff-puff is dark brown outside but raw in the middle. The oil was",
+   "options": {
+    "A": "too hot",
+    "B": "too cool",
+    "C": "too deep",
+    "D": "too fresh"
+   },
+   "correct_answer": "A",
+   "explanation": "The crust formed and browned before the heat reached the centre. Oil that is too cool gives pale puff-puff that soaks up fat.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Find the cause of a fault in frying",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Basic mixtures (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C6-0008",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C6",
+   "topic": "Scientific methods in foods and nutrition",
+   "subtopic": "Scientific methods",
+   "question": "A drop of a food extract leaves a clear, greasy mark on brown paper that does not go away when the paper dries. The food contains",
+   "options": {
+    "A": "starch",
+    "B": "fat",
+    "C": "vitamin C",
+    "D": "reducing sugar"
+   },
+   "correct_answer": "B",
+   "explanation": "A mark made by water disappears as it dries. Starch is shown by iodine and reducing sugar by Benedict's solution.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a food test",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Scientific methods in Foods (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C6-0009",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C6",
+   "topic": "Scientific methods in foods and nutrition",
+   "subtopic": "Scientific methods",
+   "question": "Slices of green banana turn brown in air but stay pale under salt water. The water works mainly by",
+   "options": {
+    "A": "adding a white colour to the fruit",
+    "B": "keeping oxygen from the cut surface",
+    "C": "removing the starch from the slices",
+    "D": "making the slices ripen quickly"
+   },
+   "correct_answer": "B",
+   "explanation": "Enzymes in the cut cells need oxygen to form the brown colour. Salt also slows the enzymes a little.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain the browning of cut fruit",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Scientific methods in Foods (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C7-0006",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C7",
+   "topic": "The kitchen",
+   "subtopic": "Kitchen plans",
+   "question": "The distances between the sink, the cooker and the refrigerator in a kitchen add up to 11 m. The most likely result for the cook is",
+   "options": {
+    "A": "tiredness from needless walking",
+    "B": "too little space to open a door",
+    "C": "a shorter time for each meal",
+    "D": "a cooler refrigerator"
+   },
+   "correct_answer": "A",
+   "explanation": "A total of about 4 to 7 m is usually advised. If it is far less, the worker has no room to move.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge the arrangement of a kitchen",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: The Kitchen (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C7-0007",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C7",
+   "topic": "The kitchen",
+   "subtopic": "Kitchen equipment",
+   "question": "Which of these is a small labour-saving appliance and not large equipment or a simple tool?",
+   "options": {
+    "A": "Deep freezer",
+    "B": "Wooden spoon",
+    "C": "Kitchen sink",
+    "D": "Electric blender"
+   },
+   "correct_answer": "D",
+   "explanation": "It is driven by electricity and can be moved about. The freezer and the sink stay in one place, and the spoon needs only the hand.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Classify equipment",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: The Kitchen (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C8-0009",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C8",
+   "topic": "Kitchen safety and hygiene",
+   "subtopic": "Kitchen safety",
+   "question": "A cook cuts a finger, and it bleeds freely. After washing the hand, the next step is to",
+   "options": {
+    "A": "put flour on the cut",
+    "B": "press a clean cloth on it",
+    "C": "go on cooking bare-handed",
+    "D": "dip it in hot oil"
+   },
+   "correct_answer": "B",
+   "explanation": "Pressure stops the bleeding, and then a waterproof dressing keeps germs out of the food. Flour would bring germs into the cut.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge first aid for a cut",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Kitchen safety and hygiene (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C8-0010",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C8",
+   "topic": "Kitchen safety and hygiene",
+   "subtopic": "Kitchen hygiene",
+   "question": "A cook tastes the soup with a spoon and puts the same spoon back into the pot. The practice is wrong mainly because",
+   "options": {
+    "A": "the soup loses its heat too quickly",
+    "B": "germs from the mouth enter the food",
+    "C": "the spoon may change the colour",
+    "D": "the taste cannot be judged in this way"
+   },
+   "correct_answer": "B",
+   "explanation": "A little soup should be poured into a small dish and tasted with a different spoon. A cook with a cough is an even greater risk.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret the danger of tasting food",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Kitchen safety and hygiene (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C9-0009",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C9",
+   "topic": "Food storage and preservation",
+   "subtopic": "Food preservation",
+   "question": "Which method of preservation turns fresh milk into a product with a sour taste and a longer life?",
+   "options": {
+    "A": "Freezing",
+    "B": "Smoking",
+    "C": "Fermentation",
+    "D": "Salting"
+   },
+   "correct_answer": "C",
+   "explanation": "Useful bacteria change the milk sugar into lactic acid, which slows harmful germs. Yoghurt and nono are made in this way.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a food with a method",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Food Storage and Preservation (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C9-0010",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C9",
+   "topic": "Food storage and preservation",
+   "subtopic": "Food storage",
+   "question": "A tin of tomatoes has bulging ends. The tin should be thrown away because the bulge shows that",
+   "options": {
+    "A": "germs are making gas inside",
+    "B": "the tomatoes are very fresh",
+    "C": "the tin was filled too full of salt",
+    "D": "the label is out of date"
+   },
+   "correct_answer": "A",
+   "explanation": "Food from such a tin can cause severe poisoning. Even tasting it is dangerous.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the state of canned food",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Food Storage and Preservation (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-C10-0004",
+   "subject": "Home Economics",
+   "topic_code": "HEC-C10",
+   "topic": "Home gardening",
+   "subtopic": "Home gardening",
+   "question": "Tomato seedlings should be moved from the nursery to the garden in the evening rather than at noon mainly because in the evening",
+   "options": {
+    "A": "they lose less water",
+    "B": "insects cannot see them",
+    "C": "the soil has more minerals",
+    "D": "the roots grow downwards"
+   },
+   "correct_answer": "A",
+   "explanation": "Roots are damaged in moving and take up little water at first. Shade and watering in the next few days also help.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the care of seedlings",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Home Gardening (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-D1-0013",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D1",
+   "topic": "Fibre and fabrics",
+   "subtopic": "Fibres and fabrics",
+   "question": "A thread burns quickly with a yellow flame, smells of burning paper and leaves soft grey ash. It could come from",
+   "options": {
+    "A": "silk",
+    "B": "nylon",
+    "C": "linen",
+    "D": "wool"
+   },
+   "correct_answer": "C",
+   "explanation": "These are signs of cellulose, the substance of plant fibres such as linen and cotton. Silk and wool smell of burnt hair, and nylon melts.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a fibre from two tests",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Fibre and Fabrics (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-D1-0014",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D1",
+   "topic": "Fibre and fabrics",
+   "subtopic": "Fibres and fabrics",
+   "question": "Towels are woven with loops on the surface. The loops are useful mainly because they",
+   "options": {
+    "A": "make the cloth lighter",
+    "B": "take up more water",
+    "C": "stop the cloth from fading",
+    "D": "let the cloth be ironed flat"
+   },
+   "correct_answer": "B",
+   "explanation": "The loops increase the surface that touches the wet skin. Cotton is chosen because the fibre itself absorbs water.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate fabric structure to use",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Fibre and Fabrics (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-D2-0014",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D2",
+   "topic": "Sewing equipment and garment construction",
+   "subtopic": "Sewing",
+   "question": "The edge of a hem on a good skirt must be fixed so that hardly any stitches show on the right side. The best stitch is",
+   "options": {
+    "A": "slip hemming",
+    "B": "running stitch",
+    "C": "tacking",
+    "D": "buttonhole stitch"
+   },
+   "correct_answer": "A",
+   "explanation": "The needle picks up only one or two threads of the outer fabric. Tacking is temporary, and running stitches show.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose a stitch",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Sewing equipment and garment (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-D2-0015",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D2",
+   "topic": "Sewing equipment and garment construction",
+   "subtopic": "Sewing",
+   "question": "A pupil's shirt needs 1.4 m of cloth and a pair of shorts needs 0.9 m. A school orders 25 sets, and 4% extra is allowed for waste. How many metres should be bought?",
+   "options": {
+    "A": "57.5",
+    "B": "61.5",
+    "C": "35.0",
+    "D": "59.8"
+   },
+   "correct_answer": "D",
+   "explanation": "One set needs 2.3 m, so 25 sets need 57.5 m. Adding 4% gives 57.5 × 1.04 = 59.8 m.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate fabric for several garments",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Sewing equipment and garment (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "25*(1.4+0.9)*1.04"
+   }
+  },
+  {
+   "id": "HEC-D2-0016",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D2",
+   "topic": "Sewing equipment and garment construction",
+   "subtopic": "Sewing",
+   "question": "All the pattern pieces for a velvet dress must be laid in the same direction because velvet",
+   "options": {
+    "A": "has no right or wrong side",
+    "B": "looks darker one way than the other",
+    "C": "shrinks only along its width",
+    "D": "cannot be cut with scissors"
+   },
+   "correct_answer": "B",
+   "explanation": "Its short pile lies one way and reflects light differently. Pieces turned upside down would look like another colour.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the cutting of napped fabric",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Sewing equipment and garment (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-D3-0012",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D3",
+   "topic": "Laundry and care of clothes",
+   "subtopic": "Laundry",
+   "question": "Laundry blue is added to the last rinse of white cotton clothes chiefly in order to",
+   "options": {
+    "A": "hide a yellow tinge",
+    "B": "make the cloth stiff",
+    "C": "kill germs in the cloth",
+    "D": "remove stains of oil"
+   },
+   "correct_answer": "A",
+   "explanation": "White cotton becomes slightly yellow with age, and a trace of blue makes it look white. Starch is what makes the cloth stiff.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the use of blue",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Laundry and care of clothes (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "HEC-D3-0013",
+   "subject": "Home Economics",
+   "topic_code": "HEC-D3",
+   "topic": "Laundry and care of clothes",
+   "subtopic": "Laundry",
+   "question": "Chewing gum is stuck on a pair of trousers. The best first step is to",
+   "options": {
+    "A": "rub it with a hot iron",
+    "B": "soak it in boiling water",
+    "C": "cover it with starch",
+    "D": "harden it with ice and scrape it"
+   },
+   "correct_answer": "D",
+   "explanation": "Hard gum breaks away from the fibres. Heat would make it soft and spread it further into the cloth.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Remove a stain correctly",
+   "syllabus_reference": "JAMB 2027 Home Economics syllabus: Laundry and care of clothes (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

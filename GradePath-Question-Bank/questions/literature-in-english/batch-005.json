@@ -1,0 +1,953 @@
+{
+ "subject": "Literature in English",
+ "batch": 5,
+ "passages": {
+  "LIT-B5-U1": {
+   "title": "An unseen poem (written for GradePath)",
+   "text": "The river lends the boats its back\nand never asks them where they go;\nit has seen nets come home gone slack\nand full ones that would hardly row.\nIt keeps no list of who was kind,\nwho cursed it when the storm came through.\nIt leaves both banks alike behind\nand takes the colour of each new\nsky, as an old man takes the news,\nnodding, with nothing left to lose."
+  },
+  "LIT-B5-U2": {
+   "title": "An unseen prose passage (written for GradePath)",
+   "text": "Mr Alabi had been a clerk for thirty-one years, and in all that time he had never once been late, a fact he mentioned so often that his colleagues had learnt to finish the sentence for him. On the morning after his retirement he woke at five, shaved, put on his grey suit, and sat down on the edge of the bed. The clock on the wall, a gift from the office, ticked loudly in the empty room. After a while he got up, stopped it with one finger, and went back to sit where he had been."
+  }
+ },
+ "questions": [
+  {
+   "id": "LIT-5-0008",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Unseen poetry",
+   "question": "The expression \"The river lends the boats its back\" is an example of",
+   "options": {
+    "A": "simile",
+    "B": "hyperbole",
+    "C": "onomatopoeia",
+    "D": "personification"
+   },
+   "correct_answer": "D",
+   "explanation": "The river is given a back and the power to lend, as if it were a person carrying a load. No word such as \"like\" or \"as\" is used in the line, so it is not a simile.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret the images of an unseen poem",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B5-U1",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0009",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Unseen poetry",
+   "question": "The nets that \"come home gone slack\" suggest",
+   "options": {
+    "A": "a day without a catch",
+    "B": "nets that need mending",
+    "C": "fishermen who are lazy",
+    "D": "a sudden change of wind"
+   },
+   "correct_answer": "A",
+   "explanation": "A slack net is an empty one. It is set against the \"full ones\" of the next line, so the two together stand for failure and success.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret the images of an unseen poem",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B5-U1",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0010",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Unseen poetry",
+   "question": "Which attitude of the river does the poem stress most?",
+   "options": {
+    "A": "Its anger against careless sailors",
+    "B": "Its even treatment of everyone",
+    "C": "Its fear of the coming storm",
+    "D": "Its love for the fishermen"
+   },
+   "correct_answer": "B",
+   "explanation": "It never asks where the boats go, keeps no list of the kind and those who cursed, and leaves both banks \"alike\" behind. All of these show that it takes no sides.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret the images of an unseen poem",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B5-U1",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0011",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Unseen poetry",
+   "question": "In the last lines, the comparison with an old man who hears the news suggests",
+   "options": {
+    "A": "bitter regret",
+    "B": "calm acceptance",
+    "C": "growing impatience",
+    "D": "failing memory"
+   },
+   "correct_answer": "B",
+   "explanation": "The old man nods \"with nothing left to lose\". He meets each new event without alarm, as the river takes the colour of each new sky.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret the images of an unseen poem",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B5-U1",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0012",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Unseen poetry",
+   "question": "The break between \"each new\" and \"sky\" at the ends of two lines is an example of",
+   "options": {
+    "A": "enjambment",
+    "B": "caesura",
+    "C": "end-stopped line",
+    "D": "refrain"
+   },
+   "correct_answer": "A",
+   "explanation": "In enjambment the sense runs over the end of a line without a pause. Here it even runs between an adjective and its noun, which copies the steady flow of the river.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret the images of an unseen poem",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B5-U1",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0013",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Unseen poetry",
+   "question": "The rhyme scheme of the first four lines is",
+   "options": {
+    "A": "aabb",
+    "B": "abba",
+    "C": "abab",
+    "D": "abcb"
+   },
+   "correct_answer": "C",
+   "explanation": "\"Back\" rhymes with \"slack\" in lines 1 and 3, and \"go\" with \"row\" in lines 2 and 4. Alternate rhymes give abab.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret the images of an unseen poem",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B5-U1",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0014",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Unseen poetry",
+   "question": "The word \"both\" in \"It leaves both banks alike behind\" strengthens the idea that the river",
+   "options": {
+    "A": "is very wide",
+    "B": "flows in two directions",
+    "C": "has no favourites",
+    "D": "divides two peoples"
+   },
+   "correct_answer": "C",
+   "explanation": "The two banks may stand for any two opposed sides. Leaving both alike continues the poem's idea that the river does not prefer one to another.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret the images of an unseen poem",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B5-U1",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0015",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Unseen prose",
+   "question": "The passage is told from the point of view of",
+   "options": {
+    "A": "Mr Alabi himself",
+    "B": "one of his colleagues",
+    "C": "a third-person narrator",
+    "D": "a second-person narrator"
+   },
+   "correct_answer": "C",
+   "explanation": "Mr Alabi is called \"he\", and the narrator knows both what his colleagues do and what happens when he is alone. No one in the story could tell all of this.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret an unseen prose passage",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B5-U2",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0016",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Unseen prose",
+   "question": "That his colleagues \"had learnt to finish the sentence for him\" suggests that they found his remark",
+   "options": {
+    "A": "helpful in their work",
+    "B": "tiresome through repetition",
+    "C": "impossible to believe",
+    "D": "deeply moving"
+   },
+   "correct_answer": "B",
+   "explanation": "People finish a sentence for someone when they have heard it too many times. The detail is a gentle joke at Mr Alabi's expense.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret an unseen prose passage",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B5-U2",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0017",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Unseen prose",
+   "question": "Mr Alabi's putting on his grey suit on the morning after his retirement chiefly shows",
+   "options": {
+    "A": "the power of long habit",
+    "B": "his wish to look younger",
+    "C": "his plan to seek new work",
+    "D": "his respect for the clock"
+   },
+   "correct_answer": "A",
+   "explanation": "He wakes, shaves and dresses as he has for thirty-one years, though there is nowhere to go. He then sits down on the bed, which shows that he had no plan.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret an unseen prose passage",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B5-U2",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0018",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Unseen prose",
+   "question": "The office's gift of a clock to Mr Alabi is ironic because",
+   "options": {
+    "A": "he had always been late for work",
+    "B": "the clock was old and broken",
+    "C": "he no longer has any use for the time",
+    "D": "he had asked for a grey suit"
+   },
+   "correct_answer": "C",
+   "explanation": "A clock is useful to a man who must be punctual. It is given to him at the very moment when his punctuality has ceased to matter.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret an unseen prose passage",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B5-U2",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0019",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Unseen prose",
+   "question": "When Mr Alabi stops the clock, the clock becomes a symbol of",
+   "options": {
+    "A": "his hatred of his colleagues",
+    "B": "his ended working life",
+    "C": "his fear of the dark",
+    "D": "his poor health"
+   },
+   "correct_answer": "B",
+   "explanation": "The clock measured the time that gave his life its shape. By stopping it he admits that this part of his life is over.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret an unseen prose passage",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B5-U2",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-5-0020",
+   "subject": "Literature in English",
+   "topic_code": "LIT-5",
+   "topic": "Literary appreciation of unseen passages",
+   "subtopic": "Unseen prose",
+   "question": "The mood at the end of the passage is best described as",
+   "options": {
+    "A": "festive",
+    "B": "fearful",
+    "C": "desolate",
+    "D": "romantic"
+   },
+   "correct_answer": "C",
+   "explanation": "The empty room, the loud ticking and the man who sits down again with nothing to do create a feeling of loneliness and loss.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret an unseen prose passage",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: LITERARY APPRECIATION (PDF page 4)",
+   "passage_id": "LIT-B5-U2",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1A-0006",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1A",
+   "topic": "Drama: types",
+   "subtopic": "Tragedy",
+   "question": "The hero of a classical tragedy is usually a person of high rank, neither wholly good nor wholly bad, because",
+   "options": {
+    "A": "the audience can then pity him and fear for themselves",
+    "B": "only the wealthy went to the theatre in those days",
+    "C": "wicked characters were not allowed on the stage",
+    "D": "a happy ending would otherwise be impossible"
+   },
+   "correct_answer": "A",
+   "explanation": "Aristotle held that the fall of a wicked man brings no pity and that of a perfect man only shocks. A great person ruined by an error moves the audience to pity and fear.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Identify the features of a tragic hero",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Tragicomedy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1A-0007",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1A",
+   "topic": "Drama: types",
+   "subtopic": "Comedy",
+   "question": "A play makes its audience laugh by means of absurd situations, mistaken identity and rough physical humour, with little attention to character. It is best called a",
+   "options": {
+    "A": "farce",
+    "B": "comedy of manners",
+    "C": "tragicomedy",
+    "D": "melodrama"
+   },
+   "correct_answer": "A",
+   "explanation": "Farce depends on situation and action. A comedy of manners laughs at the behaviour and speech of a social class, and melodrama aims at thrills and tears.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish between kinds of comedy",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Tragicomedy (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1B-0010",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1B",
+   "topic": "Drama: dramatic techniques",
+   "subtopic": "Dramatic irony",
+   "question": "In a play, a king thanks a servant for his loyalty and drinks the wine that he offers. The audience has just seen the servant put poison in it. This is an example of",
+   "options": {
+    "A": "verbal irony",
+    "B": "anticlimax",
+    "C": "poetic justice",
+    "D": "dramatic irony"
+   },
+   "correct_answer": "D",
+   "explanation": "The audience knows something that the character does not, so his grateful words carry a second meaning for them. In verbal irony the speaker himself means something different from what he says.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Recognize dramatic irony",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Dramatic Techniques (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1B-0011",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1B",
+   "topic": "Drama: dramatic techniques",
+   "subtopic": "Soliloquy and aside",
+   "question": "An aside differs from a soliloquy chiefly because an aside is",
+   "options": {
+    "A": "brief and spoken while other characters are on the stage",
+    "B": "spoken by the chorus at the end of each act",
+    "C": "always written in verse",
+    "D": "addressed to one other character in secret"
+   },
+   "correct_answer": "A",
+   "explanation": "By convention the other characters do not hear an aside, though they are present. In a soliloquy the character is alone, or believes himself alone, and speaks his thoughts at length.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish between a soliloquy and an aside",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Dramatic Techniques (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-1B-0012",
+   "subject": "Literature in English",
+   "topic_code": "LIT-1B",
+   "topic": "Drama: dramatic techniques",
+   "subtopic": "Plot",
+   "question": "In a well-made tragedy, the moment at which the hero suddenly recognizes the truth about himself or his situation is called",
+   "options": {
+    "A": "anagnorisis",
+    "B": "hamartia",
+    "C": "catharsis",
+    "D": "hubris"
+   },
+   "correct_answer": "A",
+   "explanation": "Anagnorisis is recognition or discovery. Hamartia is the error that leads to the fall, hubris is excessive pride and catharsis is the effect on the audience.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Identify parts of a dramatic plot",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Dramatic Techniques (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2A-0006",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2A",
+   "topic": "Prose: types",
+   "subtopic": "Types of prose fiction",
+   "question": "A novel follows a poor but clever rogue through a string of loosely joined adventures among people of every class. It is best described as",
+   "options": {
+    "A": "epistolary",
+    "B": "gothic",
+    "C": "picaresque",
+    "D": "historical"
+   },
+   "correct_answer": "C",
+   "explanation": "The picaresque novel takes its name from the Spanish word for a rogue. An epistolary novel is told in letters, and a gothic one depends on mystery and terror.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish between types of novel",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Prose fiction (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2B-0009",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2B",
+   "topic": "Prose: narrative techniques",
+   "subtopic": "Narrative technique",
+   "question": "A story is told by a boy of nine who describes his parents' quarrels but does not understand their cause. The chief effect of this narrator is that",
+   "options": {
+    "A": "readers learn the parents' private thoughts",
+    "B": "readers see more than he does",
+    "C": "the story can have no plot",
+    "D": "events must be told in reverse order"
+   },
+   "correct_answer": "B",
+   "explanation": "A naive narrator reports details whose meaning he misses. Readers draw the conclusion for themselves. He cannot give the private thoughts of others because he is a first-person narrator.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the effect of a narrator",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Narrative Techniques (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2B-0010",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2B",
+   "topic": "Prose: narrative techniques",
+   "subtopic": "Narrative technique",
+   "question": "A novelist presents a character's thoughts, memories and sensations as they come, without order or full punctuation. This technique is called",
+   "options": {
+    "A": "omniscient narration",
+    "B": "foreshadowing",
+    "C": "reported speech",
+    "D": "stream of consciousness"
+   },
+   "correct_answer": "D",
+   "explanation": "The technique copies the unbroken flow of the mind. An omniscient narrator may also report thoughts, but in his own ordered sentences.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify stream of consciousness",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Narrative Techniques (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-2B-0011",
+   "subject": "Literature in English",
+   "topic_code": "LIT-2B",
+   "topic": "Prose: narrative techniques",
+   "subtopic": "Characterization",
+   "question": "A round character differs from a flat one mainly because a round character",
+   "options": {
+    "A": "appears in every chapter of the novel",
+    "B": "is always the hero of the story",
+    "C": "is complex and can surprise the reader",
+    "D": "is described in greater physical detail"
+   },
+   "correct_answer": "C",
+   "explanation": "E. M. Forster used the terms for depth, not for importance. A flat character is built on a single quality, and so behaves as we expect, however often he appears.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish between flat and round characters",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Narrative Techniques (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3A-0007",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3A",
+   "topic": "Poetry: types",
+   "subtopic": "Sonnet",
+   "question": "A poem of fourteen lines has three quatrains and ends with a rhyming couplet. It is a",
+   "options": {
+    "A": "Petrarchan sonnet",
+    "B": "villanelle",
+    "C": "Shakespearean sonnet",
+    "D": "ballad"
+   },
+   "correct_answer": "C",
+   "explanation": "The Petrarchan sonnet is divided into an octave and a sestet. The closing couplet is the mark of the Shakespearean form.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish between forms of sonnet",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Panegyric (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3A-0008",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3A",
+   "topic": "Poetry: types",
+   "subtopic": "Types of poetry",
+   "question": "A poet mourns a drowned friend and then finds comfort in the thought that his work will be remembered. The poem is",
+   "options": {
+    "A": "an elegy",
+    "B": "an epic",
+    "C": "a pastoral",
+    "D": "a limerick"
+   },
+   "correct_answer": "A",
+   "explanation": "An elegy laments a death and often moves from grief to comfort. An epic tells of heroic deeds at length, and a pastoral pictures country life.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish between elegy, ode and other forms",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Panegyric (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3B-0008",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3B",
+   "topic": "Poetry: poetic devices",
+   "subtopic": "Figures of speech",
+   "question": "\"The kettle is boiling\" uses the container for the water in it. This figure of speech is",
+   "options": {
+    "A": "euphemism",
+    "B": "oxymoron",
+    "C": "zeugma",
+    "D": "metonymy"
+   },
+   "correct_answer": "D",
+   "explanation": "In metonymy a thing is called by the name of something closely connected with it, here the vessel for its contents. The kettle itself does not boil.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish between metonymy and synecdoche",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Poetic devices (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3B-0009",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3B",
+   "topic": "Poetry: poetic devices",
+   "subtopic": "Metre",
+   "question": "The word \"above\" has an unstressed syllable followed by a stressed one. It is an example of",
+   "options": {
+    "A": "a trochee",
+    "B": "an iamb",
+    "C": "a dactyl",
+    "D": "a spondee"
+   },
+   "correct_answer": "B",
+   "explanation": "An iamb goes from weak to strong, as in \"above\". A trochee, such as \"garden\", goes from strong to weak, and a spondee has two strong syllables.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a metrical foot",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Poetic devices (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3B-0010",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3B",
+   "topic": "Poetry: poetic devices",
+   "subtopic": "Figures of speech",
+   "question": "\"We must live to work, not work to live\" repeats two key words in reverse order. This device is called",
+   "options": {
+    "A": "anaphora",
+    "B": "litotes",
+    "C": "apostrophe",
+    "D": "chiasmus"
+   },
+   "correct_answer": "D",
+   "explanation": "In chiasmus the second half of a statement turns round the order of the first. Anaphora repeats words at the beginning of successive lines or clauses.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Recognize chiasmus",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Poetic devices (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-3B-0011",
+   "subject": "Literature in English",
+   "topic_code": "LIT-3B",
+   "topic": "Poetry: poetic devices",
+   "subtopic": "Figures of speech",
+   "question": "A critic says of a brilliant first novel that it is \"no small achievement\". The expression is an example of",
+   "options": {
+    "A": "hyperbole",
+    "B": "paradox",
+    "C": "pun",
+    "D": "litotes"
+   },
+   "correct_answer": "D",
+   "explanation": "Litotes makes a statement stronger by denying its opposite. \"No small achievement\" means a great one. Hyperbole would overstate instead of understating.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Recognize litotes",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: Poetic devices (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-4-0014",
+   "subject": "Literature in English",
+   "topic_code": "LIT-4",
+   "topic": "General literary terms and principles",
+   "subtopic": "General literary terms",
+   "question": "A writer describes a town whose council spends its whole budget on a statue of the mayor while the roads collapse. The writer's main method is",
+   "options": {
+    "A": "allegory",
+    "B": "satire",
+    "C": "burlesque of a myth",
+    "D": "pathos"
+   },
+   "correct_answer": "B",
+   "explanation": "Satire holds folly or vice up to ridicule in the hope of correcting it. An allegory would need characters and events that stand steadily for something else.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish between satire and other forms",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: GENERAL LITERARY TERMS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-4-0015",
+   "subject": "Literature in English",
+   "topic_code": "LIT-4",
+   "topic": "General literary terms and principles",
+   "subtopic": "General literary terms",
+   "question": "\"The child is father of the man\" is best described as",
+   "options": {
+    "A": "a paradox",
+    "B": "a cliché",
+    "C": "a simile",
+    "D": "a malapropism"
+   },
+   "correct_answer": "A",
+   "explanation": "The statement seems to contradict itself, since a child cannot be a father. It becomes true when we see that a person's early years shape what he becomes.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Recognize a paradox",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: GENERAL LITERARY TERMS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-4-0016",
+   "subject": "Literature in English",
+   "topic_code": "LIT-4",
+   "topic": "General literary terms and principles",
+   "subtopic": "General literary terms",
+   "question": "In a novel, a dishonest banker who has ruined many families loses all his own money to a cheat. This is an example of",
+   "options": {
+    "A": "comic relief",
+    "B": "deus ex machina",
+    "C": "suspense",
+    "D": "poetic justice"
+   },
+   "correct_answer": "D",
+   "explanation": "Poetic justice is an outcome in which vice is punished or virtue rewarded in a fitting way. A deus ex machina is an improbable event brought in to solve a difficulty.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Recognize poetic justice",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: GENERAL LITERARY TERMS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-4-0017",
+   "subject": "Literature in English",
+   "topic_code": "LIT-4",
+   "topic": "General literary terms and principles",
+   "subtopic": "General literary terms",
+   "question": "At the end of a play, the villagers are about to lose their land when a rich uncle, never mentioned before, arrives and pays their debts. A critic would most likely object to this as",
+   "options": {
+    "A": "a dramatic monologue",
+    "B": "an epilogue",
+    "C": "a flashback",
+    "D": "a deus ex machina"
+   },
+   "correct_answer": "D",
+   "explanation": "The term is used for an unexpected and unlikely rescue that does not grow out of the plot. It comes from the god who was lowered on to the Greek stage by a machine.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Recognize deus ex machina",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: GENERAL LITERARY TERMS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "LIT-4-0018",
+   "subject": "Literature in English",
+   "topic_code": "LIT-4",
+   "topic": "General literary terms and principles",
+   "subtopic": "General literary terms",
+   "question": "The tone of a literary work differs from its mood because tone is",
+   "options": {
+    "A": "the feeling created in the reader",
+    "B": "the writer's attitude to the subject",
+    "C": "the time and place of the action",
+    "D": "the order in which events are told"
+   },
+   "correct_answer": "B",
+   "explanation": "Tone belongs to the writer or speaker, and may be bitter, playful or admiring. Mood is the atmosphere that the reader feels. Time and place make up the setting.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish between tone and mood",
+   "syllabus_reference": "JAMB 2027 Literature in English syllabus: GENERAL LITERARY TERMS (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}

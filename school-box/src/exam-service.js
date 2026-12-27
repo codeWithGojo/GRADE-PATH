@@ -112,14 +112,20 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
   /* passages: { id: { title, text } }. A question's passage is stored with it, so each question row is self-contained. */
   function addQuestions(list, passages = {}, { pack = false } = {}) {
     const now = clock();
+    /* The pack is loaded at every start, so only what is new or changed is written: rewriting thousands of questions kept a hall waiting. */
+    const saved = new Map(pack ? db.select().from(questions).where(isNull(questions.schoolId)).all().map(row => [row.id, row]) : []);
+    const value = name => sql.placeholder(name), changed = { subject: value("subject"), topic: value("topic"), type: value("type"), data: value("data"), updatedAt: value("updatedAt") };
+    const save = db.insert(questions).values({ id: value("id"), schoolId: value("schoolId"), ...changed })
+      .onConflictDoUpdate({ target: questions.id, set: Object.fromEntries(Object.keys(changed).map(name => [name, sql.raw("excluded." + questions[name].name)])) }).prepare();
     for (const raw of list) {
       const q = Bank.normalizeQuestion(raw);
       const problems = Bank.validateQuestion(q);
       if (q.passageId && !passages[q.passageId]) problems.push("passage " + q.passageId + " is missing");
       if (problems.length) throw new ExamError(400, "Question " + (q.id || "?") + ": " + problems.join(", "));
       const data = JSON.stringify(q.passageId ? { ...q, passage: { title: String(passages[q.passageId].title), text: String(passages[q.passageId].text) } } : q);
-      db.insert(questions).values({ id: q.id, schoolId: pack ? null : schoolId, subject: q.subject, topic: q.topic, type: q.type, data, updatedAt: now })
-        .onConflictDoUpdate({ target: questions.id, set: { data, subject: q.subject, topic: q.topic, type: q.type, updatedAt: now } }).run();
+      const old = saved.get(q.id);
+      if (old && old.data === data && old.subject === q.subject && old.topic === q.topic && old.type === q.type) continue;
+      save.run({ id: q.id, schoolId: pack ? null : schoolId, subject: q.subject, topic: q.topic, type: q.type, data, updatedAt: now });
     }
   }
 
@@ -130,8 +136,8 @@ export function createExamService({ db, schema, schoolId, clock = () => Date.now
     const current = new Set(content.questions.map(q => q.id));
     db.transaction(() => {
       addQuestions(content.questions, content.passages, { pack: true });
-      for (const row of db.select({ id: questions.id }).from(questions).where(isNull(questions.schoolId)).all()) {
-        if (!current.has(row.id)) db.update(questions).set({ type: "retired", updatedAt: clock() }).where(eq(questions.id, row.id)).run();
+      for (const row of db.select({ id: questions.id, type: questions.type }).from(questions).where(isNull(questions.schoolId)).all()) {
+        if (!current.has(row.id) && row.type !== "retired") db.update(questions).set({ type: "retired", updatedAt: clock() }).where(eq(questions.id, row.id)).run();
       }
     });
     return content.questions.length;

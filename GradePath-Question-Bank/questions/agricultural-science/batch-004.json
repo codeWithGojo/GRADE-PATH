@@ -1,0 +1,2006 @@
+{
+ "subject": "Agricultural Science",
+ "batch": 4,
+ "passages": {},
+ "questions": [
+  {
+   "id": "AGR-A1-0005",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A1",
+   "topic": "Meaning and scope of agriculture",
+   "subtopic": "Branches of agriculture",
+   "question": "A scientist studies why yields differ between fields and works on better ways of growing maize and managing the soil. The scientist is best called",
+   "options": {
+    "A": "a pathologist",
+    "B": "an apiculturist",
+    "C": "an agronomist",
+    "D": "an agricultural economist"
+   },
+   "correct_answer": "C",
+   "explanation": "Agronomy deals with field crops and soil management. A pathologist studies diseases, and an apiculturist keeps bees.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a branch with a task",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Meaning and Scope of Agriculture (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-A2-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A2",
+   "topic": "Importance of agriculture",
+   "subtopic": "Importance of agriculture",
+   "question": "As a country develops, the share of agriculture in national output falls while its total farm output rises. This happens because",
+   "options": {
+    "A": "people eat less food",
+    "B": "farm land disappears",
+    "C": "farmers stop using machines",
+    "D": "other sectors grow faster"
+   },
+   "correct_answer": "D",
+   "explanation": "A share can fall although the amount grows. New jobs in industry and services also draw people from the farms.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a change in the share of agriculture",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Importance of Agriculture (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-A3-0005",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A3",
+   "topic": "Agricultural ecology",
+   "subtopic": "Ecology",
+   "question": "A farmer in the forest zone finds it hard to dry maize harvested in July. The cause is mainly the",
+   "options": {
+    "A": "strong harmattan",
+    "B": "lack of sunshine hours in December",
+    "C": "high humidity",
+    "D": "low rainfall"
+   },
+   "correct_answer": "C",
+   "explanation": "Damp air takes up little water from the grain. Dryers or cribs are therefore needed for the early crop.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate climate to a farm problem",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Agricultural Ecology (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-A3-0006",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A3",
+   "topic": "Agricultural ecology",
+   "subtopic": "Ecology",
+   "question": "A variety of rice flowers only when the days become shorter than a certain length. If it is planted late in the season, it will",
+   "options": {
+    "A": "never flower",
+    "B": "grow taller than usual",
+    "C": "flower when still small",
+    "D": "flower at the same age as before"
+   },
+   "correct_answer": "C",
+   "explanation": "The short days come soon after planting, so the plant has had little time to grow. Yield is therefore low.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret day length",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Agricultural Ecology (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-A4-0010",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A4",
+   "topic": "Agricultural genetics",
+   "subtopic": "Genetics",
+   "question": "In poultry, a cock has the sex chromosomes ZZ and a hen ZW. The parent that decides the sex of the chick is the",
+   "options": {
+    "A": "cock",
+    "B": "older parent",
+    "C": "parent with better feed",
+    "D": "hen"
+   },
+   "correct_answer": "D",
+   "explanation": "Half of her eggs carry Z and half W, while each sperm carries Z. In cattle it is the male that decides.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Predict a sex-linked trait",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Agricultural Genetics (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-A4-0011",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A4",
+   "topic": "Agricultural genetics",
+   "subtopic": "Genetics",
+   "question": "A breeder saves seed from the best hundred plants of a field and mixes it for the next season. The method is",
+   "options": {
+    "A": "hybridization",
+    "B": "mutation breeding",
+    "C": "tissue culture",
+    "D": "mass selection"
+   },
+   "correct_answer": "D",
+   "explanation": "It is cheap and simple, but progress is slow because plants are chosen by their looks only and may owe these to good soil.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Distinguish selection methods",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Agricultural Genetics (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-A4-0012",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A4",
+   "topic": "Agricultural genetics",
+   "subtopic": "Genetics",
+   "question": "In goats, the hornless condition (H) is dominant. A hornless goat (Hh) is mated with a horned one (hh) and there are 24 kids over several years. About how many are expected to be horned?",
+   "options": {
+    "A": "6",
+    "B": "18",
+    "C": "12",
+    "D": "24"
+   },
+   "correct_answer": "C",
+   "explanation": "Half of the gametes of Hh carry h, so half of the kids are hh: 24 ÷ 2 = 12. A ratio of 3 : 1 would need two Hh parents.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Work out a back cross",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Agricultural Genetics (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "24/2"
+   }
+  },
+  {
+   "id": "AGR-A5-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A5",
+   "topic": "Farm inputs",
+   "subtopic": "Farm inputs",
+   "question": "A farmer has money for only one improvement on a field where the old local seed gives poor plants and the soil is already fertile. The best choice is",
+   "options": {
+    "A": "more fertilizer",
+    "B": "improved seed",
+    "C": "a larger tractor",
+    "D": "a second hoe"
+   },
+   "correct_answer": "B",
+   "explanation": "The limit is set by the seed, not by the soil. Adding fertilizer to fertile soil would bring little return.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge the choice of inputs",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Farm Inputs (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-A6-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A6",
+   "topic": "History of agricultural development in West Africa",
+   "subtopic": "Agricultural development",
+   "question": "River Basin Development Authorities were set up in Nigeria mainly to",
+   "options": {
+    "A": "supply water for farming all year",
+    "B": "sell crude oil abroad",
+    "C": "train foreign farmers",
+    "D": "fix the price of cocoa"
+   },
+   "correct_answer": "A",
+   "explanation": "Dams and canals allow dry-season farming. The authorities were also to control floods and develop fisheries.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a programme with its aim",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: History of Agricultural Development (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-A6-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A6",
+   "topic": "History of agricultural development in West Africa",
+   "subtopic": "Agricultural development",
+   "question": "Which research institute is matched correctly with its work?",
+   "options": {
+    "A": "CRIN: cattle",
+    "B": "NRCRI: cocoa and coffee",
+    "C": "NIFOR: oil palm",
+    "D": "NCRI: fish"
+   },
+   "correct_answer": "C",
+   "explanation": "CRIN works on cocoa, NRCRI on root crops such as yam and cassava, and NCRI on cereals such as rice.",
+   "difficulty": "hard",
+   "skill": "knowledge",
+   "learning_objective": "Identify an institute by its crop",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: History of Agricultural Development (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-A7-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-A7",
+   "topic": "Roles of government and NGOs in agriculture",
+   "subtopic": "Roles of government",
+   "question": "A government bans the import of frozen chicken although local farms supply only half of what is eaten. In the first year the most likely result is",
+   "options": {
+    "A": "lower prices of chicken",
+    "B": "no change in price",
+    "C": "the end of poultry farming",
+    "D": "higher prices of chicken"
+   },
+   "correct_answer": "D",
+   "explanation": "Supply falls while demand is the same. The high price may then encourage local farms to produce more.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge a policy",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Roles of Government and NGOs (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B1-0007",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B1",
+   "topic": "Rocks and soil formation",
+   "subtopic": "Rocks and soil formation",
+   "question": "A pit shows a thin topsoil that lies directly on hard rock, without a B horizon. The soil is best described as",
+   "options": {
+    "A": "very old",
+    "B": "young",
+    "C": "leached for ages",
+    "D": "a river deposit"
+   },
+   "correct_answer": "B",
+   "explanation": "Horizons take a long time to form. On steep slopes, erosion keeps the soil shallow and young.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a soil profile",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Rocks and Soil formation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B1-0008",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B1",
+   "topic": "Rocks and soil formation",
+   "subtopic": "Soil formation",
+   "question": "Granite contains much quartz, which does not break down easily. The soil formed from it is usually",
+   "options": {
+    "A": "sandy",
+    "B": "heavy clay",
+    "C": "black and sticky",
+    "D": "rich in lime"
+   },
+   "correct_answer": "A",
+   "explanation": "Quartz grains remain as sand. Basalt, which has little quartz, gives a dark clay soil.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a rock with its soil",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Rocks and Soil formation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B2-0007",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B2",
+   "topic": "Soil water and soil conservation",
+   "subtopic": "Soil water",
+   "question": "A crop needs 40 mm of water on 1 hectare. Only 80% of the water supplied reaches the roots. How many cubic metres must be pumped?",
+   "options": {
+    "A": "400",
+    "B": "320",
+    "C": "50",
+    "D": "500"
+   },
+   "correct_answer": "D",
+   "explanation": "40 mm on 10,000 m² is 0.04 × 10,000 = 400 m³. Because only 80% is used, 400 ÷ 0.8 = 500 m³ must be supplied.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate irrigation needs with efficiency",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Soil Water and Soil Conservation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.04*10000/0.8"
+   }
+  },
+  {
+   "id": "AGR-B2-0008",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B2",
+   "topic": "Soil water and soil conservation",
+   "subtopic": "Soil conservation",
+   "question": "A deep gully is growing at the edge of a farm. The best first step is to",
+   "options": {
+    "A": "plough along its edge",
+    "B": "burn the grass near it",
+    "C": "graze goats in it",
+    "D": "divert the water that feeds it"
+   },
+   "correct_answer": "D",
+   "explanation": "The gully grows because runoff pours into it. Check dams and grass can then hold the soil inside it.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge gully control",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Soil Water and Soil Conservation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B2-0009",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B2",
+   "topic": "Soil water and soil conservation",
+   "subtopic": "Soil conservation",
+   "question": "A mulch of dry grass helps yam in the hot season mainly because it",
+   "options": {
+    "A": "adds sand to the soil",
+    "B": "attracts more sunlight",
+    "C": "keeps the soil cool and moist",
+    "D": "stops the vines from climbing"
+   },
+   "correct_answer": "C",
+   "explanation": "It shades the soil and slows evaporation. It also breaks the force of rain and feeds the soil when it rots.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the effect of mulch",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Soil Water and Soil Conservation (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B3-0011",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B3",
+   "topic": "Soil fertility",
+   "subtopic": "Soil fertility",
+   "question": "Two soils have pH values of 5.0 and 7.0. The first soil is",
+   "options": {
+    "A": "a hundred times as acidic",
+    "B": "twice as acidic",
+    "C": "less acidic",
+    "D": "equal in acidity"
+   },
+   "correct_answer": "A",
+   "explanation": "Each unit of pH is a change of ten times, so two units make 10 × 10 = 100. Most crops do best between 6 and 7.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret a pH value",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Soil Fertility (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B3-0012",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B3",
+   "topic": "Soil fertility",
+   "subtopic": "Soil fertility",
+   "question": "Single superphosphate has 18% of phosphorus pentoxide. How many kilograms of the fertilizer supply 45 kg of it?",
+   "options": {
+    "A": "810",
+    "B": "63",
+    "C": "81",
+    "D": "250"
+   },
+   "correct_answer": "D",
+   "explanation": "45 ÷ 0.18 = 250 kg. Multiplying 45 by 18 or by 0.18 gives the wrong direction.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate nutrients in single superphosphate",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Soil Fertility (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "45/0.18"
+   }
+  },
+  {
+   "id": "AGR-B3-0013",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B3",
+   "topic": "Soil fertility",
+   "subtopic": "Soil fertility",
+   "question": "A vegetable farmer notices that compost gives slower growth at first than urea, but the soil stays loose and moist for years. The lasting benefit comes from",
+   "options": {
+    "A": "free ammonia",
+    "B": "humus",
+    "C": "added stones",
+    "D": "extra salts"
+   },
+   "correct_answer": "B",
+   "explanation": "Humus binds soil particles into crumbs and holds water and nutrients. Urea acts fast but does nothing for the structure.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Compare organic and inorganic manure",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Soil Fertility (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B4-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B4",
+   "topic": "Land preparation and soil tillage",
+   "subtopic": "Tillage",
+   "question": "Yam is planted on heaps or ridges and not on flat land chiefly because the tubers",
+   "options": {
+    "A": "need sunlight on the tubers",
+    "B": "grow on the stem",
+    "C": "would be too sweet",
+    "D": "need loose, deep soil"
+   },
+   "correct_answer": "D",
+   "explanation": "Tubers swell easily in loose soil and are easier to dig out. Heaps also keep the tubers from standing in water.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the use of ridges",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Land Preparation and Soil Tillage (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B4-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B4",
+   "topic": "Land preparation and soil tillage",
+   "subtopic": "Land preparation",
+   "question": "A farmer has to clear a small plot of old bush, wants to keep the topsoil and has many helpers. The best method is",
+   "options": {
+    "A": "a bulldozer",
+    "B": "hand clearing and stumping",
+    "C": "flooding the plot",
+    "D": "burning twice"
+   },
+   "correct_answer": "B",
+   "explanation": "A bulldozer scrapes away topsoil and presses the ground. Repeated burning destroys organic matter.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Compare methods of clearing",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Land Preparation and Soil Tillage (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B5-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B5",
+   "topic": "Plant forms and functions",
+   "subtopic": "Plant forms",
+   "question": "Which group contains only monocotyledons?",
+   "options": {
+    "A": "Cowpea, maize, rice",
+    "B": "Maize, onion, oil palm",
+    "C": "Mango, orange, cocoa, cowpea",
+    "D": "Yam, tomato, pepper"
+   },
+   "correct_answer": "B",
+   "explanation": "They have one seed leaf, and most have parallel veins and fibrous roots. Cowpea, mango, tomato and pepper are dicotyledons.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Classify crops by seed structure",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Plant Forms and Functions (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B5-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B5",
+   "topic": "Plant forms and functions",
+   "subtopic": "Plant functions",
+   "question": "Caterpillars eat most of the leaves of a yam crop two months before harvest. The tubers are small chiefly because there is less",
+   "options": {
+    "A": "water in the soil",
+    "B": "space for the roots",
+    "C": "starch made to be stored",
+    "D": "nitrogen in the air"
+   },
+   "correct_answer": "C",
+   "explanation": "Leaves make food by photosynthesis, and the extra food is sent to the tubers. The time of filling the tubers is therefore critical.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate a plant part to a yield loss",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Plant Forms and Functions (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B6-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B6",
+   "topic": "Growth, development and reproduction",
+   "subtopic": "Growth and reproduction",
+   "question": "A pawpaw farm has only female trees, and few fruits form. The best remedy is to",
+   "options": {
+    "A": "remove all the flowers",
+    "B": "add more water only",
+    "C": "cut the leaves",
+    "D": "plant some male trees"
+   },
+   "correct_answer": "D",
+   "explanation": "Many pawpaw types have male and female flowers on different trees, so pollen must come from a male. About one male to ten to twenty females is enough.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain fruit set",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Development (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B6-0005",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B6",
+   "topic": "Growth, development and reproduction",
+   "subtopic": "Growth and development",
+   "question": "Seeds of a pasture legume have hard coats and germinate badly. The treatment that helps most is to",
+   "options": {
+    "A": "store them in a freezer for years",
+    "B": "dip them in hot water briefly",
+    "C": "plant them very deep",
+    "D": "keep them in the dark"
+   },
+   "correct_answer": "B",
+   "explanation": "The heat softens the coat so that water can enter. Scratching the coat has the same effect.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate seed dormancy to a treatment",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Development (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B7-0006",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B7",
+   "topic": "Plant propagation methods",
+   "subtopic": "Plant propagation",
+   "question": "A branch of a cocoa or hibiscus plant is bent down, and a part of it is covered with soil until roots form. Only then is it cut off. The method is",
+   "options": {
+    "A": "budding",
+    "B": "grafting",
+    "C": "layering",
+    "D": "marcotting on a high branch"
+   },
+   "correct_answer": "C",
+   "explanation": "The branch is fed by the parent while it makes roots. In marcotting, or air layering, the soil is tied round a branch that stays in the air.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge layering",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Plant Propagation Methods (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B7-0007",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B7",
+   "topic": "Plant propagation methods",
+   "subtopic": "Nursery practice",
+   "question": "Two weeks before transplanting, seedlings are given less water and less shade. This is done to",
+   "options": {
+    "A": "make them flower early",
+    "B": "save water for other crops",
+    "C": "kill weak weeds",
+    "D": "prepare them for field conditions"
+   },
+   "correct_answer": "D",
+   "explanation": "Hardened seedlings lose less water and recover faster. Seedlings that go straight from deep shade to full sun often wilt.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain hardening off",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Plant Propagation Methods (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B8-0007",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B8",
+   "topic": "Cropping systems and planting patterns",
+   "subtopic": "Cropping systems",
+   "question": "One hectare of maize alone gives 4 t and one hectare of cowpea alone 1 t. When they are grown together on one hectare, the farmer gets 3 t of maize and 0.6 t of cowpea. How many hectares of sole crops would give the same harvest?",
+   "options": {
+    "A": "1.35",
+    "B": "1.0",
+    "C": "0.72",
+    "D": "3.6"
+   },
+   "correct_answer": "A",
+   "explanation": "Maize needs 3 ÷ 4 = 0.75 ha and cowpea 0.6 ÷ 1 = 0.6 ha, 1.35 ha in all. Growing them together therefore uses the land better.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Interpret land equivalent use",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Cropping Systems (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "3/4+0.6/1"
+   }
+  },
+  {
+   "id": "AGR-B8-0008",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B8",
+   "topic": "Cropping systems and planting patterns",
+   "subtopic": "Planting patterns",
+   "question": "Oil palms are planted 9 m apart on the square. About how many palms are needed for one hectare?",
+   "options": {
+    "A": "123",
+    "B": "143",
+    "C": "1,111",
+    "D": "81"
+   },
+   "correct_answer": "A",
+   "explanation": "Each palm takes 9 × 9 = 81 m², and 10,000 ÷ 81 is about 123. The triangular pattern would take about 143.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a triangular number of stands",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Cropping Systems (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "floor(10000/81)"
+   }
+  },
+  {
+   "id": "AGR-B9-0009",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B9",
+   "topic": "Crop husbandry",
+   "subtopic": "Crop husbandry",
+   "question": "Cassava left in the ground for more than two years usually gives",
+   "options": {
+    "A": "roots free from fibre",
+    "B": "sweeter leaves",
+    "C": "woody roots with less starch",
+    "D": "more stems for every root"
+   },
+   "correct_answer": "C",
+   "explanation": "The root becomes fibrous as it ages. On the other hand, leaving it for a few extra months is a cheap way of storing it.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge time of harvest of cassava",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Crop Husbandry (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B9-0010",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B9",
+   "topic": "Crop husbandry",
+   "subtopic": "Crop husbandry",
+   "question": "Old and crossing branches of cocoa trees are cut out each year mainly to",
+   "options": {
+    "A": "reduce the number of trees",
+    "B": "make shade for weeds",
+    "C": "turn the pods yellow",
+    "D": "let in light and air"
+   },
+   "correct_answer": "D",
+   "explanation": "Drier air inside the crown reduces black pod disease. Pickers and sprayers also reach the pods more easily.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain pruning of cocoa",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Crop Husbandry (PDF page 7)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B10-0006",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B10",
+   "topic": "Pasture and forage crops",
+   "subtopic": "Pasture",
+   "question": "A pasture has bare patches, hard soil and many plants that cattle do not eat. The first thing the farmer should do is to",
+   "options": {
+    "A": "add more cattle",
+    "B": "remove the fence",
+    "C": "burn it every month",
+    "D": "reduce the number of animals"
+   },
+   "correct_answer": "D",
+   "explanation": "These are signs of overgrazing. The grass needs rest to grow again before any reseeding will succeed.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge overgrazing",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Pasture and Forage Crops (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B10-0007",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B10",
+   "topic": "Pasture and forage crops",
+   "subtopic": "Forage crops",
+   "question": "A farmer wants a tall grass that can be cut many times a year and carried to penned cattle. The best choice is",
+   "options": {
+    "A": "carpet grass",
+    "B": "elephant grass",
+    "C": "Bahama grass",
+    "D": "spear grass"
+   },
+   "correct_answer": "B",
+   "explanation": "Pennisetum gives very high yields under cutting. Low creeping grasses suit lawns and grazing.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a grass with its use",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Pasture and Forage Crops (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B11-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B11",
+   "topic": "Floriculture",
+   "subtopic": "Floriculture",
+   "question": "For a flower bed that must be changed each season, a gardener should choose plants that are",
+   "options": {
+    "A": "forest trees",
+    "B": "woody climbers",
+    "C": "evergreen shrubs",
+    "D": "annuals"
+   },
+   "correct_answer": "D",
+   "explanation": "Annuals such as marigold and zinnia flower and die within one season. Shrubs and trees stay for years.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a plant for its use",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Floriculture (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B12-0007",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B12",
+   "topic": "Weeds",
+   "subtopic": "Weeds",
+   "question": "Weeding maize in the first four to six weeks gives a far greater gain than weeding later because young maize",
+   "options": {
+    "A": "makes its own water",
+    "B": "competes poorly",
+    "C": "does not need light",
+    "D": "kills nearby weeds"
+   },
+   "correct_answer": "B",
+   "explanation": "Weeds then take light, water and nutrients from small plants. Later, the leaves of the maize shade the ground.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Judge the time of weeding",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Weeds (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B12-0008",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B12",
+   "topic": "Weeds",
+   "subtopic": "Weeds",
+   "question": "A single plant of a weed makes thousands of tiny seeds with hairs. The hairs help the weed mainly by",
+   "options": {
+    "A": "feeding the seeds",
+    "B": "letting the wind carry the seeds",
+    "C": "making the seeds taste bitter",
+    "D": "keeping the seeds warm"
+   },
+   "correct_answer": "B",
+   "explanation": "The seeds reach new fields far away. Tridax and many other weeds spread in this way.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Identify a feature of successful weeds",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Weeds (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B13-0006",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B13",
+   "topic": "Crop diseases",
+   "subtopic": "Crop diseases",
+   "question": "Yellow patches appear on cassava leaves, which are also twisted and small. Only some plants, scattered in the field, are affected. The best explanation is",
+   "options": {
+    "A": "a lack of nitrogen",
+    "B": "too much sunlight",
+    "C": "a virus in the cuttings",
+    "D": "flooding of the field"
+   },
+   "correct_answer": "C",
+   "explanation": "A lack of nutrients would show over a whole area. Healthy cuttings and resistant varieties are the main control.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish a nutrient lack from a disease",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Crop Diseases (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B13-0007",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B13",
+   "topic": "Crop diseases",
+   "subtopic": "Crop diseases",
+   "question": "Maize or guinea corn heads are filled with black powder in place of grain, because of a fungus carried on the seed. The cheapest control is",
+   "options": {
+    "A": "spraying the heads at harvest",
+    "B": "adding lime to the ears",
+    "C": "dressing the seed with fungicide",
+    "D": "weeding twice"
+   },
+   "correct_answer": "C",
+   "explanation": "The disease is smut. A small amount of chemical protects each seed when it germinates, which is when infection takes place.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge control of a seed-borne disease",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Crop Diseases (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B14-0007",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B14",
+   "topic": "Crop pests",
+   "subtopic": "Crop pests",
+   "question": "Round holes and fine powder are found in stored maize, with small beetles that have long snouts. The pest is the",
+   "options": {
+    "A": "stem borer",
+    "B": "weevil",
+    "C": "grasshopper",
+    "D": "mealy bug"
+   },
+   "correct_answer": "B",
+   "explanation": "It lays eggs inside the grain, and the young eat it from within. Stem borers attack the growing plant.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a pest with the damage",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Crop Pests (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B14-0008",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B14",
+   "topic": "Crop pests",
+   "subtopic": "Crop pests",
+   "question": "A label says \"Do not harvest within 14 days of spraying\". The farmer wishes to sell tomatoes in five days. The right thing is to",
+   "options": {
+    "A": "spray half the dose and sell",
+    "B": "wash the sprayer and sell",
+    "C": "delay the harvest or not spray",
+    "D": "spray at night and sell"
+   },
+   "correct_answer": "C",
+   "explanation": "The time is needed for the chemical to break down to a safe level. Eating the crop too early may poison people.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge the safe use of pesticide",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Crop Pests (PDF page 9)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-B15-0005",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-B15",
+   "topic": "Forest management",
+   "subtopic": "Forest management",
+   "question": "In a young plantation of teak, weak and crowded trees are cut out after five years. The main purpose is to",
+   "options": {
+    "A": "get seeds for the nursery",
+    "B": "increase the number of trees",
+    "C": "give the best trees more space",
+    "D": "make the soil drier"
+   },
+   "correct_answer": "C",
+   "explanation": "Thinning puts the growth of the plantation into fewer, thicker stems. The cut trees can be sold as poles.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain a silvicultural practice",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Forest Management (PDF page 10)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C1-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C1",
+   "topic": "Forms and classification of farm animals",
+   "subtopic": "Classification of animals",
+   "question": "A farmer in the forest zone, where tsetse flies are common, wants cattle that can live there. The best breed is",
+   "options": {
+    "A": "White Fulani",
+    "B": "Sokoto Gudali",
+    "C": "N'Dama",
+    "D": "Friesian"
+   },
+   "correct_answer": "C",
+   "explanation": "N'Dama and Muturu can tolerate trypanosomes. The zebu breeds give more milk or meat but suffer in tsetse areas.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a breed with its use",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Forms and classification of major farm (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C2-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C2",
+   "topic": "General terminologies in animal husbandry",
+   "subtopic": "Terminologies",
+   "question": "A bull of live mass 400 kg gives a carcass of 208 kg. What is its dressing percentage?",
+   "options": {
+    "A": "48%",
+    "B": "192%",
+    "C": "20.8%",
+    "D": "52%"
+   },
+   "correct_answer": "D",
+   "explanation": "The carcass mass is divided by the live mass: 208 ÷ 400 = 52%. The other 48% is hide, head, blood and gut contents.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Interpret a dressing percentage",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: General terminologies in animal (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "208/400*100"
+   }
+  },
+  {
+   "id": "AGR-C3-0006",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C3",
+   "topic": "Anatomy and physiology of farm animals",
+   "subtopic": "Anatomy",
+   "question": "In a young calf that drinks milk, the milk passes directly to the abomasum. It is not sent to the rumen because the rumen",
+   "options": {
+    "A": "is full of stones",
+    "B": "is still undeveloped",
+    "C": "digests only milk",
+    "D": "is behind the intestine"
+   },
+   "correct_answer": "B",
+   "explanation": "A groove carries the milk past the first chambers. The rumen grows as the calf begins to eat grass.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain digestion in calves",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Anatomy and physiology of farm (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C3-0007",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C3",
+   "topic": "Anatomy and physiology of farm animals",
+   "subtopic": "Physiology",
+   "question": "A cow that is frightened just before milking gives less milk than usual mainly because fear",
+   "options": {
+    "A": "stops the hormone that releases milk",
+    "B": "dries the grass",
+    "C": "empties the udder",
+    "D": "turns milk to blood"
+   },
+   "correct_answer": "A",
+   "explanation": "Oxytocin makes the milk flow, and adrenaline works against it. Calm, regular handling therefore improves the yield.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Relate a hormone to milk let-down",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Anatomy and physiology of farm (PDF page 12)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C4-0007",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C4",
+   "topic": "Reproduction in farm animals",
+   "subtopic": "Reproduction",
+   "question": "A cow is first seen standing to be mounted at 6 a.m. The best time for insemination is",
+   "options": {
+    "A": "five days later",
+    "B": "that evening",
+    "C": "a week earlier",
+    "D": "after three weeks"
+   },
+   "correct_answer": "B",
+   "explanation": "The egg is released about ten to twelve hours after heat ends. The usual rule is to serve in the evening a cow seen on heat in the morning.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the time of service",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Reproduction in farm animals (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C4-0008",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C4",
+   "topic": "Reproduction in farm animals",
+   "subtopic": "Reproduction",
+   "question": "Eggs in an incubator are turned several times a day mainly to",
+   "options": {
+    "A": "stop the embryo from sticking to the shell",
+    "B": "cool the machine",
+    "C": "make the shell thicker",
+    "D": "keep the light even"
+   },
+   "correct_answer": "A",
+   "explanation": "The hen does the same with her feet and beak. Turning ends about three days before the chicks hatch.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain the incubation of eggs",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Reproduction in farm animals (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C5-0008",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C5",
+   "topic": "Animal nutrition",
+   "subtopic": "Animal nutrition",
+   "question": "A ration of 200 kg contains 70% maize (9% protein), 25% groundnut cake (45% protein) and 5% minerals. What is the protein content of the ration, to the nearest whole number?",
+   "options": {
+    "A": "18%",
+    "B": "27%",
+    "C": "35%",
+    "D": "54%"
+   },
+   "correct_answer": "A",
+   "explanation": "0.70 × 9 = 6.3 and 0.25 × 45 = 11.25, a total of 17.55, about 18%. The mass of the ration does not matter.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Use the Pearson idea in a feed mix",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Animal nutrition (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "round(0.7*9+0.25*45)"
+   }
+  },
+  {
+   "id": "AGR-C5-0009",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C5",
+   "topic": "Animal nutrition",
+   "subtopic": "Animal nutrition",
+   "question": "Laying hens produce eggs with soft, thin shells. The substance to add to their feed is",
+   "options": {
+    "A": "ground oyster shell",
+    "B": "more maize",
+    "C": "fine sand",
+    "D": "palm oil"
+   },
+   "correct_answer": "A",
+   "explanation": "It supplies calcium. Vitamin D is also needed for the hen to use the calcium.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a deficiency with its sign",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Animal nutrition (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C6-0006",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C6",
+   "topic": "Livestock management",
+   "subtopic": "Livestock management",
+   "question": "The litter in a poultry house is wet, forms cakes and smells strongly of ammonia. The best action is to",
+   "options": {
+    "A": "replace wet litter and improve the air flow",
+    "B": "pour more water on it",
+    "C": "close all the windows",
+    "D": "add more birds"
+   },
+   "correct_answer": "A",
+   "explanation": "Wet litter brings coccidiosis and hurts the birds' eyes. Leaking drinkers should be repaired too.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge deep litter management",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Livestock management (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C6-0007",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C6",
+   "topic": "Livestock management",
+   "subtopic": "Livestock management",
+   "question": "Male pigs that are kept for meat are castrated when young mainly in order to",
+   "options": {
+    "A": "make them grow horns",
+    "B": "increase the litter size",
+    "C": "protect them from worms",
+    "D": "prevent a strong smell in the meat"
+   },
+   "correct_answer": "D",
+   "explanation": "The meat of mature boars has an unpleasant odour. Castrated pigs are also quieter and do not breed unplanned.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain castration",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Livestock management (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C7-0007",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C7",
+   "topic": "Animal health",
+   "subtopic": "Animal health",
+   "question": "A herdsman who drinks unboiled milk from a cow that has aborted falls ill with a fever that comes and goes. The disease is most likely",
+   "options": {
+    "A": "brucellosis",
+    "B": "foot and mouth disease",
+    "C": "mange",
+    "D": "fowl pox"
+   },
+   "correct_answer": "A",
+   "explanation": "Brucella bacteria cause abortion in cattle and pass to people in milk. Boiling the milk and testing the herd prevent it.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate a disease to its spread to man",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Animal Health (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C7-0008",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C7",
+   "topic": "Animal health",
+   "subtopic": "Animal health",
+   "question": "Cattle are passed through a trench filled with a chemical solution every week or two. The practice is",
+   "options": {
+    "A": "dipping",
+    "B": "drenching",
+    "C": "dehorning",
+    "D": "docking"
+   },
+   "correct_answer": "A",
+   "explanation": "It kills ticks, which carry diseases such as heartwater. Drenching is giving liquid medicine by mouth.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the control of ticks",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Animal Health (PDF page 13)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C8-0006",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C8",
+   "topic": "Fisheries and wildlife",
+   "subtopic": "Fisheries",
+   "question": "A fishing community wants to have fish in its lake for ever. Which rule helps most?",
+   "options": {
+    "A": "Nets must have the smallest meshes",
+    "B": "Nets must have wide meshes",
+    "C": "Fish poison may be used once a year",
+    "D": "Fishing is allowed only at breeding time"
+   },
+   "correct_answer": "B",
+   "explanation": "Young fish escape through wide meshes and breed before they are caught. Poison kills fish of all sizes.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge the best net for conservation",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Fisheries and Wildlife (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-C8-0007",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C8",
+   "topic": "Fisheries and wildlife",
+   "subtopic": "Fisheries",
+   "question": "A pond has 2,000 catfish of average mass 150 g. They are fed 3% of their body mass each day. How many kilograms of feed are used in 10 days if the mass is taken as constant?",
+   "options": {
+    "A": "90",
+    "B": "9",
+    "C": "900",
+    "D": "45"
+   },
+   "correct_answer": "A",
+   "explanation": "The fish weigh 2,000 × 0.15 = 300 kg. The daily feed is 0.03 × 300 = 9 kg, and 10 days need 90 kg.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate fish feed",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Fisheries and Wildlife (PDF page 14)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "2000*0.15*0.03*10"
+   }
+  },
+  {
+   "id": "AGR-C9-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-C9",
+   "topic": "Bee-keeping",
+   "subtopic": "Bee-keeping",
+   "question": "A farmer places beehives in a farm of melon and gets more fruit, although the bees take nectar. The gain comes from",
+   "options": {
+    "A": "more shade",
+    "B": "better pollination",
+    "C": "extra water",
+    "D": "fewer leaves"
+   },
+   "correct_answer": "B",
+   "explanation": "Bees carry pollen from flower to flower. Honey is therefore not the only product of bee-keeping.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the value of bees to crops",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Bee-keeping (PDF page 15)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-D1-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-D1",
+   "topic": "Factors of agricultural production",
+   "subtopic": "Factors of production",
+   "question": "A farmer needs forty people for two weeks of cotton picking and none after that. The labour that suits this need is",
+   "options": {
+    "A": "permanent",
+    "B": "family only",
+    "C": "casual",
+    "D": "managerial"
+   },
+   "correct_answer": "C",
+   "explanation": "Casual workers are hired for the busy time and paid by the day or by the amount picked. Permanent staff would be idle for the rest of the year.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish labour types",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Factors of agricultural production (PDF page 16)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-D2-0005",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-D2",
+   "topic": "Basic economic principles",
+   "subtopic": "Economic principles",
+   "question": "Farmers supply 400 bags of rice at ₦50,000 a bag and 520 bags when the price rises to ₦60,000. What is the elasticity of supply, using the first values as the base?",
+   "options": {
+    "A": "0.67",
+    "B": "1.5",
+    "C": "0.3",
+    "D": "2.4"
+   },
+   "correct_answer": "B",
+   "explanation": "Quantity rises by 30% and price by 20%, and 30 ÷ 20 = 1.5. The supply is elastic.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate elasticity of supply response",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Basic Economic Principles (PDF page 17)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(120/400)/(10000/50000)"
+   }
+  },
+  {
+   "id": "AGR-D3-0008",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-D3",
+   "topic": "Farm management, marketing and extension",
+   "subtopic": "Farm management",
+   "question": "A cassava farm has fixed costs of ₦180,000. Each tonne costs ₦20,000 in variable costs and sells for ₦65,000. How many tonnes must be sold to break even?",
+   "options": {
+    "A": "4",
+    "B": "9",
+    "C": "2.8",
+    "D": "6"
+   },
+   "correct_answer": "A",
+   "explanation": "Each tonne gives ₦45,000 towards fixed costs, and 180,000 ÷ 45,000 = 4 tonnes.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a break-even output",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Extension (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "180000/(65000-20000)"
+   }
+  },
+  {
+   "id": "AGR-D3-0009",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-D3",
+   "topic": "Farm management, marketing and extension",
+   "subtopic": "Farm records",
+   "question": "A poultry farmer wants to know which month had the most deaths. The record to look at is the",
+   "options": {
+    "A": "farm inventory",
+    "B": "mortality record",
+    "C": "petty cash account book",
+    "D": "farm map"
+   },
+   "correct_answer": "B",
+   "explanation": "It gives the date, number and cause of deaths. An inventory lists what the farm owns.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose a farm record",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Extension (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-D3-0010",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-D3",
+   "topic": "Farm management, marketing and extension",
+   "subtopic": "Agricultural extension",
+   "question": "An extension agent finds that farmers will not use a new planter because it breaks often and no spare parts are sold nearby. The agent should first",
+   "options": {
+    "A": "blame the farmers for laziness",
+    "B": "force the farmers to buy it",
+    "C": "report the problem to the makers",
+    "D": "stop visiting the village"
+   },
+   "correct_answer": "C",
+   "explanation": "Extension works both ways: it takes research to the farmers and their problems back to those who can solve them.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge an extension message",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Extension (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-E1-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E1",
+   "topic": "Farm surveying and farmstead planning",
+   "subtopic": "Farm surveying",
+   "question": "The surveyor who must find the angle between two boundary lines of a farm by their bearings needs a",
+   "options": {
+    "A": "measuring tape only",
+    "B": "prismatic compass",
+    "C": "ranging pole only",
+    "D": "spirit level"
+   },
+   "correct_answer": "B",
+   "explanation": "Each bearing is read from magnetic north, and the difference between the two gives the angle. Poles only mark points.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose a survey instrument",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Farm surveying (PDF page 20)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-E2-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E2",
+   "topic": "Simple farm tools",
+   "subtopic": "Farm tools",
+   "question": "A tool with a short handle and a pair of sharp blades is used to cut thin branches and flowers. It is",
+   "options": {
+    "A": "a pick-axe",
+    "B": "a sickle",
+    "C": "a dibber",
+    "D": "secateurs"
+   },
+   "correct_answer": "D",
+   "explanation": "Secateurs make a clean cut that heals fast. A dibber makes holes for seedlings, and a sickle cuts rice or grass.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a tool with its use",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Simple farm tools (PDF page 20)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-E3-0008",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E3",
+   "topic": "Farm machinery and implements",
+   "subtopic": "Farm machinery",
+   "question": "Which is the usual order of machines for a field of maize?",
+   "options": {
+    "A": "Harrow, planter, plough, sprayer",
+    "B": "Plough, harrow, planter, sprayer",
+    "C": "Planter, plough, harrow, sprayer",
+    "D": "Sprayer, harrow, plough, planter"
+   },
+   "correct_answer": "B",
+   "explanation": "The plough turns the soil, the harrow breaks the clods, and then the seed is sown. The sprayer controls weeds or pests afterwards.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Order implements in land preparation",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Farm machinery and implements (PDF page 20)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-E3-0009",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E3",
+   "topic": "Farm machinery and implements",
+   "subtopic": "Farm machinery",
+   "question": "In a four-stroke engine, the two valves are closed and the piston moves up. The stroke is",
+   "options": {
+    "A": "compression",
+    "B": "intake",
+    "C": "power",
+    "D": "exhaust"
+   },
+   "correct_answer": "A",
+   "explanation": "The mixture is squeezed before it burns. In the power stroke the valves are also closed, but the piston moves down.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain the four-stroke cycle",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Farm machinery and implements (PDF page 20)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-E4-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E4",
+   "topic": "Mechanization and sources of farm power",
+   "subtopic": "Farm power",
+   "question": "A remote farm needs to pump water in the daytime, has much sunshine and is far from fuel stations and power lines. The best source of power is",
+   "options": {
+    "A": "a petrol pump",
+    "B": "mains electricity",
+    "C": "solar panels",
+    "D": "a steam engine"
+   },
+   "correct_answer": "C",
+   "explanation": "After the first cost there is no fuel to carry. Water can be stored in a tank for use at night.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge a source of power",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Mechanization (PDF page 21)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-E5-0005",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E5",
+   "topic": "Processing and storage",
+   "subtopic": "Processing and storage",
+   "question": "Rice is soaked and steamed before milling mainly because this",
+   "options": {
+    "A": "reduces the breaking of grains",
+    "B": "removes all the starch",
+    "C": "turns it into flour",
+    "D": "adds protein from water"
+   },
+   "correct_answer": "A",
+   "explanation": "The starch sets and closes small cracks. Some vitamins also move from the bran into the grain.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the parboiling of rice",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Processing and storage (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-E5-0006",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E5",
+   "topic": "Processing and storage",
+   "subtopic": "Storage",
+   "question": "Maize cribs are built narrow, with open sides and rat guards on the legs. The narrow, open shape is meant to",
+   "options": {
+    "A": "dry the cobs by moving air",
+    "B": "keep the cobs in the dark",
+    "C": "hold in the heat",
+    "D": "keep the rain on the cobs"
+   },
+   "correct_answer": "A",
+   "explanation": "Air reaches every cob, so wet maize can be stored soon after harvest. The metal guards stop rats from climbing.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain a feature of a crib",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Processing and storage (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-E6-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E6",
+   "topic": "Introduction to biotechnology",
+   "subtopic": "Biotechnology",
+   "question": "Embryo transfer in cattle is useful mainly because one excellent cow can",
+   "options": {
+    "A": "live for a hundred years",
+    "B": "produce milk without feed",
+    "C": "give many calves in a year",
+    "D": "change her breed"
+   },
+   "correct_answer": "C",
+   "explanation": "Her embryos are carried by ordinary cows. Artificial insemination does the same for the use of a good bull.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the benefit of a new crop",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Introduction to biotechnology (PDF page 21)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-E7-0003",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E7",
+   "topic": "Application of ICT in agriculture",
+   "subtopic": "ICT in agriculture",
+   "question": "A farmer gets a message that heavy rain is expected in the evening. Which work should be put off?",
+   "options": {
+    "A": "Repairing the store roof",
+    "B": "Harvesting ripe tomatoes",
+    "C": "Clearing the drains",
+    "D": "Applying urea on the surface"
+   },
+   "correct_answer": "D",
+   "explanation": "Rain would wash the fertilizer away. The other jobs are best finished before the rain.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Use weather information",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Application of ICT in agriculture (PDF page 21)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "AGR-E8-0004",
+   "subject": "Agricultural Science",
+   "topic_code": "AGR-E8",
+   "topic": "Introduction to agricultural research",
+   "subtopic": "Agricultural research",
+   "question": "In a trial, maize with fertilizer gives 4.2 t/ha and maize without it 2.8 t/ha. By what percentage has the fertilizer raised the yield?",
+   "options": {
+    "A": "50%",
+    "B": "33%",
+    "C": "67%",
+    "D": "14%"
+   },
+   "correct_answer": "A",
+   "explanation": "The rise is 1.4 t/ha, and 1.4 ÷ 2.8 = 50%. Dividing by the higher yield would give 33%, which is wrong because the control is the base.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret an experiment with a control",
+   "syllabus_reference": "JAMB 2027 Agricultural Science syllabus: Introduction to agricultural research (PDF page 22)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(4.2-2.8)/2.8*100"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1554 @@
+{
+ "subject": "Geography",
+ "batch": 5,
+ "passages": {},
+ "questions": [
+  {
+   "id": "GEO-1A-0005",
+   "subject": "Geography",
+   "topic_code": "GEO-1A",
+   "topic": "Maps",
+   "subtopic": "Maps",
+   "question": "A shipping company wants to compare the shapes of coastlines and find the depth of water near a port. The most useful map is",
+   "options": {
+    "A": "a nautical chart",
+    "B": "a soil map",
+    "C": "a road map",
+    "D": "an annual rainfall map"
+   },
+   "correct_answer": "A",
+   "explanation": "A chart shows depths, rocks, lights and buoys. A topographical map gives heights on land but little about the sea bed.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Choose a map for a purpose",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Maps (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-1A-0006",
+   "subject": "Geography",
+   "topic_code": "GEO-1A",
+   "topic": "Maps",
+   "subtopic": "Maps",
+   "question": "A map of a town was printed in 1974 and shows no bridge at a place where one stands today. The first thing to check on the map is the",
+   "options": {
+    "A": "direction of north",
+    "B": "colour of the rivers",
+    "C": "name of the printer",
+    "D": "date of the survey"
+   },
+   "correct_answer": "D",
+   "explanation": "The bridge was probably built after the survey. A map shows a place only as it was when the facts were collected.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret marginal information",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Maps (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-1B-0011",
+   "subject": "Geography",
+   "topic_code": "GEO-1B",
+   "topic": "Scale and measurement",
+   "subtopic": "Scale and measurement",
+   "question": "On a map, a forest of 45 km² covers 5 cm². What is the scale of the map?",
+   "options": {
+    "A": "1 : 900,000",
+    "B": "1 : 300,000",
+    "C": "1 : 90,000",
+    "D": "1 : 30,000"
+   },
+   "correct_answer": "B",
+   "explanation": "1 cm² stands for 9 km², so 1 cm stands for the square root of 9, which is 3 km, or 300,000 cm.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the area scale",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Scale and measurement of distances (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-1B-0012",
+   "subject": "Geography",
+   "topic_code": "GEO-1B",
+   "topic": "Scale and measurement",
+   "subtopic": "Scale and measurement",
+   "question": "A road map uses a scale of 1 cm to 2.5 km. How long, in centimetres, is a railway of 85 km on it?",
+   "options": {
+    "A": "212.5",
+    "B": "3.4",
+    "C": "42.5",
+    "D": "34"
+   },
+   "correct_answer": "D",
+   "explanation": "Each centimetre stands for 2.5 km, so the length is 85 ÷ 2.5 = 34 cm.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Convert a statement scale",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Scale and measurement of distances (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "85/2.5"
+   }
+  },
+  {
+   "id": "GEO-1C-0016",
+   "subject": "Geography",
+   "topic_code": "GEO-1C",
+   "topic": "Map reading and interpretation",
+   "subtopic": "Map reading",
+   "question": "On a map, a church lies 3 km east and 3 km south of a school. What is the bearing of the church from the school?",
+   "options": {
+    "A": "045°",
+    "B": "225°",
+    "C": "315°",
+    "D": "135°"
+   },
+   "correct_answer": "D",
+   "explanation": "Equal distances east and south give the direction south-east, which is 90° + 45° = 135° from north.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Work out a grid bearing",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Map reading and interpretation (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-1C-0017",
+   "subject": "Geography",
+   "topic_code": "GEO-1C",
+   "topic": "Map reading and interpretation",
+   "subtopic": "Map reading",
+   "question": "Contours on a map are close together near the top of a hill's side, far apart in the middle and close together again at the bottom. The slope is",
+   "options": {
+    "A": "stepped",
+    "B": "even",
+    "C": "flat",
+    "D": "vertical"
+   },
+   "correct_answer": "A",
+   "explanation": "The flat part in the middle is a terrace between two steep parts. An even slope has contours at equal spaces.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret relief from contours",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Map reading and interpretation (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-1C-0018",
+   "subject": "Geography",
+   "topic_code": "GEO-1C",
+   "topic": "Map reading and interpretation",
+   "subtopic": "Map reading",
+   "question": "On a map, small streams join the main rivers at right angles, and the long ridges and valleys lie parallel. The rocks are most likely",
+   "options": {
+    "A": "one even sheet of hard granite",
+    "B": "bands of hard and soft rock",
+    "C": "loose desert sand",
+    "D": "a single volcano"
+   },
+   "correct_answer": "B",
+   "explanation": "The rivers follow the soft bands and cut across the hard ones in a trellis pattern. An even rock gives a dendritic pattern.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret drainage and rock type",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Map reading and interpretation (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-1C-0019",
+   "subject": "Geography",
+   "topic_code": "GEO-1C",
+   "topic": "Map reading and interpretation",
+   "subtopic": "Map reading",
+   "question": "On a contour map, the best place for a dam is where the",
+   "options": {
+    "A": "valley is narrow with steep sides",
+    "B": "valley is wide and flat",
+    "C": "river divides into many channels",
+    "D": "contours show a plateau with no river"
+   },
+   "correct_answer": "A",
+   "explanation": "A short wall can then hold back a deep lake. In a wide valley the wall would be long and costly.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge the site of a dam",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Map reading and interpretation (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-1D-0009",
+   "subject": "Geography",
+   "topic_code": "GEO-1D",
+   "topic": "Interpretation of statistical data and diagrams",
+   "subtopic": "Statistical diagrams",
+   "question": "A bar graph shows cocoa output of 240,000 t in 2010 and 300,000 t in 2020. If the bars are drawn at 1 cm to 40,000 t, by how much is the second bar longer?",
+   "options": {
+    "A": "7.5 cm",
+    "B": "6 cm",
+    "C": "1.5 cm",
+    "D": "0.25 cm"
+   },
+   "correct_answer": "C",
+   "explanation": "The difference is 60,000 t, and 60,000 ÷ 40,000 = 1.5 cm. The full length of the second bar is 7.5 cm.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a percentage change from a graph",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Interpretation of statistical data (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(300000-240000)/40000"
+   }
+  },
+  {
+   "id": "GEO-1D-0010",
+   "subject": "Geography",
+   "topic_code": "GEO-1D",
+   "topic": "Interpretation of statistical data and diagrams",
+   "subtopic": "Statistical diagrams",
+   "question": "A climate graph has tall rain bars from May to October and no bars from November to March, with a temperature line that is highest in April. The place most likely has",
+   "options": {
+    "A": "an equatorial climate",
+    "B": "a tropical continental climate",
+    "C": "a cool temperate climate",
+    "D": "a polar climate"
+   },
+   "correct_answer": "B",
+   "explanation": "There is one wet season and a long dry one, and the heat is greatest just before the rains. Equatorial places have rain in every month.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Read a climate graph",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Interpretation of statistical data (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-1D-0011",
+   "subject": "Geography",
+   "topic_code": "GEO-1D",
+   "topic": "Interpretation of statistical data and diagrams",
+   "subtopic": "Statistical data",
+   "question": "In a village, nine farmers have 2 hectares each and one has 200. Which figure best describes the size of a usual farm there?",
+   "options": {
+    "A": "the mean",
+    "B": "the mode",
+    "C": "the range",
+    "D": "the total"
+   },
+   "correct_answer": "B",
+   "explanation": "The mode is 2 hectares. The mean is 21.8 hectares, a size that nobody has, because one large farm pulls it up.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Choose a measure of average",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Interpretation of statistical data (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-1E-0007",
+   "subject": "Geography",
+   "topic_code": "GEO-1E",
+   "topic": "Elementary surveying",
+   "subtopic": "Surveying",
+   "question": "In a chain survey, a field is divided into two triangles by a line 200 m long. The offsets to the two outer corners are 60 m and 90 m. What is the area in hectares?",
+   "options": {
+    "A": "1.5",
+    "B": "3.0",
+    "C": "0.6",
+    "D": "15"
+   },
+   "correct_answer": "A",
+   "explanation": "The area is ½ × 200 × (60 + 90) = 15,000 m², and 10,000 m² make one hectare.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate the area from a chain survey",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Elementary Surveying (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "0.5*200*(60+90)/10000"
+   }
+  },
+  {
+   "id": "GEO-1E-0008",
+   "subject": "Geography",
+   "topic_code": "GEO-1E",
+   "topic": "Elementary surveying",
+   "subtopic": "Surveying",
+   "question": "A compass reading taken beside a parked lorry is wrong mainly because the lorry",
+   "options": {
+    "A": "blocks the sunlight",
+    "B": "shakes the ground",
+    "C": "hides the horizon",
+    "D": "attracts the needle"
+   },
+   "correct_answer": "D",
+   "explanation": "Iron and steel disturb the magnetic field near them. The surveyor should move away, or compare the forward and back bearings.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain a source of error in compass survey",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Elementary Surveying (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-1F-0008",
+   "subject": "Geography",
+   "topic_code": "GEO-1F",
+   "topic": "Geographic Information System",
+   "subtopic": "Geographic Information System",
+   "question": "In a GIS of schools, the position of each school is stored together with its number of pupils and teachers. The number of pupils is",
+   "options": {
+    "A": "spatial data",
+    "B": "a base map",
+    "C": "a scale",
+    "D": "attribute data"
+   },
+   "correct_answer": "D",
+   "explanation": "Spatial data tell where a thing is, and attribute data tell what it is like. The two are linked in the system.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish spatial and attribute data",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Geographic Information System (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-1F-0009",
+   "subject": "Geography",
+   "topic_code": "GEO-1F",
+   "topic": "Geographic Information System",
+   "subtopic": "Geographic Information System",
+   "question": "Which question can best be answered by comparing satellite pictures of the same area from 1990 and 2020?",
+   "options": {
+    "A": "What people nearby think of it",
+    "B": "How much forest has been cleared",
+    "C": "Who owns each tree",
+    "D": "What price timber will reach"
+   },
+   "correct_answer": "B",
+   "explanation": "Changes in land cover can be seen from above. Opinions, ownership and future prices need other sources.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge remote sensing",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Geographic Information System (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2A-0014",
+   "subject": "Geography",
+   "topic_code": "GEO-2A",
+   "topic": "The earth as a planet",
+   "subtopic": "The earth as a planet",
+   "question": "It is 9 p.m. on Friday 1 May at longitude 0°. At the same moment, what is the day and time at longitude 165°E?",
+   "options": {
+    "A": "8 a.m. on Saturday",
+    "B": "10 a.m. on Friday",
+    "C": "8 a.m. on Friday",
+    "D": "10 a.m. on Saturday"
+   },
+   "correct_answer": "A",
+   "explanation": "165 ÷ 15 = 11 hours, and places to the east are ahead: 9 p.m. plus 11 hours is 8 a.m. on the next day.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Calculate time across the Date Line",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: planet (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2A-0015",
+   "subject": "Geography",
+   "topic_code": "GEO-2A",
+   "topic": "The earth as a planet",
+   "subtopic": "The earth as a planet",
+   "question": "A ship that sails away from the shore seems to lose its hull first and its mast last. This happens because",
+   "options": {
+    "A": "the surface of the sea is curved",
+    "B": "the mast is painted in light colours",
+    "C": "the sea becomes deeper",
+    "D": "the air is thinner near the water"
+   },
+   "correct_answer": "A",
+   "explanation": "On a flat surface the whole ship would only grow smaller. The curve hides the lower part first.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Interpret evidence of the shape of the earth",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: planet (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2A-0016",
+   "subject": "Geography",
+   "topic_code": "GEO-2A",
+   "topic": "The earth as a planet",
+   "subtopic": "The earth as a planet",
+   "question": "The earth's circumference at the Equator is about 40,000 km. About how far apart are two places on the Equator at 10°E and 28°E?",
+   "options": {
+    "A": "1,111 km",
+    "B": "4,222 km",
+    "C": "2,000 km",
+    "D": "720 km"
+   },
+   "correct_answer": "C",
+   "explanation": "The difference is 18°, which is 18/360, or one twentieth, of the circle: 40,000 ÷ 20 = 2,000 km.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate distance along the Equator",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: planet (PDF page 2)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "18/360*40000"
+   }
+  },
+  {
+   "id": "GEO-2B-0011",
+   "subject": "Geography",
+   "topic_code": "GEO-2B",
+   "topic": "The earth's crust",
+   "subtopic": "The earth's crust",
+   "question": "A rock found in thin layers contains the remains of shells. The rock is",
+   "options": {
+    "A": "volcanic",
+    "B": "plutonic",
+    "C": "sedimentary",
+    "D": "metamorphic"
+   },
+   "correct_answer": "C",
+   "explanation": "Layers and fossils form when material settles, usually in water. Heat in the other rocks would destroy most remains.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Classify rocks",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: crust (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2B-0012",
+   "subject": "Geography",
+   "topic_code": "GEO-2B",
+   "topic": "The earth's crust",
+   "subtopic": "The earth's crust",
+   "question": "The coasts of West Africa and Brazil fit together, and their old rocks and fossils match. These facts support the idea that",
+   "options": {
+    "A": "the Atlantic Ocean is drying up",
+    "B": "the continents were once joined",
+    "C": "the two coasts are volcanic",
+    "D": "the sea level never changes"
+   },
+   "correct_answer": "B",
+   "explanation": "The plates have moved apart as new floor formed between them. The shape alone could be chance, but the rocks and fossils agree.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Match evidence with continental drift",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: crust (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2C-0010",
+   "subject": "Geography",
+   "topic_code": "GEO-2C",
+   "topic": "Volcanism and earthquakes",
+   "subtopic": "Volcanism",
+   "question": "Many people farm on the slopes of active volcanoes although they know the danger. The best explanation is that",
+   "options": {
+    "A": "the slopes are flat and very wide",
+    "B": "weathered lava makes rich soil",
+    "C": "volcanoes stop all rain",
+    "D": "lava can be eaten by cattle"
+   },
+   "correct_answer": "B",
+   "explanation": "Minerals in ash and lava feed crops for many years. Tourism and hot-water power are further benefits.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Judge the benefits of volcanoes",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Volcanism and Earthquakes (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2C-0011",
+   "subject": "Geography",
+   "topic_code": "GEO-2C",
+   "topic": "Volcanism and earthquakes",
+   "subtopic": "Earthquakes",
+   "question": "Two earthquakes have the same energy. One starts 10 km below a city and the other 300 km below it. The first does more damage because",
+   "options": {
+    "A": "its focus is shallow",
+    "B": "its epicentre is in the sea",
+    "C": "it lasts for a day",
+    "D": "its waves are slower"
+   },
+   "correct_answer": "A",
+   "explanation": "The waves lose energy on the way up. The focus is the place inside the earth where the movement starts.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret the origin of an earthquake",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Volcanism and Earthquakes (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2D-0015",
+   "subject": "Geography",
+   "topic_code": "GEO-2D",
+   "topic": "Denudation processes in the tropics",
+   "subtopic": "Denudation",
+   "question": "In its upper course a river flows in a steep, narrow, V-shaped valley. This shows that its main work there is",
+   "options": {
+    "A": "building deltas",
+    "B": "laying down silt and mud",
+    "C": "cutting downwards",
+    "D": "widening a plain"
+   },
+   "correct_answer": "C",
+   "explanation": "The slope is steep, so the river deepens its bed. Lower down it cuts sideways and drops its load.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish the work of a youthful river",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Denudation processes in the tropics (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2D-0016",
+   "subject": "Geography",
+   "topic_code": "GEO-2D",
+   "topic": "Denudation processes in the tropics",
+   "subtopic": "Denudation",
+   "question": "One river cuts back at its source until it reaches another river and takes over its upper waters. The process is",
+   "options": {
+    "A": "meandering",
+    "B": "river rejuvenation",
+    "C": "deflation",
+    "D": "river capture"
+   },
+   "correct_answer": "D",
+   "explanation": "The stream that has lost its head waters becomes too small for its valley. A sharp bend, the elbow of capture, often marks the place.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret river capture",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Denudation processes in the tropics (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2D-0017",
+   "subject": "Geography",
+   "topic_code": "GEO-2D",
+   "topic": "Denudation processes in the tropics",
+   "subtopic": "Denudation",
+   "question": "Isolated, steep-sided hills of bare rock that stand above the plains of northern Nigeria, as at Zuma and Wase, are called",
+   "options": {
+    "A": "moraines",
+    "B": "inselbergs",
+    "C": "levees",
+    "D": "drumlins"
+   },
+   "correct_answer": "B",
+   "explanation": "They are left when the softer rock around them has been worn away. Moraines and drumlins are made by ice.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate landforms in dry areas to processes",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Denudation processes in the tropics (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2D-0018",
+   "subject": "Geography",
+   "topic_code": "GEO-2D",
+   "topic": "Denudation processes in the tropics",
+   "subtopic": "Denudation",
+   "question": "A groyne, or wall, is built from a beach into the sea. After some years sand is piled up on its west side, and the beach on its east side is thin. The longshore drift runs from",
+   "options": {
+    "A": "west to east",
+    "B": "east to west",
+    "C": "north to south",
+    "D": "south to north"
+   },
+   "correct_answer": "A",
+   "explanation": "Sand moving along the beach is stopped on the side from which it comes. The beach beyond the wall receives no new sand.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret coastal deposition",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Denudation processes in the tropics (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2E-0009",
+   "subject": "Geography",
+   "topic_code": "GEO-2E",
+   "topic": "Water bodies",
+   "subtopic": "Water bodies",
+   "question": "The clockwise flow of surface currents in the North Atlantic is caused mainly by the",
+   "options": {
+    "A": "heat from the sea bed",
+    "B": "movement of ships",
+    "C": "winds and the rotation of the earth",
+    "D": "salt from rivers"
+   },
+   "correct_answer": "C",
+   "explanation": "The trade winds and westerlies push the water, and the rotation turns it to the right. In the south the flow is anticlockwise.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the causes of ocean currents",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Water Bodies (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2E-0010",
+   "subject": "Geography",
+   "topic_code": "GEO-2E",
+   "topic": "Water bodies",
+   "subtopic": "Water bodies",
+   "question": "The part of the sea floor that slopes gently from the coast to a depth of about 200 m is the most important for fishing and oil drilling. It is the",
+   "options": {
+    "A": "abyssal plain",
+    "B": "ocean trench",
+    "C": "continental shelf",
+    "D": "mid-ocean ridge"
+   },
+   "correct_answer": "C",
+   "explanation": "Light reaches the bottom, so plankton grow well, and drilling is easier in shallow water. Beyond it the floor falls steeply.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish parts of the ocean floor",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Water Bodies (PDF page 3)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2F-0020",
+   "subject": "Geography",
+   "topic_code": "GEO-2F",
+   "topic": "Weather and climate",
+   "subtopic": "Weather and climate",
+   "question": "Moist air has a temperature of 20 °C at the level where cloud forms, 1,000 m above sea level. It cooled at 1 °C per 100 m on the way up. What was its temperature at sea level?",
+   "options": {
+    "A": "10 °C",
+    "B": "21 °C",
+    "C": "30 °C",
+    "D": "26 °C"
+   },
+   "correct_answer": "C",
+   "explanation": "Air that is not yet saturated cools by about 10 °C in 1,000 m, so it was 20 + 10 = 30 °C at the start.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate a cooling with height",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Weather and Climate (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "20+1000/100"
+   }
+  },
+  {
+   "id": "GEO-2F-0021",
+   "subject": "Geography",
+   "topic_code": "GEO-2F",
+   "topic": "Weather and climate",
+   "subtopic": "Weather and climate",
+   "question": "On clear, calm nights cold air sinks into a valley, so that the bottom is colder than the slopes. This condition is a",
+   "options": {
+    "A": "rain shadow",
+    "B": "heat wave",
+    "C": "sea breeze",
+    "D": "temperature inversion"
+   },
+   "correct_answer": "D",
+   "explanation": "Normally temperature falls with height, but here it rises. Farmers therefore avoid planting crops that frost damages on the valley floor.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain temperature inversion",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Weather and Climate (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2F-0022",
+   "subject": "Geography",
+   "topic_code": "GEO-2F",
+   "topic": "Weather and climate",
+   "subtopic": "Weather and climate",
+   "question": "Tall, dark clouds with flat tops like an anvil usually bring",
+   "options": {
+    "A": "weeks of light drizzle",
+    "B": "thunderstorms",
+    "C": "clear, dry days",
+    "D": "a light mist only"
+   },
+   "correct_answer": "B",
+   "explanation": "Cumulonimbus clouds form when hot, moist air rises fast. Low grey layers of stratus bring drizzle.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a cloud with the weather",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Weather and Climate (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2F-0023",
+   "subject": "Geography",
+   "topic_code": "GEO-2F",
+   "topic": "Weather and climate",
+   "subtopic": "Weather and climate",
+   "question": "A Stevenson screen is painted white and has slatted sides so that the thermometers inside",
+   "options": {
+    "A": "receive direct sunshine",
+    "B": "show the true air temperature",
+    "C": "stay wet all the day",
+    "D": "measure the wind speed"
+   },
+   "correct_answer": "B",
+   "explanation": "White reflects heat, and air passes freely through the slats. A thermometer in the sun would show its own heat, not that of the air.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Judge the instrument shelter",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Weather and Climate (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2F-0024",
+   "subject": "Geography",
+   "topic_code": "GEO-2F",
+   "topic": "Weather and climate",
+   "subtopic": "Weather and climate",
+   "question": "Most hot deserts, such as the Sahara and the Kalahari, lie near latitudes 20° to 30° chiefly because the air there",
+   "options": {
+    "A": "rises and forms clouds",
+    "B": "sinks and becomes warmer",
+    "C": "comes straight from the poles",
+    "D": "meets at the Equator"
+   },
+   "correct_answer": "B",
+   "explanation": "Sinking air is pressed together and warms, so it takes up moisture rather than drop it. These are the subtropical high-pressure belts.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Relate climate to pressure belts",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Weather and Climate (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2G-0008",
+   "subject": "Geography",
+   "topic_code": "GEO-2G",
+   "topic": "Vegetation",
+   "subtopic": "Vegetation",
+   "question": "A plant has a thick, waxy stem, spines in place of leaves and wide, shallow roots. It is adapted mainly to",
+   "options": {
+    "A": "heavy shade",
+    "B": "salt marshes",
+    "C": "deep snow",
+    "D": "long drought"
+   },
+   "correct_answer": "D",
+   "explanation": "Spines lose little water, the stem stores it, and the roots catch any light shower. Such plants are called xerophytes.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate vegetation to adaptation",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Vegetation (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2G-0009",
+   "subject": "Geography",
+   "topic_code": "GEO-2G",
+   "topic": "Vegetation",
+   "subtopic": "Vegetation",
+   "question": "Few plants grow on the floor of a thick tropical rain forest chiefly because",
+   "options": {
+    "A": "little light reaches the ground",
+    "B": "the soil has no water",
+    "C": "animals eat all the seeds",
+    "D": "the air is too cold"
+   },
+   "correct_answer": "A",
+   "explanation": "Several layers of crowns take up the light. Where a tree falls, plants quickly fill the gap.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the layers of a rain forest",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Vegetation (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2H-0007",
+   "subject": "Geography",
+   "topic_code": "GEO-2H",
+   "topic": "Soils",
+   "subtopic": "Soils",
+   "question": "A wet soil can be rolled into a long, smooth thread and bent into a ring without breaking. The soil is mainly",
+   "options": {
+    "A": "sand",
+    "B": "clay",
+    "C": "gravel",
+    "D": "loamy sand"
+   },
+   "correct_answer": "B",
+   "explanation": "Fine particles hold together when moist. Sand feels rough and falls apart.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret soil texture",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Soils (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2H-0008",
+   "subject": "Geography",
+   "topic_code": "GEO-2H",
+   "topic": "Soils",
+   "subtopic": "Soils",
+   "question": "The soils of rain forests carry huge trees but soon become poor when they are cleared for farms, mainly because most of the nutrients were",
+   "options": {
+    "A": "stored deep in the bedrock",
+    "B": "brought by the farmers",
+    "C": "held in the plants and litter",
+    "D": "blown away by the wind"
+   },
+   "correct_answer": "C",
+   "explanation": "Dead leaves rot fast and are taken up again at once. When the trees go, the cycle is broken and rain leaches the rest.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the infertility of rain forest soils",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Soils (PDF page 4)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2I-0009",
+   "subject": "Geography",
+   "topic_code": "GEO-2I",
+   "topic": "Environmental resources, interaction, hazards and conservation",
+   "subtopic": "Environmental resources",
+   "question": "Which group contains only sources of energy that are not used up?",
+   "options": {
+    "A": "Coal, wind, oil",
+    "B": "Natural gas, sunlight, coal",
+    "C": "Wind, sunlight, tides",
+    "D": "Peat, oil, uranium"
+   },
+   "correct_answer": "C",
+   "explanation": "These flows are renewed all the time. Coal, oil, gas and peat took millions of years to form.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Distinguish renewable energy",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Environmental (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2I-0010",
+   "subject": "Geography",
+   "topic_code": "GEO-2I",
+   "topic": "Environmental resources, interaction, hazards and conservation",
+   "subtopic": "Environmental hazards",
+   "question": "Lakes in one country become acid although it has few factories. The most likely cause is",
+   "options": {
+    "A": "salt spray from ships",
+    "B": "smoke carried by wind from abroad",
+    "C": "rotting of leaves that fall into them",
+    "D": "the use of river dams"
+   },
+   "correct_answer": "B",
+   "explanation": "Oxides of sulphur and nitrogen travel hundreds of kilometres before they fall as acid rain. Such problems need agreement between countries.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the causes of acid rain",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Environmental (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-2I-0011",
+   "subject": "Geography",
+   "topic_code": "GEO-2I",
+   "topic": "Environmental resources, interaction, hazards and conservation",
+   "subtopic": "Conservation",
+   "question": "The thinning of the ozone layer is a danger to people chiefly because more",
+   "options": {
+    "A": "rain falls in the deserts",
+    "B": "ultraviolet rays reach the ground",
+    "C": "oxygen is lost from the soil",
+    "D": "dust enters the lungs"
+   },
+   "correct_answer": "B",
+   "explanation": "The rays can cause skin cancer and eye damage. This is a different problem from global warming, which is about heat trapped by gases.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate ozone to its function",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Environmental (PDF page 5)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-3A-0010",
+   "subject": "Geography",
+   "topic_code": "GEO-3A",
+   "topic": "Population",
+   "subtopic": "Population",
+   "question": "A country has a birth rate of 11 and a death rate of 10 per thousand, and most people live beyond 75. In the demographic transition model it is",
+   "options": {
+    "A": "in the first stage",
+    "B": "at the start of the second stage",
+    "C": "outside the model altogether",
+    "D": "in a late stage"
+   },
+   "correct_answer": "D",
+   "explanation": "The two rates are low and nearly equal. In the first stage they are also nearly equal, but both are high.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Interpret a stage of the demographic transition",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Population (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-3A-0011",
+   "subject": "Geography",
+   "topic_code": "GEO-3A",
+   "topic": "Population",
+   "subtopic": "Population",
+   "question": "Many young men leave a village to work in the city. A likely problem for the village is",
+   "options": {
+    "A": "a sudden rise in births",
+    "B": "too many workers for each farm",
+    "C": "fewer hands for farm work",
+    "D": "a shortage of old people"
+   },
+   "correct_answer": "C",
+   "explanation": "Women, children and the old are left with the heavy work. The money sent home is a gain that partly makes up for it.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge the effects of migration on the source area",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Population (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-3A-0012",
+   "subject": "Geography",
+   "topic_code": "GEO-3A",
+   "topic": "Population",
+   "subtopic": "Population",
+   "question": "A town of 80,000 people has 2,960 births and 1,040 deaths in a year. What is its rate of natural increase?",
+   "options": {
+    "A": "24%",
+    "B": "3.7%",
+    "C": "5.0%",
+    "D": "2.4%"
+   },
+   "correct_answer": "D",
+   "explanation": "The increase is 2,960 - 1,040 = 1,920, and 1,920 ÷ 80,000 = 2.4%.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Calculate natural increase from numbers",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Population (PDF page 6)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "(2960-1040)/80000*100"
+   }
+  },
+  {
+   "id": "GEO-3B-0015",
+   "subject": "Geography",
+   "topic_code": "GEO-3B",
+   "topic": "Economic and human geography",
+   "subtopic": "Settlement",
+   "question": "By the rank-size rule, a town's population equals that of the largest city divided by its rank. If the largest city has 6,000,000 people, how many has the fourth town?",
+   "options": {
+    "A": "2,000,000",
+    "B": "24,000,000",
+    "C": "1,200,000",
+    "D": "1,500,000"
+   },
+   "correct_answer": "D",
+   "explanation": "The rank is 4, and 6,000,000 ÷ 4 = 1,500,000. If the second town is far below half, the largest is called a primate city.",
+   "difficulty": "hard",
+   "skill": "calculation",
+   "learning_objective": "Interpret the rank-size rule",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Economic and Human Geography (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review",
+    "calculation": "6000000/4"
+   }
+  },
+  {
+   "id": "GEO-3B-0016",
+   "subject": "Geography",
+   "topic_code": "GEO-3B",
+   "topic": "Economic and human geography",
+   "subtopic": "Industry",
+   "question": "A company moves the sewing of shirts from a rich country to a poorer one far from its customers. The most important reason is usually",
+   "options": {
+    "A": "lower wages",
+    "B": "better cotton soil",
+    "C": "cooler weather",
+    "D": "shorter distance to buyers"
+   },
+   "correct_answer": "A",
+   "explanation": "Sewing needs many workers, so the cost of labour matters most. Clothes are light, so sea transport adds little.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate industry to labour",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Economic and Human Geography (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-3B-0017",
+   "subject": "Geography",
+   "topic_code": "GEO-3B",
+   "topic": "Economic and human geography",
+   "subtopic": "Transport",
+   "question": "Crude oil has to be moved every day from inland wells to a refinery 300 km away. The cheapest means over many years is",
+   "options": {
+    "A": "road tankers",
+    "B": "aircraft",
+    "C": "canoes",
+    "D": "a pipeline"
+   },
+   "correct_answer": "D",
+   "explanation": "It costs much to build but little to run, and it works day and night. Tankers are used for small loads and short distances.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge a means of transport",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Economic and Human Geography (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-3B-0018",
+   "subject": "Geography",
+   "topic_code": "GEO-3B",
+   "topic": "Economic and human geography",
+   "subtopic": "World trade",
+   "question": "A country earns 90% of its foreign money from one mineral. The chief danger is that",
+   "options": {
+    "A": "a fall in its price harms everything",
+    "B": "the mineral will never be sold",
+    "C": "its neighbours will stop farming",
+    "D": "its rivers will run dry"
+   },
+   "correct_answer": "A",
+   "explanation": "The income of the state and of the people depends on one price fixed abroad. Producing other goods spreads the risk.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Interpret trade patterns",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Economic and Human Geography (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-3B-0019",
+   "subject": "Geography",
+   "topic_code": "GEO-3B",
+   "topic": "Economic and human geography",
+   "subtopic": "Agriculture",
+   "question": "Very large farms with few workers and many machines, which grow only wheat and get a low yield from each hectare, are typical of",
+   "options": {
+    "A": "the Nile Delta",
+    "B": "the Ganges valley",
+    "C": "the Prairies of Canada",
+    "D": "the hills of Java"
+   },
+   "correct_answer": "C",
+   "explanation": "This is extensive grain farming. In the other areas, small plots, many workers and high yields per hectare are common.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Match a farming system with its area",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Economic and Human Geography (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-4A-0015",
+   "subject": "Geography",
+   "topic_code": "GEO-4A",
+   "topic": "Nigeria: physical, population and economic geography",
+   "subtopic": "Nigeria",
+   "question": "Jos receives more rain than places around it at the same latitude mainly because",
+   "options": {
+    "A": "the plateau forces moist air to rise",
+    "B": "it lies on the coast",
+    "C": "it has large lakes",
+    "D": "the Harmattan is wet there"
+   },
+   "correct_answer": "A",
+   "explanation": "Air cools as it is pushed up over the highland and drops its moisture. The height also makes Jos cooler.",
+   "difficulty": "hard",
+   "skill": "concept",
+   "learning_objective": "Explain the pattern of rainfall",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Nigeria (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-4A-0016",
+   "subject": "Geography",
+   "topic_code": "GEO-4A",
+   "topic": "Nigeria: physical, population and economic geography",
+   "subtopic": "Nigeria",
+   "question": "A traveller sees tall grasses with many trees such as shea butter and locust bean and learns that it is the widest vegetation belt in Nigeria. It is the",
+   "options": {
+    "A": "Sahel savanna",
+    "B": "mangrove swamp",
+    "C": "Guinea savanna",
+    "D": "rain forest"
+   },
+   "correct_answer": "C",
+   "explanation": "It covers the Middle Belt. The Sahel, in the far north-east, has short, scattered grass and thorny bushes.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Locate the vegetation belts",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Nigeria (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-4A-0017",
+   "subject": "Geography",
+   "topic_code": "GEO-4A",
+   "topic": "Nigeria: physical, population and economic geography",
+   "subtopic": "Nigeria",
+   "question": "The iron and steel works at Ajaokuta was built there partly because the town",
+   "options": {
+    "A": "is the largest city in the country",
+    "B": "has a natural harbour on the sea",
+    "C": "lies on the Niger near iron ore",
+    "D": "is close to the oil wells"
+   },
+   "correct_answer": "C",
+   "explanation": "Iron ore comes from Itakpe, not far away, and the river gives water and transport. Coal of the right kind has been a problem.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Judge the location of an industry",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Nigeria (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-4A-0018",
+   "subject": "Geography",
+   "topic_code": "GEO-4A",
+   "topic": "Nigeria: physical, population and economic geography",
+   "subtopic": "Nigeria",
+   "question": "Which area of Nigeria has a low density of population mainly because of a long history of slave raids, tsetse flies and poor soils?",
+   "options": {
+    "A": "The south-east",
+    "B": "The Kano area",
+    "C": "The Middle Belt",
+    "D": "The Lagos area"
+   },
+   "correct_answer": "C",
+   "explanation": "Many people were carried away or fled in the past. The other three are among the most crowded parts of the country.",
+   "difficulty": "hard",
+   "skill": "interpretation",
+   "learning_objective": "Compare population densities",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Nigeria (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-4A-0019",
+   "subject": "Geography",
+   "topic_code": "GEO-4A",
+   "topic": "Nigeria: physical, population and economic geography",
+   "subtopic": "Nigeria",
+   "question": "Onne, in Rivers State, is important in Nigeria chiefly as a",
+   "options": {
+    "A": "port serving the oil and gas industry",
+    "B": "centre of tin mining",
+    "C": "market for camels",
+    "D": "station for hydroelectric power"
+   },
+   "correct_answer": "A",
+   "explanation": "It has a free zone for oil and gas companies. Apapa and Tin Can Island in Lagos handle most general cargo.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Explain the importance of a port",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: Nigeria (PDF page 1)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-4C-0006",
+   "subject": "Geography",
+   "topic_code": "GEO-4C",
+   "topic": "ECOWAS",
+   "subtopic": "ECOWAS",
+   "question": "A motorway is planned to run from Lagos through Cotonou, Lomé and Accra to Abidjan. In the aims of ECOWAS, the road serves mainly to",
+   "options": {
+    "A": "make trade and travel easier",
+    "B": "replace all seaports",
+    "C": "mark new boundaries",
+    "D": "stop people from moving"
+   },
+   "correct_answer": "A",
+   "explanation": "Goods lose much time at borders and on bad roads. The five cities hold a large part of the region's trade.",
+   "difficulty": "hard",
+   "skill": "application",
+   "learning_objective": "Relate the aims of ECOWAS to projects",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: ECOWAS (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  },
+  {
+   "id": "GEO-4C-0007",
+   "subject": "Geography",
+   "topic_code": "GEO-4C",
+   "topic": "ECOWAS",
+   "subtopic": "ECOWAS",
+   "question": "Most ECOWAS countries export raw materials such as cocoa and oil and import machines. This limits trade among members mainly because",
+   "options": {
+    "A": "they are too far from the sea",
+    "B": "they speak only one language",
+    "C": "they have no borders in common",
+    "D": "they do not produce what the others need"
+   },
+   "correct_answer": "D",
+   "explanation": "Each looks for buyers and suppliers in Europe, Asia and America. More factories would give the members more to sell to each other.",
+   "difficulty": "hard",
+   "skill": "reasoning",
+   "learning_objective": "Judge a problem of integration",
+   "syllabus_reference": "JAMB 2027 Geography syllabus: ECOWAS (PDF page 8)",
+   "provenance": {
+    "origin": "original",
+    "author": "GradePath (AI-drafted)",
+    "created": "2026-12-26"
+   },
+   "verification": {
+    "status": "pending_review"
+   }
+  }
+ ]
+}
