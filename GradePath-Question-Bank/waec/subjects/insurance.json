@@ -1,0 +1,188 @@
+{
+ "name": "Insurance",
+ "slug": "insurance",
+ "category": "commercial",
+ "code": "INS",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 50,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 50,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 80,
+   "sections": [
+    {
+     "name": "A Case study",
+     "answer": 1,
+     "set": 1,
+     "marks": 20,
+     "style": "passage"
+    },
+    {
+     "name": "B",
+     "answer": 4,
+     "set": 6,
+     "marks": 60,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "INS-01",
+   "title": "Introduction to insurance",
+   "subtopics": [
+    "history",
+    "contract",
+    "risk",
+    "hazard",
+    "peril",
+    "functions",
+    "benefits"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Historical development",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "INS-02",
+   "title": "Principles of insurance",
+   "subtopics": [
+    "insurable interest",
+    "utmost good faith",
+    "proximate cause",
+    "indemnity",
+    "subrogation",
+    "contribution"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Utmost Good Faith",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "INS-03",
+   "title": "Insurance documents",
+   "subtopics": [
+    "proposal form",
+    "cover note",
+    "certificate",
+    "policy"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Proposal Forms",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "INS-04",
+   "title": "Insurance practice",
+   "subtopics": [
+    "reinsurance",
+    "renewals",
+    "claims",
+    "premium"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Insurance Renewals",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "INS-05",
+   "title": "Life assurance products",
+   "subtopics": [
+    "term",
+    "whole life",
+    "endowment",
+    "annuity"
+   ],
+   "weight": 2,
+   "country": "",
+   "verified": false
+  },
+  {
+   "code": "INS-06",
+   "title": "Non-life insurance products",
+   "subtopics": [
+    "motor",
+    "fire",
+    "burglary",
+    "fidelity",
+    "marine",
+    "liability"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Marine Insurance",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "INS-07",
+   "title": "Insurance market and regulation",
+   "subtopics": [
+    "companies",
+    "brokers",
+    "agents",
+    "adjusters",
+    "regulator"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Insurance Intermediaries",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "INS-08",
+   "title": "Insurance terms",
+   "subtopics": [
+    "average",
+    "excess",
+    "warranty",
+    "surrender value"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "COMMON INSURANCE",
+   "page": 8,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "INSURANCE.pdf",
+  "sha256": "23d2674f3b946f9260c61b1c340dc08035c1b1ad5830f281648725d93ec82a7f",
+  "pages": 9,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

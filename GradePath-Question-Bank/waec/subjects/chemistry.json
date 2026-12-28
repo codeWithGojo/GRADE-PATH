@@ -1,0 +1,365 @@
+{
+ "name": "Chemistry",
+ "slug": "chemistry",
+ "category": "sciences",
+ "code": "CHE",
+ "country": "",
+ "note": "The syllabus has a common section, a section for Ghana, and one for Nigeria, Sierra Leone, The Gambia and Liberia.",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 50,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "A",
+     "answer": 10,
+     "set": 10,
+     "marks": 25,
+     "style": "short"
+    },
+    {
+     "name": "B",
+     "answer": 3,
+     "set": 4,
+     "marks": 75,
+     "style": "long"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 120,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "",
+     "answer": 3,
+     "set": 3,
+     "marks": 50,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "CHE-01",
+   "title": "Introduction and scientific method",
+   "subtopics": [
+    "branches",
+    "scientific method",
+    "careers"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Scientific Methods",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "CHE-02",
+   "title": "Structure of the atom",
+   "subtopics": [
+    "particles",
+    "atomic number and mass number",
+    "isotopes",
+    "electron configuration",
+    "quantum numbers"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "STRUCTURE OF THE ATOM",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "CHE-03",
+   "title": "Separation techniques",
+   "subtopics": [
+    "mixtures",
+    "filtration",
+    "distillation",
+    "chromatography",
+    "crystallisation",
+    "criteria for purity"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "STANDARD SEPARATION",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "CHE-04",
+   "title": "Periodic chemistry",
+   "subtopics": [
+    "periodic law",
+    "trends",
+    "groups",
+    "transition elements"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "PERIODIC CHEMISTRY",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "CHE-05",
+   "title": "Chemical bonds",
+   "subtopics": [
+    "ionic, covalent, dative and metallic bonds",
+    "intermolecular forces",
+    "shapes of molecules"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "CHEMICAL BONDS",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "CHE-06",
+   "title": "Stoichiometry and chemical reactions",
+   "subtopics": [
+    "formulae and equations",
+    "mole",
+    "laws of combination",
+    "concentration",
+    "dilution"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "STOICHIOMETRY AND CHEMICAL",
+   "page": 9,
+   "verified": true
+  },
+  {
+   "code": "CHE-07",
+   "title": "States of matter and gas laws",
+   "subtopics": [
+    "kinetic theory",
+    "Boyle's and Charles's laws",
+    "ideal gas equation",
+    "Graham's law",
+    "laboratory gases"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "STATES OF MATTER",
+   "page": 11,
+   "verified": true
+  },
+  {
+   "code": "CHE-08",
+   "title": "Energy changes",
+   "subtopics": [
+    "enthalpy",
+    "exothermic and endothermic reactions",
+    "energy profiles",
+    "bond energy"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "ENERGY AND ENERGY CHANGES",
+   "page": 13,
+   "verified": true
+  },
+  {
+   "code": "CHE-09",
+   "title": "Acids, bases and salts",
+   "subtopics": [
+    "definitions",
+    "properties",
+    "pH",
+    "salts",
+    "titration",
+    "indicators",
+    "hydrolysis"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "ACIDS, BASES AND SALTS",
+   "page": 14,
+   "verified": true
+  },
+  {
+   "code": "CHE-10",
+   "title": "Solubility",
+   "subtopics": [
+    "saturated solutions",
+    "solubility curves",
+    "calculations",
+    "hardness of water"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "SOLUBILITY OF SUBTANCES",
+   "page": 16,
+   "verified": true
+  },
+  {
+   "code": "CHE-11",
+   "title": "Rates and equilibrium",
+   "subtopics": [
+    "rate of reaction",
+    "collision theory",
+    "reversible reactions",
+    "Le Chatelier's principle"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "CHEMICAL KINETICS AND",
+   "page": 17,
+   "verified": true
+  },
+  {
+   "code": "CHE-12",
+   "title": "Redox reactions and electrolysis",
+   "subtopics": [
+    "oxidation numbers",
+    "oxidising and reducing agents",
+    "cells",
+    "electrolysis",
+    "Faraday's laws",
+    "corrosion"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "REDOX REACTIONS",
+   "page": 18,
+   "verified": true
+  },
+  {
+   "code": "CHE-13",
+   "title": "Chemistry of carbon compounds",
+   "subtopics": [
+    "homologous series",
+    "alkanes",
+    "alkenes",
+    "alkynes",
+    "benzene",
+    "alkanols",
+    "alkanoic acids",
+    "esters",
+    "petroleum"
+   ],
+   "weight": 5,
+   "country": "",
+   "heading": "CHEMISTRY OF CARBON",
+   "page": 20,
+   "verified": true
+  },
+  {
+   "code": "CHE-14",
+   "title": "Industry and environment",
+   "subtopics": [
+    "chemical industry",
+    "pollution",
+    "biotechnology"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "CHEMISTRY, INDUSTRY AND THE",
+   "page": 24,
+   "verified": true
+  },
+  {
+   "code": "CHE-15",
+   "title": "Biochemistry and polymers",
+   "subtopics": [
+    "proteins",
+    "fats",
+    "carbohydrates",
+    "synthetic polymers"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "BASIC BIOCHEMISTRY AND",
+   "page": 25,
+   "verified": true
+  },
+  {
+   "code": "CHE-16",
+   "title": "Non-metals and their compounds",
+   "subtopics": [
+    "carbon",
+    "oxygen",
+    "hydrogen",
+    "water",
+    "halogens",
+    "nitrogen",
+    "sulphur"
+   ],
+   "weight": 3,
+   "country": "NG",
+   "heading": "NON METALS AND THEIR",
+   "page": 35,
+   "verified": true
+  },
+  {
+   "code": "CHE-17",
+   "title": "Metals and their compounds",
+   "subtopics": [
+    "extraction",
+    "alloys",
+    "sodium",
+    "calcium",
+    "iron",
+    "aluminium",
+    "copper"
+   ],
+   "weight": 3,
+   "country": "NG",
+   "heading": "METALS AND THEIR COMPOUNDS",
+   "page": 37,
+   "verified": true
+  },
+  {
+   "code": "CHE-18",
+   "title": "Practical: volumetric and qualitative analysis",
+   "subtopics": [
+    "titration",
+    "tests for ions and gases",
+    "observations and inferences"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "QUALITATIVE ANALYSIS",
+   "page": 2,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "CHEMISTRY.pdf",
+  "sha256": "6317c3353c6cde06d878bd45d931a1581721230ea4a97c12f742e5a8b47d4b39",
+  "pages": 40,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

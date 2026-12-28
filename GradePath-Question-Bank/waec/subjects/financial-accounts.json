@@ -1,0 +1,311 @@
+{
+ "name": "Financial Accounts",
+ "slug": "financial-accounts",
+ "category": "commercial",
+ "code": "ACC",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 25,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 25,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 150,
+   "marks": 75,
+   "sections": [
+    {
+     "name": "A Theory",
+     "answer": 2,
+     "set": 4,
+     "marks": 30,
+     "style": "essay"
+    },
+    {
+     "name": "B Practice",
+     "answer": 3,
+     "set": 5,
+     "marks": 45,
+     "style": "calculation"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "ACC-01",
+   "title": "Introduction to accounting",
+   "subtopics": [
+    "history",
+    "users",
+    "stages",
+    "qualities of information"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Users of Accounting information",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "ACC-02",
+   "title": "Double entry, ledger and cash book",
+   "subtopics": [
+    "equation",
+    "source documents",
+    "subsidiary books",
+    "ledger",
+    "cash book",
+    "petty cash"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Accounting Equation",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "ACC-03",
+   "title": "Trial balance, bank reconciliation and errors",
+   "subtopics": [
+    "trial balance",
+    "reconciliation",
+    "errors",
+    "suspense account"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Bank Reconciliation Statements",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "ACC-04",
+   "title": "Accounting concepts",
+   "subtopics": [
+    "going concern",
+    "accrual",
+    "prudence",
+    "consistency",
+    "limits"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Accounting Concepts",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ACC-05",
+   "title": "Final accounts of a sole trader",
+   "subtopics": [
+    "trading account",
+    "profit and loss",
+    "balance sheet",
+    "adjustments"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "The Final Accounts of a",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ACC-06",
+   "title": "Provisions, reserves and depreciation",
+   "subtopics": [
+    "doubtful debts",
+    "discounts",
+    "straight line",
+    "reducing balance",
+    "reserves"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Provisions and Reserves",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ACC-07",
+   "title": "Manufacturing accounts",
+   "subtopics": [
+    "prime cost",
+    "overheads",
+    "cost of production"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Manufacturing Accounts",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ACC-08",
+   "title": "Control accounts",
+   "subtopics": [
+    "sales and purchases ledger control",
+    "reconciliation"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Control Accounts and Self",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ACC-09",
+   "title": "Single entry and incomplete records",
+   "subtopics": [
+    "statement of affairs",
+    "conversion",
+    "mark-up and margin"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Single Entry and Incomplete",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ACC-10",
+   "title": "Not-for-profit organisations",
+   "subtopics": [
+    "subscriptions",
+    "income and expenditure",
+    "accumulated fund"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Receipts and payments accounts",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "ACC-11",
+   "title": "Partnership accounts",
+   "subtopics": [
+    "deed",
+    "appropriation",
+    "capital and current accounts",
+    "admission",
+    "goodwill"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Partnership Accounts",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "ACC-12",
+   "title": "Company accounts",
+   "subtopics": [
+    "shares",
+    "debentures",
+    "final accounts",
+    "ratios",
+    "purchase of business"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Company Accounts",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "ACC-13",
+   "title": "Value added tax",
+   "subtopics": [
+    "input and output VAT",
+    "returns",
+    "exemptions"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Characteristics of VAT",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "ACC-14",
+   "title": "Departmental and branch accounts",
+   "subtopics": [
+    "differences",
+    "departmental accounts",
+    "branch accounts"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Departmental and Branch",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "ACC-15",
+   "title": "Public sector accounting",
+   "subtopics": [
+    "revenue",
+    "recurrent and capital expenditure"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Public Sector Accounting",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "ACC-16",
+   "title": "Data processing in accounting",
+   "subtopics": [
+    "hardware and software",
+    "manual and computerised systems"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Processes involved in data processing",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "ACC-17",
+   "title": "Capital and money market",
+   "subtopics": [
+    "institutions",
+    "instruments",
+    "regulation"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Methods of raising funds from the capital market",
+   "page": 4,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "FINANCIAL ACCOUNTS.pdf",
+  "sha256": "cb7033e41900f3c2de3536bf09e8918d1a0292d614e51c3e98bd3a30b3a55b42",
+  "pages": 5,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

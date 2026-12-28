@@ -1,0 +1,235 @@
+{
+ "name": "Fisheries",
+ "slug": "fisheries",
+ "category": "sciences",
+ "code": "FIS",
+ "country": "",
+ "note": "The supplied syllabus is Alternative A.",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 50,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 80,
+   "sections": [
+    {
+     "name": "",
+     "answer": 4,
+     "set": 6,
+     "marks": 80,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 120,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "",
+     "answer": 3,
+     "set": 3,
+     "marks": 60,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "FIS-01",
+   "title": "Introduction to fisheries",
+   "subtopics": [
+    "meaning",
+    "types",
+    "importance",
+    "fishery resources"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Fisheries and",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "FIS-02",
+   "title": "Fish landing sites",
+   "subtopics": [
+    "types",
+    "facilities",
+    "sanitation"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Fish landing",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "FIS-03",
+   "title": "Fishing gear, craft and methods",
+   "subtopics": [
+    "nets",
+    "hooks",
+    "traps",
+    "boats",
+    "harmful methods"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Fishing gear and craft",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "FIS-04",
+   "title": "Fish structure and classification",
+   "subtopics": [
+    "body forms",
+    "fins",
+    "external and internal features"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Identification and",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "FIS-05",
+   "title": "Life processes in fish",
+   "subtopics": [
+    "movement",
+    "feeding",
+    "gas exchange",
+    "reproduction",
+    "growth"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Life processes in",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "FIS-06",
+   "title": "Fish ecology and genetics",
+   "subtopics": [
+    "environmental factors",
+    "pollution",
+    "inheritance"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Fish ecology",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "FIS-07",
+   "title": "Aquaculture and fish ponds",
+   "subtopics": [
+    "ponds",
+    "stocking",
+    "feeding",
+    "fertilising",
+    "aquaria"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Introduction to aquaculture",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "FIS-08",
+   "title": "Fish diseases",
+   "subtopics": [
+    "causes",
+    "signs",
+    "control"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Fish diseases",
+   "page": 9,
+   "verified": true
+  },
+  {
+   "code": "FIS-09",
+   "title": "Fish processing and preservation",
+   "subtopics": [
+    "smoking",
+    "drying",
+    "salting",
+    "freezing",
+    "spoilage",
+    "packaging"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Fish processing",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "FIS-10",
+   "title": "Fisheries management and policy",
+   "subtopics": [
+    "stock control",
+    "law of the sea",
+    "regulations"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Fishery policies",
+   "page": 12,
+   "verified": true
+  },
+  {
+   "code": "FIS-11",
+   "title": "Business of fisheries",
+   "subtopics": [
+    "marketing",
+    "value chain",
+    "careers"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Fish marketing",
+   "page": 4,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "FISHERIES (ALT A).pdf",
+  "sha256": "c9b2f9baf15aa558c72a2df1e0ae6025c86af1736a3d05d4d5a66989b26697bd",
+  "pages": 17,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "name": "Basketry",
+ "slug": "basketry",
+ "category": "vocational",
+ "code": "BAS",
+ "country": "",
+ "note": "The practical is a project done over five days.",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 50,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "",
+     "answer": 4,
+     "set": 6,
+     "marks": 60,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 0,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "Project",
+     "answer": 1,
+     "set": 2,
+     "marks": 100,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "BAS-01",
+   "title": "Meaning, history and importance",
+   "subtopics": [
+    "scope",
+    "history",
+    "social, cultural and economic importance"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Meaning And Scope Of Basketry",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "BAS-02",
+   "title": "Materials and their preparation",
+   "subtopics": [
+    "natural and synthetic",
+    "drying",
+    "storage"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Preparation Of Materials",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "BAS-03",
+   "title": "Tools",
+   "subtopics": [
+    "cutting",
+    "piercing",
+    "care",
+    "safety"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Tools and Their Uses",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "BAS-04",
+   "title": "Elements and principles of design",
+   "subtopics": [
+    "dot",
+    "line",
+    "balance",
+    "colour"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Principles Of Design",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "BAS-05",
+   "title": "Techniques and making articles",
+   "subtopics": [
+    "weaving",
+    "coiling",
+    "plaiting",
+    "knotting",
+    "framing"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Designing Articles To Suit Specific Needs",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "BAS-06",
+   "title": "Sustainability and business",
+   "subtopics": [
+    "raw materials",
+    "waste",
+    "enterprise"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Sustainable Development Of Basketry",
+   "page": 4,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "BASKETRY.pdf",
+  "sha256": "2d0232ee461284d845411488741abaa9d1b04fd4d651a0894bd6fab255981234",
+  "pages": 4,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

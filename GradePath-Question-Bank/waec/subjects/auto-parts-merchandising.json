@@ -1,0 +1,170 @@
+{
+ "name": "Auto Parts Merchandising",
+ "slug": "auto-parts-merchandising",
+ "category": "technical",
+ "code": "APM",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 50,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "A Technical",
+     "answer": 2,
+     "set": 3,
+     "marks": 40,
+     "style": "essay"
+    },
+    {
+     "name": "B Merchandising",
+     "answer": 3,
+     "set": 4,
+     "marks": 60,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "APM-01",
+   "title": "Shop safety",
+   "subtopics": [
+    "clothing",
+    "extinguishers",
+    "accidents"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Safety clothing",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "APM-02",
+   "title": "Engine, transmission and vehicle parts",
+   "subtopics": [
+    "engine",
+    "clutch",
+    "gearbox",
+    "axle",
+    "suspension",
+    "steering",
+    "brakes"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "ENGINE PARTS",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "APM-03",
+   "title": "Cooling, lubrication and electrical parts",
+   "subtopics": [
+    "radiator",
+    "pumps",
+    "filters",
+    "battery",
+    "alternator"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "COOLING SYSTEM",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "APM-04",
+   "title": "Tools, test equipment and accessories",
+   "subtopics": [
+    "general and special tools",
+    "care",
+    "accessories"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "TYPES OF TOOLS AND THEIR",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "APM-05",
+   "title": "Storage, catalogues and stock",
+   "subtopics": [
+    "storing",
+    "catalogues",
+    "re-order level",
+    "FIFO and LIFO",
+    "inventory"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "CATALOGUING",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "APM-06",
+   "title": "Sales, invoicing and records",
+   "subtopics": [
+    "types of sale",
+    "invoices",
+    "forecasting",
+    "records"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "INVOICING",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "APM-07",
+   "title": "Marketing and entrepreneurship",
+   "subtopics": [
+    "advertising",
+    "pricing",
+    "customer behaviour",
+    "finance"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "ENTREPRENUERSHIP",
+   "page": 10,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "AUTO PARTS MERCHANDISING.pdf",
+  "sha256": "562f1027c40b4a552a95cf526366b29318287f3a5ceff0ee24940a6a602f7d23",
+  "pages": 10,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

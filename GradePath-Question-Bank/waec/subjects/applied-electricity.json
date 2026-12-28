@@ -1,0 +1,266 @@
+{
+ "name": "Applied Electricity",
+ "slug": "applied-electricity",
+ "category": "technical",
+ "code": "ELE",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 50,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 60,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "A",
+     "answer": 3,
+     "set": 4,
+     "marks": 30,
+     "style": "long"
+    },
+    {
+     "name": "C",
+     "answer": 2,
+     "set": 3,
+     "marks": 20,
+     "style": "long"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 180,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "",
+     "answer": 2,
+     "set": 2,
+     "marks": 100,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "ELE-01",
+   "title": "Direct current circuit theory",
+   "subtopics": [
+    "Ohm's law",
+    "series and parallel",
+    "Kirchhoff's laws",
+    "power",
+    "capacitors"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "DIRECT CURRENT CIRCUIT",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ELE-02",
+   "title": "Magnetic field and electromagnetism",
+   "subtopics": [
+    "flux",
+    "force on a conductor",
+    "induction"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "MAGNETIC FIELD AND",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ELE-03",
+   "title": "Measuring instruments",
+   "subtopics": [
+    "moving coil",
+    "moving iron",
+    "shunts",
+    "multipliers"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "MEASURING INSTRUMENTS",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "ELE-04",
+   "title": "Digital electronics",
+   "subtopics": [
+    "number systems",
+    "logic gates",
+    "truth tables"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "DIGITAL ELECTRONICS",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "ELE-05",
+   "title": "Alternating current circuits",
+   "subtopics": [
+    "r.m.s. value",
+    "reactance",
+    "impedance",
+    "resonance",
+    "power factor"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "ALTERNATING CURRENT",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "ELE-06",
+   "title": "Transformers",
+   "subtopics": [
+    "turns ratio",
+    "losses",
+    "efficiency"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "TRANSFORMERS",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "ELE-07",
+   "title": "Power supply",
+   "subtopics": [
+    "rectification",
+    "smoothing",
+    "regulation"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "POWER SUPPLY",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "ELE-08",
+   "title": "Electrical machines",
+   "subtopics": [
+    "generators",
+    "motors",
+    "starters"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "ELECTRICAL MACHINES",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "ELE-09",
+   "title": "Energy supply, transmission and distribution",
+   "subtopics": [
+    "generation",
+    "transmission",
+    "distribution"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "ELECTRICAL ENERGY SUPPLY",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "ELE-10",
+   "title": "Electrical wiring",
+   "subtopics": [
+    "systems",
+    "protection",
+    "earthing",
+    "tests",
+    "regulations"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "ELECTRICAL WIRING",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "ELE-11",
+   "title": "Electron emission and semiconductors",
+   "subtopics": [
+    "emission",
+    "diodes",
+    "transistors"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "SEMICONDUCTOR",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "ELE-12",
+   "title": "Communication",
+   "subtopics": [
+    "modulation",
+    "transmitters",
+    "receivers"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "COMMUNICATION",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "ELE-13",
+   "title": "Repair of appliances",
+   "subtopics": [
+    "faults",
+    "repair"
+   ],
+   "weight": 1,
+   "country": "NG",
+   "heading": "MAINTENANCE AND REPAIR",
+   "page": 1,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "APPLIED ELECTRICITY OR BASIC ELECTRICITY.pdf",
+  "sha256": "b94fca4378818e1405cbe68e96b66e00654823a7c390296468c4165b67c83d0f",
+  "pages": 8,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

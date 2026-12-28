@@ -1,0 +1,351 @@
+{
+ "name": "Social Studies",
+ "slug": "social-studies",
+ "category": "core",
+ "code": "SOS",
+ "country": "GH",
+ "note": "This syllabus is for Ghana.",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 50,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 50,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 180,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "A Environment",
+     "answer": 2,
+     "set": 4,
+     "marks": 40,
+     "style": "essay"
+    },
+    {
+     "name": "B Governance",
+     "answer": 2,
+     "set": 3,
+     "marks": 40,
+     "style": "essay"
+    },
+    {
+     "name": "C Development",
+     "answer": 1,
+     "set": 3,
+     "marks": 20,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "SOS-01",
+   "title": "Self-identity",
+   "subtopics": [
+    "capabilities",
+    "false identity",
+    "Maslow's needs",
+    "self-confidence"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Self-Identify",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "SOS-02",
+   "title": "Adolescent reproductive health",
+   "subtopics": [
+    "adolescence",
+    "irresponsible behaviour",
+    "safety",
+    "chastity"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Adolescent Reproductive Health",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "SOS-03",
+   "title": "Culture and national identity",
+   "subtopics": [
+    "national identity",
+    "practices",
+    "symbols",
+    "values"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Our Culture and National Identity",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "SOS-04",
+   "title": "Marriage",
+   "subtopics": [
+    "courtship",
+    "types",
+    "challenges",
+    "sustaining marriage"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "The Institution of Marriage",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "SOS-05",
+   "title": "The family and responsible parenting",
+   "subtopics": [
+    "family types",
+    "roles",
+    "inheritance",
+    "parenting"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Responsible Parenting",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "SOS-06",
+   "title": "Socialisation",
+   "subtopics": [
+    "agents",
+    "deviant behaviour",
+    "relationships"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Socialization and Our Social Environment",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "SOS-07",
+   "title": "The physical environment",
+   "subtopics": [
+    "human impact",
+    "protection"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Our Physical Environment and Environmental challenges",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "SOS-08",
+   "title": "Education and social change",
+   "subtopics": [
+    "forms",
+    "social change",
+    "national development"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Education and Social Change",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "SOS-09",
+   "title": "Independence and self-reliance",
+   "subtopics": [
+    "political independence",
+    "challenges"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "National Independence and Self Reliance",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "SOS-10",
+   "title": "Peace building and conflict resolution",
+   "subtopics": [
+    "sources",
+    "effects",
+    "processes"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Peace Building and Conflict Resolution",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "SOS-11",
+   "title": "Leadership and followership",
+   "subtopics": [
+    "qualities",
+    "kinds",
+    "styles"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Leadership and Followership",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "SOS-12",
+   "title": "Constitution, democracy and nation building",
+   "subtopics": [
+    "features",
+    "roles",
+    "preventing autocracy"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Our Constitution, Democracy and Nation Building",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "SOS-13",
+   "title": "Rights and responsibilities",
+   "subtopics": [
+    "types",
+    "conflicts",
+    "limits"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Rights and Responsibilities of the Individual",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "SOS-14",
+   "title": "The international community",
+   "subtopics": [
+    "globalisation",
+    "cooperation",
+    "NEPAD"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Ghana and the International Community",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "SOS-15",
+   "title": "Youth and national development",
+   "subtopics": [
+    "challenges",
+    "training",
+    "financial security"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "The Youth and National Development",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "SOS-16",
+   "title": "Science and technology",
+   "subtopics": [
+    "differences",
+    "role",
+    "promotion"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Science and Technology",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "SOS-17",
+   "title": "Resource development and use",
+   "subtopics": [
+    "types",
+    "human resources"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Resource development and Utilization",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "SOS-18",
+   "title": "Sustainable socio-economic development",
+   "subtopics": [
+    "development",
+    "maintenance culture",
+    "debts"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Sustainable Development",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "SOS-19",
+   "title": "Population growth",
+   "subtopics": [
+    "structure",
+    "implications",
+    "policy"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Population growth and Development",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "SOS-20",
+   "title": "Work and entrepreneurship",
+   "subtopics": [
+    "productivity",
+    "enterprises",
+    "attitudes to work"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "The World of Work and Entrepreneurship",
+   "page": 8,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "SOCIAL STUDIES (NEW).pdf",
+  "sha256": "f6dc6c0d497a3aa01d1fa942af595ce232a08fb531b07d88bc28776cd189e23e",
+  "pages": 8,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

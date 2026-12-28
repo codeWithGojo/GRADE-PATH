@@ -1,0 +1,246 @@
+{
+ "name": "West African Traditional Religion",
+ "slug": "west-african-traditional-religion",
+ "category": "arts",
+ "code": "WAT",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 50,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 130,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "A Introduction",
+     "answer": 1,
+     "set": 3,
+     "marks": 15,
+     "style": "essay"
+    },
+    {
+     "name": "B Individual and community",
+     "answer": 1,
+     "set": 3,
+     "marks": 15,
+     "style": "essay"
+    },
+    {
+     "name": "C Contemporary society",
+     "answer": 1,
+     "set": 3,
+     "marks": 15,
+     "style": "essay"
+    },
+    {
+     "name": "Any section",
+     "answer": 1,
+     "set": 9,
+     "marks": 15,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "WAT-01",
+   "title": "Nature and study of the religion",
+   "subtopics": [
+    "characteristics",
+    "purpose",
+    "approaches"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Introduction to the Study of West African Traditional Religion",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "WAT-02",
+   "title": "Terms used to describe the religion",
+   "subtopics": [
+    "fetishism",
+    "animism",
+    "polytheism",
+    "totemism"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Fetishism and Paganism",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "WAT-03",
+   "title": "Sources",
+   "subtopics": [
+    "oral and non-oral sources"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Non-Oral Sources",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "WAT-04",
+   "title": "Structure: God, divinities and ancestors",
+   "subtopics": [
+    "God",
+    "divinities",
+    "ancestors",
+    "charms"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "The Ancestors",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "WAT-05",
+   "title": "Worship",
+   "subtopics": [
+    "features",
+    "prayer",
+    "sacrifice",
+    "music"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Worship in West African Traditional Religion",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "WAT-06",
+   "title": "Religious personalities and festivals",
+   "subtopics": [
+    "priests",
+    "diviners",
+    "festivals"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Religious Personalities in West African Traditional Religion",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "WAT-07",
+   "title": "Medicine, time, work and wealth",
+   "subtopics": [
+    "herbal medicine",
+    "time",
+    "wealth"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Religion and Medicine",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "WAT-08",
+   "title": "Man, destiny and ethics",
+   "subtopics": [
+    "destiny",
+    "witchcraft",
+    "taboos",
+    "covenant"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Concept of Man and Destiny",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "WAT-09",
+   "title": "Rites of passage",
+   "subtopics": [
+    "birth",
+    "puberty",
+    "marriage",
+    "death"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Rites of Passage",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "WAT-10",
+   "title": "Political institutions and conflict resolution",
+   "subtopics": [
+    "chieftaincy",
+    "conflict"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Chieftaincy",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "WAT-11",
+   "title": "Religion and modern life",
+   "subtopics": [
+    "tourism",
+    "stress",
+    "science",
+    "other religions"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Modernity",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "WAT-12",
+   "title": "New religious movements",
+   "subtopics": [
+    "Afrikania",
+    "Godianism"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "New Religious Movements",
+   "page": 5,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "WEST AFRICAN TRADITIONAL RELIGION.pdf",
+  "sha256": "be873ae53fc7eb2801058cd9b683fc266cc3630964ebc7e1c2d4a617b48798f8",
+  "pages": 6,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}
