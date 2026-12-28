@@ -146,7 +146,77 @@ const migrations = [
       PRIMARY KEY (user_id, question_id)
     );
   ` },
-  { id: 7, name: "suspended_accounts", sql: "ALTER TABLE users ADD COLUMN suspended_at INTEGER; ALTER TABLE users ADD COLUMN suspend_reason TEXT NOT NULL DEFAULT '';" }
+  { id: 7, name: "suspended_accounts", sql: "ALTER TABLE users ADD COLUMN suspended_at INTEGER; ALTER TABLE users ADD COLUMN suspend_reason TEXT NOT NULL DEFAULT '';" },
+  /* The same tables as migrations/postgres/031_waec.up.sql. */
+  { id: 8, name: "waec", sql: `
+    CREATE TABLE waec_questions (
+      id TEXT PRIMARY KEY CHECK (length(id) BETWEEN 8 AND 64),
+      subject TEXT NOT NULL CHECK (length(subject) BETWEEN 2 AND 60),
+      topic TEXT NOT NULL CHECK (length(topic) BETWEEN 2 AND 20),
+      type TEXT NOT NULL CHECK (type IN ('objective', 'theory')),
+      style TEXT NOT NULL CHECK (length(style) <= 20),
+      level INTEGER NOT NULL CHECK (level BETWEEN 1 AND 7),
+      source TEXT NOT NULL CHECK (source IN ('past', 'historical', 'original', 'challenge')),
+      year INTEGER CHECK (year BETWEEN 1950 AND 2100),
+      made_by TEXT NOT NULL CHECK (made_by IN ('templates', 'ai', 'person')),
+      status TEXT NOT NULL DEFAULT 'pending_review' CHECK (status IN ('draft', 'pending_review', 'approved', 'published', 'rejected', 'archived')),
+      data TEXT NOT NULL CHECK (length(data) <= 40000),
+      version INTEGER NOT NULL DEFAULT 1 CHECK (version >= 1),
+      reviewer TEXT NOT NULL DEFAULT '' CHECK (length(reviewer) <= 254),
+      reviewed_at INTEGER,
+      created_at INTEGER NOT NULL,
+      updated_at INTEGER NOT NULL,
+      CONSTRAINT waec_questions_reviewed CHECK (status NOT IN ('approved', 'published') OR (reviewer <> '' AND reviewed_at IS NOT NULL)),
+      CONSTRAINT waec_questions_year CHECK ((source IN ('past', 'historical')) = (year IS NOT NULL))
+    );
+    CREATE INDEX waec_questions_list ON waec_questions(subject, status, topic, id);
+    
+    CREATE TABLE waec_question_versions (
+      question_id TEXT NOT NULL REFERENCES waec_questions(id) ON DELETE CASCADE,
+      version INTEGER NOT NULL,
+      data TEXT NOT NULL,
+      changed_by TEXT NOT NULL,
+      note TEXT NOT NULL DEFAULT '' CHECK (length(note) <= 300),
+      created_at INTEGER NOT NULL,
+      PRIMARY KEY (question_id, version)
+    );
+    
+    CREATE TABLE waec_attempts (
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      id TEXT NOT NULL CHECK (length(id) BETWEEN 8 AND 64),
+      subject TEXT NOT NULL,
+      mode TEXT NOT NULL CHECK (mode IN ('mock', 'topic', 'timed', 'hard', 'revision')),
+      percent INTEGER NOT NULL CHECK (percent BETWEEN 0 AND 100),
+      data TEXT NOT NULL CHECK (length(data) <= 20000),
+      submitted_at INTEGER NOT NULL,
+      PRIMARY KEY (user_id, id)
+    );
+    CREATE INDEX waec_attempts_recent ON waec_attempts(user_id, submitted_at DESC);
+    
+    CREATE TABLE waec_marks (
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      id TEXT NOT NULL CHECK (length(id) = 64),
+      data TEXT NOT NULL CHECK (length(data) <= 40000),
+      created_at INTEGER NOT NULL,
+      PRIMARY KEY (user_id, id)
+    );
+    
+    CREATE TABLE waec_flags (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      question_id TEXT NOT NULL CHECK (length(question_id) BETWEEN 8 AND 64),
+      subject TEXT NOT NULL,
+      reason TEXT NOT NULL CHECK (reason IN ('answer', 'wording', 'syllabus', 'marking', 'other')),
+      note TEXT NOT NULL DEFAULT '' CHECK (length(note) <= 500),
+      question TEXT NOT NULL CHECK (length(question) <= 40000),
+      status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'fixed', 'dismissed')),
+      resolved_by TEXT NOT NULL DEFAULT '',
+      resolved_at INTEGER,
+      created_at INTEGER NOT NULL,
+      UNIQUE (user_id, question_id)
+    );
+    CREATE INDEX waec_flags_open ON waec_flags(status, created_at DESC);
+  ` }
 ];
 
 export function migrate(db, list = migrations) {

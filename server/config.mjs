@@ -49,6 +49,8 @@ export function settings(env = process.env) {
     /* GradePath Mobile: the newest version in the stores, and the oldest one that may still be used. Unset: the app says nothing. */
     mobileApp: { latest: appVersion(env.GRADEPATH_MOBILE_LATEST, "GRADEPATH_MOBILE_LATEST"), minimum: appVersion(env.GRADEPATH_MOBILE_MINIMUM, "GRADEPATH_MOBILE_MINIMUM") },
     /* GradePath's own admin screens on the student site. Off: they live in the separate Super Admin app (docs/SUPER_ADMIN.md). */
+    /* WAEC practice from facts no teacher has checked yet. Off, students see only published questions (docs/WAEC.md). */
+    waecDrafts: env.GRADEPATH_WAEC_DRAFTS === "on",
     siteAdmin: env.GRADEPATH_SITE_ADMIN === "on",
     inviteCode: env.SIGNUP_INVITE_CODE || "",
     /* Typed on the download page to get School Box. Without it, that download stays closed. */
