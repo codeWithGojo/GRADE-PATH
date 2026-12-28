@@ -56,7 +56,8 @@
       ...heading("To graduate"), p.rules ? h("ul", {}, p.rules.map(r => h("li", {}, r))) : h("p", {}, "This university's graduation rules aren't on the page GradePath read. Ask your department. The national minimum is on the NUC programme."), h("p", {}, h("strong", {}, "Practical training: "), p.practicalRule),
       more("My university isn't here", h("p", {}, "GradePath adds a university only from its own published course list, so nothing here is guessed. If your department has one online, send the link through Help in Account.")));
   }
-  S.page("roadmap", () => {
+  S.page("roadmap", asked => {
+    if (asked?.slug) { slug = asked.slug; level = asked.level || ""; semester = part = ""; }
     if (!slug || !R.programme(slug)) slug = guess(); draw();
     if (!notes) fetch("/notes/index.json").then(r => r.ok ? r.json() : null).then(data => { if (data?.courses?.length) { notes = data.courses; draw(); } }).catch(() => { /* the page works without the links */ });
   });

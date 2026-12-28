@@ -17,7 +17,7 @@
 
   function questionRow(q) {
     const item = document.createElement("details");
-    item.className = "lib-question";
+    item.className = "lib-question"; item.dataset.id = q.id;
     const passage = q.passageId && content.passages[q.passageId];
     const body = q.type === "objective"
       ? "<ol type=\"A\">" + q.options.map((option, index) => "<li" + (index === q.answer ? ' class="is-answer"' : "") + ">" + B.richHtml(option) + "</li>").join("") + "</ol><p><strong>Why:</strong> " + B.richHtml(q.explanation) + "</p>"
@@ -89,4 +89,10 @@
   }));
 
   onPage(current => { if (current === "library") { render(); store.packIndex().then(() => query.subject ? store.loadSubjects([query.subject]) : null).then(render); } });
+  /* Search opens the library at one question. */
+  window.GradePathLibrary = { show(id) {
+    const q = questions.find(x => x.id === id); if (!q) return;
+    Object.assign(query, { exam: "", year: "", subject: q.subject, topic: q.topic }); GP.go("library"); render();
+    const item = byId("lib-questions").querySelector('[data-id="' + CSS.escape(id) + '"]'); if (item) { item.open = true; item.scrollIntoView({ block: "center" }); item.querySelector("summary").focus({ preventScroll: true }); }
+  } };
 })();

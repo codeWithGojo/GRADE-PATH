@@ -462,5 +462,5 @@
   }
 
   window.GP = { showSome, chosen, choose, C, catalog, byId, value, number, el, status, notify, state, commit, onChange, onPage, clickButton, link,
-    row, renderList, download, replaceOptions, weekTasks, go, open, asked, page, setMode, useQuota };
+    row, renderList, download, replaceOptions, weekTasks, go, open, asked, loadReading, page, setMode, useQuota };
 })();
