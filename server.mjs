@@ -532,7 +532,7 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
         let data;
         try {
           /* An older page, still open somewhere, doesn't know University courses or separate Study Rooms: keep the saved ones. */
-          const kept = input.backup?.version === 4 ? null : await db.prepare("SELECT data FROM workspace_backups WHERE user_id=?").get(user.id);
+          const kept = input.backup?.version === 4 && Array.isArray(input.backup.saved) ? null : await db.prepare("SELECT data FROM workspace_backups WHERE user_id=?").get(user.id);
           data = Core.normalizeState(Core.keepFromOlder(kept && JSON.parse(kept.data), input.backup));
         } catch { throw new AppError(400, "Choose a valid GradePath backup."); }
         if (input.owner !== undefined && input.owner !== user.id) throw new AppError(409, "The signed-in account changed. Reload before syncing.");

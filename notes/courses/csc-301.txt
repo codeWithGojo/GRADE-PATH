@@ -1,0 +1,143 @@
+@ CSC 301 Data Structures
+@@ CSC 301 | NUC Computing CCMAS 2023, page 43 | Computer Science, Information Technology and other Computing programmes
+## Foundations
+# Algorithm efficiency and big-O notation
+A data structure is judged by how the work it needs grows as the data grows. Big-O notation states that growth and ignores the speed of a particular computer.
+> What big-O says: If an algorithm takes f(n) steps for n items, f(n) is O(g(n)) when, beyond some size n₀, f(n) never exceeds a constant multiple of g(n). It is an upper bound on growth. It does not give the time in seconds.
+> How to find it: Count the operation that repeats most. One loop over n items is O(n). A loop inside a loop, each over n items, is O(n²). A loop that halves the remaining work each time is O(log n). Then keep the fastest-growing term and drop the constants.
+> Why constants are dropped: For 5n² + 100n + 40 with n = 1,000, the first term gives 5,000,000 and the other two give about 100,000. As n grows the n² term decides the total, so the whole expression is O(n²).
+> Best, average and worst case: Linear search may find its target at the first position (best case, one comparison) or only at the last (worst case, n comparisons). A quoted big-O is normally the worst case unless it says otherwise.
+= Time complexity: How the number of steps grows with the size of the input.
+= Space complexity: How the extra memory needed grows with the size of the input.
+= Amortised cost: The average cost of an operation over a long run of operations, where a few are expensive and most are cheap.
+$ Definition: f(n) ≤ c · g(n) for all n ≥ n₀
+$ Sum of the first n integers: 1 + 2 + … + n = n(n + 1) / 2
+^ Common growth rates | Name | n = 10 | n = 1,000 | Typical source
+| O(1) constant | 1 | 1 | Reading one array element
+| O(log n) logarithmic | about 3 | about 10 | Binary search
+| O(n) linear | 10 | 1,000 | Linear search
+| O(n log n) | about 33 | about 10,000 | Merge sort
+| O(n²) quadratic | 100 | 1,000,000 | Comparing every pair
+% Count the steps of a triangular loop | The outer loop runs i = 1 to n and the inner loop runs j = 1 to i. | For a given i the body runs i times, so the total is 1 + 2 + … + n. | That sum is n(n + 1) / 2 = ½n² + ½n. | Keep the fastest-growing term and drop its constant. = O(n²)
+% How many comparisons does binary search need for 1,000,000 sorted items? | Each comparison halves the items left. | After k comparisons about 1,000,000 / 2ᵏ remain, so we need 2ᵏ ≥ 1,000,000. | 2¹⁹ = 524,288 is too small and 2²⁰ = 1,048,576 is enough. = At most 20 comparisons
+* A lower big-O wins for large inputs. For small inputs a simpler algorithm may still be faster.
+* log n in computing is normally to base 2, and the base changes only the constant.
+* Consecutive loops add; nested loops multiply.
+? Saying that O(n) is always faster than O(n²). It is only guaranteed once n is large enough.
+? Reading big-O as an exact step count.
+q What is the time complexity of a loop that starts at i = 1 and doubles i until it passes n? => O(log n), because after k passes i = 2ᵏ, and 2ᵏ passes n when k is about log₂ n.
+q An algorithm takes 3n + 12 steps. State its big-O and say why the 12 does not matter. => O(n). The 12 stays fixed while 3n grows, so it makes no difference to the growth.
+[ Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms, chapters on growth of functions
+# Arrays, records and strings
+An array keeps items of one type side by side in memory. That makes reading any item immediate and makes inserting in the middle slow.
+> How an element is found: The computer does not search for A[i]. It works out the address from the base address and the size of one item, so reading A[0] and A[9,999] costs the same.
+> Two dimensions: Memory is a single line, so a table must be flattened. C and C++ store it row by row (row-major order). Fortran stores it column by column.
+> Records: A record (struct in C) groups fields of different types, such as a matric number, a name and a CGPA, under one name. An array of records is a simple table.
+> Strings in C: A C string is an array of characters that ends with the null character '\0'. "GRADE" therefore needs six bytes. Forgetting the sixth is a common cause of memory errors.
+> Where they are used: Look-up tables, image pixels, the storage behind stacks, queues, heaps and hash tables, and matrices in scientific work.
+= Array: A fixed-size collection of items of one type held in neighbouring memory locations.
+= Record: A collection of named fields that may have different types.
+= Row-major order: Storing a two-dimensional array one full row after another.
+$ Address of A[i], counting from 0: base + i × w, where w is the size of one item
+$ Address of A[i][j], row-major, counting from 0: base + (i × columns + j) × w
+^ Cost of array operations | Operation | Cost | Reason
+| Read or change A[i] | O(1) | The address is calculated
+| Search, unsorted | O(n) | Each item may be checked
+| Search, sorted (binary) | O(log n) | Half is ruled out each time
+| Insert or delete at the front | O(n) | Every later item moves one place
+% Find an address in a two-dimensional array | An array has 10 rows and 20 columns. Each item takes 4 bytes and the base address is 1,000. Find the address of A[3][5]. | Items before it = 3 × 20 + 5 = 65. | Bytes before it = 65 × 4 = 260. | Address = 1,000 + 260. = 1,260
+* Reading by index is O(1); inserting at the front is O(n).
+* Indexes start at 0 in C, C++, Java and Python.
+* A C string of n characters needs n + 1 bytes.
+? Using the number of rows instead of the number of columns in the row-major formula.
+? Reading A[n] in an array of n items. The last index is n − 1.
+q An array starts at address 2,000 and each item takes 8 bytes. What is the address of A[12]? => 2,000 + 12 × 8 = 2,096.
+q Why is deleting the first item of a 1,000-item array slow? => The other 999 items must each move back one place to close the gap.
+& linked-list
+[ Horowitz, Sahni and Anderson-Freed, Fundamentals of Data Structures in C
+## Linear structures
+# Pointers and linked lists
+A linked list joins separate nodes with pointers. It grows and shrinks easily, but you must walk along it to reach an item.
+> The idea: Each node holds data and the address of the next node. A separate pointer, the head, holds the address of the first. The last node's pointer is NULL.
+> Inserting safely: To insert a node after p, first set new → next = p → next, and only then set p → next = new. In the other order the address of the rest of the list is lost.
+> Kinds of list: A singly linked list moves forward only. A doubly linked list also stores the previous node, so it can move back and can delete a node when given only that node. In a circular list the last node points to the first.
+> Stack and heap memory: Local variables live on the run-time stack and disappear when their function returns. Nodes made with malloc or new live on the heap until the program frees them. Losing the last pointer to a heap block without freeing it is a memory leak.
+= Pointer: A variable that holds a memory address.
+= Node: One element of a linked structure: its data and its link or links.
+= Dangling pointer: A pointer to memory that has already been freed.
+= Memory leak: Heap memory that is still reserved though the program can no longer reach it.
+^ Array or linked list? | Need | Array | Linked list
+| Read the i-th item | O(1) | O(n)
+| Insert at the front | O(n) | O(1)
+| Insert after a known node | O(n) | O(1)
+| Extra memory | None for each item | One or two pointers for each item
+| Neighbouring items in memory | Yes, so the cache helps | Not usually
+% Reverse the list 1 → 2 → 3 | Keep three pointers: prev = NULL, curr = node 1, next. | Save next = 2, point 1 at NULL, then move on: prev = 1, curr = 2. | Save next = 3, point 2 at 1, then prev = 2, curr = 3. | Save next = NULL, point 3 at 2, then prev = 3, curr = NULL, so stop. The new head is prev. = 3 → 2 → 1, in O(n) time and O(1) extra space
+* Save the next pointer before you change it.
+* Inserting at a known place is O(1); finding the place is O(n).
+* Every malloc needs one matching free.
+? Changing p → next before copying it into the new node. The rest of the list is lost.
+? Using a node after freeing it.
+q Why can't binary search be used well on a linked list? => Reaching the middle item needs a walk of about n/2 steps, so the saving from halving is lost.
+q Which kind of list allows a node to be deleted in O(1) when only a pointer to that node is given? => A doubly linked list, because the node knows its previous node.
+& linked-list
+[ Weiss, Data Structures and Algorithm Analysis in C
+# Stacks and queues
+A stack gives back the newest item first. A queue gives back the oldest first. Both limit where items may enter and leave, and that limit is what makes them useful.
+> Stack: Items are pushed and popped at one end, the top. This is last in, first out (LIFO). Function calls use a stack: the last function called is the first to return.
+> Queue: Items join at the rear and leave at the front. This is first in, first out (FIFO). Print jobs and tasks waiting for a processor are kept in queues.
+> Circular queue: In a plain array queue, the space at the front is wasted after items leave. A circular queue lets the index wrap round with the remainder operator, so the space is used again.
+> Evaluating postfix: Read the expression from left to right. Push each number. At an operator, pop two numbers, work out the result and push it. The one value left at the end is the answer.
+> Case study, undo: A text editor pushes each change on a stack. Undo pops the latest change and reverses it. A second stack holds what was undone, so redo works too.
+= LIFO: Last in, first out: the rule of a stack.
+= FIFO: First in, first out: the rule of a queue.
+= Overflow: Adding to a full structure.
+= Underflow: Removing from an empty structure.
+$ Next position in a circular queue: (index + 1) mod capacity
+$ Items in a circular queue: (rear − front + capacity) mod capacity, with rear pointing to the next free place
+^ Stack and queue | Point | Stack | Queue
+| Order | LIFO | FIFO
+| Add | push at the top | enqueue at the rear
+| Remove | pop from the top | dequeue from the front
+| Cost of each | O(1) | O(1)
+| Typical use | Function calls, undo, checking brackets | Scheduling, printing, breadth-first search
+% Evaluate the postfix expression 6 2 3 + × 4 − | Push 6, 2 and 3. The stack is 6 2 3. | At +, pop 3 and 2 and push 5. The stack is 6 5. | At ×, pop 5 and 6 and push 30. | Push 4, then at − pop 4 and 30 and push 30 − 4. = 26
+% Follow a circular queue | The capacity is 5, front = 3 and rear = 1 (the next free place). | Items = (1 − 3 + 5) mod 5 = 3. They sit at positions 3, 4 and 0. | After one enqueue, rear = (1 + 1) mod 5 = 2. = 4 items, with front = 3 and rear = 2
+* In postfix, the first number popped is the right-hand operand.
+* push, pop, enqueue and dequeue are all O(1).
+* Depth-first search uses a stack; breadth-first search uses a queue.
+? Subtracting in the wrong order when evaluating postfix.
+? Letting front = rear mean both empty and full in a circular queue. Keep a count, or leave one place unused.
+q Evaluate the postfix expression 5 1 2 + 4 × + 3 −. => 14. (1 + 2 = 3, 3 × 4 = 12, 5 + 12 = 17, 17 − 3 = 14.)
+q 1, 2 and 3 are pushed in that order, with pops allowed at any time. Can the pop order be 3, 1, 2? => No. When 3 is popped first, 1 and 2 are both on the stack with 2 on top, so 2 must leave before 1.
+& stack-queue
+[ Horowitz, Sahni and Anderson-Freed, Fundamentals of Data Structures in C
+## Non-linear structures
+# Trees and binary search trees
+A tree holds data in levels. A binary search tree keeps smaller keys to the left and larger keys to the right, so each comparison can rule out a whole branch.
+> Words to know: The top node is the root. A node with no children is a leaf. The depth of a node is the number of edges from the root to it. The height of the tree is the greatest depth.
+> Searching: Compare the key with the root. If it is smaller go left; if larger go right; stop when it is found or the branch ends. The number of comparisons is at most the height plus one.
+> Traversals: Inorder visits left, node, right. Preorder visits node, left, right. Postorder visits left, right, node. An inorder traversal of a binary search tree gives the keys in ascending order.
+> Balance matters: Inserting 1, 2, 3, 4, 5 in order gives a chain, and searching becomes O(n). AVL trees and red-black trees rotate nodes after changes to keep the height close to log₂ n.
+> Deleting: A leaf is simply removed. A node with one child is replaced by that child. A node with two children takes the value of its inorder successor (the smallest key in its right subtree), and that successor is then deleted.
+= Binary tree: A tree in which every node has at most two children.
+= Binary search tree: A binary tree in which every key in a node's left subtree is smaller, and every key in its right subtree is larger, than the node's key.
+= Leaf: A node with no children.
+$ Most nodes at depth d: 2ᵈ
+$ Most nodes in a tree of height h: 2ʰ⁺¹ − 1
+$ Least height for n nodes: ⌈log₂(n + 1)⌉ − 1
+^ Cost in a binary search tree | Operation | Balanced | Worst case (a chain)
+| Search | O(log n) | O(n)
+| Insert | O(log n) | O(n)
+| Delete | O(log n) | O(n)
+| Traverse all | O(n) | O(n)
+% Build a tree from 50, 30, 70, 20, 40, 60 and traverse it | 50 is the root. 30 goes left and 70 goes right. | 20 is less than 50 and 30, so it is the left child of 30. 40 is the right child of 30. | 60 is more than 50 and less than 70, so it is the left child of 70. | Inorder: 20 30 40 50 60 70. Preorder: 50 30 20 40 70 60. | Postorder visits both children before the parent. = Postorder: 20 40 30 60 70 50
+* Inorder traversal of a binary search tree is sorted.
+* The order of insertion decides the shape of the tree.
+* A tree with n nodes has n − 1 edges.
+? Checking only that each child is on the correct side of its parent. Every key in the whole subtree must obey the rule.
+? Mixing up height counted in edges with height counted in nodes. State which one you use.
+q What is the greatest number of nodes in a binary tree of height 4, counting edges? => 2⁵ − 1 = 31.
+q The preorder of a binary search tree is 40, 20, 10, 30, 60. Give its postorder. => 10, 30, 20, 60, 40.
+& tree
+[ Cormen, Leiserson, Rivest and Stein, Introduction to Algorithms, chapter on binary search trees

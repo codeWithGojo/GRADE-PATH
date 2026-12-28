@@ -26,6 +26,7 @@
 .cbt-question:focus { outline: none; }
 .cbt-meta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; color: var(--muted); font-size: var(--text-sm); }
 .cbt-stem { font-size: 1.125rem; line-height: 1.55; white-space: pre-line; }
+#cbt-challenge-levels { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
 .cbt-analysis, .cbt-report { display: grid; gap: var(--space-3); margin-block: var(--space-4); }
 .cbt-analysis[hidden], .cbt-report[hidden] { display: none; }
 .cbt-analysis .table-wrap, .cbt-advice .table-wrap { overflow-x: auto; }

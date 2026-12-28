@@ -228,6 +228,7 @@
     byId("cbt-screen").hidden = view !== "exam";
     byId("cbt-result").hidden = view !== "result";
     document.body.classList.toggle("cbt-active", view === "exam");
+    if (view !== "setup") byId("cbt-advice").hidden = true;
   }
 
   function persist() {
@@ -334,6 +335,7 @@
     byId("cbt-result-note").textContent = (session.autoSubmitted ? "Time ran out, so your answers were submitted automatically. " : "") +
       result.answered + " of " + result.questions + " questions answered. Each subject is scaled to 100. This is a practice estimate, not a JAMB result.";
     byId("cbt-breakdown").replaceChildren(...result.subjects.map(subject => GP.row(subject.name, subject.correct + " of " + subject.total + " correct", Object.assign(document.createElement("strong"), { textContent: subject.score + " / 100" }))));
+    byId("cbt-result-title").textContent = session.mode === "challenge" ? "Your challenge score" : "Your mock score";
     drawAnalysis(session);
     drawReview(session);
     const weakness = F.weaknessFromAttempts(attempts);
@@ -476,7 +478,7 @@
     const left = CBT.progress(session).flatMap(subject => subject.items).filter(item => !item.answered).length;
     if (window.confirm(left ? "You have " + left + " unanswered questions. Submit anyway?" : "Submit your mock now?")) update(CBT.submit(session));
   });
-  byId("cbt-again").addEventListener("click", () => { show("setup"); offerResume(); });
+  byId("cbt-again").addEventListener("click", () => { show("setup"); offerResume(); drawAdvice(); });
 
   document.addEventListener("keydown", event => {
     if (!session || byId("cbt-screen").hidden || event.ctrlKey || event.metaKey || event.altKey) return;
@@ -527,6 +529,7 @@
     return true;
   };
   window.GradePathMockHistory = history;
+  document.addEventListener("DOMContentLoaded", drawAdvice); // the shared kit loads after this file
   window.GradePathBankStore = { questions, loadSubjects, packIndex, packNames: () => packs.map(p => p.name) };
 
   onPage(current => {
