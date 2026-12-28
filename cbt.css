@@ -25,7 +25,17 @@
 .cbt-question { padding: clamp(16px, 2.2vw, 24px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); display: grid; gap: 16px; min-width: 0; }
 .cbt-question:focus { outline: none; }
 .cbt-meta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; color: var(--muted); font-size: var(--text-sm); }
-.cbt-stem { font-size: 1.125rem; line-height: 1.55; }
+.cbt-stem { font-size: 1.125rem; line-height: 1.55; white-space: pre-line; }
+.cbt-analysis, .cbt-report { display: grid; gap: var(--space-3); margin-block: var(--space-4); }
+.cbt-analysis[hidden], .cbt-report[hidden] { display: none; }
+.cbt-analysis .table-wrap, .cbt-advice .table-wrap { overflow-x: auto; }
+.cbt-analysis table, .cbt-advice table { width: 100%; border-collapse: collapse; margin-block: var(--space-2); font-variant-numeric: tabular-nums; }
+.cbt-analysis :is(th, td), .cbt-advice :is(th, td) { padding: var(--space-2) var(--space-3) var(--space-2) 0; border-bottom: 1px solid var(--line); text-align: left; }
+.cbt-advice { margin-top: var(--space-5); }
+.cbt-advice-list { list-style: none; margin: var(--space-3) 0; padding: 0; display: grid; }
+.cbt-advice-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); padding-block: var(--space-3); border-top: 1px solid var(--line); }
+.cbt-advice-list li > div:first-child { flex: 1 1 260px; }
+.cbt-advice-list p { margin: 2px 0 0; }
 .cbt-passage { padding: 12px 16px; border-radius: var(--radius); background: var(--surface-2); line-height: 1.6; }
 .cbt-passage summary { font-weight: 600; cursor: pointer; }
 .cbt-figure { max-width: min(100%, 320px); height: auto; border-radius: var(--radius); background: var(--surface-2); padding: 8px; }

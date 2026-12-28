@@ -49,6 +49,8 @@
   <script src="bank.js" defer></script>
   <script src="bank-jamb.js" defer></script>
   <script src="bank-content.js" defer></script>
+  <script src="bank-challenge.js" defer></script>
+  <script src="adaptive.js" defer></script>
   <script src="frequency.js" defer></script>
   <script src="qbank.js" defer></script>
   <script src="cbt.js" defer></script>
@@ -776,6 +778,7 @@
               <legend class="sr-only">Kind of mock</legend>
               <label><input type="radio" name="cbt-kind" value="full" checked><span><strong>Full mock</strong> Four subjects against the clock, scored out of 400.</span></label>
               <label><input type="radio" name="cbt-kind" value="practice"><span><strong>Practice mock</strong> Your own subjects and number of questions, with the answer explained after each one if you like.</span></label>
+              <label><input type="radio" name="cbt-kind" value="challenge"><span><strong>Challenge Mode</strong> Harder questions at the levels you choose, with your time and accuracy measured at each level.</span></label>
             </fieldset>
             <form id="cbt-practice" hidden>
               <fieldset class="cbt-subjects"><legend>Subjects (choose 1 to 4)</legend><div id="cbt-practice-subjects"></div></fieldset>
@@ -786,6 +789,19 @@
               <label class="check"><input type="checkbox" id="cbt-practice-explain" checked> Show the answer and why after each question</label>
               <button class="primary" type="submit">Start practice mock</button>
               <p id="cbt-practice-status" class="status" role="status"></p>
+            </form>
+            <form id="cbt-challenge" hidden>
+              <fieldset class="cbt-subjects"><legend>Subjects (choose 1 to 4)</legend><div id="cbt-challenge-subjects"></div></fieldset>
+              <fieldset class="cbt-subjects"><legend>Levels</legend><div id="cbt-challenge-levels"></div></fieldset>
+              <div class="fields two">
+                <label class="field">Questions in all <select id="cbt-challenge-count"><option>5</option><option selected>10</option><option>20</option><option>40</option></select></label>
+                <label class="field">Time <select id="cbt-challenge-time"><option value="1">Recommended for these levels</option><option value="0.75">Fast, a quarter less time</option><option value="1.5">Relaxed, half as much again</option></select></label>
+                <label class="field">Choose questions from <select id="cbt-challenge-focus"><option value="mixed">All topics</option><option value="weak">My weak topics first</option><option value="adaptive">My weak topics, at my next level</option></select></label>
+              </div>
+              <p class="help" id="cbt-challenge-supply" role="status"></p>
+              <button class="primary" type="submit">Start challenge</button>
+              <p class="help">Levels and times are GradePath's own study advice, not JAMB rules.</p>
+              <p id="cbt-challenge-status" class="status" role="status"></p>
             </form>
             <form id="cbt-form">
               <div class="fields two">
@@ -803,6 +819,7 @@
             <p class="help">Questions are GradePath originals, not official JAMB questions. The score is a practice estimate.</p>
             <div id="cbt-resume" class="cbt-resume" hidden><p><strong>You have a mock in progress.</strong> <span id="cbt-resume-detail"></span></p><div class="actions"><button class="primary" type="button" id="cbt-resume-go">Resume</button><button type="button" id="cbt-resume-discard">Discard it</button></div></div>
           </section>
+          <section class="card cbt-advice" id="cbt-advice" hidden aria-labelledby="cbt-advice-title"><h2 id="cbt-advice-title">What to practise next</h2><div id="cbt-advice-body"></div></section>
           <section class="cbt-screen" id="cbt-screen" hidden aria-label="Exam in progress">
             <header class="cbt-bar">
               <div class="cbt-tabs" role="tablist" id="cbt-tabs" aria-label="Subjects"></div>
@@ -833,6 +850,7 @@
             <p class="big-number" id="cbt-total"></p>
             <p class="help" id="cbt-result-note"></p>
             <div id="cbt-breakdown" class="list"></div>
+            <div id="cbt-analysis" class="cbt-analysis" hidden></div>
             <details class="cbt-review"><summary>Review answers and explanations</summary><div id="cbt-review" class="list lib-questions"></div></details>
             <h3>Topics to revise first</h3>
             <div id="cbt-weak" class="list"></div>
