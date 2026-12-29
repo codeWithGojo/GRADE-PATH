@@ -4,14 +4,14 @@
   const host = document.getElementById("past-host"), S = window.GradePathStudy, P = window.GradePathPast, GP = window.GP, Kit = window.GradePathKit;
   if (!host || !S || !P) return;
   const { h, button, form, table, stats, heading, more, tag, status } = Kit;
-  let chosen = { course: "", year: "", exam: "", topic: "", university: "", lecturer: "" }, shown = 25, flash = "";
+  let chosen = { course: "", year: "", exam: "", topic: "", university: "", lecturer: "" }, shown = 25, flash = "", asking = "";
   const all = () => S.saved("past").map(item => ({ ...item.data, id: item.id, topic: item.topic, course: item.course })), unique = (list, get) => [...new Set(list.map(get).filter(Boolean))].sort();
   const level = c => tag({ low: "Weak evidence", medium: "Some evidence", high: "Strong evidence" }[c], { low: "warn", medium: "info", high: "good" }[c]);
 
   function addForm() {
     const uni = GP.state.university || {}, last = all()[0] || {}, codes = (uni.terms || []).flatMap(t => t.courses.map(c => c.code));
     return form({ submit: "Add these questions", done: r => r, fields: [
-      { name: "course", label: "Course code", required: true, max: 24, value: chosen.course || last.course || codes[0] || "", placeholder: "CSC 301" }, { name: "year", label: "Year of the paper", type: "number", required: true, min: 1960, max: new Date().getFullYear() + 1 }, { name: "exam", label: "Kind of paper", type: "select", options: P.EXAMS.map(x => [x, x]) },
+      { name: "course", label: "Course code", required: true, max: 24, value: chosen.course || asking || last.course || codes[0] || "", placeholder: "CSC 301" }, { name: "year", label: "Year of the paper", type: "number", required: true, min: 1960, max: new Date().getFullYear() + 1 }, { name: "exam", label: "Kind of paper", type: "select", options: P.EXAMS.map(x => [x, x]) },
       { name: "university", label: "University", max: 100, value: last.university || uni.profile?.institution || "" }, { name: "lecturer", label: "Lecturer (optional)", max: 80, hint: "Only if you know who set it" }, { name: "evidence", label: "How do you know?", type: "select", options: [["", "No lecturer given"], ...Object.entries(P.EVIDENCE)] },
       { name: "text", label: "Questions", type: "textarea", rows: 8, required: true, max: 20000, wide: true, placeholder: "1. [Linked lists] Explain how a node is deleted from a singly linked list.\n2. [Sorting] Compare quicksort and merge sort.", hint: "Type or paste them. Start each with its number. Put the topic in square brackets if you know it." }],
       onsubmit: async v => {
@@ -51,6 +51,6 @@
       more("Add another paper", addForm()), ...(new Set(list.map(q => q.course)).size > 1 ? [h("p", { className: "notice" }, "Choose one course to see its topics and repeats.")] : list.length ? results(list) : [h("p", { className: "empty" }, "No question matches those choices.")]),
       ...(list.length ? [...heading("Questions"), h("ul", { className: "st-list" }, list.slice(0, shown).map(row))] : []), list.length > shown ? h("div", { className: "actions" }, button("Show more", () => { shown += 25; draw(); })) : "");
   }
-  S.page("past", asked => { if (asked?.course) chosen = { course: asked.course, year: "", exam: "", topic: "", university: "", lecturer: "" }; draw(); });
+  S.page("past", asked => { if (asked?.course) { const code = asked.course.replace(/^([A-Za-z-]+)\s*(\d.*)$/, "$1 $2").toUpperCase(); asking = code; chosen = { course: code, year: "", exam: "", topic: "", university: "", lecturer: "" }; } draw(); });
   window.dispatchEvent(new Event("gradepath-reading")); // the last of the long reading: pages already open can use it
 })();

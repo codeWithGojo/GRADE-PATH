@@ -51,7 +51,21 @@
   function page(id, draw) { let first = true; const show = () => { const section = document.getElementById(id); if (!section || section.hidden) return; const asked = GP.asked(id); if (first || asked) { const was = first; first = false; draw(asked, was); } }; GP.onPage(show); show(); }
   /* Fills a place, leaving out what is null or false: replaceChildren would print the word "null". */
   const put = (host, ...parts) => host.replaceChildren(...parts.flat(Infinity).filter(x => x !== null && x !== undefined && x !== false && x !== ""));
-  window.GradePathStudy = { KINDS, put, saved, find, keep, drop, ai, drawing, press, file, page };
+  /* A Save button for a question from the bank. Its source label is kept with it, so practice is never mistaken for an official paper. */
+  function questionButton(q) {
+    const B = window.GradePathBank, plain = t => { const box = document.createElement("div"); box.innerHTML = B.richHtml(t || ""); return box.textContent.trim(); };
+    const name = () => find("question", q.id) ? "Remove from saved" : "Save question";
+    return button(name(), event => { const old = find("question", q.id); try { if (old) drop(old.id); else keep({ kind: "question", ref: q.id, title: plain(q.stem).slice(0, 160), course: q.subject, topic: q.topic, data: { stem: plain(q.stem), options: (q.options || []).map(plain), answer: q.answer, answerText: q.modelAnswer ? plain(q.modelAnswer) : "", explanation: plain(q.explanation), source: B.sourceLabel(q.source) } }); event.target.textContent = name(); GP.notify(old ? "Removed from your saved items." : "Saved. Find it under Saved items."); } catch (error) { GP.notify(error.message, "error"); } }, "st-save");
+  }
+  /* A link to a course's notes, shown only once the notes list says there are some. */
+  let courses = null;
+  function notesButton(code) {
+    const tidy = t => t.toUpperCase().replace(/\s+/g, ""), link = button("Study notes", () => window.GradePathNotes.open(link.dataset.slug), "quiet"); link.hidden = true;
+    courses ||= fetch("/notes/index.json").then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(r => r.courses || []).catch(() => { courses = null; return []; });
+    courses.then(list => { const c = list.find(x => tidy(x.code) === tidy(code)); if (c) { link.dataset.slug = c.slug; link.hidden = false; } });
+    return link;
+  }
+  window.GradePathStudy = { KINDS, put, questionButton, notesButton, saved, find, keep, drop, ai, drawing, press, file, page };
 
   /* ---------- Saved items (/saved) ---------- */
   const host = document.getElementById("saved-host");
@@ -64,8 +78,8 @@
   function row(item) {
     const note = h("textarea", { rows: 2, maxLength: 2000, value: item.note, "aria-label": "Your note on " + item.title, placeholder: "Your own note", onchange: event => { try { keep({ ...item, note: event.target.value }); } catch (error) { GP.notify(error.message, "error"); } } });
     const q = item.kind === "question" && item.data;
-    return h("li", {}, h("div", {}, h("strong", {}, item.title), h("span", { className: "help" }, [KINDS[item.kind], item.course, item.topic, item.at ? "saved " + Kit.date(item.at) : ""].filter(Boolean).join(" · ")),
-      q ? Kit.more("Show the answer", h("p", {}, q.options?.[q.answer] || q.answerText || ""), q.explanation ? h("p", { className: "help" }, q.explanation) : null) : null,
+    return h("li", {}, h("div", {}, h("strong", {}, item.title), h("span", { className: "help" }, [KINDS[item.kind], item.course, item.topic, item.data?.source && item.kind === "question" ? item.data.source : "", item.at ? "saved " + Kit.date(item.at) : ""].filter(Boolean).join(" · ")),
+      q ? Kit.more("Show the question and answer", q.stem?.length > 160 ? h("p", {}, q.stem) : null, q.options?.length ? h("ol", { type: "A" }, q.options.map(o => h("li", {}, o))) : null, h("p", {}, h("strong", {}, "Answer: "), q.options?.[q.answer] || q.answerText || ""), q.explanation ? h("p", { className: "help" }, q.explanation) : null) : null,
       Kit.more(item.note ? "Your note" : "Add a note", note)),
     h("div", { className: "st-tools" }, open[item.kind] ? button("Open", () => open[item.kind](item)) : null, button("Remove", () => { if (!window.confirm("Remove “" + item.title + "” from your saved items?")) return; drop(item.id); list(); })));
   }

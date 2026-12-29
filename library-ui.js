@@ -26,6 +26,7 @@
     item.innerHTML = "<summary><span class=\"lib-stem\">" + B.richHtml(q.stem) + "</span><span class=\"help\">" + [q.topic, q.type === "objective" ? "Objective" : q.type === "theory" ? "Theory" : "Practical", B.sourceLabel(q.source), B.reviewLabel(q.review)].filter(Boolean).map(B.escapeHtml).join(" · ") + "</span></summary>" +
       (passage ? "<p class=\"help\">" + B.escapeHtml(passage.title) + ": " + B.escapeHtml(passage.text) + "</p>" : "") +
       (q.image ? "<img class=\"cbt-figure\" loading=\"lazy\" alt=\"" + B.escapeHtml(q.image.alt) + "\" src=\"" + B.escapeHtml(q.image.src) + "\">" : "") + body;
+    item.addEventListener("toggle", () => { if (item.open && window.GradePathStudy && !item.querySelector(".st-save")) item.append(window.GradePathStudy.questionButton(q)); });
     return item;
   }
 

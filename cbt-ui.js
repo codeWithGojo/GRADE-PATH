@@ -356,7 +356,7 @@
         '<ol type="A">' + q.options.map((option, n) => "<li" + (n === q.answer ? ' class="is-answer"' : "") + ">" + B.richHtml(option) + (n === given && !right ? " (your answer)" : "") + "</li>").join("") +
         "</ol><p><strong>Why:</strong> " + B.richHtml(q.explanation) + "</p>";
       const level = A.levelOf(q), spent = done.times?.[id];
-      item.append(Object.assign(document.createElement("p"), { className: "help", textContent: level.estimated ? "Level: about " + A.levelInfo(level.level).name + " (estimated)" : "Level: " + A.levelInfo(level.level).name }), reportForm(q));
+      item.append(Object.assign(document.createElement("p"), { className: "help", textContent: level.estimated ? "Level: about " + A.levelInfo(level.level).name + " (estimated)" : "Level: " + A.levelInfo(level.level).name }), ...(window.GradePathStudy ? [window.GradePathStudy.questionButton(q)] : []), reportForm(q));
       if (spent) item.querySelector(".help:last-of-type").append(" · You spent " + Math.round(spent / 1000) + " s; recommended " + A.secondsFor(q) + " s");
       return item;
     })));
