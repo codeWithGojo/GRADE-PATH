@@ -24,13 +24,13 @@ const WRITTEN = object({ questions: list(object({ stem: string, options: list(st
 
 /* Writes questions, then asks for blind answers to the objective ones and drops any where the two disagree.
    Returns { questions, dropped, usage }. All of them still need a named reviewer. */
-export async function writeQuestions(config, fetcher, { subject, topic, type, level, count, marks }) {
+export async function writeQuestions(config, fetcher, { subject, topic, subtopic, type, level, count, marks }) {
   const first = await request(config, fetcher, { name: "waec_questions", schema: WRITTEN, tokens: 4000,
     instructions: "You write original practice questions for students in Nigeria preparing for WASSCE. Stay inside the topic and subtopics given. Never copy or imitate a real past question, never name an exam year and never say a question is official. "
       + "Make a question harder by needing more steps or more careful thinking, never by vague wording. Use simple, formal English and Nigerian examples where they fit. Exactly one option may be right. No 'all of the above'. "
       + (type === "objective" ? "Give four options, a zero-based answer index, an explanation that shows the working, one or two common mistakes, and another method if there is one. Return an empty parts array."
         : `Give parts whose marking points add up to exactly ${marks} marks, in whole or half marks, each with a model answer. Give method marks for working. Return an empty options array and answer 0.`),
-    input: { subject: subject.name, topic: topic.title, subtopics: topic.subtopics, level: level + " of 7: " + Core.LEVELS[level], count, type } });
+    input: { subject: subject.name, topic: topic.title, subtopics: subtopic ? [subtopic] : topic.subtopics, level: level + " of 7: " + Core.LEVELS[level], count, type } });
   const made = (first.data.questions || []).slice(0, count).map(item => {
     const options = Array.isArray(item.options) ? item.options.map(o => clean(o, 300)) : [], base = { id: "wa-" + randomUUID(), subject: subject.slug, topic: topic.code, level, source: level >= 7 ? "challenge" : "original", review: "unreviewed", syllabus: subject.syllabus.version,
       stem: clean(item.stem, 2000), explanation: clean(item.explanation, 2000), mistakes: (item.mistakes || []).slice(0, 3).map(m => clean(m, 300)).filter(Boolean), alternative: clean(item.alternative, 800) };

@@ -94,7 +94,9 @@ export function createWaecOffice(tenancy, { now = () => Date.now() } = {}) {
     const r = await one(tx, sql`SELECT * FROM gradepath.waec_questions WHERE id = ${String(id)} FOR UPDATE`);
     if (!r) throw new AppError(404, "Question not found.");
     if (Number(input.version) !== r.version) throw new AppError(409, "Someone else changed this question. Open it again.");
-    const q = readQuestion({ ...input, subject: r.subject, type: r.type }, r.id), version = r.version + 1, at = now();
+    const q = readQuestion({ ...input, subject: r.subject, type: r.type }, r.id), version = r.version + 1, at = now(), before = JSON.parse(r.data), flat = p => JSON.stringify(p.points.map(x => [x.text.replace(/[;|]/g, ",").trim(), x.marks]));
+    /* The form shows only the text and marks of a point. A part whose points were not touched keeps the rest of its marking guide. */
+    q.parts?.forEach((p, i) => { const old = before.parts?.[i]; if (old && flat(old) === flat(p)) q.parts[i] = { ...old, prompt: p.prompt, model: p.model }; });
     if (r.source !== q.source && [r.source, q.source].some(x => ["past", "historical"].includes(x)) && r.made_by !== "person") throw new AppError(400, "A question GradePath made can't be labelled a past question.");
     await tx.execute(sql`INSERT INTO gradepath.waec_question_versions(question_id, version, data, changed_by, note, created_at) VALUES (${r.id}, 1, ${r.data}, 'GradePath', 'First version', ${r.created_at}) ON CONFLICT DO NOTHING`);
     await tx.execute(sql`UPDATE gradepath.waec_questions SET topic = ${q.topic}, style = ${q.style}, level = ${q.level}, source = ${q.source}, year = ${q.year ?? null}, data = ${JSON.stringify(q)}, version = ${version}, status = 'pending_review', reviewer = '', reviewed_at = NULL, updated_at = ${at} WHERE id = ${r.id}`);

@@ -167,6 +167,7 @@
     account: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
     history: '<path d="M3 20c3-1 4-5 7-7s5-2 6-6 3-4 5-4"/><path d="M10 13c1 2 3 3 3 7"/><circle cx="16" cy="7" r="1.6"/>',
     cbt: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8m-4-4v4M8 10l2.5 2.5L16 8"/>',
+    waec: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12l2 2 4-4M9 18h6"/>',
     library: '<path d="M4 4h4v16H4zM8 4h4v16H8zM13 5l4-1 4 15-4 1z"/>',
     myschool: '<path d="m3 9 9-5 9 5-9 5zM7 11.5V17c3 2.5 7 2.5 10 0v-5.5M21 9v6"/>',
     parents: '<circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="11" r="2.5"/><path d="M2 20v-1a6 6 0 0 1 12 0v1m2-4.5a4.5 4.5 0 0 1 6 4.5"/>',

@@ -14,13 +14,13 @@ const FAILED = "The AI could not finish this request. Try again in a moment.";
 const subjectOf = slug => waecSubjects.get(String(slug)) || (() => { throw new AppError(400, "Choose a WAEC subject."); })();
 
 /* Numbers for charts only, in the shape waec-core.js makes. Anything else is refused, so a page can't store free text here. */
-function cleanAttempt(input = {}) {
+function cleanAttempt(input = {}, latest = Date.now()) {
   const subject = subjectOf(input.subject), n = (v, max) => Number.isFinite(v) && v >= 0 && v <= max ? Math.round(v * 10) / 10 : null, codes = new Set(subject.topics.map(t => t.code));
   const box = (from, ok) => Object.fromEntries(Object.entries(from && typeof from === "object" ? from : {}).slice(0, 80).flatMap(([k, v]) => ok(k) && Array.isArray(v) && v.length === 3 && v.every(x => n(x, 1000) !== null) && v[0] <= v[1] ? [[k, v.map(x => n(x, 1000))]] : []));
   const out = { id: String(input.id || ""), subject: subject.slug, paper: [0, 1, 2, 3, 4].includes(input.paper) ? input.paper : 0, mode: input.mode, label: clean(input.label, 120), got: n(input.got, 1000), max: n(input.max, 1000), percent: n(input.percent, 100), estimated: input.estimated === true, startedAt: n(input.startedAt, 1e13), submittedAt: n(input.submittedAt, 1e13), ms: n(input.ms, 1e9),
     topics: box(input.topics, k => codes.has(k)), skills: box(input.skills, k => Object.hasOwn(Core.SKILLS, k)), levels: box(input.levels, k => Object.hasOwn(Core.LEVELS, k)) };
   if (!ID.test(out.id) || !MODES.includes(out.mode) || [out.got, out.max, out.percent, out.submittedAt].includes(null) || !out.max || out.got > out.max) throw new AppError(400, "This paper could not be saved.");
-  out.percent = Math.round(out.got / out.max * 100); out.submittedAt = Math.min(out.submittedAt, Date.now());
+  out.percent = Math.round(out.got / out.max * 100); out.submittedAt = Math.min(out.submittedAt, latest);
   return out;
 }
 
@@ -45,11 +45,16 @@ export function createWaec(db, config, tutor, fetcher, { now = () => Date.now() 
     const list = await db.prepare("SELECT data, submitted_at FROM waec_attempts WHERE user_id=? AND submitted_at<? ORDER BY submitted_at DESC, id LIMIT 101").all(user.id, before), shown = list.slice(0, 100);
     return { attempts: shown.map(r => JSON.parse(r.data)), next: list.length > 100 ? Number(shown.at(-1).submitted_at) : null };
   }
-  /* The same paper sent twice is kept once. */
+  /* The same paper sent twice is kept once. Only its estimated theory marks may change afterwards, never which paper it was. */
   async function saveAttempts(user, input) {
     if (!Array.isArray(input.attempts) || input.attempts.length > 50) throw new AppError(400, "This paper could not be saved.");
-    const list = input.attempts.map(cleanAttempt);
-    for (const a of list) await db.prepare("INSERT INTO waec_attempts(user_id, id, subject, mode, percent, data, submitted_at) VALUES (?,?,?,?,?,?,?) ON CONFLICT(user_id, id) DO NOTHING").run(user.id, a.id, a.subject, a.mode, a.percent, JSON.stringify(a), a.submittedAt);
+    const list = input.attempts.map(a => cleanAttempt(a, now()));
+    for (const a of list) {
+      const { changes } = await db.prepare("INSERT INTO waec_attempts(user_id, id, subject, mode, percent, data, submitted_at) VALUES (?,?,?,?,?,?,?) ON CONFLICT(user_id, id) DO NOTHING").run(user.id, a.id, a.subject, a.mode, a.percent, JSON.stringify(a), a.submittedAt);
+      if (changes || !a.estimated) continue;
+      const held = JSON.parse((await db.prepare("SELECT data FROM waec_attempts WHERE user_id=? AND id=?").get(user.id, a.id)).data);
+      if (held.estimated && held.subject === a.subject && held.mode === a.mode && held.max === a.max) await db.prepare("UPDATE waec_attempts SET percent=?, data=? WHERE user_id=? AND id=?").run(a.percent, JSON.stringify({ ...a, submittedAt: held.submittedAt }), user.id, a.id);
+    }
     return { saved: list.map(a => a.id) };
   }
 
@@ -65,7 +70,7 @@ export function createWaec(db, config, tutor, fetcher, { now = () => Date.now() 
     let row = null;
     try { row = await db.prepare("SELECT data FROM waec_questions WHERE id=? AND status='published'").get(id); } catch (error) { if (errorCode(error) !== "42P01") throw error; }
     const q = row ? { ...JSON.parse(row.data), id } : input, subject = subjectOf(q.subject);
-    if (q.type !== "theory" || Core.validate(q, subject).length) throw new AppError(400, "This question can't be marked.");
+    if (q.type !== "theory" || Core.validate(q, subject).length || String(q.passage || "").length > 8000) throw new AppError(400, "This question can't be marked.");
     return q;
   }
   async function mark(user, input) {
@@ -87,8 +92,7 @@ export function createWaec(db, config, tutor, fetcher, { now = () => Date.now() 
     needAi();
     const subject = subjectOf(input.subject), topic = subject.topics.find(t => t.code === input.topic), level = Number(input.level), type = input.type === "theory" ? "theory" : "objective";
     if (!topic || !Core.LEVELS[level]) throw new AppError(400, "Choose a topic and a level.");
-    const made = await paid(user, () => writeQuestions(config, fetcher, { subject, topic, type, level, count: type === "theory" ? 1 : Math.min(5, Math.max(1, Math.trunc(Number(input.count)) || 5)), marks: 10 }));
-    if (!made.questions.length) throw new AppError(502, "The questions didn't pass our checks, so they aren't shown. Try again.");
+    const made = await paid(user, async () => { const out = await writeQuestions(config, fetcher, { subject, topic, subtopic: topic.subtopics.includes(input.subtopic) ? input.subtopic : "", type, level, count: type === "theory" ? 1 : Math.min(5, Math.max(1, Math.trunc(Number(input.count)) || 5)), marks: 10 }); if (!out.questions.length) throw new Error("None passed the checks"); return out; }); // nothing usable: the request is given back
     for (const q of made.questions) await db.prepare("INSERT INTO waec_questions(id, subject, topic, type, style, level, source, made_by, status, data, created_at, updated_at) VALUES (?,?,?,?,?,?,?,'ai','pending_review',?,?,?) ON CONFLICT(id) DO NOTHING").run(q.id, q.subject, q.topic, q.type, q.style, q.level, q.source, JSON.stringify(q), now(), now());
     return { questions: made.questions, dropped: made.dropped };
   }

@@ -71,7 +71,7 @@
   if (!nav) return;
   let topics = null;
   const loadTopics = async () => { if (topics) return topics; const r = await fetch("/notes/topics.json"); if (!r.ok) throw new Error(); topics = (await r.json()).topics; return topics; };
-  const words = { cbt: "jamb mock exam utme", grades: "cgpa gpa", practice: "questions quiz mistakes", library: "past questions waec neco", topics: "notes summary revision", tutor: "ai help", account: "sign in plus password", calendar: "exam dates timetable", study: "tasks revision plan", myschool: "assignments timetable results", formulas: "laws calculator" };
+  const words = { waec: "wassce ssce theory mock hard questions syllabus", cbt: "jamb mock exam utme", grades: "cgpa gpa", practice: "questions quiz mistakes", library: "past questions waec neco", topics: "notes summary revision", tutor: "ai help", account: "sign in plus password", calendar: "exam dates timetable", study: "tasks revision plan", myschool: "assignments timetable results", formulas: "laws calculator" };
   finder({
     name: "Search GradePath", placeholder: "Page or study topic", hint: "Pick a page, or type a topic such as “nutrition”.",
     openers: [...document.querySelectorAll("[data-finder]")], ready: () => !document.querySelector(".shell").hidden && !document.body.classList.contains("cbt-active") && !document.querySelector("#exam .cbt-screen"),

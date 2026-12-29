@@ -246,7 +246,7 @@
       const dockGroup = anchor.closest(".phone-dock") && (
         (anchor.hash === "#study" && ["exams", "projects", "coding", "tutor", "calendar"].includes(current)) ||
         (anchor.hash === "#topics" && ["history", "formulas"].includes(current)) ||
-        (anchor.hash === "#practice" && ["cbt", "library"].includes(current)));
+        (anchor.hash === "#practice" && ["cbt", "waec", "library"].includes(current)));
       if (anchor.getAttribute("href") === "#" + current || dockGroup) anchor.setAttribute("aria-current", "page");
       else anchor.removeAttribute("aria-current");
     }

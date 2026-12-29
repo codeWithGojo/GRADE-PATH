@@ -108,6 +108,7 @@
 
   function fillExam() {
     const current = state.exams[active];
+    byId("exam-waec").hidden = active !== "WAEC";
     byId("exam-plan-title").textContent = labels[active] + " subject plan";
     byId("exam-instructions").textContent = active === "JAMB"
       ? "Plan for Use of English and three other subjects. Check your programme’s combination in JAMB IBASS."
