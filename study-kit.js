@@ -49,7 +49,9 @@
   const file = text => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "gradepath";
   /* Runs draw(asked) each time a page comes on screen. asked is what another page sent, once. */
   function page(id, draw) { let first = true; const show = () => { const section = document.getElementById(id); if (!section || section.hidden) return; const asked = GP.asked(id); if (first || asked) { const was = first; first = false; draw(asked, was); } }; GP.onPage(show); show(); }
-  window.GradePathStudy = { KINDS, saved, find, keep, drop, ai, drawing, press, file, page };
+  /* Fills a place, leaving out what is null or false: replaceChildren would print the word "null". */
+  const put = (host, ...parts) => host.replaceChildren(...parts.flat(Infinity).filter(x => x !== null && x !== undefined && x !== false && x !== ""));
+  window.GradePathStudy = { KINDS, put, saved, find, keep, drop, ai, drawing, press, file, page };
 
   /* ---------- Saved items (/saved) ---------- */
   const host = document.getElementById("saved-host");
@@ -73,7 +75,7 @@
     if (!all.length) { host.replaceChildren(h("p", { className: "empty" }, "Nothing saved yet. Open a note, a diagram or a worked solution and press Save."), h("div", { className: "actions" }, button("Open study notes", () => GP.go("topics"), "primary"), button("Solve a problem", () => GP.go("solver")))); return; }
     const search = host.querySelector("input[type=search]"), had = document.activeElement === search;
     const box = h("input", { type: "search", value: words, placeholder: "Title, course or note", oninput: event => { words = event.target.value; list(); } });
-    host.replaceChildren(h("label", { className: "field" }, "Find a saved item", box), h("div", { className: "st-chips", role: "group", "aria-label": "Kind" }, chip("", "Everything", all.length), Object.entries(KINDS).filter(([id]) => saved(id).length).map(([id, name]) => chip(id, name, saved(id).length))),
+    put(host, h("label", { className: "field" }, "Find a saved item", box), h("div", { className: "st-chips", role: "group", "aria-label": "Kind" }, chip("", "Everything", all.length), Object.entries(KINDS).filter(([id]) => saved(id).length).map(([id, name]) => chip(id, name, saved(id).length))),
       shown.length ? h("ul", { className: "st-list" }, shown.slice(0, 100).map(row)) : h("p", { className: "empty" }, "No saved item matches that."), shown.length > 100 ? h("p", { className: "help" }, "The first 100 are shown. Type a word to narrow the list.") : null);
     if (had) { box.focus(); box.setSelectionRange(words.length, words.length); }
   }

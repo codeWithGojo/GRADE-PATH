@@ -53,7 +53,7 @@
     const say = status(), name = S.file(graph.title), simple = D.simplify(graph);
     box.replaceChildren(S.drawing(D.svg(graph, colours(), { id: "dg" })));
     const act = (label, work, done) => button(label, event => Kit.act(say, work, done, event.currentTarget));
-    out.replaceChildren(h("h2", { tabIndex: -1 }, graph.title), h("p", { className: "st-note" }, D.TYPES[graph.type] + ", " + graph.nodes.length + " parts. " + ({ ai: "The AI tutor wrote this outline. Check it against your textbook.", note: "Made from GradePath's draft study note.", example: "A GradePath example.", roadmap: "From the course roadmap. The order is GradePath's suggestion." }[source] || "Made from your outline.")),
+    S.put(out, h("h2", { tabIndex: -1 }, graph.title), h("p", { className: "st-note" }, D.TYPES[graph.type] + ", " + graph.nodes.length + " parts. " + ({ ai: "The AI tutor wrote this outline. Check it against your textbook.", note: "Made from GradePath's draft study note.", example: "A GradePath example.", roadmap: "From the course roadmap. The order is GradePath's suggestion." }[source] || "Made from your outline.")),
       h("div", { className: "st-tools" }, button("Step through", () => walk(1), "primary"), button("Back a step", () => walk(-1)), button("Zoom in", () => zoom(.8)), button("Zoom out", () => zoom(1.25)), button("Fit", fit),
         simple !== graph ? button("Simplify", () => { graph = simple; at = -1; draw(); }) : null, graph !== full ? button("Show every part", () => { graph = full; at = -1; draw(); }) : null),
       h("div", { className: "st-two" }, h("div", { className: "st-canvas" }, box), h("div", { className: "st-stack" }, about,
@@ -74,8 +74,8 @@
     if (first) {
       host.replaceChildren(h("div", { className: "fields two" }, h("label", { className: "field" }, "Kind of diagram", type), h("label", { className: "field" }, "Course or subject (optional)", course)), ai,
         h("label", { className: "field" }, "Outline", outline, h("span", { className: "help" }, "One part on each line. Write A -> B for an arrow and add : and a few words to explain or label. Indent lines for a mind map.")),
-        h("div", { className: "actions" }, button("Draw it", () => { savedId = ""; make(); }, "primary")), line.el,
-        h("section", { className: "st-stack" }, h("h3", {}, "Examples to open and change"), h("div", { className: "st-chips" }, D.TEMPLATES.map(t => button(t.name, () => load(t.text, t.type, "example", t.course))))), out);
+        h("div", { className: "actions" }, button("Draw it", () => { savedId = ""; make(); }, "primary")), line.el, out,
+        h("section", { className: "st-stack" }, h("h3", {}, "Examples to open and change"), h("div", { className: "st-chips" }, D.TEMPLATES.map(t => button(t.name, () => load(t.text, t.type, "example", t.course))))));
       drawAi(); window.addEventListener("gradepath-session", drawAi); window.addEventListener("gradepath-theme", () => { if (graph) draw(); }); window.addEventListener("resize", () => { if (graph && box.isConnected && !document.getElementById("diagrams").hidden) fit(); });
     }
     if (asked?.saved) { const item = S.saved("diagram").find(x => x.id === asked.saved); if (item?.data) { load(item.data.outline, item.data.type, item.data.source, item.course); savedId = item.id; } }

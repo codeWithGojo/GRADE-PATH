@@ -54,7 +54,7 @@
   }
   function draw() {
     const r = result, all = shown >= r.steps.length, list = (title, items) => items?.length ? h("section", { className: "st-stack" }, h("h3", {}, title), h("ul", {}, items.map(t => h("li", {}, t)))) : null, say = status();
-    out.replaceChildren(h("h2", { tabIndex: -1 }, r.title), h("p", { className: "st-math" }, r.question),
+    S.put(out, h("h2", { tabIndex: -1 }, r.title), h("p", { className: "st-math" }, r.question),
       r.by === "ai" ? h("p", { className: "notice" }, "An AI wrote this. It can be wrong, so check each step.") : null,
       r.read ? h("div", { className: "notice" }, h("p", {}, "Read from your photo: " + r.read + (r.unclear ? " Not clear: " + r.unclear : "")), button("Correct what it read", () => { question.value = r.read; image = ""; file.value = ""; drawPhoto(); question.focus(); })) : null,
       r.formulas?.length ? h("p", {}, h("strong", {}, "Formula: "), h("span", { className: "st-math" }, r.formulas.join("   ·   "))) : null,
@@ -70,8 +70,8 @@
     if (first) {
       const mode = h("input", { type: "checkbox", onchange: event => { oneByOne = event.target.checked; if (result) { shown = oneByOne ? 1 : result.steps.length; draw(); } } });
       host.replaceChildren(h("form", { className: "st-stack", onsubmit: event => { event.preventDefault(); solve(); } }, h("div", { className: "fields two" }, h("label", { className: "field" }, "Your question", question), h("label", { className: "field" }, "Course or subject (optional)", course)), photo,
-        h("label", { className: "ws-check" }, mode, " Show one step at a time"), h("div", { className: "actions" }, h("button", { type: "submit", className: "primary" }, "Work it out")), line.el),
-      h("section", { className: "st-stack" }, h("h3", {}, "Examples you can press"), h("div", { className: "st-chips" }, Solver.EXAMPLES.map(([name, text]) => button(name, () => { question.value = text; image = ""; file.value = ""; drawPhoto(); solve(); })))), out);
+        h("label", { className: "ws-check" }, mode, " Show one step at a time"), h("div", { className: "actions" }, h("button", { type: "submit", className: "primary" }, "Work it out")), line.el), out,
+      h("section", { className: "st-stack" }, h("h3", {}, "Examples you can press"), h("div", { className: "st-chips" }, Solver.EXAMPLES.map(([name, text]) => button(name, () => { question.value = text; image = ""; file.value = ""; drawPhoto(); solve(); })))));
       drawPhoto(); window.addEventListener("gradepath-session", drawPhoto);
     }
     if (asked?.saved) { const item = S.saved("solution").find(x => x.id === asked.saved); if (item?.data?.steps) { result = item.data; question.value = result.question; course.value = item.course; shown = result.steps.length; draw(); } }

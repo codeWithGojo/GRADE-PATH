@@ -120,7 +120,8 @@
     recent, forget: () => store([]), used: text => store(Search.remember(recent(), text)), pages, ranked: true,
     records: async (text, chosen) => {
       const index = [...(chosen.uni ? [] : Search.prepare(pages())), ...await gather(), ...questions(), ...own()], found = Search.search(index, text, chosen), groups = found.groups.map(g => ({ name: g.name + (g.all > g.results.length ? " (" + g.all + ")" : ""), results: g.results, more: g.all > g.results.length, cat: g.cat }));
-      return Object.assign(groups, { total: found.total, better: found.total ? "" : Search.suggest(index, text) });
+      const better = found.total ? "" : Search.suggest(index, text);
+      return Object.assign(groups, { total: found.total, better: better && Search.search(index, better, chosen).total ? better : "" });
     }
   });
 })();

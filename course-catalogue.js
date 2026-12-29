@@ -446,7 +446,9 @@ UI-CSC 585|Precision Agriculture|2|E||2` }
   function nextCourses(p, state, { limit = 24, part = null } = {}) {
     const rank = { failed: 0, open: 1 }, out = [];
     let units = 0;
-    for (const c of state.outstanding.filter(c => rank[state.status.get(c.code)] !== undefined && (!part || !c.semester || c.semester === String(part) || c.semester === "B")).sort((a, b) => rank[state.status.get(a.code)] - rank[state.status.get(b.code)] || a.level - b.level)) {
+    /* Work through one level before the next: a level opens once half the courses of the one before are passed or being taken. */
+    let top = 0; for (const l of p.levels) { top = l.level; if (2 * l.courses.filter(c => ["passed", "now"].includes(state.status.get(c.code))).length < l.courses.length) break; }
+    for (const c of state.outstanding.filter(c => (c.level <= top || state.status.get(c.code) === "failed") && rank[state.status.get(c.code)] !== undefined && (!part || !c.semester || c.semester === String(part) || c.semester === "B")).sort((a, b) => rank[state.status.get(a.code)] - rank[state.status.get(b.code)] || a.level - b.level)) {
       if (units + c.units > limit) continue;
       units += c.units; out.push(c);
     }
