@@ -9,7 +9,9 @@ import { button, closeSheet, h, toast } from "./ui.ts";
 import { confirmEmail, locked, login, reset, tooOld, welcome } from "./screens/auth.ts";
 import { exams, sendExams } from "./screens/exam.ts";
 import { countNotices, inbox, profile, remind, unread } from "./screens/profile.ts";
+import { checkPayment } from "./screens/plus.ts";
 import { practiceHome } from "./screens/practice.ts";
+import { updates } from "./screens/updates.ts";
 import { assignments, home, learn } from "./screens/student.ts";
 import { ownRecord } from "./records.ts";
 import { academics, approvals, classes, examinations, forgetSchool, notices, staffHome, students, waiting } from "./screens/staff.ts";
@@ -56,7 +58,7 @@ async function catchUp() {
     if (!owner()) return;
     const sent = await sendExams(); if (sent) toast("Your saved mock answers were sent.", "good");
     if (await sendDrafts()) again();
-    await practice.sync(); await updatePlaces().catch(() => {}); await countNotices();
+    await checkPayment(true); await practice.sync(); await updatePlaces().catch(() => {}); await countNotices();
   } finally { catching = false; }
 }
 function lock() {
@@ -67,7 +69,7 @@ function lock() {
 function news() {
   const latest = me.status?.mobileApp?.latest;
   if (!older(version, latest) || store.getItem("skipped") === latest || document.querySelector(".update")) return;
-  const el = h("div", { class: "note info update" }, h("div", {}, h("p", {}, `Version ${latest} of GradePath is ready.`), h("div", { class: "buttons" }, button("Update", () => void phone.openStore(), "primary"), button("Later", () => { store.setItem("skipped", latest!); el.remove(); }))));
+  const el = h("div", { class: "note info update" }, h("div", {}, h("p", {}, `Version ${latest} of GradePath is ready.`), h("div", { class: "buttons" }, button("See the update", () => { el.remove(); go(updates()); }, "primary"), button("Later", () => { store.setItem("skipped", latest!); el.remove(); }))));
   document.getElementById("main")?.prepend(el);
 }
 
@@ -82,7 +84,8 @@ async function open() {
   phone.onLink(url => { const t = readLink(url, __SITE__); if (t) follow(t); });
   phone.onReminder(screen => { const t = readLink("gradepath://open/" + screen, __SITE__); if (t) follow(t); });
   phone.onPause(() => { away = Date.now(); void store.flush(); });
-  phone.onResume(() => { const gone = away && Date.now() - away; away = 0; if (owner() && lockOn() && !shut && gone > 120_000) covered(); if (gone > 30_000) void catchUp(); });
+  phone.onResume(() => { const gone = away && Date.now() - away; away = 0; if (owner() && lockOn() && !shut && gone > 120_000) covered(); if (gone > 30_000) void catchUp(); else void checkPayment(true); });
+  phone.onWebClosed(() => void checkPayment(true));
   void catchUp().then(news);
 }
 /* Coming back after two minutes away: the screen underneath stays as it was, so an exam in progress isn't disturbed. */

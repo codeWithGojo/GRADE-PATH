@@ -1,0 +1,163 @@
+{
+ "name": "Mining",
+ "slug": "mining",
+ "category": "technical",
+ "code": "MIN",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 40,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 125,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "A",
+     "answer": 10,
+     "set": 10,
+     "marks": 40,
+     "style": "short"
+    },
+    {
+     "name": "B",
+     "answer": 3,
+     "set": 5,
+     "marks": 60,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "MIN-01",
+   "title": "Introduction to mining",
+   "subtopics": [
+    "terms",
+    "history",
+    "minerals in Nigeria",
+    "importance"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Meaning and branches of mining",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "MIN-02",
+   "title": "Geology and rocks",
+   "subtopics": [
+    "earth structure",
+    "rock types",
+    "rock-forming minerals"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Rocks and rock types",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "MIN-03",
+   "title": "Mining methods",
+   "subtopics": [
+    "stages",
+    "surface",
+    "underground",
+    "comparison"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Choice of mining methods",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "MIN-04",
+   "title": "Mining equipment and special mining",
+   "subtopics": [
+    "equipment",
+    "sea-floor mining"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Materials handling equipment",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "MIN-05",
+   "title": "Mineral processing",
+   "subtopics": [
+    "comminution",
+    "concentration",
+    "products"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Main operations in mineral processing",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "MIN-06",
+   "title": "Gemstones",
+   "subtopics": [
+    "types",
+    "tools",
+    "carat",
+    "pricing"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Meaning and properties of gemstones",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "MIN-07",
+   "title": "Safety and environment",
+   "subtopics": [
+    "PPE",
+    "diseases",
+    "impact",
+    "policy"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Impacts of mining on the environment",
+   "page": 4,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "MINING.pdf",
+  "sha256": "040cd24015a4ce18bc07d4a51cbf5d99d160de322942d04ea41c34c2460f2cef",
+  "pages": 5,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

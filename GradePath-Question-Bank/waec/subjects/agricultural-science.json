@@ -1,0 +1,402 @@
+{
+ "name": "Agricultural Science",
+ "slug": "agricultural-science",
+ "category": "sciences",
+ "code": "AGR",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 50,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 50,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 130,
+   "marks": 90,
+   "sections": [
+    {
+     "name": "",
+     "answer": 5,
+     "set": 6,
+     "marks": 90,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 90,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "",
+     "answer": 4,
+     "set": 4,
+     "marks": 60,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "AGR-01",
+   "title": "Agriculture and its problems",
+   "subtopics": [
+    "importance",
+    "branches",
+    "problems",
+    "subsistence and commercial agriculture"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Meaning and importance of agriculture",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "AGR-02",
+   "title": "Government, NGOs and agricultural laws",
+   "subtopics": [
+    "roles of government",
+    "NGOs",
+    "land tenure",
+    "land use laws"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Agricultural laws and reforms",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "AGR-03",
+   "title": "Land and ecology",
+   "subtopics": [
+    "farm ecosystem",
+    "uses of land",
+    "climatic, biotic and edaphic factors",
+    "agro-allied industries"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Land and its uses",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "AGR-04",
+   "title": "Rocks and soil",
+   "subtopics": [
+    "rock types",
+    "weathering",
+    "soil profile",
+    "soil types",
+    "texture and structure",
+    "pH"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Soil formation and profile development",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "AGR-05",
+   "title": "Plant nutrients",
+   "subtopics": [
+    "macro and micro nutrients",
+    "nitrogen, carbon and phosphorus cycles",
+    "fertilizers",
+    "organic farming"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Plant nutrients and nutrient cycle",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "AGR-06",
+   "title": "Irrigation, drainage and pollution",
+   "subtopics": [
+    "types",
+    "importance",
+    "problems",
+    "drainage systems",
+    "land pollution"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Irrigation",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "AGR-07",
+   "title": "Farm tools and machinery",
+   "subtopics": [
+    "simple tools",
+    "tractors",
+    "ploughs",
+    "harrows",
+    "planters",
+    "maintenance"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Farm machinery and implements",
+   "page": 8,
+   "verified": true
+  },
+  {
+   "code": "AGR-08",
+   "title": "Mechanisation, farm power and surveying",
+   "subtopics": [
+    "mechanised operations",
+    "sources of power",
+    "survey equipment",
+    "farm planning",
+    "farmstead"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Farm surveying",
+   "page": 9,
+   "verified": true
+  },
+  {
+   "code": "AGR-09",
+   "title": "Crop classification and husbandry",
+   "subtopics": [
+    "uses",
+    "life cycle",
+    "cereals",
+    "legumes",
+    "roots and tubers",
+    "cocoa",
+    "oil palm"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Husbandry of selected crops",
+   "page": 10,
+   "verified": true
+  },
+  {
+   "code": "AGR-10",
+   "title": "Pasture and forage crops",
+   "subtopics": [
+    "grasses",
+    "legumes",
+    "establishment",
+    "management"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Pasture and forage crops",
+   "page": 11,
+   "verified": true
+  },
+  {
+   "code": "AGR-11",
+   "title": "Crop improvement",
+   "subtopics": [
+    "aims",
+    "introduction",
+    "selection",
+    "breeding",
+    "Mendel's laws"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Crop improvement",
+   "page": 11,
+   "verified": true
+  },
+  {
+   "code": "AGR-12",
+   "title": "Forestry and ornamental plants",
+   "subtopics": [
+    "regulations",
+    "afforestation",
+    "agro-forestry",
+    "ornamental plants"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Forest management",
+   "page": 12,
+   "verified": true
+  },
+  {
+   "code": "AGR-13",
+   "title": "Crop diseases, pests and weeds",
+   "subtopics": [
+    "causal organisms",
+    "symptoms",
+    "insect pests",
+    "weeds",
+    "control"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Diseases of crops",
+   "page": 13,
+   "verified": true
+  },
+  {
+   "code": "AGR-14",
+   "title": "Farm animals: types, anatomy and physiology",
+   "subtopics": [
+    "breeds",
+    "ruminants",
+    "body systems",
+    "digestion"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Types and classification of farm animals",
+   "page": 16,
+   "verified": true
+  },
+  {
+   "code": "AGR-15",
+   "title": "Animal reproduction and improvement",
+   "subtopics": [
+    "hormones",
+    "oestrus",
+    "gestation",
+    "egg formation",
+    "selection",
+    "artificial insemination"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Animal reproduction",
+   "page": 16,
+   "verified": true
+  },
+  {
+   "code": "AGR-16",
+   "title": "Animal nutrition and management",
+   "subtopics": [
+    "feed nutrients",
+    "rations",
+    "malnutrition",
+    "livestock management",
+    "rangeland"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Animal nutrition",
+   "page": 17,
+   "verified": true
+  },
+  {
+   "code": "AGR-17",
+   "title": "Animal health",
+   "subtopics": [
+    "viruses, bacteria, fungi and protozoa",
+    "parasites",
+    "prevention and control"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Animal health management",
+   "page": 18,
+   "verified": true
+  },
+  {
+   "code": "AGR-18",
+   "title": "Aquaculture and bee keeping",
+   "subtopics": [
+    "fish ponds",
+    "fishing tools",
+    "bees",
+    "hives",
+    "precautions"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Aquaculture",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "AGR-19",
+   "title": "Agricultural economics",
+   "subtopics": [
+    "factors of production",
+    "demand",
+    "supply",
+    "price support",
+    "subsidies",
+    "farm manager"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Principles of demand",
+   "page": 20,
+   "verified": true
+  },
+  {
+   "code": "AGR-20",
+   "title": "Farm finance, records and marketing",
+   "subtopics": [
+    "credit",
+    "records",
+    "accounts",
+    "marketing",
+    "insurance"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Farm records and accounts",
+   "page": 22,
+   "verified": true
+  },
+  {
+   "code": "AGR-21",
+   "title": "Agricultural extension",
+   "subtopics": [
+    "methods",
+    "agents",
+    "problems"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Agricultural extension",
+   "page": 3,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "AGRICULTURAL SCIENCE.pdf",
+  "sha256": "1746872b0c4f31479f41fcfdffb86a32a2925ceb8bd7a383033175e708e3d32b",
+  "pages": 29,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

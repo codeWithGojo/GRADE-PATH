@@ -1,0 +1,330 @@
+# WAEC (WASSCE) syllabus map, in our own words. scripts/waec/build.mjs finds every heading in the subject's PDF and stops if one is missing.
+# == Name | slug | category | PDF name | short code (GradePath's own; the PDFs print no official subject codes)
+# note: anything a student should know about the syllabus
+# P number | kind | minutes | marks | sections        section = name:answer/set:marks[:style]
+# T title | heading as printed (blank: the title) | subtopics | weight | country (NG or GH only; blank: all)
+
+== General Mathematics | general-mathematics | core | GENERAL MATHEMATICS OR MATHEMATICS (CORE) | MAT
+P 1 | objective | 90 | 50 | :50/50:50
+P 2 | theory | 150 | 100 | A:5/5:40:short ; B:5/8:60:long
+T Number bases and modular arithmetic | Number bases | conversion between bases; operations in other bases; modular arithmetic | 2
+T Fractions, decimals and approximations | Fractions, Decimals and | operations on fractions; significant figures; standard form; percentage error | 2
+T Indices and logarithms | Indices | laws of indices; standard form; laws of logarithms; tables and antilogarithms | 3
+T Sequences and series | Sequence and Series | arithmetic progression; geometric progression; nth term; sum of terms | 2
+T Sets | Sets | set notation; union and intersection; Venn diagrams; two- and three-set problems | 2
+T Logical reasoning | Logical Reasoning | statements; negation; implication; valid arguments | 1
+T Variation, ratio and rates | Ratio, Proportions and | ratio; proportion; rates; direct, inverse, joint and partial variation | 2
+T Financial arithmetic | Percentages | percentages; simple and compound interest; profit and loss; discount; hire purchase; depreciation | 3
+T Algebraic expressions and factorisation | Algebraic expressions | expansion; factorisation; substitution; difference of two squares | 3
+T Linear equations and change of subject | Solution of Linear | linear equations; simultaneous linear equations; change of subject; word problems | 3
+T Quadratic equations | Quadratic Equations | factorising; completing the square; formula; forming equations from roots | 3
+T Graphs of linear and quadratic functions | Graphs of Linear and | tables of values; intercepts; roots from graphs; maximum and minimum; gradient of a curve | 2
+T Linear inequalities | Linear Inequalities | solving inequalities; number line; regions of simultaneous inequalities | 2
+T Algebraic fractions | Algebraic Fractions | simplifying; adding and subtracting; undefined values | 1
+T Lengths, areas and volumes | Lengths and | perimeter; arcs and sectors; area of plane shapes; surface area; volume; similar solids; longitude and latitude | 4
+T Plane geometry and circles | Angles and intercepts on | angles; parallel lines; triangles; polygons; congruent and similar shapes; circle theorems; constructions and loci | 4
+T Coordinate geometry of straight lines | COORDINATE | gradient; midpoint; distance; equation of a line; parallel and perpendicular lines | 2
+T Trigonometry | Sine, Cosine and Tangent | ratios of acute and obtuse angles; special angles; elevation and depression; bearings; sine and cosine rules | 4
+T Introductory calculus | CALCULUS | differentiation of polynomials; integration of polynomials; gradient; maxima and minima | 1 | NG
+T Statistics | STATISTICS AND | frequency tables; charts; mean, median and mode; range; variance; standard deviation; cumulative frequency | 4
+T Probability | Probability | simple events; addition law; multiplication law; mutually exclusive and independent events | 2
+T Vectors and transformation | Vectors in a Plane | vector addition; magnitude; reflection; rotation; translation; enlargement | 1
+
+== Further Mathematics | further-mathematics | core | FURTHER MATHEMATICS OR MATHEMATICS (ELECTIVE) | FMT
+note: Harder questions may also be set on General Mathematics topics.
+P 1 | objective | 90 | 40 | Pure:30/30:30 ; Statistics and probability:4/4:4 ; Vectors and mechanics:6/6:6
+P 2 | theory | 150 | 100 | A:8/8:48:short ; B:4/7:52:long
+T Sets | | set laws; De Morgan's laws; three-set problems | 1
+T Surds | Surds | simplifying; four operations; rationalising the denominator | 2
+T Binary operations | Binary Operations | closure; commutativity; associativity; distributivity; identity and inverse | 2
+T Logical reasoning | Logical Reasoning | compound statements; truth tables; implication; validity | 1
+T Functions | Functions | domain and range; one-to-one and onto; inverse; composite functions | 2
+T Polynomial functions | Polynomial | linear, quadratic and cubic functions; sum and product of roots; remainder and factor theorems | 3
+T Rational functions | Rational Functions | four operations; zeros and domain; partial fractions | 2
+T Indices and logarithmic functions | Logarithmic | laws; equations; change of base; reduction to linear form | 2
+T Permutations and combinations | And Combinations | arrangements; selections; with and without replacement | 2
+T Binomial theorem | Binomial | expansion; general term; approximation | 2
+T Sequences and series | Sequences | arithmetic progression; geometric progression; sum to infinity; recurrence | 3
+T Matrices and linear transformation | Matrices and | addition and multiplication; determinants; inverse; linear transformation | 3
+T Trigonometry | Trigonometry | general angles; compound and multiple angles; identities; equations and graphs | 3
+T Coordinate geometry | Co-ordinate | straight lines; circles; tangents and normals; conic sections | 3
+T Differentiation | Differentiation | limits; product, quotient and chain rules; implicit functions; tangents; maxima and minima; rates of change | 3
+T Integration | Integration | indefinite and definite integrals; substitution; area under a curve; volume of revolution; trapezium rule | 3
+T Statistics | Statistics | graphical data; measures of location; dispersion; correlation | 2
+T Probability | Probability | conditional probability; binomial distribution; Poisson and normal approximation | 2
+T Vectors | Vectors | unit vectors; scalar product; resolution; ratio theorem | 2
+T Statics | Statics | resultant and equilibrium of forces; Lami's theorem; moments; friction | 2
+T Dynamics | Dynamics | motion in a straight line; Newton's laws; momentum; projectiles; motion on an inclined plane | 2
+
+== English Language | english-language | core | ENGLISH LANGUAGE | ENG
+note: Paper 3 has two forms: a listening test, or the Test of Orals on paper that is used in Nigeria.
+P 1 | objective | 60 | 40 | Lexis:40/40:20 ; Structure:40/40:20
+P 2 | theory | 120 | 100 | A Essay:1/5:50:essay ; B Comprehension:1/1:20:passage ; C Summary:1/1:30:passage
+P 3 | objective | 45 | 30 | Orals on paper:60/60:30
+T Vocabulary and lexis | LEXIS | general vocabulary; synonyms; antonyms; words in fields of human activity | 5
+T Idioms and figurative usage | Figurative Usage | idioms; collocations; figurative language | 3
+T Structure and grammar | STRUCTURE | word forms; tense and agreement; prepositions; clauses; conjunctions | 5
+T Essay writing | ESSAY WRITING | letters; speech; narration; argument; article; report | 1
+T Comprehension | COMPREHENSION | literal and inferred meaning; vocabulary in context; grammatical name and function; figures of speech | 2
+T Summary writing | SUMMARY | main points; own words; complete sentences; avoiding lifting | 1
+T Oral English: vowels and consonants | CONSONANTS | pure vowels; diphthongs; single consonants; clusters; rhymes; phonetic symbols | 3
+T Oral English: stress and intonation | STRESS | word stress; sentence stress; emphatic stress; intonation patterns | 3
+
+== Civic Education | civic-education | core | CIVIC EDUCATION | CIV
+P 1 | objective | 60 | 40 | :50/50:40
+P 2 | theory | 120 | 60 | A National ethics:1/3:15:essay ; B Emerging issues:1/3:15:essay ; C Government:1/3:15:essay ; Any section:1/9:15:essay
+T Values | Values | types of values; honesty; justice; selflessness; importance in society | 2
+T Citizenship and nationalism | Citizenship and Nationalism | ways of becoming a citizen; duties; nationalistic roles | 2
+T Human rights | Human Rights | classes of rights; UDHR; limitation of rights; protecting rights | 3
+T Law and order | Law and Order | meaning; importance; agencies that keep law and order | 2
+T Responsible parenthood | Responsible Parenthood | meaning; roles of parents; effects on national development | 1
+T Traffic regulations | Traffic Regulations | road signs; rules for road users; agencies; effects of breaking rules | 1
+T Interpersonal relationships | Inter- Personal Relationships | types; skills; resolving conflict; inter-communal relationship | 1
+T Cultism | Cultism | meaning; causes; effects; prevention | 2
+T Drugs and drug abuse | Drugs and Drug Abuse | types of abused drugs; symptoms; prevention; agencies | 2
+T Human trafficking | Human Trafficking | causes; effects; efforts to stop it | 2
+T HIV and AIDS | Hiv/Aids | causes; spread; stigma; support for people living with HIV | 2
+T Youth empowerment | Youth Empowerment | skills; benefits; programmes | 2
+T Structure and functions of government | Structure and Functions of Government | three arms; tiers; separation of powers; checks and balances | 3
+T Democracy, rule of law and national development | Democracy, Rule of Law and National Development | features; pillars of democracy; rule of law; elections | 3
+T Political apathy | Political Apathy | meaning; causes; consequences; ways of fighting it | 2
+T Civil society and popular participation | Civil Society and Popular Participation | types; functions; need for participation | 2
+T Public service in democracy | Public Service in Democracy | meaning; reasons for shortcomings; ways of improving it | 2
+
+== Social Studies | social-studies | core | SOCIAL STUDIES (NEW) | SOS
+note: This syllabus is for Ghana.
+country: GH
+P 1 | objective | 50 | 50 | :50/50:50
+P 2 | theory | 180 | 100 | A Environment:2/4:40:essay ; B Governance:2/3:40:essay ; C Development:1/3:20:essay
+T Self-identity | Self-Identify | capabilities; false identity; Maslow's needs; self-confidence
+T Adolescent reproductive health | Adolescent Reproductive Health | adolescence; irresponsible behaviour; safety; chastity
+T Culture and national identity | Our Culture and National Identity | national identity; practices; symbols; values
+T Marriage | The Institution of Marriage | courtship; types; challenges; sustaining marriage
+T The family and responsible parenting | Responsible Parenting | family types; roles; inheritance; parenting
+T Socialisation | Socialization and Our Social Environment | agents; deviant behaviour; relationships
+T The physical environment | Our Physical Environment and Environmental challenges | human impact; protection
+T Education and social change | Education and Social Change | forms; social change; national development
+T Independence and self-reliance | National Independence and Self Reliance | political independence; challenges
+T Peace building and conflict resolution | Peace Building and Conflict Resolution | sources; effects; processes
+T Leadership and followership | Leadership and Followership | qualities; kinds; styles
+T Constitution, democracy and nation building | Our Constitution, Democracy and Nation Building | features; roles; preventing autocracy
+T Rights and responsibilities | Rights and Responsibilities of the Individual | types; conflicts; limits
+T The international community | Ghana and the International Community | globalisation; cooperation; NEPAD
+T Youth and national development | The Youth and National Development | challenges; training; financial security
+T Science and technology | Science and Technology | differences; role; promotion
+T Resource development and use | Resource development and Utilization | types; human resources
+T Sustainable socio-economic development | Sustainable Development | development; maintenance culture; debts
+T Population growth | Population growth and Development | structure; implications; policy
+T Work and entrepreneurship | The World of Work and Entrepreneurship | productivity; enterprises; attitudes to work
+
+== Biology | biology | sciences | BIOLOGY | BIO
+note: The syllabus has a common section, one for Ghana and one for Nigeria, Sierra Leone, The Gambia and Liberia.
+P 1 | objective | 50 | 50 | :50/50:50
+P 2 | theory | 100 | 70 | A and B:2/4:40:essay ; C:1/1:30:structured
+P 3 | practical | 120 | 80 | A:2/2:50:practical ; C:1/1:30:practical
+T Classification and organisation of life | Organization of life | living and non-living things; kingdoms; levels of organisation; forms of cells | 2
+T Cells and their environment | Cell structure and functions of cell | cell parts; plant and animal cells; diffusion; osmosis; active transport; cell division | 3
+T Support, movement and tissues | Tissues and supporting systems | skeletons; bones and joints; supporting tissues in plants; muscles | 2
+T Transport systems | Transport System | blood; heart; circulation; xylem and phloem; transpiration | 3
+T Respiration and gas exchange | Respiratory System | aerobic and anaerobic respiration; lungs; gills; breathing; stomata | 2
+T Excretion and regulation | Regulation of Internal Environment | kidney; liver; skin; homeostasis | 2
+T Hormones | Hormonal Coordination | endocrine glands; effects of excess and shortage; plant hormones | 2
+T Nervous coordination and sense organs | Nervous Coordination | central and peripheral nervous systems; reflexes; eye; ear; nose; tongue; skin | 3
+T Reproduction and development | Reproductive system of mammals | human reproduction; metamorphosis; flowers; pollination; fruits; seed dispersal; germination | 4
+T Plant nutrition | Photosynthesis | photosynthesis; mineral requirements | 2
+T Animal nutrition | Digestive enzymes | food substances; food tests; enzymes; alimentary canal; teeth | 3
+T Ecosystems and ecological factors | Ecological factors | components; biotic and abiotic factors; food chains; energy flow; measurement; nutrient cycles | 4
+T Ecological management and populations | Ecological Management | associations; adaptation; pollution; succession; overcrowding | 3
+T Microorganisms and health | Microorganisms: Man and health | carriers; useful and harmful microorganisms; public health; vaccination | 2
+T Conservation | Conservation of Natural Resources | resources; methods; laws and agencies | 1
+T Variation | Variation in Population | continuous and discontinuous variation; blood groups; uses of variation | 2
+T Heredity and genetics | Biology of Heredity | Mendel's laws; monohybrid and dihybrid crosses; sex determination; sex linkage; probability | 4
+T Evolution and adaptation | Evidence of evolution | adaptation; social insects; Lamarck and Darwin; evidence | 2
+
+== Chemistry | chemistry | sciences | CHEMISTRY | CHE
+note: The syllabus has a common section, a section for Ghana, and one for Nigeria, Sierra Leone, The Gambia and Liberia.
+P 1 | objective | 60 | 50 | :50/50:50
+P 2 | theory | 120 | 100 | A:10/10:25:short ; B:3/4:75:long
+P 3 | practical | 120 | 50 | :3/3:50:practical
+T Introduction and scientific method | Scientific Methods | branches; scientific method; careers | 1
+T Structure of the atom | STRUCTURE OF THE ATOM | particles; atomic number and mass number; isotopes; electron configuration; quantum numbers | 3
+T Separation techniques | STANDARD SEPARATION | mixtures; filtration; distillation; chromatography; crystallisation; criteria for purity | 2
+T Periodic chemistry | PERIODIC CHEMISTRY | periodic law; trends; groups; transition elements | 3
+T Chemical bonds | CHEMICAL BONDS | ionic, covalent, dative and metallic bonds; intermolecular forces; shapes of molecules | 3
+T Stoichiometry and chemical reactions | STOICHIOMETRY AND CHEMICAL | formulae and equations; mole; laws of combination; concentration; dilution | 4
+T States of matter and gas laws | STATES OF MATTER | kinetic theory; Boyle's and Charles's laws; ideal gas equation; Graham's law; laboratory gases | 3
+T Energy changes | ENERGY AND ENERGY CHANGES | enthalpy; exothermic and endothermic reactions; energy profiles; bond energy | 2
+T Acids, bases and salts | ACIDS, BASES AND SALTS | definitions; properties; pH; salts; titration; indicators; hydrolysis | 4
+T Solubility | SOLUBILITY OF SUBTANCES | saturated solutions; solubility curves; calculations; hardness of water | 2
+T Rates and equilibrium | CHEMICAL KINETICS AND | rate of reaction; collision theory; reversible reactions; Le Chatelier's principle | 3
+T Redox reactions and electrolysis | REDOX REACTIONS | oxidation numbers; oxidising and reducing agents; cells; electrolysis; Faraday's laws; corrosion | 4
+T Chemistry of carbon compounds | CHEMISTRY OF CARBON | homologous series; alkanes; alkenes; alkynes; benzene; alkanols; alkanoic acids; esters; petroleum | 5
+T Industry and environment | CHEMISTRY, INDUSTRY AND THE | chemical industry; pollution; biotechnology | 1
+T Biochemistry and polymers | BASIC BIOCHEMISTRY AND | proteins; fats; carbohydrates; synthetic polymers | 2
+T Non-metals and their compounds | NON METALS AND THEIR | carbon; oxygen; hydrogen; water; halogens; nitrogen; sulphur | 3 | NG
+T Metals and their compounds | METALS AND THEIR COMPOUNDS | extraction; alloys; sodium; calcium; iron; aluminium; copper | 3 | NG
+T Practical: volumetric and qualitative analysis | QUALITATIVE ANALYSIS | titration; tests for ions and gases; observations and inferences | 1
+
+== Physics | physics | sciences | PHYSICS | PHY
+P 1 | objective | 75 | 50 | :50/50:50
+P 2 | theory | 90 | 60 | A:5/7:15:short ; B:3/5:45:long
+P 3 | practical | 165 | 50 | :2/3:50:practical
+T Quantities, units and measurement | Fundamental and derived | fundamental and derived quantities; dimensions; instruments; density | 2
+T Position, distance and displacement | Position, distance | coordinates; distance; displacement; direction; bearings | 1
+T Speed, velocity and acceleration | Rectilinear acceleration | speed; velocity-time graphs; equations of motion | 3
+T Projectiles and circular motion | Projectile motion | range; time of flight; centripetal force; satellites | 2
+T Scalars and vectors | Scalars and vectors | addition; resolution; resultant | 2
+T Equilibrium of forces | Equilibrium of forces | moments; couples; centre of gravity; stability | 2
+T Fluids at rest and friction | Fluid at rest | friction; pressure; upthrust; flotation; viscosity; surface tension | 2
+T Simple harmonic motion | Simple harmonic motion | period; frequency; energy; resonance | 1
+T Newton's laws and momentum | laws of motion | inertia; force; momentum; impulse; collisions | 3
+T Work, energy, power and machines | Work, Energy and Power | potential and kinetic energy; conservation; power; machines; efficiency | 3
+T Elastic properties of solids | Elastic Properties of solid | Hooke's law; Young modulus; energy stored in a spring | 1
+T Temperature and expansion | Thermal expansion | thermometers; temperature scales; expansion | 2
+T Heat transfer and heat capacity | Measurement of heat energy | conduction; convection; radiation; specific heat capacity; latent heat; evaporation; humidity | 3
+T Gas laws | The gas laws | Boyle's law; Charles's law; pressure law; general gas equation | 2
+T Waves | Production and propagation of waves | wave types; wavelength; frequency; wave equation; interference; diffraction | 3
+T Light: reflection and refraction | Refraction of light at plane surfaces | mirrors; refractive index; total internal reflection; lenses; dispersion | 4
+T Optical instruments | Application of lenses in optical | eye; camera; microscope; telescope; eye defects | 1
+T Sound | Sound Waves | speed; echoes; pitch; loudness; strings and pipes | 2
+T Electromagnetic waves | Electromagnetic waves | spectrum; sources; uses | 1
+T Gravitational field | Gravitational field | g; law of gravitation; potential; escape velocity | 1
+T Electrostatics and capacitors | Electric Field | charges; Coulomb's law; field and potential; capacitance | 2
+T Current electricity | Electric circuit | Ohm's law; resistance; series and parallel; cells; potentiometer; shunts and multipliers | 4
+T Electrical energy and power | Electric energy and power | heating effect; cost of electricity; fuses | 2
+T Magnetic field and electromagnetism | Magnetic field | magnets; earth's field; force on a conductor; motors | 2
+T Electromagnetic induction and transformers | Electromagnetic induction | Faraday's and Lenz's laws; generators; transformers; power transmission | 2
+T Simple a.c. circuits | Simple a.c. circuits | peak and r.m.s. values; reactance; impedance; resonance | 1
+T Conduction in solids, liquids and gases | Electrical Conduction through | semiconductors; diodes; electrolysis; discharge through gases | 1
+T Atomic physics | Structure of the atom | models; energy levels; photoelectric effect; X-rays | 2
+T Nuclear physics | Structure of the nucleus | radioactivity; half-life; fission; fusion; uses and dangers | 2
+T Wave-particle duality and modern devices | Wave-particle paradox | electron diffraction; de Broglie; fibre optics; lasers | 1
+
+== Agricultural Science | agricultural-science | sciences | AGRICULTURAL SCIENCE | AGR
+P 1 | objective | 50 | 50 | :50/50:50
+P 2 | theory | 130 | 90 | :5/6:90:essay
+P 3 | practical | 90 | 60 | :4/4:60:practical
+T Agriculture and its problems | Meaning and importance of agriculture | importance; branches; problems; subsistence and commercial agriculture | 2
+T Government, NGOs and agricultural laws | Agricultural laws and reforms | roles of government; NGOs; land tenure; land use laws | 2
+T Land and ecology | Land and its uses | farm ecosystem; uses of land; climatic, biotic and edaphic factors; agro-allied industries | 2
+T Rocks and soil | Soil formation and profile development | rock types; weathering; soil profile; soil types; texture and structure; pH | 4
+T Plant nutrients | Plant nutrients and nutrient cycle | macro and micro nutrients; nitrogen, carbon and phosphorus cycles; fertilizers; organic farming | 3
+T Irrigation, drainage and pollution | Irrigation | types; importance; problems; drainage systems; land pollution | 2
+T Farm tools and machinery | Farm machinery and implements | simple tools; tractors; ploughs; harrows; planters; maintenance | 3
+T Mechanisation, farm power and surveying | Farm surveying | mechanised operations; sources of power; survey equipment; farm planning; farmstead | 2
+T Crop classification and husbandry | Husbandry of selected crops | uses; life cycle; cereals; legumes; roots and tubers; cocoa; oil palm | 4
+T Pasture and forage crops | Pasture and forage crops | grasses; legumes; establishment; management | 1
+T Crop improvement | Crop improvement | aims; introduction; selection; breeding; Mendel's laws | 2
+T Forestry and ornamental plants | Forest management | regulations; afforestation; agro-forestry; ornamental plants | 2
+T Crop diseases, pests and weeds | Diseases of crops | causal organisms; symptoms; insect pests; weeds; control | 4
+T Farm animals: types, anatomy and physiology | Types and classification of farm animals | breeds; ruminants; body systems; digestion | 3
+T Animal reproduction and improvement | Animal reproduction | hormones; oestrus; gestation; egg formation; selection; artificial insemination | 3
+T Animal nutrition and management | Animal nutrition | feed nutrients; rations; malnutrition; livestock management; rangeland | 3
+T Animal health | Animal health management | viruses, bacteria, fungi and protozoa; parasites; prevention and control | 3
+T Aquaculture and bee keeping | Aquaculture | fish ponds; fishing tools; bees; hives; precautions | 2
+T Agricultural economics | Principles of demand | factors of production; demand; supply; price support; subsidies; farm manager | 3
+T Farm finance, records and marketing | Farm records and accounts | credit; records; accounts; marketing; insurance | 2
+T Agricultural extension | Agricultural extension | methods; agents; problems | 1
+
+== Animal Husbandry | animal-husbandry | sciences | ANIMAL HUSBANDRY (ALT B) | AHU
+note: Alternative B is for Nigeria. Ghana has its own Alternative A, with a longer objective paper.
+P 1 | objective | 40 | 40 | :40/40:40
+P 2 | theory | 120 | 80 | :4/6:80:essay
+P 3 | practical | 90 | 60 | :4/4:60:practical
+T Classification of farm animals | Classification of farm animals | uses; habitat; stomach type; breeds | 2
+T Internal organs and body systems | Body systems and their functions in | digestive, circulatory, respiratory and nervous systems | 3
+T Reproduction in farm animals | Reproduction in farm animals | terms; mammals; poultry; hormones; pregnant animals | 3
+T Livestock management | Management practices of livestock | systems; housing; feeding; sanitation; routine practices | 3
+T Animal nutrition and feeds | Animal feeds and feeding | nutrients; feedstuffs; rations; formulation | 3
+T Pasture and range management | Pasture management | grasses and legumes; rotational grazing; hay and silage; range improvement | 2
+T Animal improvement | Animal improvement | introduction; selection; breeding; artificial insemination | 2
+T Animal diseases | Farm animal diseases and | causes; symptoms; prevention; predisposing factors | 3
+T Parasites and pests | Livestock parasites and pests | endoparasites; ectoparasites; life cycles; control | 2
+
+== Fisheries | fisheries | sciences | FISHERIES (ALT A) | FIS
+note: The supplied syllabus is Alternative A.
+P 1 | objective | 60 | 50 | :50/50:50
+P 2 | theory | 120 | 80 | :4/6:80:essay
+P 3 | practical | 120 | 60 | :3/3:60:practical
+T Introduction to fisheries | Fisheries and | meaning; types; importance; fishery resources
+T Fish landing sites | Fish landing | types; facilities; sanitation
+T Fishing gear, craft and methods | Fishing gear and craft | nets; hooks; traps; boats; harmful methods
+T Fish structure and classification | Identification and | body forms; fins; external and internal features
+T Life processes in fish | Life processes in | movement; feeding; gas exchange; reproduction; growth
+T Fish ecology and genetics | Fish ecology | environmental factors; pollution; inheritance
+T Aquaculture and fish ponds | Introduction to aquaculture | ponds; stocking; feeding; fertilising; aquaria
+T Fish diseases | Fish diseases | causes; signs; control
+T Fish processing and preservation | Fish processing | smoking; drying; salting; freezing; spoilage; packaging
+T Fisheries management and policy | Fishery policies | stock control; law of the sea; regulations
+T Business of fisheries | Fish marketing | marketing; value chain; careers
+
+== Forestry | forestry | sciences | FORESTRY | FOR
+P 1 | objective | 60 | 50 | :50/50:50
+P 2 | theory | 120 | 80 | :4/6:80:essay
+P 3 | practical | 120 | 60 | :4/4:60:practical
+T Introduction to forest ecology | Concept of forest | forest ecosystem; functions; terms
+T Vegetation and forest types | Ecological Zones | vegetation zones; rainforest; savanna; mangrove
+T Wildlife | Wildlife Management | importance; reserves; endangered species
+T Trees and their parts | Identification of Trees | leaf; stem; bark; wood tissues; common species
+T Forest reserves and protection | Management of Forest | estates; protective measures; laws
+T Deforestation and reforestation | Deforestation | causes; effects; control; regeneration; invasive species
+T Plantations and nurseries | Nursery Establishment | sites; seedlings; planting; tending; costs
+T Forest mensuration | Forest Mensuration | diameter; height; volume; enumeration
+T Harvesting forest products | Harvesting of Timber | felling; log marks; non-timber products; wildlife
+T Marketing and forest industries | Forest Industries | agencies; timber industries; careers
+T Forest policy, rights and land tenure | Land Tenure Systems | training; rights; stakeholders; tenure
+T Income-generating ventures | Beekeeping | bee keeping; snails and grasscutters; mushrooms
+
+== Health Education | health-education | sciences | HEALTH EDUCATION OR HEALTH SCIENCE | HED
+P 1 | objective | 60 | 50 | :50/50:50
+P 2 | theory | 60 | 70 | A:6/6:30:short ; B:2/3:40:essay
+P 3 | practical | 105 | 80 | :4/4:80:practical
+T Meaning and settings of health education | Meaning and setting for health Education | definition; settings; health promotion
+T Cells, tissues and sense organs | Cells and tissues of Human Body | cells; tissues; eye; ear; skin | 2
+T Systems of the body | Systems of the Body | skeletal; circulatory; digestive; excretory; respiratory; nervous; endocrine | 4
+T Posture | Posture and Postural Defects | good posture; defects; correction
+T Personal and dental health | Personal hygiene | hygiene; exercise; rest; teeth; screening | 2
+T Community and school health | Community health services | services; providers; school health programme | 2
+T Family health, ageing and vital statistics | Epidemiology and vital statistics | family health; ageing; birth and death rates
+T Environmental health | Waste disposal | housing; water; sewage; refuse; pollution; vectors | 3
+T Nutrition | Balanced/adequate diets | nutrients; deficiency; groups with special needs; food hygiene | 3
+T Safety and first aid | Meaning/aims and principles of first aid | principles; kit; emergencies; disasters | 3
+T Drugs, alcohol and tobacco | Drug Education | terms; classes; effects; prevention | 2
+T Diseases | Communicable diseases | agents; spread; prevention; non-communicable diseases | 3
+T Reproduction and family life | Human Reproduction | organs; pregnancy; family planning; population education | 2
+T Emotional and mental health | Mental health | personality; adjustment; promotion
+T Consumer health | Consumer health products and services | products; quackery; insurance; laws
+
+== Computer Studies | computer-studies | sciences | COMPUTER STUDIES | CMP
+P 1 | objective | 60 | 25 | :50/50:25
+P 2 | theory | 60 | 30 | :3/5:30:essay
+P 3 | practical | 120 | 45 | :3/3:45:practical
+T Computer evolution | COMPUTER EVOLUTION | early devices; mechanical devices; generations of computers | 2
+T Fundamentals of computing | FUNDAMENTALS OF | parts of a computer system; data and information; types of computer | 2
+T Computer ethics and safety | Preventive measures | safe use; ergonomics; legal issues | 1
+T Input, output, storage and logic | Input devices | devices; memory; units of storage; logic gates; number bases | 4
+T System and application software | System Software | operating systems; utilities; application packages | 2
+T Word processing, spreadsheets and databases | Word Processing | features; formulas; cell references; fields and records; graphics; presentations | 3
+T Computer files | MANAGING COMPUTER FILES | file terms; organisation; access; security | 2
+T Computer data and basic operations | BASIC COMPUTER OPERATIONS | booting; registers; address; machine cycle | 1
+T ICT, networks and the internet | Networking | communication systems; internet; e-mail; topologies; cables; web | 3
+T Programming and problem solving | Programming | algorithms; flowcharts; BASIC; language levels; systems development | 4
+
+== Data Processing | data-processing | sciences | DATA PROCESSING | DAT
+P 1 | objective | 60 | 40 | :40/40:40
+P 2 | theory | 60 | 30 | A:3/4:30:essay
+P 3 | practical | 60 | 40 | B:2/2:40:practical
+T History and classification of computers | History of Computers | devices; generations; types | 2
+T Data and information | Data and Information | definitions; differences; sources; qualities | 2
+T ICT applications | Application of ICT in | uses; fields; impact | 1
+T Computer components | Components of | hardware; software; input; output; storage | 2
+T Information processing and transmission | Process of Information | processing cycle; transmission; media | 2
+T Networking and the internet | Networking | network types; topologies; internet services | 3
+T Operating systems | Operating System | functions; examples; types | 2
+T Word processing and spreadsheets | Word Processing | features; formulas; charts | 3
+T Database management | Database Management | terms; forms of database; keys | 3
+T Presentation, web and graphics packages | Presentation Package | uses; examples; features | 2
+T Computer maintenance and safety | Maintenance of | hardware and software maintenance; safety measures | 1
+T Computer ethics, careers and viruses | Computer Virus | ethics; careers; sources of viruses; protection | 2
+T Relational model and file organisation | Relational Model | tables; keys; relationships; serial, sequential and indexed files | 3
+T Database security, parallel and distributed databases | Database Security | access control; encryption; architectures | 2

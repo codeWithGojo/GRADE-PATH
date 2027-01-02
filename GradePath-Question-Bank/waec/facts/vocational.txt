@@ -1,0 +1,865 @@
+== french
+@ Comprehension
+? Lisez : « Awa se lève à six heures. Elle prend une douche, puis elle va à l'école à pied. » Comment Awa va-t-elle à l'école ? | à pied | en voiture; en bus; à vélo | Le texte dit : « elle va à l'école à pied ».
+? Lisez : « Kofi n'est pas venu en classe parce qu'il était malade. » Pourquoi Kofi était-il absent ? | Il était malade. | Il était en voyage.; Il était fatigué du sport.; Il avait oublié. | « Parce qu'il était malade » donne la raison.
+? Le contraire de « facile » est | difficile | simple; rapide; petit | Ce qui n'est pas facile est difficile.
+? Une personne qui vend du pain est | un boulanger | un boucher; un pharmacien; un facteur | Le boulanger fait et vend le pain. Le boucher vend la viande.
+@ Verbs, moods and tenses
+? Complétez : Hier, nous ... au marché. | sommes allés | allons; irons; avons allé | « Hier » demande le passé composé, et « aller » se conjugue avec être.
+? Complétez : Demain, je ... mon oncle. | verrai | ai vu; voyais; vois hier | « Demain » demande le futur. Le futur de voir est je verrai.
+? Complétez : Il faut que tu ... tes devoirs. | fasses | fais; feras; faisais | « Il faut que » est suivi du subjonctif.
+? Complétez : Quand j'étais petit, je ... au football chaque jour. | jouais | jouerai; joue; ai joué demain | Une habitude dans le passé se met à l'imparfait.
+? Complétez : Si j'avais de l'argent, j'... une maison. | achèterais | achète; achèterai; ai acheté | Si + imparfait est suivi du conditionnel présent.
+? Complétez : Vous ... très gentils. | êtes | avez; sont; sommes | Le verbe être à la deuxième personne du pluriel est « êtes ».
+? Complétez : Elles ... leurs amies au cinéma hier soir. | ont vu | voient; verront; sont vu | Voir se conjugue avec avoir au passé composé.
+@ Structure and usage
+? Complétez : Je vais ... marché. | au | à le; à la; aux | À + le devient au.
+? Complétez : C'est une ... maison. | belle | beau; bel; beaux | Maison est féminin singulier, donc belle.
+? Complétez : Je ne mange ... de viande. | pas | point le; rien; personne | La négation simple est ne ... pas.
+? Complétez : Le livre ... je lis est intéressant. | que | qui; dont; où | Que remplace le complément d'objet direct.
+? Complétez : Voici mon frère et ... femme. | sa | son; ses; leur | Femme est féminin singulier et le possesseur est « il », donc sa.
+? Remplacez : « Je parle à Marie. » | Je lui parle. | Je la parle.; Je le parle.; Je leur parle. | Parler à quelqu'un prend le pronom indirect lui.
+? Complétez : Elle est plus grande ... son frère. | que | de; comme; à | Le comparatif est plus ... que.
+? Complétez : Il habite ... Nigeria. | au | en; à; dans la | Nigeria est masculin, donc au. On dit en France.
+@ Standard expressions
+? « J'ai faim » veut dire que je veux | manger | dormir; boire; partir | Avoir faim veut dire avoir besoin de manger. Avoir soif, c'est vouloir boire.
+? Quand il fait froid, on dit : « J'ai ... » | froid | froide; du froid; été froid | L'expression est avoir froid.
+? Complétez : Elle a ... de dormir. | envie | faim; soif; raison | Avoir envie de veut dire vouloir.
+? Pour souhaiter un bon repas, on dit | Bon appétit ! | Bon voyage !; Bonne nuit !; Bon courage ! | Bon appétit se dit avant de manger.
+
+== applied-electricity
+@ Direct current circuit theory
+Kirchhoff's current law = the statement that the sum of currents entering a junction equals the sum leaving it
+Kirchhoff's voltage law = the statement that the sum of the e.m.f.s in a closed loop equals the sum of the voltage drops
+electric power = the rate at which electrical energy is used
+* units used in electrical work | ohm; volt; ampere; watt | newton; pascal; lumen of sound
+@ Magnetic field and electromagnetism
+magnetic flux = the total number of magnetic lines passing through a surface
+electromagnet = a coil with an iron core that is magnetic only while current flows
+? The direction of force on a current-carrying conductor in a field is found by | Fleming's left-hand rule | Fleming's right-hand rule; Ohm's law; Lenz's law | The left-hand rule is for motors and the right-hand rule for generators.
+@ Measuring instruments
+multiplier = the high resistance in series that turns a galvanometer into a voltmeter
+megger = the instrument that measures insulation resistance
+* features of a moving-coil meter | linear scale; high sensitivity; reads d.c. only without a rectifier | square-law scale; reads a.c. directly; has no magnet
+@ Digital electronics
+NAND gate = the gate whose output is 0 only when all its inputs are 1
+XOR gate = the gate whose output is 1 only when its two inputs differ
+? The binary number 1011 in base ten is | 11 | 9; 13; 1011 | 8 + 0 + 2 + 1 = 11.
+@ Alternating current circuits
+power factor = the cosine of the angle between voltage and current
+inductive reactance = the opposition of a coil to alternating current
+? In a purely capacitive circuit, current | leads the voltage by 90° | lags the voltage by 90°; is in phase with the voltage; is zero | A capacitor must be charging before voltage builds up, so current leads.
+@ Transformers
+step-up transformer = a device whose secondary has more turns than its primary
+* ways of reducing transformer losses | laminated core; thick copper windings; soft iron or silicon steel core | solid core; thin windings; wooden core
+@ Power supply
+rectification = the changing of alternating current to direct current
+smoothing = the removal of ripple from rectified current with a capacitor
+Zener diode = the diode used to keep an output voltage steady
+@ Electrical machines
+commutator = the split ring that reverses the current in the coil of a d.c. motor
+armature = the rotating coil of a d.c. machine
+starter = the device that limits the current when a motor is switched on
+* types of d.c. motor | series; shunt; compound | squirrel cage; synchronous; slip ring
+@ Energy supply, transmission and distribution
+substation = the place where voltage is stepped up or down and lines are switched
+? Electricity is sent over long distances at high voltage in order to | reduce power loss in the lines | increase the current; heat the cables; use thicker wires | For the same power, a high voltage means a small current, and loss is I²R.
+* sources used to generate electricity | water; gas; coal; sunlight | sand; clay; timber glue
+@ Electrical wiring
+earthing = joining the metal parts of an appliance to the ground for safety
+conduit = the pipe through which cables are drawn
+circuit breaker = the switch that opens by itself when current is too high
+* tests on a completed installation | continuity; insulation resistance; polarity; earth | slump; tensile; hardness
+@ Electron emission and semiconductors
+transistor = the three-terminal semiconductor used to amplify or switch
+* terminals of a bipolar transistor | base; collector; emitter | anode; gate; source
+* methods of electron emission | thermionic; photoelectric; field; secondary | gravitational; chemical; magnetic
+@ Communication
+modulation = putting an information signal on a high-frequency carrier
+demodulation = recovering the information signal from the carrier
+@ Repair of appliances
+? The first safety step before repairing an appliance is to | disconnect it from the supply | wet the hands; remove the earth wire; replace the fuse with wire | No part should be live while it is being worked on.
+
+== radio-television-electronics
+@ Workshop safety
+* safety practices in an electronics workshop | switching off before repair; insulated tools; rubber mats; one hand behind the back on high voltage | wet hands; bare cables; smoking near solvents
+@ Basic electricity
+resistor = the component that limits current
+capacitor = the component that stores charge
+? Four colour bands of brown, black, red and gold give a resistor of | 1 kΩ, 5% | 100 Ω, 10%; 10 kΩ, 5%; 1 MΩ, 1% | Brown 1, black 0, red ×100 gives 1,000 Ω, and gold is 5%.
+* electrical conductors | copper; aluminium; silver; brass | rubber; mica; glass
+@ Tools and instruments
+oscilloscope = the instrument that shows the shape of a waveform
+signal generator = the instrument that supplies test signals of known frequency
+? A multimeter does not directly measure | light intensity in lumens | voltage; current; resistance | A basic multimeter reads volts, amps and ohms.
+@ Electronic devices and circuits
+amplifier = the circuit that increases the strength of a signal
+oscillator = the circuit that produces a repeating waveform from a d.c. supply
+negative feedback = returning part of the output to the input so as to oppose it
+* stages of a power supply unit | transformer; rectifier; filter; regulator | mixer; antenna; loudspeaker
+@ Communication systems
+transducer = a device that changes one form of energy into another
+sensitivity = the ability of a receiver to pick up weak signals
+selectivity = the ability of a receiver to separate stations of near frequencies
+? The intermediate frequency of most AM radio receivers is | 455 kHz | 50 Hz; 10.7 kHz; 100 MHz | Superhet AM sets change every station to about 455 kHz. FM sets use 10.7 MHz.
+@ Television
+? The three primary colours used in colour television are | red, green and blue | red, yellow and blue; green, orange and violet; black, white and red | All other colours come from mixing these three lights.
+? The colour television system used in Nigeria is | PAL | NTSC; SECAM; MESECAM | PAL was adopted in Nigeria. NTSC began in the United States and SECAM in France.
+@ Workshop practice and repair
+dry joint = a poorly soldered connection that does not conduct well
+flux = the substance that cleans metal while soldering
+desoldering = removing solder to take out a component
+@ Entrepreneurship
+* ways of keeping customers | honest pricing; good service; keeping promises; guarantee | rudeness; delay; hidden faults
+
+== gsm-phones
+@ Mobile phones and service providers
+SIM = the card that identifies a subscriber on a network
+IMEI = the unique number that identifies a phone
+? The code that shows a phone's IMEI on most handsets is | *#06# | *123#; 112; *555# | Dialling *#06# displays the 15-digit number.
+* mobile network operators in Nigeria | MTN; Glo; Airtel | NEPA; NIPOST; NTA
+@ Computer and internet basics
+download = copying a file from the internet to a device
+* uses of the internet to a phone repairer | finding firmware; schematic diagrams; buying parts; learning | charging batteries; soldering joints; cleaning boards
+@ Phone hardware and software
+firmware = the permanent software that runs a phone's hardware
+touch screen = the display that takes commands from a finger
+? The part of a phone that turns electrical signals into vibration for silent alerts is the | vibrator motor | ringer; microphone; antenna switch | A small motor with an off-centre weight shakes the phone.
+* phone operating systems | Android; iOS; Symbian | Excel; CorelDRAW; Oracle
+@ Electronic components
+integrated circuit = many components made on one small chip
+inductor = the coil that stores energy in a magnetic field
+@ Maintenance and tools
+hot air gun = the tool that melts solder on surface-mounted parts
+multimeter = the instrument that measures voltage, current and resistance
+* preventive care of phones | screen guard; pouch; keeping away from water; right charger | dropping; overcharging daily; opening without tools
+@ Common problems and fault finding
+flashing = reinstalling the firmware of a phone
+hard reset = returning a phone to its factory settings
+* possible causes of a phone not charging | faulty charging port; bad charger; weak battery; broken track | full memory; low volume; wrong ringtone
+* software faults | hanging; restarting by itself; stuck on logo | cracked screen; broken port; loose battery contact
+@ Managing a repair workshop
+job card = the record of a customer's phone, its fault and the work done
+* records a repair workshop should keep | job cards; receipts; stock of parts; expenses | customers' passwords for sale; private photos; rumours
+
+== auto-mechanics
+@ Vehicle layout
+chassis = the frame that carries the main parts of a vehicle
+* drive arrangements | front-wheel drive; rear-wheel drive; four-wheel drive | side-wheel drive; top drive; belt-wheel drive
+@ The engine
+piston = the part that moves up and down in the cylinder
+crankshaft = the part that changes up-and-down motion into rotation
+flywheel = the heavy wheel that keeps an engine running smoothly between power strokes
+camshaft = the shaft that opens the valves
+compression ratio = the total cylinder volume divided by the clearance volume
+? The correct order of strokes in a four-stroke engine is | induction, compression, power, exhaust | compression, induction, exhaust, power; power, induction, compression, exhaust; induction, power, compression, exhaust | The charge is drawn in, squeezed, burnt and pushed out.
+? In a diesel engine the fuel is ignited by | the heat of compressed air | a spark plug; a distributor; a glowing wire at all times | Air is compressed about 16 to 22 times and becomes hot enough to burn the injected fuel.
+@ Fuel and exhaust systems
+carburettor = the device that mixes petrol with air
+silencer = the part that reduces the noise of exhaust gases
+injector = the device that sprays fuel in fine drops
+* parts of a petrol fuel system | tank; fuel pump; filter; carburettor or injectors | radiator; dynamo; clutch plate
+@ Lubrication and cooling
+thermostat = the valve that controls the flow of coolant by temperature
+radiator = the unit that cools the engine's water with air
+* functions of engine oil | reducing friction; cooling; cleaning; sealing | igniting fuel; charging the battery; turning wheels
+* causes of engine overheating | low coolant; broken fan belt; blocked radiator; stuck thermostat | full radiator; clean oil; new belt
+@ Transmission
+clutch = the unit that joins or separates the engine and the gearbox
+differential = the gear set that lets the driving wheels turn at different speeds
+propeller shaft = the tube that carries drive from the gearbox to the rear axle
+* causes of clutch slip | worn lining; oil on the lining; weak springs; no free play | new lining; dry plate; strong springs
+@ Wheels, tyres and brakes
+wheel balancing = adding small weights so that a wheel turns without vibration
+master cylinder = the part that changes pedal force into hydraulic pressure
+bleeding of brakes = removing air from the hydraulic system
+* advantages of disc brakes | better cooling; easy pad change; less fade | need more pedal force without a servo; dirtier; dearer
+@ Steering and suspension
+shock absorber = the unit that dampens the bouncing of springs
+camber = the tilt of a wheel from the vertical seen from the front
+toe-in = the setting in which front wheels are closer together at the front than at the back
+* types of suspension spring | leaf; coil; torsion bar; air | clock; hair; mattress
+@ Electrical systems
+alternator = the unit that charges the battery while the engine runs
+ignition coil = the unit that raises battery voltage to thousands of volts
+* parts of the coil ignition system | battery; ignition coil; distributor; spark plug | injector pump; radiator; clutch
+@ Electronics and air conditioning
+electronic control unit = the computer that manages the engine's fuel and spark
+* parts of a car air conditioner | compressor; condenser; evaporator; receiver-drier | carburettor; gearbox; alternator
+@ Safe motoring
+defensive driving = driving in a way that expects the mistakes of others
+* causes of road accidents | speeding; worn tyres; alcohol; bad brakes | seat belts; rest; good lights
+
+== auto-electrical-work
+@ Battery
+electrolyte of a lead-acid battery = dilute sulphuric acid
+hydrometer = the instrument that measures the specific gravity of battery acid
+ampere-hour = the unit of battery capacity
+* battery maintenance practices | topping up with distilled water; cleaning terminals; greasing terminals; keeping it charged | adding tap water; shorting terminals; tilting it
+@ Starting system
+solenoid switch = the heavy switch that sends battery current to the starter
+starter motor = the unit that turns the engine to start it
+* causes of a starter that does not turn | flat battery; loose terminals; faulty solenoid; worn brushes | full fuel tank; new battery; clean terminals
+@ Ignition system
+distributor = the unit that sends high voltage to each spark plug in turn
+contact breaker = the switch that opens and closes the primary circuit
+firing order = the sequence in which the cylinders give power
+? A common firing order for a four-cylinder engine is | 1-3-4-2 | 1-2-3-4; 4-4-2-1; 1-4-2-2 | It spreads the power strokes evenly and balances the crankshaft.
+@ Charging system
+voltage regulator = the unit that keeps charging voltage within limits
+rotor = the turning magnet of an alternator
+? In an alternator, a.c. is changed to d.c. by | diodes | brushes; the rotor; the pulley | A pack of diodes rectifies the output of the stator.
+@ Lighting system
+dipped beam = the head lamp setting that avoids dazzling others
+* vehicle lamps | head lamp; brake lamp; reverse lamp; side lamp | street lamp; miner's lamp; pressure lamp
+@ Auxiliary system
+relay = the switch worked by a small current to control a large one
+* auxiliary units of a vehicle | horn; wipers; fuel gauge; indicators | piston; crankshaft; gearbox
+
+== auto-body-repairs
+@ Safety
+* protective wear in a body shop | goggles; nose mask; gloves; overalls | sandals; loose tie; earrings
+@ Tools and equipment
+dolly = the metal block held behind a panel while hammering
+air compressor = the machine that supplies air under pressure to a spray gun
+@ Materials
+body filler = the paste used to fill dents
+abrasive = the material used to rub down a surface
+thinner = the liquid that makes paint flow for spraying
+primer = the first coat that helps paint to stick
+@ Metals and heat treatment
+annealing = heating a metal and cooling it slowly to soften it
+quenching = cooling hot metal rapidly in water or oil
+tempering = reheating hardened steel to reduce brittleness
+* non-ferrous metals | aluminium; copper; zinc; lead | mild steel; cast iron; high-carbon steel
+@ Oxy-acetylene welding
+neutral flame = the flame with equal volumes of oxygen and acetylene
+carburizing flame = the flame with excess acetylene
+oxidizing flame = the flame with excess oxygen
+? The usual colour of an acetylene cylinder is | maroon | black; green; white | Acetylene is marked maroon and oxygen black in the British system.
+@ Body repair
+planishing = smoothing metal by light hammering
+panel beating = shaping sheet metal back to its form
+* minor body damage | small dent; scratch; stone chip | bent chassis; crushed pillar; twisted frame
+@ Spray painting
+masking = covering parts that should not be painted
+orange peel = the rough finish like the skin of a fruit
+runs = the paint defect caused by applying too much at once
+* steps in preparing a surface for painting | cleaning; sanding; filling; priming | waxing; polishing; wetting with oil
+@ The workshop
+* factors in locating a body workshop | power supply; space; access road; distance from homes | sea view; quiet library; school next door
+
+== auto-parts-merchandising
+@ Shop safety
+* fire-fighting items in a parts shop | sand bucket; extinguisher; fire blanket | petrol can; rags with oil; matches
+@ Engine, transmission and vehicle parts
+gasket = the material that seals the joint between two engine parts
+piston ring = the ring that seals the gap between piston and cylinder
+brake pad = the friction part pressed on a disc
+* engine parts | piston; connecting rod; valve; crankshaft | wiper blade; side mirror; door handle
+* clutch parts | pressure plate; clutch plate; release bearing | tie rod; brake shoe; radiator cap
+@ Cooling, lubrication and electrical parts
+oil filter = the part that removes dirt from engine oil
+fan belt = the band that drives the fan and alternator
+* parts of the cooling system | radiator; water pump; thermostat; hose | distributor; silencer; clutch
+@ Tools, test equipment and accessories
+torque wrench = the tool that tightens bolts to a set force
+feeler gauge = the tool for measuring small gaps
+* vehicle accessories | floor mat; seat cover; car radio | piston; gearbox; crankshaft
+@ Storage, catalogues and stock
+parts catalogue = the book that lists parts with their numbers and pictures
+part number = the code that identifies an item exactly
+inventory = the list of goods in stock
+* factors in storing auto parts | dry store; labelled shelves; heavy items low; security | damp floor; no labels; open roof
+@ Sales, invoicing and records
+credit sale = giving goods now for payment later
+sales forecast = the estimate of what will be sold in a coming period
+* details on a sales invoice | date; quantity; unit price; total | buyer's religion; weather; shop colour
+@ Marketing and entrepreneurship
+warranty = the maker's promise to repair or replace a faulty part
+? The body that sets product standards in Nigeria is | SON | NDLEA; FRSC; NUC | The Standards Organisation of Nigeria checks the quality of goods, including spare parts.
+
+== building-construction
+@ Introduction and safety
+building code = the set of legal rules for safe construction
+* professionals in the building team | architect; structural engineer; quantity surveyor; builder | pharmacist; journalist; pilot
+* protective wear on site | helmet; boots; gloves; reflective vest | slippers; tie; necklace
+@ Tools and site work
+setting out = marking the position of a building on the ground
+spirit level = the tool that checks horizontal and vertical surfaces
+profile board = the board with nails that marks foundation widths
+hoarding = the temporary fence round a building site
+* reasons for clearing a site | removing vegetable soil; easy movement; true levels; removing roots | adding weeds; hiding holes; wasting time
+? The 3-4-5 method in setting out gives a | right angle | circle; slope; parallel curve | A triangle with sides 3, 4 and 5 has a right angle by Pythagoras' theorem.
+@ Building drawing
+floor plan = the view of a building cut horizontally above the sill
+elevation = the view of a face of a building
+section = the view of a building cut vertically
+@ Excavation and foundations
+strip foundation = a continuous band of concrete under walls
+raft foundation = a slab under the whole building used on weak soil
+pile foundation = long columns driven down to firm ground
+timbering = supporting the sides of a trench with boards and struts
+* functions of a foundation | spreading the load; preventing settlement; anchoring the building; giving a level base | letting in damp; adding colour; lighting rooms
+@ Floors
+hardcore = the broken stone placed under a concrete floor
+screed = the thin layer that levels a floor for its finish
+* materials for floor finish | terrazzo; tiles; vinyl; timber | roofing felt; window glass; rebar
+@ Concrete
+slump test = the test for the workability of fresh concrete
+curing = keeping new concrete moist while it hardens
+reinforced concrete = concrete with steel bars to resist tension
+aggregate = the sand and stones in a mix
+* methods of curing concrete | ponding; wet sacks; polythene sheets; sprinkling | painting at once; heating with fire; loading early
+* materials in concrete | cement; sand; gravel; water | clay; sawdust; oil
+@ Walls, doors and windows
+damp-proof course = the layer that stops moisture from rising in a wall
+lintel = the beam over a door or window opening
+English bond = the brick pattern of alternate courses of headers and stretchers
+stretcher = a brick laid with its long face showing
+@ Staircases and roofs
+riser = the vertical face of a step
+going = the horizontal depth of a step
+handrail = the rail that people hold on a stair
+truss = the triangular frame that supports a roof
+* roof covering materials | aluminium sheets; tiles; slates; asbestos-free sheets | mortar; terrazzo; plywood ceiling
+@ Plumbing and electrical installation
+trap = the bend that holds water to block sewer gas
+septic tank = the chamber where sewage is broken down by bacteria
+* sanitary appliances | wash basin; water closet; bath; urinal | lintel; joist; purlin
+@ Finishes and external work
+plastering = covering inside walls with a smooth layer
+rendering = covering outside walls with cement mortar
+pointing = finishing the joints of brickwork with mortar
+@ Business and contracts
+tender = an offer to do building work at a stated price
+bill of quantities = the document that lists items of work and their amounts
+
+== woodwork
+@ Workshop safety
+* safe practices with chisels | cutting away from the body; both hands behind the edge; keeping them sharp; clamping the work | holding work in the palm; using as a screwdriver; carrying edge up in a pocket
+@ Hand tools and machines
+tenon saw = the backed saw for cutting joints
+jack plane = the plane for removing wood quickly and flattening
+marking gauge = the tool that scribes a line parallel to an edge
+try square = the tool that tests right angles
+spokeshave = the tool that smooths curved edges
+* saws for cutting curves | coping saw; bow saw; pad saw; fret saw | rip saw; tenon saw; panel saw
+* boring tools | brace; hand drill; bradawl; auger | mallet; plane; gauge
+@ Timber
+seasoning = the controlled removal of moisture from wood
+conversion = the sawing of logs into boards
+shake = a split in wood along or across the rings
+knot = the mark where a branch grew from the trunk
+? Quarter sawing is preferred to plain sawing because it gives | less warping | more waste-free boards; faster cutting; cheaper timber | The growth rings meet the face nearly at right angles, so boards stay flat, though it wastes more wood.
+* West African hardwoods | iroko; mahogany; obeche; teak | pine; cedar of Lebanon; spruce
+* methods of seasoning timber | air seasoning; kiln seasoning | boiling in oil; painting; burying in cement
+@ Preservation and joints
+dovetail joint = the joint with fan-shaped tails and pins used in drawers
+mortise and tenon = the joint in which a tongue fits a rectangular hole
+creosote = the tar oil used to protect outdoor wood
+* wood preservatives | creosote; copper sulphate solution; solignum | sugar solution; vinegar; milk
+@ Abrasives, fittings and adhesives
+countersunk screw = a fastener whose head lies level with the surface
+hinge = the fitting on which a door turns
+* wood adhesives | PVA glue; animal glue; casein glue; epoxy resin | grease; candle wax; paraffin
+@ Boards and veneers
+plywood = a board of thin layers glued with grains crossing
+chipboard = a board of wood particles pressed with resin
+blockboard = a board with a core of solid strips between two sheets
+@ Design and drawing
+cutting list = the table of parts with their sizes
+* factors in designing a product | function; appearance; cost; material | designer's age; shop colour; day of the week
+@ Finishing, upholstery and turning
+French polish = the finish of shellac in methylated spirit
+face plate = the lathe part that holds bowls for turning
+webbing = the strips that support the seat of an upholstered chair
+* reasons for applying a finish | protection; beauty; easy cleaning; showing the grain | adding weight; hiding poor design; causing decay
+@ Entrepreneurship
+* sources of funds for a workshop | savings; bank loan; cooperative; family | gambling; theft; fake tender
+
+== welding-fabrication
+@ Workshop and safety
+* protective equipment for arc welding | face shield; leather gloves; apron; boots | sunglasses; cotton gloves; slippers
+? Looking at the arc without a shield causes | arc eye | deafness; asthma; rust | Ultraviolet light burns the surface of the eye.
+@ Metals
+ductility = the ability of a metal to be drawn into wire
+malleability = the ability of a metal to be beaten into sheets
+brittleness = the tendency of a metal to break without bending
+* ferrous metals | mild steel; cast iron; wrought iron; stainless steel | copper; aluminium; zinc
+@ Tools and equipment
+electrode = the rod that carries current to the arc
+chipping hammer = the tool that removes slag
+transformer welding set = the machine that lowers mains voltage and raises current for welding
+regulator = the fitting that lowers cylinder pressure to working pressure
+? Acetylene gas is made by adding water to | calcium carbide | calcium oxide; sodium chloride; copper sulphate | Calcium carbide and water give ethyne and calcium hydroxide.
+@ Welding methods and joints
+butt joint = the joint of two pieces edge to edge in one plane
+lap joint = the joint in which one piece lies over another
+tack weld = a short weld that holds parts in place
+slag = the crust left by the melted coating of an electrode
+porosity = small gas holes in a weld
+* welding defects | undercut; porosity; lack of fusion; slag inclusion | planishing; tempering; annealing
+@ Fasteners
+rivet = the headed pin that joins plates for good
+* temporary fasteners | bolt and nut; screw; stud | rivet; weld; solder
+@ Forging
+forging = shaping hot metal by hammering
+anvil = the heavy block on which hot metal is worked
+* forging operations | upsetting; drawing down; bending; punching | casting; sanding; painting
+@ Surface and edge preparation
+single-V preparation = bevelling both edges to form one groove
+* reasons for cleaning a joint before welding | strong bond; no porosity; better penetration | more slag; rust protection; slower cooling
+@ Business
+* costs of a fabrication job | materials; labour; power; transport | customer's income; rainfall; holidays
+
+== technical-drawing
+@ Lines, lettering and scales
+hidden detail line = the thin short-dashed line
+centre line = the thin chain line
+? A scale of 1:50 means that 1 cm on the drawing stands for | 50 cm | 5 cm; 500 cm; 1.5 cm | Each unit on paper stands for fifty of the same unit in reality.
+? A line 80 mm long drawn to a scale of 1:20 represents | 1.6 m | 4 mm; 16 m; 160 mm | 80 × 20 = 1,600 mm = 1.6 m.
+@ Angles, triangles and polygons
+regular polygon = a figure with equal sides and equal angles
+obtuse angle = an angle between 90° and 180°
+? Each interior angle of a regular hexagon is | 120° | 108°; 135°; 60° | (6 − 2) × 180° ÷ 6 = 120°.
+? An angle that can be constructed with compasses only is | 60° | 50°; 70°; 25° | Stepping the radius round an arc gives 60°.
+@ Circles, tangents and loci
+locus = the path of a point that moves under a rule
+ellipse = the path of a point whose distances from two fixed points have a constant sum
+cycloid = the path of a point on a circle that rolls along a straight line
+inscribed circle = the circle that touches all sides of a figure from inside
+@ Similar figures and areas
+similar figures = figures with the same shape but different sizes
+? If the sides of a square are doubled, its area becomes | four times as large | twice as large; three times as large; eight times as large | Area grows with the square of the side.
+@ Pictorial and orthographic drawing
+isometric drawing = the pictorial view with receding lines at 30° to the horizontal on both sides
+oblique drawing = the pictorial view with one face shown true and lines going back at 45°
+orthographic projection = the drawing of an object in separate flat views
+? In first-angle projection, the plan is drawn | below the front elevation | above the front elevation; to the left only; inside the elevation | The object lies between the viewer and the plane, so the plan falls below.
+@ Sections, auxiliary views and developments
+development = the flat shape that folds to make a solid
+true shape = the real outline of a sloping cut surface
+? The development of the curved surface of a cylinder is a | rectangle | circle; triangle; semicircle | Its sides are the height and the circumference.
+@ Symbols and conventions
+hatching = the thin sloping lines that show cut material
+@ Vector geometry
+bending moment = the sum of the moments of forces on one side of a beam section
+shearing force = the sum of the vertical forces on one side of a beam section
+@ Building drawing
+? On a floor plan, a door is usually shown with | an arc for its swing | a cross; a dotted square; a triangle | The arc shows the space the door needs to open.
+@ Mechanical drawing
+pitch of a screw = the distance between neighbouring threads
+assembly drawing = the drawing that shows parts put together
+* parts not usually hatched when cut lengthwise | bolts; shafts; keys; ribs | cylinder walls; pulleys' rims; housings
+
+== mining
+@ Introduction to mining
+mining = taking valuable minerals from the earth
+quarrying = taking stone from an open surface pit
+overburden = the waste material lying above a deposit
+gangue = the worthless material mixed with a mineral
+* minerals mined in Nigeria | coal; tin; limestone; gold | platinum on a large scale; mercury; amber
+@ Geology and rocks
+geology = the study of the earth, its rocks and their history
+mineral = a natural inorganic solid with a definite composition and crystal form
+magma = molten rock below the earth's surface
+lava = molten rock on the earth's surface
+* igneous rocks | granite; basalt; gabbro | limestone; marble; shale
+* physical properties used to identify minerals | hardness; streak; lustre; cleavage | price; age of miner; shape of the bag
+@ Mining methods
+prospecting = searching for signs of mineral deposits
+exploration = finding out the size and grade of a deposit
+longwall mining = the method that cuts a long face and lets the roof fall behind
+room-and-pillar mining = the method that leaves blocks of mineral to hold the roof
+* surface mining methods | open pit; quarrying; strip mining; placer mining | longwall; room and pillar; block caving
+@ Mining equipment and special mining
+conveyor belt = the moving band that carries ore
+* earth-moving machines | dragline; excavator; bulldozer; loader | microscope; pycnometer; lathe
+@ Mineral processing
+comminution = the reduction of ore to small sizes by crushing and grinding
+concentrate = the valuable product of processing
+tailings = the waste left after processing
+* concentration methods | froth flotation; gravity separation; magnetic separation | crushing; blasting; drilling
+@ Gemstones
+gemstone = a rare and beautiful mineral used in jewellery when cut
+carat = the unit of mass for precious stones, equal to 0.2 g
+* gemstones found in Nigeria | sapphire; tourmaline; topaz; aquamarine | jade mines; pearls from rivers; lapis mines
+? The hardest natural gemstone is | diamond | topaz; quartz; emerald | Diamond is 10 on Mohs' scale.
+@ Safety and environment
+silicosis = the lung disease caused by breathing rock dust
+reclamation = restoring mined land to useful condition
+* harmful effects of mining | deforestation; water pollution; dust; abandoned pits | cleaner rivers; richer topsoil; quieter villages
+
+== refrigeration-air-conditioning
+@ Safety and first aid
+? Liquid refrigerant on the skin causes | frostbite | rust; sunburn; a rash of insects | It boils at a very low temperature and freezes the flesh.
+@ Energy, matter and power
+enthalpy = the total heat content of a substance
+latent heat = heat that changes state without changing temperature
+sensible heat = heat that changes temperature without changing state
+@ Temperature and pressure
+gauge pressure = the pressure measured above that of the atmosphere
+? 20°C is equal to | 68°F | 36°F; 52°F; 100°F | F = 9/5 × 20 + 32 = 68.
+? −10°C in kelvin is about | 263 K | 283 K; 273 K; 10 K | K = °C + 273 = 263.
+@ Refrigeration cycle
+refrigeration = removing heat from a space to keep it colder than its surroundings
+? The correct order in the vapour compression cycle is | compression, condensation, expansion, evaporation | evaporation, expansion, condensation, compression; condensation, compression, evaporation, expansion; expansion, compression, condensation, evaporation | Vapour is compressed, gives out heat in the condenser, loses pressure and then takes in heat in the evaporator.
+* main components of a refrigeration system | compressor; condenser; expansion device; evaporator | carburettor; dynamo; radiator fan clutch
+@ Refrigerants and flow controls
+refrigerant = the working fluid that carries heat round the system
+capillary tube = the long narrow pipe that lowers pressure in small units
+? CFC refrigerants are being phased out because they | damage the ozone layer | smell bad; are too cheap; freeze water | Chlorine released high in the air destroys ozone.
+* desirable properties of a refrigerant | low boiling point; non-toxic; non-flammable; high latent heat | high boiling point; corrosive; explosive
+@ Air conditioning
+air conditioning = controlling the temperature, humidity, cleanliness and movement of air
+dew point = the temperature at which moisture begins to condense from air
+psychrometer = the instrument with wet and dry bulbs that measures humidity
+@ Compressors, condensers and evaporators
+compressor = the pump that raises the pressure of the vapour
+condenser = the coil in which vapour turns to liquid and gives out heat
+evaporator = the coil in which liquid boils and takes in heat
+* types of compressor | reciprocating; rotary; centrifugal; hermetic | capillary; bimetal; float
+@ Tools, faults and maintenance
+vacuum pump = the machine that removes air and moisture from a system
+? Soap solution is used in a workshop to | find gas leaks | cool a motor; cut pipes; clean oil | Bubbles form where gas escapes.
+* causes of poor cooling | gas leakage; dirty condenser; frosted evaporator; faulty compressor | clean coils; full charge; closed door
+@ Installation and insulation
+insulation = material that slows the flow of heat
+ducting = the channels that carry conditioned air
+* insulating materials | fibreglass; polyurethane foam; cork; polystyrene | copper; aluminium; steel
+@ Entrepreneurship
+* skills an owner of a repair shop needs | record keeping; pricing; customer care; planning | gambling; secrecy about faults; lateness
+
+== home-management
+@ Principles of management
+home management = the planned use of resources to reach family goals
+goal = something a family wants to achieve
+standard = the measure of quality a family accepts
+work simplification = finding easier ways to do a task
+* steps in the management process | planning; organizing; implementing; evaluating | complaining; borrowing; postponing
+* human resources of a family | time; energy; skill; knowledge | money; house; car
+@ Family living
+family = a group of people related by blood, marriage or adoption who live together
+monogamy = the marriage of one man and one woman
+antenatal care = the medical care of a woman during pregnancy
+* functions of the family | reproduction; socialization; economic support; protection | making national laws; printing money; defending borders
+@ Feeding the family
+nutrient = a substance in food that nourishes the body
+marasmus = the wasting disease of infants through lack of energy and protein
+* body-protecting foods | oranges; vegetables; carrots; mangoes | garri; sugar; margarine
+? The nutrient that gives most energy per gram is | fat | protein; carbohydrate; vitamin C | Fat gives about 9 kcal per gram, protein and carbohydrate about 4 each.
+@ Clothing the family
+wardrobe = all the clothes and accessories a person owns
+warp = the lengthwise yarn of a woven fabric
+weft = the crosswise yarn of a woven fabric
+* natural fibres | cotton; wool; silk; linen | nylon; polyester; acrylic
+* temporary stitches | tacking; tailor's tacks; diagonal basting | backstitch; overcasting; hemming
+@ Housing the family
+interior decoration = arranging colours, furniture and furnishings to make a home pleasing
+ventilation = the exchange of stale air for fresh air in a room
+* factors in choosing a house | family size; income; nearness to work; safety | neighbour's age; colour of the moon; landlord's hobby
+* qualities of a good house | good ventilation; safe water; strong structure; drainage | dark rooms; blocked drains; leaking roof
+@ Money and wealth creation
+budget = a plan for spending income
+investment = putting money into something to earn more
+* fixed expenses of a family | rent; school fees; insurance premium | gifts; entertainment; new clothes
+@ Consumer education
+consumer = a person who buys and uses goods and services
+impulse buying = purchasing without planning
+* rights of the consumer | safety; information; choice; redress | free goods; theft; damage of goods
+? The body that controls food and drugs in Nigeria is | NAFDAC | INEC; NDLEA; NIPOST | It registers and checks foods, drugs and cosmetics.
+
+== foods-and-nutrition
+@ Nutrition and health
+nutrition = the study of food and how the body uses it
+undernutrition = poor health from eating too little food
+* careers in foods and nutrition | dietitian; caterer; food technologist; teacher | surveyor; pilot; welder
+@ Nutrients
+vitamin A = the nutrient whose lack causes night blindness
+vitamin B1 = the nutrient whose lack causes beriberi
+vitamin K = the nutrient that helps blood to clot
+iron = the mineral whose lack causes anaemia
+amino acids = the end products of protein digestion
+* fat-soluble vitamins | vitamin A; vitamin D; vitamin E; vitamin K | vitamin C; vitamin B1; niacin
+* good sources of calcium | milk; cheese; small bony fish; green leaves | sugar; palm oil; white rice
+? Which food gives a complete protein? | egg | rice; garri; carrot | Eggs supply all the essential amino acids.
+@ Meal planning
+table d'hôte = a set menu at a fixed price
+* factors in meal planning | age of the family; money available; season; time | height of the ceiling; brand of cooker only; phone network
+* foods suitable for an invalid | light soup; custard; steamed fish; fruit juice | fried yam; spicy stew; tough meat
+@ Kitchen, equipment and safety
+work triangle = the path between store, sink and cooker
+cross-contamination = the passing of germs from raw to ready food
+* kitchen plans | L-shaped; U-shaped; corridor; island | S-shaped; circular dome; star
+* first aid for a minor burn | cool running water; clean dry dressing | butter; engine oil; pricking the blister
+@ Food commodities
+gelatinization = the thickening of starch when heated in water
+coagulation = the setting of protein when heated
+pasteurization = heating milk to kill germs without boiling it
+* legumes | cowpea; soya bean; groundnut; bambara nut | maize; yam; okra
+* tests for a fresh fish | bright eyes; red gills; firm flesh; fresh smell | sunken eyes; brown gills; soft flesh
+@ Storage and preservation
+blanching = dipping food briefly in boiling water
+food spoilage = change that makes food unfit to eat
+* methods of food preservation | drying; canning; freezing; salting | peeling; slicing; garnishing
+* causes of food spoilage | bacteria; moulds; yeasts; enzymes | salt; sugar in high amounts; vinegar
+@ Cooking methods
+braising = browning food and then cooking it slowly in little liquid
+simmering = cooking in liquid just below boiling point
+grilling = cooking by direct dry heat
+* moist heat methods | boiling; steaming; stewing; poaching | roasting; grilling; baking
+* reasons for cooking food | kills germs; improves flavour; aids digestion; adds variety | adds vitamin C; makes food raw; removes all nutrients
+@ Flour cookery
+gluten = the elastic protein formed when wheat flour is wetted
+raising agent = a substance that puts gas into a mixture to make it light
+shortening = the fat that makes pastry crumbly
+* raising agents | yeast; baking powder; bicarbonate of soda; steam | salt; cornflour; margarine
+* types of pastry | shortcrust; puff; flaky; choux | sponge; batter; custard
+@ Beverages, convenience and left-over foods
+convenience food = food prepared by the maker to save the cook's time
+* stimulating beverages | tea; coffee; cocoa | water; milk; orange squash
+* rules for using left-over food | cool quickly; store cold; reheat thoroughly; use within a day | leave overnight on the table; reheat many times; mix with raw meat
+@ Festive dishes and entertaining
+buffet = a meal in which guests serve themselves
+menu = the list of dishes to be served
+* points for a successful party | guest list; budget; time plan; suitable menu | no seats; surprise bill; late food
+@ Consumer education and enterprise
+bulk buying = purchasing large quantities at one time
+* advantages of bulk buying | cheaper; saves time; steady supply | needs no storage; never spoils; costs nothing at once
+
+== catering-craft-practice
+@ The concept of catering
+catering = providing food, drink and services for people away from home
+hospitality = the friendly reception and care of guests
+* commercial catering establishments | hotel; restaurant; fast-food outlet; bar | hospital kitchen; prison kitchen; school dining hall
+@ Safety, sanitation and hygiene
+sanitation = keeping surroundings clean to prevent disease
+* personal hygiene rules for food handlers | washing hands; covering hair; short nails; clean apron | wearing rings; tasting with fingers; smoking
+? A fire of burning oil in a pan is best put out with | a fire blanket | water; more oil; a fan | A blanket cuts off air. Water makes burning oil spit and spread.
+@ Food commodities and cooking methods
+sauté = to toss food quickly in a little hot fat
+marinade = a seasoned liquid in which food is soaked before cooking
+garnish = edible decoration on a savoury dish
+julienne = vegetables cut into thin strips like matchsticks
+? One tablespoon is about | 15 ml | 5 ml; 50 ml; 100 ml | A teaspoon is 5 ml and a tablespoon is three teaspoons.
+* dry heat methods | baking; roasting; grilling | boiling; steaming; poaching
+@ Service of food and drinks
+cover = the place setting for one guest
+mise en place = getting everything ready before service
+Russian service = the style in which the waiter serves food from a dish with spoon and fork
+? In plate service, food is usually served from the guest's | left | front; back; right with the left hand | By convention food comes from the left and drinks from the right.
+* food service personnel | waiter; head waiter; wine butler; receptionist | bricklayer; mechanic; tailor
+@ Kitchen equipment
+* small kitchen equipment | whisk; grater; ladle; peeler | cooker; freezer; dish washer
+bain-marie = the hot-water bath that keeps food warm
+@ Menu planning
+à la carte = the menu in which each dish is priced and ordered separately
+vegetarian = a person who does not eat meat or fish
+? The first course of a full meal is the | hors d'oeuvre | dessert; main course; coffee | It is a small dish that wakes the appetite.
+* factors that affect menu planning | type of customers; season; cost; staff skill | colour of the cooker; owner's birthday; shape of plates only
+
+== tourism
+@ Concepts, types and components of tourism
+tourism = travel to and stay in places outside one's usual home for less than a year for leisure, business or other reasons
+tourist = a visitor who stays at least one night in the place visited
+excursionist = a visitor who stays less than 24 hours
+domestic tourism = travel by residents within their own country
+inbound tourism = travel by foreigners into a country
+* components of tourism | attractions; accommodation; transport; amenities | mining; weaving; farming loans
+@ Tourist attractions and festivals
+ecotourism = responsible travel to natural areas that protects the environment
+heritage = what a people inherit from the past and value
+* natural attractions in Nigeria | Olumo Rock; Yankari warm springs; Erin Ijesha waterfall; Zuma Rock | National Theatre; Tinapa; National Museum Lagos
+? The Argungu festival in Kebbi State is known for | fishing | wrestling; masquerades; horse racing | Thousands enter the river with hand nets to catch the biggest fish.
+? The Osun-Osogbo festival is held in | Osun State | Kano State; Rivers State; Cross River State | It takes place each August at the sacred grove, a World Heritage site.
+@ Tourism statistics and benefits
+multiplier effect = the way tourist spending passes through the economy and creates more income
+* economic benefits of tourism | foreign exchange; jobs; tax revenue; sale of crafts | higher unemployment; less trade; closed hotels
+@ Reasons for travel
+* reasons for travel | holiday; business; pilgrimage; health | avoiding all people; losing money; missing school only
+@ Travel agency and tour operation
+travel agency = the business that sells tickets, hotels and tours for others
+tour operator = the business that puts transport, lodging and visits together as a package
+visa = the permission stamped in a passport to enter a country
+itinerary = the plan of a journey with dates and places
+* travel documents | passport; visa; ticket; yellow card | invoice; payslip; time sheet
+@ Tourism agencies
+? Museums and national monuments in Nigeria are cared for by the | NCMM | NAFDAC; INEC; NCC | The National Commission for Museums and Monuments runs museums and protects antiquities.
+@ Tourism marketing
+* tools for promoting tourism | brochures; travel fairs; websites; documentaries | road blocks; visa bans; closed sites
+
+== visual-art
+@ Nature, elements and principles of art
+texture = the feel of a surface, real or suggested
+balance = the even spread of visual weight in a design
+rhythm = the repeated movement of shapes or colours in a design
+proportion = the relation in size between the parts of a design
+dominance = making one part of a design stand out
+linear perspective = showing distance by lines that meet at a vanishing point
+* elements of art | line; colour; shape; texture | balance; rhythm; contrast
+* branches of applied art | graphics; textiles; ceramics; interior design | painting for its own sake; sculpture in the round; easel drawing
+@ Tools, materials and terms
+collage = a picture made by pasting pieces of material on a surface
+mosaic = a picture made of small pieces of coloured stone or glass
+bisque = clay ware that has been fired once and not glazed
+silhouette = a dark outline shape against a light background
+terracotta = brownish-red fired clay
+@ Art institutions and contemporary artists
+curator = the person in charge of a museum or gallery collection
+? The bronze sculpture Anyanwu was made by | Ben Enwonwu | Bruce Onobrakpeya; Yusuf Grillo; Kofi Antubam | It stands before the National Museum in Lagos.
+? Bruce Onobrakpeya is best known for | printmaking | architecture; weaving; photography | He developed plastograph and deep etching prints.
+@ Traditional African art
+? Lost-wax casting was used in ancient Benin to make | bronze heads | terracotta horses; wall paintings; stone tombs | Wax models were covered with clay, melted out and replaced by metal.
+? Ife art is noted for its | naturalistic heads | abstract masks only; painted caves; cubist forms | Ife bronzes and terracottas look like real people.
+* functions of traditional African art | religious; political; social; economic | printing banknotes; space travel; weather forecasting
+@ History of western art
+hieroglyphics = the picture writing of ancient Egypt
+stained glass = coloured windows of medieval churches
+? Prehistoric paintings are found at | Altamira in Spain | Venice in Italy; Paris in France; London in England | The cave has animals such as bison. Lascaux in France is another such site.
+* features of ancient Egyptian painting | head in profile; eye from the front; size shows rank; art for the dead | deep perspective; light and shade; photographs
+@ Modern art movements
+Impressionism = the movement that tried to catch the passing effects of light
+Cubism = the movement that broke objects into geometric shapes
+? The Starry Night was painted by | Vincent van Gogh | Claude Monet; Pablo Picasso; Edgar Degas | He painted it in 1889, in the post-impressionist style.
+@ Drawing and creative design
+still life = a drawing of objects that do not move
+composition = the arrangement of parts in a picture
+shading = using tones to show form
+
+== painting-and-decorating
+@ Introduction to painting
+pictorial painting = work that shows scenes or people for their own sake
+decorative painting = work that beautifies a surface such as a wall or body
+* tools for painting | brush; palette; easel; palette knife | trowel; chisel; plane
+@ Colour theory
+hue = the name of a colour
+tint = a colour mixed with white
+shade = a colour mixed with black
+complementary colours = colours opposite each other on the wheel
+monochrome = the use of tones of one colour only
+* primary colours | red; yellow; blue | green; orange; purple
+? Mixing blue and yellow gives | green | orange; purple; brown | Red and yellow give orange. Red and blue give purple.
+@ Techniques
+impasto = laying paint thickly so that brush marks show
+fresco = painting on wet lime plaster
+tempera = painting with pigment mixed with egg yolk
+glazing = laying thin transparent colour over dry paint
+@ Pictorial painting
+landscape = a picture of natural scenery
+seascape = a picture of the ocean
+portrait = a picture of a person
+* types of pictorial painting | landscape; portrait; still life; seascape | body marking; wall paper; road lining
+@ Decorative painting
+mural = a picture painted on a wall
+* materials for traditional body decoration | camwood; henna; white chalk; uli | engine oil; cement; bitumen
+@ Perspective
+vanishing point = the place on the horizon where receding lines meet
+eye level = the height at which the horizon lies
+aerial perspective = showing distance by paler and less clear colours
+@ Careers, costing and marketing
+exhibition = the public showing of works
+* items in costing a painting | materials; labour; transport; profit | weather; visitors' ages; frame maker's name
+
+== ceramics
+@ Ceramics as a vocation
+ceramics = the art of making objects from clay hardened by fire
+* ceramic products | tiles; plates; bricks; sanitary ware | baskets; cloth; paper
+@ Raw materials: clay and glazes
+plasticity = the quality that lets clay be shaped without cracking
+primary clay = clay found where it was formed
+glaze = the glassy coating on fired ware
+grog = crushed fired clay added to a body to reduce shrinkage
+kaolin = the pure white clay used for porcelain
+* properties of secondary clay | plastic; fine-grained; often coloured by iron; found away from its parent rock | always pure white; coarse; found where it was formed
+? The oxide that gives a blue colour in glaze is | cobalt oxide | iron oxide; tin oxide; silica | Iron gives browns, copper gives greens and tin gives opaque white.
+@ Tools and equipment
+kiln = the furnace in which clay ware is fired
+pug mill = the machine that mixes and compresses clay
+pyrometric cone = the small pyramid that bends to show the heat reached
+kidney = the curved tool for smoothing pots
+@ Forming methods
+coiling = building a pot with rolls of clay
+throwing = shaping clay on a turning wheel
+slip casting = pouring liquid clay into a plaster mould
+wedging = cutting and beating clay to remove air
+@ Decoration, drying and firing
+sgraffito = scratching through a layer of slip to show the clay below
+leather-hard = the stage when clay is firm but still damp
+greenware = unfired dry clay objects
+? The first firing of clay ware is called | bisque firing | glaze firing; raku; smoking | It hardens the ware and leaves it porous enough to take glaze.
+* causes of cracking in firing | trapped air; rapid heating; damp ware; uneven thickness | slow drying; good wedging; even walls
+
+== basketry
+@ Meaning, history and importance
+basketry = the craft of making articles by interlacing flexible materials
+* importance of basketry | income; storage of goods; cultural identity; jobs | generating power; refining oil; printing
+@ Materials and their preparation
+rattan = the climbing palm whose stem is used as cane
+raffia = the fibre from the leaf of a palm of swampy places
+* natural basketry materials | rattan; raffia; bamboo; palm fronds | nylon rope; plastic tape; copper wire
+? Canes are soaked in water before use to make them | flexible | heavier; darker; shorter | Damp cane bends without breaking.
+@ Tools
+bodkin = the pointed tool that opens gaps in weaving
+* basketry tools | knife; side cutters; awl; measuring tape | trowel; hacksaw blade for iron; anvil
+@ Elements and principles of design
+harmony = the pleasing agreement of the parts of a design
+symmetry = the exact matching of both halves of a design
+* principles of design | balance; proportion; rhythm; contrast | line; dot; texture
+@ Techniques and making articles
+stake = the upright rod round which weavers pass
+randing = weaving one rod in front of one stake and behind the next
+plaiting = interlacing flat strips over and under each other
+border = the edge that finishes a basket
+* basketry techniques | coiling; twining; plaiting; wickerwork | forging; casting; soldering
+@ Sustainability and business
+* ways of sustaining raw materials for basketry | replanting; controlled harvesting; reducing waste | burning swamps; overcutting; dumping
+costing = working out all the expenses of making an article
+
+== textiles
+@ Introduction to textiles
+textile = any material made from fibres or yarns
+* careers in textiles | fashion designer; dyer; weaver; textile printer | pilot; plumber; pharmacist
+@ Fibres and yarns
+fibre = a fine hair-like strand that is the smallest unit of cloth
+yarn = fibres twisted together into a continuous strand
+ginning = separating cotton fibre from its seed
+staple = the length of a natural fibre
+regenerated fibre = a strand made from natural cellulose by chemical treatment, such as rayon
+* animal fibres | wool; silk; mohair | cotton; jute; flax
+* synthetic fibres | nylon; polyester; acrylic | rayon from wood pulp; cotton; linen
+? In a burning test, a fibre that smells like burnt hair is | wool | cotton; polyester; linen | Wool and hair are protein. Cotton and linen smell like burnt paper.
+@ Fabric construction
+plain weave = the simplest weave of one over and one under
+twill weave = the weave that gives diagonal lines
+shuttle = the loom part that carries the weft
+heddle = the loom part through which warp threads pass to be raised
+knitting = making fabric with interlocking loops of one yarn
+@ Decoration and finishing
+batik = the resist method that uses wax
+tie and dye = the resist method that uses thread or knots
+mordant = the chemical that fixes dye to cloth
+mercerization = treating cotton with caustic soda to give strength and shine
+screen printing = pushing colour through a stencil on a mesh
+* resist methods of decorating cloth | batik; tie and dye; starch resist | embroidery; appliqué; block printing
+@ Sustainable development
+* ways of reducing harm from dyeing | natural dyes; treating waste water; gloves and masks; reusing dye baths | pouring dye in streams; burning plastics; bare hands
+@ Portfolio, exhibition and enterprise
+portfolio = the collection that shows an artist's best work
+
+== typewriting
+@ Correspondence
+blocked style = the letter layout in which every line starts at the left margin
+enclosure = a paper sent with a letter
+* parts of a business letter | date; inside address; salutation; signature | index; footnote; chapter title
+@ Manuscript
+? The correction sign "stet" means | let it stand | delete; close up; new paragraph | It tells the typist to leave the word as it was before the change.
+? The correction sign "N.P." means | new paragraph | no print; next page; not proper | The typist starts a new paragraph at that point.
+@ Display work
+shoulder heading = the heading typed at the left margin above its paragraph
+* display methods for headings | spaced capitals; underscore; centring; bold | misspelling; overtyping; erasing
+@ Meetings and business forms
+* items on an agenda | apologies; minutes of the last meeting; matters arising; any other business | price list; recipe; poem
+@ Tabulation and financial statements
+leader dots = the row of points that guides the eye across a page
+ruling = the drawing of lines in a table

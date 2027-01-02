@@ -1,0 +1,538 @@
+{
+ "name": "Physics",
+ "slug": "physics",
+ "category": "sciences",
+ "code": "PHY",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 75,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 50,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 90,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "A",
+     "answer": 5,
+     "set": 7,
+     "marks": 15,
+     "style": "short"
+    },
+    {
+     "name": "B",
+     "answer": 3,
+     "set": 5,
+     "marks": 45,
+     "style": "long"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 165,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "",
+     "answer": 2,
+     "set": 3,
+     "marks": 50,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "PHY-01",
+   "title": "Quantities, units and measurement",
+   "subtopics": [
+    "fundamental and derived quantities",
+    "dimensions",
+    "instruments",
+    "density"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Fundamental and derived",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "PHY-02",
+   "title": "Position, distance and displacement",
+   "subtopics": [
+    "coordinates",
+    "distance",
+    "displacement",
+    "direction",
+    "bearings"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Position, distance",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "PHY-03",
+   "title": "Speed, velocity and acceleration",
+   "subtopics": [
+    "speed",
+    "velocity-time graphs",
+    "equations of motion"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Rectilinear acceleration",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "PHY-04",
+   "title": "Projectiles and circular motion",
+   "subtopics": [
+    "range",
+    "time of flight",
+    "centripetal force",
+    "satellites"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Projectile motion",
+   "page": 23,
+   "verified": true
+  },
+  {
+   "code": "PHY-05",
+   "title": "Scalars and vectors",
+   "subtopics": [
+    "addition",
+    "resolution",
+    "resultant"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Scalars and vectors",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "PHY-06",
+   "title": "Equilibrium of forces",
+   "subtopics": [
+    "moments",
+    "couples",
+    "centre of gravity",
+    "stability"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Equilibrium of forces",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "PHY-07",
+   "title": "Fluids at rest and friction",
+   "subtopics": [
+    "friction",
+    "pressure",
+    "upthrust",
+    "flotation",
+    "viscosity",
+    "surface tension"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Fluid at rest",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "PHY-08",
+   "title": "Simple harmonic motion",
+   "subtopics": [
+    "period",
+    "frequency",
+    "energy",
+    "resonance"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Simple harmonic motion",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "PHY-09",
+   "title": "Newton's laws and momentum",
+   "subtopics": [
+    "inertia",
+    "force",
+    "momentum",
+    "impulse",
+    "collisions"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "laws of motion",
+   "page": 8,
+   "verified": true
+  },
+  {
+   "code": "PHY-10",
+   "title": "Work, energy, power and machines",
+   "subtopics": [
+    "potential and kinetic energy",
+    "conservation",
+    "power",
+    "machines",
+    "efficiency"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Work, Energy and Power",
+   "page": 9,
+   "verified": true
+  },
+  {
+   "code": "PHY-11",
+   "title": "Elastic properties of solids",
+   "subtopics": [
+    "Hooke's law",
+    "Young modulus",
+    "energy stored in a spring"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Elastic Properties of solid",
+   "page": 23,
+   "verified": true
+  },
+  {
+   "code": "PHY-12",
+   "title": "Temperature and expansion",
+   "subtopics": [
+    "thermometers",
+    "temperature scales",
+    "expansion"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Thermal expansion",
+   "page": 10,
+   "verified": true
+  },
+  {
+   "code": "PHY-13",
+   "title": "Heat transfer and heat capacity",
+   "subtopics": [
+    "conduction",
+    "convection",
+    "radiation",
+    "specific heat capacity",
+    "latent heat",
+    "evaporation",
+    "humidity"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Measurement of heat energy",
+   "page": 11,
+   "verified": true
+  },
+  {
+   "code": "PHY-14",
+   "title": "Gas laws",
+   "subtopics": [
+    "Boyle's law",
+    "Charles's law",
+    "pressure law",
+    "general gas equation"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "The gas laws",
+   "page": 11,
+   "verified": true
+  },
+  {
+   "code": "PHY-15",
+   "title": "Waves",
+   "subtopics": [
+    "wave types",
+    "wavelength",
+    "frequency",
+    "wave equation",
+    "interference",
+    "diffraction"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Production and propagation of waves",
+   "page": 12,
+   "verified": true
+  },
+  {
+   "code": "PHY-16",
+   "title": "Light: reflection and refraction",
+   "subtopics": [
+    "mirrors",
+    "refractive index",
+    "total internal reflection",
+    "lenses",
+    "dispersion"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Refraction of light at plane surfaces",
+   "page": 13,
+   "verified": true
+  },
+  {
+   "code": "PHY-17",
+   "title": "Optical instruments",
+   "subtopics": [
+    "eye",
+    "camera",
+    "microscope",
+    "telescope",
+    "eye defects"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Application of lenses in optical",
+   "page": 14,
+   "verified": true
+  },
+  {
+   "code": "PHY-18",
+   "title": "Sound",
+   "subtopics": [
+    "speed",
+    "echoes",
+    "pitch",
+    "loudness",
+    "strings and pipes"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Sound Waves",
+   "page": 14,
+   "verified": true
+  },
+  {
+   "code": "PHY-19",
+   "title": "Electromagnetic waves",
+   "subtopics": [
+    "spectrum",
+    "sources",
+    "uses"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Electromagnetic waves",
+   "page": 14,
+   "verified": true
+  },
+  {
+   "code": "PHY-20",
+   "title": "Gravitational field",
+   "subtopics": [
+    "g",
+    "law of gravitation",
+    "potential",
+    "escape velocity"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Gravitational field",
+   "page": 9,
+   "verified": true
+  },
+  {
+   "code": "PHY-21",
+   "title": "Electrostatics and capacitors",
+   "subtopics": [
+    "charges",
+    "Coulomb's law",
+    "field and potential",
+    "capacitance"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Electric Field",
+   "page": 16,
+   "verified": true
+  },
+  {
+   "code": "PHY-22",
+   "title": "Current electricity",
+   "subtopics": [
+    "Ohm's law",
+    "resistance",
+    "series and parallel",
+    "cells",
+    "potentiometer",
+    "shunts and multipliers"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Electric circuit",
+   "page": 17,
+   "verified": true
+  },
+  {
+   "code": "PHY-23",
+   "title": "Electrical energy and power",
+   "subtopics": [
+    "heating effect",
+    "cost of electricity",
+    "fuses"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Electric energy and power",
+   "page": 17,
+   "verified": true
+  },
+  {
+   "code": "PHY-24",
+   "title": "Magnetic field and electromagnetism",
+   "subtopics": [
+    "magnets",
+    "earth's field",
+    "force on a conductor",
+    "motors"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Magnetic field",
+   "page": 16,
+   "verified": true
+  },
+  {
+   "code": "PHY-25",
+   "title": "Electromagnetic induction and transformers",
+   "subtopics": [
+    "Faraday's and Lenz's laws",
+    "generators",
+    "transformers",
+    "power transmission"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Electromagnetic induction",
+   "page": 20,
+   "verified": true
+  },
+  {
+   "code": "PHY-26",
+   "title": "Simple a.c. circuits",
+   "subtopics": [
+    "peak and r.m.s. values",
+    "reactance",
+    "impedance",
+    "resonance"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Simple a.c. circuits",
+   "page": 20,
+   "verified": true
+  },
+  {
+   "code": "PHY-27",
+   "title": "Conduction in solids, liquids and gases",
+   "subtopics": [
+    "semiconductors",
+    "diodes",
+    "electrolysis",
+    "discharge through gases"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Electrical Conduction through",
+   "page": 24,
+   "verified": true
+  },
+  {
+   "code": "PHY-28",
+   "title": "Atomic physics",
+   "subtopics": [
+    "models",
+    "energy levels",
+    "photoelectric effect",
+    "X-rays"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Structure of the atom",
+   "page": 21,
+   "verified": true
+  },
+  {
+   "code": "PHY-29",
+   "title": "Nuclear physics",
+   "subtopics": [
+    "radioactivity",
+    "half-life",
+    "fission",
+    "fusion",
+    "uses and dangers"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Structure of the nucleus",
+   "page": 22,
+   "verified": true
+  },
+  {
+   "code": "PHY-30",
+   "title": "Wave-particle duality and modern devices",
+   "subtopics": [
+    "electron diffraction",
+    "de Broglie",
+    "fibre optics",
+    "lasers"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Wave-particle paradox",
+   "page": 22,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "PHYSICS.pdf",
+  "sha256": "07922e7eaf2ae24dece5c45042876f14f4196e81b22472c89574ad8d9e25a3fe",
+  "pages": 24,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

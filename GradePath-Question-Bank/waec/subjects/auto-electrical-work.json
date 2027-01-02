@@ -1,0 +1,160 @@
+{
+ "name": "Auto Electrical Work",
+ "slug": "auto-electrical-work",
+ "category": "technical",
+ "code": "AEL",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 45,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 60,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "",
+     "answer": 4,
+     "set": 6,
+     "marks": 60,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 120,
+   "marks": 90,
+   "sections": [
+    {
+     "name": "",
+     "answer": 2,
+     "set": 3,
+     "marks": 90,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "AEL-01",
+   "title": "Battery",
+   "subtopics": [
+    "construction",
+    "ratings",
+    "charging",
+    "testing"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "BATTERY",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "AEL-02",
+   "title": "Starting system",
+   "subtopics": [
+    "components",
+    "circuit",
+    "motors",
+    "repair"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "STARTING SYSTEM",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "AEL-03",
+   "title": "Ignition system",
+   "subtopics": [
+    "coil",
+    "distributor",
+    "timing",
+    "faults"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "IGNITION SYSTEM",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "AEL-04",
+   "title": "Charging system",
+   "subtopics": [
+    "alternator",
+    "rectifier",
+    "regulator",
+    "faults"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "CHARGING SYSTEM",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "AEL-05",
+   "title": "Lighting system",
+   "subtopics": [
+    "head lamps",
+    "circuits",
+    "maintenance"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "LIGHTING SYSTEM",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "AEL-06",
+   "title": "Auxiliary system",
+   "subtopics": [
+    "horn",
+    "wipers",
+    "gauges",
+    "indicators"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "AUXILIARY SYSTEM",
+   "page": 5,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "AUTO ELECTRICAL WORK.pdf",
+  "sha256": "5aa73df0eb2231a3d1370442e92dfe2322aed4563589c62ab993e38f13415469",
+  "pages": 6,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

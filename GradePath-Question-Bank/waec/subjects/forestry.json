@@ -1,0 +1,249 @@
+{
+ "name": "Forestry",
+ "slug": "forestry",
+ "category": "sciences",
+ "code": "FOR",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 50,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 80,
+   "sections": [
+    {
+     "name": "",
+     "answer": 4,
+     "set": 6,
+     "marks": 80,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 120,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "",
+     "answer": 4,
+     "set": 4,
+     "marks": 60,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "FOR-01",
+   "title": "Introduction to forest ecology",
+   "subtopics": [
+    "forest ecosystem",
+    "functions",
+    "terms"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Concept of forest",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "FOR-02",
+   "title": "Vegetation and forest types",
+   "subtopics": [
+    "vegetation zones",
+    "rainforest",
+    "savanna",
+    "mangrove"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Ecological Zones",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "FOR-03",
+   "title": "Wildlife",
+   "subtopics": [
+    "importance",
+    "reserves",
+    "endangered species"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Wildlife Management",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "FOR-04",
+   "title": "Trees and their parts",
+   "subtopics": [
+    "leaf",
+    "stem",
+    "bark",
+    "wood tissues",
+    "common species"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Identification of Trees",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "FOR-05",
+   "title": "Forest reserves and protection",
+   "subtopics": [
+    "estates",
+    "protective measures",
+    "laws"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Management of Forest",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "FOR-06",
+   "title": "Deforestation and reforestation",
+   "subtopics": [
+    "causes",
+    "effects",
+    "control",
+    "regeneration",
+    "invasive species"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Deforestation",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "FOR-07",
+   "title": "Plantations and nurseries",
+   "subtopics": [
+    "sites",
+    "seedlings",
+    "planting",
+    "tending",
+    "costs"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Nursery Establishment",
+   "page": 8,
+   "verified": true
+  },
+  {
+   "code": "FOR-08",
+   "title": "Forest mensuration",
+   "subtopics": [
+    "diameter",
+    "height",
+    "volume",
+    "enumeration"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Forest Mensuration",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "FOR-09",
+   "title": "Harvesting forest products",
+   "subtopics": [
+    "felling",
+    "log marks",
+    "non-timber products",
+    "wildlife"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Harvesting of Timber",
+   "page": 10,
+   "verified": true
+  },
+  {
+   "code": "FOR-10",
+   "title": "Marketing and forest industries",
+   "subtopics": [
+    "agencies",
+    "timber industries",
+    "careers"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Forest Industries",
+   "page": 12,
+   "verified": true
+  },
+  {
+   "code": "FOR-11",
+   "title": "Forest policy, rights and land tenure",
+   "subtopics": [
+    "training",
+    "rights",
+    "stakeholders",
+    "tenure"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Land Tenure Systems",
+   "page": 14,
+   "verified": true
+  },
+  {
+   "code": "FOR-12",
+   "title": "Income-generating ventures",
+   "subtopics": [
+    "bee keeping",
+    "snails and grasscutters",
+    "mushrooms"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Beekeeping",
+   "page": 16,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "FORESTRY.pdf",
+  "sha256": "60fb2406073249440578b7121401ef179443362a1ca40be0bf6ed942e908e690",
+  "pages": 18,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

@@ -7,6 +7,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 
 | Item | Status | Where |
 |---|---|---|
+| Phase 52: Android app 1.1.0, slide to pay for Plus and an Updates page | Built and tested in a browser on `feat/phase-52-app-pay-updates`; not merged or released; needs Paystack test keys | `docs/MOBILE_APP.md` |
 | Phase 47: academic intelligence: JAMB Challenge Mode, course notes and roadmap, solver, diagrams, illustrations, past-question analysis, saved items, search | Built and tested on `feat/phase-47-academic-intelligence`; not pushed or merged; no database change; AI parts wait for the key | `PROGRESS.md` |
 | Phase 45: approval limits by amount, role, kind and campus (migration 030) | Built and tested on `feat/phase-45-approval-limits`; pull request 34 open, not merged; migration 030 in production since 27 Dec 2026 | `docs/APPROVAL_LIMITS.md` |
 | Phase 42: School Box 0.3.11 with the new design, the 7,045 bank questions and a quicker start | Released 27 Dec 2026 (0.3.11) and merged to `main` | `GradePath-Question-Bank/reports/tracker.md` |
@@ -18,7 +19,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 | Phase 36: GradePath 3.0 audit | Done on `feat/phase-36-audit`; merged to `main` 26 Dec 2026 | `docs/GRADEPATH_3_AUDIT.md` |
 | Phase 34: home page leads with students until schools can sign up | Merged to `main` 26 Dec 2026; not yet in the Windows apps | `docs/LANDING_SECTIONS.md` |
 | Phase 40: final year projects lead to Dev Boyz | Merged to `main` 26 Dec 2026 | `projects.js` |
-| Phase 33: Android app on the download page | Merged to `main` 26 Dec 2026. Shows "not out yet" until the owner's signing key is in GitHub and a version is published | `docs/DOWNLOADS.md` |
+| Phase 33: Android app on the download page | Merged to `main` 26 Dec 2026. Version 1.0.0 is published | `docs/DOWNLOADS.md` |
 | Phase 28: GradePath Mobile (Android and iPhone) | Built on `feat/phase-28-mobile` and tested in a browser; builds for Android and the iPhone simulator on GitHub; not tried on a phone; not live | `docs/MOBILE_APP.md` |
 | Phase 31: Study Room split, formulas by topic, Study Pal coming soon | Live on the website since 26 Dec 2026; not yet in the Windows apps | `docs/UI_AUDIT.md` |
 | Phase 30: every screen audited and simplified | Live and released (0.3.9) since 26 Dec 2026 | `docs/UI_AUDIT.md` |
@@ -202,6 +203,7 @@ features stay off until the owner extends backups and sets `GRADEPATH_SCHOOLS=on
 | 4. Academic management (assessments, grades, scores, School Box marks into CA, broadsheet, positions, locks, report cards) | Done (merged) | `migrations/postgres/007_academics.*`, `server/results-calc.mjs`, `server/academics.mjs`, `academics-ui.js`. `docs/PHASE_4_ACADEMICS.md` |
 | 7. Academic intelligence | Done on `feat/phase-7-academic-intelligence`, not deployed: weak topics (School Box answers), at-risk students, class trend. Thresholds are defaults awaiting the owner | `server/intelligence*.mjs`, `insights-ui.js`, `test/intelligence.test.mjs` |
 | 8. Platform super-admin | Done on `feat/phase-8-platform-admin` (stacked on Phase 7), not deployed: school list with counts, suspend and reactivate. No billing or revenue (prices undecided) | `server/platform.mjs`, `platform-ui.js`, `test/platform.test.mjs` |
+| 46. WAEC practice | Done on `feat/phase-46-waec`, merged and live since 2 Jan 2027 (pull request 35, migration 031). No question is approved yet, so students would see none | `docs/WAEC.md`, `waec-*.js`, `server/waec*.mjs`, `migrations/postgres/031_waec.*`, `test/waec*.test.mjs` |
 | School billing (monthly tiers; ₦1,000/week for students outside a school) | Not started | Pricing copy unchanged; monthly student plan still to confirm |
 ## Content rules check
 

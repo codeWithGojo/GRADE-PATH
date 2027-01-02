@@ -1,0 +1,172 @@
+{
+ "name": "French",
+ "slug": "french",
+ "category": "languages",
+ "code": "FRE",
+ "country": "",
+ "note": "Paper 3 is a listening, reading and conversation test. GradePath covers the written papers.",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "A Comprehension",
+     "answer": 10,
+     "set": 10,
+     "marks": 10,
+     "style": "objective"
+    },
+    {
+     "name": "B Structure",
+     "answer": 30,
+     "set": 30,
+     "marks": 30,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 75,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "A Letter",
+     "answer": 1,
+     "set": 3,
+     "marks": 20,
+     "style": "essay"
+    },
+    {
+     "name": "B Essay",
+     "answer": 1,
+     "set": 3,
+     "marks": 20,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "oral",
+   "minutes": 40,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "Listening, reading and conversation",
+     "answer": 3,
+     "set": 3,
+     "marks": 50,
+     "style": "oral"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "FRE-01",
+   "title": "Comprehension",
+   "subtopics": [
+    "short passages",
+    "vocabulary in context"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Comprehension",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "FRE-02",
+   "title": "Verbs, moods and tenses",
+   "subtopics": [
+    "regular and irregular verbs",
+    "présent",
+    "passé composé",
+    "imparfait",
+    "futur",
+    "subjonctif"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Common moods and tenses",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "FRE-03",
+   "title": "Structure and usage",
+   "subtopics": [
+    "articles",
+    "pronouns",
+    "prepositions",
+    "negation",
+    "agreement"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Structure",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "FRE-04",
+   "title": "Standard expressions",
+   "subtopics": [
+    "avoir and être expressions",
+    "everyday phrases"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Standard expressions such as",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "FRE-05",
+   "title": "Letter and essay writing",
+   "subtopics": [
+    "informal and formal letters",
+    "narration",
+    "description"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "PAPER 2",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "FRE-06",
+   "title": "Oral French",
+   "subtopics": [
+    "listening",
+    "reading aloud",
+    "conversation"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Listening Comprehension",
+   "page": 1,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "FRENCH.pdf",
+  "sha256": "c84f893e5c53ac8a731c99120a6da4af850bd60569b5bc2bf56095a7a91f5b6f",
+  "pages": 6,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

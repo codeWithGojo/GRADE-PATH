@@ -1,0 +1,159 @@
+{
+ "name": "Tourism",
+ "slug": "tourism",
+ "category": "vocational",
+ "code": "TOU",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 40,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 110,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "A",
+     "answer": 10,
+     "set": 10,
+     "marks": 40,
+     "style": "short"
+    },
+    {
+     "name": "B",
+     "answer": 3,
+     "set": 5,
+     "marks": 60,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "TOU-01",
+   "title": "Concepts, types and components of tourism",
+   "subtopics": [
+    "definitions",
+    "forms",
+    "components",
+    "tourist product"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Components of tourism",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "TOU-02",
+   "title": "Tourist attractions and festivals",
+   "subtopics": [
+    "natural, man-made and cultural attractions",
+    "festivals",
+    "heritage"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Tourist attractions",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "TOU-03",
+   "title": "Tourism statistics and benefits",
+   "subtopics": [
+    "arrivals",
+    "economic, social and developmental benefits"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Benefits of tourism",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "TOU-04",
+   "title": "Reasons for travel",
+   "subtopics": [
+    "physiological, economic and social factors"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Reasons for travel",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "TOU-05",
+   "title": "Travel agency and tour operation",
+   "subtopics": [
+    "roles",
+    "qualities",
+    "support services"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Travel agency business",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "TOU-06",
+   "title": "Tourism agencies",
+   "subtopics": [
+    "NTDC",
+    "NIHOTOUR",
+    "NCMM",
+    "private bodies"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Public agencies in tourism",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "TOU-07",
+   "title": "Tourism marketing",
+   "subtopics": [
+    "strategies",
+    "tools",
+    "e-tourism"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Tourism marketing",
+   "page": 5,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "TOURISM.pdf",
+  "sha256": "c8fef596ed3582c6b3749633db5cf9e6f0cf2982803bbb82e75e461f92232585",
+  "pages": 6,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

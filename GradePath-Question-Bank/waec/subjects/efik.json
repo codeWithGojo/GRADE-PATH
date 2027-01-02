@@ -1,0 +1,155 @@
+{
+ "name": "Efik",
+ "slug": "efik",
+ "category": "languages",
+ "code": "EFI",
+ "country": "",
+ "note": "The examination is set and answered in Efik.",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "A Language",
+     "answer": 30,
+     "set": 30,
+     "marks": 30,
+     "style": "objective"
+    },
+    {
+     "name": "B Literature",
+     "answer": 22,
+     "set": 22,
+     "marks": 22,
+     "style": "objective"
+    },
+    {
+     "name": "C Culture",
+     "answer": 8,
+     "set": 8,
+     "marks": 8,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "A Language",
+     "answer": 3,
+     "set": 3,
+     "marks": 60,
+     "style": "essay"
+    },
+    {
+     "name": "B Literature",
+     "answer": 2,
+     "set": 6,
+     "marks": 30,
+     "style": "essay"
+    },
+    {
+     "name": "C Culture",
+     "answer": 1,
+     "set": 2,
+     "marks": 10,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "EFI-01",
+   "title": "Composition and letter writing",
+   "subtopics": [
+    "essays",
+    "letters"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Composition/Letter",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "EFI-02",
+   "title": "Sound system",
+   "subtopics": [
+    "vowels",
+    "consonants",
+    "syllables",
+    "tone"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Sound system",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "EFI-03",
+   "title": "Word and sentence structure",
+   "subtopics": [
+    "word classes",
+    "phrases",
+    "sentences",
+    "translation"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Word and sentence structure",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "EFI-04",
+   "title": "Oral and written literature",
+   "subtopics": [
+    "prose",
+    "poetry",
+    "drama",
+    "set books"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Basic Principles of Literary Appreciation",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "EFI-05",
+   "title": "Customs and institutions",
+   "subtopics": [
+    "customs",
+    "institutions"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Customs",
+   "page": 1,
+   "verified": true
+  }
+ ],
+ "ownLanguage": true,
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "EFIK.pdf",
+  "sha256": "d45494a5963aca6ea52738663a64505a8d3a171342d3e1fac6b6594f50a5e9b5",
+  "pages": 10,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

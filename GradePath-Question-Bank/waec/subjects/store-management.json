@@ -1,0 +1,185 @@
+{
+ "name": "Store Management",
+ "slug": "store-management",
+ "category": "commercial",
+ "code": "STO",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 50,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "",
+     "answer": 5,
+     "set": 7,
+     "marks": 100,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "STO-01",
+   "title": "Introduction to store management",
+   "subtopics": [
+    "meaning",
+    "functions",
+    "location",
+    "layout"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Factors to be considered in establishing a store",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "STO-02",
+   "title": "Retailing, wholesaling and warehousing",
+   "subtopics": [
+    "retail",
+    "wholesale",
+    "warehouses",
+    "transport"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Concepts of retailing",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "STO-03",
+   "title": "Stock control and pricing",
+   "subtopics": [
+    "stock levels",
+    "methods",
+    "valuation",
+    "pricing"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Methods of Stock Control",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "STO-04",
+   "title": "Organisational policy and culture",
+   "subtopics": [
+    "policy",
+    "standards",
+    "culture"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Organizational policy",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "STO-05",
+   "title": "Business communication",
+   "subtopics": [
+    "process",
+    "types",
+    "electronic communication"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Overview of Communication",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "STO-06",
+   "title": "Business law",
+   "subtopics": [
+    "contract",
+    "agency",
+    "sale of goods",
+    "regulation"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Overview of Basic Business Law",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "STO-07",
+   "title": "Business documents",
+   "subtopics": [
+    "source and trade documents"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Trade Documents",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "STO-08",
+   "title": "Book keeping",
+   "subtopics": [
+    "subsidiary books",
+    "imprest",
+    "final accounts",
+    "turnover"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Subsidiary Books",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "STO-09",
+   "title": "Risk, investment and tax",
+   "subtopics": [
+    "insurance",
+    "security",
+    "investments",
+    "taxation"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Handling Finances of",
+   "page": 7,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "STORE MANAGEMENT.pdf",
+  "sha256": "0060d9638fbb5a589cfd57e81ef46c2c3539e54ef23dfb1a571f531d54851de6",
+  "pages": 8,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

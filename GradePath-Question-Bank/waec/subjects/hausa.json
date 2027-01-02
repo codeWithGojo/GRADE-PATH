@@ -1,0 +1,160 @@
+{
+ "name": "Hausa",
+ "slug": "hausa",
+ "category": "languages",
+ "code": "HAU",
+ "country": "",
+ "note": "The examination is set and answered in Hausa.",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "A Language",
+     "answer": 30,
+     "set": 30,
+     "marks": 30,
+     "style": "objective"
+    },
+    {
+     "name": "B Literature",
+     "answer": 22,
+     "set": 22,
+     "marks": 22,
+     "style": "objective"
+    },
+    {
+     "name": "C Culture",
+     "answer": 8,
+     "set": 8,
+     "marks": 8,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "A Language",
+     "answer": 3,
+     "set": 3,
+     "marks": 60,
+     "style": "essay"
+    },
+    {
+     "name": "B Literature",
+     "answer": 2,
+     "set": 6,
+     "marks": 30,
+     "style": "essay"
+    },
+    {
+     "name": "C Culture",
+     "answer": 1,
+     "set": 2,
+     "marks": 10,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "HAU-01",
+   "title": "Composition and letter writing",
+   "subtopics": [
+    "narrative",
+    "descriptive",
+    "argumentative",
+    "expository",
+    "letters"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Composition/Letter Writing",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "HAU-02",
+   "title": "Sound system",
+   "subtopics": [
+    "consonants",
+    "vowels",
+    "syllables",
+    "tone"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Sound System",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "HAU-03",
+   "title": "Grammar",
+   "subtopics": [
+    "word formation",
+    "word classes",
+    "tense and aspect",
+    "sentences"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Word Classes",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "HAU-04",
+   "title": "Oral and written literature",
+   "subtopics": [
+    "tatsuniya",
+    "karin magana",
+    "songs",
+    "set books"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "SECTION B: LITERATURE",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "HAU-05",
+   "title": "Customs and institutions",
+   "subtopics": [
+    "marriage",
+    "naming",
+    "occupations",
+    "government"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "SECTION C: CULTURE",
+   "page": 1,
+   "verified": true
+  }
+ ],
+ "ownLanguage": true,
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "HAUSA.pdf",
+  "sha256": "fecf538fd69c082e61d92f70fe440cc8f9dc870bc6c40267a4da64604e05474a",
+  "pages": 11,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

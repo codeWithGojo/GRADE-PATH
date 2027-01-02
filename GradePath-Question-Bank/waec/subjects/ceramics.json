@@ -1,0 +1,146 @@
+{
+ "name": "Ceramics",
+ "slug": "ceramics",
+ "category": "vocational",
+ "code": "CER",
+ "country": "",
+ "note": "The practical is a project done over five days.",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 50,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "",
+     "answer": 4,
+     "set": 6,
+     "marks": 60,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 0,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "Project",
+     "answer": 1,
+     "set": 2,
+     "marks": 100,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "CER-01",
+   "title": "Ceramics as a vocation",
+   "subtopics": [
+    "history",
+    "products",
+    "careers"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Ceramics as a vocation",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "CER-02",
+   "title": "Raw materials: clay and glazes",
+   "subtopics": [
+    "clay types",
+    "plasticity",
+    "shrinkage",
+    "glazes",
+    "oxides"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Raw materials",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "CER-03",
+   "title": "Tools and equipment",
+   "subtopics": [
+    "hand tools",
+    "kilns",
+    "wheel",
+    "pug mill"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Tools and equipment",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "CER-04",
+   "title": "Forming methods",
+   "subtopics": [
+    "pinching",
+    "coiling",
+    "slab",
+    "throwing",
+    "casting"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Hand building",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "CER-05",
+   "title": "Decoration, drying and firing",
+   "subtopics": [
+    "decoration",
+    "drying",
+    "bisque and glaze firing"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Drying and firing",
+   "page": 3,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "CERAMICS.pdf",
+  "sha256": "2a97a14a538b22c5f87cad18ee8d7e1ee06ef779e41338b20cc30db015c4ca1c",
+  "pages": 4,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

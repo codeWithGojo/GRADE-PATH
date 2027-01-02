@@ -1,0 +1,275 @@
+{
+ "name": "Christian Religious Studies",
+ "slug": "christian-religious-studies",
+ "category": "arts",
+ "code": "CRS",
+ "country": "",
+ "note": "The syllabus uses the Revised Standard Version of the Bible.",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "A Old Testament",
+     "answer": 1,
+     "set": 4,
+     "marks": 15,
+     "style": "essay"
+    },
+    {
+     "name": "B Gospels and Acts",
+     "answer": 1,
+     "set": 3,
+     "marks": 15,
+     "style": "essay"
+    },
+    {
+     "name": "C Epistles",
+     "answer": 1,
+     "set": 2,
+     "marks": 15,
+     "style": "essay"
+    },
+    {
+     "name": "A or B",
+     "answer": 1,
+     "set": 7,
+     "marks": 15,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "CRS-01",
+   "title": "The sovereignty of God",
+   "subtopics": [
+    "creation",
+    "God controls the universe"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "The Sovereignty of God",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "CRS-02",
+   "title": "Leadership roles",
+   "subtopics": [
+    "Joseph",
+    "Moses",
+    "Joshua",
+    "Deborah"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Leadership roles",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "CRS-03",
+   "title": "Parental responsibility",
+   "subtopics": [
+    "Eli",
+    "Samuel",
+    "Asa"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Parental Responsibility",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "CRS-04",
+   "title": "Obedience and disobedience: Saul and David",
+   "subtopics": [
+    "Saul",
+    "David's submission",
+    "David's sin and repentance"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Consequences of Saul",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "CRS-05",
+   "title": "Making decisions: Solomon and Rehoboam",
+   "subtopics": [
+    "Solomon's wisdom",
+    "unwise decisions",
+    "Rehoboam"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Making Decisions",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "CRS-06",
+   "title": "Supremacy of God and greed",
+   "subtopics": [
+    "Elijah on Mount Carmel",
+    "Ahab",
+    "Gehazi"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Supremacy of God",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "CRS-07",
+   "title": "Religious reforms and concern for the nation",
+   "subtopics": [
+    "Josiah",
+    "Nehemiah"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Religious reforms",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "CRS-08",
+   "title": "Faith and the nature of God",
+   "subtopics": [
+    "Shadrach, Meshach and Abednego",
+    "Daniel",
+    "Amos",
+    "Hosea",
+    "Isaiah"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Faith in God",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "CRS-09",
+   "title": "Baptism, temptation and discipleship",
+   "subtopics": [
+    "baptism",
+    "temptation",
+    "call of disciples"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Baptism and Temptation of Jesus",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "CRS-10",
+   "title": "Jesus' teaching on forgiveness",
+   "subtopics": [
+    "unmerciful servant",
+    "prodigal son",
+    "Zacchaeus"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "teaching on forgiveness",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "CRS-11",
+   "title": "Trials, death and resurrection of Jesus",
+   "subtopics": [
+    "Gethsemane",
+    "Peter's denial",
+    "crucifixion",
+    "resurrection"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "The Trials of Jesus",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "CRS-12",
+   "title": "The early Church and the Holy Spirit",
+   "subtopics": [
+    "communal living",
+    "Pentecost",
+    "mission to Gentiles",
+    "persecution"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Fellowship in the Early Church",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "CRS-13",
+   "title": "The Epistle of James",
+   "subtopics": [
+    "faith and works",
+    "impartiality",
+    "prayer"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Faith and Works",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "CRS-14",
+   "title": "The First Epistle of Peter",
+   "subtopics": [
+    "citizenship",
+    "living among non-Christians",
+    "relationships"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Good Citizenship",
+   "page": 5,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "CHRISTIAN RELIGIOUS STUDIES (NEW).pdf",
+  "sha256": "da8b502415dc4e672c0845c2e4347fbd40bfe4ba65a342ea1332604fd63c7b0d",
+  "pages": 6,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

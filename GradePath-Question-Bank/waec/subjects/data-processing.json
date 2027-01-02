@@ -1,0 +1,271 @@
+{
+ "name": "Data Processing",
+ "slug": "data-processing",
+ "category": "sciences",
+ "code": "DAT",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 60,
+   "marks": 30,
+   "sections": [
+    {
+     "name": "A",
+     "answer": 3,
+     "set": 4,
+     "marks": 30,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 60,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "B",
+     "answer": 2,
+     "set": 2,
+     "marks": 40,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "DAT-01",
+   "title": "History and classification of computers",
+   "subtopics": [
+    "devices",
+    "generations",
+    "types"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "History of Computers",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "DAT-02",
+   "title": "Data and information",
+   "subtopics": [
+    "definitions",
+    "differences",
+    "sources",
+    "qualities"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Data and Information",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "DAT-03",
+   "title": "ICT applications",
+   "subtopics": [
+    "uses",
+    "fields",
+    "impact"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Application of ICT in",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "DAT-04",
+   "title": "Computer components",
+   "subtopics": [
+    "hardware",
+    "software",
+    "input",
+    "output",
+    "storage"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Components of",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "DAT-05",
+   "title": "Information processing and transmission",
+   "subtopics": [
+    "processing cycle",
+    "transmission",
+    "media"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Process of Information",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "DAT-06",
+   "title": "Networking and the internet",
+   "subtopics": [
+    "network types",
+    "topologies",
+    "internet services"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Networking",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "DAT-07",
+   "title": "Operating systems",
+   "subtopics": [
+    "functions",
+    "examples",
+    "types"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Operating System",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "DAT-08",
+   "title": "Word processing and spreadsheets",
+   "subtopics": [
+    "features",
+    "formulas",
+    "charts"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Word Processing",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "DAT-09",
+   "title": "Database management",
+   "subtopics": [
+    "terms",
+    "forms of database",
+    "keys"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Database Management",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "DAT-10",
+   "title": "Presentation, web and graphics packages",
+   "subtopics": [
+    "uses",
+    "examples",
+    "features"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Presentation Package",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "DAT-11",
+   "title": "Computer maintenance and safety",
+   "subtopics": [
+    "hardware and software maintenance",
+    "safety measures"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Maintenance of",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "DAT-12",
+   "title": "Computer ethics, careers and viruses",
+   "subtopics": [
+    "ethics",
+    "careers",
+    "sources of viruses",
+    "protection"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Computer Virus",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "DAT-13",
+   "title": "Relational model and file organisation",
+   "subtopics": [
+    "tables",
+    "keys",
+    "relationships",
+    "serial, sequential and indexed files"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Relational Model",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "DAT-14",
+   "title": "Database security, parallel and distributed databases",
+   "subtopics": [
+    "access control",
+    "encryption",
+    "architectures"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Database Security",
+   "page": 6,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "DATA PROCESSING.pdf",
+  "sha256": "01cd6bb544fb961c72b10b03cd7f25f27e424e402a69994a0d59b420bbe83007",
+  "pages": 7,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

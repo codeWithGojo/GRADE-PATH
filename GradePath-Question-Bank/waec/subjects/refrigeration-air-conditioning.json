@@ -1,0 +1,216 @@
+{
+ "name": "Refrigeration and Air Conditioning",
+ "slug": "refrigeration-air-conditioning",
+ "category": "technical",
+ "code": "RAC",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 90,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "",
+     "answer": 4,
+     "set": 5,
+     "marks": 60,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 120,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "",
+     "answer": 1,
+     "set": 2,
+     "marks": 100,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "RAC-01",
+   "title": "Safety and first aid",
+   "subtopics": [
+    "rules",
+    "devices",
+    "accidents"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Workshop rules and regulations",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "RAC-02",
+   "title": "Energy, matter and power",
+   "subtopics": [
+    "enthalpy",
+    "states of matter",
+    "power"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Energy, matter and power",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "RAC-03",
+   "title": "Temperature and pressure",
+   "subtopics": [
+    "scales",
+    "gauges",
+    "gas laws"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Temperature scale conversion",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "RAC-04",
+   "title": "Refrigeration cycle",
+   "subtopics": [
+    "evaporation",
+    "compression",
+    "condensation",
+    "expansion"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Refrigeration cycle",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "RAC-05",
+   "title": "Refrigerants and flow controls",
+   "subtopics": [
+    "names",
+    "properties",
+    "capillary tube",
+    "expansion valve"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Refrigerants",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "RAC-06",
+   "title": "Air conditioning",
+   "subtopics": [
+    "humidity",
+    "sensible and latent heat",
+    "units"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Psychometric properties of air",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "RAC-07",
+   "title": "Compressors, condensers and evaporators",
+   "subtopics": [
+    "types",
+    "heat load",
+    "receivers"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Types of compressors",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "RAC-08",
+   "title": "Tools, faults and maintenance",
+   "subtopics": [
+    "tools",
+    "leaks",
+    "diagnosis",
+    "repair"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Common faults in refrigeration",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "RAC-09",
+   "title": "Installation and insulation",
+   "subtopics": [
+    "piping",
+    "ducting",
+    "motors",
+    "cold rooms",
+    "insulation"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Insulation processes",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "RAC-10",
+   "title": "Entrepreneurship",
+   "subtopics": [
+    "finance",
+    "marketing",
+    "accounts"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Entrepreneurship",
+   "page": 6,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "REFRIGERATION AND AIR CONDITIONING.pdf",
+  "sha256": "06d799b16cf465ff313fa4715aa6152c6e2b285a212143eba19c4ad1ada9fa9d",
+  "pages": 8,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

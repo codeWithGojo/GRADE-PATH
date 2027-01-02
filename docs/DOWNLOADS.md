@@ -24,11 +24,11 @@ Until a version is published, the page says the Android app isn't out yet. It ap
 1. In `mobile/`, run `npm run android:key`. It makes the signing key in a folder called `GradePath signing key` in your user folder. Keep a second copy somewhere safe: without it, phones that have the app can't be updated.
 2. Add the two secrets in that folder's `github-secrets.txt` to GitHub (Settings, Secrets and variables, Actions). Never put them in this repository or a chat.
 
-**For every version:** raise `version` in `mobile/package.json`, commit, then push a tag that matches it, such as `android-v1.0.0`. The **GradePath Android release** workflow tests, builds and signs the app, checks that the key is the same as last time, opens the app on an Android emulator, and only then publishes it. If a step fails, nothing on the website changes.
+**For every version:** raise `version` in `mobile/package.json`, say what's new in `mobile/whats-new.json`, commit, then push a tag that matches it, such as `android-v1.0.0`. The **GradePath Android release** workflow tests, builds and signs the app, checks that the key is the same as last time, opens the app on an Android emulator, and only then publishes it. If a step fails, nothing on the website changes.
 
 All versions sit on one GitHub release, `gradepath-android`. Don't mark it latest: the Windows apps look for their updates on the latest release.
 
-To tell people who have the app about a new version, set `GRADEPATH_MOBILE_LATEST` (such as `1.0.1`) on the website and redeploy. This copy's Update button opens `/download`; the Google Play copy's opens Google Play. A phone can't change from one copy to the other unless both are signed with the same key.
+To tell people who have the app about a new version, set `GRADEPATH_MOBILE_LATEST` (such as `1.0.1`) on the website and redeploy. From 1.1.0 this copy opens its own Updates page, which downloads the APK (1.0.0 opens `/download`); the Google Play copy's opens Google Play. A phone can't change from one copy to the other unless both are signed with the same key.
 
 To take the app off the page, delete `android.json` from that release.
 

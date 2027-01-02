@@ -1,0 +1,127 @@
+{
+ "name": "Typewriting",
+ "slug": "typewriting",
+ "category": "vocational",
+ "code": "TYP",
+ "country": "",
+ "note": "There is no objective paper. Papers 1 and 2 are typed: a five-minute speed test, then production work. GradePath can test the theory but not the typing.",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "practical",
+   "minutes": 5,
+   "marks": 30,
+   "sections": [
+    {
+     "name": "Speed and accuracy",
+     "answer": 1,
+     "set": 1,
+     "marks": 30,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "practical",
+   "minutes": 150,
+   "marks": 70,
+   "sections": [
+    {
+     "name": "Production",
+     "answer": 5,
+     "set": 5,
+     "marks": 70,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "TYP-01",
+   "title": "Correspondence",
+   "subtopics": [
+    "letters",
+    "memoranda",
+    "circular letters",
+    "envelopes"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Correspondence",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "TYP-02",
+   "title": "Manuscript",
+   "subtopics": [
+    "correction signs",
+    "insets"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Manuscript",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "TYP-03",
+   "title": "Display work",
+   "subtopics": [
+    "headings",
+    "paragraphs",
+    "menus",
+    "itineraries"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Display work",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "TYP-04",
+   "title": "Meetings and business forms",
+   "subtopics": [
+    "notices",
+    "agenda",
+    "minutes",
+    "invoices"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Business Forms",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "TYP-05",
+   "title": "Tabulation and financial statements",
+   "subtopics": [
+    "ruling",
+    "leader dots",
+    "statements of account"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Tabulation",
+   "page": 2,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "TYPEWRITING.pdf",
+  "sha256": "6c70f04fecfb61cbd79af4b0c4b2491fb52e2d57a687c394676071d6dcd7b99f",
+  "pages": 3,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

@@ -1,0 +1,232 @@
+{
+ "name": "Book Keeping",
+ "slug": "book-keeping",
+ "category": "commercial",
+ "code": "BKK",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 50,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 80,
+   "sections": [
+    {
+     "name": "A Theory",
+     "answer": 2,
+     "set": 4,
+     "marks": 20,
+     "style": "essay"
+    },
+    {
+     "name": "B Practice",
+     "answer": 3,
+     "set": 5,
+     "marks": 60,
+     "style": "calculation"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "BKK-01",
+   "title": "Introduction to book keeping",
+   "subtopics": [
+    "meaning",
+    "assets and liabilities",
+    "transactions",
+    "source documents"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Meaning of Book Keeping",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "BKK-02",
+   "title": "Concepts and conventions",
+   "subtopics": [
+    "entity",
+    "going concern",
+    "matching",
+    "prudence"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Concepts and",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "BKK-03",
+   "title": "Books of original entry",
+   "subtopics": [
+    "sales and purchases journals",
+    "returns",
+    "general journal"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Books of Original Entry",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "BKK-04",
+   "title": "Double entry and the trial balance",
+   "subtopics": [
+    "rules",
+    "ledger",
+    "trial balance",
+    "errors"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Principles of Double Entry",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "BKK-05",
+   "title": "Cash book and bank reconciliation",
+   "subtopics": [
+    "two- and three-column",
+    "petty cash",
+    "reconciliation"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Cash Book",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "BKK-06",
+   "title": "Final accounts and depreciation",
+   "subtopics": [
+    "trading account",
+    "profit and loss",
+    "balance sheet",
+    "adjustments"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Profit and Loss Account",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "BKK-07",
+   "title": "Control accounts",
+   "subtopics": [
+    "debtors' and creditors' control"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Control Accounts",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "BKK-08",
+   "title": "Single entry and non-profit accounts",
+   "subtopics": [
+    "incomplete records",
+    "receipts and payments",
+    "subscriptions"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Single Entry and",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "BKK-09",
+   "title": "Manufacturing, departmental and branch accounts",
+   "subtopics": [
+    "cost of production",
+    "departments",
+    "branches"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Manufacturing",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "BKK-10",
+   "title": "Partnership and joint venture",
+   "subtopics": [
+    "deed",
+    "appropriation",
+    "joint venture"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Partnership Accounts",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "BKK-11",
+   "title": "Company accounts and ratios",
+   "subtopics": [
+    "shares",
+    "ratios",
+    "purchase of business"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Interpretation of",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "BKK-12",
+   "title": "Consignment, hire purchase and cooperatives",
+   "subtopics": [
+    "consignor and consignee",
+    "hire purchase",
+    "cooperatives"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Consignment Accounts",
+   "page": 4,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "BOOK KEEPING.pdf",
+  "sha256": "4bd3651e96f9d55203a7d63be28f41a0bdfff0e00164fef5170d209f004ce41c",
+  "pages": 5,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

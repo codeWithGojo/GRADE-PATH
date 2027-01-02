@@ -1,0 +1,405 @@
+{
+ "name": "General Mathematics",
+ "slug": "general-mathematics",
+ "category": "core",
+ "code": "MAT",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 90,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 50,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 150,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "A",
+     "answer": 5,
+     "set": 5,
+     "marks": 40,
+     "style": "short"
+    },
+    {
+     "name": "B",
+     "answer": 5,
+     "set": 8,
+     "marks": 60,
+     "style": "long"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "MAT-01",
+   "title": "Number bases and modular arithmetic",
+   "subtopics": [
+    "conversion between bases",
+    "operations in other bases",
+    "modular arithmetic"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Number bases",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "MAT-02",
+   "title": "Fractions, decimals and approximations",
+   "subtopics": [
+    "operations on fractions",
+    "significant figures",
+    "standard form",
+    "percentage error"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Fractions, Decimals and",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "MAT-03",
+   "title": "Indices and logarithms",
+   "subtopics": [
+    "laws of indices",
+    "standard form",
+    "laws of logarithms",
+    "tables and antilogarithms"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Indices",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "MAT-04",
+   "title": "Sequences and series",
+   "subtopics": [
+    "arithmetic progression",
+    "geometric progression",
+    "nth term",
+    "sum of terms"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Sequence and Series",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "MAT-05",
+   "title": "Sets",
+   "subtopics": [
+    "set notation",
+    "union and intersection",
+    "Venn diagrams",
+    "two- and three-set problems"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Sets",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "MAT-06",
+   "title": "Logical reasoning",
+   "subtopics": [
+    "statements",
+    "negation",
+    "implication",
+    "valid arguments"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Logical Reasoning",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "MAT-07",
+   "title": "Variation, ratio and rates",
+   "subtopics": [
+    "ratio",
+    "proportion",
+    "rates",
+    "direct, inverse, joint and partial variation"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Ratio, Proportions and",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "MAT-08",
+   "title": "Financial arithmetic",
+   "subtopics": [
+    "percentages",
+    "simple and compound interest",
+    "profit and loss",
+    "discount",
+    "hire purchase",
+    "depreciation"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Percentages",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "MAT-09",
+   "title": "Algebraic expressions and factorisation",
+   "subtopics": [
+    "expansion",
+    "factorisation",
+    "substitution",
+    "difference of two squares"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Algebraic expressions",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "MAT-10",
+   "title": "Linear equations and change of subject",
+   "subtopics": [
+    "linear equations",
+    "simultaneous linear equations",
+    "change of subject",
+    "word problems"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Solution of Linear",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "MAT-11",
+   "title": "Quadratic equations",
+   "subtopics": [
+    "factorising",
+    "completing the square",
+    "formula",
+    "forming equations from roots"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Quadratic Equations",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "MAT-12",
+   "title": "Graphs of linear and quadratic functions",
+   "subtopics": [
+    "tables of values",
+    "intercepts",
+    "roots from graphs",
+    "maximum and minimum",
+    "gradient of a curve"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Graphs of Linear and",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "MAT-13",
+   "title": "Linear inequalities",
+   "subtopics": [
+    "solving inequalities",
+    "number line",
+    "regions of simultaneous inequalities"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Linear Inequalities",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "MAT-14",
+   "title": "Algebraic fractions",
+   "subtopics": [
+    "simplifying",
+    "adding and subtracting",
+    "undefined values"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Algebraic Fractions",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "MAT-15",
+   "title": "Lengths, areas and volumes",
+   "subtopics": [
+    "perimeter",
+    "arcs and sectors",
+    "area of plane shapes",
+    "surface area",
+    "volume",
+    "similar solids",
+    "longitude and latitude"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Lengths and",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "MAT-16",
+   "title": "Plane geometry and circles",
+   "subtopics": [
+    "angles",
+    "parallel lines",
+    "triangles",
+    "polygons",
+    "congruent and similar shapes",
+    "circle theorems",
+    "constructions and loci"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Angles and intercepts on",
+   "page": 8,
+   "verified": true
+  },
+  {
+   "code": "MAT-17",
+   "title": "Coordinate geometry of straight lines",
+   "subtopics": [
+    "gradient",
+    "midpoint",
+    "distance",
+    "equation of a line",
+    "parallel and perpendicular lines"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "COORDINATE",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "MAT-18",
+   "title": "Trigonometry",
+   "subtopics": [
+    "ratios of acute and obtuse angles",
+    "special angles",
+    "elevation and depression",
+    "bearings",
+    "sine and cosine rules"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Sine, Cosine and Tangent",
+   "page": 10,
+   "verified": true
+  },
+  {
+   "code": "MAT-19",
+   "title": "Introductory calculus",
+   "subtopics": [
+    "differentiation of polynomials",
+    "integration of polynomials",
+    "gradient",
+    "maxima and minima"
+   ],
+   "weight": 1,
+   "country": "NG",
+   "heading": "CALCULUS",
+   "page": 11,
+   "verified": true
+  },
+  {
+   "code": "MAT-20",
+   "title": "Statistics",
+   "subtopics": [
+    "frequency tables",
+    "charts",
+    "mean, median and mode",
+    "range",
+    "variance",
+    "standard deviation",
+    "cumulative frequency"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "STATISTICS AND",
+   "page": 12,
+   "verified": true
+  },
+  {
+   "code": "MAT-21",
+   "title": "Probability",
+   "subtopics": [
+    "simple events",
+    "addition law",
+    "multiplication law",
+    "mutually exclusive and independent events"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Probability",
+   "page": 12,
+   "verified": true
+  },
+  {
+   "code": "MAT-22",
+   "title": "Vectors and transformation",
+   "subtopics": [
+    "vector addition",
+    "magnitude",
+    "reflection",
+    "rotation",
+    "translation",
+    "enlargement"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Vectors in a Plane",
+   "page": 13,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "GENERAL MATHEMATICS OR MATHEMATICS (CORE).pdf",
+  "sha256": "014b415aa6a9ba965dcdd6822e92f9375306183c7fadb28641051d013dcf200e",
+  "pages": 16,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

@@ -1,0 +1,211 @@
+{
+ "name": "Woodwork",
+ "slug": "woodwork",
+ "category": "technical",
+ "code": "WOO",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 40,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 140,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "A",
+     "answer": 5,
+     "set": 5,
+     "marks": 20,
+     "style": "short"
+    },
+    {
+     "name": "B Design and drawing",
+     "answer": 1,
+     "set": 1,
+     "marks": 40,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 180,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "",
+     "answer": 1,
+     "set": 1,
+     "marks": 100,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "WOO-01",
+   "title": "Workshop safety",
+   "subtopics": [
+    "devices",
+    "hand tools",
+    "machines",
+    "first aid"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "General Workshop safety",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "WOO-02",
+   "title": "Hand tools and machines",
+   "subtopics": [
+    "classes",
+    "uses",
+    "precautions",
+    "maintenance"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Circular saw",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "WOO-03",
+   "title": "Timber",
+   "subtopics": [
+    "trees",
+    "hardwood and softwood",
+    "conversion",
+    "seasoning",
+    "defects"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Common West African soft/hardwoods",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "WOO-04",
+   "title": "Preservation and joints",
+   "subtopics": [
+    "preservatives",
+    "widening, angle and framing joints"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Widening joints",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "WOO-05",
+   "title": "Abrasives, fittings and adhesives",
+   "subtopics": [
+    "abrasives",
+    "nails",
+    "screws",
+    "hinges",
+    "glues"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Grades: coarse, medium",
+   "page": 8,
+   "verified": true
+  },
+  {
+   "code": "WOO-06",
+   "title": "Boards and veneers",
+   "subtopics": [
+    "plywood",
+    "blockboard",
+    "chipboard",
+    "veneering"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Veneers: Types",
+   "page": 8,
+   "verified": true
+  },
+  {
+   "code": "WOO-07",
+   "title": "Design and drawing",
+   "subtopics": [
+    "sketches",
+    "cutting list",
+    "costing"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Working drawings",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "WOO-08",
+   "title": "Finishing, upholstery and turning",
+   "subtopics": [
+    "finishes",
+    "upholstery",
+    "turning",
+    "carving"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "The wood lathe",
+   "page": 10,
+   "verified": true
+  },
+  {
+   "code": "WOO-09",
+   "title": "Entrepreneurship",
+   "subtopics": [
+    "business plan",
+    "funds",
+    "marketing"
+   ],
+   "weight": 1,
+   "country": "NG",
+   "heading": "Business opportunities in",
+   "page": 11,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "WOODWORK TO I.E.pdf",
+  "sha256": "6a17b3be114880616df357f825a252a5f505fc41eb407a278972dc76c057b7f2",
+  "pages": 13,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

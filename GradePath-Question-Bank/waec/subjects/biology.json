@@ -1,0 +1,365 @@
+{
+ "name": "Biology",
+ "slug": "biology",
+ "category": "sciences",
+ "code": "BIO",
+ "country": "",
+ "note": "The syllabus has a common section, one for Ghana and one for Nigeria, Sierra Leone, The Gambia and Liberia.",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 50,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 50,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 100,
+   "marks": 70,
+   "sections": [
+    {
+     "name": "A and B",
+     "answer": 2,
+     "set": 4,
+     "marks": 40,
+     "style": "essay"
+    },
+    {
+     "name": "C",
+     "answer": 1,
+     "set": 1,
+     "marks": 30,
+     "style": "structured"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 120,
+   "marks": 80,
+   "sections": [
+    {
+     "name": "A",
+     "answer": 2,
+     "set": 2,
+     "marks": 50,
+     "style": "practical"
+    },
+    {
+     "name": "C",
+     "answer": 1,
+     "set": 1,
+     "marks": 30,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "BIO-01",
+   "title": "Classification and organisation of life",
+   "subtopics": [
+    "living and non-living things",
+    "kingdoms",
+    "levels of organisation",
+    "forms of cells"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Organization of life",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "BIO-02",
+   "title": "Cells and their environment",
+   "subtopics": [
+    "cell parts",
+    "plant and animal cells",
+    "diffusion",
+    "osmosis",
+    "active transport",
+    "cell division"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Cell structure and functions of cell",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "BIO-03",
+   "title": "Support, movement and tissues",
+   "subtopics": [
+    "skeletons",
+    "bones and joints",
+    "supporting tissues in plants",
+    "muscles"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Tissues and supporting systems",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "BIO-04",
+   "title": "Transport systems",
+   "subtopics": [
+    "blood",
+    "heart",
+    "circulation",
+    "xylem and phloem",
+    "transpiration"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Transport System",
+   "page": 8,
+   "verified": true
+  },
+  {
+   "code": "BIO-05",
+   "title": "Respiration and gas exchange",
+   "subtopics": [
+    "aerobic and anaerobic respiration",
+    "lungs",
+    "gills",
+    "breathing",
+    "stomata"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Respiratory System",
+   "page": 9,
+   "verified": true
+  },
+  {
+   "code": "BIO-06",
+   "title": "Excretion and regulation",
+   "subtopics": [
+    "kidney",
+    "liver",
+    "skin",
+    "homeostasis"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Regulation of Internal Environment",
+   "page": 9,
+   "verified": true
+  },
+  {
+   "code": "BIO-07",
+   "title": "Hormones",
+   "subtopics": [
+    "endocrine glands",
+    "effects of excess and shortage",
+    "plant hormones"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Hormonal Coordination",
+   "page": 10,
+   "verified": true
+  },
+  {
+   "code": "BIO-08",
+   "title": "Nervous coordination and sense organs",
+   "subtopics": [
+    "central and peripheral nervous systems",
+    "reflexes",
+    "eye",
+    "ear",
+    "nose",
+    "tongue",
+    "skin"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Nervous Coordination",
+   "page": 10,
+   "verified": true
+  },
+  {
+   "code": "BIO-09",
+   "title": "Reproduction and development",
+   "subtopics": [
+    "human reproduction",
+    "metamorphosis",
+    "flowers",
+    "pollination",
+    "fruits",
+    "seed dispersal",
+    "germination"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Reproductive system of mammals",
+   "page": 11,
+   "verified": true
+  },
+  {
+   "code": "BIO-10",
+   "title": "Plant nutrition",
+   "subtopics": [
+    "photosynthesis",
+    "mineral requirements"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Photosynthesis",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "BIO-11",
+   "title": "Animal nutrition",
+   "subtopics": [
+    "food substances",
+    "food tests",
+    "enzymes",
+    "alimentary canal",
+    "teeth"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Digestive enzymes",
+   "page": 14,
+   "verified": true
+  },
+  {
+   "code": "BIO-12",
+   "title": "Ecosystems and ecological factors",
+   "subtopics": [
+    "components",
+    "biotic and abiotic factors",
+    "food chains",
+    "energy flow",
+    "measurement",
+    "nutrient cycles"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Ecological factors",
+   "page": 15,
+   "verified": true
+  },
+  {
+   "code": "BIO-13",
+   "title": "Ecological management and populations",
+   "subtopics": [
+    "associations",
+    "adaptation",
+    "pollution",
+    "succession",
+    "overcrowding"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Ecological Management",
+   "page": 16,
+   "verified": true
+  },
+  {
+   "code": "BIO-14",
+   "title": "Microorganisms and health",
+   "subtopics": [
+    "carriers",
+    "useful and harmful microorganisms",
+    "public health",
+    "vaccination"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Microorganisms: Man and health",
+   "page": 18,
+   "verified": true
+  },
+  {
+   "code": "BIO-15",
+   "title": "Conservation",
+   "subtopics": [
+    "resources",
+    "methods",
+    "laws and agencies"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Conservation of Natural Resources",
+   "page": 19,
+   "verified": true
+  },
+  {
+   "code": "BIO-16",
+   "title": "Variation",
+   "subtopics": [
+    "continuous and discontinuous variation",
+    "blood groups",
+    "uses of variation"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Variation in Population",
+   "page": 19,
+   "verified": true
+  },
+  {
+   "code": "BIO-17",
+   "title": "Heredity and genetics",
+   "subtopics": [
+    "Mendel's laws",
+    "monohybrid and dihybrid crosses",
+    "sex determination",
+    "sex linkage",
+    "probability"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Biology of Heredity",
+   "page": 20,
+   "verified": true
+  },
+  {
+   "code": "BIO-18",
+   "title": "Evolution and adaptation",
+   "subtopics": [
+    "adaptation",
+    "social insects",
+    "Lamarck and Darwin",
+    "evidence"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Evidence of evolution",
+   "page": 22,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "BIOLOGY.pdf",
+  "sha256": "8c63b2f3022c771a081fafde289dc7b3248d3977099e5d3d26850447a448217e",
+  "pages": 35,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

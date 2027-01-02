@@ -1,0 +1,189 @@
+{
+ "name": "Office Practice",
+ "slug": "office-practice",
+ "category": "commercial",
+ "code": "OFP",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 50,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 130,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "A Case study",
+     "answer": 1,
+     "set": 1,
+     "marks": 20,
+     "style": "passage"
+    },
+    {
+     "name": "B",
+     "answer": 4,
+     "set": 6,
+     "marks": 80,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "OFP-01",
+   "title": "The reception",
+   "subtopics": [
+    "receptionist",
+    "qualities",
+    "duties",
+    "callers",
+    "records"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "THE RECEPTION",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "OFP-02",
+   "title": "Office machines and documents",
+   "subtopics": [
+    "machines",
+    "care",
+    "documents of each department"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Shredding machine",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "OFP-03",
+   "title": "Correspondence",
+   "subtopics": [
+    "memos",
+    "letters",
+    "notices",
+    "circulars"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Business letters",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "OFP-04",
+   "title": "Mail",
+   "subtopics": [
+    "kinds of mail",
+    "incoming and outgoing mail"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Outgoing mail",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "OFP-05",
+   "title": "Filing",
+   "subtopics": [
+    "vertical, lateral and electronic",
+    "classification",
+    "purposes"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "FILING",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "OFP-06",
+   "title": "Communication",
+   "subtopics": [
+    "verbal and non-verbal",
+    "media",
+    "agencies"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "COMMUNICATION",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "OFP-07",
+   "title": "Meetings",
+   "subtopics": [
+    "types",
+    "procedure",
+    "terms",
+    "minutes"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "MEETINGS",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "OFP-08",
+   "title": "Report writing",
+   "subtopics": [
+    "kinds",
+    "structure"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "REPORT WRITING",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "OFP-09",
+   "title": "Information",
+   "subtopics": [
+    "sources",
+    "qualities of information"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "INFORMATION",
+   "page": 4,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "OFFICE PRACTICE.pdf",
+  "sha256": "f80ff4e6993edd401bfe52398b0ed5aa16554315c5e33eab99468a768278d46e",
+  "pages": 4,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}
