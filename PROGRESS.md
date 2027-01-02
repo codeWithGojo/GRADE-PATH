@@ -3,7 +3,7 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: stand-ins, deadlines, reminders and reports for approvals (2 Jan 2027)
-- **Branch:** `feat/phase-51-approval-timing`, cut from `16bb197` (`main` plus one notes commit), in `.claude/worktrees/audit`. `main` @ `5a44ac4` merged in. Pushed for a pull request 2 Jan 2027; not merged, not live. Migration 032 is **not** in production; it was rehearsed on a Neon copy on 2 Jan 2027 (`docs/RELEASE_032.md`).
+- **Branch:** `feat/phase-51-approval-timing`, cut from `16bb197` (`main` plus one notes commit), in `.claude/worktrees/audit`. `main` @ `3022732` merged in. Pull request 40 opened 2 Jan 2027; not merged, not live. Migration 032 is **not** in production; it was rehearsed on a Neon copy on 2 Jan 2027 (`docs/RELEASE_032.md`).
 - **Done:** money approvals only. Server, database rules, Approval Centre, phone app text, notices and daily job: `docs/APPROVAL_TIMING.md`.
 - **Number:** was 031, now 032: WAEC's 031 went into production first (2 Jan 2027). This branch carries exact copies of WAEC's two 031 files, because the runner refuses gaps.
 - **Fixed on the way:** a stand-in's list of 500 requests took 26 s; now about 0.5 s. A stand-in for the owner could have taken an earlier step and left nobody for the owner's; now they take only the owner's own step.
@@ -12,6 +12,16 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Fixed in the checks:** the WAEC data test failed on Windows line endings; the Super Admin browser check picked a menu group instead of the "On" switch. **Not fixed:** `scripts/e2e-waec.mjs` passes every step but its program doesn't close by itself on Windows.
 - **Exact next step:** the owner reviews the pull request. Then, each with the owner's yes: back up production and apply 032 (an old Neon branch must go first), then merge.
 - **Open questions:** none for this phase.
+
+## Before that: public pages carry their own text (2 Jan 2027)
+- **Branch:** `feat/phase-53-page-content`, cut from `main` @ `ae99f2c`, in `.claude/worktrees/seo`. Pushed for a pull request and merged with the owner's yes. No database change.
+- **Why:** every public page sent nearly the same HTML: the whole app, with only the head and the open section different, and the content drawn later by scripts. That is a likely reason for poor indexing. Google's own reasons in Search Console haven't been read yet.
+- **Done:** `scripts/page-content.mjs` writes each public page's text and links to related pages at the end of its own section, from the app's own records (stories, formulas, notes, courses, questions). Visitors see the same text. Private pages and School Box get none. A new public page needs an entry in `RELATED` there, and in `content` unless index.html already holds its text.
+- **Combined with WAEC practice:** `main` @ `5a44ac4` was merged in, and `/waec-practice` lists its 64 syllabuses (not the unchecked study facts).
+- **Checked:** lint, build, site 535 of 535; every page in Chromium signed out and signed in (`scripts/e2e-pages.mjs`, run alone: it can time out beside the test suite).
+- **Not checked:** the School Box tests and build, the live site, what Google makes of it.
+- **Exact next step:** once it is live, request indexing in Search Console for the main pages.
+- **Open questions:** what does Page indexing in Search Console give as the reason for each page?
 
 ## Before that: WAEC practice (2 Jan 2027)
 - **Branch:** `feat/phase-46-waec`, cut from `main` @ `bbec455`, in the main checkout. Pull request 35 is merged (`main` @ `9967a08`) and live since 2 Jan 2027. Migration 031 is **in production** since 2 Jan 2027, after a rehearsal and the backup `pre-031-20270102` (`docs/RELEASE_031.md`).
