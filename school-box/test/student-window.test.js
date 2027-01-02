@@ -18,7 +18,7 @@ const main = resolve(fileURLToPath(new URL("../student/main.mjs", import.meta.ur
 
 /* Every new page, used as a student would. origin: gradepath://app, or the Study room's address. */
 async function tools(page, origin, shot) {
-  const problems = []; page.on("pageerror", error => problems.push(String(error))); page.on("console", m => { if (m.type() === "error" && !/\/api\/practice$|\/brand\/site\//.test(m.location().url)) problems.push(m.text() + " " + m.location().url); /* practice history, and the website's home page pictures, are online only */ });
+  const problems = []; page.on("pageerror", error => problems.push(String(error))); page.on("console", m => { if (m.type() === "error" && !/\/api\/(practice$|waec\/)|\/brand\/site\//.test(m.location().url)) problems.push(m.text() + " " + m.location().url); /* practice history, WAEC questions and the website's home page pictures, are online only */ });
   const go = async path => { await page.goto(origin + path); await page.waitForFunction(() => window.GP && window.GradePathStudy && window.GradePathPast); };
   await go("/problem-solver"); const solver = page.locator("#solver-host");
   await solver.getByText("This needs the AI tutor on the GradePath website.").waitFor();
@@ -36,6 +36,8 @@ async function tools(page, origin, shot) {
   await go("/past-questions"); await page.locator("#past-host form").waitFor();
   await go("/study-notes"); await page.locator(".note h2").first().waitFor({ timeout: 15_000 }).catch(async error => { throw new Error("No note opened. The page says: " + (await page.locator("#topics").innerText()).slice(0, 900) + "\n" + problems.join("\n"), { cause: error }); });
   await page.waitForTimeout(400); assert.ok(await page.locator(".note h2").first().isVisible(), "the loading shapes never cover a note that is already open");
+  await go("/waec-practice"); const waec = page.locator("#waec-centre"); await waec.getByText(/WAEC questions are on the GradePath website/).first().waitFor(); await shot("waec");
+  assert.doesNotMatch(await waec.innerText(), /Check your connection/);
   await go("/saved"); await page.locator("#saved-host").getByText("2x^2 - 5x - 3 = 0").first().waitFor(); await shot("saved");
   assert.deepEqual(problems, []);
 }

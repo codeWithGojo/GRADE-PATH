@@ -187,7 +187,7 @@
   }
 
   /* ---------- setting up ---------- */
-  const nothing = what => h("div", { className: "notice" }, h("p", {}, h("strong", {}, what || "No questions are ready for this yet.")), h("p", {}, current.late ? "We couldn't reach GradePath to look for questions. Check your connection and open this again." : "Teachers are still checking the questions for " + current.subject.name + ". You can read the syllabus now."));
+  const nothing = what => h("div", { className: "notice" }, h("p", {}, h("strong", {}, what || "No questions are ready for this yet.")), h("p", {}, window.GradePathBox || window.GradePathApp ? "WAEC questions are on the GradePath website. In this app you can read the " + current.subject.name + " syllabus." : current.late ? "We couldn't reach GradePath to look for questions. Check your connection and open this again." : "Teachers are still checking the questions for " + current.subject.name + ". You can read the syllabus now."));
   const facts = () => current.drafts ? current.facts : [], unchecked = () => current.drafts ? h("p", { className: "help" }, "Some of these questions have not been checked by a teacher yet. Each one says so.") : null;
 
   function mockTab(box) {
