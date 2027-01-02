@@ -47,10 +47,10 @@ test("GradePath Student: the study tools work with no internet, and saved work s
   try {
     if (env.GRADEPATH_STUDENT_OLD_EXE) {
       const old = await open(env.GRADEPATH_STUDENT_OLD_EXE); console.log("older app:", await old.page.evaluate(() => window.GradePathApp.version));
-      await old.page.evaluate(() => { GP.state.fromOlder = "kept"; if (!GP.commit()) throw new Error("not saved"); }); await old.page.waitForTimeout(800); await old.app.close();
+      await old.page.evaluate(() => { GP.state.tasks.push({ id: "t1", title: "Revise osmosis", done: false, due: "2027-01-09" }); if (!GP.commit()) throw new Error("not saved"); }); await old.page.waitForTimeout(800); await old.app.close();
     }
     const first = await open(exe); console.log("app:", await first.page.evaluate(() => window.GradePathApp.version));
-    if (env.GRADEPATH_STUDENT_OLD_EXE) assert.equal(await first.page.evaluate(() => GP.state.fromOlder), "kept", "work from the older app");
+    if (env.GRADEPATH_STUDENT_OLD_EXE) assert.equal(await first.page.evaluate(() => GP.state.tasks.find(t => t.id === "t1")?.title), "Revise osmosis", "work from the older app");
     await first.page.context().setOffline(true);
     await tools(first.page, "gradepath://app", shots(first.page, "student")); await first.page.waitForTimeout(800); await first.app.close();
     const again = await open(exe); await again.page.goto("gradepath://app/saved"); await again.page.locator("#saved-host").getByText("2x^2 - 5x - 3 = 0").first().waitFor(); await again.app.close();
