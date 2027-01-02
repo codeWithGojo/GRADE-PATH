@@ -55,8 +55,8 @@ export async function markAnswers(config, fetcher, question, answers) {
     input: { question: question.stem, passage: question.passage || "", parts: question.parts.map((p, i) => ({ prompt: p.prompt, any: p.any || null, points: p.points.map(x => ({ text: x.text, marks: x.marks })), also_accepted: p.also || [], model: p.model, student_answer: answers[i] })) } });
   if (!Array.isArray(data.parts) || data.parts.length !== question.parts.length) throw new Error("Incomplete marks");
   const parts = question.parts.map((p, i) => {
-    const blank = !answers[i].trim(), points = p.points.map((x, j) => { const given = data.parts[i].points?.[j]; return { text: x.text, marks: x.marks, kind: x.kind, sure: true, got: blank ? 0 : Math.min(x.marks, Math.max(0, Core.half(Number(given?.award) || 0))), reason: clean(given?.reason, 400) }; });
-    return { label: p.label || "", prompt: p.prompt, answer: answers[i], marks: p.points.reduce((s, x) => s + x.marks, 0), got: points.reduce((s, x) => s + x.got, 0), points, model: p.model, notes: [clean(data.parts[i].feedback, 800)].filter(Boolean), blank };
+    const blank = !answers[i].trim(), points = p.points.map((x, j) => { const given = data.parts[i].points?.[j]; return { text: x.text, marks: x.marks, kind: x.kind, sure: true, got: blank ? 0 : Math.min(x.marks, Math.max(0, Core.half(Number(given?.award) || 0))), reason: blank ? "" : clean(given?.reason, 400) }; });
+    return { label: p.label || "", prompt: p.prompt, answer: answers[i], marks: p.points.reduce((s, x) => s + x.marks, 0), got: points.reduce((s, x) => s + x.got, 0), points, model: p.model, notes: blank ? [] : [clean(data.parts[i].feedback, 800)].filter(Boolean), blank };
   });
   return { result: { by: "ai", got: Core.half(parts.reduce((s, p) => s + p.got, 0)), marks: question.marks, parts, overall: clean(data.overall, 1000), note: Core.ESTIMATE }, usage };
 }

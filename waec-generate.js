@@ -209,13 +209,16 @@
   };
   const topicsFor = (subject, name) => (SECTION_TOPICS[subject.slug]?.[name] || []).map(t => subject.topics.find(x => x.title === t)?.code).filter(Boolean);
 
+  /* "B" and "A Essay" in the syllabus files read as "Section B" and "Section A: Essay". */
+  const sectionName = name => String(name || "").replace(/^([A-E])(?: (.+))?$/, (_, l, rest) => "Section " + l + (rest ? ": " + rest : ""));
+
   /* A whole paper with the sections, choices, marks and time in the syllabus. Any section that cannot be filled is listed in
      `gaps`, and the marks and time are cut to match, so a short paper is never passed off as a full one. `published`: approved questions, used first. */
   function buildPaper(subject, facts, { paper = 1, seed = 1, level = 0, share = 1, published = [] } = {}) {
     const plan = subject.papers.find(p => p.paper === paper); if (!plan) return null;
     const used = new Set(), ids = [], sections = [], gaps = [], full = plan.sections.reduce((s, x) => s + x.marks, 0);
     plan.sections.forEach((s, i) => {
-      const want = { set: Math.max(1, Math.round(s.set * share)), answer: Math.max(1, Math.round(s.answer * share)) }, topics = topicsFor(subject, s.name), each = s.marks / s.answer, name = s.name || (plan.sections.length > 1 ? "Section " + (i + 1) : "All questions");
+      const want = { set: Math.max(1, Math.round(s.set * share)), answer: Math.max(1, Math.round(s.answer * share)) }, topics = topicsFor(subject, s.name), each = s.marks / s.answer, name = sectionName(s.name) || (plan.sections.length > 1 ? "Section " + (i + 1) : "All questions");
       const mine = published.filter(q => (s.style === "objective" ? q.type === "objective" : q.type === "theory" && q.style === s.style) && (!topics.length || topics.includes(q.topic)) && !ids.includes(q.id));
       const ready = Bank.shuffle(mine, seed + i).slice(0, want.set);
       const more = want.set - ready.length;
@@ -229,6 +232,6 @@
     return { subject: subject.slug, paper, kind: plan.kind, verified: plan.verified !== false, sections, gaps, marks, fullMarks: full, minutes: Math.max(5, Math.round((plan.minutes || 60) * marks / full)), complete: !gaps.length && share === 1 };
   }
 
-  const api = { objectiveSet, theorySet, buildPaper, capacity, scale, sources, calcObjective, SECTION_TOPICS };
+  const api = { sectionName, objectiveSet, theorySet, buildPaper, capacity, scale, sources, calcObjective, SECTION_TOPICS };
   if (node) module.exports = api; else root.GradePathWaecGenerate = api;
 })(globalThis);

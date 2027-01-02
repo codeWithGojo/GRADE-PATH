@@ -20,14 +20,14 @@ const site = async (drafts, key) => { const c = settings({}); c.database = ":mem
 const on = await site(true, "test"), off = await site(false, ""), browser = await chromium.launch();
 async function open(url, { width = 1280, dark = false, cookie } = {}) {
   const c = await browser.newContext({ viewport: { width, height: 850 }, serviceWorkers: "block", reducedMotion: "reduce", hasTouch: width < 600, colorScheme: dark ? "dark" : "light" }); if (cookie) { const [name, value] = cookie.split("="); await c.addCookies([{ name, value, url }]); }
-  c.setDefaultTimeout(10_000); const p = await c.newPage(); p.on("pageerror", e => problems.push(url + ": " + e.message)); p.on("console", m => { if (m.type() === "error" && !/Failed to load/.test(m.text())) problems.push(url + ": " + m.text()); }); await p.goto(url); return p;
+  c.setDefaultTimeout(10_000); if (dark) await c.addInitScript(() => localStorage.setItem("gradepath-theme", "dark")); const p = await c.newPage(); p.on("pageerror", e => problems.push(url + ": " + e.message)); p.on("console", m => { if (m.type() === "error" && !/Failed to load/.test(m.text())) problems.push(url + ": " + m.text()); }); await p.goto(url); return p;
 }
 const shot = async (p, name) => { const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (wide > 1) problems.push(name + " is " + wide + "px too wide"); if (shots) await p.screenshot({ path: shots + "/" + name + ".png", fullPage: true }); await audit(p, name, problems); };
 
 async function student(width, dark) {
   const name = (width < 600 ? "phone" : "computer") + (dark ? "-dark" : ""), email = name + "@waec.example", r = await fetch(on.base + "/api/register", { method: "POST", headers: { "content-type": "application/json", origin: on.base }, body: JSON.stringify({ email, password: PASSWORD }) }), cookie = r.headers.get("set-cookie").split(";")[0];
   const p = await open(on.base + "/waec-practice", { width, dark, cookie }), host = p.locator("#waec-centre");
-  await host.getByLabel("Subject", { exact: true }).selectOption({ label: "Economics" }); await host.getByRole("button", { name: "Start Paper 2" }).waitFor(); await shot(p, name + "-mocks");
+  await host.getByRole("combobox", { name: "Subject", exact: true }).selectOption({ label: "Economics" }); await host.getByRole("button", { name: "Start Paper 2" }).waitFor(); await shot(p, name + "-mocks");
   await host.getByRole("button", { name: "Start Paper 2" }).click(); await host.locator("textarea").first().fill("Demand is the quantity of a good that buyers are willing and able to buy at a given price."); await p.waitForTimeout(800); await shot(p, name + "-theory");
   await p.reload(); await p.getByRole("button", { name: "Carry on" }).click(); assert.match(await host.locator("textarea").first().inputValue(), /willing and able/); step(name + ": a typed answer survives a reload");
   await host.getByRole("button", { name: "Submit", exact: true }).click(); const box = p.getByRole("dialog"); assert.match(await box.innerText(), /answered/); await shot(p, name + "-confirm"); await box.getByRole("button", { name: "Keep working" }).click(); await host.getByRole("button", { name: "Submit", exact: true }).click(); await p.getByRole("dialog").getByRole("button", { name: "Submit now" }).click();

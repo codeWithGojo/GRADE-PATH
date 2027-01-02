@@ -27,3 +27,4 @@
 .waec-advice li > div:first-child { flex: 1 1 220px; min-width: 0; }
 .waec-advice .actions { margin: 0; }
 .waec-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px 32px; }
+#waec .cbt-tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
