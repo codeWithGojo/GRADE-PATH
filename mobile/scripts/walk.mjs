@@ -21,7 +21,7 @@ async function person(who) {
   await p.getByRole("button", { name: /^sign in/i }).first().click(); await look("sign in");
   await p.getByLabel("Email").fill(s.people[who].email); await p.getByLabel("Password", { exact: true }).fill(PASSWORD); await p.locator("form button[type=submit]").click();
   await p.locator("nav button").first().waitFor(); await p.waitForTimeout(600);
-  const root = async () => { await p.bringToFront(); if (await p.locator("dialog[open], .sheet").count()) await p.keyboard.press("Escape"); if (!await p.locator("nav button").first().isVisible() && !await p.getByRole("button", { name: "Back", exact: true }).count()) await p.goto(s.url); await p.locator("#app").waitFor(); for (let k = 0; k < 6 && !await p.locator("nav button").first().isVisible(); k++) { await p.getByRole("button", { name: "Back", exact: true }).click(); await p.waitForTimeout(150); } };
+  const root = async () => { await p.bringToFront(); for (let k = 0; k < 3 && await p.locator("dialog[open], .sheet").count(); k++) await p.keyboard.press("Escape"); /* closing one question can ask another */ if (!await p.locator("nav button").first().isVisible() && !await p.getByRole("button", { name: "Back", exact: true }).count()) await p.goto(s.url); await p.locator("#app").waitFor(); for (let k = 0; k < 6 && !await p.locator("nav button").first().isVisible(); k++) { await p.getByRole("button", { name: "Back", exact: true }).click(); await p.waitForTimeout(150); } };
   const tabs = p.locator("nav button"), n = await tabs.count();
   for (let i = 0; i < n; i++) {
     await root(); const tab = (await tabs.nth(i).innerText()).trim().split("\n").pop(); await tabs.nth(i).click(); await look(tab);
@@ -29,7 +29,7 @@ async function person(who) {
     for (let j = 0; j < Math.min(rows.length, 9); j++) {
       const name = rows[j].split("\n")[0]; if (/website|\.pdf|sheet|Cell structure|CBT Hall|Unity College|^Study$|^My children$/i.test(name)) continue;
       try { await root(); await tabs.nth(i).click(); await p.waitForTimeout(120); const row = p.locator("#main button.row, #main button.shortcut").nth(j); if (!await row.count()) continue; await row.click(); await look(tab + "-" + name);
-        const inner = await p.locator("#main button.row").allInnerTexts(); if (inner.length && !/Biology|Notes/.test(name)) { const second = inner[0].split("\n")[0]; if (!/website|\.pdf|sheet|Cell structure/i.test(second)) { await p.locator("#main button.row").first().click(); await look(`${tab}-${name}-${second}`); } } }
+        const inner = await p.locator(".sheet").count() ? [] : await p.locator("#main button.row").allInnerTexts(); /* a sheet covers the rows */ if (inner.length && !/Biology|Notes/.test(name)) { const second = inner[0].split("\n")[0]; if (!/website|\.pdf|sheet|Cell structure/i.test(second)) { await p.locator("#main button.row").first().click(); await look(`${tab}-${name}-${second}`); } } }
       catch (e) { bad(name + " wouldn't open: " + e.message.split("\n")[0]); await p.goto(s.url); await p.locator("nav button").first().waitFor(); }
     }
   }

@@ -2,7 +2,16 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: approval limits (27 Dec 2026)
+## Latest checkpoint: slide to pay and Updates in the Android app (2 Jan 2027)
+- **Branch:** `feat/phase-52-app-pay-updates`, cut from `main` @ `bbec455`, in `.claude/worktrees/payment-slider-update-side-93ab11`. Not pushed, merged or released. No database change.
+- **Done:** app 1.1.0. GradePath Plus with a slide to pay, only in the website's APK; an Updates page with what's new and the APK download. How both work: `docs/MOBILE_APP.md`.
+- **Checked:** lint, build, site 501 of 501; app types, unit tests 11 of 11, phone-sized browser journeys 15 of 15 with a pretend Paystack, every student screen at 320 px dark and 360 px light.
+- **Not checked:** a real phone, Paystack's own test mode, downloading and installing the APK over 1.0.0.
+- **Exact next step:** with the owner's yes, push and open a pull request; after merging, tag `android-v1.1.0`, then set `GRADEPATH_MOBILE_LATEST=1.1.0` on the website.
+- **Open questions:** Paystack test keys and plan codes for the server. Without them the app doesn't show Plus.
+- **Found, not fixed:** after a successful payment the website says "Payment is still pending", because `/api/billing/verify`'s `status` is overwritten by the subscription's (`server/billing.mjs`, `verify`). Plus does turn on. The app doesn't use that field.
+
+## Before that: approval limits (27 Dec 2026)
 - **Branch:** `feat/phase-45-approval-limits`, cut from `main` @ `c11ffc0`, in `.claude/worktrees/audit`. Pull request opened 27 Dec 2026; not merged or deployed. Migration 030 is **in production** since 27 Dec 2026, after a rehearsal and the backup `pre-030-20261227` (`docs/RELEASE_030.md`).
 - **Done:** which role approves how much, by kind and campus, with up to four steps; requests split into pieces count together. Server, School Box online pages, phone app and notices: `docs/APPROVAL_LIMITS.md`.
 - **Number:** 030, not 031 as older notes say: the runner refuses gaps. `feat/phase-27-nigeria-discovered` must renumber its 030 when it merges.
