@@ -2,15 +2,16 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: Windows apps 0.3.12 released (2 Jan 2027)
-- **Branch:** `feat/phase-51-windows-0.3.12`, in `.claude/worktrees/gradepath-2-upgrade-54c94a`. Released with the owner's yes: tag `school-box-v0.3.12` is on `a3065ae`, the commit that was tested. `main` was merged in after that for these notes. **The branch is pushed but not merged to `main`**, so the website does not have its fixes yet. No database change of its own.
+## Latest checkpoint: Windows apps 0.3.12 released, and its fixes live on the website (2 Jan 2027)
+- **Branch:** `feat/phase-51-windows-0.3.12`, in `.claude/worktrees/gradepath-2-upgrade-54c94a`. Released with the owner's yes: tag `school-box-v0.3.12` is on `a3065ae`, the commit that was tested. Merged to `main` (`c99e9b8`, pull request 42) with the owner's yes, and live since 2 Jan 2027. No database change of its own.
 - **Done:** both apps carry the website as it was at `main` @ `3022732`: course roadmap, problem solver, diagrams, illustrations, past-question analysis, saved items, JAMB Challenge Mode and the WAEC syllabuses. Where a tool needs the AI tutor or WAEC's questions, the apps say so.
-- **Fixed, and the website has both faults until this branch is merged:** (1) study tool pages could stay on "Loading…" for good when their own file arrived before the tools they are built with (reproduced on the live site by delaying `app-tools.js`); (2) the loading shapes could cover a study note that opened quickly.
-- **Linked School Boxes:** worked solutions, photos and AI diagrams go through the website's `/api/device/tutor`. They need this branch on the website too; until then the app says they need the tutor.
+- **Fixed, in the apps and on the website:** (1) study tool pages could stay on "Loading…" for good when their own file arrived before the tools they are built with (reproduced on the live site by delaying `app-tools.js`); (2) the loading shapes could cover a study note that opened quickly.
+- **Linked School Boxes:** worked solutions, photos and AI diagrams go through the website's `/api/device/tutor`. The website has had its side since the merge.
 - **Not in 0.3.12:** approval stand-ins and deadlines (migration 032), which reached `main` while 0.3.12 was being tested.
 - **Checked on `a3065ae`:** lint, build; site 557 of 558 (the WAEC data test failed only on Windows line endings; already fixed on `main`); School Box 116 passed, 5 skipped by default and passed separately with real windows; work saved in 0.3.11 opens in 0.3.12; six pages opened 30 times each in the built app, none blank; browser checks study-tools, WAEC, search and pages. GitHub ran the School Box tests again before publishing.
 - **Not checked:** running the installers, an installed copy updating itself, the real AI tutor, a real exam hall. The installers are unsigned, so Windows may warn.
-- **Exact next step:** with the owner's yes, a pull request from this branch to `main`, so the website gets the two fixes.
+- **Checked live after the merge:** with `app-tools.js` held back 2.5 s, the five study tool pages open (diagrams and roadmap stayed blank before), a study note stays open through six reloads, no page errors.
+- **Exact next step:** the owner updates one PC from 0.3.11 to 0.3.12 and tries it. The next Windows version would bring approval stand-ins and deadlines.
 - **Open questions:** none.
 
 ## Before that: stand-ins, deadlines, reminders and reports for approvals (2 Jan 2027)
