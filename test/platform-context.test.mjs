@@ -14,10 +14,11 @@ import { migratedDatabase } from "./helpers/pglite.mjs";
 const REVIEWED = {
   "admin-auth.mjs": [1, "Super Admin sign-in and staff list: ids come from the password check or the session, and staff changes check for a Super Admin again"],
   "admissions.mjs": [1, "the public form: the id and name of one active school, from its address"],
+  "approval-timing.mjs": [1, "names of staff in this school who can approve money, for choosing a stand-in: read only after the person's own right to approve or set limits was checked"],
   "centres.mjs": [5, "a centre invite; the public page and booking of an approved centre; the exam behind a booking code"],
   "guardians.mjs": [3, "sending waiting emails: the email says something is ready, never the content; and leaving out staff who didn't ask for one"],
   "institution-billing.mjs": [1, "GradePath's own plans and invoices, after mayManage or a verified Paystack event"],
-  "notices.mjs": [3, "after a member of staff's own permitted save, in that school only: who could decide on it, adding their notices, closing old ones; nothing read goes back to the person"],
+  "notices.mjs": [6, "after a member of staff's own permitted save, in that school only: who could decide on it, adding their notices, closing old ones, whether they reminded today, and both names of a stand-in; and the daily job, which finds money requests that are due in every school and returns only counts. Nothing read goes back to a person"],
   "organisations.mjs": [4, "totals of the schools that joined; a join code; an invite; the organisation's name"],
   "practice.mjs": [1, "the leaderboard's count: the school and class come from the student's own record, and only made-up names and totals go back"],
   "school-portal.mjs": [1, "a student's own login code: every id comes from the code's row"],

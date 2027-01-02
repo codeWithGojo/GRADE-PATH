@@ -49,7 +49,7 @@ Status words are the brief's own.
 |---|---|---|---|
 | 1. Approval Centre | Implemented and tested | One list for results, money, leave, payroll and journals. Nobody approves their own request (checked by the database). Authority is checked when deciding. Rejections need a reason. A request's amount can't be changed after it is sent. Notices, and a person's last 20 decisions | – |
 | 1. Limits by amount, role, type and campus; levels | Built and tested on `feat/phase-45-approval-limits`, not merged or live | Money requests: `docs/APPROVAL_LIMITS.md` | By department, steps at the same time, payroll and journals |
-| 1. Splitting detection, stand-ins with an end date, deadlines, escalation, speed and workload reports | Not implemented | Request and decision times are stored, so reports can start from real data | All of it |
+| 1. Splitting detection, stand-ins with an end date, deadlines, escalation, speed and workload reports | Built and tested on `feat/phase-51-approval-timing`, not merged or live | Money requests: `docs/APPROVAL_TIMING.md` | Results, leave, payroll and journals; public holidays |
 | 2. Snapshots, copies outside Neon, alerts | Not implemented | Written steps and two rehearsals | See above |
 | 2. Tenant isolation, migration checks, health page | Implemented and tested | Forced row security, a restricted database role, `test/isolation.test.mjs`, `test/rls-security.test.mjs`, health in Super Admin | Health doesn't cover backups |
 | 3. Students, staff, attendance, admissions, sessions, programmes, results, finance, accounting, payroll, leave, documents, both portals, notices, trends, search | Implemented and tested, hidden (school accounts off) | Each has a service, database rules, a page and tests | Students can't ask the school for anything |
@@ -116,7 +116,7 @@ One branch each, in this order. A phase starts when the one before it passes its
 | 38 | Put an exam backup back (F6) | None |
 | 39 | Backups: a daily copy outside Neon, a restore check, an alert when a copy fails, a daily job (F7) | None |
 | 40 | Approval limits: rules by amount, type, role and campus; steps; splitting; safe treatment of waiting requests | New tables |
-| 41 | Approval stand-ins, deadlines, escalation, reports | New tables |
+| 41 | Approval stand-ins, deadlines, escalation, reports (built as phase 51) | New tables (migration 031) |
 | 42 | Early warning, then comparisons and forecasts | New tables |
 | 43 | Exam analytics, then incidents in School Box | Small |
 | 44 | Computer registry | New tables |

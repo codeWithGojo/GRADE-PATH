@@ -2,14 +2,24 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: approval limits (27 Dec 2026)
+## Latest checkpoint: stand-ins, deadlines, reminders and reports for approvals (2 Jan 2027)
+- **Branch:** `feat/phase-51-approval-timing`, cut from `16bb197` (`main` plus one notes commit), in `.claude/worktrees/audit`. Not pushed, not merged, not live. Migration 031 is **not** in production.
+- **Done:** money approvals only. Server, database rules, Approval Centre, phone app text, notices and daily job: `docs/APPROVAL_TIMING.md`.
+- **Number:** `feat/phase-46-waec` also has a 031; whichever merges second must renumber.
+- **Fixed on the way:** a stand-in's list of 500 requests took 26 s; now about 0.5 s. A stand-in for the owner could have taken an earlier step and left nobody for the owner's; now they take only the owner's own step.
+- **Checked:** @@CHECKED@@
+- **Not checked:** the phone app on a phone; 031 on Neon; the daily job on the live site (it needs `CRON_SECRET`, which isn't set).
+- **Exact next step:** with the owner's yes, rehearse 031 on a Neon copy (apply, undo, apply again), then a pull request. 031 goes to production before the code does.
+- **Open questions:** none for this phase.
+
+## Before that: approval limits (27 Dec 2026)
 - **Branch:** `feat/phase-45-approval-limits`, cut from `main` @ `c11ffc0`, in `.claude/worktrees/audit`. Pull request 34 **merged and live 27 Dec 2026** (`bbec455`). Migration 030 is **in production** since 27 Dec 2026, after a rehearsal and the backup `pre-030-20261227` (`docs/RELEASE_030.md`).
 - **Done:** which role approves how much, by kind and campus, with up to four steps; requests split into pieces count together. Server, School Box online pages, phone app and notices: `docs/APPROVAL_LIMITS.md`.
 - **Number:** 030, not 031 as older notes say: the runner refuses gaps. `feat/phase-27-nigeria-discovered` must renumber its 030 when it merges.
 - **Fixed on the way:** the list took 4.5 s with 500 limited requests waiting; now 0.1 s.
 - **Checked:** lint, build, site 501 of 501, School Box 115 of 118 (3 window tests skipped, none failed), both approval pages in Chromium.
 - **Not checked:** the phone app's changes (its packages aren't installed here; the type check finds nothing in the changed files), the app running against Neon at 030.
-- **Exact next step:** the owner opens Super Admin and checks Health shows version 30 (it is behind a Vercel sign-in). Then, on a new branch from `main`: stand-ins, deadlines, reminders and reports.
+- **Exact next step:** the owner opens Super Admin and checks Health shows version 30 (it is behind a Vercel sign-in).
 - **Open questions:** none for this phase.
 
 ## Before that: mobile offline test fixed (27 Dec 2026)

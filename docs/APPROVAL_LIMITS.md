@@ -21,7 +21,7 @@ in the Approval Centre (`approvals-ui.js`). With no limits set, everything works
 ## Limits
 - Payroll and journals keep their own single approval. Money requests have no department, so there is no limit by department. Steps go one after another, never at the same time.
 - Splitting across different categories without a vendor isn't noticed.
-- No stand-ins, deadlines, reminders or reports yet. If nobody holds a step's role, only the owner can take it, and the page says so.
+- Stand-ins, deadlines, reminders and reports: `docs/APPROVAL_TIMING.md`. If nobody holds a step's role, only the owner can take it, and the page says so.
 
 ## Tests
 `test/approval-limits.test.mjs` (14, also in direct SQL) and `scripts/e2e-approval-limits.mjs <folder>` (also at 360 px, dark).

@@ -7,6 +7,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 
 | Item | Status | Where |
 |---|---|---|
+| Phase 51: stand-ins, deadlines, reminders and reports for money approvals (migration 031) | Built and tested on `feat/phase-51-approval-timing`; not merged, not live, 031 not in production | `docs/APPROVAL_TIMING.md` |
 | Phase 45: approval limits by amount, role, kind and campus (migration 030) | Merged and live since 27 Dec 2026 (pull request 34, `bbec455`), with migration 030 in production; schools see it once school accounts are on | `docs/APPROVAL_LIMITS.md` |
 | Phase 42: School Box 0.3.11 with the new design, the 7,045 bank questions and a quicker start | Released 27 Dec 2026 (0.3.11) and merged to `main` | `GradePath-Question-Bank/reports/tracker.md` |
 | Phase 41: Windows apps 0.3.10, with quick Stop and shared-computer answers fixed | Released 27 Dec 2026 (0.3.10) and merged to `main` | `PROGRESS.md` |
