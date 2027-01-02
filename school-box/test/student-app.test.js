@@ -44,6 +44,8 @@ test("the assistant answers from the library, and online services say so", async
     const answer = await (await ask("/api/tutor", { mode: "explain", question: "What is Boyle's law?" })).json();
     assert.match(answer.answer, /not the AI/); assert.match(answer.answer, /Boyle's law/);
     assert.equal((await ask("/api/tutor", { mode: "explain", question: "" })).status, 400);
+    for (const mode of ["solve", "diagram"]) assert.equal((await ask("/api/tutor", { mode, question: "photosynthesis" })).status, 503, mode);
+    assert.equal((await (await ask("/api/status")).json()).aiOffline, true);
     assert.equal((await ask("/api/practice", {})).status, 404);
     assert.equal((await (await ask("/api/status")).json()).account.id, "this-computer");
   } finally { done(); }

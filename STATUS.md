@@ -7,9 +7,10 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 
 | Item | Status | Where |
 |---|---|---|
+| Windows apps 0.3.12: the new study tools, and pages that no longer stay on "Loading…" | Released 2 Jan 2027 (0.3.12); branch `feat/phase-51-windows-0.3.12` not merged, so the website lacks the two page fixes | `PROGRESS.md` |
 | Phase 51: stand-ins, deadlines, reminders and reports for money approvals (migration 032) | Built and tested on `feat/phase-51-approval-timing`; pull request 40; migration 032 in production since 2 Jan 2027 | `docs/APPROVAL_TIMING.md` |
 | Phase 52: Android app 1.1.0, slide to pay for Plus and an Updates page | Built and tested in a browser on `feat/phase-52-app-pay-updates`; not merged or released; needs Paystack test keys | `docs/MOBILE_APP.md` |
-| Phase 47: academic intelligence: JAMB Challenge Mode, course notes and roadmap, solver, diagrams, illustrations, past-question analysis, saved items, search | Built and tested on `feat/phase-47-academic-intelligence`; not pushed or merged; no database change; AI parts wait for the key | `PROGRESS.md` |
+| Phase 47: academic intelligence: JAMB Challenge Mode, course notes and roadmap, solver, diagrams, illustrations, past-question analysis, saved items, search | Merged (pull request 36) and live since 2 Jan 2027; no database change; AI parts wait for the key | `PROGRESS.md` |
 | Phase 45: approval limits by amount, role, kind and campus (migration 030) | Merged and live since 27 Dec 2026 (pull request 34, `bbec455`), with migration 030 in production; schools see it once school accounts are on | `docs/APPROVAL_LIMITS.md` |
 | Phase 42: School Box 0.3.11 with the new design, the 7,045 bank questions and a quicker start | Released 27 Dec 2026 (0.3.11) and merged to `main` | `GradePath-Question-Bank/reports/tracker.md` |
 | Phase 41: Windows apps 0.3.10, with quick Stop and shared-computer answers fixed | Released 27 Dec 2026 (0.3.10) and merged to `main` | `PROGRESS.md` |

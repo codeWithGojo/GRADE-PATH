@@ -23,6 +23,7 @@ test("without internet the answers come from the library, say so, and cost nothi
     assert.match(notes.answer, /Osmosis is the movement/);
     assert.equal(notes.sources[0].title, "Bio");
     await assert.rejects(assistant.ask("s1", { mode: "explain", question: " " }), error => error.status === 400);
+    for (const mode of ["solve", "diagram"]) await assert.rejects(assistant.ask("s1", { mode, question: "photosynthesis" }), error => error.status === 503 && /hasn't connected/.test(error.message));
     assistant.saveSettings({ assistant: false });
     await assert.rejects(assistant.ask("s1", { mode: "explain", question: "force" }), error => error.status === 403);
     assert.equal(service.setting("assistant-uses"), null);
@@ -59,6 +60,23 @@ test("the school's own key is encrypted, never shown, limited per student, and f
   } finally { await box.close(); }
 });
 
+test("a worked solution from a photo, and a diagram, come back whole through the school's own key", async () => {
+  const solved = { read: "3x = 9", unclear: "", steps: [{ do: "Divide by 3", math: "x = 3", why: "To leave x alone", simple: "" }], final: "x = 3", check: "3 × 3 = 9", other: "", formulas: [], mistakes: [], similar: [] };
+  let online = true, sent = "", next = { answer: "Solved.", source_ids: [], questions: [], result: solved };
+  const box = createServer({ fetch: async (url, options) => { if (!online) throw new Error("no internet"); sent = options.body; return reply(JSON.stringify(next)); } });
+  try {
+    box.assistant.connect(safe); box.assistant.saveKey(KEY);
+    const image = "data:image/png;base64," + Buffer.concat([Buffer.from("89504e470d0a1a0a", "hex"), Buffer.alloc(90_000)]).toString("base64");
+    assert.equal((await box.assistant.ask("s1", { mode: "solve", question: "Solve the picture", image })).result.final, "x = 3");
+    assert.ok(sent.includes(image));
+    next = { answer: "A cycle.", source_ids: [], questions: [], result: { outline: "A -> B" } };
+    assert.equal((await box.assistant.ask("s1", { mode: "diagram", type: "cycle", question: "Water cycle" })).result.outline, "A -> B");
+    online = false; const left = box.assistant.allowance("s1").remaining;
+    await assert.rejects(box.assistant.ask("s1", { mode: "solve", question: "A word problem" }), error => error.status === 503);
+    assert.equal(box.assistant.allowance("s1").remaining, left, "a failed question isn't counted");
+  } finally { await box.close(); }
+});
+
 test("a box linked to GradePath asks through its link, without naming the student", async () => {
   const calls = [];
   const cloudFetch = async (url, options) => {
@@ -75,5 +93,8 @@ test("a box linked to GradePath asks through its link, without naming the studen
     const asked = calls.at(-1);
     assert.match(asked.url, /\/api\/device\/tutor$/);
     assert.ok(!/Ada|SS3-001/.test(asked.body));
+    /* This pretend website is older than the box: it sends no worked result. */
+    await assert.rejects(controller.assistant.ask("s1", { mode: "diagram", type: "cycle", question: "Water cycle" }), error => error.status === 503);
+    assert.equal(JSON.parse(calls.at(-1).body).type, "cycle");
   } finally { await controller.close(); }
 });

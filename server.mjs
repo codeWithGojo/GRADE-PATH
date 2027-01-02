@@ -315,14 +315,14 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       if (pathname === "/api/device/tutor" && method === "POST") {
         const { device } = await devices.status(secret);
         if (!config.ai.key || !config.ai.boxLimit || !config.ai.boxTotalLimit) throw new AppError(503, "The AI tutor is unavailable right now.");
-        const prepared = prepareQuestion(await jsonBody(request));
+        const prepared = prepareQuestion(await jsonBody(request, IMAGE_LIMIT + 50_000));
         const day = new Date(Date.now() + 3_600_000).toISOString().slice(0, 10);
         await limit("box-tutor-" + device.id + "-" + day, config.ai.boxLimit, 86_400_000);
         await limit("box-tutor-all-" + day, config.ai.boxTotalLimit, 86_400_000);
         let answer;
         try { answer = await answerQuestion(prepared, config.ai, fetcher); }
         catch { throw new AppError(502, "The tutor could not finish this request. Try again in a moment."); }
-        json(response, 200, { answer: answer.answer, sources: answer.sources, questions: answer.questions });
+        json(response, 200, { answer: answer.answer, sources: answer.sources, questions: answer.questions, ...(answer.result ? { result: answer.result } : {}) });
         return;
       }
       throw new AppError(404, "Page not found.");

@@ -2,7 +2,18 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: stand-ins, deadlines, reminders and reports for approvals (2 Jan 2027)
+## Latest checkpoint: Windows apps 0.3.12 released (2 Jan 2027)
+- **Branch:** `feat/phase-51-windows-0.3.12`, in `.claude/worktrees/gradepath-2-upgrade-54c94a`. Released with the owner's yes: tag `school-box-v0.3.12` is on `a3065ae`, the commit that was tested. `main` was merged in after that for these notes. **The branch is pushed but not merged to `main`**, so the website does not have its fixes yet. No database change of its own.
+- **Done:** both apps carry the website as it was at `main` @ `3022732`: course roadmap, problem solver, diagrams, illustrations, past-question analysis, saved items, JAMB Challenge Mode and the WAEC syllabuses. Where a tool needs the AI tutor or WAEC's questions, the apps say so.
+- **Fixed, and the website has both faults until this branch is merged:** (1) study tool pages could stay on "Loading…" for good when their own file arrived before the tools they are built with (reproduced on the live site by delaying `app-tools.js`); (2) the loading shapes could cover a study note that opened quickly.
+- **Linked School Boxes:** worked solutions, photos and AI diagrams go through the website's `/api/device/tutor`. They need this branch on the website too; until then the app says they need the tutor.
+- **Not in 0.3.12:** approval stand-ins and deadlines (migration 032), which reached `main` while 0.3.12 was being tested.
+- **Checked on `a3065ae`:** lint, build; site 557 of 558 (the WAEC data test failed only on Windows line endings; already fixed on `main`); School Box 116 passed, 5 skipped by default and passed separately with real windows; work saved in 0.3.11 opens in 0.3.12; six pages opened 30 times each in the built app, none blank; browser checks study-tools, WAEC, search and pages. GitHub ran the School Box tests again before publishing.
+- **Not checked:** running the installers, an installed copy updating itself, the real AI tutor, a real exam hall. The installers are unsigned, so Windows may warn.
+- **Exact next step:** with the owner's yes, a pull request from this branch to `main`, so the website gets the two fixes.
+- **Open questions:** none.
+
+## Before that: stand-ins, deadlines, reminders and reports for approvals (2 Jan 2027)
 - **Branch:** `feat/phase-51-approval-timing`, cut from `16bb197` (`main` plus one notes commit), in `.claude/worktrees/audit`. `main` @ `3022732` merged in. Pull request 40 opened 2 Jan 2027; the owner said to merge it once checks pass. Migration 032 is **in production** since 2 Jan 2027, after a rehearsal and the backup `pre-032-20270102` (`docs/RELEASE_032.md`).
 - **Done:** money approvals only. Server, database rules, Approval Centre, phone app text, notices and daily job: `docs/APPROVAL_TIMING.md`.
 - **Number:** was 031, now 032: WAEC's 031 went into production first (2 Jan 2027). This branch carries exact copies of WAEC's two 031 files, because the runner refuses gaps.
@@ -43,7 +54,7 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Found, not fixed:** after a successful payment the website says "Payment is still pending", because `/api/billing/verify`'s `status` is overwritten by the subscription's (`server/billing.mjs`, `verify`). Plus does turn on. The app doesn't use that field.
 
 ## Before that: academic intelligence (2 Jan 2027)
-- **Branch:** `feat/phase-47-academic-intelligence`, in `.claude/worktrees/gradepath-2-upgrade-54c94a`. Not pushed, not merged, not deployed. **No database change**: saved items travel in the existing workspace backup.
+- **Branch:** `feat/phase-47-academic-intelligence`, in `.claude/worktrees/gradepath-2-upgrade-54c94a`. Merged to `main` (`27b3e18`, pull request 36) and live since 2 Jan 2027. **No database change**: saved items travel in the existing workspace backup.
 - **Done:** JAMB levels, Challenge Mode, adaptive advice and question reports; notes for four computing courses (19 topics); course roadmap from the NUC and University of Ibadan documents with progress and next courses; problem solver (by rule, and by the AI tutor for photos and word problems); diagrams; 14 illustrations; past-question analysis of papers the student adds; saved items; one search with filters, history and spelling help. Inventory and order of work: the phase 47 plan commit `df1f094`.
 - **Rules kept:** a university is added only from its own published list; "suggested after" is GradePath's advice and says so; a lecturer counts only with evidence and at least two papers; course notes say they are drafts.
 - **Browser check for this phase:** `node scripts/e2e-study-tools.mjs [folder]` and `node scripts/e2e-challenge.mjs`.

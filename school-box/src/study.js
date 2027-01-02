@@ -96,11 +96,11 @@ export function createStudy({ service, assistant, brand = null, clock = () => Da
   /* The three online services the site's own pages ask for, answered by this box. */
   app.get("/api/status", (request, response) => {
     const { limit, remaining } = assistant.allowance(request.student.id);
-    response.json({ online: true, workspaceBackup: false, mailConfigured: false, aiConfigured: assistant.settings().assistant, billingMode: "", billingPlans: [], inviteRequired: false,
+    response.json({ online: true, workspaceBackup: false, mailConfigured: false, aiConfigured: assistant.settings().assistant, aiOffline: assistant.status().route === "offline", billingMode: "", billingPlans: [], inviteRequired: false,
       account: { id: request.student.id, email: request.student.loginId, name: request.student.name, role: "student", studyProfile: { mode: "secondary" }, emailVerified: false, billing: { active: false, history: [] }, tutorRemaining: remaining, tutorLimit: limit } });
   });
   app.get("/api/benchmark", (request, response) => response.json({ result: null }));
-  app.post("/api/tutor", express.json({ limit: "60kb" }), async (request, response) => response.json(await assistant.ask(request.student.id, request.body || {})));
+  app.post("/api/tutor", express.json({ limit: "1500kb" }), async (request, response) => response.json(await assistant.ask(request.student.id, request.body || {})));
   app.post("/api/client-error", (request, response) => response.status(204).end());
 
   app.get("/", (request, response) => response.redirect(302, HOME));

@@ -29,7 +29,7 @@
   const ai = {
     on: () => Boolean(session().online && session().aiConfigured), signedIn: () => Boolean(session().account),
     /* Why it can't be used now, or "" when it can. */
-    why() { return !ai.on() ? "The AI tutor isn't switched on yet." : !ai.signedIn() ? "Sign in to use the AI tutor." : ""; },
+    why() { return !ai.on() ? "The AI tutor isn't switched on yet." : session().aiOffline ? "This needs the AI tutor on the GradePath website. This app's own helper only searches its library." : !ai.signedIn() ? "Sign in to use the AI tutor." : ""; },
     /* The same question in one visit is answered from memory, so it costs nothing. fresh asks again. */
     async ask(input, { fresh = false } = {}) {
       if (ai.why()) throw new Error(ai.why());
