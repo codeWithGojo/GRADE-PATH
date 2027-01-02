@@ -101,7 +101,31 @@ const journeys = {
     const f = await phone(); await f.signIn("student"); await f.p.route("**/api/**", async r => { await wait(2500); await r.continue().catch(() => {}); }); const began = Date.now(); await f.p.reload(); await f.sees("Latest average"); const took = Date.now() - began; assert(took < 2400, "the saved home opens before the network answers, took " + took); return f;
   },
   async update() {
-    const f = await phone(); await f.p.route("**/api/status", async r => { const a = await r.fetch(), d = await a.json(); await r.fulfill({ response: a, json: { ...d, mobileApp: { latest: "9.0.0", minimum: "9.0.0" } } }); }); await f.p.reload(); await f.sees(/update/i); assert.equal(await f.p.locator("nav button").count(), 0, "an app that is too old stops"); return f;
+    const f = await phone(); await f.p.route("**/api/status", async r => { const a = await r.fetch(), d = await a.json(); await r.fulfill({ response: a, json: { ...d, mobileApp: { latest: "9.0.0", minimum: "9.0.0" } } }); }); await f.p.reload(); await f.sees(/update/i); assert.equal(await f.p.locator("nav button").count(), 0, "an app that is too old stops");
+    await f.button("Update the app").click(); await f.sees("Version 9.1.0 is ready"); return f;
+  },
+  async updates() {
+    const f = await phone(); let asked = ""; await f.c.route("https://github.com/**", r => { asked = r.request().url(); return r.fulfill({ body: "the APK" }); });
+    await f.p.route("**/api/status", async r => { const a = await r.fetch(); await r.fulfill({ response: a, json: { ...await a.json(), mobileApp: { latest: "9.1.0" } } }); }); await f.button("Study without an account").click(); await f.p.reload();
+    await f.button("See the update").click(); await f.sees("Version 9.1.0 is ready"); await f.sees("Faster mocks"); await f.p.screenshot({ path: "test-output/updates.png" });
+    await f.button("Download update (3.9 MB)").click(); await until(() => asked, "the download"); assert.match(asked, /gradepath-android\/GradePath-9\.1\.0\.apk$/); await f.back(); await f.tab("Profile"); await f.sees("New version"); return f;
+  },
+  async pay() {
+    const f = await phone(); let page = 0; await f.c.route("https://checkout.paystack.com/**", r => { page++; return r.fulfill({ body: "Paystack" }); });
+    await f.signIn("newcomer");
+    const set = async () => { await f.button("Quick 10").click(); const end = f.p.locator(".sheet").getByRole("button", { name: "End it and start new", exact: true }); await f.p.locator(".sheet, .option").first().waitFor(); if (await end.count()) { await end.click(); await f.sees("End that set?"); await end.click(); } };
+    for (let i = 0; i < 3; i++) { await f.tab("Practice"); await set(); await f.p.locator(".option").first().waitFor(); await f.p.reload(); await f.p.locator("nav button").first().waitFor(); }
+    await f.tab("Practice"); await set(); await f.sees("You've used today's 3 free practice sets"); await f.button("Weekly").click(); await f.sees("Slide to pay ₦500"); await wait(400); await f.p.screenshot({ path: "test-output/pay.png" });
+    const thumb = f.p.locator(".slide-thumb"), starts = () => saves("/api/billing/start"), pull = async part => { const a = await thumb.boundingBox(), b = await f.p.locator(".slide").boundingBox(), y = a.y + a.height / 2, x = a.x + a.width / 2; await f.p.mouse.move(x, y); await f.p.mouse.down(); await f.p.mouse.move(x + (b.width - a.width) * part, y, { steps: 8 }); if (part < 1) await f.p.screenshot({ path: "test-output/pay-half.png" }); await f.p.mouse.up(); };
+    await pull(.6); await wait(400); assert.equal(starts(), 0, "letting go early pays nothing"); assert.equal(await f.p.locator(".sheet").count(), 1, "and asks nothing");
+    await pull(1); await f.sees("Finish paying on Paystack's page"); assert.equal(starts(), 1, "one payment"); await until(() => page === 1, "Paystack's page");
+    assert.equal([...s.paystack.charges.values()][0].amount, 50_000, "the weekly price");
+    await f.button("Check my payment").click(); await f.sees("hasn't confirmed"); await f.p.screenshot({ path: "test-output/pay-waiting.png" });
+    /* The app is closed on Paystack's page. Opening it again finds the payment by itself. */
+    s.paystack.finish("failed"); await f.p.reload(); await f.sees("didn't go through"); await f.tab("Profile"); await f.row("GradePath Plus").click();
+    await thumb.click(); await f.sees("until you cancel"); await f.confirm("Cancel"); assert.equal(starts(), 1, "a tap only asks"); await thumb.focus(); await f.p.keyboard.press("Enter"); await f.confirm("Go to Paystack"); await f.sees("Finish paying");
+    s.paystack.finish(); await f.button("Check my payment").click(); await f.sees("Plus is on until"); await f.p.screenshot({ path: "test-output/pay-done.png" }); await f.p.keyboard.press("Escape"); await f.sees(/^On until/);
+    await f.tab("Practice"); await set(); await f.p.locator(".option").first().waitFor(); return f;
   }
 };
 const began = Date.now(), results = [], queue = Object.entries(journeys).filter(([n]) => !only.length || only.includes(n));

@@ -11,6 +11,8 @@ import { leave, login, register } from "./auth.ts";
 import { linkSchool, results, attendance, fees, assignments } from "./student.ts";
 import { accept } from "./parent.ts";
 import { linkText } from "./practice.ts";
+import { openPlus, plusLine, sellsPlus } from "./plus.ts";
+import { updates, updateWaiting } from "./updates.ts";
 import { makers } from "../logo.ts";
 
 const PLACE_ICON: Record<string, IconName> = { student: "book", teacher: "teach", admin: "school", parent: "people", invigilator: "exam" };
@@ -22,11 +24,12 @@ export function profile(): View {
       a ? card(h("h2", {}, a.name || a.email.split("@")[0]), small(a.email), h("div", { class: "tags" }, tag(me.place.text, "info"), a.emailVerified ? null : tag("Email not confirmed", "warn")), a.emailVerified || !me.status?.mailConfigured ? null : button("Send the confirmation email", e => void act(e, () => api("/account/verify/request", { method: "POST" }), "Sent. Check your inbox.")))
         : card(h("h2", {}, "You're not signed in"), h("p", { class: "muted" }, "Sign in to keep your practice on every device and to see your school."), h("div", { class: "buttons" }, button("Sign in", () => go(login()), "primary"), button("Create account", () => go(register())))),
       unsent ? note("warn", h("p", {}, "Some of your work is waiting to be sent. It goes by itself when you have a connection.")) : null,
+      me.place.kind === "student" && sellsPlus() ? list([row({ icon: "trophy", title: "GradePath Plus", text: plusLine(), end: a?.billing?.active ? tag("On", "good") : null, onclick: () => openPlus() })]) : null,
       others.length ? section("Switch to", list(others.map(p => row({ icon: PLACE_ICON[p.kind], title: p.name, text: p.text, onclick: () => choosePlace(p) })))) : null,
       record ? section("My record", list([row({ icon: "results", title: "Results", onclick: () => go(results(record)) }), row({ icon: "approve", title: "Attendance", onclick: () => go(attendance(record)) }), row({ icon: "papers", title: "Assignments", onclick: () => go(assignments(record)) }), row({ icon: "money", title: "School fees", onclick: () => go(fees(record)) })])) : null,
       a && me.place.kind === "student" ? cgpa() : null,
       a && me.status?.schoolsOpen ? section("Schools", list([row({ icon: "link", title: "Enter a student code", text: "See your own school record", onclick: () => go(linkSchool()) }), row({ icon: "people", title: "Enter a parent code", text: "Follow your child's school", onclick: () => go(accept()) })])) : null,
-      section("App", list([a ? row({ icon: "bell", title: "Notifications", end: unread.count ? tag(many(unread.count, "new", "new"), "info") : null, onclick: () => go(inbox()) }) : null, row({ icon: "settings", title: "Settings", onclick: () => go(settings()) }), a && me.status?.helpOpen ? row({ icon: "talk", title: "Help", text: "Write to GradePath", onclick: () => go(help()) }) : null, row({ icon: "info", title: "About", onclick: () => go(about()) })])),
+      section("App", list([a ? row({ icon: "bell", title: "Notifications", end: unread.count ? tag(many(unread.count, "new", "new"), "info") : null, onclick: () => go(inbox()) }) : null, row({ icon: "settings", title: "Settings", onclick: () => go(settings()) }), a && me.status?.helpOpen ? row({ icon: "talk", title: "Help", text: "Write to GradePath", onclick: () => go(help()) }) : null, row({ icon: "down", title: "Updates", end: updateWaiting() ? tag("New version", "info") : null, onclick: () => go(updates()) }), row({ icon: "info", title: "About", onclick: () => go(about()) })])),
       a ? button("Sign out", () => void leave(), "danger", "out") : null].filter(n => n !== null));
   };
   return { title: "Profile", el, show: draw };

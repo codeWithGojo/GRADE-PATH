@@ -76,7 +76,7 @@ npm ci
 npm run dev         # the app in a browser, with a pretend school in memory
 npm run typecheck
 npm test            # unit tests
-npm run e2e         # 13 journeys (the first time: npx playwright install chromium)
+npm run e2e         # 15 journeys (the first time: npx playwright install chromium)
 node scripts/walk.mjs 320 dark student   # opens every screen and reports faults
 npm run assets      # icons, splash, store pictures and the iPhone version, from the logo drawing
 ```
@@ -133,7 +133,19 @@ npm ci && npm run build && npx cap sync ios && npx cap open ios
 
 **Permissions.** Android: internet, network state, notifications (asked only when Reminders is turned on), restart (to put reminders back), biometrics. Camera opens the phone's own camera app. iPhone: camera, photos, Face ID, each asked when first used.
 
-**Plus isn't sold or mentioned in the app.** Google and Apple take a share of digital goods sold in apps and restrict pointing to other ways to pay. Someone who already has Plus keeps it in the app.
+**Plus is sold only in the APK from the website.** Google and Apple take a share of digital goods sold in apps and restrict pointing to other ways to pay, so the Google Play and iPhone copies don't sell or mention it (`sellsHere` in `src/links.ts`). Someone who already has Plus keeps it in every copy.
+
+## Paying for Plus (website copy)
+
+- Profile, **GradePath Plus**, or the sheet that opens when the 3 free sets of the day are used. Choose weekly or monthly, slide all the way, and pay on Paystack's page. Letting go early does nothing. A tap, keyboard or screen reader gets a question with a button instead (`src/slide.ts`).
+- The app uses the website's own `/api/billing` routes: same plans, prices and checks. No database change. It never sees a card.
+- Coming back to the app, or opening it again, checks the payment. Only the server can turn Plus on, after asking Paystack.
+- It appears only when the server has Paystack keys. In test mode the sheet says so.
+- Known limit, the same as on the website: once Paystack's page has been opened for one plan, the other can't be chosen until that payment ends.
+
+## Updates
+
+Profile, **Updates**: the version on the phone, the newest, what's new, and a button that downloads the APK from GradePath's GitHub release. Android installs it. The Google Play and iPhone copies open their store. What's new comes from `mobile/whats-new.json`: every version needs an entry, and a test checks it.
 
 ## Tests, 26 Dec 2026
 

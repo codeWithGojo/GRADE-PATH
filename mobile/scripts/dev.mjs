@@ -2,6 +2,6 @@
 import { buildApp } from "./build.mjs";
 import { PASSWORD, startSchool } from "./school.mjs";
 await buildApp({ web: true });
-const s = await startSchool({ port: Number(process.env.PORT) || 4180 });
+const s = await startSchool({ port: Number(process.env.PORT) || 4180, paysItself: true });
 console.log(`GradePath app: ${s.url}\nEvery account's password: ${PASSWORD}`);
 for (const [name, p] of Object.entries(s.people)) console.log(`  ${name}: ${p.email}`);

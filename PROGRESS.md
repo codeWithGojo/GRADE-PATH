@@ -12,6 +12,15 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Exact next step:** with the owner's yes, push the notes and merge pull request 35, then check the live site and that Super Admin shows version 31. After that, review questions in Super Admin.
 - **Open questions:** may students see questions no teacher has checked (`GRADEPATH_WAEC_DRAFTS`)? Permission from WAEC for real past questions? Who checks each subject?
 
+## Before that: slide to pay and Updates in the Android app (2 Jan 2027)
+- **Branch:** `feat/phase-52-app-pay-updates`, cut from `main` @ `bbec455`, in `.claude/worktrees/payment-slider-update-side-93ab11`, with `main` @ `27b3e18` merged in. Pushed for a pull request 2 Jan 2027; not merged or released. No database change.
+- **Done:** app 1.1.0. GradePath Plus with a slide to pay, only in the website's APK; an Updates page with what's new and the APK download. How both work: `docs/MOBILE_APP.md`.
+- **Checked:** lint, build, site 534 of 534 (with `main` merged in); app types, unit tests 11 of 11, phone-sized browser journeys 15 of 15 with a pretend Paystack, every student screen at 320 px dark and 360 px light.
+- **Not checked:** a real phone, Paystack's own test mode, downloading and installing the APK over 1.0.0.
+- **Exact next step:** the owner reviews and merges the pull request; then, with the owner's yes, tag `android-v1.1.0`, then set `GRADEPATH_MOBILE_LATEST=1.1.0` on the website.
+- **Open questions:** Paystack test keys and plan codes for the server. Without them the app doesn't show Plus.
+- **Found, not fixed:** after a successful payment the website says "Payment is still pending", because `/api/billing/verify`'s `status` is overwritten by the subscription's (`server/billing.mjs`, `verify`). Plus does turn on. The app doesn't use that field.
+
 ## Before that: academic intelligence (2 Jan 2027)
 - **Branch:** `feat/phase-47-academic-intelligence`, in `.claude/worktrees/gradepath-2-upgrade-54c94a`. Not pushed, not merged, not deployed. **No database change**: saved items travel in the existing workspace backup.
 - **Done:** JAMB levels, Challenge Mode, adaptive advice and question reports; notes for four computing courses (19 topics); course roadmap from the NUC and University of Ibadan documents with progress and next courses; problem solver (by rule, and by the AI tutor for photos and word problems); diagrams; 14 illustrations; past-question analysis of papers the student adds; saved items; one search with filters, history and spelling help. Inventory and order of work: the phase 47 plan commit `df1f094`.
