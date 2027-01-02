@@ -3,11 +3,11 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: WAEC practice (2 Jan 2027)
-- **Branch:** `feat/phase-46-waec`, cut from `main` @ `bbec455`, in the main checkout. Not pushed, not merged, not deployed. Migration 031 is written and tested, **not applied to production**.
+- **Branch:** `feat/phase-46-waec`, cut from `main` @ `bbec455`, in the main checkout. Pull request 35 is open; not merged or deployed. Migration 031 was rehearsed on a Neon copy on 2 Jan 2027 (`docs/RELEASE_031.md`), **not applied to production**.
 - **Done:** 64 WAEC syllabuses, study facts, 135 calculation templates, a question and paper maker, mocks, practice, hard questions, theory marking (words, or AI when a key is set), results and advice at `/waec-practice`; a reviewers' desk in Super Admin. Guide: `docs/WAEC.md`.
 - **Checked:** lint, build, all 524 site tests (one old test used migration number 8 as its broken example; corrected and re-run alone), the student page and the reviewers' desk in Chromium with axe (computer light, phone dark), JAMB mock still starts. School Box 115 of 118 (3 window tests skipped, none failed); its start-up test timed out once at 15 s while other checks ran, and starts in 1.5 to 5 s alone.
-- **Not checked:** the AI with a real key (tests use a stand-in), Neon at 031, whether each study fact is right (a teacher must), the Android app (it has no WAEC screen).
-- **Exact next step:** the owner decides on 031 in production and on unchecked questions; then push, open the pull request, and review questions in Super Admin.
+- **Not checked:** the AI with a real key (tests use a stand-in), the app itself running against Neon at 031, whether each study fact is right (a teacher must), the Android app (it has no WAEC screen).
+- **Exact next step:** with the owner's yes, back up production (Neon is at its 10-branch limit, so an old branch must go first) and apply 031; then merge pull request 35 and review questions in Super Admin.
 - **Open questions:** may students see questions no teacher has checked (`GRADEPATH_WAEC_DRAFTS`)? Permission from WAEC for real past questions? Who checks each subject?
 
 ## Before that: approval limits (27 Dec 2026)
