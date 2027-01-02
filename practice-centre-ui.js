@@ -614,7 +614,9 @@
   Shared?.packIndex?.().catch(() => {});
 
   /* Study notes send students here with their topic already chosen. */
-  window.GradePathPractice = { async topic(subject, topic) {
+  /* Every answer as { id, subject, topic, difficulty, correct, at }, for the advice on the JAMB page. */
+  const attempts = () => state.attempts.flatMap(a => a.responses.map(r => ({ id: r.questionId, subject: r.subject, topic: r.topic, difficulty: r.difficulty, correct: r.correct, at: a.at })));
+  window.GradePathPractice = { attempts, async topic(subject, topic) {
     window.GP.go("practice");
     if (!playing) { resultId = ""; openTab = "practise"; }
     try { await Shared?.loadSubjects?.([subject]); } catch { /* the questions already here still work */ }

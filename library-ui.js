@@ -17,7 +17,7 @@
 
   function questionRow(q) {
     const item = document.createElement("details");
-    item.className = "lib-question";
+    item.className = "lib-question"; item.dataset.id = q.id;
     const passage = q.passageId && content.passages[q.passageId];
     const body = q.type === "objective"
       ? "<ol type=\"A\">" + q.options.map((option, index) => "<li" + (index === q.answer ? ' class="is-answer"' : "") + ">" + B.richHtml(option) + "</li>").join("") + "</ol><p><strong>Why:</strong> " + B.richHtml(q.explanation) + "</p>"
@@ -26,6 +26,7 @@
     item.innerHTML = "<summary><span class=\"lib-stem\">" + B.richHtml(q.stem) + "</span><span class=\"help\">" + [q.topic, q.type === "objective" ? "Objective" : q.type === "theory" ? "Theory" : "Practical", B.sourceLabel(q.source), B.reviewLabel(q.review)].filter(Boolean).map(B.escapeHtml).join(" · ") + "</span></summary>" +
       (passage ? "<p class=\"help\">" + B.escapeHtml(passage.title) + ": " + B.escapeHtml(passage.text) + "</p>" : "") +
       (q.image ? "<img class=\"cbt-figure\" loading=\"lazy\" alt=\"" + B.escapeHtml(q.image.alt) + "\" src=\"" + B.escapeHtml(q.image.src) + "\">" : "") + body;
+    item.addEventListener("toggle", () => { if (item.open && window.GradePathStudy && !item.querySelector(".st-save")) item.append(window.GradePathStudy.questionButton(q)); });
     return item;
   }
 
@@ -89,4 +90,10 @@
   }));
 
   onPage(current => { if (current === "library") { render(); store.packIndex().then(() => query.subject ? store.loadSubjects([query.subject]) : null).then(render); } });
+  /* Search opens the library at one question. */
+  window.GradePathLibrary = { show(id) {
+    const q = questions.find(x => x.id === id); if (!q) return;
+    Object.assign(query, { exam: "", year: "", subject: q.subject, topic: q.topic }); GP.go("library"); render();
+    const item = byId("lib-questions").querySelector('[data-id="' + CSS.escape(id) + '"]'); if (item) { item.open = true; item.scrollIntoView({ block: "center" }); item.querySelector("summary").focus({ preventScroll: true }); }
+  } };
 })();

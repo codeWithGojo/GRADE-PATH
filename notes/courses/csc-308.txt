@@ -1,0 +1,123 @@
+@ CSC 308 Operating Systems
+@@ CSC 308 | NUC Computing CCMAS 2023, page 139 | Computer Science, ICT, Information Systems and other Computing programmes
+## The system and its processes
+# The role and structure of an operating system
+An operating system manages the hardware and gives programs simpler services to use, so each program need not control the disk, screen or network itself.
+> Two jobs: As a resource manager it shares the processor, memory, disk and devices fairly and safely. As an extended machine it hides awkward hardware behind simple ideas such as files and processes.
+> Kernel mode and user mode: The processor has at least two modes. The kernel may use every instruction. Ordinary programs run in user mode, where dangerous instructions are blocked. A fault in one program therefore need not stop the whole computer.
+> System calls: A program asks the kernel for a service, such as opening a file, with a system call. The processor switches to kernel mode, the kernel checks and does the work, and control returns to the program.
+> Interrupts: A device signals that it needs attention, for example when a disk read ends. The processor saves what it was doing, runs the handler and then continues. Without interrupts the processor would waste time asking each device again and again.
+> Ways to build a kernel: A monolithic kernel keeps all services together, which is fast. A microkernel keeps only the essentials and runs other services as separate processes, which limits the damage a fault can do.
+= Kernel: The part of the operating system that is always in memory and runs with full privileges.
+= System call: A request from a program to the kernel for a service.
+= Interrupt: A signal that makes the processor stop its present work and run a handler.
+^ Monolithic kernel and microkernel | Point | Monolithic | Microkernel
+| Services in kernel mode | All | Only the essential ones
+| Speed | Faster, direct calls | Slower, messages between processes
+| A driver fails | May stop the system | Often can be restarted
+| Example | Linux | MINIX 3
+* Programs reach hardware only through the kernel.
+* A mode switch is not the same as a context switch.
+* Linux is monolithic but loads modules while running.
+? Calling the desktop or the command shell the operating system. Both are programs that use it.
+q Why can't an ordinary program turn off interrupts? => It is a privileged instruction. If any program could do it, it could keep the processor for ever.
+q Name three resources that an operating system manages. => Processor time, main memory, and storage or input/output devices.
+[ Silberschatz, Galvin and Gagne, Operating System Concepts, introductory chapters
+# Processes, threads and CPU scheduling
+A process is a program that is running. The scheduler decides which ready process uses the processor next, and that choice affects how long everybody waits.
+> Process states: A new process becomes ready, then running. If it waits for input it becomes blocked, and it returns to ready when the input arrives. When it finishes it is terminated.
+> Context switch: To change processes the kernel saves the registers and program counter of one in its process control block and loads those of another. No useful work is done meanwhile, so too many switches waste time.
+> Threads: Threads of one process share its code, data and open files, but each has its own stack and registers. They are cheaper to create and switch than processes. One faulty thread can damage the others.
+> Choosing an algorithm: First come, first served is simple, but a long job delays all the short ones behind it. Shortest job first gives the least average waiting time but needs to know the job lengths. Round robin gives each process a short time slice and suits interactive systems.
+= Process: A program in execution, with its memory, registers and resources.
+= Thread: A single sequence of execution inside a process.
+= Preemption: Taking the processor from a process before it has finished.
+= Time quantum: The longest time a process may run in one turn under round robin.
+$ Turnaround time: completion time − arrival time
+$ Waiting time: turnaround time − burst time
+^ Scheduling algorithms | Algorithm | Preemptive? | Strength | Weakness
+| First come, first served | No | Simple | Short jobs wait behind long ones
+| Shortest job first | No | Least average waiting time | Lengths must be estimated; long jobs may starve
+| Round robin | Yes | Good response time | Many switches if the quantum is small
+| Priority | Either | Urgent work goes first | Low priority may starve without ageing
+% Average waiting time under first come, first served | P1, P2 and P3 arrive together at time 0 in that order. Their bursts are 24, 3 and 3 ms. | P1 waits 0, P2 waits 24 and P3 waits 27. | Average = (0 + 24 + 27) / 3. = 17 ms
+% The same three processes under shortest job first | The order becomes P2, P3, P1. | P2 waits 0, P3 waits 3 and P1 waits 6. | Average = (0 + 3 + 6) / 3. = 3 ms
+* Waiting time counts time in the ready queue only.
+* A very large quantum turns round robin into first come, first served.
+* Ageing raises the priority of a process that has waited long, so it cannot starve.
+? Using completion time as turnaround time when processes arrive at different times.
+? Saying that a blocked process is waiting for the processor. It waits for an event.
+q A process arrives at 2 ms, needs 5 ms and finishes at 12 ms. Find its turnaround and waiting times. => Turnaround 10 ms; waiting 5 ms.
+q Bursts are 5, 3 and 1 ms, all arriving at 0, with round robin and a quantum of 2 ms. When does P1, the 5 ms process, finish? => At 9 ms. The order is P1(2) P2(2) P3(1) P1(2) P2(1) P1(1).
+& scheduling
+[ Silberschatz, Galvin and Gagne, Operating System Concepts, chapters on processes and CPU scheduling
+# Synchronisation and deadlock
+When processes share data, the result can depend on timing. Synchronisation controls the order. If it is done badly, processes can wait for one another for ever.
+> Race condition: Two threads both add 1 to a counter that holds 5. Each reads 5, each works out 6 and each stores 6. One addition is lost. The fault appears only at certain timings, so it is hard to find.
+> Critical section: The code that uses shared data must be run by one process at a time. A correct solution gives mutual exclusion, lets somebody in when it is free (progress) and lets nobody wait without limit (bounded waiting).
+> Semaphore: An integer changed only by two indivisible operations. wait lowers it and blocks the caller if none is available. signal raises it and wakes a waiting process. A value that starts at 1 gives mutual exclusion.
+> Producer and consumer: A buffer of n places needs three semaphores: empty = n, full = 0 and mutex = 1. The producer waits on empty before mutex. If it took mutex first and the buffer were full, both sides would stop.
+> Handling deadlock: It can be prevented by breaking one of the four conditions, for example by making everybody ask for locks in the same order. It can be avoided by refusing unsafe requests, as in the banker's algorithm. It can be detected and a process stopped.
+= Race condition: A fault in which the result depends on the timing of the processes.
+= Mutual exclusion: Only one process at a time may be in its critical section.
+= Deadlock: A set of processes in which each waits for something held by another in the set.
+= Starvation: A process waits without limit though others move on.
+! Coffman conditions: Deadlock is possible only when mutual exclusion, hold and wait, no preemption and circular wait all hold at once.
+$ Enough resources for no deadlock: with n processes each needing at most k units of one resource, n(k − 1) + 1 units are enough
+% How many tape drives make deadlock impossible? | There are 3 processes and each needs at most 2 drives. | At worst each holds one less than it needs: 3 × (2 − 1) = 3 drives in use. | One more drive lets one of them finish and release its drives. = 4 drives
+* All four Coffman conditions must hold. Break any one and deadlock cannot occur.
+* Take locks in one agreed order everywhere.
+* Deadlocked processes never move; starved ones could, but are not chosen.
+? Taking mutex before waiting on empty or full in the producer and consumer problem.
+? Treating x = x + 1 as one step. It is a read, an addition and a write.
+q Which Coffman condition is broken by making each process ask for everything it needs at the start? => Hold and wait.
+q 4 processes each need up to 3 units of a resource. What is the least number of units that rules out deadlock? => 4 × 2 + 1 = 9.
+[ Silberschatz, Galvin and Gagne, Operating System Concepts, chapters on synchronisation and deadlocks
+## Memory and storage
+# Memory management and virtual memory
+Virtual memory gives each process its own address space, larger than the memory it has been given, by keeping only the pages in use in main memory.
+> Paging: Virtual memory is cut into pages, and physical memory into frames of the same size. A page table says which frame holds each page. A process need not be in one continuous block, so there is no external fragmentation.
+> Translating an address: The high bits give the page number and the low bits give the offset. The page table changes the page number to a frame number. The offset does not change.
+> Page fault: If the page is not in memory the hardware raises a page fault. The kernel reads the page from disk, updates the table and starts the instruction again. This is far slower than an ordinary memory access.
+> Replacement: When no frame is free, a page must leave. FIFO removes the oldest. LRU removes the one unused for longest. The optimal rule removes the one needed furthest in the future; it is only a standard for comparison, since the future is unknown.
+> Thrashing: If processes have too few frames they fault all the time and the disk is always busy while the processor is idle. Running fewer processes, or adding memory, cures it.
+= Page: A fixed-size block of virtual memory.
+= Frame: A block of physical memory, the same size as a page.
+= Page fault: An attempt to use a page that is not in main memory.
+= Translation lookaside buffer (TLB): A small, fast cache of recent page-table entries.
+$ Page number: address ÷ page size, whole part
+$ Offset: address mod page size
+$ Physical address: frame number × page size + offset
+$ Effective access time: (1 − p) × memory time + p × page-fault time, where p is the page-fault rate
+% Translate virtual address 9,300 with pages of 4,096 bytes, when page 2 is in frame 5 | Page number = 9,300 ÷ 4,096 = 2, whole part. | Offset = 9,300 − 2 × 4,096 = 1,108. | Physical address = 5 × 4,096 + 1,108. = 21,588
+% Count page faults for 1 2 3 1 4 2 with three frames, using LRU | 1, 2 and 3 each cause a fault: 3 so far. | 1 is in memory, so there is no fault. | 4 faults and replaces 2, the least recently used. That makes 4. | 2 is no longer in memory, so it faults and replaces 3. = 5 page faults
+* The offset is the same in the virtual and physical addresses.
+* Paging removes external fragmentation but can waste part of the last page.
+* Under FIFO, more frames can sometimes cause more faults (Belady's anomaly).
+? Translating the offset as well as the page number.
+? Confusing FIFO with LRU. FIFO looks at arrival; LRU looks at last use.
+q A 32-bit address uses pages of 4 KB. How many bits are the offset, and how many pages can there be? => 12 bits, since 4 KB = 2¹², which leaves 20 bits: 2²⁰ = 1,048,576 pages.
+q Memory takes 100 ns and a page fault 8 ms. With a fault rate of 1 in 10,000, find the effective access time. => About 900 ns: 0.9999 × 100 + 0.0001 × 8,000,000 = 99.99 + 800.
+[ Silberschatz, Galvin and Gagne, Operating System Concepts, chapters on main and virtual memory
+# File systems, input/output and protection
+A file system turns numbered disk blocks into named files. Input/output software hides the differences between devices, and protection decides who may use what.
+> Allocation of blocks: Contiguous allocation is fast but leaves gaps. Linked allocation uses every block but is slow for direct access. Indexed allocation keeps the block numbers in an index block; Unix inodes work this way.
+> Disk scheduling: On a hard disk, moving the head takes most of the time. SSTF serves the nearest request but may starve distant ones. SCAN sweeps across and back like a lift. Solid-state drives have no head, so these methods matter much less there.
+> Unix permissions: Each file has read, write and execute rights for the owner, the group and others. They are often written as three digits: read = 4, write = 2, execute = 1.
+> Authentication and authorisation: Authentication checks who you are, for example with a password. Authorisation decides what that person may do. A system needs both.
+= Inode: The Unix record of a file's owner, permissions, size and block addresses. It does not hold the file's name.
+= Direct memory access (DMA): A controller moves data between a device and memory without the processor handling every byte.
+= Least privilege: Give each user or program only the rights its work needs.
+^ File allocation methods | Method | Direct access | Fragmentation
+| Contiguous | Fast | External
+| Linked | Slow | None external
+| Indexed | Fast | None external; the index takes space
+% Read the permission 754 | 7 = 4 + 2 + 1, so the owner may read, write and execute. | 5 = 4 + 1, so the group may read and execute. | 4, so others may only read. = rwxr-xr--
+% Head movement under SSTF | The head is at track 50 and requests are for 82, 40, 43, 60. | The nearest is 43 (7), then 40 (3), then 60 (20), then 82 (22). | Total = 7 + 3 + 20 + 22. = 52 tracks
+* Permission digits: read 4, write 2, execute 1.
+* An inode does not store the file name; the directory does.
+* DMA interrupts the processor once per block instead of once per byte.
+? Reading 755 as "everybody may write". The 5 is read and execute.
+q What permission number lets the owner read and write, and everybody else only read? => 644.
+q For the requests 82, 40, 43, 60 with the head at 50, find the movement under first come, first served. => 32 + 42 + 3 + 17 = 94 tracks.
+[ Silberschatz, Galvin and Gagne, Operating System Concepts, chapters on file systems and protection

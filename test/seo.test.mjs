@@ -15,7 +15,7 @@ import { join } from "node:path";
 const read = file => readFile(new URL("../" + file, import.meta.url), "utf8");
 const one = (html, pattern) => { const found = [...html.matchAll(pattern)]; assert.equal(found.length, 1, String(pattern)); return found[0][1]; };
 const all = [Routes.home, ...Routes.routes, ...Routes.demos];
-const PRIVATE = ["/workspace", "/my-courses", "/school-results", "/study-room", "/study-calendar", "/parents", "/my-school", "/apply", "/cbt-centres", "/exam-hall", "/account", "/demo/student", "/demo/parent"];
+const PRIVATE = ["/workspace", "/my-courses", "/past-questions", "/saved", "/school-results", "/study-room", "/study-calendar", "/parents", "/my-school", "/apply", "/cbt-centres", "/exam-hall", "/account", "/demo/student", "/demo/parent"];
 
 test("the public address is one constant, and the old one is left only where apps reach the service", async () => {
   assert.equal(SITE_URL, "https://www.gradepath.name.ng");
@@ -51,7 +51,7 @@ test("each page's file opens on that page, with one heading 1 showing", async ()
     assert.ok(html.includes('<div id="landing" class="landing" hidden>') && html.includes('<div class="shell">'), route.path);
     const shown = [...html.matchAll(/<section class="page[^>]*>/g)].map(match => match[0]).filter(tag => !/ hidden>/.test(tag));
     assert.equal(shown.length, 1, route.path); assert.ok(shown[0].includes(' id="' + route.page + '"'), route.path);
-    assert.equal(html.split("<h1").length - 1, 25, "one for the home page and one for each of the 24 sections");
+    assert.equal(html.split("<h1").length - 1, 31, "one for the home page and one for each of the 30 sections");
     for (const [image] of html.matchAll(/<img src="\/brand\/site[^>]*>/g)) assert.match(image, / width="\d+" height="\d+"(?=.* loading="lazy")(?!.*fetchpriority)/, "the home page's pictures wait");
   }
   const home = pageHtml(shell, Routes.home);

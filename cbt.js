@@ -27,7 +27,7 @@
       subjects: subjects.map(subject => ({ name: String(subject.name), questionIds: subject.questionIds.slice() })),
       durationMs: Math.round(minutes * 60000), remainingMs: Math.round(minutes * 60000),
       lastTick: now, startedAt: now, updatedAt: now,
-      current: { s: 0, i: 0 }, answers: {}, flags: {},
+      current: { s: 0, i: 0 }, answers: {}, flags: {}, times: {},
       submitted: false, submittedAt: null, autoSubmitted: false
     };
   }
@@ -43,6 +43,10 @@
     const delta = Math.min(Math.max(0, now - session.lastTick), maxGap);
     next.remainingMs = Math.max(0, session.remainingMs - delta);
     next.lastTick = now;
+    /* The time is also charged to the question on screen. Sessions saved by an older version have no times yet. */
+    const id = currentId(next), spent = session.remainingMs - next.remainingMs;
+    next.times = next.times && typeof next.times === "object" ? next.times : {};
+    if (id && spent) next.times[id] = (next.times[id] || 0) + spent;
     if (next.remainingMs === 0) return submit(next, now, true);
     return next;
   }
