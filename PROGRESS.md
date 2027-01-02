@@ -9,7 +9,8 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Fixed on the way:** a stand-in's list of 500 requests took 26 s; now about 0.5 s. A stand-in for the owner could have taken an earlier step and left nobody for the owner's; now they take only the owner's own step.
 - **Checked:** lint, build, all 515 site tests in one full run after renumbering, School Box 115 of 118 (3 window tests skipped, none failed), seven approval, finance, accounting and notice browser checks, 032 applied, undone and applied again in a local database with the same result. The live version's approval and finance tests also passed with this update applied, before it was renumbered.
 - **Not checked:** the phone app on a phone; the app itself running against Neon at 032; the daily job on the live site (it needs `CRON_SECRET`, which isn't set).
-- **Exact next step:** pull request 35 (WAEC) was merged on 2 Jan 2027, with the same two 031 files. Merge `main` into this branch (`PROGRESS.md`, `STATUS.md`, `server/admin-office.mjs` and `test/migration-owner.test.mjs` will conflict: keep version 32), test again and, with the owner's yes, open a pull request. 032 goes to production before the code.
+- **Paused at checkpoint (2 Jan 2027, usage limit).** `main` @ `9967a08` is merged in (`67b2e04`). After that merge: lint, build, phone app types and its 11 tests pass; site 570 of 571. The one failure is the WAEC test "the copy the servers use is up to date"; its cause is not confirmed. Ten browser checks were started and not read.
+- **Exact next step:** `main` has moved again (pull request 38, `5a44ac4`). Merge it in, look at that WAEC test, run everything again including the browser checks, then push and open a pull request (the owner said yes to both on 2 Jan 2027; no merge, no production change). 032 goes to production before the code.
 - **Open questions:** none for this phase.
 
 ## Before that: WAEC practice (2 Jan 2027)
