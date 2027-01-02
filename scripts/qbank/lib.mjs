@@ -73,6 +73,7 @@ export function checkItem(q, topics, passages) {
   if (options.some(o => /\b(all|none|both|neither) of (the|these|them)|^both |\b[A-D] and [A-D]\b(?! (?:only )?blood)/i.test(o) && !/blood/i.test(q.question))) out.push("options cannot refer to other options (they are shuffled)");
   if (!Q.LETTERS.includes(q.correct_answer)) out.push("correct answer must be A, B, C or D");
   if (!["easy", "medium", "hard"].includes(q.difficulty)) out.push("difficulty must be easy, medium or hard");
+  if (q.level !== undefined && !(Number.isInteger(q.level) && q.level >= 1 && q.level <= 6)) out.push("level must be 1 to 6");
   if (!Q.STATUSES.includes(q.verification?.status)) out.push("unknown status");
   if (["approved", "published"].includes(q.verification?.status) && !q.verification.reviewer) out.push("approved questions need a named reviewer");
   if (!Object.hasOwn(Q.ORIGINS, q.provenance?.origin)) out.push("unknown origin");
@@ -90,6 +91,21 @@ export function checkItem(q, topics, passages) {
       if (others.length) out.push("option " + others.join(", ") + " also matches the calculation");
     } catch (error) { out.push("calculation: " + error.message); }
   }
+  return out;
+}
+
+/* Things a teacher should look at before approving. Unlike checkItem these are not errors: a good question can raise one. */
+export function concerns(q) {
+  const out = [], options = Q.LETTERS.map(l => String(q.options?.[l] ?? "").trim()), answer = String(q.options?.[q.correct_answer] ?? ""), stem = String(q.question ?? "");
+  const others = options.filter(o => o !== answer), mean = others.reduce((n, o) => n + o.length, 0) / (others.length || 1);
+  if (answer.length > 40 && answer.length > mean * 1.8) out.push("the answer is much longer than the other options");
+  if (/\b(not|except|least|never)\b/.test(stem.replace(/["'‘“][^"'’”]*["'’”]/g, "")) && /\bwhich\b/i.test(stem) && /\b(is|are|does|do) not\b|\bexcept\b/.test(stem)) out.push("a negative question should show the word in capitals");
+  if (/\b(sometimes|may be|might|probably|could be)\b/i.test(answer) && !others.some(o => /\b(sometimes|may be|might|probably|could be)\b/i.test(o))) out.push("only the answer is hedged");
+  if (others.filter(o => /\b(always|never|only|all|every)\b/i.test(o)).length === 3 && !/\b(always|never|only|all|every)\b/i.test(answer)) out.push("every wrong option uses an absolute word");
+  const numbers = options.map(optionNumber), units = options.map(o => o.replace(/^[^a-zA-Zµμ°%Ω]*/, ""));
+  if (numbers.every(Number.isFinite) && new Set(units).size === 1 && new Set(numbers.map(n => n.toPrecision(3))).size < 4 && /^[\d\s.,−-]+/.test(options[0]) && !/[×^⁻/√]/.test(options.join(""))) out.push("two options have the same value");
+  if (q.level >= 5 && stem.length < 45 && !q.verification?.calculation) out.push("short for a Very Hard or Challenge question; check the level");
+  if (q.level <= 2 && q.difficulty === "hard" || q.level >= 4 && q.difficulty === "easy") out.push("level and difficulty disagree");
   return out;
 }
 

@@ -1,0 +1,92 @@
+@ COS 102 Problem Solving
+@@ COS 102 | NUC Computing CCMAS 2023, page 36 | All Computing programmes
+## Understanding problems
+# Problems and the problem-solving process
+A problem is the gap between where you are and where you want to be. Solving it in stages prevents work on the wrong thing.
+> Two types: A routine problem has a known method, such as finding an average. A non-routine problem needs a new idea or a new combination of methods, such as planning a timetable with no clashes.
+> The stages: Understand the problem, plan a method, carry it out, then check the result and improve it. Each stage can send you back to an earlier one.
+> Inputs, process, outputs: Before writing any steps, list what is given, what is wanted and what connects them. Also list the limits: allowed values, size and time.
+> Solvable and unsolvable: Some problems have been proved to have no algorithm that always works. The best known is the halting problem: no program can decide, for every program and input, whether it will stop.
+> Case study, a school fees list: The task "find who has not paid" sounds clear. It is not. Does part payment count? As of which date? Asking these questions first changes the program that must be written.
+= Problem: A situation in which the way from the present state to the goal is not yet known.
+= Heuristic: A rule of thumb that often gives a good answer quickly but does not guarantee the best one.
+= Constraint: A condition the solution must satisfy.
+^ Algorithm and heuristic | Point | Algorithm | Heuristic
+| Result | Correct for every valid input | Usually good, not guaranteed
+| Speed | May be slow | Usually fast
+| Example | Trying every route | Always going to the nearest town next
+* Define inputs, outputs and constraints before the steps.
+* Unsolvable means no algorithm can ever do it for every input. It does not mean "very slow".
+? Starting to code before the problem is clear.
+? Calling a hard problem unsolvable because nobody in the class has solved it.
+q Is finding the shortest route through 5 towns solvable? => Yes. There are only 5! = 120 orders of visiting, so all of them can be checked.
+q State the inputs and output for a program that decides whether a student passed. => Inputs: the score and the pass mark. Output: pass or fail.
+[ Pólya, How to Solve It
+# Solution techniques
+There are standard ways to attack a problem when the method is not obvious. Good problem solvers try several.
+> Abstraction: Leave out details that do not affect the answer. A bus map shows stops and connections and ignores the true distances.
+> Divide and conquer: Split the problem into smaller problems of the same kind, solve each, and combine the results. Binary search and merge sort both work this way.
+> Reduction: Change the problem into one that you can already solve. To find the median, sort the list and take the middle value.
+> Analogy, trial and error, and means-end analysis: Analogy copies the method of a similar problem. Trial and error tests possibilities and learns from each failure. Means-end analysis compares the present state with the goal and picks the step that shortens the gap most.
+> Root cause analysis: Ask "why?" again and again until the answer is something you can change. It treats the cause, where a quick fix treats only the sign.
+= Abstraction: Keeping what matters to the problem and leaving out the rest.
+= Decomposition: Breaking a problem into parts that can be solved separately.
+= Reduction: Turning one problem into another whose solution is known.
+^ Which technique? | Situation | Try
+| The problem is large and repeats itself | Divide and conquer
+| It looks like something you have solved | Analogy or reduction
+| A fault keeps coming back | Root cause analysis
+| There are few possibilities | Trial and error
+% Find the heavier ball among 9 with a balance, using divide and conquer | Weigh 3 against 3. | If one side is heavier the ball is there. If they balance it is among the other 3. | Now 3 balls remain. Weigh 1 against 1. | The heavier one is the answer, or, if they balance, the one left out. = 2 weighings are enough
+* Divide and conquer has three steps: divide, solve, combine.
+* A good abstraction is judged by its purpose.
+? Splitting a problem into parts that depend on one another, then solving them as if they did not.
+q How many weighings are enough to find one heavier ball among 27? => 3, because each weighing cuts the number of possible balls to a third.
+q Which technique is used when a program for sorting is used to find duplicates in a list? => Reduction: after sorting, equal items are next to each other.
+[ Pólya, How to Solve It
+## Writing the solution
+# Algorithms, pseudocode and flowcharts
+An algorithm is a finite list of clear steps that solves a problem. Pseudocode and flowcharts show the steps without the rules of a programming language.
+> What makes an algorithm: It is finite, each step is definite, it has zero or more inputs and at least one output, and each step can actually be done. "Add salt to taste" fails the test of being definite.
+> The three structures: Every algorithm can be written with sequence (one step after another), selection (if … then … else) and iteration (repeating with a loop).
+> Flowchart symbols: An oval starts and stops, a parallelogram is input or output, a rectangle is a process, a diamond is a decision with two or more exits, and arrows show the order.
+> Tracing: Work through the steps by hand with a small input and write the value of each variable in a table. This finds most mistakes before any code is written.
+= Algorithm: A finite sequence of definite, workable steps that solves a class of problems.
+= Pseudocode: An informal, structured description of an algorithm for people to read.
+= Dry run: Following an algorithm by hand with test data.
+^ Flowchart symbols | Shape | Meaning
+| Oval | Start or stop
+| Parallelogram | Input or output
+| Rectangle | Process or calculation
+| Diamond | Decision
+% Write and trace an algorithm for the largest of n numbers | Read the first number into max. | For each remaining number x: if x > max, set max = x. | Print max. | Trace with 4, 9, 2: max starts at 4, becomes 9, and stays 9 because 2 is not greater. = Prints 9
+* Start max with the first item, never with 0. A list of negative numbers would give the wrong answer.
+* Every loop needs something that changes and a condition that ends it.
+* A decision box has at least two labelled exits.
+? Leaving a decision with only one exit.
+? Writing a loop whose condition never becomes false.
+q What does this print for n = 5? total = 0; for i = 1 to n: total = total + i × i; print total => 55, which is 1 + 4 + 9 + 16 + 25.
+q Which flowchart symbol asks whether a score is at least 40? => A diamond.
+[ Forouzan, Foundations of Computer Science, chapter on algorithms
+# Decision tables, testing and refinement
+A decision table lists every combination of conditions, so no case is forgotten. Testing then checks that the solution handles each one.
+> Building a table: List the conditions and the actions. With n yes-or-no conditions there are 2ⁿ combinations. Fill in the action for each, then merge columns where a condition makes no difference.
+> Decision tree: The same rules can be drawn as a tree with one question at each branch. A tree is easier to follow. A table is easier to check for missing cases.
+> Choosing test data: Use normal values, boundary values and wrong values. For a pass mark of 40, test 39, 40 and 41, then −1, 101 and a word.
+> Refinement: Compare the result with the goal, then improve accuracy, speed or clarity. Change one thing at a time and test again.
+= Decision table: A table of conditions and the action for each combination.
+= Boundary value: A test value at the edge of a range, or just beside it.
+= Iterative refinement: Improving a solution in small, tested steps.
+$ Combinations of n yes-or-no conditions: 2ⁿ
+^ Exam entry rules | Attendance at least 75%? | Fees paid? | Action
+| Yes | Yes | Admit
+| Yes | No | Send to the bursary
+| No | Yes | Send to the department
+| No | No | Send to the department
+% Simplify the exam entry table | There are two conditions, so 2² = 4 rules. | When attendance is below 75% the action is the same whether or not fees are paid. | Merge those two rules and mark fees with a dash, meaning "doesn't matter". = 3 rules
+* n yes-or-no conditions give 2ⁿ rules before merging.
+* Most mistakes sit at boundaries: >, ≥, first and last.
+? Testing only the values that you expect to work.
+q How many rules are there for 4 yes-or-no conditions? => 2⁴ = 16.
+q Give three boundary tests for "age must be from 16 to 60". => For example 15, 16 and 60 (61 is also needed for the upper edge).
+[ Forouzan, Foundations of Computer Science

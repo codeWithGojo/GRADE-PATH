@@ -43,6 +43,9 @@
       },
       source: normalizeSource(input.source)
     };
+    if (Number.isInteger(input.level) && input.level >= 1 && input.level <= 6) q.level = input.level; // six steps, see adaptive.js
+    if (text(input.subtopic, 120)) q.subtopic = text(input.subtopic, 120);
+    if (Number.isInteger(input.seconds) && input.seconds >= 10 && input.seconds <= 900) q.seconds = input.seconds;
     if (text(input.passageId, 80)) q.passageId = text(input.passageId, 80);
     if (input.image && text(input.image.src, 20000)) q.image = { src: text(input.image.src, 20000), alt: text(input.image.alt, 300) };
     if (type === "objective") {
