@@ -1,0 +1,235 @@
+{
+ "name": "Islamic Religious Studies",
+ "slug": "islamic-religious-studies",
+ "category": "arts",
+ "code": "IRS",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 50,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 50,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "Compulsory",
+     "answer": 1,
+     "set": 1,
+     "marks": 40,
+     "style": "structured"
+    },
+    {
+     "name": "Choice",
+     "answer": 3,
+     "set": 5,
+     "marks": 60,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "IRS-01",
+   "title": "Arabia before Islam",
+   "subtopics": [
+    "practices",
+    "reforms"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Jahiliyyah",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "IRS-02",
+   "title": "Life of Prophet Muhammad (S.A.W.)",
+   "subtopics": [
+    "birth",
+    "call",
+    "Hijrah",
+    "battles",
+    "Farewell message"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "The life of Prophet Muhammad",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "IRS-03",
+   "title": "The rightly guided Caliphs",
+   "subtopics": [
+    "Abu Bakr",
+    "Umar",
+    "Uthman",
+    "Ali"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Rightly",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "IRS-04",
+   "title": "Islam in West Africa",
+   "subtopics": [
+    "spread",
+    "empires",
+    "reformers"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Islam in West Africa",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "IRS-05",
+   "title": "The Qur'an: revelation and preservation",
+   "subtopics": [
+    "revelation",
+    "compilation",
+    "importance",
+    "selected suwar"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Revelation of the Qur",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "IRS-06",
+   "title": "Moral lessons from the Qur'an and Hadith",
+   "subtopics": [
+    "parents",
+    "honesty",
+    "gambling",
+    "alcohol"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Moral Lessons from the Qur",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "IRS-07",
+   "title": "Hadith and Sunnah",
+   "subtopics": [
+    "parts",
+    "classification",
+    "six collections",
+    "an-Nawawi"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Definition of Hadith",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "IRS-08",
+   "title": "Tawhid and Shirk",
+   "subtopics": [
+    "oneness of Allah",
+    "articles of faith",
+    "types of shirk"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Shirk",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "IRS-09",
+   "title": "Taharah and Salat",
+   "subtopics": [
+    "ablution",
+    "ghusl",
+    "tayammum",
+    "prayers"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Taharah",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "IRS-10",
+   "title": "Sawm, Zakat and Hajj",
+   "subtopics": [
+    "fasting",
+    "rates of zakat",
+    "rites of hajj"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Zakat",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "IRS-11",
+   "title": "Shari'ah",
+   "subtopics": [
+    "sources",
+    "schools of law"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Shari",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "IRS-12",
+   "title": "Marriage, divorce and inheritance",
+   "subtopics": [
+    "conditions",
+    "types of talaq",
+    "iddah"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Nikah",
+   "page": 7,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "ISLAMIC RELIGIOUS STUDIES.pdf",
+  "sha256": "ba5b735af88c04edb853082b5f581f6b6b55266086c29be853ce58f4066c4119",
+  "pages": 8,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

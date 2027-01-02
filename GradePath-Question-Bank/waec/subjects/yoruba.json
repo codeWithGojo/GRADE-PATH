@@ -1,0 +1,163 @@
+{
+ "name": "Yoruba",
+ "slug": "yoruba",
+ "category": "languages",
+ "code": "YOR",
+ "country": "",
+ "note": "The examination is set and answered in Yoruba.",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "A Language",
+     "answer": 30,
+     "set": 30,
+     "marks": 30,
+     "style": "objective"
+    },
+    {
+     "name": "B Literature",
+     "answer": 22,
+     "set": 22,
+     "marks": 22,
+     "style": "objective"
+    },
+    {
+     "name": "C Culture",
+     "answer": 8,
+     "set": 8,
+     "marks": 8,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "A Language",
+     "answer": 3,
+     "set": 3,
+     "marks": 60,
+     "style": "essay"
+    },
+    {
+     "name": "B Literature",
+     "answer": 2,
+     "set": 6,
+     "marks": 30,
+     "style": "essay"
+    },
+    {
+     "name": "C Culture",
+     "answer": 1,
+     "set": 2,
+     "marks": 10,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "YOR-01",
+   "title": "Composition and letter writing",
+   "subtopics": [
+    "narrative",
+    "descriptive",
+    "argumentative",
+    "expository",
+    "dialogue",
+    "letters"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Composition",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "YOR-02",
+   "title": "Sound system",
+   "subtopics": [
+    "consonants and vowels",
+    "syllables",
+    "vowel harmony",
+    "elision",
+    "tones"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Sound System",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "YOR-03",
+   "title": "Grammar",
+   "subtopics": [
+    "word formation",
+    "numerals",
+    "word classes",
+    "sentences"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Numerals: basic and derived",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "YOR-04",
+   "title": "Oral and written literature",
+   "subtopics": [
+    "prose",
+    "poetry",
+    "drama",
+    "set books"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Oral Literature",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "YOR-05",
+   "title": "Customs and institutions",
+   "subtopics": [
+    "naming",
+    "marriage",
+    "chieftaincy",
+    "occupations",
+    "beliefs"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Institutions",
+   "page": 1,
+   "verified": true
+  }
+ ],
+ "ownLanguage": true,
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "YORUBA.pdf",
+  "sha256": "50214bd286598db45aadc893980c95e2aa3d082c1c95f35c08ad49d7c2b2b71c",
+  "pages": 9,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

@@ -1,0 +1,180 @@
+{
+ "name": "Information and Communication Technology",
+ "slug": "ict-core",
+ "category": "core",
+ "code": "ICT",
+ "country": "GH",
+ "note": "This syllabus is for Ghana.",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 45,
+   "marks": 20,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 20,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 80,
+   "sections": [
+    {
+     "name": "Practical knowledge",
+     "answer": 4,
+     "set": 4,
+     "marks": 60,
+     "style": "practical"
+    },
+    {
+     "name": "Choice",
+     "answer": 2,
+     "set": 6,
+     "marks": 20,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "ICT-01",
+   "title": "Basic ICT concepts",
+   "subtopics": [
+    "meaning",
+    "uses",
+    "impact",
+    "processing cycle"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Meaning of ICT and its related",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "ICT-02",
+   "title": "Hardware",
+   "subtopics": [
+    "input",
+    "output",
+    "storage",
+    "processor"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Categories of computer hardware",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ICT-03",
+   "title": "Software",
+   "subtopics": [
+    "system",
+    "application",
+    "open source"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Types of software",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ICT-04",
+   "title": "Threats and health hazards",
+   "subtopics": [
+    "viruses",
+    "theft",
+    "hazards",
+    "remedies"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Categories of computer threats",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ICT-05",
+   "title": "Word processing",
+   "subtopics": [
+    "formatting",
+    "tables",
+    "printing",
+    "mail merge"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "WORD PROCESSING",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ICT-06",
+   "title": "Spreadsheets",
+   "subtopics": [
+    "cells",
+    "formulas",
+    "functions",
+    "charts"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "SPREADSHEET",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ICT-07",
+   "title": "Presentations",
+   "subtopics": [
+    "slides",
+    "master slide",
+    "delivery"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Presentation Packages",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ICT-08",
+   "title": "The internet",
+   "subtopics": [
+    "browsers",
+    "e-mail",
+    "netiquette",
+    "tools"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "THE INTERNET",
+   "page": 3,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "INFORMATION AND COMMUNICATION TECHNOLOGY (CORE).pdf",
+  "sha256": "a50fa5dc4035baa3aca464e407eae77c494fc367b5ec1f69f709fab4b0449457",
+  "pages": 3,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

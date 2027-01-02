@@ -1,0 +1,239 @@
+{
+ "name": "Building Construction",
+ "slug": "building-construction",
+ "category": "technical",
+ "code": "BLD",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 45,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 60,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "",
+     "answer": 4,
+     "set": 5,
+     "marks": 60,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 150,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "Drawing",
+     "answer": 1,
+     "set": 1,
+     "marks": 40,
+     "style": "practical"
+    },
+    {
+     "name": "Choice",
+     "answer": 2,
+     "set": 4,
+     "marks": 60,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "BLD-01",
+   "title": "Introduction and safety",
+   "subtopics": [
+    "industry",
+    "building code",
+    "safety",
+    "first aid"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Safety Practices",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "BLD-02",
+   "title": "Tools and site work",
+   "subtopics": [
+    "tools",
+    "clearing",
+    "layout",
+    "setting out"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Site organization and layout",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "BLD-03",
+   "title": "Building drawing",
+   "subtopics": [
+    "plans",
+    "elevations",
+    "sections",
+    "symbols"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Building Drawing",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "BLD-04",
+   "title": "Excavation and foundations",
+   "subtopics": [
+    "trenches",
+    "timbering",
+    "foundation types"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Excavation and earth-work",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "BLD-05",
+   "title": "Floors",
+   "subtopics": [
+    "solid and suspended floors"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Ground Floors",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "BLD-06",
+   "title": "Concrete",
+   "subtopics": [
+    "materials",
+    "mixes",
+    "slump test",
+    "curing",
+    "reinforcement"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Concrete",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "BLD-07",
+   "title": "Walls, doors and windows",
+   "subtopics": [
+    "bonds",
+    "blocks",
+    "damp-proofing",
+    "openings"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Doors and windows",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "BLD-08",
+   "title": "Staircases and roofs",
+   "subtopics": [
+    "terms",
+    "types",
+    "trusses",
+    "coverings"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Staircases",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "BLD-09",
+   "title": "Plumbing and electrical installation",
+   "subtopics": [
+    "pipes",
+    "traps",
+    "drains",
+    "wiring"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Plumbing installations and",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "BLD-10",
+   "title": "Finishes and external work",
+   "subtopics": [
+    "plastering",
+    "tiling",
+    "painting",
+    "paving"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Finishes",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "BLD-11",
+   "title": "Business and contracts",
+   "subtopics": [
+    "records",
+    "estimates",
+    "tenders"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Contract Work",
+   "page": 6,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "BUILDING CONSTRUCTION.pdf",
+  "sha256": "d00c63732abb094b667340a1257cc067472537100efb676854bc102079a7d00e",
+  "pages": 6,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

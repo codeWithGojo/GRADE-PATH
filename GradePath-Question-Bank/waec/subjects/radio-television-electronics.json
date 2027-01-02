@@ -1,0 +1,190 @@
+{
+ "name": "Radio, Television and Electronics Works",
+ "slug": "radio-television-electronics",
+ "category": "technical",
+ "code": "RTV",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 45,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 60,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "",
+     "answer": 4,
+     "set": 6,
+     "marks": 60,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 120,
+   "marks": 90,
+   "sections": [
+    {
+     "name": "",
+     "answer": 2,
+     "set": 3,
+     "marks": 90,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "RTV-01",
+   "title": "Workshop safety",
+   "subtopics": [
+    "hazards",
+    "checks",
+    "precautions"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Sources and Prevention of Hazards",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "RTV-02",
+   "title": "Basic electricity",
+   "subtopics": [
+    "conductors",
+    "Ohm's law",
+    "resistors",
+    "capacitors",
+    "power"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Basic Electricity",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "RTV-03",
+   "title": "Tools and instruments",
+   "subtopics": [
+    "hand tools",
+    "multimeter",
+    "oscilloscope",
+    "fault finding"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Electronic measuring instruments",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "RTV-04",
+   "title": "Electronic devices and circuits",
+   "subtopics": [
+    "diodes",
+    "transistors",
+    "power supply",
+    "amplifiers",
+    "oscillators"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Semiconductors devices",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "RTV-05",
+   "title": "Communication systems",
+   "subtopics": [
+    "transducers",
+    "modulation",
+    "receivers",
+    "satellite"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Electronic Communication Systems",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "RTV-06",
+   "title": "Television",
+   "subtopics": [
+    "transmitter",
+    "monochrome",
+    "colour",
+    "PAL, SECAM and NTSC"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Principles of operation of Colour",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "RTV-07",
+   "title": "Workshop practice and repair",
+   "subtopics": [
+    "soldering",
+    "fault finding",
+    "repair"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Fault finding and repairs in radio receiver",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "RTV-08",
+   "title": "Entrepreneurship",
+   "subtopics": [
+    "finance",
+    "customers",
+    "opportunities"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Business Management and Finance",
+   "page": 8,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "RADIO,TELEVISION AND ELECTRONICS WORKS.pdf",
+  "sha256": "bbefad2505de1394bff33993aee63d408b794a88f7d11bbc2060f19ffc810c99",
+  "pages": 9,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

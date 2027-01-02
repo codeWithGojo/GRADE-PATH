@@ -1,0 +1,389 @@
+{
+ "exam": "WAEC",
+ "subjects": [
+  {
+   "name": "General Mathematics",
+   "slug": "general-mathematics",
+   "category": "core",
+   "country": ""
+  },
+  {
+   "name": "Further Mathematics",
+   "slug": "further-mathematics",
+   "category": "core",
+   "country": ""
+  },
+  {
+   "name": "English Language",
+   "slug": "english-language",
+   "category": "core",
+   "country": ""
+  },
+  {
+   "name": "Civic Education",
+   "slug": "civic-education",
+   "category": "core",
+   "country": ""
+  },
+  {
+   "name": "Social Studies",
+   "slug": "social-studies",
+   "category": "core",
+   "country": "GH"
+  },
+  {
+   "name": "Biology",
+   "slug": "biology",
+   "category": "sciences",
+   "country": ""
+  },
+  {
+   "name": "Chemistry",
+   "slug": "chemistry",
+   "category": "sciences",
+   "country": ""
+  },
+  {
+   "name": "Physics",
+   "slug": "physics",
+   "category": "sciences",
+   "country": ""
+  },
+  {
+   "name": "Agricultural Science",
+   "slug": "agricultural-science",
+   "category": "sciences",
+   "country": ""
+  },
+  {
+   "name": "Animal Husbandry",
+   "slug": "animal-husbandry",
+   "category": "sciences",
+   "country": ""
+  },
+  {
+   "name": "Fisheries",
+   "slug": "fisheries",
+   "category": "sciences",
+   "country": ""
+  },
+  {
+   "name": "Forestry",
+   "slug": "forestry",
+   "category": "sciences",
+   "country": ""
+  },
+  {
+   "name": "Health Education",
+   "slug": "health-education",
+   "category": "sciences",
+   "country": ""
+  },
+  {
+   "name": "Computer Studies",
+   "slug": "computer-studies",
+   "category": "sciences",
+   "country": ""
+  },
+  {
+   "name": "Data Processing",
+   "slug": "data-processing",
+   "category": "sciences",
+   "country": ""
+  },
+  {
+   "name": "Economics",
+   "slug": "economics",
+   "category": "commercial",
+   "country": ""
+  },
+  {
+   "name": "Commerce",
+   "slug": "commerce",
+   "category": "commercial",
+   "country": ""
+  },
+  {
+   "name": "Financial Accounts",
+   "slug": "financial-accounts",
+   "category": "commercial",
+   "country": ""
+  },
+  {
+   "name": "Book Keeping",
+   "slug": "book-keeping",
+   "category": "commercial",
+   "country": ""
+  },
+  {
+   "name": "Business Management",
+   "slug": "business-management",
+   "category": "commercial",
+   "country": ""
+  },
+  {
+   "name": "Insurance",
+   "slug": "insurance",
+   "category": "commercial",
+   "country": ""
+  },
+  {
+   "name": "Marketing",
+   "slug": "marketing",
+   "category": "commercial",
+   "country": ""
+  },
+  {
+   "name": "Store Management",
+   "slug": "store-management",
+   "category": "commercial",
+   "country": ""
+  },
+  {
+   "name": "Office Practice",
+   "slug": "office-practice",
+   "category": "commercial",
+   "country": ""
+  },
+  {
+   "name": "Clerical Office Duties",
+   "slug": "clerical-office-duties",
+   "category": "commercial",
+   "country": ""
+  },
+  {
+   "name": "Typewriting",
+   "slug": "typewriting",
+   "category": "vocational",
+   "country": ""
+  },
+  {
+   "name": "Government",
+   "slug": "government",
+   "category": "arts",
+   "country": ""
+  },
+  {
+   "name": "History",
+   "slug": "history",
+   "category": "arts",
+   "country": ""
+  },
+  {
+   "name": "Geography",
+   "slug": "geography",
+   "category": "arts",
+   "country": ""
+  },
+  {
+   "name": "Literature in English",
+   "slug": "literature-in-english",
+   "category": "arts",
+   "country": ""
+  },
+  {
+   "name": "Christian Religious Studies",
+   "slug": "christian-religious-studies",
+   "category": "arts",
+   "country": ""
+  },
+  {
+   "name": "Islamic Religious Studies",
+   "slug": "islamic-religious-studies",
+   "category": "arts",
+   "country": ""
+  },
+  {
+   "name": "West African Traditional Religion",
+   "slug": "west-african-traditional-religion",
+   "category": "arts",
+   "country": ""
+  },
+  {
+   "name": "French",
+   "slug": "french",
+   "category": "languages",
+   "country": ""
+  },
+  {
+   "name": "Hausa",
+   "slug": "hausa",
+   "category": "languages",
+   "country": ""
+  },
+  {
+   "name": "Igbo",
+   "slug": "igbo",
+   "category": "languages",
+   "country": ""
+  },
+  {
+   "name": "Yoruba",
+   "slug": "yoruba",
+   "category": "languages",
+   "country": ""
+  },
+  {
+   "name": "Edo",
+   "slug": "edo",
+   "category": "languages",
+   "country": ""
+  },
+  {
+   "name": "Efik",
+   "slug": "efik",
+   "category": "languages",
+   "country": ""
+  },
+  {
+   "name": "Ibibio",
+   "slug": "ibibio",
+   "category": "languages",
+   "country": ""
+  },
+  {
+   "name": "Applied Electricity",
+   "slug": "applied-electricity",
+   "category": "technical",
+   "country": ""
+  },
+  {
+   "name": "Radio, Television and Electronics Works",
+   "slug": "radio-television-electronics",
+   "category": "technical",
+   "country": ""
+  },
+  {
+   "name": "GSM Phones Maintenance and Repairs",
+   "slug": "gsm-phones",
+   "category": "technical",
+   "country": ""
+  },
+  {
+   "name": "Auto Mechanics",
+   "slug": "auto-mechanics",
+   "category": "technical",
+   "country": ""
+  },
+  {
+   "name": "Auto Electrical Work",
+   "slug": "auto-electrical-work",
+   "category": "technical",
+   "country": ""
+  },
+  {
+   "name": "Auto Body Repairs and Spray Painting",
+   "slug": "auto-body-repairs",
+   "category": "technical",
+   "country": ""
+  },
+  {
+   "name": "Auto Parts Merchandising",
+   "slug": "auto-parts-merchandising",
+   "category": "technical",
+   "country": ""
+  },
+  {
+   "name": "Building Construction",
+   "slug": "building-construction",
+   "category": "technical",
+   "country": ""
+  },
+  {
+   "name": "Woodwork",
+   "slug": "woodwork",
+   "category": "technical",
+   "country": ""
+  },
+  {
+   "name": "Welding and Fabrication",
+   "slug": "welding-fabrication",
+   "category": "technical",
+   "country": ""
+  },
+  {
+   "name": "Technical Drawing",
+   "slug": "technical-drawing",
+   "category": "technical",
+   "country": ""
+  },
+  {
+   "name": "Mining",
+   "slug": "mining",
+   "category": "technical",
+   "country": ""
+  },
+  {
+   "name": "Refrigeration and Air Conditioning",
+   "slug": "refrigeration-air-conditioning",
+   "category": "technical",
+   "country": ""
+  },
+  {
+   "name": "Home Management",
+   "slug": "home-management",
+   "category": "vocational",
+   "country": ""
+  },
+  {
+   "name": "Foods and Nutrition",
+   "slug": "foods-and-nutrition",
+   "category": "vocational",
+   "country": ""
+  },
+  {
+   "name": "Catering Craft Practice",
+   "slug": "catering-craft-practice",
+   "category": "vocational",
+   "country": ""
+  },
+  {
+   "name": "Tourism",
+   "slug": "tourism",
+   "category": "vocational",
+   "country": ""
+  },
+  {
+   "name": "Visual Art",
+   "slug": "visual-art",
+   "category": "vocational",
+   "country": ""
+  },
+  {
+   "name": "Painting and Decorating",
+   "slug": "painting-and-decorating",
+   "category": "vocational",
+   "country": ""
+  },
+  {
+   "name": "Ceramics",
+   "slug": "ceramics",
+   "category": "vocational",
+   "country": ""
+  },
+  {
+   "name": "Basketry",
+   "slug": "basketry",
+   "category": "vocational",
+   "country": ""
+  },
+  {
+   "name": "Textiles",
+   "slug": "textiles",
+   "category": "vocational",
+   "country": ""
+  },
+  {
+   "name": "Information and Communication Technology",
+   "slug": "ict-core",
+   "category": "core",
+   "country": "GH"
+  },
+  {
+   "name": "Music",
+   "slug": "music",
+   "category": "arts",
+   "country": ""
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+{
+ "name": "Auto Body Repairs and Spray Painting",
+ "slug": "auto-body-repairs",
+ "category": "technical",
+ "code": "ABR",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 90,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "",
+     "answer": 4,
+     "set": 5,
+     "marks": 60,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 190,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "",
+     "answer": 1,
+     "set": 1,
+     "marks": 100,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "ABR-01",
+   "title": "Safety",
+   "subtopics": [
+    "rules",
+    "tools",
+    "dress",
+    "accidents"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Definition of safety rules and",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "ABR-02",
+   "title": "Tools and equipment",
+   "subtopics": [
+    "hand and power tools",
+    "spray tools",
+    "care"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Tools and Equipment",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "ABR-03",
+   "title": "Materials",
+   "subtopics": [
+    "fillers",
+    "abrasives",
+    "sealers",
+    "paints"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Materials for auto-body",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "ABR-04",
+   "title": "Metals and heat treatment",
+   "subtopics": [
+    "ferrous and non-ferrous",
+    "properties",
+    "annealing",
+    "hardening"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Heat treatment of metals",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "ABR-05",
+   "title": "Oxy-acetylene welding",
+   "subtopics": [
+    "flames",
+    "equipment",
+    "defects"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Oxy-acetylene welding and",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "ABR-06",
+   "title": "Body repair",
+   "subtopics": [
+    "minor and major repairs",
+    "alignment",
+    "aluminium",
+    "plastic"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Auto body repair work",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "ABR-07",
+   "title": "Spray painting",
+   "subtopics": [
+    "spray guns",
+    "preparation",
+    "paints",
+    "metallic finish"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Surface preparation",
+   "page": 8,
+   "verified": true
+  },
+  {
+   "code": "ABR-08",
+   "title": "The workshop",
+   "subtopics": [
+    "location",
+    "equipment"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Auto body workshop",
+   "page": 8,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "AUTO BODY REPAIRS AND SPRAY PAINTING.pdf",
+  "sha256": "8fb0faeef1de6fc3e7236aca65fec924212f30e9fbb03094dd3a1c80bf1d96ed",
+  "pages": 9,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

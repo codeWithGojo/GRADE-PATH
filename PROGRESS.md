@@ -2,7 +2,17 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: slide to pay and Updates in the Android app (2 Jan 2027)
+## Latest checkpoint: WAEC practice (2 Jan 2027)
+- **Branch:** `feat/phase-46-waec`, cut from `main` @ `bbec455`, in the main checkout. Pull request 35 is open; not merged or deployed. Migration 031 is **in production** since 2 Jan 2027, after a rehearsal and the backup `pre-031-20270102` (`docs/RELEASE_031.md`).
+- **Done:** 64 WAEC syllabuses, study facts, 135 calculation templates, a question and paper maker, mocks, practice, hard questions, theory marking (words, or AI when a key is set), results and advice at `/waec-practice`; a reviewers' desk in Super Admin. Guide: `docs/WAEC.md`.
+- **Checked:** lint, build, all 524 site tests (one old test used migration number 8 as its broken example; corrected and re-run alone), the student page and the reviewers' desk in Chromium with axe (computer light, phone dark), JAMB mock still starts. School Box 115 of 118 (3 window tests skipped, none failed); its start-up test timed out once at 15 s while other checks ran, and starts in 1.5 to 5 s alone.
+- **Combined with phase 47 (2 Jan 2027):** `main` was merged into this branch. Lint, build, all 557 site tests and the browser checks for WAEC, challenge, pages, JAMB and search pass. Fixed on the way: after typing in search, the old page list stayed clickable until the results came, so a quick tap opened the wrong page.
+- **Number clash:** `feat/phase-51-approval-timing` (not pushed) also has a migration 031. WAEC's 031 is in production, so that one must become 032 before it is rehearsed or merged.
+- **Not checked:** the AI with a real key (tests use a stand-in), the app itself running against Neon at 031, whether each study fact is right (a teacher must), the Android app (it has no WAEC screen).
+- **Exact next step:** with the owner's yes, push the notes and merge pull request 35, then check the live site and that Super Admin shows version 31. After that, review questions in Super Admin.
+- **Open questions:** may students see questions no teacher has checked (`GRADEPATH_WAEC_DRAFTS`)? Permission from WAEC for real past questions? Who checks each subject?
+
+## Before that: slide to pay and Updates in the Android app (2 Jan 2027)
 - **Branch:** `feat/phase-52-app-pay-updates`, cut from `main` @ `bbec455`, in `.claude/worktrees/payment-slider-update-side-93ab11`, with `main` @ `27b3e18` merged in. Pushed for a pull request 2 Jan 2027; not merged or released. No database change.
 - **Done:** app 1.1.0. GradePath Plus with a slide to pay, only in the website's APK; an Updates page with what's new and the APK download. How both work: `docs/MOBILE_APP.md`.
 - **Checked:** lint, build, site 534 of 534 (with `main` merged in); app types, unit tests 11 of 11, phone-sized browser journeys 15 of 15 with a pretend Paystack, every student screen at 320 px dark and 360 px light.

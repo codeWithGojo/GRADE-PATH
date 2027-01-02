@@ -1,0 +1,247 @@
+{
+ "name": "Clerical Office Duties",
+ "slug": "clerical-office-duties",
+ "category": "commercial",
+ "code": "COD",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 50,
+   "marks": 30,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 30,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 130,
+   "marks": 70,
+   "sections": [
+    {
+     "name": "A Case study",
+     "answer": 1,
+     "set": 1,
+     "marks": 22,
+     "style": "passage"
+    },
+    {
+     "name": "B",
+     "answer": 3,
+     "set": 6,
+     "marks": 48,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "COD-01",
+   "title": "The office",
+   "subtopics": [
+    "functions",
+    "departments",
+    "staff",
+    "layout",
+    "qualities"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "THE OFFICE",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "COD-02",
+   "title": "Organisation",
+   "subtopics": [
+    "principles",
+    "structures",
+    "charts"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Span of control",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "COD-03",
+   "title": "Business transactions and taxes",
+   "subtopics": [
+    "documents",
+    "methods of payment",
+    "taxes"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Letter of enquiry",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "COD-04",
+   "title": "Banking",
+   "subtopics": [
+    "accounts",
+    "services",
+    "cheques"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "BANKING",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "COD-05",
+   "title": "Stock procedure",
+   "subtopics": [
+    "stock-taking",
+    "levels",
+    "valuation"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "STOCK PROCEDURE",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "COD-06",
+   "title": "Office equipment",
+   "subtopics": [
+    "machines",
+    "uses",
+    "care"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "OFFICE EQUIPMENT",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "COD-07",
+   "title": "Communication and meetings",
+   "subtopics": [
+    "kinds",
+    "barriers",
+    "letters",
+    "mail",
+    "meetings"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "COMMUNICATION",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "COD-08",
+   "title": "Business English",
+   "subtopics": [
+    "correct usage",
+    "abbreviations"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "BUSINESS ENGLISH",
+   "page": 9,
+   "verified": true
+  },
+  {
+   "code": "COD-09",
+   "title": "Filing and indexing",
+   "subtopics": [
+    "classification",
+    "equipment",
+    "indexes"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "FILING AND INDEXING",
+   "page": 10,
+   "verified": true
+  },
+  {
+   "code": "COD-10",
+   "title": "Reference books and information",
+   "subtopics": [
+    "dictionaries",
+    "directories",
+    "documents"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "REFERENCE BOOKS AND",
+   "page": 10,
+   "verified": true
+  },
+  {
+   "code": "COD-11",
+   "title": "Post office services",
+   "subtopics": [
+    "stamps",
+    "registered mail",
+    "poste restante"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "POST OFFICE SERVICES",
+   "page": 11,
+   "verified": true
+  },
+  {
+   "code": "COD-12",
+   "title": "Human relations, health and safety",
+   "subtopics": [
+    "relations",
+    "accidents",
+    "welfare"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "HEALTH, SAFETY AND",
+   "page": 12,
+   "verified": true
+  },
+  {
+   "code": "COD-13",
+   "title": "Employment and entrepreneurship",
+   "subtopics": [
+    "applications",
+    "interviews",
+    "small business"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "PRE-EMPLOYMENT",
+   "page": 13,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "CLERICAL OFFICE DUTIES.pdf",
+  "sha256": "b5b881d61fb6ca870f1414791d311fa39c754cce707817af9b54ded12d65db05",
+  "pages": 13,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

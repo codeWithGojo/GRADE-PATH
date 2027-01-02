@@ -1,0 +1,206 @@
+{
+ "name": "Literature in English",
+ "slug": "literature-in-english",
+ "category": "arts",
+ "code": "LIT",
+ "country": "",
+ "note": "The supplied PDF has the 2026 to 2030 set texts only. It has no scheme of examination, so the papers here follow the usual pattern and are not confirmed. Check them with your teacher.",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 50,
+     "style": "objective"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 75,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "A African prose",
+     "answer": 1,
+     "set": 2,
+     "marks": 25,
+     "style": "essay"
+    },
+    {
+     "name": "B Non-African prose",
+     "answer": 1,
+     "set": 2,
+     "marks": 25,
+     "style": "essay"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "paper": 3,
+   "kind": "theory",
+   "minutes": 150,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "A African drama",
+     "answer": 1,
+     "set": 2,
+     "marks": 25,
+     "style": "essay"
+    },
+    {
+     "name": "B Non-African drama",
+     "answer": 1,
+     "set": 2,
+     "marks": 25,
+     "style": "essay"
+    },
+    {
+     "name": "C African poetry",
+     "answer": 1,
+     "set": 2,
+     "marks": 25,
+     "style": "essay"
+    },
+    {
+     "name": "D Non-African poetry",
+     "answer": 1,
+     "set": 2,
+     "marks": 25,
+     "style": "essay"
+    }
+   ],
+   "verified": false
+  }
+ ],
+ "topics": [
+  {
+   "code": "LIT-01",
+   "title": "Literary terms and general appreciation",
+   "subtopics": [
+    "figures of speech",
+    "elements of prose, drama and poetry",
+    "unseen passages"
+   ],
+   "weight": 5,
+   "country": "",
+   "verified": false
+  },
+  {
+   "code": "LIT-02",
+   "title": "Shakespeare: Antony and Cleopatra",
+   "subtopics": [
+    "plot",
+    "characters",
+    "themes",
+    "dramatic techniques"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Antony and Cleopatra",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "LIT-03",
+   "title": "African prose",
+   "subtopics": [
+    "So the Path Does Not Die",
+    "Redemption Road"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "So the Path Does Not Die",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "LIT-04",
+   "title": "Non-African prose",
+   "subtopics": [
+    "To Kill a Mockingbird",
+    "Path of Lucas"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "To Kill a Mocking Bird",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "LIT-05",
+   "title": "African drama",
+   "subtopics": [
+    "Once Upon an Elephant",
+    "The Marriage of Anansewa"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "The Marriage of Anansewa",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "LIT-06",
+   "title": "Non-African drama",
+   "subtopics": [
+    "An Inspector Calls",
+    "A Man for All Seasons"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "An Inspector Calls",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "LIT-07",
+   "title": "African poetry",
+   "subtopics": [
+    "six prescribed poems",
+    "themes",
+    "devices"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "AFRICAN POETRY",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "LIT-08",
+   "title": "Non-African poetry",
+   "subtopics": [
+    "six prescribed poems",
+    "themes",
+    "devices"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "NON-AFRICAN POETRY",
+   "page": 1,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "LITERATURE IN ENGLISH.pdf",
+  "sha256": "5d5e62a06e1f35bbec8a8a8b39817599bc518c0cc5d62b3c4f50be6a3025b6f7",
+  "pages": 14,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

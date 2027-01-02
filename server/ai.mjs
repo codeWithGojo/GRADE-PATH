@@ -37,11 +37,16 @@ export function createTutor(db, config, billing, fetcher) {
   async function ask(user, input, onText) {
     if (!config.key) throw new AppError(503, "The AI tutor is unavailable right now.");
     const prepared = prepareQuestion(input);
+    return metered(user.id, () => answerQuestion(prepared, config, fetcher, onText));
+  }
+
+  /* One paid AI request: takes one from the person's allowance, runs work(), notes the cost, and gives it back if it fails. */
+  async function metered(userId, work) {
     const started = Date.now();
-    const requestId = await reserve(user.id);
+    const requestId = await reserve(userId);
     let outcome = "failed";
     try {
-      const { usage, ...result } = await answerQuestion(prepared, config, fetcher, onText);
+      const { usage, ...result } = await work();
       if (Number.isSafeInteger(usage?.input_tokens) && Number.isSafeInteger(usage?.output_tokens)) {
         const cost = Number.isFinite(config.inputPrice) && Number.isFinite(config.outputPrice)
           ? (config.inputPrice * usage.input_tokens + config.outputPrice * usage.output_tokens) / 1e6 : null;
@@ -56,5 +61,5 @@ export function createTutor(db, config, billing, fetcher) {
     }
   }
 
-  return { ask, allowance };
+  return { ask, allowance, metered };
 }

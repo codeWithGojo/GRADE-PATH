@@ -51,7 +51,7 @@ test("each page's file opens on that page, with one heading 1 showing", async ()
     assert.ok(html.includes('<div id="landing" class="landing" hidden>') && html.includes('<div class="shell">'), route.path);
     const shown = [...html.matchAll(/<section class="page[^>]*>/g)].map(match => match[0]).filter(tag => !/ hidden>/.test(tag));
     assert.equal(shown.length, 1, route.path); assert.ok(shown[0].includes(' id="' + route.page + '"'), route.path);
-    assert.equal(html.split("<h1").length - 1, 31, "one for the home page and one for each of the 30 sections");
+    assert.equal(html.split("<h1").length - 1, 32, "one for the home page and one for each of the 31 sections");
     for (const [image] of html.matchAll(/<img src="\/brand\/site[^>]*>/g)) assert.match(image, / width="\d+" height="\d+"(?=.* loading="lazy")(?!.*fetchpriority)/, "the home page's pictures wait");
   }
   const home = pageHtml(shell, Routes.home);

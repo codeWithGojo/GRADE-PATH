@@ -1,0 +1,164 @@
+{
+ "name": "GSM Phones Maintenance and Repairs",
+ "slug": "gsm-phones",
+ "category": "technical",
+ "code": "GSM",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 45,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 105,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "A",
+     "answer": 10,
+     "set": 12,
+     "marks": 60,
+     "style": "short"
+    },
+    {
+     "name": "B",
+     "answer": 2,
+     "set": 2,
+     "marks": 40,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "GSM-01",
+   "title": "Mobile phones and service providers",
+   "subtopics": [
+    "acronyms",
+    "bands",
+    "types",
+    "accessories",
+    "networks"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Mobile phones acronyms and",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "GSM-02",
+   "title": "Computer and internet basics",
+   "subtopics": [
+    "parts",
+    "browsing"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Introduction to computer",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "GSM-03",
+   "title": "Phone hardware and software",
+   "subtopics": [
+    "structure",
+    "hardware",
+    "operating systems"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Hardware components",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "GSM-04",
+   "title": "Electronic components",
+   "subtopics": [
+    "resistors",
+    "capacitors",
+    "coils",
+    "ICs"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Electronic components in mobile",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "GSM-05",
+   "title": "Maintenance and tools",
+   "subtopics": [
+    "preventive and corrective",
+    "tools",
+    "safety"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Preventive maintenance",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "GSM-06",
+   "title": "Common problems and fault finding",
+   "subtopics": [
+    "charging",
+    "network",
+    "display",
+    "flashing",
+    "tracing"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Common hardware problems",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "GSM-07",
+   "title": "Managing a repair workshop",
+   "subtopics": [
+    "facilities",
+    "records",
+    "customers"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Setting up a mobile phone work",
+   "page": 5,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "GSM PHONES MAINTENANCE AND REPAIRS.pdf",
+  "sha256": "49ac4cc920a0a6683324ebc7e987d64687f6a8280f7586df9174d5e0e4f4a84e",
+  "pages": 7,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

@@ -1,0 +1,216 @@
+{
+ "name": "English Language",
+ "slug": "english-language",
+ "category": "core",
+ "code": "ENG",
+ "country": "",
+ "note": "Paper 3 has two forms: a listening test, or the Test of Orals on paper that is used in Nigeria.",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "Lexis",
+     "answer": 40,
+     "set": 40,
+     "marks": 20,
+     "style": "objective"
+    },
+    {
+     "name": "Structure",
+     "answer": 40,
+     "set": 40,
+     "marks": 20,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "A Essay",
+     "answer": 1,
+     "set": 5,
+     "marks": 50,
+     "style": "essay"
+    },
+    {
+     "name": "B Comprehension",
+     "answer": 1,
+     "set": 1,
+     "marks": 20,
+     "style": "passage"
+    },
+    {
+     "name": "C Summary",
+     "answer": 1,
+     "set": 1,
+     "marks": 30,
+     "style": "passage"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "objective",
+   "minutes": 45,
+   "marks": 30,
+   "sections": [
+    {
+     "name": "Orals on paper",
+     "answer": 60,
+     "set": 60,
+     "marks": 30,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "ENG-01",
+   "title": "Vocabulary and lexis",
+   "subtopics": [
+    "general vocabulary",
+    "synonyms",
+    "antonyms",
+    "words in fields of human activity"
+   ],
+   "weight": 5,
+   "country": "",
+   "heading": "LEXIS",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "ENG-02",
+   "title": "Idioms and figurative usage",
+   "subtopics": [
+    "idioms",
+    "collocations",
+    "figurative language"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Figurative Usage",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ENG-03",
+   "title": "Structure and grammar",
+   "subtopics": [
+    "word forms",
+    "tense and agreement",
+    "prepositions",
+    "clauses",
+    "conjunctions"
+   ],
+   "weight": 5,
+   "country": "",
+   "heading": "STRUCTURE",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "ENG-04",
+   "title": "Essay writing",
+   "subtopics": [
+    "letters",
+    "speech",
+    "narration",
+    "argument",
+    "article",
+    "report"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "ESSAY WRITING",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "ENG-05",
+   "title": "Comprehension",
+   "subtopics": [
+    "literal and inferred meaning",
+    "vocabulary in context",
+    "grammatical name and function",
+    "figures of speech"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "COMPREHENSION",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "ENG-06",
+   "title": "Summary writing",
+   "subtopics": [
+    "main points",
+    "own words",
+    "complete sentences",
+    "avoiding lifting"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "SUMMARY",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "ENG-07",
+   "title": "Oral English: vowels and consonants",
+   "subtopics": [
+    "pure vowels",
+    "diphthongs",
+    "single consonants",
+    "clusters",
+    "rhymes",
+    "phonetic symbols"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "CONSONANTS",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "ENG-08",
+   "title": "Oral English: stress and intonation",
+   "subtopics": [
+    "word stress",
+    "sentence stress",
+    "emphatic stress",
+    "intonation patterns"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "STRESS",
+   "page": 7,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "ENGLISH LANGUAGE.pdf",
+  "sha256": "9445b2d403c50e96e045c24970d472bc0e40a8b1fb8255165cb75189361b3c2c",
+  "pages": 11,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}
