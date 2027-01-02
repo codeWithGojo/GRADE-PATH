@@ -17,10 +17,25 @@ const DAY = 86_400_000;
 export const lagos = (offset = 0) => new Date(Date.now() + 3_600_000 + offset * DAY).toISOString().slice(0, 10);
 const PDF = Buffer.from("%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF").toString("base64");
 
-export async function startSchool({ port = 0, host = "127.0.0.1", schools = true } = {}) {
+/* Paystack and GitHub, pretended. A payment stays unpaid until paystack.finish says how it ended; paysItself: every payment goes through after a few seconds, for trying the app by hand. */
+function outside(paysItself) {
+  const charges = new Map(), PLANS = { PLN_week: ["weekly", 50_000, 1], PLN_month: ["monthly", 100_000, 2] }, reply = data => ({ ok: true, status: 200, json: async () => ({ status: true, data }), text: async () => data });
+  const finish = (status = "success") => { for (const c of charges.values()) if (c.status === "abandoned") Object.assign(c, { status, paid_at: new Date().toISOString() }); };
+  return { paystack: { charges, finish }, fetcher: async (url, options) => {
+    const { host, pathname } = new URL(url), last = decodeURIComponent(pathname.split("/").pop());
+    if (host === "github.com") return reply(last === "android.json" ? JSON.stringify({ version: "9.1.0", size: 3_900_000, notes: ["A new timetable", "Faster mocks"] }) : "version: 0.3.11\npath: GradePath-School-Box-Setup-0.3.11.exe\n");
+    if (host !== "api.paystack.co") throw new Error("The pretend school has no internet.");
+    if (pathname.startsWith("/plan/")) { const [interval, amount, id] = PLANS[last]; return reply({ id, plan_code: last, amount, interval, currency: "NGN" }); }
+    if (pathname === "/transaction/initialize") { const b = JSON.parse(options.body); charges.set(b.reference, { id: charges.size + 1, status: "abandoned", reference: b.reference, amount: b.amount, currency: "NGN", domain: "test", plan: b.plan, customer: { id: charges.size + 1, customer_code: "CUS_test" + (charges.size + 1), email: b.email } }); if (paysItself) setTimeout(finish, 6000); return reply({ reference: b.reference, authorization_url: "https://checkout.paystack.com/pretend" }); }
+    if (pathname.startsWith("/transaction/verify/")) return reply(charges.get(last));
+    throw new Error("The pretend Paystack doesn't know " + pathname);
+  } };
+}
+
+export async function startSchool({ port = 0, host = "127.0.0.1", schools = true, paysItself = false } = {}) {
   const { db, pg } = await migratedDatabase();
-  const config = settings({}); config.database = ":memory:";
-  const { server, db: accounts } = createApp(config, async () => { throw new Error("The pretend school has no internet."); }, schools ? { tenancy: createTenancy(db) } : {});
+  const { paystack, fetcher } = outside(paysItself), config = settings({ PAYSTACK_SECRET_KEY: "sk_test_synthetic", PAYSTACK_PLAN_CODE: "PLN_month", PAYSTACK_WEEKLY_PLAN_CODE: "PLN_week" }); config.database = ":memory:";
+  const { server, db: accounts } = createApp(config, fetcher, schools ? { tenancy: createTenancy(db) } : {});
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
   const origin = "http://127.0.0.1:" + server.address().port;
   const network = { down: false, delay: 0, log: [] };
@@ -119,6 +134,6 @@ export async function startSchool({ port = 0, host = "127.0.0.1", schools = true
     catch { response.writeHead(404).end("Not found"); }
   });
   await new Promise(resolve => front.listen(port, host, resolve));
-  return { url: "http://127.0.0.1:" + front.address().port, origin, people, ids, call, get, post, network, accounts, pg,
+  return { url: "http://127.0.0.1:" + front.address().port, origin, people, ids, call, get, post, network, paystack, accounts, pg,
     stop: async () => { for (const s of [front, server]) { s.closeAllConnections(); await new Promise(resolve => s.close(resolve)); } await pg.close?.(); } };
 }

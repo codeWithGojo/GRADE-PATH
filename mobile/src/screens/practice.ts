@@ -1,6 +1,7 @@
 /* Practise: sets by subject and topic, timed or not, applied reasoning, weak topics, mistakes, bookmarks, progress and the school leaderboard. */
 import { api, back, go, live, me, owner, practice, start, store, swapView, type View } from "../app.ts";
 import { LIMIT_REACHED, type Setup } from "../practice.ts";
+import { openPlus, sellsPlus } from "./plus.ts";
 import type { Attempt, Leaderboard, Question, Snapshot } from "../types.ts";
 import { act, ago, ask, bar, button, card, choices, clock, day, empty, field, fill, h, iconButton, list, many, measure, more, note, rich, row, section, select, small, stat, stats, tag, toast } from "../ui.ts";
 
@@ -13,6 +14,7 @@ export async function begin(setup: Setup) {
     practice.abandon();
   }
   const session = await practice.start(setup);
+  if (session === LIMIT_REACHED && sellsPlus()) { openPlus("You've used today's 3 free practice sets. More open tomorrow. Your mistakes and bookmarks are always open."); return; }
   if (session === LIMIT_REACHED) { toast("Free accounts get 3 practice sets a day. More open tomorrow. Your mistakes and bookmarks are always open.", "info"); return; }
   if (!session) { toast("No questions match those choices yet. Try another topic or level.", "bad"); return; }
   go(player());

@@ -63,8 +63,8 @@ jobs:
           if [ "$code" = 200 ]; then
             [ "$(jq -r .signer before.json)" = "$signer" ] || { echo "This key isn't the one that signed the version on the website."; exit 1; }
           elif [ "$code" != 404 ]; then echo "The version on the website could not be read ($code). Run this again."; exit 1; fi
-          jq -n --arg version "$VERSION" --arg signer "$signer" --arg sha256 "$(sha256sum "out/GradePath-$VERSION.apk" | cut -d' ' -f1)" --argjson size "$(stat -c %s "out/GradePath-$VERSION.apk")" \
-            '{version: $version, size: $size, sha256: $sha256, signer: $signer}' | tee out/android.json
+          jq -n --arg version "$VERSION" --arg signer "$signer" --arg sha256 "$(sha256sum "out/GradePath-$VERSION.apk" | cut -d' ' -f1)" --argjson size "$(stat -c %s "out/GradePath-$VERSION.apk")" --argjson notes "$(jq -c --arg v "$VERSION" '.[$v] // []' mobile/whats-new.json)" \
+            '{version: $version, size: $size, sha256: $sha256, signer: $signer, notes: $notes}' | tee out/android.json
       - name: Let the emulator run fast
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
