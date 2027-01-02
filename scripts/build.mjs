@@ -31,7 +31,7 @@ const separate = list => list.filter(file => !joined.has(file));
 for (const file of separate(files)) await copyFile(new URL(file, root), new URL(file, output));
 await writeBundles(shellPage.bundles);
 const digest = createHash("sha256");
-for (const file of [...files, "scripts/bundles.mjs", "scripts/pages.mjs", "server/site.mjs", "sw.js"]) digest.update(await readFile(new URL(file, root)));
+for (const file of [...files, "scripts/bundles.mjs", "scripts/pages.mjs", "scripts/page-content.mjs", "server/site.mjs", "sw.js"]) digest.update(await readFile(new URL(file, root)));
 const worker = bundleWorker(await source("sw.js"), shellPage.bundles).replace("__BUILD__", digest.digest("hex").slice(0, 16));
 await writeFile(new URL("sw.js", output), worker);
 
@@ -53,13 +53,15 @@ console.log(`Study notes: ${writeNotes(fileURLToPath(new URL("notes/", output)))
    canonical address and link preview, so each page can be found, shared and indexed on its own. */
 const { default: { home, routes, demos } } = await import("../routes.js");
 const { pageHtml, robotsTxt, sitemapXml } = await import("./pages.mjs");
+/* The public pages' own text, for the website only. */
+const contentFor = process.argv[2] ? () => "" : (await import("./page-content.mjs")).contentFor;
 const shell = shellPage.html;
 await writeFile(new URL("index.html", output), pageHtml(shell, home));
 /* The demo dashboards are for the website only; School Box (which passes its own folder) has no use for them. */
 const publicDemos = process.argv[2] ? [] : demos;
 if (publicDemos.length) for (const file of demoFiles) await copyFile(new URL(file, root), new URL(file, output));
 for (const route of [...routes, ...publicDemos]) {
-  const html = pageHtml(publicDemos.includes(route) ? demoShell : shell, route);
+  const html = pageHtml(publicDemos.includes(route) ? demoShell : shell, route, contentFor(route));
   await mkdir(new URL("." + route.path + "/", output), { recursive: true });
   await writeFile(new URL("." + route.path + "/index.html", output), html);
 }
