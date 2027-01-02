@@ -245,8 +245,9 @@
     for (const anchor of document.querySelectorAll(".nav a, .phone-dock a")) {
       const dockGroup = anchor.closest(".phone-dock") && (
         (anchor.hash === "#study" && ["exams", "projects", "coding", "tutor", "calendar"].includes(current)) ||
-        (anchor.hash === "#topics" && ["history", "formulas"].includes(current)) ||
-        (anchor.hash === "#practice" && ["cbt", "library"].includes(current)));
+        (anchor.hash === "#topics" && ["history", "formulas", "illustrations", "diagrams", "solver", "saved"].includes(current)) ||
+        (anchor.hash === "#courses" && ["roadmap", "past"].includes(current)) ||
+        (anchor.hash === "#practice" && ["cbt", "waec", "library"].includes(current)));
       if (anchor.getAttribute("href") === "#" + current || dockGroup) anchor.setAttribute("aria-current", "page");
       else anchor.removeAttribute("aria-current");
     }
@@ -271,6 +272,11 @@
     follow();
     window.dispatchEvent(new CustomEvent("gradepath-navigate", { detail: current }));
   }
+
+  /* Moves to a page and hands it something to show, once: open("solver", { question }). The page takes it with asked(). */
+  let wanted = null;
+  function open(current, detail) { wanted = { page: current, detail }; go(current); }
+  function asked(current) { if (wanted?.page !== current) return null; const { detail } = wanted; wanted = null; return detail; }
 
   /* In-app links are written as href="#page"; follow them as real addresses. The home page's links are real addresses already,
      so search engines can follow them. */
@@ -429,10 +435,11 @@
       const message = "This part didn't load. Check your connection, then open the page again.";
       byId("history-count").textContent = message;
       byId("formula-detail").replaceChildren(el("p", message));
+      document.querySelectorAll("[data-reading]").forEach(place => { place.textContent = message; });
     });
     document.head.append(script);
   }
-  onPage(current => { if (["history", "formulas"].includes(current)) loadReading(); });
+  onPage(current => { if (["history", "formulas", "roadmap", "past", "solver", "diagrams", "illustrations"].includes(current)) loadReading(); });
   window.addEventListener("load", () => setTimeout(loadReading, 1500));
   /* The practice and school tools come in one file after this one. If it was lost on the way, say so. */
   document.addEventListener("DOMContentLoaded", () => {
@@ -455,5 +462,5 @@
   }
 
   window.GP = { showSome, chosen, choose, C, catalog, byId, value, number, el, status, notify, state, commit, onChange, onPage, clickButton, link,
-    row, renderList, download, replaceOptions, weekTasks, go, page, setMode, useQuota };
+    row, renderList, download, replaceOptions, weekTasks, go, open, asked, loadReading, page, setMode, useQuota };
 })();

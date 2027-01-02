@@ -20,7 +20,7 @@ const school = new URL("school/", target), from = new URL("../../", import.meta.
 rmSync(school, { recursive: true, force: true });
 const list = new Set([...staticFiles.values(), "server.mjs", "cbt.js", "bank.js", "bank-content.js", "bank-jamb.js", "qbank.js", "retention.js", "school-brand.js", "practice-centre-core.js", "core.js", "routes.js", "scripts/bundles.mjs", "scripts/pages.mjs"]);
 for (const file of list) { const to = new URL(file, school); mkdirSync(new URL(".", to), { recursive: true }); copyFileSync(new URL(file, from), to); }
-for (const [folder, keep] of [["server/", /^(?!admin-).*\.mjs$/], ["migrations/postgres/", /\.up\.sql$/]]) {
+for (const [folder, keep] of [["server/", /^(?!admin-|waec-office).*\.mjs$|^waec-data\.json$/], ["migrations/postgres/", /\.up\.sql$/]]) {
   mkdirSync(new URL(folder, school), { recursive: true });
   for (const file of readdirSync(new URL(folder, from))) if (keep.test(file)) copyFileSync(new URL(folder + file, from), new URL(folder + file, school));
 }

@@ -42,6 +42,7 @@ export class Practice {
     if (owner !== this.owner) { this.owner = owner; this.state = Core.load(this.store, owner); this.notice = ""; this.playing = false; this.closeStale(); this.tell(); }
     if (owner) void this.sync(); else this.link = "device";
   }
+  setPlus(on: boolean) { this.plus = on; }
   /* Practice done before signing in, which the person may add to their account. */
   get guestSets() { return this.owner ? Core.load(this.store, "").attempts.length : 0; }
   takeGuest() { this.keep(Core.combine(this.state, Core.load(this.store, ""))); this.store.removeItem(Core.keyFor("")); this.tell(); }

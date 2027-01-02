@@ -1,6 +1,10 @@
 /* The shapes GradePath's API sends back. They were written from real replies (scripts/school.mjs). Times are milliseconds, money is kobo. */
-export interface Account { id: string; email: string; name: string; role: string; emailVerified: boolean; studyProfile: { mode?: "secondary" | "university" }; billing: { active?: boolean } | null }
-export interface Status { online: boolean; mailConfigured: boolean; inviteRequired: boolean; helpOpen?: boolean; schoolsOpen: boolean; mobileApp?: { latest?: string; minimum?: string }; account: Account | null }
+export interface Account { id: string; email: string; name: string; role: string; emailVerified: boolean; studyProfile: { mode?: "secondary" | "university" }; billing: Billing | null }
+/* GradePath Plus, as the server knows it. pending is the reference of a payment Paystack hasn't confirmed. */
+export interface Billing { active?: boolean; access?: "active" | "grace" | "expired" | "none"; paidUntil?: number | null; graceUntil?: number | null; plan?: string | null; pending?: string | null; canContinue?: boolean; canManage?: boolean; hasSubscription?: boolean }
+export interface PlanOffer { key: string; amount: number; interval: "weekly" | "monthly" }
+export interface Apps { android: { version: string; size: number; url: string; notes?: string[] } | null }
+export interface Status { online: boolean; mailConfigured: boolean; inviteRequired: boolean; helpOpen?: boolean; schoolsOpen: boolean; mobileApp?: { latest?: string; minimum?: string }; billingMode?: "" | "test" | "live"; billingPlans?: PlanOffer[]; account: Account | null }
 export interface SignIn extends Status { session: { token: string; expires: number } }
 
 export interface FileInfo { id: string; name: string; mime?: string; size?: number }

@@ -22,7 +22,8 @@ export function parseAndroid(text) {
   let found; try { found = JSON.parse(text); } catch { return null; }
   const { version, size } = found || {};
   if (typeof version !== "string" || !/^\d+\.\d+\.\d+$/.test(version) || !Number.isSafeInteger(size) || size <= 0) return null;
-  return { version, size, url: ANDROID + "GradePath-" + version + ".apk" };
+  const notes = (Array.isArray(found.notes) ? found.notes : []).filter(n => typeof n === "string" && n.trim()).slice(0, 8).map(n => clean(n, 200));
+  return { version, size, url: ANDROID + "GradePath-" + version + ".apk", ...(notes.length ? { notes } : {}) };
 }
 
 const digest = value => createHash("sha256").update(value).digest();

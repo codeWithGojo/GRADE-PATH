@@ -1,0 +1,190 @@
+{
+ "name": "Music",
+ "slug": "music",
+ "category": "arts",
+ "code": "MUS",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "",
+     "answer": 3,
+     "set": 5,
+     "marks": 60,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 75,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "Aural",
+     "answer": 1,
+     "set": 1,
+     "marks": 50,
+     "style": "practical"
+    },
+    {
+     "name": "Performance",
+     "answer": 1,
+     "set": 1,
+     "marks": 50,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "MUS-01",
+   "title": "Notation, scales and keys",
+   "subtopics": [
+    "notes and rests",
+    "scales",
+    "key and time signatures"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Keys and Key Signatures",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "MUS-02",
+   "title": "Intervals and transposition",
+   "subtopics": [
+    "intervals",
+    "transcription",
+    "transposition"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Intervals",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "MUS-03",
+   "title": "Harmony and composition",
+   "subtopics": [
+    "triads",
+    "cadences",
+    "modulation",
+    "four-part harmony"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Chord Progressions",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "MUS-04",
+   "title": "Form",
+   "subtopics": [
+    "binary",
+    "ternary",
+    "rondo",
+    "larger forms"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Simple forms",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "MUS-05",
+   "title": "Western composers and periods",
+   "subtopics": [
+    "medieval to twentieth century"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Western Composers",
+   "page": 9,
+   "verified": true
+  },
+  {
+   "code": "MUS-06",
+   "title": "African music and musicians",
+   "subtopics": [
+    "traditional",
+    "popular",
+    "art musicians"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Traditional Musicians/Composers",
+   "page": 8,
+   "verified": true
+  },
+  {
+   "code": "MUS-07",
+   "title": "Instruments and the role of music",
+   "subtopics": [
+    "classes of instrument",
+    "functions of music"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Musical Instruments",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "MUS-08",
+   "title": "Aural skills",
+   "subtopics": [
+    "rhythm",
+    "melody",
+    "chords",
+    "cadences"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Rhythmic Dictation",
+   "page": 5,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "MUSIC(NEW).pdf",
+  "sha256": "7b42dd093ebac6b2e33bf7268a339cad53ba69eb52ae53e31283883d2bf485bb",
+  "pages": 18,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

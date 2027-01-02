@@ -1,0 +1,183 @@
+{
+ "name": "Welding and Fabrication",
+ "slug": "welding-fabrication",
+ "category": "technical",
+ "code": "WEL",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 90,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "",
+     "answer": 4,
+     "set": 5,
+     "marks": 60,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 190,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "",
+     "answer": 1,
+     "set": 1,
+     "marks": 100,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "WEL-01",
+   "title": "Workshop and safety",
+   "subtopics": [
+    "layout",
+    "safety",
+    "first aid"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Safety precautions in welding",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "WEL-02",
+   "title": "Metals",
+   "subtopics": [
+    "ferrous and non-ferrous",
+    "properties",
+    "heat treatment"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Properties of metals and",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "WEL-03",
+   "title": "Tools and equipment",
+   "subtopics": [
+    "gas and arc equipment",
+    "electrodes",
+    "measuring"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Tools and Equipment in",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "WEL-04",
+   "title": "Welding methods and joints",
+   "subtopics": [
+    "gas",
+    "arc",
+    "joints",
+    "techniques",
+    "defects"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Types of welding",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "WEL-05",
+   "title": "Fasteners",
+   "subtopics": [
+    "rivets",
+    "bolts",
+    "screws"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Permanent fasteners",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "WEL-06",
+   "title": "Forging",
+   "subtopics": [
+    "tools",
+    "processes"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Definition of forging",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "WEL-07",
+   "title": "Surface and edge preparation",
+   "subtopics": [
+    "cleaning",
+    "bevels",
+    "finishing"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Preparation of edges for welding",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "WEL-08",
+   "title": "Business",
+   "subtopics": [
+    "siting",
+    "costing"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Enterprises",
+   "page": 5,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "WELDING AND FABRICATION ENGINEERING CRAFT PRACTICE.pdf",
+  "sha256": "65ddfcdbfec7232e7268510d9ecc085bb56747f6bb760e3691bebca984915306",
+  "pages": 7,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

@@ -1,0 +1,308 @@
+{
+ "name": "Geography",
+ "slug": "geography",
+ "category": "arts",
+ "code": "GEO",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 50,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 80,
+   "sections": [
+    {
+     "name": "A Regional, Nigeria",
+     "answer": 2,
+     "set": 3,
+     "marks": 40,
+     "style": "essay"
+    },
+    {
+     "name": "B Economic and human",
+     "answer": 2,
+     "set": 3,
+     "marks": 40,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "theory",
+   "minutes": 110,
+   "marks": 70,
+   "sections": [
+    {
+     "name": "Map reading",
+     "answer": 1,
+     "set": 1,
+     "marks": 25,
+     "style": "practical"
+    },
+    {
+     "name": "Practical and physical",
+     "answer": 3,
+     "set": 7,
+     "marks": 45,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "GEO-01",
+   "title": "Maps and map reading",
+   "subtopics": [
+    "scale",
+    "bearings",
+    "relief",
+    "gradients",
+    "cross profiles",
+    "drainage",
+    "settlement"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Map work",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "GEO-02",
+   "title": "Elementary surveying",
+   "subtopics": [
+    "chain",
+    "compass",
+    "traverse"
+   ],
+   "weight": 1,
+   "country": "GH",
+   "heading": "Principles of elementary surveying",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "GEO-03",
+   "title": "Geographic Information System",
+   "subtopics": [
+    "components",
+    "data sources",
+    "uses",
+    "problems"
+   ],
+   "weight": 2,
+   "country": "NG",
+   "heading": "Geographic Information System",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "GEO-04",
+   "title": "Statistical maps and diagrams",
+   "subtopics": [
+    "bar and line graphs",
+    "dot, density and isopleth maps",
+    "proportional circles"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Statistical maps and diagrams",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "GEO-05",
+   "title": "The earth as a planet",
+   "subtopics": [
+    "rotation",
+    "revolution",
+    "latitude",
+    "longitude and time",
+    "structure"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "The earth as a planet",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "GEO-06",
+   "title": "Rocks and landforms",
+   "subtopics": [
+    "rock types",
+    "volcanoes",
+    "earthquakes",
+    "mountains",
+    "weathering",
+    "rivers",
+    "wind",
+    "waves",
+    "karst"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Tectonic processes",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "GEO-07",
+   "title": "Weather and climate",
+   "subtopics": [
+    "instruments",
+    "elements",
+    "types",
+    "charts",
+    "climate change"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Weather and climate",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "GEO-08",
+   "title": "Vegetation, soil and water bodies",
+   "subtopics": [
+    "types",
+    "soil formation",
+    "soil profile",
+    "ocean currents"
+   ],
+   "weight": 2,
+   "country": "GH",
+   "heading": "Vegetation",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "GEO-09",
+   "title": "Environmental resources, hazards and conservation",
+   "subtopics": [
+    "resources",
+    "erosion",
+    "desertification",
+    "flooding",
+    "pollution"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "conservation",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "GEO-10",
+   "title": "Population and settlement",
+   "subtopics": [
+    "growth",
+    "distribution",
+    "migration",
+    "rural and urban settlement"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "World Population",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "GEO-11",
+   "title": "Transport, industry, trade and tourism",
+   "subtopics": [
+    "modes",
+    "location of industry",
+    "trade",
+    "tourism"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Transportation and economic development",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "GEO-12",
+   "title": "Nigeria: setting, population and resources",
+   "subtopics": [
+    "position",
+    "relief",
+    "drainage",
+    "climate",
+    "population",
+    "minerals",
+    "power"
+   ],
+   "weight": 3,
+   "country": "NG",
+   "heading": "Physical setting",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "GEO-13",
+   "title": "Nigeria: economic activities",
+   "subtopics": [
+    "agriculture",
+    "transport",
+    "industry",
+    "trade",
+    "tourism"
+   ],
+   "weight": 3,
+   "country": "NG",
+   "heading": "major industrial zones",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "GEO-14",
+   "title": "Regional geography of Africa",
+   "subtopics": [
+    "position",
+    "relief",
+    "climate",
+    "selected topics"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Africa on broad outline",
+   "page": 10,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "GEOGRAPHY.pdf",
+  "sha256": "ac4a9ae85c14ce289f2608e18b66de4040c30033a2ef710a2dc869f9daa1441e",
+  "pages": 12,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

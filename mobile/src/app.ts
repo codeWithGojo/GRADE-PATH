@@ -4,7 +4,7 @@ import * as phone from "./native.ts";
 import { ApiError, createApi, type Transport } from "./api.ts";
 import { Copies, Store, type Backend, type Kept } from "./store.ts";
 import { Practice } from "./practice.ts";
-import type { Account, Centre, Children, Linked, School, SignIn, Status } from "./types.ts";
+import type { Account, Billing, Centre, Children, Linked, School, SignIn, Status } from "./types.ts";
 import { ago, button, fill, h, icon, iconButton, note, said, skeleton, toast, type Child, type IconName } from "./ui.ts";
 
 const preferences: Backend = {
@@ -87,7 +87,9 @@ export async function checkStatus() {
   if (token && !status.account) { await ended(); return; }
   take(status);
 }
-function take(status: Status) { me.status = status; me.account = status.account; const { account, ...rest } = status; store.write("status", { ...rest, account: null }); if (account) store.write("account", account); }
+function take(status: Status) { me.status = status; me.account = status.account; const { account, ...rest } = status; store.write("status", { ...rest, account: null }); if (account) store.write("account", account); practice.setPlus(plus()); }
+/* What the server said about Plus after checking a payment. */
+export function setBilling(b: Billing) { if (!me.account) return; me.account = { ...me.account, billing: b }; store.write("account", me.account); practice.setPlus(plus()); }
 export async function signIn(path: "/login" | "/register", body: Record<string, string>) {
   const reply = await api<SignIn>(path, { method: "POST", body });
   if (!reply.session?.token) throw new Error("This GradePath server can't sign the app in yet. Use the website for now.");

@@ -3,6 +3,7 @@ import { api, back, go, me, openAlone, page, practice, signIn, signOut, start, s
 import * as phone from "../native.ts";
 import { act, add, ask, button, field, form, h, icon, input, note, type IconName } from "../ui.ts";
 import { logo, makers } from "../logo.ts";
+import { updates } from "./updates.ts";
 
 const bare = (title: string, el: HTMLElement): View => ({ title, el, bare: true });
 export function welcome(): View {
@@ -65,5 +66,5 @@ export async function leave() {
   if (await ask("Sign out?", n ? "Some of your work hasn't been sent yet. It stays on this phone and is sent when you sign in again here with the same account." : "Saved copies of your school records are removed from this phone.", "Sign out", { danger: n > 0, no: "Stay signed in" })) await signOut();
 }
 export function tooOld(): View {
-  return bare("Update", h("div", { class: "welcome" }, logo(), h("div", { class: "grow" }), h("h1", { tabIndex: -1 }, "Please update GradePath."), h("p", {}, "This version no longer works with GradePath's service. Your work on this phone is kept."), h("div", { class: "grow" }), button("Update the app", () => void phone.openStore(), "primary")));
+  return bare("Update", h("div", { class: "welcome" }, logo(), h("div", { class: "grow" }), h("h1", { tabIndex: -1 }, "Please update GradePath."), h("p", {}, "This version no longer works with GradePath's service. Your work on this phone is kept."), h("div", { class: "grow" }), button("Update the app", () => go(updates()), "primary")));
 }

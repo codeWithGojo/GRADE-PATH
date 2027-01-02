@@ -167,6 +167,7 @@
     account: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
     history: '<path d="M3 20c3-1 4-5 7-7s5-2 6-6 3-4 5-4"/><path d="M10 13c1 2 3 3 3 7"/><circle cx="16" cy="7" r="1.6"/>',
     cbt: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8m-4-4v4M8 10l2.5 2.5L16 8"/>',
+    waec: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12l2 2 4-4M9 18h6"/>',
     library: '<path d="M4 4h4v16H4zM8 4h4v16H8zM13 5l4-1 4 15-4 1z"/>',
     myschool: '<path d="m3 9 9-5 9 5-9 5zM7 11.5V17c3 2.5 7 2.5 10 0v-5.5M21 9v6"/>',
     parents: '<circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="11" r="2.5"/><path d="M2 20v-1a6 6 0 0 1 12 0v1m2-4.5a4.5 4.5 0 0 1 6 4.5"/>',
@@ -175,6 +176,12 @@
     download: '<path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/>',
     formulas: '<path d="M14 4h-2.5a2 2 0 0 0-2 1.7L7.5 19a2 2 0 0 1-2 1.7H4M7 10h7M15 13l5 6m0-6-5 6"/>',
     topics: '<path d="M6 4h9l4 4v12H6zM15 4v4h4M9 12h7M9 16h5"/>',
+    roadmap: '<circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h7a4 4 0 0 1 0 7H9a4 4 0 0 0 0 7h7"/>',
+    past: '<path d="M5 4h14v16H5zM9 8h6M9 12h3"/><path d="M12 16l2 2 4-5"/>',
+    solver: '<path d="M5 7h6M8 4v6M14 7h5M5.500 14.500l5 5M10.500 14.500l-5 5M14 15.500h5M14 18.500h5"/>',
+    illustrations: '<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="4"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(90 12 12)"/>',
+    diagrams: '<rect x="8" y="3" width="8" height="5" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/><rect x="14" y="16" width="7" height="5" rx="1"/><path d="M12 8v4M6.500 16v-4h11v4"/>',
+    saved: '<path d="M7 4h10v16l-5-4-5 4z"/>',
   };
   document.querySelectorAll(".nav a, .phone-dock a").forEach(anchor => {
     const shape = icons[anchor.hash.slice(1)]; if (!shape) return;

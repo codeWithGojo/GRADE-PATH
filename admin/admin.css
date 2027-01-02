@@ -101,3 +101,10 @@ dialog { width: min(440px, calc(100vw - 32px)); padding: 24px; border: 1px solid
 }
 @media (prefers-reduced-motion: no-preference) { button, #nav a { transition: background-color .15s, border-color .15s; } }
 #gate button.quiet { margin-left: -8px; } /* its words line up with the text above */
+
+/* Maths in WAEC questions, as in cbt.css */
+.m { font-family: Cambria Math, Georgia, serif; font-style: italic; white-space: nowrap; }
+.m sup, .m sub { font-size: .72em; }
+.m-frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .85em; line-height: 1.1; margin: 0 2px; }
+.m-frac > span + span { border-top: 1px solid currentColor; }
+.m-root { border-top: 1px solid currentColor; padding-left: 1px; }

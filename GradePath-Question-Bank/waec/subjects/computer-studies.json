@@ -1,0 +1,223 @@
+{
+ "name": "Computer Studies",
+ "slug": "computer-studies",
+ "category": "sciences",
+ "code": "CMP",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 25,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 25,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 60,
+   "marks": 30,
+   "sections": [
+    {
+     "name": "",
+     "answer": 3,
+     "set": 5,
+     "marks": 30,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 120,
+   "marks": 45,
+   "sections": [
+    {
+     "name": "",
+     "answer": 3,
+     "set": 3,
+     "marks": 45,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "CMP-01",
+   "title": "Computer evolution",
+   "subtopics": [
+    "early devices",
+    "mechanical devices",
+    "generations of computers"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "COMPUTER EVOLUTION",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "CMP-02",
+   "title": "Fundamentals of computing",
+   "subtopics": [
+    "parts of a computer system",
+    "data and information",
+    "types of computer"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "FUNDAMENTALS OF",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "CMP-03",
+   "title": "Computer ethics and safety",
+   "subtopics": [
+    "safe use",
+    "ergonomics",
+    "legal issues"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Preventive measures",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "CMP-04",
+   "title": "Input, output, storage and logic",
+   "subtopics": [
+    "devices",
+    "memory",
+    "units of storage",
+    "logic gates",
+    "number bases"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Input devices",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "CMP-05",
+   "title": "System and application software",
+   "subtopics": [
+    "operating systems",
+    "utilities",
+    "application packages"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "System Software",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "CMP-06",
+   "title": "Word processing, spreadsheets and databases",
+   "subtopics": [
+    "features",
+    "formulas",
+    "cell references",
+    "fields and records",
+    "graphics",
+    "presentations"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Word Processing",
+   "page": 8,
+   "verified": true
+  },
+  {
+   "code": "CMP-07",
+   "title": "Computer files",
+   "subtopics": [
+    "file terms",
+    "organisation",
+    "access",
+    "security"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "MANAGING COMPUTER FILES",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "CMP-08",
+   "title": "Computer data and basic operations",
+   "subtopics": [
+    "booting",
+    "registers",
+    "address",
+    "machine cycle"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "BASIC COMPUTER OPERATIONS",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "CMP-09",
+   "title": "ICT, networks and the internet",
+   "subtopics": [
+    "communication systems",
+    "internet",
+    "e-mail",
+    "topologies",
+    "cables",
+    "web"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Networking",
+   "page": 21,
+   "verified": true
+  },
+  {
+   "code": "CMP-10",
+   "title": "Programming and problem solving",
+   "subtopics": [
+    "algorithms",
+    "flowcharts",
+    "BASIC",
+    "language levels",
+    "systems development"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Programming",
+   "page": 15,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "COMPUTER STUDIES.pdf",
+  "sha256": "1033cb43647a6b95a5753f3dc0539d2720cfadf43a68a3327981656569f6c7f5",
+  "pages": 29,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

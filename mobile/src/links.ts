@@ -23,5 +23,10 @@ export function older(mine: string, other = "") {
   for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] < b[i];
   return false;
 }
+/* Payment pages and downloads open only where they should, whatever a reply says. "" means don't open it. */
+export function paystackLink(value: unknown, checkout = false) { const link = typeof value === "string" ? webLink(value) : "", host = link && new URL(link).hostname; return host === "checkout.paystack.com" || (!checkout && (host === "paystack.com" || host.endsWith(".paystack.com"))) ? link : ""; }
+export const apkLink = (value: unknown) => typeof value === "string" && /^https:\/\/github\.com\/codeWithGojo\/GRADE-PATH\/releases\/download\/gradepath-android\/GradePath-\d+\.\d+\.\d+\.apk$/.test(value) ? value : "";
+/* Plus is sold only in the APK from the website, never in a store's copy. */
+export const sellsHere = (fromWebsite: boolean, platform: string) => fromWebsite && platform !== "ios";
 /* A web address from a school's data, or "" when it isn't one that is safe to open. */
 export function webLink(value: string) { if (!URL.canParse(value)) return ""; const url = new URL(value); return url.protocol === "https:" && !url.username && !url.password ? url.href : ""; }

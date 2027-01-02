@@ -15,9 +15,10 @@ import { createPlatform } from "./platform.mjs";
 import { createSupport } from "./support.mjs";
 import { createAdminAuth, staffCheck } from "./admin-auth.mjs";
 import { createOffice } from "./admin-office.mjs";
+import { createWaecOffice } from "./waec-office.mjs";
 
 const root = new URL("../", import.meta.url);
-export const ADMIN_FILES = { "/": "admin/index.html", "/admin.css": "admin/admin.css", "/feedback.css": "feedback.css", "/404.html": "admin/404.html", "/favicon.svg": "favicon.svg", "/favicon.ico": "favicon.ico", "/admin.js": "admin/admin.js", "/workspace-kit.js": "workspace-kit.js", "/motion-lib.js": "motion-lib.js", "/motion-ui.js": "motion-ui.js", "/fonts/inter.woff": "vendor/fonts/inter.woff" };
+export const ADMIN_FILES = { "/": "admin/index.html", "/admin.css": "admin/admin.css", "/feedback.css": "feedback.css", "/404.html": "admin/404.html", "/favicon.svg": "favicon.svg", "/favicon.ico": "favicon.ico", "/admin.js": "admin/admin.js", "/bank.js": "bank.js", "/workspace-kit.js": "workspace-kit.js", "/motion-lib.js": "motion-lib.js", "/motion-ui.js": "motion-ui.js", "/fonts/inter.woff": "vendor/fonts/inter.woff" };
 const TYPES = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8", woff: "font/woff", svg: "image/svg+xml", ico: "image/x-icon" };
 export const ADMIN_HEADERS = {
   "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
@@ -52,7 +53,7 @@ export function createAdminApp(config, { database, core, fetcher = globalThis.fe
   const tenancy = createTenancy(database, { now, isPlatform: staffCheck(config.passwordOnly) }), kit = createKit(tenancy, { now }), mailer = createMailer(config.mail ?? {}, fetcher);
   const auth = createAdminAuth(tenancy, { key: config.adminKey, setupCode: config.setupCode, passwordOnly: config.passwordOnly, now });
   const billing = createInstitutionBilling(tenancy, config.payment, fetcher, { mailer, now }), centres = createCentres(kit, { limits: billing.limits });
-  const office = createOffice(tenancy, { mailer, siteUrl: config.siteUrl, fetcher, payment: config.payment, now }), platform = createPlatform(tenancy, { now }), support = createSupport(tenancy, { now });
+  const office = createOffice(tenancy, { mailer, siteUrl: config.siteUrl, fetcher, payment: config.payment, now }), platform = createPlatform(tenancy, { now }), support = createSupport(tenancy, { now }), waec = createWaecOffice(tenancy, { now });
 
   /* "METHOD path": [part, handler, needs the password and code again]. Anything missing here is a 404. */
   const ROUTES = {
@@ -80,6 +81,11 @@ export function createAdminApp(config, { database, core, fetcher = globalThis.fe
     "GET allowances": ["settings", p => office.allowances(p, config.ai)], "POST allowances": ["settings", (p, id, q, input) => office.saveAllowance(p, input), true],
     "GET activity": ["activity", (p, id, q) => office.activity(p, q)], "GET health": ["health", p => office.health(p)],
     "GET settings": ["settings", p => office.settings(p)], "POST settings": ["settings", (p, id, q, input) => office.saveSetting(p, input), true],
+    /* WAEC questions. Approving and publishing put the person's own email on each question. */
+    "GET waec": ["questions", p => waec.overview(p)], "GET questions": ["questions", (p, id, q) => waec.list(p, q)], "GET questions/:id": ["questions", (p, id) => waec.detail(p, id)],
+    "POST questions": ["questions", (p, id, q, input) => waec.add(p, input)], "POST questions/:id": ["questions", (p, id, q, input) => waec.edit(p, id, input)],
+    "POST generate": ["questions", (p, id, q, input) => waec.generate(p, input)], "POST decisions": ["questions", (p, id, q, input) => waec.decide(p, input)],
+    "GET flags": ["questions", (p, id, q) => waec.flags(p, q)], "POST flags/:id": ["questions", (p, id, q, input) => waec.closeFlag(p, id, input)],
     "GET staff": ["staff", p => auth.staff.list(p)], "POST staff": ["staff", (p, id, q, input) => auth.staff.add(p, input), true], "POST staff/:id": ["staff", (p, id, q, input) => auth.staff.change(p, id, input), true]
   };
 
@@ -94,7 +100,7 @@ export function createAdminApp(config, { database, core, fetcher = globalThis.fe
   const cookieName = secure => secure ? "__Host-gp_admin" : "gp_admin";
   const cookie = (token, secure) => cookieName(secure) + "=" + token + "; Path=/; HttpOnly; SameSite=Strict; Max-Age=" + (token ? 8 * 3600 : 0) + (secure ? "; Secure" : "");
   const tokenOf = request => (request.headers.cookie || "").split(";").map(c => c.trim()).find(c => /^(__Host-)?gp_admin=/.test(c))?.split("=")[1] || "";
-  const me = p => ({ email: p.email, level: p.level, phone: p.phone, parts: ["overview", "growth", "schools", "decide", "users", "support", "announcements", "centres", "billing", "activity", "health", "settings", "staff"].filter(part => allowed(p, part)), expiresAt: p.expiresAt });
+  const me = p => ({ email: p.email, level: p.level, phone: p.phone, parts: ["overview", "growth", "schools", "decide", "users", "support", "announcements", "centres", "billing", "questions", "activity", "health", "settings", "staff"].filter(part => allowed(p, part)), expiresAt: p.expiresAt });
 
   async function handle(request, response) {
     for (const [name, value] of Object.entries(ADMIN_HEADERS)) response.setHeader(name, value);

@@ -1,0 +1,198 @@
+{
+ "name": "Marketing",
+ "slug": "marketing",
+ "category": "commercial",
+ "code": "MKT",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 50,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 80,
+   "sections": [
+    {
+     "name": "",
+     "answer": 4,
+     "set": 6,
+     "marks": 80,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "MKT-01",
+   "title": "Introduction and marketing concepts",
+   "subtopics": [
+    "meaning",
+    "history",
+    "functions",
+    "concepts"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Various marketing concepts",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "MKT-02",
+   "title": "Marketing mix and environment",
+   "subtopics": [
+    "product",
+    "price",
+    "place",
+    "promotion"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Elements (4 Ps)",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "MKT-03",
+   "title": "Products",
+   "subtopics": [
+    "types",
+    "design",
+    "life cycle"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Classification (Industrial goods, consumer goods",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "MKT-04",
+   "title": "Markets and buyer behaviour",
+   "subtopics": [
+    "types of market",
+    "segmentation",
+    "buying decisions"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Consumer and",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "MKT-05",
+   "title": "Marketing planning and research",
+   "subtopics": [
+    "planning",
+    "research process",
+    "feedback"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Marketing Planning",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "MKT-06",
+   "title": "Pricing",
+   "subtopics": [
+    "objectives",
+    "strategies",
+    "determinants"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Price determinants",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "MKT-07",
+   "title": "Advertising, promotion and merchandising",
+   "subtopics": [
+    "media",
+    "promotion methods",
+    "packaging",
+    "branding"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Sales Promotion",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "MKT-08",
+   "title": "Distribution, transport and warehousing",
+   "subtopics": [
+    "channels",
+    "transport",
+    "warehouses"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Channels of distribution",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "MKT-09",
+   "title": "Market unions, facilitators and international marketing",
+   "subtopics": [
+    "unions",
+    "facilitators",
+    "international marketing"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Market Facilitators",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "MKT-10",
+   "title": "ICT and entrepreneurship in marketing",
+   "subtopics": [
+    "e-marketing",
+    "outlets",
+    "selling skills"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "ICT in Marketing",
+   "page": 4,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "MARKETING.pdf",
+  "sha256": "48f59d5d87225eda36110bcb5d2e69c20d1d2e8f7bf117b1bf7e30fd671ee0e5",
+  "pages": 5,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

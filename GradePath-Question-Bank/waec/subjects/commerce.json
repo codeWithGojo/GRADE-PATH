@@ -1,0 +1,327 @@
+{
+ "name": "Commerce",
+ "slug": "commerce",
+ "category": "commercial",
+ "code": "COM",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 50,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 50,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "",
+     "answer": 5,
+     "set": 8,
+     "marks": 100,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "COM-01",
+   "title": "Introduction and occupation",
+   "subtopics": [
+    "meaning",
+    "history",
+    "scope",
+    "functions",
+    "types of occupation"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "OCCUPATION",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "COM-02",
+   "title": "Production",
+   "subtopics": [
+    "factors",
+    "types",
+    "division of labour",
+    "specialisation"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "PRODUCTION",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "COM-03",
+   "title": "Business units",
+   "subtopics": [
+    "sole proprietor",
+    "partnership",
+    "companies",
+    "cooperatives",
+    "public enterprises",
+    "mergers"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "BUSINESS UNITS",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "COM-04",
+   "title": "Trade associations",
+   "subtopics": [
+    "chamber of commerce",
+    "employers' association",
+    "consumer association"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "TRADE ASSOCIATIONS",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "COM-05",
+   "title": "Business capital and profits",
+   "subtopics": [
+    "types of capital",
+    "working capital",
+    "credit",
+    "profit",
+    "turnover"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "BUSINESS CAPITAL AND",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "COM-06",
+   "title": "Home trade",
+   "subtopics": [
+    "retail",
+    "wholesale",
+    "channels of distribution",
+    "modern trends"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "HOME TRADE",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "COM-07",
+   "title": "Foreign trade",
+   "subtopics": [
+    "balance of trade and payments",
+    "barriers",
+    "tariffs",
+    "ports",
+    "customs"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "FOREIGN TRADE",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "COM-08",
+   "title": "Purchase and sale of goods",
+   "subtopics": [
+    "documents",
+    "price quotations",
+    "terms and means of payment"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "PURCHASE AND SALE",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "COM-09",
+   "title": "Money and banking",
+   "subtopics": [
+    "functions of money",
+    "types of bank",
+    "e-banking",
+    "accounts"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "BANKS",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "COM-10",
+   "title": "Insurance",
+   "subtopics": [
+    "principles",
+    "types",
+    "risks",
+    "taking a policy"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "INSURANCE",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "COM-11",
+   "title": "Capital market, stock and commodity exchange",
+   "subtopics": [
+    "raising funds",
+    "securities",
+    "speculators",
+    "commodity trading"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "CAPITAL MARKET",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "COM-12",
+   "title": "Transport and tourism",
+   "subtopics": [
+    "forms",
+    "choice",
+    "documents",
+    "tourism"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "TRANSPORT",
+   "page": 8,
+   "verified": true
+  },
+  {
+   "code": "COM-13",
+   "title": "Communication and warehousing",
+   "subtopics": [
+    "post",
+    "courier",
+    "internet",
+    "types of warehouse"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "WAREHOUSING",
+   "page": 8,
+   "verified": true
+  },
+  {
+   "code": "COM-14",
+   "title": "Advertising",
+   "subtopics": [
+    "types",
+    "media",
+    "advantages and disadvantages"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "ADVERTISING",
+   "page": 10,
+   "verified": true
+  },
+  {
+   "code": "COM-15",
+   "title": "Marketing",
+   "subtopics": [
+    "marketing mix",
+    "concept",
+    "customer service",
+    "sales promotion"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "MARKETING",
+   "page": 10,
+   "verified": true
+  },
+  {
+   "code": "COM-16",
+   "title": "Legal aspects and government policy",
+   "subtopics": [
+    "contract",
+    "agency",
+    "sale of goods",
+    "commercialisation",
+    "privatisation"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "LEGAL ASPECT OF",
+   "page": 11,
+   "verified": true
+  },
+  {
+   "code": "COM-17",
+   "title": "Management",
+   "subtopics": [
+    "functions",
+    "departments",
+    "authority",
+    "delegation"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "INTRODUCTION TO",
+   "page": 10,
+   "verified": true
+  },
+  {
+   "code": "COM-18",
+   "title": "Economic groupings",
+   "subtopics": [
+    "ECOWAS",
+    "river and lake basin commissions",
+    "EU"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "ECONOMIC GROUPINGS",
+   "page": 13,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "COMMERCE.pdf",
+  "sha256": "f6a651654749754cef025f24e605377b4ac447fb446ab566364bd82eb271b6e0",
+  "pages": 14,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

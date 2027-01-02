@@ -2,10 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { Copies, Store, type Backend } from "../src/store.ts";
 import { ApiError, createApi } from "../src/api.ts";
-import { older, readLink, webLink } from "../src/links.ts";
+import { apkLink, older, paystackLink, readLink, sellsHere, webLink } from "../src/links.ts";
 import { ExamSheet, lateAnswers, resend, waitingKey } from "../src/exam-sheet.ts";
 import { planReminders } from "../src/reminders.ts";
 import { LIMIT_REACHED, Practice } from "../src/practice.ts";
+import News from "../whats-new.json";
+import { version } from "../package.json";
 import type { Answers, Paper } from "../src/types.ts";
 
 const phone = () => { const disk = new Map<string, string>(); let full = false; const backend: Backend = { keys: async () => [...disk.keys()], get: async k => disk.get(k) ?? null, set: async (k, v) => { if (full) throw new Error("full"); disk.set(k, v); }, remove: async k => { disk.delete(k); } }; return { disk, backend, fill: () => { full = true; } }; };
@@ -70,4 +72,15 @@ test("practice works with no account or internet and is still there after a rest
   for (let i = 0; i < 3; i++) { await practice.start({ count: 5 }); const s = practice.state.session!; practice.answer(s.questionIds[0], 0); assert(practice.finish()); }
   const extra = await practice.start({ count: 5 }).catch((e: Error) => e.message); assert.equal(extra, LIMIT_REACHED, "the free limit holds on the phone too"); assert.equal(practice.state.session, null);
   await store.flush(); const later = new Store(p.backend), back = new Practice(later, none); await later.open(); back.open(); assert.equal(back.performance.attempts, 3);
+});
+
+test("payment pages and downloads open only where they should", () => {
+  assert.equal(paystackLink("https://checkout.paystack.com/abc", true), "https://checkout.paystack.com/abc"); assert.equal(paystackLink("https://paystack.com/manage/x"), "https://paystack.com/manage/x");
+  for (const bad of ["https://paystack.com/manage/x", "http://checkout.paystack.com/abc", "https://checkout.paystack.com.evil.example/", "https://evil.example/?checkout.paystack.com", "https://me:pw@checkout.paystack.com/", "", null, 7]) assert.equal(paystackLink(bad, true), "", String(bad));
+  const apk = "https://github.com/codeWithGojo/GRADE-PATH/releases/download/gradepath-android/GradePath-1.1.0.apk"; assert.equal(apkLink(apk), apk);
+  for (const bad of [apk + "?x", apk.replace("codeWithGojo", "someone"), apk.replace("https", "http"), apk.replace(".apk", ".exe"), undefined]) assert.equal(apkLink(bad), "", String(bad));
+});
+test("Plus is sold only in the website's Android copy, and every version says what's new", () => {
+  assert(sellsHere(true, "android")); assert(!sellsHere(false, "android")); assert(!sellsHere(true, "ios"));
+  assert((News as Record<string, string[]>)[version]?.length, "add " + version + " to mobile/whats-new.json");
 });
