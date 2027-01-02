@@ -1,4 +1,4 @@
--- Undoes 031. Stand-ins, deadlines and who stood in for whom are lost, so back up first. No request, approval or money is lost.
+-- Undoes 032. Stand-ins, deadlines and who stood in for whom are lost, so back up first. No request, approval or money is lost.
 -- Requests keep their steps, and a request waiting for someone who is away then waits for that person or the owner.
 BEGIN;
 SET LOCAL search_path = gradepath, pg_catalog;
@@ -58,5 +58,5 @@ DROP FUNCTION guard_approval_standin(), person_approves_money(text, text, text),
 DROP INDEX finance_requests_due, notifications_approval;
 ALTER TABLE finance_requests DROP COLUMN step_days, DROP COLUMN due_on, DROP COLUMN decided_for;
 ALTER TABLE finance_approvals DROP COLUMN due_on, DROP COLUMN standing_for;
-DELETE FROM schema_migrations WHERE version = 31;
+DELETE FROM schema_migrations WHERE version = 32;
 COMMIT;

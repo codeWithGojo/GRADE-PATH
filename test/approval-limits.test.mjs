@@ -158,5 +158,5 @@ test("the undo stops while a request still depends on its steps", async () => {
   await set([["", "owner"]]); const r = await spend(clerk, 9000), down = await readFile(new URL("../migrations/postgres/030_approval_limits.down.sql", import.meta.url), "utf8"); await pg.exec("RESET ROLE");
   try { await assert.rejects(pg.exec(down), /still waiting/); } finally { await pg.exec("ROLLBACK"); await pg.exec("SET ROLE gradepath_app"); }
   for (const i of (await f.centre.overview(owner, S)).waiting) await o.decide(owner, S, i.id, { decision: "reject", note: "Clearing up" });
-  await pg.exec("RESET ROLE"); await pg.exec(await readFile(new URL("../migrations/postgres/031_approval_timing.down.sql", import.meta.url), "utf8")); await pg.exec(down); assert.equal((await pg.query("SELECT count(*)::int AS n FROM gradepath.finance_requests WHERE status = 'approved'")).rows[0].n > 5, true, "no request is lost");
+  await pg.exec("RESET ROLE"); await pg.exec(await readFile(new URL("../migrations/postgres/032_approval_timing.down.sql", import.meta.url), "utf8")); await pg.exec(down); assert.equal((await pg.query("SELECT count(*)::int AS n FROM gradepath.finance_requests WHERE status = 'approved'")).rows[0].n > 5, true, "no request is lost");
 });

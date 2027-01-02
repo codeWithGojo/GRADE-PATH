@@ -31,7 +31,7 @@ database; page: the Approval Centre (`approvals-ui.js`). With nothing set, every
 
 ## Putting it live
 Apply migration 031 **before** the new code: the new code reads its columns. The earlier code works with 031 applied. `feat/phase-46-waec` also has a 031; whichever merges second must renumber.
-The undo (`031_approval_timing.down.sql`) keeps every request and approval, and removes stand-ins, deadlines and who was stood in for.
+The undo (`032_approval_timing.down.sql`) keeps every request and approval, and removes stand-ins, deadlines and who was stood in for.
 
 ## Tests
 `test/approval-timing.test.mjs` (14, also in direct SQL) and `scripts/e2e-approval-timing.mjs <folder>` (also at 360 px, dark).

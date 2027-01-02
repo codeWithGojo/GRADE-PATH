@@ -1,4 +1,4 @@
-// Stand-ins, deadlines, reminders and reports for money approvals (migration 031): through the services, and in direct SQL against the database's own rules.
+// Stand-ins, deadlines, reminders and reports for money approvals (migration 032): through the services, and in direct SQL against the database's own rules.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { before, beforeEach, test } from "node:test";
@@ -167,6 +167,6 @@ test("500 requests waiting for somebody else's role open quickly for their stand
 
 test("the undo keeps every request and approval, and 030's own undo then still works", async () => {
   await set(ids.director, "owner"); await stand(director, bursar); const half = await spend(clerk); await approve(bursar, half); const count = async () => (await pg.query("SELECT (SELECT count(*)::int FROM gradepath.finance_requests) AS r, (SELECT count(*)::int FROM gradepath.finance_approvals) AS a")).rows[0], down = v => readFile(new URL("../migrations/postgres/" + v + ".down.sql", import.meta.url), "utf8");
-  await pg.exec("RESET ROLE"); const before = await count(); await pg.exec(await down("031_approval_timing")); assert.deepEqual(await count(), before); await pg.exec("SET ROLE gradepath_app");
+  await pg.exec("RESET ROLE"); const before = await count(); await pg.exec(await down("032_approval_timing")); assert.deepEqual(await count(), before); await pg.exec("SET ROLE gradepath_app");
   const finish = user => raw(user, sql`UPDATE gradepath.finance_requests SET status = 'approved', decided_by = ${user.id}, decided_at = 1 WHERE id = ${half.id}`); await assert.rejects(finish(bursar), denied); await finish(owner); await pg.exec("RESET ROLE"); await pg.exec(await down("030_approval_limits"));
 });

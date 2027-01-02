@@ -1,4 +1,4 @@
-// Stand-ins, deadlines and reports for money approvals (migration 031). The database decides whether a stand-in may take a turn and when a
+// Stand-ins, deadlines and reports for money approvals (migration 032). The database decides whether a stand-in may take a turn and when a
 // step is due; this file sets and shows them. Nothing here approves or rejects: a late request only waits, and is pointed out.
 import { sql } from "drizzle-orm";
 import { AppError, clean } from "./store.mjs";

@@ -192,5 +192,5 @@ BEGIN
   RETURN NEW;
 END $$;
 
-INSERT INTO schema_migrations(version) VALUES (31);
+INSERT INTO schema_migrations(version) VALUES (32);
 COMMIT;

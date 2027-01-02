@@ -93,7 +93,7 @@ export function createNotices(kit, { guardians, services }) {
     return told.filter(Boolean).length;
   }
 
-  /* ---------- reminders about money (migration 031) ---------- */
+  /* ---------- reminders about money (migration 032) ---------- */
   /* Whoever asked reminds the people whose turn it is, once a day. */
   async function remind(user, schoolId, id) {
     const r = await tenancy.inSchool(user.id, schoolId, STAFF, tx => one(tx, sql`SELECT id, requested_by, requested_at, status FROM gradepath.finance_requests WHERE id = ${String(id)}`)), mark = "ask-" + lagosDay(now());

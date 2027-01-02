@@ -116,7 +116,7 @@ One branch each, in this order. A phase starts when the one before it passes its
 | 38 | Put an exam backup back (F6) | None |
 | 39 | Backups: a daily copy outside Neon, a restore check, an alert when a copy fails, a daily job (F7) | None |
 | 40 | Approval limits: rules by amount, type, role and campus; steps; splitting; safe treatment of waiting requests | New tables |
-| 41 | Approval stand-ins, deadlines, escalation, reports (built as phase 51) | New tables (migration 031) |
+| 41 | Approval stand-ins, deadlines, escalation, reports (built as phase 51) | New tables (migration 032) |
 | 42 | Early warning, then comparisons and forecasts | New tables |
 | 43 | Exam analytics, then incidents in School Box | Small |
 | 44 | Computer registry | New tables |
