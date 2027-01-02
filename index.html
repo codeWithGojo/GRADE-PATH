@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="cbt.css">
   <link rel="stylesheet" href="practice.css">
   <link rel="stylesheet" href="notes.css">
+  <link rel="stylesheet" href="waec.css">
   <link rel="stylesheet" href="study-tools.css">
   <!-- /bundle -->
   <!-- The build joins each group into one file (scripts/bundles.mjs). Groups run in order: what every visitor needs, then practice and school tools, then the long reading, which app.js fetches when a page needs it or when the rest is ready. -->
@@ -55,6 +56,9 @@
   <script src="frequency.js" defer></script>
   <script src="qbank.js" defer></script>
   <script src="cbt.js" defer></script>
+  <script src="waec-core.js" defer></script>
+  <script src="waec-calc.js" defer></script>
+  <script src="waec-generate.js" defer></script>
   <script src="practice-centre-core.js" defer></script>
   <script src="ai-lab.js" defer></script>
   <script src="ai-lab-ui.js" defer></script>
@@ -71,6 +75,7 @@
   <script src="platform-ui.js" defer></script>
   <script src="practice-centre-ui.js" defer></script>
   <script src="notes-ui.js" defer></script>
+  <script src="waec-ui.js" defer></script>
   <script src="plans-ui.js" defer></script>
   <script src="support-ui.js" defer></script>
   <script src="university-ui.js" defer></script>
@@ -356,6 +361,7 @@
             <a href="#study">Study Room</a>
             <a href="#calendar">Study calendar</a>
             <a href="#cbt" data-menu-mode="secondary">JAMB CBT mock</a>
+            <a href="#waec" data-menu-mode="secondary">WAEC practice</a>
             <a href="#library" data-menu-mode="secondary">Question library</a>
             <a href="#practice">Practice</a>
             <a href="#coding">AI Testing Lab</a>
@@ -634,6 +640,7 @@
           <div class="split wide-left">
             <section class="card">
               <h2 id="exam-plan-title">WAEC subject plan</h2>
+              <p id="exam-waec"><a href="/waec-practice">Open WAEC practice</a>: mocks, theory and hard questions by topic.</p>
               <p class="help" id="exam-instructions">Add the subjects you’re preparing for and enter any mock scores you have.</p>
               <form id="exam-form">
                 <div class="fields two">
@@ -915,6 +922,11 @@
               <section class="card"><h2>Your priority list</h2><p class="help">Ranked by how often a topic is tested and how you have scored on it in mocks.</p><ol id="lib-priority" class="priority-list"></ol></section>
             </div>
           </div>
+        </section>
+
+        <section class="page" id="waec" aria-labelledby="waec-heading" hidden>
+          <div class="page-heading"><h1 id="waec-heading" tabindex="-1">WAEC practice</h1><p>Mock papers, topic practice and theory marking that follow the WAEC syllabus.</p></div>
+          <div id="waec-centre" class="ws"></div>
         </section>
 
         <section class="page" id="practice" aria-labelledby="practice-heading" hidden>

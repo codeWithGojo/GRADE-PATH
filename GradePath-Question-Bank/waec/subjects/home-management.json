@@ -1,0 +1,179 @@
+{
+ "name": "Home Management",
+ "slug": "home-management",
+ "category": "vocational",
+ "code": "HMG",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 50,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 75,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "",
+     "answer": 4,
+     "set": 6,
+     "marks": 50,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 180,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "",
+     "answer": 1,
+     "set": 1,
+     "marks": 100,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "HMG-01",
+   "title": "Principles of management",
+   "subtopics": [
+    "process",
+    "motivations",
+    "resources",
+    "decisions",
+    "time and energy"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "The Management Process",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "HMG-02",
+   "title": "Family living",
+   "subtopics": [
+    "family types",
+    "courtship",
+    "marriage",
+    "parenthood"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Family life cycle",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "HMG-03",
+   "title": "Feeding the family",
+   "subtopics": [
+    "nutrients",
+    "special needs",
+    "storage",
+    "meals",
+    "entertaining"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Classes of food and food nutrients",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "HMG-04",
+   "title": "Clothing the family",
+   "subtopics": [
+    "textiles",
+    "wardrobe",
+    "care",
+    "sewing"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Household linen",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "HMG-05",
+   "title": "Housing the family",
+   "subtopics": [
+    "choice",
+    "furnishing",
+    "decoration",
+    "utilities",
+    "cleaning",
+    "safety"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Choosing family house",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "HMG-06",
+   "title": "Money and wealth creation",
+   "subtopics": [
+    "budget",
+    "investment",
+    "entrepreneurship"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Money Management",
+   "page": 9,
+   "verified": true
+  },
+  {
+   "code": "HMG-07",
+   "title": "Consumer education",
+   "subtopics": [
+    "rights",
+    "information",
+    "protection",
+    "shopping"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Consumer Education",
+   "page": 9,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "HOME MANAGEMENT.pdf",
+  "sha256": "64c66c6bd8b91b1163d8eba7078dd7ce011480c94123cc42878039543289105d",
+  "pages": 10,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

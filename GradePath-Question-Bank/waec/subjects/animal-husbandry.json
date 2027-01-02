@@ -1,0 +1,205 @@
+{
+ "name": "Animal Husbandry",
+ "slug": "animal-husbandry",
+ "category": "sciences",
+ "code": "AHU",
+ "country": "",
+ "note": "Alternative B is for Nigeria. Ghana has its own Alternative A, with a longer objective paper.",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 40,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 80,
+   "sections": [
+    {
+     "name": "",
+     "answer": 4,
+     "set": 6,
+     "marks": 80,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 90,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "",
+     "answer": 4,
+     "set": 4,
+     "marks": 60,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "AHU-01",
+   "title": "Classification of farm animals",
+   "subtopics": [
+    "uses",
+    "habitat",
+    "stomach type",
+    "breeds"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Classification of farm animals",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "AHU-02",
+   "title": "Internal organs and body systems",
+   "subtopics": [
+    "digestive, circulatory, respiratory and nervous systems"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Body systems and their functions in",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "AHU-03",
+   "title": "Reproduction in farm animals",
+   "subtopics": [
+    "terms",
+    "mammals",
+    "poultry",
+    "hormones",
+    "pregnant animals"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Reproduction in farm animals",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "AHU-04",
+   "title": "Livestock management",
+   "subtopics": [
+    "systems",
+    "housing",
+    "feeding",
+    "sanitation",
+    "routine practices"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Management practices of livestock",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "AHU-05",
+   "title": "Animal nutrition and feeds",
+   "subtopics": [
+    "nutrients",
+    "feedstuffs",
+    "rations",
+    "formulation"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Animal feeds and feeding",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "AHU-06",
+   "title": "Pasture and range management",
+   "subtopics": [
+    "grasses and legumes",
+    "rotational grazing",
+    "hay and silage",
+    "range improvement"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Pasture management",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "AHU-07",
+   "title": "Animal improvement",
+   "subtopics": [
+    "introduction",
+    "selection",
+    "breeding",
+    "artificial insemination"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Animal improvement",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "AHU-08",
+   "title": "Animal diseases",
+   "subtopics": [
+    "causes",
+    "symptoms",
+    "prevention",
+    "predisposing factors"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Farm animal diseases and",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "AHU-09",
+   "title": "Parasites and pests",
+   "subtopics": [
+    "endoparasites",
+    "ectoparasites",
+    "life cycles",
+    "control"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Livestock parasites and pests",
+   "page": 7,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "ANIMAL HUSBANDRY (ALT B).pdf",
+  "sha256": "6272d66bd31a5911102f8a3c1a503e3e9f373da2f18ad50e8316d9915347cd1b",
+  "pages": 14,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

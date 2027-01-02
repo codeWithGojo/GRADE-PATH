@@ -1,0 +1,339 @@
+{
+ "name": "Government",
+ "slug": "government",
+ "category": "arts",
+ "code": "GOV",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "A Elements of government",
+     "answer": 2,
+     "set": 5,
+     "marks": 30,
+     "style": "essay"
+    },
+    {
+     "name": "B West Africa and international relations",
+     "answer": 2,
+     "set": 5,
+     "marks": 30,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "GOV-01",
+   "title": "Meaning and scope of government",
+   "subtopics": [
+    "as an institution",
+    "as a process",
+    "as a field of study"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "MEANING AND SCOPE OF THE SUBJECT MATTER",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "GOV-02",
+   "title": "Basic concepts and principles",
+   "subtopics": [
+    "power",
+    "authority",
+    "legitimacy",
+    "sovereignty",
+    "democracy",
+    "rule of law",
+    "separation of powers"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "BASIC CONCEPTS AND PRINCIPLES OF GOVERNMENT",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "GOV-03",
+   "title": "Constitutions",
+   "subtopics": [
+    "functions",
+    "sources",
+    "written and unwritten",
+    "rigid and flexible"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "CONSTITUTIONS",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "GOV-04",
+   "title": "Organs of government",
+   "subtopics": [
+    "legislature",
+    "executive",
+    "judiciary"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "ORGANS OF GOVERNMENT",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "GOV-05",
+   "title": "State structure",
+   "subtopics": [
+    "unitary",
+    "federal",
+    "confederal",
+    "presidential",
+    "parliamentary"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "STATE STRUCTURE AND CHARACTERISTICS OF GOVERNMENT",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "GOV-06",
+   "title": "Citizenship",
+   "subtopics": [
+    "meaning",
+    "acquisition",
+    "rights",
+    "duties"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "CITIZENSHIP",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "GOV-07",
+   "title": "Political parties",
+   "subtopics": [
+    "functions",
+    "party systems"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "POLITICAL PARTIES AND PARTY SYSTEMS",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "GOV-08",
+   "title": "Pressure groups and public opinion",
+   "subtopics": [
+    "types",
+    "methods",
+    "public opinion",
+    "media"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "PRESSURE GROUPS, PUBLIC OPINION AND MASS MEDIA",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "GOV-09",
+   "title": "Electoral systems",
+   "subtopics": [
+    "franchise",
+    "voting systems",
+    "electoral bodies"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "THE ELECTORAL SYSTEMS, PROCESSES AND ELECTORAL",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "GOV-10",
+   "title": "Public and civil service",
+   "subtopics": [
+    "features",
+    "functions",
+    "corporations",
+    "local government"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "PUBLIC/CIVIL SERVICE ADMINISTRATION",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "GOV-11",
+   "title": "Pre-colonial political systems",
+   "subtopics": [
+    "Hausa/Fulani",
+    "Yoruba",
+    "Igbo"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "PRE-COLONIAL POLITICAL SYSTEM OF CANDIDATES",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "GOV-12",
+   "title": "Colonial administration",
+   "subtopics": [
+    "indirect rule",
+    "assimilation",
+    "association"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "COLONIAL ADMINISTRATION",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "GOV-13",
+   "title": "Nationalism",
+   "subtopics": [
+    "factors",
+    "leaders",
+    "movements"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "NATIONALISM IN CANDIDATES",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "GOV-14",
+   "title": "Constitutional developments",
+   "subtopics": [
+    "Clifford",
+    "Richards",
+    "Macpherson",
+    "Lyttleton",
+    "Independence",
+    "Republican"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "CONSTITUTIONAL DEVELOPMENTS IN CANDIDATES",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "GOV-15",
+   "title": "Political parties in member countries",
+   "subtopics": [
+    "first to fourth republics"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "DEVELOPMENT OF MAJOR POLITICAL PARTIES",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "GOV-16",
+   "title": "Military rule",
+   "subtopics": [
+    "causes",
+    "achievements",
+    "structure"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "MILITARY RULE IN THE CANDIDATES",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "GOV-17",
+   "title": "Federal and unitary systems in West Africa",
+   "subtopics": [
+    "origin",
+    "features",
+    "problems"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "FEDERAL/UNITARY SYSTEMS OF GOVERNMENT IN WEST AFRICA",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "GOV-18",
+   "title": "Foreign policy",
+   "subtopics": [
+    "determinants",
+    "objectives",
+    "non-alignment"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "FOREIGN POLICIES OF THE CANDIDATES",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "GOV-19",
+   "title": "International organisations",
+   "subtopics": [
+    "UN",
+    "Commonwealth",
+    "AU",
+    "ECOWAS"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "INTERNATIONAL ORGANIZATIONS",
+   "page": 6,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "GOVERNMENT.pdf",
+  "sha256": "b20320803a895f7d504c43bea681df1cacb9fd3982b4127add88cfeaea6bb6bf",
+  "pages": 7,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

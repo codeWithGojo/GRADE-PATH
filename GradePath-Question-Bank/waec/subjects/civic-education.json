@@ -1,0 +1,325 @@
+{
+ "name": "Civic Education",
+ "slug": "civic-education",
+ "category": "core",
+ "code": "CIV",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "A National ethics",
+     "answer": 1,
+     "set": 3,
+     "marks": 15,
+     "style": "essay"
+    },
+    {
+     "name": "B Emerging issues",
+     "answer": 1,
+     "set": 3,
+     "marks": 15,
+     "style": "essay"
+    },
+    {
+     "name": "C Government",
+     "answer": 1,
+     "set": 3,
+     "marks": 15,
+     "style": "essay"
+    },
+    {
+     "name": "Any section",
+     "answer": 1,
+     "set": 9,
+     "marks": 15,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "CIV-01",
+   "title": "Values",
+   "subtopics": [
+    "types of values",
+    "honesty",
+    "justice",
+    "selflessness",
+    "importance in society"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Values",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "CIV-02",
+   "title": "Citizenship and nationalism",
+   "subtopics": [
+    "ways of becoming a citizen",
+    "duties",
+    "nationalistic roles"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Citizenship and Nationalism",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "CIV-03",
+   "title": "Human rights",
+   "subtopics": [
+    "classes of rights",
+    "UDHR",
+    "limitation of rights",
+    "protecting rights"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Human Rights",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "CIV-04",
+   "title": "Law and order",
+   "subtopics": [
+    "meaning",
+    "importance",
+    "agencies that keep law and order"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Law and Order",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "CIV-05",
+   "title": "Responsible parenthood",
+   "subtopics": [
+    "meaning",
+    "roles of parents",
+    "effects on national development"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Responsible Parenthood",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "CIV-06",
+   "title": "Traffic regulations",
+   "subtopics": [
+    "road signs",
+    "rules for road users",
+    "agencies",
+    "effects of breaking rules"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Traffic Regulations",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "CIV-07",
+   "title": "Interpersonal relationships",
+   "subtopics": [
+    "types",
+    "skills",
+    "resolving conflict",
+    "inter-communal relationship"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Inter- Personal Relationships",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "CIV-08",
+   "title": "Cultism",
+   "subtopics": [
+    "meaning",
+    "causes",
+    "effects",
+    "prevention"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Cultism",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "CIV-09",
+   "title": "Drugs and drug abuse",
+   "subtopics": [
+    "types of abused drugs",
+    "symptoms",
+    "prevention",
+    "agencies"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Drugs and Drug Abuse",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "CIV-10",
+   "title": "Human trafficking",
+   "subtopics": [
+    "causes",
+    "effects",
+    "efforts to stop it"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Human Trafficking",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "CIV-11",
+   "title": "HIV and AIDS",
+   "subtopics": [
+    "causes",
+    "spread",
+    "stigma",
+    "support for people living with HIV"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Hiv/Aids",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "CIV-12",
+   "title": "Youth empowerment",
+   "subtopics": [
+    "skills",
+    "benefits",
+    "programmes"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Youth Empowerment",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "CIV-13",
+   "title": "Structure and functions of government",
+   "subtopics": [
+    "three arms",
+    "tiers",
+    "separation of powers",
+    "checks and balances"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Structure and Functions of Government",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "CIV-14",
+   "title": "Democracy, rule of law and national development",
+   "subtopics": [
+    "features",
+    "pillars of democracy",
+    "rule of law",
+    "elections"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Democracy, Rule of Law and National Development",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "CIV-15",
+   "title": "Political apathy",
+   "subtopics": [
+    "meaning",
+    "causes",
+    "consequences",
+    "ways of fighting it"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Political Apathy",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "CIV-16",
+   "title": "Civil society and popular participation",
+   "subtopics": [
+    "types",
+    "functions",
+    "need for participation"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Civil Society and Popular Participation",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "CIV-17",
+   "title": "Public service in democracy",
+   "subtopics": [
+    "meaning",
+    "reasons for shortcomings",
+    "ways of improving it"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Public Service in Democracy",
+   "page": 5,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "CIVIC EDUCATION.pdf",
+  "sha256": "14e00d35eb42e1165fbab48518eb9535b99d461c9fb0c930d55d8c69c1439361",
+  "pages": 6,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

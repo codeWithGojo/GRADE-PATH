@@ -1,0 +1,220 @@
+{
+ "name": "Business Management",
+ "slug": "business-management",
+ "category": "commercial",
+ "code": "BUS",
+ "country": "",
+ "note": "The PDF gives no time for Paper 2, so the two hours here are GradePath's own.",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 30,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 30,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 70,
+   "sections": [
+    {
+     "name": "A Case study",
+     "answer": 1,
+     "set": 1,
+     "marks": 25,
+     "style": "passage"
+    },
+    {
+     "name": "B",
+     "answer": 3,
+     "set": 7,
+     "marks": 45,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "BUS-01",
+   "title": "Nature of management",
+   "subtopics": [
+    "functions",
+    "levels",
+    "managers",
+    "forms of business",
+    "social responsibility"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Meaning and Process of",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "BUS-02",
+   "title": "Functions of management",
+   "subtopics": [
+    "planning",
+    "organising",
+    "directing",
+    "controlling"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Planning and Decision",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "BUS-03",
+   "title": "Management information and ICT",
+   "subtopics": [
+    "data and information",
+    "computers in business"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Concept of ICT",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "BUS-04",
+   "title": "Legal environment of business",
+   "subtopics": [
+    "contract",
+    "agency",
+    "negotiable instruments"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Law of Contract",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "BUS-05",
+   "title": "Finance and financial institutions",
+   "subtopics": [
+    "money",
+    "banking",
+    "insurance",
+    "stock exchange"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Risk Management",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "BUS-06",
+   "title": "Government in the economy",
+   "subtopics": [
+    "revenue",
+    "taxation",
+    "expenditure"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Role of government in an economy",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "BUS-07",
+   "title": "International trade and developing economies",
+   "subtopics": [
+    "reasons",
+    "barriers",
+    "characteristics of developing economies"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "International Trade",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "BUS-08",
+   "title": "Globalisation and integration",
+   "subtopics": [
+    "globalisation",
+    "economic groupings"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Globalization",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "BUS-09",
+   "title": "Human resources and labour relations",
+   "subtopics": [
+    "recruitment",
+    "training",
+    "trade unions",
+    "disputes"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Labour Relations",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "BUS-10",
+   "title": "Production and marketing",
+   "subtopics": [
+    "production",
+    "marketing mix",
+    "e-commerce",
+    "business finance"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Principles of Marketing",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "BUS-11",
+   "title": "Entrepreneurship and small business",
+   "subtopics": [
+    "entrepreneur",
+    "business plan",
+    "small businesses"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Entrepreneurship",
+   "page": 1,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "BUSINESS MANAGEMENT.pdf",
+  "sha256": "42543aa8342e558f84b590b6ceae04d1d22d6bf2d26c01880acf1950e8ede345",
+  "pages": 10,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

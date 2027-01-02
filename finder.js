@@ -56,7 +56,7 @@
       const said = groups => { const n = groups.reduce((sum, g) => sum + g.results.length, 0); return n ? n + (n === 1 ? " result" : " results") : "Nothing matches “" + text + "”. Check the spelling, or try fewer words."; };
       clearTimeout(timer);
       if (!records || text.length < 2) { draw([own], words.length ? (own.results.length ? said([own]) : records ? "Type at least two letters." : said([own])) : hint); if (!words.length) start(); return; }
-      if (!ranked) draw([own], "Searching…"); else note.textContent = "Searching…";
+      draw([own], "Searching…"); // never leave the last list up: a quick tap or Enter would open something they did not search for
       timer = setTimeout(async () => {
         try { const more = await records(text, picked), groups = ranked ? more : [own, ...more]; if (mine !== turn) return;
           draw(groups, ranked && more.total ? more.total + (more.total === 1 ? " result" : " results") : said(groups));
@@ -82,7 +82,7 @@
   /* ---------- GradePath Student: pages, courses, notes, questions, illustrations, past questions, funding and saved items ---------- */
   const nav = document.getElementById("workspace-navigation"), Search = window.GradePathSearch, GP = window.GP;
   if (!nav || !Search || !GP) return;
-  const words = { cbt: "jamb mock exam utme challenge", grades: "cgpa gpa", practice: "questions quiz mistakes", library: "past questions waec neco jamb", topics: "notes summary revision cram course university", tutor: "ai help", account: "sign in plus password", calendar: "exam dates timetable", study: "tasks revision plan", myschool: "assignments timetable results", formulas: "laws calculator",
+  const words = { waec: "wassce ssce theory mock hard questions syllabus", cbt: "jamb mock exam utme challenge", grades: "cgpa gpa", practice: "questions quiz mistakes", library: "past questions waec neco jamb", topics: "notes summary revision cram course university", tutor: "ai help", account: "sign in plus password", calendar: "exam dates timetable", study: "tasks revision plan", myschool: "assignments timetable results", formulas: "laws calculator",
     roadmap: "courses curriculum units prerequisites graduation university programme", past: "past questions lecturer repeated topics", solver: "maths equation solve steps homework", diagrams: "flowchart mind map draw concept", illustrations: "simulation animation interactive", saved: "bookmarks library" };
   const KEY = "gradepath-searches", recent = () => { try { const list = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(list) ? list.filter(x => typeof x === "string").slice(0, 8) : []; } catch { return []; } }, store = list => { try { list.length ? localStorage.setItem(KEY, JSON.stringify(list)) : localStorage.removeItem(KEY); } catch { /* search still works */ } };
   const pages = () => [...nav.querySelectorAll("a[href^='#']")].filter(a => !a.hidden).map(a => ({ title: a.firstChild.textContent.trim(), about: a.closest(".nav-group")?.querySelector(".nav-label")?.textContent, words: words[a.hash.slice(1)], cat: "pages", open: () => a.click() }));

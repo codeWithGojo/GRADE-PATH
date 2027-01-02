@@ -1,0 +1,266 @@
+{
+ "name": "History",
+ "slug": "history",
+ "category": "arts",
+ "code": "HIS",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "West Africa and the wider world",
+     "answer": 50,
+     "set": 50,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "A To 1800",
+     "answer": 1,
+     "set": 3,
+     "marks": 15,
+     "style": "essay"
+    },
+    {
+     "name": "B Nineteenth century",
+     "answer": 1,
+     "set": 3,
+     "marks": 15,
+     "style": "essay"
+    },
+    {
+     "name": "C 1900 to 2000",
+     "answer": 1,
+     "set": 3,
+     "marks": 15,
+     "style": "essay"
+    },
+    {
+     "name": "Any section",
+     "answer": 1,
+     "set": 9,
+     "marks": 15,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "HIS-01",
+   "title": "Historiography and historical skills",
+   "subtopics": [
+    "sources",
+    "interpretation",
+    "importance"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Historiography and Historical Skills",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "HIS-02",
+   "title": "Trans-Saharan trade",
+   "subtopics": [
+    "origin",
+    "organisation",
+    "effects",
+    "decline"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Trans – Saharan Trade",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "HIS-03",
+   "title": "Islam in West Africa",
+   "subtopics": [
+    "spread",
+    "jihads",
+    "effects"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Islam in West Africa",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "HIS-04",
+   "title": "European contact with West Africa",
+   "subtopics": [
+    "reasons",
+    "stages",
+    "effects"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "European Contact with West Africa",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "HIS-05",
+   "title": "Trans-Atlantic slave trade",
+   "subtopics": [
+    "origin",
+    "organisation",
+    "effects",
+    "abolition"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Trans-Atlantic slave trade",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "HIS-06",
+   "title": "Christian missionary activities",
+   "subtopics": [
+    "societies",
+    "impact"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Christian Missionary Activities in West Africa",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "HIS-07",
+   "title": "Scramble for and partition of West Africa",
+   "subtopics": [
+    "causes",
+    "Berlin conference",
+    "resistance"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "The Scramble for and Partition of West Africa",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "HIS-08",
+   "title": "Colonial rule in West Africa",
+   "subtopics": [
+    "British, French and Portuguese policies",
+    "reactions",
+    "economy"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Colonial Rule in West Africa",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "HIS-09",
+   "title": "Independent West African states",
+   "subtopics": [
+    "problems",
+    "coups",
+    "civil wars"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Problems of independent West African States",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "HIS-10",
+   "title": "West Africa and international organisations",
+   "subtopics": [
+    "ECOWAS",
+    "OAU",
+    "UN",
+    "Commonwealth"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "West Africa and international organizations",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "HIS-11",
+   "title": "Peoples and civilisations of Nigeria",
+   "subtopics": [
+    "Nok",
+    "Ife",
+    "Benin",
+    "Igbo-Ukwu",
+    "states"
+   ],
+   "weight": 2,
+   "country": "NG",
+   "heading": "Centers of ancient civilization",
+   "page": 14,
+   "verified": true
+  },
+  {
+   "code": "HIS-12",
+   "title": "Nigeria in the nineteenth century",
+   "subtopics": [
+    "Sokoto Caliphate",
+    "Borno",
+    "Yoruba wars",
+    "Benin",
+    "British conquest"
+   ],
+   "weight": 2,
+   "country": "NG",
+   "heading": "The Sokoto Caliphate",
+   "page": 14,
+   "verified": true
+  },
+  {
+   "code": "HIS-13",
+   "title": "Nigeria, 1900 to 2000",
+   "subtopics": [
+    "amalgamation",
+    "constitutions",
+    "independence",
+    "civil war",
+    "republics"
+   ],
+   "weight": 2,
+   "country": "NG",
+   "heading": "The decolonization process in Nigeria",
+   "page": 15,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "HISTORY.pdf",
+  "sha256": "35e7ddddd800eb3d6c02888985e32edcda73f65cec9a757559873f5da3982a19",
+  "pages": 18,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

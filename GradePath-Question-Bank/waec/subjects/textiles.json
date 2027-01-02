@@ -1,0 +1,158 @@
+{
+ "name": "Textiles",
+ "slug": "textiles",
+ "category": "vocational",
+ "code": "TEX",
+ "country": "",
+ "note": "The practical is a project done over five days.",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 50,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "",
+     "answer": 4,
+     "set": 6,
+     "marks": 60,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 0,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "Project",
+     "answer": 1,
+     "set": 2,
+     "marks": 100,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "TEX-01",
+   "title": "Introduction to textiles",
+   "subtopics": [
+    "meaning",
+    "artists",
+    "careers"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Introduction to Textiles",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "TEX-02",
+   "title": "Fibres and yarns",
+   "subtopics": [
+    "classification",
+    "properties",
+    "processing",
+    "yarns"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Textile fibres and Yarns",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "TEX-03",
+   "title": "Fabric construction",
+   "subtopics": [
+    "looms",
+    "plain, twill and satin weaves",
+    "knitting",
+    "non-woven"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Fabric construction processes",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "TEX-04",
+   "title": "Decoration and finishing",
+   "subtopics": [
+    "dyeing",
+    "printing",
+    "embroidery",
+    "finishes",
+    "care"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Fabric decoration and finishing techniques",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "TEX-05",
+   "title": "Sustainable development",
+   "subtopics": [
+    "resources",
+    "healthy practice"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Sustainable development",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "TEX-06",
+   "title": "Portfolio, exhibition and enterprise",
+   "subtopics": [
+    "portfolio",
+    "exhibition",
+    "costing"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Portfolio and Exhibition",
+   "page": 3,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "TEXTILES.pdf",
+  "sha256": "2d04ef018ac18151f8679d5aee2bf4ba55069de6c96064f044823ec7e6a04346",
+  "pages": 3,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

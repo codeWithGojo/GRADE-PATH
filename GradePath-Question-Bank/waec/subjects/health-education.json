@@ -1,0 +1,305 @@
+{
+ "name": "Health Education",
+ "slug": "health-education",
+ "category": "sciences",
+ "code": "HED",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 50,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 60,
+   "marks": 70,
+   "sections": [
+    {
+     "name": "A",
+     "answer": 6,
+     "set": 6,
+     "marks": 30,
+     "style": "short"
+    },
+    {
+     "name": "B",
+     "answer": 2,
+     "set": 3,
+     "marks": 40,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 105,
+   "marks": 80,
+   "sections": [
+    {
+     "name": "",
+     "answer": 4,
+     "set": 4,
+     "marks": 80,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "HED-01",
+   "title": "Meaning and settings of health education",
+   "subtopics": [
+    "definition",
+    "settings",
+    "health promotion"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Meaning and setting for health Education",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "HED-02",
+   "title": "Cells, tissues and sense organs",
+   "subtopics": [
+    "cells",
+    "tissues",
+    "eye",
+    "ear",
+    "skin"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Cells and tissues of Human Body",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "HED-03",
+   "title": "Systems of the body",
+   "subtopics": [
+    "skeletal",
+    "circulatory",
+    "digestive",
+    "excretory",
+    "respiratory",
+    "nervous",
+    "endocrine"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Systems of the Body",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "HED-04",
+   "title": "Posture",
+   "subtopics": [
+    "good posture",
+    "defects",
+    "correction"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Posture and Postural Defects",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "HED-05",
+   "title": "Personal and dental health",
+   "subtopics": [
+    "hygiene",
+    "exercise",
+    "rest",
+    "teeth",
+    "screening"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Personal hygiene",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "HED-06",
+   "title": "Community and school health",
+   "subtopics": [
+    "services",
+    "providers",
+    "school health programme"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Community health services",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "HED-07",
+   "title": "Family health, ageing and vital statistics",
+   "subtopics": [
+    "family health",
+    "ageing",
+    "birth and death rates"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Epidemiology and vital statistics",
+   "page": 9,
+   "verified": true
+  },
+  {
+   "code": "HED-08",
+   "title": "Environmental health",
+   "subtopics": [
+    "housing",
+    "water",
+    "sewage",
+    "refuse",
+    "pollution",
+    "vectors"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Waste disposal",
+   "page": 9,
+   "verified": true
+  },
+  {
+   "code": "HED-09",
+   "title": "Nutrition",
+   "subtopics": [
+    "nutrients",
+    "deficiency",
+    "groups with special needs",
+    "food hygiene"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Balanced/adequate diets",
+   "page": 10,
+   "verified": true
+  },
+  {
+   "code": "HED-10",
+   "title": "Safety and first aid",
+   "subtopics": [
+    "principles",
+    "kit",
+    "emergencies",
+    "disasters"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Meaning/aims and principles of first aid",
+   "page": 11,
+   "verified": true
+  },
+  {
+   "code": "HED-11",
+   "title": "Drugs, alcohol and tobacco",
+   "subtopics": [
+    "terms",
+    "classes",
+    "effects",
+    "prevention"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Drug Education",
+   "page": 12,
+   "verified": true
+  },
+  {
+   "code": "HED-12",
+   "title": "Diseases",
+   "subtopics": [
+    "agents",
+    "spread",
+    "prevention",
+    "non-communicable diseases"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Communicable diseases",
+   "page": 12,
+   "verified": true
+  },
+  {
+   "code": "HED-13",
+   "title": "Reproduction and family life",
+   "subtopics": [
+    "organs",
+    "pregnancy",
+    "family planning",
+    "population education"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Human Reproduction",
+   "page": 13,
+   "verified": true
+  },
+  {
+   "code": "HED-14",
+   "title": "Emotional and mental health",
+   "subtopics": [
+    "personality",
+    "adjustment",
+    "promotion"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Mental health",
+   "page": 15,
+   "verified": true
+  },
+  {
+   "code": "HED-15",
+   "title": "Consumer health",
+   "subtopics": [
+    "products",
+    "quackery",
+    "insurance",
+    "laws"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Consumer health products and services",
+   "page": 15,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "HEALTH EDUCATION OR HEALTH SCIENCE.pdf",
+  "sha256": "6f3fc48de8402990fc3a45007f95c5281d786faa3237cf362e8a725eafb0e556",
+  "pages": 17,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

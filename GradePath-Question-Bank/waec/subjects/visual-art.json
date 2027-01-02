@@ -1,0 +1,189 @@
+{
+ "name": "Visual Art",
+ "slug": "visual-art",
+ "category": "vocational",
+ "code": "ART",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 50,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "A",
+     "answer": 1,
+     "set": 4,
+     "marks": 15,
+     "style": "essay"
+    },
+    {
+     "name": "B",
+     "answer": 2,
+     "set": 2,
+     "marks": 30,
+     "style": "essay"
+    },
+    {
+     "name": "C",
+     "answer": 1,
+     "set": 2,
+     "marks": 15,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 180,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "Drawing",
+     "answer": 1,
+     "set": 3,
+     "marks": 100,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "ART-01",
+   "title": "Nature, elements and principles of art",
+   "subtopics": [
+    "branches",
+    "careers",
+    "elements",
+    "principles",
+    "perspective"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Principles of Art",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ART-02",
+   "title": "Tools, materials and terms",
+   "subtopics": [
+    "tools",
+    "media",
+    "terms"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Art and craft terms",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "ART-03",
+   "title": "Art institutions and contemporary artists",
+   "subtopics": [
+    "museums",
+    "galleries",
+    "artists"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Outstanding contemporary West African Artists",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "ART-04",
+   "title": "Traditional African art",
+   "subtopics": [
+    "Nok",
+    "Ife",
+    "Benin",
+    "Igbo-Ukwu",
+    "functions"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Art institutions",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "ART-05",
+   "title": "History of western art",
+   "subtopics": [
+    "prehistoric",
+    "Egyptian",
+    "Greek",
+    "medieval"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Ancient Egyptian art",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ART-06",
+   "title": "Modern art movements",
+   "subtopics": [
+    "impressionism",
+    "post-impressionism",
+    "cubism"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Impressionism",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "ART-07",
+   "title": "Drawing and creative design",
+   "subtopics": [
+    "objects",
+    "nature",
+    "life",
+    "design"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Drawing from Objects",
+   "page": 2,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "VISUAL ART.pdf",
+  "sha256": "c7241c4f157fc96d68b06db40084a7c8202bb2df2a16ad871ea10618e31eb166",
+  "pages": 9,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

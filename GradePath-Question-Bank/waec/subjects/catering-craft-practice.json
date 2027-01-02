@@ -1,0 +1,162 @@
+{
+ "name": "Catering Craft Practice",
+ "slug": "catering-craft-practice",
+ "category": "vocational",
+ "code": "CAT",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 40,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 50,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 5,
+     "set": 6,
+     "marks": 40,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 40,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "Alternative to practical",
+     "answer": 5,
+     "set": 5,
+     "marks": 40,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "CAT-01",
+   "title": "The concept of catering",
+   "subtopics": [
+    "hospitality",
+    "types of establishment",
+    "culinary terms"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "THE CONCEPT OF CATERING",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "CAT-02",
+   "title": "Safety, sanitation and hygiene",
+   "subtopics": [
+    "accidents",
+    "first aid",
+    "fire",
+    "food safety",
+    "hygiene"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Types and causes of accidents",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "CAT-03",
+   "title": "Food commodities and cooking methods",
+   "subtopics": [
+    "commodities",
+    "boiling",
+    "roasting",
+    "grilling",
+    "baking",
+    "measures"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Study of food commodities",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "CAT-04",
+   "title": "Service of food and drinks",
+   "subtopics": [
+    "personnel",
+    "service styles",
+    "covers",
+    "bar",
+    "costing"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Types of food service and",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "CAT-05",
+   "title": "Kitchen equipment",
+   "subtopics": [
+    "uses",
+    "care"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Types of kitchen equipment",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "CAT-06",
+   "title": "Menu planning",
+   "subtopics": [
+    "principles",
+    "types of menu",
+    "special diets",
+    "accompaniments"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "MENU PLANNING",
+   "page": 3,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "CATERING CRAFT PRACTICE.pdf",
+  "sha256": "def8b5af57064ebc4b99553e08f612f62a564c0a36cad56db39c9de31a9d52c2",
+  "pages": 4,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

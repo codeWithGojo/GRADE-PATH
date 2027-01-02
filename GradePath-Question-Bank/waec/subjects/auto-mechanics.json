@@ -1,0 +1,216 @@
+{
+ "name": "Auto Mechanics",
+ "slug": "auto-mechanics",
+ "category": "technical",
+ "code": "AUM",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 90,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "",
+     "answer": 4,
+     "set": 5,
+     "marks": 60,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 120,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "",
+     "answer": 2,
+     "set": 2,
+     "marks": 100,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "AUM-01",
+   "title": "Vehicle layout",
+   "subtopics": [
+    "main components",
+    "drive arrangements"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "LAYOUT OF A",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "AUM-02",
+   "title": "The engine",
+   "subtopics": [
+    "parts",
+    "two and four stroke",
+    "petrol and diesel",
+    "valves"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Classification of engine",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "AUM-03",
+   "title": "Fuel and exhaust systems",
+   "subtopics": [
+    "carburettor",
+    "injection",
+    "diesel",
+    "silencer"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "FUEL SUPPLY SYSTEMS",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "AUM-04",
+   "title": "Lubrication and cooling",
+   "subtopics": [
+    "oil feed",
+    "lubricants",
+    "water and air cooling"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "LUBRICATION",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "AUM-05",
+   "title": "Transmission",
+   "subtopics": [
+    "clutch",
+    "gearbox",
+    "propeller shaft",
+    "differential"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Functions of a clutch",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "AUM-06",
+   "title": "Wheels, tyres and brakes",
+   "subtopics": [
+    "rims",
+    "tyres",
+    "balancing",
+    "drum and disc brakes"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "BRAKING SYSTEM",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "AUM-07",
+   "title": "Steering and suspension",
+   "subtopics": [
+    "linkages",
+    "geometry",
+    "springs",
+    "dampers"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Steering geometry",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "AUM-08",
+   "title": "Electrical systems",
+   "subtopics": [
+    "battery",
+    "ignition",
+    "starting",
+    "charging",
+    "lighting"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "ELECTRICAL SYSTEMS",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "AUM-09",
+   "title": "Electronics and air conditioning",
+   "subtopics": [
+    "electronic ignition",
+    "fuel control",
+    "air conditioning"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "ELECTRONICS",
+   "page": 8,
+   "verified": true
+  },
+  {
+   "code": "AUM-10",
+   "title": "Safe motoring",
+   "subtopics": [
+    "accidents",
+    "road signs"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "SAFE MOTORING",
+   "page": 9,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "AUTO MECHANICS.pdf",
+  "sha256": "7a7c36984bfac5eb918b0e27b1835d2c8c86f23a6e590f97adb61067b9e4d33e",
+  "pages": 9,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

@@ -1,0 +1,424 @@
+{
+ "name": "Economics",
+ "slug": "economics",
+ "category": "commercial",
+ "code": "ECO",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 50,
+   "sections": [
+    {
+     "name": "",
+     "answer": 50,
+     "set": 50,
+     "marks": 50,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 80,
+   "sections": [
+    {
+     "name": "A Data response",
+     "answer": 1,
+     "set": 2,
+     "marks": 20,
+     "style": "structured"
+    },
+    {
+     "name": "B",
+     "answer": 3,
+     "set": 6,
+     "marks": 60,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "ECO-01",
+   "title": "Definition and scope of economics",
+   "subtopics": [
+    "scarcity",
+    "choice",
+    "scale of preference",
+    "opportunity cost"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "DEFINITION AND SCOPE OF ECONOMICS",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ECO-02",
+   "title": "Factors of production",
+   "subtopics": [
+    "land",
+    "labour",
+    "capital",
+    "entrepreneur",
+    "rewards"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "FACTORS OF PRODUCTION",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ECO-03",
+   "title": "Economic systems",
+   "subtopics": [
+    "capitalism",
+    "socialism",
+    "mixed economy",
+    "economic problems"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "TYPES AND BASIC FEATURES OF ECONOMIC SYSTEMS",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ECO-04",
+   "title": "Tools of economic analysis",
+   "subtopics": [
+    "tables",
+    "graphs",
+    "mean, median and mode"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "BASIC TOOLS OF ECONOMIC ANALYSIS",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ECO-05",
+   "title": "Demand",
+   "subtopics": [
+    "law",
+    "determinants",
+    "types",
+    "elasticity"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "DEMAND",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ECO-06",
+   "title": "Supply",
+   "subtopics": [
+    "law",
+    "determinants",
+    "types",
+    "elasticity"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "SUPPLY",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "ECO-07",
+   "title": "Consumer behaviour",
+   "subtopics": [
+    "utility",
+    "diminishing marginal utility",
+    "equilibrium",
+    "consumer surplus"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "THEORY OF CONSUMER BEHAVIOUR",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "ECO-08",
+   "title": "Price determination",
+   "subtopics": [
+    "equilibrium",
+    "shifts",
+    "price legislation"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "THEORY OF PRICE DETERMINATION",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "ECO-09",
+   "title": "Production",
+   "subtopics": [
+    "total, average and marginal product",
+    "variable proportions",
+    "scale",
+    "division of labour"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "THEORY OF PRODUCTION",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "ECO-10",
+   "title": "Cost and revenue",
+   "subtopics": [
+    "fixed and variable cost",
+    "average and marginal cost",
+    "revenue",
+    "profit"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "THEORY OF COST AND REVENUE",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "ECO-11",
+   "title": "Market structures",
+   "subtopics": [
+    "perfect competition",
+    "monopoly",
+    "imperfect markets",
+    "price discrimination"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "MARKET STRUCTURES",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "ECO-12",
+   "title": "Business organisations",
+   "subtopics": [
+    "sole proprietor",
+    "partnership",
+    "companies",
+    "cooperatives",
+    "privatisation"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "BUSINESS ORGANIZATIONS",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "ECO-13",
+   "title": "Distributive trade",
+   "subtopics": [
+    "wholesalers",
+    "retailers",
+    "middlemen",
+    "cooperatives"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "DISTRIBUTIVE TRADE",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "ECO-14",
+   "title": "Population and labour market",
+   "subtopics": [
+    "census",
+    "Malthus",
+    "age distribution",
+    "wages",
+    "unemployment",
+    "trade unions"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "POPULATION AND LABOUR MARKET",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "ECO-15",
+   "title": "Agriculture",
+   "subtopics": [
+    "systems",
+    "importance",
+    "problems",
+    "policies"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "AGRICULTURE",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "ECO-16",
+   "title": "Industrialisation",
+   "subtopics": [
+    "location",
+    "localisation",
+    "strategies"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "INDUSTRIALIZATION",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "ECO-17",
+   "title": "National income",
+   "subtopics": [
+    "GDP and GNP",
+    "methods",
+    "problems",
+    "standard of living"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "NATIONAL INCOME",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "ECO-18",
+   "title": "Money and inflation",
+   "subtopics": [
+    "functions",
+    "demand and supply",
+    "value",
+    "inflation types and control"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "MONEY AND INFLATION",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "ECO-19",
+   "title": "Financial institutions",
+   "subtopics": [
+    "central bank",
+    "commercial banks",
+    "money and capital markets"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "FINANCIAL INSTITUTIONS",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "ECO-20",
+   "title": "Public finance",
+   "subtopics": [
+    "revenue",
+    "expenditure",
+    "taxation",
+    "budgets",
+    "national debt"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "PUBLIC FINANCE",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "ECO-21",
+   "title": "Development and planning",
+   "subtopics": [
+    "growth and development",
+    "planning",
+    "problems"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "ECONOMIC DEVELOPMENT AND PLANNING",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "ECO-22",
+   "title": "International trade and balance of payments",
+   "subtopics": [
+    "comparative advantage",
+    "terms of trade",
+    "tariffs",
+    "exchange rates",
+    "balance of payments"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "INTERNATIONAL TRADE AND BALANCE OF PAYMENTS",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "ECO-23",
+   "title": "Economic integration and organisations",
+   "subtopics": [
+    "ECOWAS",
+    "IMF",
+    "World Bank",
+    "WTO",
+    "free trade areas"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "INTERNATIONAL ECONOMIC ORGANIZATIONS",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "ECO-24",
+   "title": "Natural resources",
+   "subtopics": [
+    "petroleum",
+    "minerals",
+    "contribution",
+    "effects"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "MAJOR NATURAL RESOURCES",
+   "page": 6,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "ECONOMICS.pdf",
+  "sha256": "5a61a445389b29ad34e1d1280a5689c126557f84e39a9156b66761e5a0af2ef4",
+  "pages": 6,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

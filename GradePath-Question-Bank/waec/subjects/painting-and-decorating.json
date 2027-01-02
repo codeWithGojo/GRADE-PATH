@@ -1,0 +1,170 @@
+{
+ "name": "Painting and Decorating",
+ "slug": "painting-and-decorating",
+ "category": "vocational",
+ "code": "PAD",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 40,
+     "set": 40,
+     "marks": 40,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 120,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "",
+     "answer": 4,
+     "set": 6,
+     "marks": 60,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 180,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "",
+     "answer": 1,
+     "set": 2,
+     "marks": 100,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "PAD-01",
+   "title": "Introduction to painting",
+   "subtopics": [
+    "pictorial and decorative",
+    "tools",
+    "elements and principles"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "INTRODUCTION TO PAINTING",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "PAD-02",
+   "title": "Colour theory",
+   "subtopics": [
+    "classes",
+    "properties",
+    "schemes",
+    "local colours"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "COLOUR THEORY",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "PAD-03",
+   "title": "Techniques",
+   "subtopics": [
+    "dry",
+    "wet",
+    "glazing",
+    "impasto",
+    "fresco",
+    "tempera"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "TECHNIQUES IN PAINTING",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "PAD-04",
+   "title": "Pictorial painting",
+   "subtopics": [
+    "types",
+    "functions"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "TYPES AND FUNCTIONS OF PICTORIAL PAINTING",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "PAD-05",
+   "title": "Decorative painting",
+   "subtopics": [
+    "body",
+    "wall"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "TYPES AND FUNCTIONS OF DECORATIVE PAINTING",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "PAD-06",
+   "title": "Perspective",
+   "subtopics": [
+    "types",
+    "importance"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "PERSPECTIVE",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "PAD-07",
+   "title": "Careers, costing and marketing",
+   "subtopics": [
+    "careers",
+    "costing",
+    "exhibitions"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "COSTING / MARKETING OF PAINTINGS",
+   "page": 3,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "PAINTING AND DECORATING.pdf",
+  "sha256": "0ae67c43ab5f9df305b4ece489bd4566aaa7dca2f7ae219140058caac52b5b39",
+  "pages": 4,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import Routes from "../routes.js";
 import { buildIndex, buildNotes } from "./notes.mjs";
+import { packFile as waecPack } from "./waec/pack.mjs";
 
 const SOURCES = ["core.js", "learn-core.js", "learn-content.js", "history-study.js", "history-extra.js", "history-peoples.js", "history-modern.js", "formulas-more.js",
   "project-ideas.js", "ai-lab.js", "illustrations.js", "course-catalogue.js", "solver-core.js", "diagram-core.js", "bank.js", "bank-jamb.js", "bank-content.js"];
@@ -60,6 +61,14 @@ const content = {
         named("JAMB:", "Use of English and three other subjects, with a mock scored out of 400."),
         named("BECE:", "the junior secondary exam taken in JSS 3.")])
       + "<h3>Questions to try now</h3>" + p("Written by GradePath in the style of the exams. They are not past papers.") + questionList(questions(q => ["Mathematics", "Biology", "Economics"].includes(q.subject) && q.source?.exam !== "JAMB", 9))];
+  },
+  /* The syllabus only. The study facts stay out: no teacher has checked them. */
+  waec() {
+    const { subjects } = waecPack("index", { drafts: false });
+    return [`${subjects.length} WAEC subjects: papers and topics`, p("How each subject's papers are set out, and the topics in its syllabus. WAEC's own syllabus has the final word.")
+      + subjects.map(({ slug }) => { const { subject: s } = waecPack(slug, { drafts: false });
+        return fold(`${s.name}${s.country === "GH" ? " (Ghana)" : ""}: ${s.topics.length} topics`, list(s.papers.map(paper => named(`Paper ${paper.paper}, ${paper.kind}:`, [paper.minutes && `${paper.minutes} minutes`, paper.marks && `${paper.marks} marks`].filter(Boolean).join(", "))))
+          + "<h3>Topics</h3>" + list(s.topics.map(t => `<li>${esc(t.title)}</li>`))); }).join("")];
   },
   projects() {
     const ideas = records().GradePathProjectIdeas;
@@ -132,7 +141,7 @@ const content = {
 
 /* Real links between the public pages: the app's own menu uses "#" addresses, which a search engine doesn't follow. */
 const RELATED = {
-  grades: ["roadmap", "projects", "solver"], exams: ["cbt", "library", "topics", "practice"], projects: ["coding", "grades", "roadmap"], cbt: ["exams", "topics", "library", "practice"],
+  grades: ["roadmap", "projects", "solver"], waec: ["exams", "practice", "topics", "library"], exams: ["waec", "cbt", "library", "topics", "practice"], projects: ["coding", "grades", "roadmap"], cbt: ["exams", "topics", "library", "practice"],
   library: ["cbt", "practice", "topics", "schools"], practice: ["exams", "cbt", "library", "topics"], coding: ["projects", "roadmap", "illustrations"], topics: ["cbt", "formulas", "illustrations", "history"],
   roadmap: ["grades", "projects", "diagrams"], solver: ["formulas", "illustrations", "topics"], diagrams: ["illustrations", "topics", "history"], illustrations: ["topics", "formulas", "diagrams"],
   history: ["topics", "diagrams", "practice"], formulas: ["solver", "topics", "illustrations"], schools: ["download", "cbt", "library"], download: ["schools", "cbt", "topics"]

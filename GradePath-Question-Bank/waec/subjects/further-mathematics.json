@@ -1,0 +1,389 @@
+{
+ "name": "Further Mathematics",
+ "slug": "further-mathematics",
+ "category": "core",
+ "code": "FMT",
+ "country": "",
+ "note": "Harder questions may also be set on General Mathematics topics.",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 90,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "Pure",
+     "answer": 30,
+     "set": 30,
+     "marks": 30,
+     "style": "objective"
+    },
+    {
+     "name": "Statistics and probability",
+     "answer": 4,
+     "set": 4,
+     "marks": 4,
+     "style": "objective"
+    },
+    {
+     "name": "Vectors and mechanics",
+     "answer": 6,
+     "set": 6,
+     "marks": 6,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 150,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "A",
+     "answer": 8,
+     "set": 8,
+     "marks": 48,
+     "style": "short"
+    },
+    {
+     "name": "B",
+     "answer": 4,
+     "set": 7,
+     "marks": 52,
+     "style": "long"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "FMT-01",
+   "title": "Sets",
+   "subtopics": [
+    "set laws",
+    "De Morgan's laws",
+    "three-set problems"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Sets",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "FMT-02",
+   "title": "Surds",
+   "subtopics": [
+    "simplifying",
+    "four operations",
+    "rationalising the denominator"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Surds",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "FMT-03",
+   "title": "Binary operations",
+   "subtopics": [
+    "closure",
+    "commutativity",
+    "associativity",
+    "distributivity",
+    "identity and inverse"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Binary Operations",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "FMT-04",
+   "title": "Logical reasoning",
+   "subtopics": [
+    "compound statements",
+    "truth tables",
+    "implication",
+    "validity"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Logical Reasoning",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "FMT-05",
+   "title": "Functions",
+   "subtopics": [
+    "domain and range",
+    "one-to-one and onto",
+    "inverse",
+    "composite functions"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Functions",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "FMT-06",
+   "title": "Polynomial functions",
+   "subtopics": [
+    "linear, quadratic and cubic functions",
+    "sum and product of roots",
+    "remainder and factor theorems"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Polynomial",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "FMT-07",
+   "title": "Rational functions",
+   "subtopics": [
+    "four operations",
+    "zeros and domain",
+    "partial fractions"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Rational Functions",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "FMT-08",
+   "title": "Indices and logarithmic functions",
+   "subtopics": [
+    "laws",
+    "equations",
+    "change of base",
+    "reduction to linear form"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Logarithmic",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "FMT-09",
+   "title": "Permutations and combinations",
+   "subtopics": [
+    "arrangements",
+    "selections",
+    "with and without replacement"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "And Combinations",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "FMT-10",
+   "title": "Binomial theorem",
+   "subtopics": [
+    "expansion",
+    "general term",
+    "approximation"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Binomial",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "FMT-11",
+   "title": "Sequences and series",
+   "subtopics": [
+    "arithmetic progression",
+    "geometric progression",
+    "sum to infinity",
+    "recurrence"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Sequences",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "FMT-12",
+   "title": "Matrices and linear transformation",
+   "subtopics": [
+    "addition and multiplication",
+    "determinants",
+    "inverse",
+    "linear transformation"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Matrices and",
+   "page": 7,
+   "verified": true
+  },
+  {
+   "code": "FMT-13",
+   "title": "Trigonometry",
+   "subtopics": [
+    "general angles",
+    "compound and multiple angles",
+    "identities",
+    "equations and graphs"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Trigonometry",
+   "page": 8,
+   "verified": true
+  },
+  {
+   "code": "FMT-14",
+   "title": "Coordinate geometry",
+   "subtopics": [
+    "straight lines",
+    "circles",
+    "tangents and normals",
+    "conic sections"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Co-ordinate",
+   "page": 9,
+   "verified": true
+  },
+  {
+   "code": "FMT-15",
+   "title": "Differentiation",
+   "subtopics": [
+    "limits",
+    "product, quotient and chain rules",
+    "implicit functions",
+    "tangents",
+    "maxima and minima",
+    "rates of change"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Differentiation",
+   "page": 10,
+   "verified": true
+  },
+  {
+   "code": "FMT-16",
+   "title": "Integration",
+   "subtopics": [
+    "indefinite and definite integrals",
+    "substitution",
+    "area under a curve",
+    "volume of revolution",
+    "trapezium rule"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Integration",
+   "page": 11,
+   "verified": true
+  },
+  {
+   "code": "FMT-17",
+   "title": "Statistics",
+   "subtopics": [
+    "graphical data",
+    "measures of location",
+    "dispersion",
+    "correlation"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Statistics",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "FMT-18",
+   "title": "Probability",
+   "subtopics": [
+    "conditional probability",
+    "binomial distribution",
+    "Poisson and normal approximation"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Probability",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "FMT-19",
+   "title": "Vectors",
+   "subtopics": [
+    "unit vectors",
+    "scalar product",
+    "resolution",
+    "ratio theorem"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Vectors",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "FMT-20",
+   "title": "Statics",
+   "subtopics": [
+    "resultant and equilibrium of forces",
+    "Lami's theorem",
+    "moments",
+    "friction"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Statics",
+   "page": 15,
+   "verified": true
+  },
+  {
+   "code": "FMT-21",
+   "title": "Dynamics",
+   "subtopics": [
+    "motion in a straight line",
+    "Newton's laws",
+    "momentum",
+    "projectiles",
+    "motion on an inclined plane"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Dynamics",
+   "page": 15,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "FURTHER MATHEMATICS OR MATHEMATICS (ELECTIVE).pdf",
+  "sha256": "d154a2605aefdc37296b7fb0dbb071833807dea70822b75de18890c23e2bc723",
+  "pages": 18,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

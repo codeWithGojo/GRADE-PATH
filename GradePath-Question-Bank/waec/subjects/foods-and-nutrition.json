@@ -1,0 +1,240 @@
+{
+ "name": "Foods and Nutrition",
+ "slug": "foods-and-nutrition",
+ "category": "vocational",
+ "code": "FNU",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "",
+     "answer": 60,
+     "set": 60,
+     "marks": 60,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 75,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "",
+     "answer": 4,
+     "set": 6,
+     "marks": 40,
+     "style": "essay"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "practical",
+   "minutes": 180,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "",
+     "answer": 1,
+     "set": 1,
+     "marks": 100,
+     "style": "practical"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "FNU-01",
+   "title": "Nutrition and health",
+   "subtopics": [
+    "terms",
+    "food habits",
+    "careers"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Importance of Human Nutrition",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "FNU-02",
+   "title": "Nutrients",
+   "subtopics": [
+    "functions",
+    "sources",
+    "deficiencies",
+    "digestion",
+    "food tests"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Sources of the different nutrients",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "FNU-03",
+   "title": "Meal planning",
+   "subtopics": [
+    "principles",
+    "special needs"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Meal Planning",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "FNU-04",
+   "title": "Kitchen, equipment and safety",
+   "subtopics": [
+    "planning",
+    "equipment",
+    "accidents",
+    "hygiene"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Kitchen Hygiene",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "FNU-05",
+   "title": "Food commodities",
+   "subtopics": [
+    "cereals",
+    "roots",
+    "legumes",
+    "meat",
+    "fish",
+    "eggs",
+    "milk",
+    "fats",
+    "vegetables"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Importance of cereals and grains",
+   "page": 4,
+   "verified": true
+  },
+  {
+   "code": "FNU-06",
+   "title": "Storage and preservation",
+   "subtopics": [
+    "spoilage",
+    "drying",
+    "canning",
+    "freezing",
+    "chemicals"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "General principles underlying food preservation",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "FNU-07",
+   "title": "Cooking methods",
+   "subtopics": [
+    "reasons",
+    "moist and dry heat",
+    "effects of heat",
+    "additives"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Moist heat methods",
+   "page": 5,
+   "verified": true
+  },
+  {
+   "code": "FNU-08",
+   "title": "Flour cookery",
+   "subtopics": [
+    "flours",
+    "raising agents",
+    "batters",
+    "cakes",
+    "pastry",
+    "yeast mixtures"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Raising agents",
+   "page": 6,
+   "verified": true
+  },
+  {
+   "code": "FNU-09",
+   "title": "Beverages, convenience and left-over foods",
+   "subtopics": [
+    "beverages",
+    "convenience foods",
+    "left-overs"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Types of convenience foods",
+   "page": 8,
+   "verified": true
+  },
+  {
+   "code": "FNU-10",
+   "title": "Festive dishes and entertaining",
+   "subtopics": [
+    "parties",
+    "table setting",
+    "service styles"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Occasions for festive dishes",
+   "page": 10,
+   "verified": true
+  },
+  {
+   "code": "FNU-11",
+   "title": "Consumer education and enterprise",
+   "subtopics": [
+    "budgeting",
+    "bulk buying",
+    "catering business",
+    "packaging"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Guidelines for shopping for food",
+   "page": 12,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "FOODS AND NUTRITION.pdf",
+  "sha256": "9013909a48af2bd897da83bf0cec02480df6e95afebbe98143c972ccf81e425e",
+  "pages": 12,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}

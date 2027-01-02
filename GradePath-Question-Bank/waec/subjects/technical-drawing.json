@@ -1,0 +1,227 @@
+{
+ "name": "Technical Drawing",
+ "slug": "technical-drawing",
+ "category": "technical",
+ "code": "TED",
+ "country": "",
+ "note": "",
+ "papers": [
+  {
+   "paper": 1,
+   "kind": "objective",
+   "minutes": 60,
+   "marks": 40,
+   "sections": [
+    {
+     "name": "General",
+     "answer": 30,
+     "set": 30,
+     "marks": 30,
+     "style": "objective"
+    },
+    {
+     "name": "Building or mechanical",
+     "answer": 10,
+     "set": 10,
+     "marks": 10,
+     "style": "objective"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 2,
+   "kind": "theory",
+   "minutes": 105,
+   "marks": 60,
+   "sections": [
+    {
+     "name": "",
+     "answer": 3,
+     "set": 5,
+     "marks": 60,
+     "style": "drawing"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "paper": 3,
+   "kind": "drawing",
+   "minutes": 120,
+   "marks": 100,
+   "sections": [
+    {
+     "name": "A",
+     "answer": 2,
+     "set": 2,
+     "marks": 30,
+     "style": "drawing"
+    },
+    {
+     "name": "B",
+     "answer": 1,
+     "set": 2,
+     "marks": 70,
+     "style": "drawing"
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "topics": [
+  {
+   "code": "TED-01",
+   "title": "Lines, lettering and scales",
+   "subtopics": [
+    "line types",
+    "dimensioning",
+    "scales",
+    "division of lines"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Lines, lettering and dimensioning",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "TED-02",
+   "title": "Angles, triangles and polygons",
+   "subtopics": [
+    "construction",
+    "bisecting",
+    "regular polygons"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Angles",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "TED-03",
+   "title": "Circles, tangents and loci",
+   "subtopics": [
+    "tangents",
+    "inscribed circles",
+    "ellipse",
+    "cycloid",
+    "helix"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Tangents and tangency",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "TED-04",
+   "title": "Similar figures and areas",
+   "subtopics": [
+    "enlargement",
+    "equal areas"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Similar figures and areas",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "TED-05",
+   "title": "Pictorial and orthographic drawing",
+   "subtopics": [
+    "isometric",
+    "oblique",
+    "first and third angle"
+   ],
+   "weight": 4,
+   "country": "",
+   "heading": "Orthographic projection",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "TED-06",
+   "title": "Sections, auxiliary views and developments",
+   "subtopics": [
+    "sectional views",
+    "true shapes",
+    "developments",
+    "intersections"
+   ],
+   "weight": 3,
+   "country": "",
+   "heading": "Development of surfaces",
+   "page": 2,
+   "verified": true
+  },
+  {
+   "code": "TED-07",
+   "title": "Symbols and conventions",
+   "subtopics": [
+    "drawing symbols"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Symbols and conventions",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "TED-08",
+   "title": "Vector geometry",
+   "subtopics": [
+    "framed structures",
+    "shear force",
+    "centre of gravity"
+   ],
+   "weight": 1,
+   "country": "",
+   "heading": "Shearing force and bending moment",
+   "page": 3,
+   "verified": true
+  },
+  {
+   "code": "TED-09",
+   "title": "Building drawing",
+   "subtopics": [
+    "plans",
+    "foundations",
+    "roofs",
+    "symbols"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "BUILDING DRAWING",
+   "page": 1,
+   "verified": true
+  },
+  {
+   "code": "TED-10",
+   "title": "Mechanical drawing",
+   "subtopics": [
+    "threads",
+    "assembly",
+    "sectioning"
+   ],
+   "weight": 2,
+   "country": "",
+   "heading": "Screw threads, fasteners and locking",
+   "page": 4,
+   "verified": true
+  }
+ ],
+ "exam": "WAEC",
+ "officialCode": null,
+ "syllabus": {
+  "publisher": "West African Examinations Council (WAEC)",
+  "file": "TECHNICAL DRAWING.pdf",
+  "sha256": "dccfb79b96768cf76543571aea1f3c7126d870418bc6d413e63b2c190d675595",
+  "pages": 4,
+  "version": "2026-12",
+  "supplied": "2026-12-28",
+  "by": "The GradePath owner; not downloaded from WAEC by this tool"
+ }
+}
