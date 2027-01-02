@@ -38,6 +38,8 @@ test("School Box needs the owner's code; the Student app doesn't", async () => {
 const apk = JSON.stringify({ version: "1.0.0", size: 9000000 });
 test("the Android app comes from its own release, and only a well-formed answer counts", () => {
   assert.deepEqual(parseAndroid(apk), { version: "1.0.0", size: 9000000, url: "https://github.com/codeWithGojo/GRADE-PATH/releases/download/gradepath-android/GradePath-1.0.0.apk" });
+  assert.deepEqual(parseAndroid(JSON.stringify({ version: "1.1.0", size: 9, notes: [" Slide to pay ", 7, "", null, "x".repeat(500)] })).notes, ["Slide to pay", "x".repeat(200)], "what's new is plain, short text");
+  assert.equal("notes" in parseAndroid(JSON.stringify({ version: "1.1.0", size: 9, notes: "all of it" })), false);
   for (const bad of ["Not found", "null", "[]", "{}", '{"version":"1.0.0"}', '{"version":"../evil","size":9}', '{"version":["1.0.0"],"size":9}', '{"version":"1.0.0","size":-9}']) assert.equal(parseAndroid(bad), null, bad);
 });
 
