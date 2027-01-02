@@ -423,8 +423,12 @@
   importInput.addEventListener("blur", () => document.querySelector(".upload-label").classList.remove("keyboard-focus"));
   window.addEventListener("hashchange", follow);
   /* The history stories and formula calculators are long, so they come when one of their pages opens, or once everything else is ready. */
-  let reading = false;
+  let reading = false, toolsIn = false;
+  /* Its pages are built with the practice and school tools, which come in the file after this one. A quick or saved copy
+     could arrive before them and leave its pages on "Loading…" for good, so it is asked for only once they are in. */
+  document.addEventListener("DOMContentLoaded", () => { toolsIn = true; });
   function loadReading() {
+    if (!toolsIn) { document.addEventListener("DOMContentLoaded", loadReading, { once: true }); return; }
     const address = document.querySelector('meta[name="app-reading"]')?.content;
     if (reading || !address) return;
     reading = true;

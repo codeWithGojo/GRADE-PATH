@@ -58,6 +58,10 @@ await page.locator("#finder-list [role=option]").first().click(); await road.get
 await find("chlorophyll"); await page.waitForTimeout(600); await page.keyboard.press("Escape"); step("search forgives spelling, filters by university, and keeps a history that can be cleared");
 
 /* With the AI tutor on (a stand-in answers) */
+/* The pages' own file arriving before the tools they are built with: the tools are held back for a second. */
+const late = await open(null, "/workspace", { serviceWorkers: "block" }); await late.route("**/app-tools.js", async route => { await new Promise(done => setTimeout(done, 1000)); await route.continue(); });
+for (const [path, wait] of [["/diagrams", "#diagrams-host .st-chips button"], ["/course-roadmap", "#roadmap-host .rm-levels"], ["/problem-solver", "#solver-host textarea"], ["/illustrations", "#illustrations-host svg"], ["/past-questions", "#past-host form"]]) { await late.goto(base + path); await late.locator(wait).first().waitFor({ timeout: 15_000 }); }
+step("the pages open even when the tools they need arrive late");
 const student = await person("tools@example.com"), smart = await open(student, "/problem-solver", { serviceWorkers: "block", colorScheme: "dark" }), asked = [];
 await smart.route("**/api/status", async route => { const r = await route.fetch(), body = await r.json(); await route.fulfill({ response: r, json: { ...body, aiConfigured: true } }); });
 await smart.route("**/api/tutor", async route => { const body = route.request().postDataJSON(); asked.push(body); await route.fulfill({ json: body.mode === "diagram" ? { answer: "ok", remaining: 9, result: { outline: "# Compiler\nSource -> Tokens: scan\nTokens -> Tree: parse" } } : body.mode === "solve" ? { answer: "ok", remaining: 9, result: { read: "A car starts from rest at 2 m/s² for 5 s. Find v.", unclear: "", steps: [{ do: "Choose the equation", math: "v = u + at", why: "It links the values given", simple: "Pick the rule that fits" }], final: "v = 10 m/s", check: "10/5 = 2", other: "", formulas: ["v = u + at"], mistakes: ["Forgetting u = 0"], similar: ["3x = 9"] } } : { answer: "Because it links them. <b>x</b>", remaining: 9 } }); });
