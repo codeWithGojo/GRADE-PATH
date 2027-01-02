@@ -3,14 +3,14 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: stand-ins, deadlines, reminders and reports for approvals (2 Jan 2027)
-- **Branch:** `feat/phase-51-approval-timing`, cut from `16bb197` (`main` plus one notes commit), in `.claude/worktrees/audit`. `main` @ `3022732` merged in. Pull request 40 opened 2 Jan 2027; not merged, not live. Migration 032 is **not** in production; it was rehearsed on a Neon copy on 2 Jan 2027 (`docs/RELEASE_032.md`).
+- **Branch:** `feat/phase-51-approval-timing`, cut from `16bb197` (`main` plus one notes commit), in `.claude/worktrees/audit`. `main` @ `3022732` merged in. Pull request 40 opened 2 Jan 2027; the owner said to merge it once checks pass. Migration 032 is **in production** since 2 Jan 2027, after a rehearsal and the backup `pre-032-20270102` (`docs/RELEASE_032.md`).
 - **Done:** money approvals only. Server, database rules, Approval Centre, phone app text, notices and daily job: `docs/APPROVAL_TIMING.md`.
 - **Number:** was 031, now 032: WAEC's 031 went into production first (2 Jan 2027). This branch carries exact copies of WAEC's two 031 files, because the runner refuses gaps.
 - **Fixed on the way:** a stand-in's list of 500 requests took 26 s; now about 0.5 s. A stand-in for the owner could have taken an earlier step and left nobody for the owner's; now they take only the owner's own step.
 - **Checked (2 Jan 2027, with `main` merged in):** lint, build, all 571 site tests, phone app types and its 11 tests, ten browser checks (approvals, finance, accounting, notices, Super Admin, WAEC, pages), and 032 applied, undone and applied again on a Neon copy. School Box 115 of 118 (3 window tests skipped) before `main` was merged in.
 - **Not checked:** the phone app on a phone; the app itself running against Neon at 032; the daily job on the live site (it needs `CRON_SECRET`, which isn't set).
 - **Fixed in the checks:** the WAEC data test failed on Windows line endings; the Super Admin browser check picked a menu group instead of the "On" switch. **Not fixed:** `scripts/e2e-waec.mjs` passes every step but its program doesn't close by itself on Windows.
-- **Exact next step:** the owner reviews the pull request. Then, each with the owner's yes: back up production and apply 032 (an old Neon branch must go first), then merge.
+- **Exact next step:** after the merge, check the live site. The owner checks that Super Admin's Health page shows version 32 and sets `CRON_SECRET` on the website for automatic reminders.
 - **Open questions:** none for this phase.
 
 ## Before that: public pages carry their own text (2 Jan 2027)

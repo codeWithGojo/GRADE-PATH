@@ -30,7 +30,7 @@ database; page: the Approval Centre (`approvals-ui.js`). With nothing set, every
 - A reminder run stops after about 20 seconds and leaves the rest for the next day.
 
 ## Putting it live
-Apply migration 032 **before** the new code: the new code reads its columns. The earlier code works with it applied. Steps and rehearsal results: `docs/RELEASE_032.md`.
+Migration 032 is in production since 2 Jan 2027. Anywhere else, apply it **before** the new code: the new code reads its columns. The earlier code works with it applied. Steps and rehearsal results: `docs/RELEASE_032.md`.
 The undo (`032_approval_timing.down.sql`) keeps every request and approval, and removes stand-ins, deadlines and who was stood in for.
 
 ## Tests

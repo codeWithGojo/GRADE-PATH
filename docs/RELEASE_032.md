@@ -1,10 +1,10 @@
 # Releasing migration 032 (stand-ins, deadlines, reminders and reports for approvals)
 
-**Not in production.** It adds two tables and five columns, replaces three functions, and changes no existing row. Guide: `docs/APPROVAL_TIMING.md`.
+**In production since 2 Jan 2027.** It adds two tables and five columns, replaces three functions, and changes no existing row. Guide: `docs/APPROVAL_TIMING.md`.
 
 1. **Rehearse on a Neon copy. Done 2 Jan 2027**, results below.
 2. WAEC practice first. **Done 2 Jan 2027:** its migration 031 is in production and pull request 35 is merged. This branch carries the same two 031 files, because the runner refuses gaps. Next: bring `main` into this branch and test again.
-3. Back up and apply, with the owner's yes. The project is at its 10-branch limit, so an old branch must go first, chosen by the owner.
+3. Back up and apply. **Done 2 Jan 2027, with the owner's yes:** the old backup `pre-026-20261224` was deleted to make room, and `pre-032-20270102` (`br-silent-shadow-bgd2jkaq`) was made and matched production in every row of all 160 tables. 032 then went in as one transaction, MD5 checked. All 11 fingerprints match the rehearsal and no existing row changed.
 4. Merge and deploy, with the owner's yes. The code needs 032, so the database goes first; the older code works with 032 applied. Super Admin's Health page should then show 32.
 5. Set `CRON_SECRET` on the website, or automatic reminders don't run.
 
@@ -23,5 +23,5 @@ On `rehearse-014-015-20261223` (`br-fancy-water-bgwn5q47`), because no new copy 
   the asker, moving a due date, and deciding after it ended. The other school saw nothing.
 - **Undo:** with a half-approved request, it kept the request and its approval, and the right person finished it. On the clean copy it put back all 11 fingerprints at 031. 032 then applied again, and all 11 match.
 - **Left behind:** no rows or helper items. The copy was at 030 and is now at 031, like production.
-- **Production afterwards:** version 31, the same 11 fingerprints, 2 accounts, no schools.
+- **Production after the rehearsal:** version 31, the same 11 fingerprints, 2 accounts, no schools.
 - **Not checked:** the app itself running against the copy, and speed on Neon.
