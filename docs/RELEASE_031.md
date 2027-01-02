@@ -1,6 +1,6 @@
 # Releasing migration 031 (WAEC practice)
 
-**In production since 2 Jan 2027; the code is not merged yet.** It adds five tables (`waec_questions`, `waec_question_versions`, `waec_attempts`, `waec_marks`, `waec_flags`) and changes nothing that exists.
+**In production since 2 Jan 2027, with its code (pull request 35).** It adds five tables (`waec_questions`, `waec_question_versions`, `waec_attempts`, `waec_marks`, `waec_flags`) and changes nothing that exists.
 
 1. **Rehearse on a Neon copy. Done 2 Jan 2027**, results below.
 2. **Back up and apply. Done 2 Jan 2027**, results below. Backup: `pre-031-20270102` (`br-fragrant-bird-bgb5w2pc`). `rehearse-010-013-20261223` was deleted at the owner's request to make room; it held 2 accounts and no schools, at version 13.
@@ -15,7 +15,8 @@
 - Afterwards: version 31, 2 accounts, the five new tables empty. The app's own login reads them.
 - The live site, still on the old code: home, `/practice`, `/jamb-cbt`, `/account`, `/api/status` and `/api/announcements` answer 200 in under 2 seconds; a made-up sign-in is refused normally.
 - Just before the update, pages timed out from the owner's PC, and so did vercel.com. From outside they loaded, so it was the connection, not the site.
-- Not checked: a real sign-in. Until the merge, Super Admin's Health page expects 30 and the database is at 31.
+- After the merge (`main` @ `9967a08`), on the live site: `/waec-practice` opens and lists 64 subjects, `/api/waec/bank` reads the new tables and is empty, papers need a sign-in, search opens the right note, and WAEC opens offline from the second visit (on the first, the page asks the student to connect once).
+- Not checked: a real sign-in, and Super Admin's Health page, which should now show 31.
 
 ## Rehearsal results (2 Jan 2027)
 
