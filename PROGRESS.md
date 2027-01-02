@@ -7,9 +7,9 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Done:** money approvals only. Server, database rules, Approval Centre, phone app text, notices and daily job: `docs/APPROVAL_TIMING.md`.
 - **Number:** was 031, now 032: WAEC's 031 went into production first (2 Jan 2027). This branch carries exact copies of WAEC's two 031 files, because the runner refuses gaps.
 - **Fixed on the way:** a stand-in's list of 500 requests took 26 s; now about 0.5 s. A stand-in for the owner could have taken an earlier step and left nobody for the owner's; now they take only the owner's own step.
-- **Checked:** lint, build, site 515 tests (512 in the full run; the other 3 were fixed and passed when their files were rerun), School Box 115 of 118 (3 window tests skipped, none failed), seven approval, finance, accounting and notice browser checks, 032 applied, undone and applied again in a local database with the same result. The live version's approval and finance tests also passed with this update applied, before it was renumbered.
+- **Checked:** lint, build, all 515 site tests in one full run after renumbering, School Box 115 of 118 (3 window tests skipped, none failed), seven approval, finance, accounting and notice browser checks, 032 applied, undone and applied again in a local database with the same result. The live version's approval and finance tests also passed with this update applied, before it was renumbered.
 - **Not checked:** the phone app on a phone; the app itself running against Neon at 032; the daily job on the live site (it needs `CRON_SECRET`, which isn't set).
-- **Exact next step:** pull request 35 (WAEC) was merged on 2 Jan 2027, with the same two 031 files. Merge `main` into this branch (`PROGRESS.md` and `STATUS.md` will conflict), test again and, with the owner's yes, open a pull request. 032 goes to production before the code.
+- **Exact next step:** pull request 35 (WAEC) was merged on 2 Jan 2027, with the same two 031 files. Merge `main` into this branch (`PROGRESS.md`, `STATUS.md`, `server/admin-office.mjs` and `test/migration-owner.test.mjs` will conflict: keep version 32), test again and, with the owner's yes, open a pull request. 032 goes to production before the code.
 - **Open questions:** none for this phase.
 
 ## Before that: approval limits (27 Dec 2026)
