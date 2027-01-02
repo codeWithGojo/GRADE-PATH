@@ -7,7 +7,7 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Done:** money approvals only. Server, database rules, Approval Centre, phone app text, notices and daily job: `docs/APPROVAL_TIMING.md`.
 - **Number:** `feat/phase-46-waec` also has a 031; whichever merges second must renumber.
 - **Fixed on the way:** a stand-in's list of 500 requests took 26 s; now about 0.5 s. A stand-in for the owner could have taken an earlier step and left nobody for the owner's; now they take only the owner's own step.
-- **Checked:** @@CHECKED@@
+- **Checked:** lint, build, site 515 tests (512 in the full run; the other 3 were fixed and passed when their files were rerun), School Box 115 of 118 (3 window tests skipped, none failed), seven approval, finance, accounting and notice browser checks, 031 applied, undone and applied again in a local database with the same result. The live version's approval and finance tests also pass with 031 applied.
 - **Not checked:** the phone app on a phone; 031 on Neon; the daily job on the live site (it needs `CRON_SECRET`, which isn't set).
 - **Exact next step:** with the owner's yes, rehearse 031 on a Neon copy (apply, undo, apply again), then a pull request. 031 goes to production before the code does.
 - **Open questions:** none for this phase.
