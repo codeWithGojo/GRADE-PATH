@@ -3,7 +3,7 @@
 **Not in production.** It adds two tables and five columns, replaces three functions, and changes no existing row. Guide: `docs/APPROVAL_TIMING.md`.
 
 1. **Rehearse on a Neon copy. Done 2 Jan 2027**, results below.
-2. Merge WAEC practice first (pull request 35). Production has had its migration 031 since 2 Jan 2027. This branch carries exact copies of WAEC's two 031 files, because the runner refuses gaps.
+2. WAEC practice first. **Done 2 Jan 2027:** its migration 031 is in production and pull request 35 is merged. This branch carries the same two 031 files, because the runner refuses gaps. Next: bring `main` into this branch and test again.
 3. Back up and apply, with the owner's yes. The project is at its 10-branch limit, so an old branch must go first, chosen by the owner.
 4. Merge and deploy, with the owner's yes. The code needs 032, so the database goes first; the older code works with 032 applied. Super Admin's Health page should then show 32.
 5. Set `CRON_SECRET` on the website, or automatic reminders don't run.
