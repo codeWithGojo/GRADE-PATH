@@ -17,6 +17,8 @@
     if (!old && saved().length >= 400) throw new Error("Your saved library is full (400 items). Remove something first.");
     const before = state.saved;
     state.saved = old ? before.map(x => x.id === old.id ? clean : x) : [clean, ...before];
+    /* The whole workspace must fit the account backup (3.5 MB), so the library takes at most 1.5 MB of it. */
+    if (JSON.stringify(state.saved).length > 1_500_000) { state.saved = before; throw new Error("Your saved library is full. Remove something first."); }
     if (!GP.commit()) { state.saved = before; throw new Error("This browser couldn't save it. Free some space, or download a backup in Settings."); }
     return clean;
   }
