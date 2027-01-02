@@ -7,7 +7,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 
 | Item | Status | Where |
 |---|---|---|
-| Windows apps 0.3.12: the new study tools, and pages that no longer stay on "Loading…" | Released 2 Jan 2027 (0.3.12); branch `feat/phase-51-windows-0.3.12` not merged, so the website lacks the two page fixes | `PROGRESS.md` |
+| Windows apps 0.3.12: the new study tools, and pages that no longer stay on "Loading…" | Released 2 Jan 2027 (0.3.12), merged to `main` (pull request 42) and live on the website | `PROGRESS.md` |
 | Phase 51: stand-ins, deadlines, reminders and reports for money approvals (migration 032) | Built and tested on `feat/phase-51-approval-timing`; pull request 40; migration 032 in production since 2 Jan 2027 | `docs/APPROVAL_TIMING.md` |
 | Phase 52: Android app 1.1.0, slide to pay for Plus and an Updates page | Built and tested in a browser on `feat/phase-52-app-pay-updates`; not merged or released; needs Paystack test keys | `docs/MOBILE_APP.md` |
 | Phase 47: academic intelligence: JAMB Challenge Mode, course notes and roadmap, solver, diagrams, illustrations, past-question analysis, saved items, search | Merged (pull request 36) and live since 2 Jan 2027; no database change; AI parts wait for the key | `PROGRESS.md` |
