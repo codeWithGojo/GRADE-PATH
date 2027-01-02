@@ -103,7 +103,7 @@ try {
   await page.getByLabel("Reason").fill("Testing"); await page.getByRole("button", { name: "Suspend", exact: true }).click(); await page.getByRole("button", { name: "Give back" }).waitFor(); await settled(page); await page.getByRole("button", { name: "Give back" }).click(); await page.getByRole("button", { name: "Suspend", exact: true }).waitFor(); step("an account is suspended and given back");
   await visit(page, "Plans and income"); await page.getByRole("tab", { name: "Plans" }).click(); await settled(page); const plan = page.locator("details", { hasText: "Modules this plan includes" }).first(); await plan.locator("summary").first().click(); await plan.getByLabel("Timetable").uncheck(); await plan.getByRole("button", { name: "Save modules" }).click(); await settled(page); await shot(page, "admin-plans"); step("a plan leaves out a module");
   for (const name of ["Overview", "Schools", "CBT centres", "Health", "Activity", "Settings"]) { await visit(page, name); await shot(page, "admin-" + name.toLowerCase().replace(/ /g, "-")); }
-  await page.getByLabel("On").first().uncheck(); await page.getByText("Check new schools first is off.").waitFor(); step("every page opens, and a setting is changed");
+  await page.locator("#view").getByLabel("On", { exact: true }).first().uncheck(); await page.getByText("Check new schools first is off.").waitFor(); step("every page opens, and a setting is changed");
 
   // Made-up people in this throwaway database, spread over the year, so the growth page has something to draw.
   await pg.exec("RESET ROLE");

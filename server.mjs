@@ -275,11 +275,14 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       return;
     }
 
-    /* Once a day, from the "crons" in vercel.json: reminders for school, organisation and centre plans that are ending. Each goes out once. */
+    /* Once a day, from the "crons" in vercel.json: reminders for plans that are ending and for money approvals that are due or late. Each goes out once. */
     if (pathname === "/api/jobs/daily" && method === "GET") {
       const sent = /^Bearer (.{1,300})$/.exec(request.headers.authorization || "")?.[1] || "";
       if (!config.jobSecret || !timingSafeEqual(Buffer.from(digest(sent), "hex"), Buffer.from(digest(config.jobSecret), "hex"))) throw new AppError(404, "Page not found.");
-      json(response, 200, { reminders: plans ? (await plans.remind()).sent : 0 });
+      // One kind failing never stops the other; the job then says so, and tries again tomorrow.
+      const [ending, due] = await Promise.allSettled([plans ? plans.remind() : { sent: 0 }, features ? features.services.notices.remindDue() : { sent: 0 }]);
+      for (const r of [ending, due]) if (r.status === "rejected") console.error("Daily reminders failed:", r.reason?.message);
+      json(response, [ending, due].some(r => r.status === "rejected") ? 500 : 200, { reminders: ending.value?.sent ?? null, approvals: due.value?.sent ?? null });
       return;
     }
 

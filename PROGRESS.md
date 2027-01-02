@@ -2,7 +2,18 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: public pages carry their own text (2 Jan 2027)
+## Latest checkpoint: stand-ins, deadlines, reminders and reports for approvals (2 Jan 2027)
+- **Branch:** `feat/phase-51-approval-timing`, cut from `16bb197` (`main` plus one notes commit), in `.claude/worktrees/audit`. `main` @ `3022732` merged in. Pull request 40 opened 2 Jan 2027; the owner said to merge it once checks pass. Migration 032 is **in production** since 2 Jan 2027, after a rehearsal and the backup `pre-032-20270102` (`docs/RELEASE_032.md`).
+- **Done:** money approvals only. Server, database rules, Approval Centre, phone app text, notices and daily job: `docs/APPROVAL_TIMING.md`.
+- **Number:** was 031, now 032: WAEC's 031 went into production first (2 Jan 2027). This branch carries exact copies of WAEC's two 031 files, because the runner refuses gaps.
+- **Fixed on the way:** a stand-in's list of 500 requests took 26 s; now about 0.5 s. A stand-in for the owner could have taken an earlier step and left nobody for the owner's; now they take only the owner's own step.
+- **Checked (2 Jan 2027, with `main` merged in):** lint, build, all 572 site tests, phone app types and its 11 tests, ten browser checks (approvals, finance, accounting, notices, Super Admin, WAEC, pages), and 032 applied, undone and applied again on a Neon copy. School Box 115 of 118 (3 window tests skipped) before `main` was merged in.
+- **Not checked:** the phone app on a phone; the app itself running against Neon at 032; the daily job on the live site (it needs `CRON_SECRET`, which isn't set).
+- **Fixed in the checks:** the WAEC data test failed on Windows line endings; the Super Admin browser check picked a menu group instead of the "On" switch. **Not fixed:** `scripts/e2e-waec.mjs` passes every step but its program doesn't close by itself on Windows.
+- **Exact next step:** after the merge, check the live site. The owner checks that Super Admin's Health page shows version 32 and sets `CRON_SECRET` on the website for automatic reminders.
+- **Open questions:** none for this phase.
+
+## Before that: public pages carry their own text (2 Jan 2027)
 - **Branch:** `feat/phase-53-page-content`, cut from `main` @ `ae99f2c`, in `.claude/worktrees/seo`. Pushed for a pull request and merged with the owner's yes. No database change.
 - **Why:** every public page sent nearly the same HTML: the whole app, with only the head and the open section different, and the content drawn later by scripts. That is a likely reason for poor indexing. Google's own reasons in Search Console haven't been read yet.
 - **Done:** `scripts/page-content.mjs` writes each public page's text and links to related pages at the end of its own section, from the app's own records (stories, formulas, notes, courses, questions). Visitors see the same text. Private pages and School Box get none. A new public page needs an entry in `RELATED` there, and in `content` unless index.html already holds its text.
@@ -42,13 +53,13 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Open questions:** who will check the course notes? Which universities and faculties come next? When is the AI key set?
 
 ## Before that: approval limits (27 Dec 2026)
-- **Branch:** `feat/phase-45-approval-limits`, cut from `main` @ `c11ffc0`, in `.claude/worktrees/audit`. Pull request opened 27 Dec 2026; not merged or deployed. Migration 030 is **in production** since 27 Dec 2026, after a rehearsal and the backup `pre-030-20261227` (`docs/RELEASE_030.md`).
+- **Branch:** `feat/phase-45-approval-limits`, cut from `main` @ `c11ffc0`, in `.claude/worktrees/audit`. Pull request 34 **merged and live 27 Dec 2026** (`bbec455`). Migration 030 is **in production** since 27 Dec 2026, after a rehearsal and the backup `pre-030-20261227` (`docs/RELEASE_030.md`).
 - **Done:** which role approves how much, by kind and campus, with up to four steps; requests split into pieces count together. Server, School Box online pages, phone app and notices: `docs/APPROVAL_LIMITS.md`.
 - **Number:** 030, not 031 as older notes say: the runner refuses gaps. `feat/phase-27-nigeria-discovered` must renumber its 030 when it merges.
 - **Fixed on the way:** the list took 4.5 s with 500 limited requests waiting; now 0.1 s.
 - **Checked:** lint, build, site 501 of 501, School Box 115 of 118 (3 window tests skipped, none failed), both approval pages in Chromium.
 - **Not checked:** the phone app's changes (its packages aren't installed here; the type check finds nothing in the changed files), the app running against Neon at 030.
-- **Exact next step:** with the owner's yes, merge pull request 34, then check the live sites and that Super Admin shows version 30 (`docs/RELEASE_030.md`, step 3). After that: stand-ins, deadlines, reminders and reports.
+- **Exact next step:** the owner opens Super Admin and checks Health shows version 30 (it is behind a Vercel sign-in).
 - **Open questions:** none for this phase.
 
 ## Before that: mobile offline test fixed (27 Dec 2026)

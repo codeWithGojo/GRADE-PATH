@@ -24,7 +24,7 @@ test("every WAEC subject has a syllabus, topics with subtopics, and papers whose
 });
 
 test("the copy the servers use is up to date, and packs hold unchecked facts only when drafts are on", async () => {
-  assert.equal(await readFile(new URL("../server/waec-data.json", import.meta.url), "utf8"), JSON.stringify(buildData()) + "\n", "run node scripts/waec/pack.mjs");
+  assert.equal(await readFile(new URL("../server/waec-data.json", import.meta.url), "utf8").then(s => s.replace(/\r\n/g, "\n")), JSON.stringify(buildData()) + "\n", "run node scripts/waec/pack.mjs");
   const shut = packFile("biology"), open = packFile("biology", { drafts: true });
   assert.equal(shut.facts.length, 0); assert.equal(shut.drafts, false); assert.ok(open.facts.length > 20); assert.equal(packFile("nothing"), null);
   assert.ok(packFile("index").subjects.every(s => s.ready === false)); assert.ok(packFile("index", { drafts: true }).subjects.filter(s => s.ready).length > 50);
