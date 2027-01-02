@@ -1,12 +1,21 @@
 # Releasing migration 031 (WAEC practice)
 
-**Rehearsed, not in production.** It adds five tables (`waec_questions`, `waec_question_versions`, `waec_attempts`, `waec_marks`, `waec_flags`) and changes nothing that exists.
+**In production since 2 Jan 2027; the code is not merged yet.** It adds five tables (`waec_questions`, `waec_question_versions`, `waec_attempts`, `waec_marks`, `waec_flags`) and changes nothing that exists.
 
 1. **Rehearse on a Neon copy. Done 2 Jan 2027**, results below.
-2. Back up production, then apply, with the owner's yes. The Neon project is at its limit of 10 branches, so a backup branch needs an old one removed first (the owner's choice).
-3. Merge and deploy the code (pull request 35), which expects version 31. Check `/api/health` and that Super Admin shows 31.
+2. **Back up and apply. Done 2 Jan 2027**, results below. Backup: `pre-031-20270102` (`br-fragrant-bird-bgb5w2pc`). `rehearse-010-013-20261223` was deleted at the owner's request to make room; it held 2 accounts and no schools, at version 13.
+3. Merge and deploy the code (pull request 35), which expects version 31. Check that Super Admin's Health page shows 31 and that `/waec-practice` opens.
 
 **Undo:** `031_waec.down.sql`, after putting the older code back. It deletes every WAEC question, saved paper, mark and report. Nothing else is touched.
+
+## Production (2 Jan 2027)
+
+- The backup matched production in all 154 tables before the update.
+- Applied in one transaction that would have cancelled itself unless the script's MD5, the version, all 8 fingerprints at 030 and at 031, and every older row were as expected. They were.
+- Afterwards: version 31, 2 accounts, the five new tables empty. The app's own login reads them.
+- The live site, still on the old code: home, `/practice`, `/jamb-cbt`, `/account`, `/api/status` and `/api/announcements` answer 200 in under 2 seconds; a made-up sign-in is refused normally.
+- Just before the update, pages timed out from the owner's PC, and so did vercel.com. From outside they loaded, so it was the connection, not the site.
+- Not checked: a real sign-in. Until the merge, Super Admin's Health page expects 30 and the database is at 31.
 
 ## Rehearsal results (2 Jan 2027)
 

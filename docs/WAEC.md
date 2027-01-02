@@ -50,7 +50,7 @@ AI marking and writing use the Study Pal's daily allowance, plus an hourly limit
 
 ## Switching it on
 
-1. Apply migration 031 to production (needs the owner's yes). Until then the page works, papers stay on the device, and the bank is empty.
+1. Merge and deploy the code. Migration 031 is already in production (2 Jan 2027, `docs/RELEASE_031.md`).
 2. Super Admin → WAEC questions → make, read, approve and publish.
 3. Optional: `OPENAI_API_KEY` for AI marking and writing (paid), `GRADEPATH_WAEC_DRAFTS=on` for unchecked practice.
 
