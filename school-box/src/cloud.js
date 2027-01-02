@@ -39,11 +39,11 @@ export function createCloudSync({ service, fetch = globalThis.fetch, clock = () 
     return state.secretProtected ? unprotect(state.secret) : state.secret;
   };
 
-  async function request(url, { method = "GET", body, secret } = {}) {
+  async function request(url, { method = "GET", body, secret, wait = 30_000 } = {}) {
     let response, data;
     try {
       response = await fetch(url, {
-        method, signal: AbortSignal.timeout(30_000),
+        method, signal: AbortSignal.timeout(wait),
         headers: { ...(body ? { "content-type": "application/json" } : {}), ...(secret ? { authorization: "Device " + secret } : {}) },
         body: body ? JSON.stringify(body) : undefined
       });
@@ -170,7 +170,7 @@ export function createCloudSync({ service, fetch = globalThis.fetch, clock = () 
   async function tutor(prepared) {
     const state = read(), secret = secretOf(state);
     if (!secret || state.revoked) throw new Error("Link this box to GradePath first.");
-    return request(state.url + "/api/device/tutor", { method: "POST", secret, body: prepared });
+    return request(state.url + "/api/device/tutor", { method: "POST", secret, body: prepared, wait: 70_000 }); // a full worked solution can take a minute
   }
 
   /* Hands over the new students' login cards once (for printing) and forgets them. */

@@ -6,12 +6,12 @@ import { settings } from "../server/config.mjs";
 import { createTenancy } from "../server/tenancy.mjs";
 import { migratedDatabase, addUser } from "./helpers/pglite.mjs";
 
-let server, base, pg, asked = 0;
+let server, base, pg, asked = 0, sent = "", said = { answer: "Hello", source_ids: [], questions: [] };
 before(async () => {
   const database = await migratedDatabase(); pg = database.pg;
   const config = settings({ OPENAI_API_KEY: "test-key", AI_BOX_LIMIT: "2" });
   config.database = ":memory:";
-  const fetcher = async () => { asked += 1; return { ok: true, status: 200, json: async () => ({ status: "completed", output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify({ answer: "Hello", source_ids: [], questions: [] }) }] }] }) }; };
+  const fetcher = async (url, options) => { asked += 1; sent = options.body; return { ok: true, status: 200, json: async () => ({ status: "completed", output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(said) }] }] }) }; };
   ({ server } = createApp(config, fetcher, { tenancy: createTenancy(database.db) }));
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
   base = "http://127.0.0.1:" + server.address().port;
@@ -36,7 +36,11 @@ test("a linked box gets answers up to its daily limit; anyone else is refused", 
   assert.equal((await call("/api/device/tutor", { mode: "explain", question: "" }, secret)).status, 400);
   assert.equal(asked, 0);
   assert.equal((await call("/api/device/tutor", question, secret)).data.answer, "Hello");
-  assert.equal((await call("/api/device/tutor", question, secret)).status, 200);
+  said = { ...said, result: { read: "3x = 9", unclear: "", steps: [{ do: "Divide by 3", math: "x = 3", why: "", simple: "" }], final: "x = 3", check: "", other: "", formulas: [], mistakes: [], similar: [] } };
+  const image = "data:image/png;base64," + Buffer.concat([Buffer.from("89504e470d0a1a0a", "hex"), Buffer.alloc(150_000)]).toString("base64");
+  const worked = await call("/api/device/tutor", { mode: "solve", question: "Solve the picture", image }, secret);
+  assert.deepEqual([worked.status, worked.data.result?.final], [200, "x = 3"]);
+  assert.ok(sent.includes(image), "the photo reaches the AI");
   assert.equal((await call("/api/device/tutor", question, secret)).status, 429);
   assert.equal(asked, 2);
 });
