@@ -18,7 +18,7 @@ const RULES = {
   finance_refund_too_big: "That's more than is left of this payment.",
   finance_invoice_cancelled: "This invoice was cancelled.",
   finance_discount_too_big: "The discount is more than the bill.",
-  finance_same_person: "You approved an earlier step, so someone else has to approve this one.",
+  finance_same_person: "You, or someone standing in for you, approved an earlier step, so someone else has to approve this one.",
   finance_more_steps: "Someone else still has to approve this after you. Refresh.",
   finance_last_step: "This is now the last step. Refresh and approve it again.",
   finance_already_decided: "Someone has already decided on this. Refresh.",
@@ -34,7 +34,7 @@ const kept = (work, options = {}) => guarded(work, { rules: RULES, missing: "Som
 
 export function createFinanceOffice(kit, { salariesPaid = async () => null } = {}) {
   const { now, newId } = kit, run = kit.withPermission;
-  const LIST = sql`SELECT r.*, r.paid_on::text AS paid_day, k.name AS campus, ${NAME(sql`r.requested_by`)} AS asker, ${NAME(sql`r.decided_by`)} AS decider, s.full_name, c.name AS category, v.name AS vendor,
+  const LIST = sql`SELECT r.*, r.paid_on::text AS paid_day, r.due_on::text AS due_day, ${NAME(sql`r.decided_for`)} AS decider_for, k.name AS campus, ${NAME(sql`r.requested_by`)} AS asker, ${NAME(sql`r.decided_by`)} AS decider, s.full_name, c.name AS category, v.name AS vendor,
       i.number AS invoice, p.receipt_number AS receipt, o.receipt_number AS income_receipt, x.number AS expense_number
     FROM gradepath.finance_requests r JOIN gradepath.campuses k ON k.id = r.campus_id LEFT JOIN gradepath.students s ON s.id = r.student_id LEFT JOIN gradepath.finance_categories c ON c.id = r.category_id
       LEFT JOIN gradepath.vendors v ON v.id = r.vendor_id LEFT JOIN gradepath.invoices i ON i.id = r.invoice_id LEFT JOIN gradepath.fee_payments p ON p.id = r.payment_id
@@ -42,23 +42,26 @@ export function createFinanceOffice(kit, { salariesPaid = async () => null } = {
   /* Adds whose turn it is and who approved so far. Hundreds may wait at the same step, so each step at each campus is asked about once. */
   async function withSteps(tx, list) {
     const limited = list.filter(r => r.steps.length); if (!limited.length) return list.map(r => ({ ...r, my_step: true }));
-    const key = r => JSON.stringify([r.steps, r.step, r.campus_id]), turns = new Map(limited.filter(r => r.status === "pending").map(r => [key(r), r])), signed = Map.groupBy(await rows(tx, sql`SELECT a.request_id, a.decided_by AS by, ${NAME(sql`a.decided_by`)} AS name, a.step, a.decided_at AS at
+    const key = r => JSON.stringify([r.steps, r.step, r.campus_id]), turns = new Map(limited.filter(r => r.status === "pending").map(r => [key(r), r])), signed = Map.groupBy(await rows(tx, sql`SELECT a.request_id, a.decided_by AS by, ${NAME(sql`a.decided_by`)} AS name, a.standing_for AS for_id, ${NAME(sql`a.standing_for`)} AS for_name, a.step, a.decided_at AS at
       FROM gradepath.finance_approvals a WHERE a.request_id IN (${inList(limited.map(r => r.id))}) ORDER BY a.step`), a => a.request_id);
     for (const [k, r] of turns) turns.set(k, await one(tx, sql`SELECT gradepath.may_take_step(${JSON.stringify(r.steps)}::jsonb, ${r.step}::int, ${r.campus_id}) AS my_step, gradepath.step_after(${JSON.stringify(r.steps)}::jsonb, ${r.step}::int) AS next_step`));
-    return list.map(r => r.steps.length ? { ...r, ...(r.status === "pending" && turns.get(key(r))), approvals: signed.get(r.id) } : { ...r, my_step: true });
+    // Somebody else's turn that this person may take today. Most people stand in for nobody, and then nothing more is asked.
+    const others = limited.filter(r => r.status === "pending" && !turns.get(key(r)).my_step), standing = others.length && await one(tx, sql`SELECT 1 FROM gradepath.approval_standins s WHERE s.standin_id = gradepath.tenant_user() AND s.ended_at IS NULL AND gradepath.school_today() BETWEEN s.starts_on AND s.ends_on LIMIT 1`);
+    const places = new Map(standing ? (await rows(tx, sql`SELECT x.id, ${NAME(sql`x.uid`)} AS name FROM (SELECT r.id, gradepath.standin_for(r) AS uid FROM gradepath.finance_requests r WHERE r.id IN (${inList(others.map(r => r.id))})) x WHERE x.uid IS NOT NULL`)).map(x => [x.id, x.name || "a colleague"]) : []);
+    return list.map(r => r.steps.length ? { ...r, ...(r.status === "pending" && turns.get(key(r))), ...(places.has(r.id) && { my_step: true, place: places.get(r.id) }), approvals: signed.get(r.id) } : { ...r, my_step: true });
   }
   const shape = (r, user, access) => {
-    const at = key => access.covers(key, r.campus_id, null), pending = r.status === "pending", mine = r.requested_by === user.id, steps = r.steps, approved = r.approvals || [], before = approved.some(a => a.by === user.id);
+    const at = key => access.covers(key, r.campus_id, null), pending = r.status === "pending", mine = r.requested_by === user.id, steps = r.steps, approved = r.approvals || [], before = approved.some(a => a.by === user.id || a.for_id === user.id), may = pending && !mine && at("finance.approve") && r.my_step && !before;
     const why = !pending || !at("finance.approve") ? "" : mine ? RULES.finance_requests_two_people : before ? RULES.finance_same_person : !r.my_step ? "Your role doesn't approve this amount." : "";
     return { id: r.id, number: r.number, kind: r.kind, title: r.title, reason: r.reason, amount: num(r.amount_kobo), percent: r.percent, status: r.status, campus: r.campus,
       student: r.full_name || "", category: r.category || "", vendor: r.vendor || "", about: r.receipt || r.income_receipt || r.expense_number || r.invoice || "",
-      askedBy: r.asker || "A former member of staff", askedAt: num(r.requested_at), decidedBy: r.decided_at ? r.decider || "A former member of staff" : "", decidedAt: num(r.decided_at), note: r.decision_note,
+      askedBy: r.asker || "A former member of staff", askedAt: num(r.requested_at), decidedBy: r.decided_at ? r.decider || "A former member of staff" : "", decidedFor: r.decider_for || "", dueOn: pending ? r.due_day : null, late: pending && Boolean(r.due_day) && r.due_day < lagosDay(now()), standingFor: may && r.place || "", decidedAt: num(r.decided_at), note: r.decision_note,
       paidOn: r.paid_day, method: r.method, reference: r.reference, paid: r.kind === "refund" ? r.status === "approved" : Boolean(r.paid_at), reversed: Boolean(r.reversed_at), ended: Boolean(r.ended_at),
       step: r.step, steps: steps.map(s => s.name), waitingFor: pending && steps.length ? steps[r.step].name : "", last: !steps.length || r.next_step >= steps.length,
-      approvals: approved.map(a => ({ by: a.name || "A former member of staff", as: steps[a.step].name, at: num(a.at) })),
+      approvals: approved.map(a => ({ by: a.name || "A former member of staff", for: a.for_name || "", as: steps[a.step].name, at: num(a.at) })),
       // Which other requests counted is for people who may see those requests, not for everyone who asks for something.
       together: r.counted_kobo ? at("finance.approve") || at("finance.view") || at("finance.report") ? { amount: num(r.counted_kobo), requests: r.counted_with } : { amount: null, requests: [] } : null,
-      can: { approve: pending && !mine && at("finance.approve") && r.my_step && !before, why, cancel: pending && mine,
+      can: { approve: may, why, cancel: pending && mine, remind: pending && mine,
         pay: r.kind === "expense" && r.status === "approved" && !r.paid_at && at("finance.expense"), end: r.kind === "scholarship" && r.status === "approved" && !r.ended_at && (at("finance.invoice") || at("finance.approve")),
         reverse: r.kind === "expense" && Boolean(r.paid_at) && !r.reversed_at && at("finance.reverse") } };
   };
@@ -127,12 +130,12 @@ export function createFinanceOffice(kit, { salariesPaid = async () => null } = {
     const status = { approve: "approved", reject: "rejected" }[input.decision], note = clean(input.note, 400);
     if (!status) throw new AppError(400, "Choose approve or reject.");
     if (status === "rejected" && note.length < 3) throw new AppError(400, "Say why you are rejecting it.");
-    const r = await needRequest(tx, id), { can, last } = shape(r, user, access);
+    const r = await needRequest(tx, id), { can, last, standingFor } = shape(r, user, access);
     if (r.status !== "pending") throw new AppError(409, RULES.finance_already_decided);
     // The page says which step the person was looking at, so an approval never counts for a step they didn't see.
     if (input.step !== undefined && Number(input.step) !== r.step) throw new AppError(409, RULES.finance_already_decided);
     if (!can.approve) throw new AppError(403, can.why || "This is for someone else to approve.");
-    const facts = { number: r.number, title: r.title, ...(r.amount_kobo && { amount: num(r.amount_kobo) }) };
+    const facts = { number: r.number, title: r.title, ...(r.amount_kobo && { amount: num(r.amount_kobo) }), ...(standingFor && { standingFor }) };
     if (status === "approved" && !last) {
       await tx.execute(sql`INSERT INTO gradepath.finance_approvals(id, school_id, request_id, step, note, decided_by, decided_at) VALUES (${newId()}, ${schoolId}, ${r.id}, ${r.step}, ${note}, ${user.id}, ${now()})`);
       await kit.audit(tx, schoolId, user, r.kind + ".approve_step", r.id, { ...facts, step: r.steps[r.step].name });
