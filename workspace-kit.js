@@ -137,7 +137,7 @@
   const SHAPES = { head: [1, 2], stats: [4, 2], table: [7, 4], list: [5, 2], form: [4, 2], cards: [3, 3], chart: [1, 12], button: [1, 1] };
   const skeleton = (...shapes) => h("div", { className: "sk ws-skeleton", "aria-hidden": "true" }, (shapes.length ? shapes : ["head", "table"]).map(name => h("div", { className: "sk-" + name }, name === "head" || name === "button" ? Array.from({ length: SHAPES[name][1] }, () => h("i")) : Array.from({ length: SHAPES[name][0] }, () => h("span", {}, Array.from({ length: SHAPES[name][1] }, () => h("i")))))));
   /* Draws it only if the wait is long enough to notice, so quick pages don't flash. Returns a way to call it off. */
-  function waiting(host, ...shapes) { const timer = setTimeout(() => host.replaceChildren(skeleton(...shapes)), 150); return () => clearTimeout(timer); }
+  function waiting(host, ...shapes) { const was = [...host.childNodes], timer = setTimeout(() => { if (was.length === host.childNodes.length && was.every((node, i) => node === host.childNodes[i])) host.replaceChildren(skeleton(...shapes)); }, 150); /* never over what has been drawn since */ return () => clearTimeout(timer); }
 
   /* Sorting a list by a column: numbers, money and dates by value, the rest as words. */
   function sorter(body, th, at) {

@@ -67,10 +67,10 @@
 
   async function start() {
     restore();
-    Kit.waiting(host, "button", "head", "list");
+    const calm = Kit.waiting(host, "button", "head", "list");
     try { take(await load("index")); } catch (error) { host.replaceChildren(problem(error, start)); return; }
     if (!listed().some(s => s.slug === state.subject)) state.subject = university() && courses.length ? courses[0].slug : index.some(s => s.slug === "use-of-english") ? "use-of-english" : index[0].slug;
-    openSubject(state.subject);
+    await openSubject(state.subject); calm();
   }
 
   async function openSubject(slug, topicId = "") {
