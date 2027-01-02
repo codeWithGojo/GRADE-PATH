@@ -1,6 +1,6 @@
 # Stand-ins, deadlines, reminders and reports for money approvals
 
-What happens when the person whose turn it is is away or slow. Migration 031, on top of approval limits (`docs/APPROVAL_LIMITS.md`). Rules: `server/approval-timing.mjs`, `server/notices.mjs` and the
+What happens when the person whose turn it is is away or slow. Migration 032, on top of approval limits (`docs/APPROVAL_LIMITS.md`). Rules: `server/approval-timing.mjs`, `server/notices.mjs` and the
 database; page: the Approval Centre (`approvals-ui.js`). With nothing set, everything works as before. Nothing here ever approves or rejects by itself.
 
 ## Stand-ins
@@ -30,7 +30,7 @@ database; page: the Approval Centre (`approvals-ui.js`). With nothing set, every
 - A reminder run stops after about 20 seconds and leaves the rest for the next day.
 
 ## Putting it live
-Apply migration 031 **before** the new code: the new code reads its columns. The earlier code works with 031 applied. `feat/phase-46-waec` also has a 031; whichever merges second must renumber.
+Apply migration 032 **before** the new code: the new code reads its columns. The earlier code works with it applied. Steps and rehearsal results: `docs/RELEASE_032.md`.
 The undo (`032_approval_timing.down.sql`) keeps every request and approval, and removes stand-ins, deadlines and who was stood in for.
 
 ## Tests
