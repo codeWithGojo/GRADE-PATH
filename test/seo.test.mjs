@@ -6,6 +6,7 @@ import { readFile } from "node:fs/promises";
 import Routes from "../routes.js";
 import { SITE_URL } from "../server/site.mjs";
 import { headFor, pageAt, pageHtml, publicPages, robotsTxt, sitemapXml, titleOf } from "../scripts/pages.mjs";
+import { contentFor } from "../scripts/page-content.mjs";
 import { createApp } from "../server.mjs";
 import { settings } from "../server/config.mjs";
 import { mkdtemp, rm } from "node:fs/promises";
@@ -60,6 +61,28 @@ test("each page's file opens on that page, with one heading 1 showing", async ()
   assert.equal(landing.split("<h1").length - 1, 1);
   assert.doesNotMatch(landing, /href="#[a-z]/, "links on the home page are real addresses, so they can be followed without running the app");
   for (const [, path] of landing.matchAll(/href="(\/[^"]*)"/g)) assert.ok(pageAt(path), path);
+});
+
+test("each public page carries its own text and real links, inside its own section, and private pages carry none", async () => {
+  const shell = await read("index.html"), words = text => text.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean), texts = new Map();
+  for (const route of Routes.routes) {
+    const reading = contentFor(route);
+    if (route.noindex) { assert.equal(reading, "", route.path); continue; }
+    const html = pageHtml(shell, route, reading), start = html.indexOf(' id="' + route.page + '" aria-labelledby'), next = html.indexOf('<section class="page', start), at = html.indexOf('class="card page-about"');
+    assert.ok(at > start && (next < 0 || at < next), route.path + " has its text in its own section");
+    assert.equal(html.length, pageHtml(shell, route).length + reading.length, "nothing else changes");
+    for (const tag of ["section", "details", "ul", "ol", "li", "table", "p"]) assert.equal(reading.split(new RegExp("<" + tag + "[ >]")).length, reading.split("</" + tag + ">").length, route.path + " closes every " + tag);
+    assert.doesNotMatch(reading, /\bundefined\b|\bnull\b|\bNaN\b|\[object|<h1|<script/, route.path);
+    const links = [...reading.matchAll(/href="([^"]*)"/g)].map(match => match[1]);
+    assert.ok(links.length >= 3, route.path);
+    for (const path of links) assert.ok(pageAt(path) && !pageAt(path).noindex && path !== route.path, route.path + " links to " + path);
+    if (!["schools", "download"].includes(route.page)) assert.ok(words(reading).length >= 150, route.path + " has " + words(reading).length + " words");
+    texts.set(route.path, reading);
+  }
+  assert.equal(new Set(texts.values()).size, publicPages().length - 1);
+  const linked = new Set([...texts.values()].flatMap(text => [...text.matchAll(/href="([^"]*)"/g)].map(match => match[1])));
+  for (const path of texts.keys()) assert.ok(linked.has(path), "another page links to " + path);
+  for (const draft of ["/nigerian-history", "/study-notes", "/formulas", "/exam-prep", "/jamb-cbt", "/question-library", "/practice"]) assert.match(texts.get(draft), /draft/, draft + " says it is a draft");
 });
 
 test("private pages and sign-in stay out of search, and robots.txt doesn't hide the mark", async () => {

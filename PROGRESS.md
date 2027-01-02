@@ -2,7 +2,16 @@
 
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
-## Latest checkpoint: slide to pay and Updates in the Android app (2 Jan 2027)
+## Latest checkpoint: public pages carry their own text (2 Jan 2027)
+- **Branch:** `feat/phase-53-page-content`, cut from `main` @ `ae99f2c`, in `.claude/worktrees/seo`. Not pushed, not merged, not deployed. No database change.
+- **Why:** every public page sent nearly the same HTML: the whole app, with only the head and the open section different, and the content drawn later by scripts. That is a likely reason for poor indexing. Google's own reasons in Search Console haven't been read yet.
+- **Done:** `scripts/page-content.mjs` writes each public page's text and links to related pages at the end of its own section, from the app's own records (stories, formulas, notes, courses, questions). Visitors see the same text. Private pages and School Box get none. A new public page needs an entry in `RELATED` there, and in `content` unless index.html already holds its text.
+- **Checked:** lint, build, site 535 of 535; every page in Chromium signed out. The signed-in half of `scripts/e2e-pages.mjs` has not passed yet: one run hit a 4-minute limit, one timed out loading /exam-hall while the test suite was also running. Run it alone (Playwright is in `school-box/node_modules` of the main folder; set `NODE_PATH` to it).
+- **Not checked:** the School Box tests and build, the live site, what Google makes of it.
+- **Exact next step:** the owner reviews the branch and says whether to push it for a pull request. After it is live: request indexing in Search Console for the main pages.
+- **Open questions:** what does Page indexing in Search Console give as the reason for each page?
+
+## Before that: slide to pay and Updates in the Android app (2 Jan 2027)
 - **Branch:** `feat/phase-52-app-pay-updates`, cut from `main` @ `bbec455`, in `.claude/worktrees/payment-slider-update-side-93ab11`, with `main` @ `27b3e18` merged in. Pushed for a pull request 2 Jan 2027; not merged or released. No database change.
 - **Done:** app 1.1.0. GradePath Plus with a slide to pay, only in the website's APK; an Updates page with what's new and the APK download. How both work: `docs/MOBILE_APP.md`.
 - **Checked:** lint, build, site 534 of 534 (with `main` merged in); app types, unit tests 11 of 11, phone-sized browser journeys 15 of 15 with a pretend Paystack, every student screen at 320 px dark and 360 px light.

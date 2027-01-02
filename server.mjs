@@ -205,7 +205,12 @@ export function createApp(config, fetcher = globalThis.fetch, options = {}) {
       const file = staticFiles.get(pathname);
       let data = await readFile(resolve(root, file));
       if (["index.html", "school.html"].includes(file)) data = Buffer.from((await import("./scripts/bundles.mjs")).bundlePage(data.toString("utf8")).html);
-      if (["index.html", "demo.html"].includes(file)) { const { pageHtml, pageAt } = await import("./scripts/pages.mjs"); data = Buffer.from(pageHtml(data.toString("utf8"), pageAt(pathname))); }
+      if (["index.html", "demo.html"].includes(file)) { 
+        const { pageHtml, pageAt } = await import("./scripts/pages.mjs"), route = pageAt(pathname);
+        /* School Box's copy of this server comes without the public pages' text. */
+        const reading = existsSync(resolve(root, "scripts/page-content.mjs")) ? (await import("./scripts/page-content.mjs")).contentFor(route) : "";
+        data = Buffer.from(pageHtml(data.toString("utf8"), route, reading));
+      }
       if (file === "sw.js") {
         const { bundlePage, bundleWorker } = await import("./scripts/bundles.mjs");
         data = Buffer.from(bundleWorker(data.toString("utf8"), bundlePage(await readFile(resolve(root, "index.html"), "utf8")).bundles).replace("__BUILD__", localBuild));
