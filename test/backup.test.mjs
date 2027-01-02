@@ -142,7 +142,7 @@ test("the command makes keys once, checks a copy, and says plainly what went wro
   assert.match(run("save", "--out", dir).said, /Set BACKUP_DATABASE_URL/);
 });
 
-test("the daily call sends plan reminders only with its secret, also through the gateway", async () => {
+test("the daily call sends reminders only with its secret, also through the gateway", async () => {
   const { forward } = await import("../api/gateway.mjs"), secret = "s".repeat(40), app = async env => {
     const config = settings(env); config.database = ":memory:"; const made = createApp(config, undefined, { tenancy: createTenancy((await migratedDatabase()).db) });
     await new Promise(done => made.server.listen(0, "127.0.0.1", done));
@@ -151,7 +151,7 @@ test("the daily call sends plan reminders only with its secret, also through the
   };
   const on = await app({ CRON_SECRET: secret }), off = await app({});
   try {
-    assert.deepEqual(await on.get("Bearer " + secret), { status: 200, data: { reminders: 0 } });
+    assert.deepEqual(await on.get("Bearer " + secret), { status: 200, data: { reminders: 0, approvals: 0 } });
     for (const wrong of [undefined, "Bearer nope", "Bearer ", secret]) assert.equal((await on.get(wrong)).status, 404);
     for (const any of [undefined, "Bearer ", "Bearer " + secret]) assert.equal((await off.get(any)).status, 404, "without a secret the address doesn't exist");
   } finally { await on.stop(); await off.stop(); }
