@@ -60,8 +60,9 @@ function swap(html, from, to) {
 }
 
 /* One page's HTML. index.html holds every page of the app, with the home page showing; an inner page's own file opens on that
-   page, so it doesn't arrive showing the home page. app.js makes the same choice again once it runs. */
-export function pageHtml(shell, route) {
+   page, so it doesn't arrive showing the home page. app.js makes the same choice again once it runs.
+   reading: the page's text from page-content.mjs, put at the end of its section. */
+export function pageHtml(shell, route, reading = "") {
   if (!MARK.test(shell)) throw new Error("The page has no <!-- seo --> line.");
   let html = shell.replace(MARK, () => headFor(route));
   if (route === home || !route.page) return html;
@@ -70,6 +71,12 @@ export function pageHtml(shell, route) {
   if (route.page !== "overview") {
     html = html.replace(/(<section class="page" id="overview"[^>]*)>/, "$1 hidden>");
     html = html.replace(new RegExp('(<section class="page[^"]*" id="' + route.page + '"[^>]*?) hidden>'), "$1>");
+  }
+  if (reading) {
+    const start = html.search(new RegExp('<section class="page[^"]*" id="' + route.page + '"')), next = html.slice(start + 1).search(/<section class="page[ "]/);
+    const end = html.lastIndexOf("</section>", next < 0 ? html.indexOf("</main>", start) : start + 1 + next);
+    if (start < 0 || end < start) throw new Error("pages.mjs can't find the end of " + route.page + ".");
+    html = html.slice(0, end) + reading + html.slice(end);
   }
   /* The home page's pictures aren't needed here until someone goes there. */
   return html.replace(/<img src="\/brand\/site\/[^>]*>/g, image => image.replace(' fetchpriority="high"', "").replace(/ loading="lazy"|(?=>$)/, ' loading="lazy"'));
