@@ -6,9 +6,21 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Branch:** `feat/phase-46-waec`, cut from `main` @ `bbec455`, in the main checkout. Pull request 35 is open; not merged or deployed. Migration 031 is **in production** since 2 Jan 2027, after a rehearsal and the backup `pre-031-20270102` (`docs/RELEASE_031.md`).
 - **Done:** 64 WAEC syllabuses, study facts, 135 calculation templates, a question and paper maker, mocks, practice, hard questions, theory marking (words, or AI when a key is set), results and advice at `/waec-practice`; a reviewers' desk in Super Admin. Guide: `docs/WAEC.md`.
 - **Checked:** lint, build, all 524 site tests (one old test used migration number 8 as its broken example; corrected and re-run alone), the student page and the reviewers' desk in Chromium with axe (computer light, phone dark), JAMB mock still starts. School Box 115 of 118 (3 window tests skipped, none failed); its start-up test timed out once at 15 s while other checks ran, and starts in 1.5 to 5 s alone.
+- **Combined with phase 47 (2 Jan 2027):** `main` was merged into this branch. Lint, build, all 557 site tests and the browser checks for WAEC, challenge, pages, JAMB and search pass. Fixed on the way: after typing in search, the old page list stayed clickable until the results came, so a quick tap opened the wrong page.
+- **Number clash:** `feat/phase-51-approval-timing` (not pushed) also has a migration 031. WAEC's 031 is in production, so that one must become 032 before it is rehearsed or merged.
 - **Not checked:** the AI with a real key (tests use a stand-in), the app itself running against Neon at 031, whether each study fact is right (a teacher must), the Android app (it has no WAEC screen).
 - **Exact next step:** with the owner's yes, push the notes and merge pull request 35, then check the live site and that Super Admin shows version 31. After that, review questions in Super Admin.
 - **Open questions:** may students see questions no teacher has checked (`GRADEPATH_WAEC_DRAFTS`)? Permission from WAEC for real past questions? Who checks each subject?
+
+## Before that: academic intelligence (2 Jan 2027)
+- **Branch:** `feat/phase-47-academic-intelligence`, in `.claude/worktrees/gradepath-2-upgrade-54c94a`. Not pushed, not merged, not deployed. **No database change**: saved items travel in the existing workspace backup.
+- **Done:** JAMB levels, Challenge Mode, adaptive advice and question reports; notes for four computing courses (19 topics); course roadmap from the NUC and University of Ibadan documents with progress and next courses; problem solver (by rule, and by the AI tutor for photos and word problems); diagrams; 14 illustrations; past-question analysis of papers the student adds; saved items; one search with filters, history and spelling help. Inventory and order of work: the phase 47 plan commit `df1f094`.
+- **Rules kept:** a university is added only from its own published list; "suggested after" is GradePath's advice and says so; a lecturer counts only with evidence and at least two papers; course notes say they are drafts.
+- **Browser check for this phase:** `node scripts/e2e-study-tools.mjs [folder]` and `node scripts/e2e-challenge.mjs`.
+- **Checked (2 Jan 2027):** lint, build, site 534 of 534, School Box 115 of 118 (3 window tests skipped), and eight browser checks: study-tools, search, modes, challenge, study, jamb, pages, university.
+- **Not checked:** the real AI tutor (no key here; photos, solving and AI diagrams were tested with a stand-in), a real phone, the Windows apps and the mobile build with these pages.
+- **Exact next step:** the owner reviews the branch; then push it and open a pull request.
+- **Open questions:** who will check the course notes? Which universities and faculties come next? When is the AI key set?
 
 ## Before that: approval limits (27 Dec 2026)
 - **Branch:** `feat/phase-45-approval-limits`, cut from `main` @ `c11ffc0`, in `.claude/worktrees/audit`. Pull request opened 27 Dec 2026; not merged or deployed. Migration 030 is **in production** since 27 Dec 2026, after a rehearsal and the backup `pre-030-20261227` (`docs/RELEASE_030.md`).

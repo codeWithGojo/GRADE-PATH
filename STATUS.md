@@ -7,6 +7,7 @@ Status words: **Done** (built and tested), **Partial** (some of it exists), **No
 
 | Item | Status | Where |
 |---|---|---|
+| Phase 47: academic intelligence: JAMB Challenge Mode, course notes and roadmap, solver, diagrams, illustrations, past-question analysis, saved items, search | Built and tested on `feat/phase-47-academic-intelligence`; not pushed or merged; no database change; AI parts wait for the key | `PROGRESS.md` |
 | Phase 45: approval limits by amount, role, kind and campus (migration 030) | Built and tested on `feat/phase-45-approval-limits`; pull request 34 open, not merged; migration 030 in production since 27 Dec 2026 | `docs/APPROVAL_LIMITS.md` |
 | Phase 42: School Box 0.3.11 with the new design, the 7,045 bank questions and a quicker start | Released 27 Dec 2026 (0.3.11) and merged to `main` | `GradePath-Question-Bank/reports/tracker.md` |
 | Phase 41: Windows apps 0.3.10, with quick Stop and shared-computer answers fixed | Released 27 Dec 2026 (0.3.10) and merged to `main` | `PROGRESS.md` |

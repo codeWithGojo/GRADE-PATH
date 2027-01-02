@@ -74,7 +74,7 @@
 
   function blankState() {
     return {
-      version: 4, spaces: {}, university: blankUniversity(), bookmarks: [], mode: globalThis.GradePathBox || globalThis.GradePathApp ? "secondary" : "university", schoolClass: "SS 3", schoolTarget: 75, schoolTerms: [],
+      version: 4, spaces: {}, university: blankUniversity(), saved: [], bookmarks: [], mode: globalThis.GradePathBox || globalThis.GradePathApp ? "secondary" : "university", schoolClass: "SS 3", schoolTarget: 75, schoolTerms: [],
       scale: 5, points: { ...gradeDefaults[5] }, replace: false, semesters: [],
       weeklyGoal: 120, graduationGoal: null, profiles: [], materials: [], notes: [], tasks: [], questions: [], attempts: [], mistakes: [],
       project: { title: "", milestones: [] }, labDrafts: {}, labPassed: [], assessment: null, exams: {}, selectedExam: "WAEC"
@@ -176,6 +176,18 @@
     return uni;
   }
 
+  /* The student's saved library: note topics, diagrams, worked solutions, questions and their own past university questions, in both modes.
+     data is small JSON the page that made it understands. Newest first. */
+  const savedKinds = ["topic", "diagram", "solution", "question", "past"];
+  function savedList(source) {
+    const seen = new Set();
+    return shortList(source, 400).map(item => {
+      let data = null;
+      try { const text = JSON.stringify(item?.data ?? null); if (text.length <= 12000) data = JSON.parse(text); } catch { /* saved without it */ }
+      return { id: clean(item?.id, 90) || id(), kind: item?.kind, ref: clean(item?.ref, 120), title: clean(item?.title, 160), course: clean(item?.course, 60), topic: clean(item?.topic, 120), note: clean(item?.note, 2000), at: Number.isFinite(item?.at) && item.at > 0 ? item.at : 0, data };
+    }).filter(item => savedKinds.includes(item.kind) && item.title && !seen.has(item.id) && seen.add(item.id));
+  }
+
   /* Before version 4 both modes shared one Study Room. Each record goes to the mode it belongs to; nothing is dropped.
      Someone with results in one mode only gets everything there. With both, a code like CSC304 is University and MATHS is Secondary.
      Whatever gives no clue stays in the mode in use. */
@@ -220,6 +232,8 @@
   /* A page left open since before version 4 can still save. It knows one shared Study Room and nothing of University courses, so what it
      can't see is taken from the copy already saved, and its lists go back to the mode they were loaded from. */
   function keepFromOlder(saved, incoming) {
+    /* A page from before the saved library sends none: keep what is stored. */
+    if (saved?.saved?.length && incoming && typeof incoming === "object" && !Array.isArray(incoming.saved)) incoming = { ...incoming, saved: saved.saved };
     if (!saved || saved.version !== 4 || !incoming || incoming.version === 4) return incoming;
     const lists = source => Object.fromEntries(["weeklyGoal", ...LISTS].map(key => [key, key === "bookmarks" ? saved.bookmarks : source[key]]));
     const mode = incoming.mode === "secondary" ? "secondary" : "university", same = mode === saved.mode;
@@ -237,6 +251,7 @@
         [goal.target, goal.future].every(n => Number.isFinite(n) && n >= 0 && n <= source.scale)) {
       state.graduationGoal = { units: goal.units, target: goal.target, future: goal.future };
     }
+    state.saved = savedList(source.saved);
     state.mode = source.mode === "secondary" ? "secondary" : "university";
     state.schoolClass = ["JSS 1", "JSS 2", "JSS 3", "SS 1", "SS 2", "SS 3"].includes(source.schoolClass) ? source.schoolClass : "SS 3";
     state.schoolTarget = Number.isFinite(source.schoolTarget) && source.schoolTarget >= 0 && source.schoolTarget <= 100 ? source.schoolTarget : 75;
@@ -491,7 +506,7 @@
 
   const core = {
     letters, gradeDefaults, storageKey, exams, id, clean, courseCode, localDay, shiftDay, weekStart,
-    modes: MODES, otherMode, enterMode, holdings, keepFromOlder, universityLevels, courseKinds, universityCourse, termName, termUnits, carryovers, gradeTerm, courseAreas,
+    modes: MODES, otherMode, enterMode, holdings, keepFromOlder, universityLevels, courseKinds, savedKinds, savedList, courseCode, universityCourse, termName, termUnits, carryovers, gradeTerm, courseAreas,
     daysBetween, dateText, validDate, validLink, blankState, normalizeState, courseRecord, questionRecord,
     summarize, eligibleCourses, timeline, overall, subjectInsights, forecast, assessmentScore, priorityList, recordReview, normalizeExam, examInsights, schoolSubjects, schoolSummary, miniGpa
   };

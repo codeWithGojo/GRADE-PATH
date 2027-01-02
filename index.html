@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="practice.css">
   <link rel="stylesheet" href="notes.css">
   <link rel="stylesheet" href="waec.css">
+  <link rel="stylesheet" href="study-tools.css">
   <!-- /bundle -->
   <!-- The build joins each group into one file (scripts/bundles.mjs). Groups run in order: what every visitor needs, then practice and school tools, then the long reading, which app.js fetches when a page needs it or when the rest is ready. -->
   <!-- bundle: app-start high -->
@@ -50,6 +51,8 @@
   <script src="bank.js" defer></script>
   <script src="bank-jamb.js" defer></script>
   <script src="bank-content.js" defer></script>
+  <script src="bank-challenge.js" defer></script>
+  <script src="adaptive.js" defer></script>
   <script src="frequency.js" defer></script>
   <script src="qbank.js" defer></script>
   <script src="cbt.js" defer></script>
@@ -66,6 +69,7 @@
   <script src="schools.js" defer></script>
   <script src="schools-ui.js" defer></script>
   <script src="workspace-kit.js" defer></script>
+  <script src="study-kit.js" defer></script>
   <script src="school-brand.js" defer></script>
   <script src="school-parts.js" defer></script>
   <script src="platform-ui.js" defer></script>
@@ -77,6 +81,7 @@
   <script src="university-ui.js" defer></script>
   <script src="programmes-ui.js" defer></script>
   <script src="documents-ui.js" defer></script>
+  <script src="search-core.js" defer></script>
   <script src="finder.js" defer></script>
   <script src="exam-screen.js" defer></script>
   <script src="student-ui.js" defer></script>
@@ -94,6 +99,16 @@
   <script src="formulas-more.js" defer></script>
   <script src="languages-content.js" defer></script>
   <script src="learn.js" defer></script>
+  <script src="course-catalogue.js" defer></script>
+  <script src="roadmap-ui.js" defer></script>
+  <script src="solver-core.js" defer></script>
+  <script src="solver-ui.js" defer></script>
+  <script src="diagram-core.js" defer></script>
+  <script src="diagrams-ui.js" defer></script>
+  <script src="illustrations.js" defer></script>
+  <script src="illustrations-ui.js" defer></script>
+  <script src="past-core.js" defer></script>
+  <script src="past-ui.js" defer></script>
   <!-- /bundle -->
 </head>
 <body>
@@ -334,6 +349,8 @@
             <p class="nav-label">Results</p>
             <a href="#overview" aria-current="page">Overview</a>
             <a href="#courses" data-mode-only="university">My courses</a>
+            <a href="#roadmap" data-mode-only="university">Course roadmap</a>
+            <a href="#past" data-mode-only="university">Past questions</a>
             <a href="#grades" data-mode-only="university">Grades &amp; targets</a>
             <a href="#school" data-mode-only="secondary" hidden>School results</a>
             <a href="#exams" data-mode-only="secondary" hidden>Exam preparation</a>
@@ -352,7 +369,11 @@
           </div>
           <div class="nav-group">
             <p class="nav-label">Learn</p>
-            <a href="#topics" data-menu-mode="secondary">Study notes</a>
+            <a href="#topics">Study notes</a>
+            <a href="#solver">Problem solver</a>
+            <a href="#illustrations">Illustrations</a>
+            <a href="#diagrams">Diagrams</a>
+            <a href="#saved">Saved items</a>
             <a href="#history">Nigerian History</a>
             <a href="#formulas">Formula library</a>
           </div>
@@ -783,6 +804,7 @@
               <legend class="sr-only">Kind of mock</legend>
               <label><input type="radio" name="cbt-kind" value="full" checked><span><strong>Full mock</strong> Four subjects against the clock, scored out of 400.</span></label>
               <label><input type="radio" name="cbt-kind" value="practice"><span><strong>Practice mock</strong> Your own subjects and number of questions, with the answer explained after each one if you like.</span></label>
+              <label><input type="radio" name="cbt-kind" value="challenge"><span><strong>Challenge Mode</strong> Harder questions at the levels you choose, with your time and accuracy measured at each level.</span></label>
             </fieldset>
             <form id="cbt-practice" hidden>
               <fieldset class="cbt-subjects"><legend>Subjects (choose 1 to 4)</legend><div id="cbt-practice-subjects"></div></fieldset>
@@ -793,6 +815,19 @@
               <label class="check"><input type="checkbox" id="cbt-practice-explain" checked> Show the answer and why after each question</label>
               <button class="primary" type="submit">Start practice mock</button>
               <p id="cbt-practice-status" class="status" role="status"></p>
+            </form>
+            <form id="cbt-challenge" hidden>
+              <fieldset class="cbt-subjects"><legend>Subjects (choose 1 to 4)</legend><div id="cbt-challenge-subjects"></div></fieldset>
+              <fieldset class="cbt-subjects"><legend>Levels</legend><div id="cbt-challenge-levels"></div></fieldset>
+              <div class="fields two">
+                <label class="field">Questions in all <select id="cbt-challenge-count"><option>5</option><option selected>10</option><option>20</option><option>40</option></select></label>
+                <label class="field">Time <select id="cbt-challenge-time"><option value="1">Recommended for these levels</option><option value="0.75">Fast, a quarter less time</option><option value="1.5">Relaxed, half as much again</option></select></label>
+                <label class="field">Choose questions from <select id="cbt-challenge-focus"><option value="mixed">All topics</option><option value="weak">My weak topics first</option><option value="adaptive">My weak topics, at my next level</option></select></label>
+              </div>
+              <p class="help" id="cbt-challenge-supply" role="status"></p>
+              <button class="primary" type="submit">Start challenge</button>
+              <p class="help">Levels and times are GradePath's own study advice, not JAMB rules.</p>
+              <p id="cbt-challenge-status" class="status" role="status"></p>
             </form>
             <form id="cbt-form">
               <div class="fields two">
@@ -810,6 +845,7 @@
             <p class="help">Questions are GradePath originals, not official JAMB questions. The score is a practice estimate.</p>
             <div id="cbt-resume" class="cbt-resume" hidden><p><strong>You have a mock in progress.</strong> <span id="cbt-resume-detail"></span></p><div class="actions"><button class="primary" type="button" id="cbt-resume-go">Resume</button><button type="button" id="cbt-resume-discard">Discard it</button></div></div>
           </section>
+          <section class="card cbt-advice" id="cbt-advice" hidden aria-labelledby="cbt-advice-title"><h2 id="cbt-advice-title">What to practise next</h2><div id="cbt-advice-body"></div></section>
           <section class="cbt-screen" id="cbt-screen" hidden aria-label="Exam in progress">
             <header class="cbt-bar">
               <div class="cbt-tabs" role="tablist" id="cbt-tabs" aria-label="Subjects"></div>
@@ -840,6 +876,7 @@
             <p class="big-number" id="cbt-total"></p>
             <p class="help" id="cbt-result-note"></p>
             <div id="cbt-breakdown" class="list"></div>
+            <div id="cbt-analysis" class="cbt-analysis" hidden></div>
             <details class="cbt-review"><summary>Review answers and explanations</summary><div id="cbt-review" class="list lib-questions"></div></details>
             <h3>Topics to revise first</h3>
             <div id="cbt-weak" class="list"></div>
@@ -1031,6 +1068,36 @@
             <h1 id="topics-heading" tabindex="-1">Study notes</h1><p>Use the cram sheet the week before your exam.</p>
           </div>
           <div id="notes-host"></div>
+        </section>
+
+        <section class="page" id="roadmap" aria-labelledby="roadmap-heading" hidden>
+          <div class="page-heading"><h1 id="roadmap-heading" tabindex="-1">Course roadmap</h1><p>Which courses your programme needs, and how far you've come.</p></div>
+          <section class="card ws st" id="roadmap-host" aria-label="Course roadmap"><p class="help" role="status" data-reading>Loading…</p></section>
+        </section>
+
+        <section class="page" id="past" aria-labelledby="past-heading" hidden>
+          <div class="page-heading"><h1 id="past-heading" tabindex="-1">Past questions</h1><p>Add papers from your own department and see what comes back.</p></div>
+          <section class="card ws st" id="past-host" aria-label="Past questions"><p class="help" role="status" data-reading>Loading…</p></section>
+        </section>
+
+        <section class="page" id="solver" aria-labelledby="solver-heading" hidden>
+          <div class="page-heading"><h1 id="solver-heading" tabindex="-1">Problem solver</h1><p>Each step, why it is done, and a check on the answer.</p></div>
+          <section class="card ws st" id="solver-host" aria-label="Problem solver"><p class="help" role="status" data-reading>Loading…</p></section>
+        </section>
+
+        <section class="page" id="diagrams" aria-labelledby="diagrams-heading" hidden>
+          <div class="page-heading"><h1 id="diagrams-heading" tabindex="-1">Diagrams</h1><p>Turn an outline or a study note into a diagram you can explore.</p></div>
+          <section class="card ws st" id="diagrams-host" aria-label="Diagrams"><p class="help" role="status" data-reading>Loading…</p></section>
+        </section>
+
+        <section class="page" id="illustrations" aria-labelledby="illustrations-heading" hidden>
+          <div class="page-heading"><h1 id="illustrations-heading" tabindex="-1">Illustrations</h1><p>Change the values and press the parts to see how it works.</p></div>
+          <section class="card ws st" id="illustrations-host" aria-label="Illustrations"><p class="help" role="status" data-reading>Loading…</p></section>
+        </section>
+
+        <section class="page" id="saved" aria-labelledby="saved-heading" hidden>
+          <div class="page-heading"><h1 id="saved-heading" tabindex="-1">Saved items</h1><p>Everything you've kept, in both modes.</p></div>
+          <section class="card st" id="saved-host" aria-label="Saved items"></section>
         </section>
 
         <!-- Nigerian History (content: learn-content.js → history; rendering: learn.js) -->

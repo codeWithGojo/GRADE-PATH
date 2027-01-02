@@ -11,6 +11,8 @@
   };
   const LETTERS = ["A", "B", "C", "D"];
   const LEVEL = { easy: 1, medium: 2, hard: 3 };
+  /* Six-step level: the record's own, or worked out from its difficulty and skill (K knowledge, C concept, A application, N calculation, I interpretation, S reasoning). */
+  const levelFor = item => Number.isInteger(item.level) && item.level >= 1 && item.level <= 6 ? item.level : item.difficulty === "easy" ? 1 : item.difficulty === "medium" ? 2 : ["knowledge", "concept"].includes(item.skill) ? 3 : 4;
   const ENGLISH = "Use of English";
   const MOCK = { english: 60, other: 40, subjects: 4, minutes: 120 };
 
@@ -20,7 +22,7 @@
     const reviewed = item.verification?.status === "approved" || item.verification?.status === "published";
     return {
       id: "QB-" + item.id, exam: "JAMB", subject: item.subject, topic: item.topic, objective: item.learning_objective,
-      difficulty: LEVEL[item.difficulty], type: "objective", stem: item.question,
+      difficulty: LEVEL[item.difficulty], level: levelFor(item), subtopic: item.subtopic, type: "objective", stem: item.question,
       options: LETTERS.map(letter => item.options[letter]), answer: LETTERS.indexOf(item.correct_answer),
       explanation: item.explanation, ...(item.passage_id ? { passageId: item.passage_id } : {}),
       review: reviewed ? { status: "reviewed", reviewer: item.verification.reviewer, date: item.verification.reviewed_on } : { status: "draft" },
@@ -54,7 +56,7 @@
     return cache.get(slug);
   }
 
-  const qbank = { STATUSES, ORIGINS, LETTERS, ENGLISH, MOCK, toQuestion, checkCombination, slugOf, questionsFor, loadPack };
+  const qbank = { STATUSES, ORIGINS, LETTERS, ENGLISH, MOCK, levelFor, toQuestion, checkCombination, slugOf, questionsFor, loadPack };
   if (typeof module !== "undefined" && module.exports) module.exports = qbank;
   else root.GradePathQBank = qbank;
 })(globalThis);
