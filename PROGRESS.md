@@ -3,14 +3,14 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: stand-ins, deadlines, reminders and reports for approvals (2 Jan 2027)
-- **Branch:** `feat/phase-51-approval-timing`, cut from `16bb197` (`main` plus one notes commit), in `.claude/worktrees/audit`. Not pushed, not merged, not live. Migration 032 is **not** in production; it was rehearsed on a Neon copy on 2 Jan 2027 (`docs/RELEASE_032.md`).
+- **Branch:** `feat/phase-51-approval-timing`, cut from `16bb197` (`main` plus one notes commit), in `.claude/worktrees/audit`. `main` @ `5a44ac4` merged in. Pushed for a pull request 2 Jan 2027; not merged, not live. Migration 032 is **not** in production; it was rehearsed on a Neon copy on 2 Jan 2027 (`docs/RELEASE_032.md`).
 - **Done:** money approvals only. Server, database rules, Approval Centre, phone app text, notices and daily job: `docs/APPROVAL_TIMING.md`.
 - **Number:** was 031, now 032: WAEC's 031 went into production first (2 Jan 2027). This branch carries exact copies of WAEC's two 031 files, because the runner refuses gaps.
 - **Fixed on the way:** a stand-in's list of 500 requests took 26 s; now about 0.5 s. A stand-in for the owner could have taken an earlier step and left nobody for the owner's; now they take only the owner's own step.
-- **Checked:** lint, build, all 515 site tests in one full run after renumbering, School Box 115 of 118 (3 window tests skipped, none failed), seven approval, finance, accounting and notice browser checks, 032 applied, undone and applied again in a local database with the same result. The live version's approval and finance tests also passed with this update applied, before it was renumbered.
+- **Checked (2 Jan 2027, with `main` merged in):** lint, build, all 571 site tests, phone app types and its 11 tests, ten browser checks (approvals, finance, accounting, notices, Super Admin, WAEC, pages), and 032 applied, undone and applied again on a Neon copy. School Box 115 of 118 (3 window tests skipped) before `main` was merged in.
 - **Not checked:** the phone app on a phone; the app itself running against Neon at 032; the daily job on the live site (it needs `CRON_SECRET`, which isn't set).
-- **Paused at checkpoint (2 Jan 2027, usage limit).** `main` @ `9967a08` is merged in (`67b2e04`). After that merge: lint, build, phone app types and its 11 tests pass; site 570 of 571. The one failure is the WAEC test "the copy the servers use is up to date"; its cause is not confirmed. Ten browser checks were started and not read.
-- **Exact next step:** `main` has moved again (pull request 38, `5a44ac4`). Merge it in, look at that WAEC test, run everything again including the browser checks, then push and open a pull request (the owner said yes to both on 2 Jan 2027; no merge, no production change). 032 goes to production before the code.
+- **Fixed in the checks:** the WAEC data test failed on Windows line endings; the Super Admin browser check picked a menu group instead of the "On" switch. **Not fixed:** `scripts/e2e-waec.mjs` passes every step but its program doesn't close by itself on Windows.
+- **Exact next step:** the owner reviews the pull request. Then, each with the owner's yes: back up production and apply 032 (an old Neon branch must go first), then merge.
 - **Open questions:** none for this phase.
 
 ## Before that: WAEC practice (2 Jan 2027)
