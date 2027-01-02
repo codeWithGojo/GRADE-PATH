@@ -22,7 +22,7 @@
   }
   function drawPhoto() {
     const why = S.ai.why();
-    if (why) { photo.replaceChildren(h("p", { className: "st-note" }, why + " Until then, type the question. Photos and word problems need it.")); return; }
+    if (why) { photo.replaceChildren(h("p", { className: "st-note" }, why + " You can still type a question to solve. Photos and word problems need the tutor.")); return; }
     photo.replaceChildren(h("label", { className: "field" }, "Photo of the question (optional)", file, h("span", { className: "help" }, "Printed or handwritten. One question, in good light. It is sent to the AI tutor and not stored by GradePath.")));
     if (image) photo.append(h("img", { className: "st-image", src: image, alt: "The photo you chose" }), button("Remove photo", () => { image = ""; file.value = ""; drawPhoto(); }));
   }

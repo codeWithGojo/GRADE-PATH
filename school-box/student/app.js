@@ -68,7 +68,7 @@ export function createStudentApp({ store, siteDir = defaultSite(), bankDir = sha
   async function api(method, path, body) {
     if (method === "GET") {
       if (path === "/api/app/state") return json(view());
-      if (path === "/api/status") return json({ online: true, workspaceBackup: false, mailConfigured: false, aiConfigured: true, billingMode: "", billingPlans: [], inviteRequired: false,
+      if (path === "/api/status") return json({ online: true, workspaceBackup: false, mailConfigured: false, aiConfigured: true, aiOffline: true, billingMode: "", billingPlans: [], inviteRequired: false,
         account: { id: "this-computer", email: "student@this.computer", name: "Student", role: "student", studyProfile: { mode: "secondary" }, emailVerified: false, billing: { active: false, history: [] }, tutorRemaining: 1000, tutorLimit: 1000 } });
       if (path === "/api/benchmark") return json({ result: null });
     }
@@ -82,6 +82,7 @@ export function createStudentApp({ store, siteDir = defaultSite(), bankDir = sha
       if (path === "/api/tutor") {
         let question;
         try { question = tutorCore.prepareQuestion(body || {}); } catch (error) { return json({ error: error.message }, error.status || 400); }
+        if (["solve", "diagram"].includes(question.mode)) return json({ error: "This needs the AI tutor on the GradePath website." }, 503);
         helper ??= createOfflineHelper(library());
         return json({ ...helper(question), remaining: 1000 });
       }

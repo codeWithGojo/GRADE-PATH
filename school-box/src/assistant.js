@@ -65,16 +65,19 @@ export function createAssistant({ service, clock = () => Date.now(), fetch = glo
       if (!allowance(studentId).remaining) throw new ExamError(402, "You've used today's questions. Come back tomorrow.");
       count(studentId, 1);
       try {
-        const { answer, sources, questions } = way === "own"
+        const { answer, sources, questions, result } = way === "own"
           ? await tutorCore.answerQuestion(prepared, { key: ownKey(), model: DEFAULT_MODEL }, fetch)
-          : await cloud.tutor(prepared);
+          : await cloud.tutor({ ...prepared, type: input.type });
+        if (["solve", "diagram"].includes(prepared.mode) && !result) throw new Error("It sent no worked result."); // a website older than this box
         lastError = "";
-        return { answer, sources, questions, remaining: allowance(studentId).remaining };
+        return { answer, sources, questions, ...(result ? { result } : {}), remaining: allowance(studentId).remaining };
       } catch (error) {
         count(studentId, -1);
         lastError = way === "own" ? "The last question didn't reach the AI. Check the internet connection and the API key." : "The last question didn't reach GradePath's AI. " + error.message;
       }
     }
+    /* A library search can't work a problem or plan a diagram, so it says so instead of answering something else. */
+    if (["solve", "diagram"].includes(prepared.mode)) throw new ExamError(503, way === "offline" ? "This needs the AI tutor, which your school hasn't connected." : "The AI tutor can't be reached now. Try again later.");
     helper ??= createOfflineHelper(studyLibrary());
     return { ...helper(prepared), remaining: allowance(studentId).remaining };
   }
