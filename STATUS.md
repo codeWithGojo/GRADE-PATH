@@ -203,7 +203,7 @@ features stay off until the owner extends backups and sets `GRADEPATH_SCHOOLS=on
 | 4. Academic management (assessments, grades, scores, School Box marks into CA, broadsheet, positions, locks, report cards) | Done (merged) | `migrations/postgres/007_academics.*`, `server/results-calc.mjs`, `server/academics.mjs`, `academics-ui.js`. `docs/PHASE_4_ACADEMICS.md` |
 | 7. Academic intelligence | Done on `feat/phase-7-academic-intelligence`, not deployed: weak topics (School Box answers), at-risk students, class trend. Thresholds are defaults awaiting the owner | `server/intelligence*.mjs`, `insights-ui.js`, `test/intelligence.test.mjs` |
 | 8. Platform super-admin | Done on `feat/phase-8-platform-admin` (stacked on Phase 7), not deployed: school list with counts, suspend and reactivate. No billing or revenue (prices undecided) | `server/platform.mjs`, `platform-ui.js`, `test/platform.test.mjs` |
-| 46. WAEC practice | Done on `feat/phase-46-waec`, not merged (pull request 35). Migration 031 in production since 2 Jan 2027. No question is approved yet, so students would see none | `docs/WAEC.md`, `waec-*.js`, `server/waec*.mjs`, `migrations/postgres/031_waec.*`, `test/waec*.test.mjs` |
+| 46. WAEC practice | Done on `feat/phase-46-waec`, merged and live since 2 Jan 2027 (pull request 35, migration 031). No question is approved yet, so students would see none | `docs/WAEC.md`, `waec-*.js`, `server/waec*.mjs`, `migrations/postgres/031_waec.*`, `test/waec*.test.mjs` |
 | School billing (monthly tiers; ₦1,000/week for students outside a school) | Not started | Pricing copy unchanged; monthly student plan still to confirm |
 ## Content rules check
 
