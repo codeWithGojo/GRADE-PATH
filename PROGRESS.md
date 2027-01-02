@@ -3,12 +3,12 @@
 Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and `git log --oneline -10`.
 
 ## Latest checkpoint: public pages carry their own text (2 Jan 2027)
-- **Branch:** `feat/phase-53-page-content`, cut from `main` @ `ae99f2c`, in `.claude/worktrees/seo`. Not pushed, not merged, not deployed. No database change.
+- **Branch:** `feat/phase-53-page-content`, cut from `main` @ `ae99f2c`, in `.claude/worktrees/seo`. Pushed for a pull request and merged with the owner's yes. No database change.
 - **Why:** every public page sent nearly the same HTML: the whole app, with only the head and the open section different, and the content drawn later by scripts. That is a likely reason for poor indexing. Google's own reasons in Search Console haven't been read yet.
 - **Done:** `scripts/page-content.mjs` writes each public page's text and links to related pages at the end of its own section, from the app's own records (stories, formulas, notes, courses, questions). Visitors see the same text. Private pages and School Box get none. A new public page needs an entry in `RELATED` there, and in `content` unless index.html already holds its text.
-- **Checked:** lint, build, site 535 of 535; every page in Chromium signed out. The signed-in half of `scripts/e2e-pages.mjs` has not passed yet: one run hit a 4-minute limit, one timed out loading /exam-hall while the test suite was also running. Run it alone (Playwright is in `school-box/node_modules` of the main folder; set `NODE_PATH` to it).
+- **Checked:** lint, build, site 535 of 535; every page in Chromium signed out and signed in (`scripts/e2e-pages.mjs`, run alone: it can time out beside the test suite).
 - **Not checked:** the School Box tests and build, the live site, what Google makes of it.
-- **Exact next step:** the owner reviews the branch and says whether to push it for a pull request. After it is live: request indexing in Search Console for the main pages.
+- **Exact next step:** once it is live, request indexing in Search Console for the main pages.
 - **Open questions:** what does Page indexing in Search Console give as the reason for each page?
 
 ## Before that: slide to pay and Updates in the Android app (2 Jan 2027)
