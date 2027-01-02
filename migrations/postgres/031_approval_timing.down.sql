@@ -51,7 +51,7 @@ BEGIN
   RETURN NEW;
 END $$;
 DROP TRIGGER finance_requests_timing ON finance_requests;
-DROP FUNCTION set_finance_timing(), standin_for(finance_requests);
+DROP FUNCTION set_finance_timing(), standin_for(finance_requests), standin_places(text, text);
 DROP TABLE approval_standins;
 DROP TABLE approval_timing;
 DROP FUNCTION guard_approval_standin(), person_approves_money(text, text, text), school_today(), working_days_after(date, integer), day_of(bigint);

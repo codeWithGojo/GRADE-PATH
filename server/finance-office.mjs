@@ -47,7 +47,13 @@ export function createFinanceOffice(kit, { salariesPaid = async () => null } = {
     for (const [k, r] of turns) turns.set(k, await one(tx, sql`SELECT gradepath.may_take_step(${JSON.stringify(r.steps)}::jsonb, ${r.step}::int, ${r.campus_id}) AS my_step, gradepath.step_after(${JSON.stringify(r.steps)}::jsonb, ${r.step}::int) AS next_step`));
     // Somebody else's turn that this person may take today. Most people stand in for nobody, and then nothing more is asked.
     const others = limited.filter(r => r.status === "pending" && !turns.get(key(r)).my_step), standing = others.length && await one(tx, sql`SELECT 1 FROM gradepath.approval_standins s WHERE s.standin_id = gradepath.tenant_user() AND s.ended_at IS NULL AND gradepath.school_today() BETWEEN s.starts_on AND s.ends_on LIMIT 1`);
-    const places = new Map(standing ? (await rows(tx, sql`SELECT x.id, ${NAME(sql`x.uid`)} AS name FROM (SELECT r.id, gradepath.standin_for(r) AS uid FROM gradepath.finance_requests r WHERE r.id IN (${inList(others.map(r => r.id))})) x WHERE x.uid IS NOT NULL`)).map(x => [x.id, x.name || "a colleague"]) : []);
+    const places = new Map();
+    if (standing) {
+      // Whose place they may take depends on the step's role and the campus, so it is asked once for each. The request then rules out whoever asked or already approved, as standin_for does again at the decision.
+      const spot = r => JSON.stringify([r.steps[r.step]?.role || "", r.campus_id]), spots = new Map();
+      for (const r of others) if (!spots.has(spot(r))) spots.set(spot(r), await rows(tx, sql`SELECT x.id, ${NAME(sql`x.id`)} AS name FROM unnest(gradepath.standin_places(${r.steps[r.step]?.role || ""}, ${r.campus_id})) WITH ORDINALITY x(id, n) ORDER BY x.n`));
+      for (const r of others) { const p = spots.get(spot(r)).find(p => p.id !== r.requested_by && !(signed.get(r.id) || []).some(a => a.by === p.id || a.for_id === p.id)); if (p) places.set(r.id, p.name || "a colleague"); }
+    }
     return list.map(r => r.steps.length ? { ...r, ...(r.status === "pending" && turns.get(key(r))), ...(places.has(r.id) && { my_step: true, place: places.get(r.id) }), approvals: signed.get(r.id) } : { ...r, my_step: true });
   }
   const shape = (r, user, access) => {

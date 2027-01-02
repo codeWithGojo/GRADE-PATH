@@ -95,7 +95,7 @@ test("who may choose a stand-in, and for whom", async () => {
   const deputy = await f.access.saveRole(owner, S, "", { name: "Deputy", permissions: ["finance.view", "finance.approve", "finance.limits"] }); await f.access.assign(owner, S, { userId: teacher.id, roleId: deputy.id });
   assert.ok(!(await T.overview(teacher, S)).persons.includes(owner.id)); await assert.rejects(stand(teacher, bursar, { personId: owner.id }), status(403, /owner chooses/)); await assert.rejects(stand(teacher, teacher, { personId: bursar.id }), status(403)); await stand(teacher, bursar2, { personId: bursar.id });
   await f.access.revoke(owner, S, (await raw(owner, sql`SELECT id FROM gradepath.role_assignments WHERE user_id = ${teacher.id} AND revoked_at IS NULL`))[0].id);
-  const actions = (await f.access.activity(owner, S, { area: "approval" })).entries; assert.equal(actions[0].action, "approval.standin"); assert.deepEqual(actions[0].detail, { name: "u-bursar2", standingFor: "u-bursar", startsOn: real(), endsOn: real(7) }); await clear();
+  const made = (await f.access.activity(owner, S, { area: "approval" })).entries.find(e => e.action === "approval.standin" && e.detail.standingFor === "u-bursar"); assert.deepEqual(made.detail, { name: "u-bursar2", standingFor: "u-bursar", startsOn: real(), endsOn: real(7) }); await clear();
 });
 
 test("the database itself refuses forged stand-ins, names and deadlines", async () => {
@@ -115,7 +115,7 @@ test("the database itself refuses forged stand-ins, names and deadlines", async 
 
 test("each step gets its own working days, and what waits keeps what it was sent with", async () => {
   await set("bursar", ids.director); const free = await spend(clerk); assert.deepEqual([free.dueOn, free.late], [null, false], "no deadline unless the school sets one");
-  for (const bad of [0, 31, 1.5, "soon"]) await assert.rejects(T.setDeadline(owner, S, { dueDays: bad }), status(400)); await T.setDeadline(owner, S, { dueDays: 3 }); const change = (await f.access.activity(owner, S, { area: "approval" })).entries[0]; assert.deepEqual(change.changed, [{ name: "rule", from: "no deadline", to: "3 working days for each step" }]);
+  for (const bad of [0, 31, 1.5, "soon"]) await assert.rejects(T.setDeadline(owner, S, { dueDays: bad }), status(400)); await T.setDeadline(owner, S, { dueDays: 3 }); const marks = (await f.access.activity(owner, S, { area: "approval" })).entries.filter(e => e.action === "approval.deadline").map(e => e.changed[0]); assert.deepEqual(marks.filter(m => m.from === "no deadline").slice(0, 1), [{ name: "rule", from: "no deadline", to: "3 working days for each step" }]);
   clock = MONDAY + 3 * DAY; const r = await spend(clerk); assert.equal(r.dueOn, "2027-03-09", "Thursday, then Friday, Monday and Tuesday"); clock = MONDAY + 8 * DAY; assert.equal((await waiting(bursar, r)).late, false, "on the day"); clock = MONDAY + 9 * DAY; assert.equal((await waiting(bursar, r)).late, true);
   await T.setDeadline(owner, S, { dueDays: 10 }); assert.equal((await waiting(bursar, free)).dueOn, null); const half = await approve(bursar, r); assert.deepEqual([half.dueOn, half.late, half.status], ["2027-03-15", false, "pending"], "three days again, from the approval"); assert.equal((await spend(clerk)).dueOn, "2027-03-24");
   clock = MONDAY + 60 * DAY; assert.deepEqual([(await waiting(director, r)).late, (await o.requests(owner, S)).requests.find(x => x.id === r.id).status], [true, "pending"], "late decides nothing"); const done = await approve(director, r); assert.deepEqual([done.status, done.dueOn, done.late], ["approved", null, false]); await clear(); clock = MONDAY;
@@ -150,10 +150,10 @@ test("a stand-in is told, and so is the other person when it ends", async () => 
 
 test("the report counts each turn from when it began", async () => {
   clock = Date.UTC(2027, 5, 7, 9); const start = clock, at = h => { clock = start + h * HOUR; }; await set("bursar", ids.director); await T.setDeadline(owner, S, { dueDays: 1 }); await stand(director, bursar2);
-  const a = await spend(clerk), b = await spend(clerk), c = await spend(clerk); const open = await spend(clerk); at(2); await approve(bursar, a); at(5); await approve(bursar2, a); at(10); await o.decide(bursar, S, b.id, { decision: "reject", note: "Too dear" }); at(100); await approve(bursar, c);
+  const a = await spend(clerk), b = await spend(clerk), c = await spend(clerk); const open = await spend(clerk); at(2); await approve(bursar, a); at(6); await approve(bursar2, a); at(10); await o.decide(bursar, S, b.id, { decision: "reject", note: "Too dear" }); at(100); await approve(bursar, c);
   const r = await T.report(owner, S, { from: "2027-06-07", to: "2027-06-12" }), hours = ms => Math.round(ms / HOUR);
   assert.deepEqual([r.decided, r.approved, r.rejected, hours(r.typical), hours(r.longest), r.onTime], [2, 1, 1, 8, 10, { met: 3, of: 4 }]); assert.deepEqual(r.kinds.map(k => [k.name, k.n]), [["Expenses", 2]]);
-  assert.deepEqual(r.steps.map(s => [s.name, s.n, hours(s.typical)]), [["Bursar", 3, 10], ["Director", 1, 3]]); assert.deepEqual(r.people.map(p => [p.name, p.approved, p.rejected, p.standing, hours(p.typical)]), [["u-bursar", 2, 1, 0, 10], ["u-bursar2", 1, 0, 1, 3]]);
+  assert.deepEqual(r.steps.map(s => [s.name, s.n, hours(s.typical)]), [["Bursar", 3, 10], ["Director", 1, 4]]); assert.deepEqual(r.people.map(p => [p.name, p.approved, p.rejected, p.standing, hours(p.typical)]), [["u-bursar", 2, 1, 0, 10], ["u-bursar2", 1, 0, 1, 4]]);
   assert.deepEqual(r.waiting.map(w => [w.name, w.n, w.late]), [["Bursar", 1, 1], ["Director", 1, 0]]); assert.ok(open.id);
   assert.equal((await T.report(owner, S, { from: "2027-06-08", to: "2027-06-09" })).decided, 0); await assert.rejects(T.report(owner, S, { from: "2027-06-09", to: "2027-06-08" }), status(400)); for (const u of [director, teacher, north, rival]) await assert.rejects(T.report(u, S), status(403), u.id); await clear(); clock = MONDAY;
 });

@@ -73,14 +73,26 @@ CREATE FUNCTION person_approves_money(uid text, rid text, cid text) RETURNS bool
 $$;
 -- The person whose turn the signed-in person may take on this request today, or NULL. Never for the one who asked, and never for someone
 -- whose approval is already on it, so one person's authority counts once.
-CREATE FUNCTION standin_for(r finance_requests) RETURNS text LANGUAGE plpgsql STABLE SET search_path = gradepath, pg_catalog AS $$
-DECLARE was text := coalesce(current_setting('app.platform', true), ''); me text := tenant_user(); rid text := coalesce(r.steps -> r.step ->> 'role', ''); found_one text;
+CREATE FUNCTION standin_places(rid text, cid text) RETURNS text[] LANGUAGE plpgsql STABLE SET search_path = gradepath, pg_catalog AS $$
+DECLARE was text := coalesce(current_setting('app.platform', true), ''); me text := tenant_user(); places text[];
 BEGIN
-  IF rid = '' OR me IS NULL OR r.status <> 'pending' OR NOT r.campus_id = ANY (tenant_scope('finance.approve')) THEN RETURN NULL; END IF;
+  IF coalesce(rid, '') = '' OR me IS NULL OR cid IS NULL OR NOT cid = ANY (tenant_scope('finance.approve')) THEN RETURN '{}'; END IF;
   PERFORM set_config('app.platform', 'on', true);
-  SELECT s.person_id INTO found_one FROM approval_standins s WHERE s.school_id = r.school_id AND s.standin_id = me AND s.ended_at IS NULL AND school_today() BETWEEN s.starts_on AND s.ends_on
-    AND s.person_id IS DISTINCT FROM r.requested_by AND person_approves_money(s.person_id, rid, r.campus_id)
-    AND NOT EXISTS (SELECT 1 FROM finance_approvals a WHERE a.request_id = r.id AND (a.decided_by = s.person_id OR a.standing_for = s.person_id)) ORDER BY s.created_at, s.id LIMIT 1;
+  SELECT coalesce(array_agg(s.person_id ORDER BY s.created_at, s.id), '{}') INTO places FROM approval_standins s WHERE s.school_id = tenant_school() AND s.standin_id = me AND s.ended_at IS NULL
+    AND school_today() BETWEEN s.starts_on AND s.ends_on AND person_approves_money(s.person_id, rid, cid);
+  PERFORM set_config('app.platform', was, true);
+  RETURN places;
+END $$;
+-- The one whose place this person takes on this request, or NULL.
+CREATE FUNCTION standin_for(r finance_requests) RETURNS text LANGUAGE plpgsql STABLE SET search_path = gradepath, pg_catalog AS $$
+DECLARE was text := coalesce(current_setting('app.platform', true), ''); places text[]; found_one text;
+BEGIN
+  IF r.status <> 'pending' OR r.school_id IS DISTINCT FROM tenant_school() THEN RETURN NULL; END IF;
+  places := standin_places(r.steps -> r.step ->> 'role', r.campus_id);
+  IF cardinality(places) = 0 THEN RETURN NULL; END IF;
+  PERFORM set_config('app.platform', 'on', true);
+  SELECT p.id INTO found_one FROM unnest(places) WITH ORDINALITY p(id, n) WHERE p.id IS DISTINCT FROM r.requested_by
+    AND NOT EXISTS (SELECT 1 FROM finance_approvals a WHERE a.request_id = r.id AND (a.decided_by = p.id OR a.standing_for = p.id)) ORDER BY p.n LIMIT 1;
   PERFORM set_config('app.platform', was, true);
   RETURN found_one;
 END $$;
