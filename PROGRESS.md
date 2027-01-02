@@ -7,7 +7,7 @@ Read this first when resuming, then STATUS.md and PLAN.md, then `git status` and
 - **Done:** JAMB levels, Challenge Mode, adaptive advice and question reports; notes for four computing courses (19 topics); course roadmap from the NUC and University of Ibadan documents with progress and next courses; problem solver (by rule, and by the AI tutor for photos and word problems); diagrams; 14 illustrations; past-question analysis of papers the student adds; saved items; one search with filters, history and spelling help. Inventory and order of work: the phase 47 plan commit `df1f094`.
 - **Rules kept:** a university is added only from its own published list; "suggested after" is GradePath's advice and says so; a lecturer counts only with evidence and at least two papers; course notes say they are drafts.
 - **Browser check for this phase:** `node scripts/e2e-study-tools.mjs [folder]` and `node scripts/e2e-challenge.mjs`.
-- **Checked:** CHECKS
+- **Checked (2 Jan 2027):** lint, build, site 534 of 534, School Box 115 of 118 (3 window tests skipped), and eight browser checks: study-tools, search, modes, challenge, study, jamb, pages, university.
 - **Not checked:** the real AI tutor (no key here; photos, solving and AI diagrams were tested with a stand-in), a real phone, the Windows apps and the mobile build with these pages.
 - **Exact next step:** the owner reviews the branch; then push it and open a pull request.
 - **Open questions:** who will check the course notes? Which universities and faculties come next? When is the AI key set?
